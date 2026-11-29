@@ -2,6 +2,7 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import type {FilmRenderProps} from '../../../modern/types';
 import {actionWindows, type DirectedScene} from '../../../lib/direction';
+import {FONT} from '../../../lib/type';
 import {Figure, castV2, type FigureEmotion, type FigurePose, type FigureProps} from '../../../look/Figure';
 import {Burst, ContactShadow, Glow, clamp01, ease, easeOutBack, lerp} from '../../../look/Kit';
 import {line, light, shade} from '../../../look/color';
@@ -66,7 +67,7 @@ const Stamp: React.FC<{x: number; y: number; label: string; c: string; on: numbe
     <circle cx={0} cy={-104} r={30} fill={c} stroke={line(c)} strokeWidth={5} />
     <rect x={-74} y={-24} width={148} height={60} rx={22} fill={on > 0.5 ? c : '#cfd6e6'} stroke={line(c)} strokeWidth={6} />
     {on > 0.3 && <Glow x={0} y={6} r={120} color={c} opacity={0.35 * on} />}
-    <text x={0} y={16} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={24} fill={on > 0.5 ? '#ffffff' : '#5a6078'}>{label}</text>
+    <text x={0} y={16} textAnchor="middle" fontFamily={FONT.body} fontWeight={900} fontSize={24} fill={on > 0.5 ? '#ffffff' : '#5a6078'}>{label}</text>
   </g>
 );
 
@@ -208,7 +209,7 @@ export const CurbCameraFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, 
           <rect x={-150} y={-40} width={300} height={80} rx={14} fill="#c7d2fe" opacity={0.9} />
           {slam > 0 && <g transform={`translate(0 ${-200 * (1 - slam)}) scale(${slam})`}>
             <rect x={-200} y={-80} width={400} height={160} rx={20} fill="#15122a" />
-            <text x={0} y={16} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={50} fill="#ffffff">MOTOR VEHICLE</text>
+            <text x={0} y={16} textAnchor="middle" fontFamily={FONT.body} fontWeight={900} fontSize={50} fill="#ffffff">MOTOR VEHICLE</text>
           </g>}
         </g>
         <Burst x={540} y={600} p={(bx - 0.3) / 0.6} color="#ffcc00" />
@@ -261,17 +262,17 @@ export const CurbCameraFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, 
             <rect x={-70} y={-55} width={140} height={110} rx={16} fill="#fffaf0" stroke="#9aa3bd" strokeWidth={4} />
             <rect x={-58} y={-44} width={116} height={70} rx={10} fill={['#7cbf5a', '#8fc7ff', '#c0603e', '#ffe7a6'][k]} />
             <g transform={`translate(52 -48) scale(${pop(t - 1.6 - k * 1.0, 0.4, 2)})`}><rect x={-28} y={-22} width={56} height={44} rx={14} fill="#ffcc00" stroke="#8a6a00" strokeWidth={4} />
-              <text x={0} y={13} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={34} fill="#3a2a00">{n}</text></g>
+              <text x={0} y={13} textAnchor="middle" fontFamily={FONT.body} fontWeight={900} fontSize={34} fill="#3a2a00">{n}</text></g>
           </g> : null;
         })}
         {[1, 2, 3, 4].map((n) => <g key={n} transform={`translate(${240 + (n - 1) * 200} 1110)`} opacity={0.4 + 0.6 * (n === 2 ? tg : 0)}>
           <rect x={-70} y={-50} width={140} height={100} rx={30} fill={n === 2 ? '#ffcc00' : '#ffffff'} stroke="#c9a400" strokeWidth={6} />
-          <text x={0} y={22} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={60} fill="#3a2a00">{n}</text>
+          <text x={0} y={22} textAnchor="middle" fontFamily={FONT.body} fontWeight={900} fontSize={60} fill="#3a2a00">{n}</text>
         </g>)}
         {tg > 0 && <g transform={`translate(${lerp(440, 780, tg)} ${lerp(1110, 470, tg)}) rotate(${12 * (1 - tg) + 10}) scale(${0.9 + 0.3 * tg})`}>
           <rect x={-80} y={-60} width={160} height={120} rx={34} fill="#ffcc00" stroke="#8a6a00" strokeWidth={7} />
           <circle cx={-50} cy={-32} r={12} fill="#8a6a00" />
-          <text x={10} y={28} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={80} fill="#3a2a00">2</text>
+          <text x={10} y={28} textAnchor="middle" fontFamily={FONT.body} fontWeight={900} fontSize={80} fill="#3a2a00">2</text>
         </g>}
         <Burst x={780} y={470} p={(since('s7-tag') - 0.45) / 0.6} color="#ffcc00" />
       </g>);
@@ -292,7 +293,7 @@ export const CurbCameraFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, 
               <circle cx={-70} cy={20} r={28} fill="#26223d" /><circle cx={70} cy={20} r={28} fill="#26223d" /></g>
             {c > 0 && <g opacity={after(c, 0.2)}><rect x={-130} y={-80} width={300} height={200} rx={16} fill="none" stroke="#ffcc00" strokeWidth={8} />
               <rect x={-130} y={-120} width={250} height={40} rx={20} fill="#ffcc00" />
-              <text x={-116} y={-92} fontFamily="Inter, sans-serif" fontWeight={900} fontSize={24} fill="#3a2a00">CAR ON LAWN</text></g>}
+              <text x={-116} y={-92} fontFamily={FONT.body} fontWeight={900} fontSize={24} fill="#3a2a00">CAR ON LAWN</text></g>}
           </g>
           <g transform="translate(980 620) rotate(-2) scale(0.85)">
             <rect x={-250} y={-200} width={520} height={440} rx={34} fill="#fffaf0" stroke={line('#fffaf0')} strokeWidth={6} />
@@ -300,7 +301,7 @@ export const CurbCameraFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, 
             {Array.from({length: 7}, (_, i) => <path key={i} d={`M${-180 + i * 60} ${-60 + (i % 3) * 40} q20 -10 34 6 q-6 24 -30 20 z`} fill="#fffaf0" stroke="#b08a60" strokeWidth={4} />)}
             {p > 0 && <g opacity={after(p, 0.2)}><rect x={-200} y={-120} width={420} height={220} rx={16} fill="none" stroke="#ffcc00" strokeWidth={8} />
               <rect x={-200} y={-160} width={260} height={40} rx={20} fill="#ffcc00" />
-              <text x={-186} y={-132} fontFamily="Inter, sans-serif" fontWeight={900} fontSize={24} fill="#3a2a00">PEELING PAINT</text></g>}
+              <text x={-186} y={-132} fontFamily={FONT.body} fontWeight={900} fontSize={24} fill="#3a2a00">PEELING PAINT</text></g>}
           </g>
         </g>
         {[g, c, p].map((s, i) => <Burst key={i} x={[360, 660, 1000][i] + shift} y={[620, 1010, 620][i]} p={(s - 0.1) / 0.5} color="#ffcc00" />)}
@@ -329,8 +330,8 @@ export const CurbCameraFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, 
         </g>
         {tag > 0 && <g transform={`translate(330 ${520}) scale(${tag}) rotate(-6)`}>
           <rect x={-170} y={-60} width={340} height={120} rx={40} fill="#ffcc00" stroke="#8a6a00" strokeWidth={7} />
-          <text x={0} y={-6} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={34} fill="#3a2a00">CHIMNEY PAINT</text>
-          <text x={0} y={40} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={40} fill="#3a2a00">SCORE 2</text>
+          <text x={0} y={-6} textAnchor="middle" fontFamily={FONT.body} fontWeight={900} fontSize={34} fill="#3a2a00">CHIMNEY PAINT</text>
+          <text x={0} y={40} textAnchor="middle" fontFamily={FONT.body} fontWeight={900} fontSize={40} fill="#3a2a00">SCORE 2</text>
         </g>}
         {person(ELDER, 190, 1180, 1.25, move(ch, 0.5, 'think', 'shrug'), ch > 0.5 ? 'surprised' : 'thinking', 0.5, 5)}
         <Burst x={730} y={640} p={(ch - 0.2) / 0.6} color="#ffcc00" />
@@ -379,7 +380,7 @@ export const CurbCameraFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, 
                 <rect x={12} y={10} width={80} height={46} rx={10} fill="#7cbf5a" />
                 <rect x={110} y={22} width={300} height={20} rx={10} fill="#5a6a9a" />
                 <rect x={470} y={10} width={74} height={46} rx={16} fill={n >= 3 ? '#ff8a5b' : '#ffcc00'} />
-                <text x={507} y={45} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={34} fill="#2a1a00">{n}</text>
+                <text x={507} y={45} textAnchor="middle" fontFamily={FONT.body} fontWeight={900} fontSize={34} fill="#2a1a00">{n}</text>
               </g>;
             })}
           </Monitor>
@@ -399,7 +400,7 @@ export const CurbCameraFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, 
           box={1} boxLabel="TALL GRASS" seed={1} />
         {pull > 0.5 && <g transform="translate(830 520) rotate(10)" opacity={pull}>
           <rect x={-60} y={-46} width={120} height={92} rx={30} fill="#ffcc00" stroke="#8a6a00" strokeWidth={6} />
-          <text x={0} y={22} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={60} fill="#3a2a00">2</text>
+          <text x={0} y={22} textAnchor="middle" fontFamily={FONT.body} fontWeight={900} fontSize={60} fill="#3a2a00">2</text>
         </g>}
         {person(ANALYST, 200, 1720, 1.65, move(rv, 0.2, 'reach', 'hold'), rv > 0.4 ? 'thinking' : 'determined', 0.5, 8, {holding: <g transform={`rotate(${Math.sin(t * 2) * 4})`}><rect x={-60} y={-48} width={120} height={96} rx={12} fill="#fffaf0" stroke="#9aa3bd" strokeWidth={4} /><rect x={-50} y={-40} width={100} height={64} rx={8} fill="#7cbf5a" /></g>})}
       </g>);
@@ -438,7 +439,7 @@ export const CurbCameraFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, 
           {pd > 0.25 && <g transform={`translate(600 980) rotate(-10) scale(${easeOutBack(clamp01((pd - 0.25) / 0.3), 2)})`}>
             <rect x={-190} y={-56} width={380} height={112} rx={36} fill="#ffffff" opacity={0.92} />
             <rect x={-190} y={-56} width={380} height={112} rx={36} fill="none" stroke="#5a6078" strokeWidth={12} />
-            <text x={0} y={22} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={64} fill="#5a6078">NOTHING</text>
+            <text x={0} y={22} textAnchor="middle" fontFamily={FONT.body} fontWeight={900} fontSize={64} fill="#5a6078">NOTHING</text>
           </g>}
           <Stamp x={lerp(300, 720, after(pd + 0.6, 0.6)) + 260 * after(pd - 0.5, 0.4)} y={lerp(1100, 860, press)} label="NOTHING" c="#9aa3bd" on={1} />
           {person(ANALYST, 920, 1820, 1.5, move(pd, 0.5, 'reach', 'cheer'), pd > 0.5 ? 'happy' : 'thinking', -0.4, 8)}
@@ -495,7 +496,7 @@ export const CurbCameraFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, 
         {sl > 0 && <g opacity={after(sl, 0.3)}>
           <rect x={800} y={920} width={300} height={220} rx={24} fill="none" stroke="#ffcc00" strokeWidth={10} strokeDasharray="22 12" />
           <rect x={850} y={880} width={200} height={44} rx={22} fill="#ffcc00" />
-          <text x={950} y={911} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={24} fill="#3a2a00">STILL TALL</text>
+          <text x={950} y={911} textAnchor="middle" fontFamily={FONT.body} fontWeight={900} fontSize={24} fill="#3a2a00">STILL TALL</text>
         </g>}
       </g>);
     }
@@ -531,7 +532,7 @@ export const CurbCameraFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, 
           <rect x={-140} y={-244} width={280} height={80} rx={26} fill="#1d2150" />
           <circle cx={-180} cy={-8} r={60} fill="#26223d" /><circle cx={180} cy={-8} r={60} fill="#26223d" />
           <rect x={-70} y={-120} width={140} height={56} rx={10} fill="#ffffff" stroke="#3a3550" strokeWidth={5} />
-          <text x={0} y={-80} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={34} fill="#3a3550">ABC XYZ</text>
+          <text x={0} y={-80} textAnchor="middle" fontFamily={FONT.body} fontWeight={900} fontSize={34} fill="#3a3550">ABC XYZ</text>
           {sl > 0 && <circle cx={0} cy={-92} r={90 + ring * 60} fill="none" stroke="#ff4d4d" strokeWidth={10} opacity={1 - ring} />}
         </g>
         <TruckSide y={1420} frame={frame} speed={0} />
@@ -552,7 +553,7 @@ export const CurbCameraFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, 
           <Photo x={0} y={0} frame={frame} item="grass" blur={0} seed={1} />
           <rect x={bx - 80} y={by - 50} width={lerp(200, 220, lock)} height={lerp(120, 100, lock)} rx={14} fill="none" stroke={lock > 0.5 ? '#ffcc00' : '#38f2e0'} strokeWidth={6} />
           {lock > 0.5 && <g><rect x={bx - 80} y={by - 90} width={170} height={34} rx={17} fill="#ffcc00" />
-            <text x={bx - 68} y={by - 66} fontFamily="Inter, sans-serif" fontWeight={900} fontSize={20} fill="#3a2a00">TALL GRASS</text></g>}
+            <text x={bx - 68} y={by - 66} fontFamily={FONT.body} fontWeight={900} fontSize={20} fill="#3a2a00">TALL GRASS</text></g>}
         </g>
         <Burst x={540 + 1.5 * (bx + 30)} y={760 + 1.5 * by} p={(t - 1.7) / 0.6} color="#ffcc00" />
         <RoofCam x={860} y={1640} s={1.1} frame={frame} mood={lock > 0.5 ? 'happy' : 'focused'} look={-0.6} />
@@ -567,7 +568,7 @@ export const CurbCameraFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, 
         <g transform="translate(540 760)">
           <rect x={-420} y={-300} width={840} height={600} rx={50} fill="#e0b13a" />
           <rect x={-240} y={-90} width={480} height={190} rx={22} fill="#ffffff" stroke="#3a3550" strokeWidth={10} />
-          <text x={0} y={36} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={110} fill="#3a3550">ABC XYZ</text>
+          <text x={0} y={36} textAnchor="middle" fontFamily={FONT.body} fontWeight={900} fontSize={110} fill="#3a3550">ABC XYZ</text>
           <circle cx={0} cy={0} r={300 + ring * 80} fill="none" stroke="#ff4d4d" strokeWidth={12} opacity={1 - ring} />
           {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => <path key={i} d={`M${a * 380} ${b * 220} v${-b * 70} M${a * 380} ${b * 220} h${-a * 70}`}
             stroke="#ffffff" strokeWidth={12} strokeLinecap="round" />)}
@@ -584,7 +585,7 @@ export const CurbCameraFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, 
       return svg(<g>
         <rect x={-40} y={-40} width={1160} height={2000} fill="#fdf3e1" />
         <rect x={420} y={410} width={620} height={90} rx={40} fill="#1f2a5a" />
-        <text x={730} y={472} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={42} fill="#7dffb0">SOUTH, UNDER 2 IN 100</text>
+        <text x={730} y={472} textAnchor="middle" fontFamily={FONT.body} fontWeight={900} fontSize={42} fill="#7dffb0">SOUTH, UNDER 2 IN 100</text>
         {Array.from({length: 28}, (_, i) => {
           const r = Math.floor(i / 7), c = i % 7;
           const x = 70 + c * (cell + gap), y = 540 + r * (cell + gap);
@@ -738,8 +739,8 @@ export const CurbCameraFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, 
             </g>;
           })}
           <rect x={x0 - 18} y={420} width={10 * (cell + gap) + 30} height={120} rx={40} fill="#1f2a5a" />
-          <text x={x0 + 222} y={472} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={34} fill="#ffffff">{label1}</text>
-          <text x={x0 + 222} y={522} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={42} fill="#7dffb0">{label2}</text>
+          <text x={x0 + 222} y={472} textAnchor="middle" fontFamily={FONT.body} fontWeight={900} fontSize={34} fill="#ffffff">{label1}</text>
+          <text x={x0 + 222} y={522} textAnchor="middle" fontFamily={FONT.body} fontWeight={900} fontSize={42} fill="#7dffb0">{label2}</text>
         </g>;
       };
       const litS = after(jr - 0.4, 0.4), litR = after(rs, 0.4);
