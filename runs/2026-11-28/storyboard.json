@@ -1,0 +1,3347 @@
+{
+  "date": "2026-11-28",
+  "title": "The host he built",
+  "topic": "At Wok and Karahi in Spring, the only server walked off, so the owner, a former Google engineer, built an AI host called Haniya that seats guests, takes orders in seven languages and answers after closing, while the tips now go to the kitchen.",
+  "tone": "people",
+  "hook": "The only server quit. So he coded one.",
+  "beat": "small-business",
+  "episode": "ai-host-1128",
+  "entities": [
+    "Wok & Karahi",
+    "Haniya",
+    "Abbas Zoeb"
+  ],
+  "treatment": {
+    "logline": "A family restaurant in Spring loses its only server, and the owner, a former Google engineer, codes a host with a face, seven languages and a ten dollar a day wage, and the surprise is who ends up with the tips.",
+    "cold_open": "The front door swings shut and a server's apron slides off its hook. The owner turns from the empty dining room as the phone starts ringing at the abandoned stand.",
+    "turn": "A mom holds a phone at arm's length and the QR code means nothing to her, and a professor says the AI is only as good as the prompts. Efficiency or hospitality stays an open question.",
+    "button": "The tips go to the people who cook. The chef holds the full jar while a guest at the door looks around for a person."
+  },
+  "hero": {
+    "name": "Haniya, the tablet host with a face",
+    "why": "the software is the new member of staff, and a tablet that blinks awake, seats a family and fans out seven languages is the one image of this story no film has drawn"
+  },
+  "throughline": {
+    "object": "the tip jar",
+    "states": [
+      {
+        "scene_id": "s1",
+        "state": "nearly empty on the server's abandoned stand"
+      },
+      {
+        "scene_id": "s6",
+        "state": "stranded on the spot where the host desk used to be"
+      },
+      {
+        "scene_id": "s10",
+        "state": "sliding down the pass into the kitchen"
+      },
+      {
+        "scene_id": "s14",
+        "state": "full, in the chef's two hands"
+      }
+    ]
+  },
+  "fingerprint": {
+    "pov": "the dining room at table height, then the kitchen pass",
+    "layout": "warm interior, the Spring pines through the front window",
+    "hero_treatment": "a rounded tablet with a face, speech bubbles in seven scripts",
+    "palette": "chili red, turmeric gold and teal tile, warm lamp light"
+  },
+  "music": {
+    "track": "wholesome"
+  },
+  "wall_views": [
+    "cost-stack"
+  ],
+  "credits": "TEXAS AI DOCKET\nSOURCES\nFOX 26 Houston\nKPRC 2 Click2Houston\nMuslim Mirror\nWok and Karahi website\nILLUSTRATION\nOriginal authored drawings\nPeople shown are illustrative\nMUSIC\n\"Wholesome\" by Kevin MacLeod (incompetech.com) - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) - trimmed and synced to picture",
+  "scenes": [
+    {
+      "id": "s1",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "The only server at Wok and Karahi, a family restaurant in Spring, walked off the job.",
+      "vo_claims": [
+        "c1",
+        "c2"
+      ],
+      "visual_events": [
+        {
+          "id": "s1-apron",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "screen_door",
+          "label": "The only server",
+          "draw": {
+            "subject": "the server",
+            "action": "walks out through the glass door as the apron slides off its hook behind her",
+            "emotion": "the owner spins round, startled"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s1-ring",
+          "at_phrase": "walked off the job",
+          "duration_s": 1.2,
+          "sound": "sensor_heartbeat",
+          "label": "Spring, Texas",
+          "draw": {
+            "subject": "the phone on the empty stand",
+            "action": "rings and rattles beside a nearly empty tip jar",
+            "emotion": "the owner looks at it, worried"
+          },
+          "at_s": 5.64
+        }
+      ],
+      "start_s": 0.0,
+      "duration_s": 7.28,
+      "planes": []
+    },
+    {
+      "id": "s2",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "camera_strategy": "pushIn",
+      "vo": "It serves Chinese, Indian and Pakistani food. The owner, Abbas Zoeb, used to be a software engineer at Google.",
+      "vo_claims": [
+        "c2",
+        "c3"
+      ],
+      "visual_events": [
+        {
+          "id": "s2-dishes",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "metal_quench",
+          "label": "Chinese, Indian, Pakistani",
+          "draw": {
+            "subject": "a wok, a karahi and a tandoor basket",
+            "action": "slide onto the pass one after another, steaming"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s2-owner",
+          "at_phrase": "The owner, Abbas Zoeb",
+          "duration_s": 1.2,
+          "sound": "offer_card",
+          "label": "Abbas Zoeb, owner",
+          "draw": {
+            "subject": "the owner",
+            "action": "waves from behind the counter",
+            "emotion": "a warm grin"
+          },
+          "at_s": 4.2
+        },
+        {
+          "id": "s2-engineer",
+          "at_phrase": "used to be a software engineer",
+          "duration_s": 1.2,
+          "sound": "document_parse",
+          "label": "Former Google engineer",
+          "draw": {
+            "subject": "the owner",
+            "action": "pulls a laptop out from under the counter and cracks his knuckles",
+            "emotion": "a small determined grin"
+          },
+          "at_s": 6.54
+        }
+      ],
+      "start_s": 7.28,
+      "duration_s": 9.62,
+      "planes": []
+    },
+    {
+      "id": "s4",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "camera_strategy": "static",
+      "vo": "Zoeb says it started out of desperation. They couldn't keep begging one person to show up.",
+      "vo_claims": [
+        "c4"
+      ],
+      "visual_events": [
+        {
+          "id": "s4-clock",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "decision_stop",
+          "label": "Out of desperation",
+          "draw": {
+            "subject": "the owner",
+            "action": "paces under a wall clock whose hands race while the phone in his hand rings out",
+            "emotion": "frayed"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s4-board",
+          "at_phrase": "begging one person",
+          "duration_s": 1.2,
+          "sound": "pencil_scratch",
+          "draw": {
+            "subject": "the shift board",
+            "action": "shows one name slot, and the marker strikes it through",
+            "emotion": "the owner sighs"
+          },
+          "at_s": 4.39
+        }
+      ],
+      "start_s": 16.9,
+      "duration_s": 7.1,
+      "planes": []
+    },
+    {
+      "id": "s3",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "camera_strategy": "pushIn",
+      "vo": "So instead of posting a job listing, he built the new host himself. It goes by the name Haniya.",
+      "vo_claims": [
+        "c3",
+        "c13"
+      ],
+      "visual_events": [
+        {
+          "id": "s3-code",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "protocol_upload",
+          "label": "He built it himself",
+          "draw": {
+            "subject": "the owner",
+            "action": "types at the prep table at night while lines of code stream off the laptop into a tablet",
+            "emotion": "focused"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s3-wake",
+          "at_phrase": "the name Haniya",
+          "duration_s": 1.4,
+          "sound": "camera_reacquire",
+          "label": "Haniya",
+          "draw": {
+            "subject": "the tablet",
+            "action": "blinks awake and smiles, its face lighting the dark room",
+            "emotion": "the owner leans back, delighted"
+          },
+          "at_s": 5.93
+        }
+      ],
+      "start_s": 24.0,
+      "duration_s": 7.74,
+      "planes": []
+    },
+    {
+      "id": "s5",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "Within twenty four hours, a virtual host, QR codes and a pre-pay system were running the front of the house.",
+      "vo_claims": [
+        "c5"
+      ],
+      "visual_events": [
+        {
+          "id": "s5-spin",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "freight_count",
+          "label": "24 hours",
+          "draw": {
+            "subject": "a day counter on the wall",
+            "action": "spins through a whole day and night"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s5-codes",
+          "at_phrase": "QR codes",
+          "duration_s": 1.6,
+          "sound": "pads_pop",
+          "label": "QR codes on every table",
+          "draw": {
+            "subject": "QR stands",
+            "action": "pop up on every table one after another",
+            "emotion": "the owner points at each as it lands"
+          },
+          "at_s": 3.11
+        }
+      ],
+      "start_s": 31.74,
+      "duration_s": 7.58,
+      "planes": []
+    },
+    {
+      "id": "s6",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "Walk in and there's no host desk. The tablet asks how many people, then tells you which table to go to.",
+      "vo_claims": [
+        "c27",
+        "c14"
+      ],
+      "visual_events": [
+        {
+          "id": "s6-walkin",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "concrete_footsteps",
+          "label": "No host desk",
+          "draw": {
+            "subject": "a family",
+            "action": "walks in past the empty spot where the stand was, the tip jar stranded on the floor shelf"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s6-tap",
+          "at_phrase": "asks how many people",
+          "duration_s": 1.2,
+          "sound": "test_press",
+          "label": "How many people",
+          "draw": {
+            "subject": "the girl",
+            "action": "taps a number on Haniya's screen",
+            "emotion": "the girl grins"
+          },
+          "at_s": 3.72
+        },
+        {
+          "id": "s6-arrow",
+          "at_phrase": "which table to go to",
+          "duration_s": 1.4,
+          "sound": "route_marker",
+          "label": "Table found",
+          "draw": {
+            "subject": "Haniya",
+            "action": "throws a glowing arrow that runs across the floor to an empty table"
+          },
+          "at_s": 5.99
+        }
+      ],
+      "start_s": 39.32,
+      "duration_s": 7.72,
+      "planes": []
+    },
+    {
+      "id": "s7",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "camera_strategy": "pushIn",
+      "vo": "At the table, you scan a code and Haniya asks which language you want. English, Spanish, Urdu, Hindi, Gujarati, Punjabi or Arabic.",
+      "vo_claims": [
+        "c19"
+      ],
+      "visual_events": [
+        {
+          "id": "s7-scan",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "brush_camera_shutter",
+          "draw": {
+            "subject": "a guest's phone",
+            "action": "scans the table code and Haniya's face pops up on it",
+            "emotion": "the guest smiles"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s7-fan",
+          "at_phrase": "English, Spanish",
+          "duration_s": 2.4,
+          "sound": "prompt_diverge",
+          "label": "Seven languages",
+          "draw": {
+            "subject": "seven speech bubbles",
+            "action": "fan out of the phone like a dealt hand of cards, each in its own script"
+          },
+          "at_s": 5.36
+        },
+        {
+          "id": "s7-pick",
+          "at_phrase": "Gujarati, Punjabi",
+          "duration_s": 1.4,
+          "sound": "reuse_tile_lock",
+          "label": "English to Arabic",
+          "draw": {
+            "subject": "one bubble",
+            "action": "bounces to the centre and lights up as the guest's pick while the rest shrink back"
+          },
+          "at_s": 8.47
+        }
+      ],
+      "start_s": 47.04,
+      "duration_s": 11.5,
+      "planes": []
+    },
+    {
+      "id": "s8",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "camera_strategy": "pushIn",
+      "vo": "You pay from your own phone. Nothing is cooked until it's paid for.",
+      "vo_claims": [
+        "c20"
+      ],
+      "visual_events": [
+        {
+          "id": "s8-pay",
+          "at": 0.0,
+          "duration_s": 1.2,
+          "sound": "review_stamp",
+          "label": "Paid at the table",
+          "draw": {
+            "subject": "the guest's thumb",
+            "action": "taps pay and a green check bursts off the phone"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s8-ticket",
+          "at_phrase": "Nothing is cooked",
+          "duration_s": 1.4,
+          "sound": "paper_photo_slide",
+          "label": "Then it cooks",
+          "draw": {
+            "subject": "the kitchen printer",
+            "action": "stays shut, then spits out a ticket the moment the payment lands"
+          },
+          "at_s": 2.46
+        }
+      ],
+      "start_s": 58.54,
+      "duration_s": 5.14,
+      "planes": []
+    },
+    {
+      "id": "s9",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "So the kitchen gets a clean ticket. The head chef says it saves them time, and the dish comes out fresh.",
+      "vo_claims": [
+        "c16"
+      ],
+      "visual_events": [
+        {
+          "id": "s9-rail",
+          "at": 0.0,
+          "duration_s": 1.2,
+          "sound": "carton_roller_place",
+          "label": "Clean tickets",
+          "draw": {
+            "subject": "the ticket",
+            "action": "slides onto the rail above the wok",
+            "emotion": "the chef reads it and nods"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s9-flame",
+          "at_phrase": "saves them time",
+          "duration_s": 1.6,
+          "sound": "alloy_furnace",
+          "label": "The head chef",
+          "draw": {
+            "subject": "the chef",
+            "action": "tosses the wok and the flame jumps high",
+            "emotion": "the chef grins"
+          },
+          "at_s": 4.52
+        }
+      ],
+      "start_s": 63.68,
+      "duration_s": 8.02,
+      "planes": []
+    },
+    {
+      "id": "s10",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "Then the tips changed hands. The chef and the kitchen staff now get one hundred percent of them.",
+      "vo_claims": [
+        "c10"
+      ],
+      "visual_events": [
+        {
+          "id": "s10-slide",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "carton_roller_place",
+          "draw": {
+            "subject": "the tip jar",
+            "action": "scoots down the steel pass into the kitchen",
+            "emotion": "the chef catches it without looking"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s10-hundred",
+          "at_phrase": "one hundred percent",
+          "duration_s": 1.4,
+          "sound": "matrix_bus_rise",
+          "label": "100 percent of tips",
+          "draw": {
+            "subject": "coins",
+            "action": "rain into the jar while a counter runs up to 100",
+            "emotion": "the kitchen crew cheers"
+          },
+          "at_s": 5.07
+        }
+      ],
+      "start_s": 71.7,
+      "duration_s": 6.96,
+      "planes": []
+    },
+    {
+      "id": "s11",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "camera_strategy": "static",
+      "vo": "After closing, the phone still rings. Late catering callers used to find nobody there. Now Haniya books the order for the next day.",
+      "vo_claims": [
+        "c21",
+        "c6"
+      ],
+      "visual_events": [
+        {
+          "id": "s11-ring",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "cricket_night",
+          "label": "After closing",
+          "draw": {
+            "subject": "the phone",
+            "action": "rings in the dark dining room under a moon in the front window"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s11-nobody",
+          "at_phrase": "find nobody there",
+          "duration_s": 1.2,
+          "sound": "decision_stop",
+          "draw": {
+            "subject": "an old answering machine ghost",
+            "action": "fades out over the empty stand as the call drops"
+          },
+          "at_s": 4.89
+        },
+        {
+          "id": "s11-book",
+          "at_phrase": "books the order",
+          "duration_s": 1.6,
+          "sound": "reuse_tile_lock",
+          "label": "Booked for tomorrow",
+          "draw": {
+            "subject": "Haniya",
+            "action": "snaps her eyes open, answers and stamps a calendar card for tomorrow"
+          },
+          "at_s": 7.59
+        }
+      ],
+      "start_s": 78.66,
+      "duration_s": 9.72,
+      "planes": []
+    },
+    {
+      "id": "s12",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "camera_strategy": "static",
+      "vo": "The software costs about three hundred dollars a month, roughly ten dollars a day. Zoeb claims it saves or wins back nine thousand six hundred fifty a month.",
+      "vo_claims": [
+        "c7",
+        "c8"
+      ],
+      "visual_events": [
+        {
+          "id": "s12-bills",
+          "at": 0.0,
+          "duration_s": 2.0,
+          "sound": "freight_count",
+          "label": "$300 a month",
+          "draw": {
+            "subject": "ten dollar bills",
+            "action": "drop one a day onto a growing stack beside Haniya"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s12-day",
+          "at_phrase": "ten dollars a day",
+          "duration_s": 1.2,
+          "sound": "field_marker",
+          "label": "$10 a day",
+          "draw": {
+            "subject": "one ten dollar bill",
+            "action": "slides under Haniya's stand like a wage",
+            "emotion": "Haniya beams"
+          },
+          "at_s": 4.05
+        },
+        {
+          "id": "s12-claim",
+          "at_phrase": "Zoeb claims",
+          "duration_s": 2.0,
+          "sound": "warning_bloom",
+          "label": "$9,650 a month, his claim",
+          "draw": {
+            "subject": "a tall dashed outline of a stack",
+            "action": "rises behind the small one, marked as the owner's own claim",
+            "emotion": "the owner raises one hand, earnest"
+          },
+          "at_s": 5.72
+        }
+      ],
+      "start_s": 88.38,
+      "duration_s": 10.98,
+      "planes": []
+    },
+    {
+      "id": "s13",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "camera_strategy": "pushIn",
+      "vo": "Not everyone is sold. One customer says the QR code isn't for people like her mom. A Houston professor says it suits a quick lunch spot, but for fine dining, the AI is only as good as the prompts.",
+      "vo_claims": [
+        "c15",
+        "c11"
+      ],
+      "visual_events": [
+        {
+          "id": "s13-mom",
+          "at": 0.0,
+          "duration_s": 1.8,
+          "sound": "lane_choice",
+          "label": "Not for everyone",
+          "draw": {
+            "subject": "a mom",
+            "action": "holds the phone at arm's length and squints at the code",
+            "emotion": "confused, while Haniya's face falls"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s13-daughter",
+          "at_phrase": "people like her mom",
+          "duration_s": 1.4,
+          "sound": "pencil_scratch",
+          "draw": {
+            "subject": "the daughter",
+            "action": "leans in to help and looks round for somebody to ask, but nobody comes",
+            "emotion": "worried"
+          },
+          "at_s": 4.36
+        },
+        {
+          "id": "s13-split",
+          "at_phrase": "a quick lunch spot",
+          "duration_s": 1.6,
+          "sound": "suitability_gate",
+          "label": "Quick lunch, yes",
+          "draw": {
+            "subject": "a split screen",
+            "action": "slams down between a quick lunch counter and a candlelit white tablecloth"
+          },
+          "at_s": 7.57
+        },
+        {
+          "id": "s13-prompts",
+          "at_phrase": "only as good as the prompts",
+          "duration_s": 1.6,
+          "sound": "document_parse",
+          "label": "As good as the prompts",
+          "draw": {
+            "subject": "a prompt card",
+            "action": "flips up on the fine dining side and Haniya squints at it",
+            "emotion": "unsure"
+          },
+          "at_s": 11.15
+        }
+      ],
+      "start_s": 99.36,
+      "duration_s": 13.08,
+      "planes": []
+    },
+    {
+      "id": "s14",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "So the open question isn't the tablet. It's whether diners want a person at the door. In Spring, the tips already go to the people who cook.",
+      "vo_claims": [
+        "c12",
+        "c10"
+      ],
+      "visual_events": [
+        {
+          "id": "s14-door",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "screen_door",
+          "label": "An open question",
+          "draw": {
+            "subject": "a guest at the door",
+            "action": "pauses and looks round for a person while Haniya waves",
+            "emotion": "the owner steps out of the kitchen to greet him, smiling"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s14-hand",
+          "at_phrase": "a person at the door",
+          "duration_s": 1.4,
+          "sound": "offer_card",
+          "label": "A person at the door",
+          "draw": {
+            "subject": "the guest's hand",
+            "action": "stops halfway between Haniya's screen and the owner's offered handshake",
+            "emotion": "the guest smiles at the owner"
+          },
+          "at_s": 4.21
+        },
+        {
+          "id": "s14-jar",
+          "at_phrase": "go to the people who cook",
+          "duration_s": 2.0,
+          "sound": "matrix_bus_rise",
+          "label": "Tips to the kitchen",
+          "draw": {
+            "subject": "the chef",
+            "action": "lifts the full tip jar high as the wok flares behind him",
+            "emotion": "proud"
+          },
+          "at_s": 8.18
+        }
+      ],
+      "start_s": 112.44,
+      "duration_s": 10.24,
+      "planes": []
+    }
+  ],
+  "shots": [
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s1-apron",
+      "id": "s1-a",
+      "scene_id": "s1",
+      "framing": "medium",
+      "view": "apron-door",
+      "cast": [
+        "owner"
+      ],
+      "start_s": 0.0,
+      "duration_s": 5.64
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s1-apron",
+      "id": "s1-b",
+      "scene_id": "s1",
+      "framing": "close",
+      "view": "stand-phone",
+      "at_phrase": "walked off the job",
+      "cast": [
+        "owner"
+      ],
+      "start_s": 5.64,
+      "duration_s": 1.64
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s2-dishes",
+      "id": "s2-a",
+      "scene_id": "s2",
+      "framing": "detail",
+      "view": "dish-pass",
+      "start_s": 7.28,
+      "duration_s": 4.2
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s2-dishes",
+      "id": "s2-b",
+      "scene_id": "s2",
+      "framing": "medium",
+      "view": "owner-counter",
+      "at_phrase": "The owner, Abbas Zoeb",
+      "cast": [
+        "owner"
+      ],
+      "start_s": 11.48,
+      "duration_s": 5.42
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s4-clock",
+      "id": "s4-a",
+      "scene_id": "s4",
+      "framing": "wide",
+      "view": "pacing-clock",
+      "cast": [
+        "owner"
+      ],
+      "start_s": 16.9,
+      "duration_s": 4.39
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s4-clock",
+      "id": "s4-b",
+      "scene_id": "s4",
+      "framing": "detail",
+      "view": "shift-board",
+      "at_phrase": "begging one person",
+      "cast": [
+        "owner"
+      ],
+      "start_s": 21.29,
+      "duration_s": 2.71
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s3-code",
+      "id": "s3-a",
+      "scene_id": "s3",
+      "framing": "medium",
+      "view": "night-code",
+      "cast": [
+        "owner"
+      ],
+      "start_s": 24.0,
+      "duration_s": 5.1
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s3-code",
+      "id": "s3-b",
+      "scene_id": "s3",
+      "framing": "close",
+      "view": "haniya-wake",
+      "at_phrase": "It goes by",
+      "cast": [
+        "haniya"
+      ],
+      "start_s": 29.1,
+      "duration_s": 2.64
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s5-spin",
+      "id": "s5-a",
+      "scene_id": "s5",
+      "framing": "detail",
+      "view": "day-counter",
+      "cast": [
+        "owner"
+      ],
+      "start_s": 31.74,
+      "duration_s": 3.11
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s5-spin",
+      "id": "s5-b",
+      "scene_id": "s5",
+      "framing": "overhead",
+      "view": "tables-overhead",
+      "at_phrase": "QR codes",
+      "cast": [
+        "owner"
+      ],
+      "start_s": 34.85,
+      "duration_s": 4.47
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s6-walkin",
+      "id": "s6-a",
+      "scene_id": "s6",
+      "framing": "wide",
+      "view": "front-door",
+      "cast": [
+        "resident",
+        "teacher"
+      ],
+      "start_s": 39.32,
+      "duration_s": 3.72
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s6-walkin",
+      "id": "s6-b",
+      "scene_id": "s6",
+      "framing": "close",
+      "view": "haniya-pedestal",
+      "at_phrase": "asks how many people",
+      "cast": [
+        "haniya",
+        "teacher"
+      ],
+      "start_s": 43.04,
+      "duration_s": 2.27
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s6-walkin",
+      "id": "s6-c",
+      "scene_id": "s6",
+      "framing": "medium",
+      "view": "arrow-floor",
+      "at_phrase": "which table to go to",
+      "cast": [
+        "teacher"
+      ],
+      "start_s": 45.31,
+      "duration_s": 1.73
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s7-scan",
+      "id": "s7-a",
+      "scene_id": "s7",
+      "framing": "close",
+      "view": "phone-scan",
+      "cast": [
+        "coder"
+      ],
+      "start_s": 47.04,
+      "duration_s": 5.36
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s7-scan",
+      "id": "s7-b",
+      "scene_id": "s7",
+      "framing": "detail",
+      "view": "language-fan",
+      "at_phrase": "English, Spanish",
+      "cast": [
+        "haniya"
+      ],
+      "start_s": 52.4,
+      "duration_s": 6.14
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s8-pay",
+      "id": "s8-a",
+      "scene_id": "s8",
+      "framing": "close",
+      "view": "pay-shoulder",
+      "cast": [
+        "coder"
+      ],
+      "start_s": 58.54,
+      "duration_s": 2.46
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s8-pay",
+      "id": "s8-b",
+      "scene_id": "s8",
+      "framing": "detail",
+      "view": "printer",
+      "at_phrase": "Nothing is cooked",
+      "start_s": 61.0,
+      "duration_s": 2.68
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s9-rail",
+      "id": "s9-a",
+      "scene_id": "s9",
+      "framing": "medium",
+      "view": "wok-line",
+      "cast": [
+        "hand"
+      ],
+      "start_s": 63.68,
+      "duration_s": 4.52
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s9-rail",
+      "id": "s9-b",
+      "scene_id": "s9",
+      "framing": "close",
+      "view": "chef-close",
+      "at_phrase": "saves them time",
+      "cast": [
+        "hand"
+      ],
+      "start_s": 68.2,
+      "duration_s": 3.5
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s10-slide",
+      "id": "s10-a",
+      "scene_id": "s10",
+      "framing": "wide",
+      "view": "pass-slide",
+      "cast": [
+        "hand",
+        "owner"
+      ],
+      "start_s": 71.7,
+      "duration_s": 5.07
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s10-slide",
+      "id": "s10-b",
+      "scene_id": "s10",
+      "framing": "close",
+      "view": "jar-close",
+      "at_phrase": "one hundred percent",
+      "cast": [
+        "hand"
+      ],
+      "start_s": 76.77,
+      "duration_s": 1.89
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s11-ring",
+      "id": "s11-a",
+      "scene_id": "s11",
+      "framing": "wide",
+      "view": "night-room",
+      "cast": [
+        "owner"
+      ],
+      "start_s": 78.66,
+      "duration_s": 4.89
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s11-ring",
+      "id": "s11-c",
+      "scene_id": "s11",
+      "framing": "close",
+      "view": "stand-phone",
+      "at_phrase": "find nobody there",
+      "start_s": 83.55,
+      "duration_s": 1.63
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s11-ring",
+      "id": "s11-b",
+      "scene_id": "s11",
+      "framing": "wide",
+      "view": "night-glow",
+      "at_phrase": "Now Haniya books",
+      "cast": [
+        "haniya"
+      ],
+      "start_s": 85.18,
+      "duration_s": 3.2
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s12-bills",
+      "id": "s12-a",
+      "scene_id": "s12",
+      "framing": "medium",
+      "view": "cost-stack",
+      "cast": [
+        "haniya",
+        "owner"
+      ],
+      "start_s": 88.38,
+      "duration_s": 3.56
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s12-bills",
+      "id": "s12-b",
+      "scene_id": "s12",
+      "framing": "detail",
+      "view": "bill-slide",
+      "at_phrase": "roughly ten dollars",
+      "cast": [
+        "haniya"
+      ],
+      "start_s": 91.94,
+      "duration_s": 2.16
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s12-bills",
+      "id": "s12-c",
+      "scene_id": "s12",
+      "framing": "wide",
+      "view": "cost-stack",
+      "at_phrase": "Zoeb claims",
+      "cast": [
+        "owner",
+        "haniya"
+      ],
+      "start_s": 94.1,
+      "duration_s": 5.26
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s13-mom",
+      "id": "s13-a",
+      "scene_id": "s13",
+      "framing": "medium",
+      "view": "mom-table",
+      "cast": [
+        "resident",
+        "coder"
+      ],
+      "start_s": 99.36,
+      "duration_s": 5.8
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s13-mom",
+      "id": "s13-b",
+      "scene_id": "s13",
+      "framing": "split",
+      "view": "lunch-split",
+      "at_phrase": "A Houston professor",
+      "cast": [
+        "haniya"
+      ],
+      "start_s": 105.16,
+      "duration_s": 5.35
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s13-mom",
+      "id": "s13-c",
+      "scene_id": "s13",
+      "framing": "close",
+      "view": "prompt-card",
+      "at_phrase": "only as good as",
+      "cast": [
+        "haniya"
+      ],
+      "start_s": 110.51,
+      "duration_s": 1.93
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s14-door",
+      "id": "s14-a",
+      "scene_id": "s14",
+      "framing": "wide",
+      "view": "door-inside",
+      "cast": [
+        "owner",
+        "trucker"
+      ],
+      "start_s": 112.44,
+      "duration_s": 4.21
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s14-door",
+      "id": "s14-c",
+      "scene_id": "s14",
+      "framing": "detail",
+      "view": "hand-insert",
+      "at_phrase": "a person at the door",
+      "cast": [
+        "trucker",
+        "owner",
+        "haniya"
+      ],
+      "start_s": 116.65,
+      "duration_s": 1.77
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s14-door",
+      "id": "s14-b",
+      "scene_id": "s14",
+      "framing": "medium",
+      "view": "jar-close",
+      "at_phrase": "In Spring",
+      "cast": [
+        "hand"
+      ],
+      "start_s": 118.42,
+      "duration_s": 4.26
+    }
+  ],
+  "runtime_s": 122.68,
+  "captions": [
+    {
+      "id": "c1",
+      "start": 0.92,
+      "end": 3.32,
+      "text": "The only server at Wok and Karahi,"
+    },
+    {
+      "id": "c2",
+      "start": 3.62,
+      "end": 5.56,
+      "text": "a family restaurant in Spring,"
+    },
+    {
+      "id": "c3",
+      "start": 5.64,
+      "end": 6.98,
+      "text": "walked off the job."
+    },
+    {
+      "id": "c4",
+      "start": 7.46,
+      "end": 10.98,
+      "text": "It serves Chinese, Indian and Pakistani food."
+    },
+    {
+      "id": "c5",
+      "start": 11.48,
+      "end": 13.59,
+      "text": "The owner, Abbas Zoeb,"
+    },
+    {
+      "id": "c6",
+      "start": 13.82,
+      "end": 16.16,
+      "text": "used to be a software engineer at Google."
+    },
+    {
+      "id": "c7",
+      "start": 17.08,
+      "end": 19.74,
+      "text": "Zoeb says it started out of desperation."
+    },
+    {
+      "id": "c8",
+      "start": 20.28,
+      "end": 21.65,
+      "text": "They couldn't keep begging"
+    },
+    {
+      "id": "c9",
+      "start": 21.69,
+      "end": 23.46,
+      "text": "one person to show up."
+    },
+    {
+      "id": "c10",
+      "start": 24.18,
+      "end": 26.44,
+      "text": "So instead of posting a job listing,"
+    },
+    {
+      "id": "c11",
+      "start": 26.48,
+      "end": 28.52,
+      "text": "he built the new host himself."
+    },
+    {
+      "id": "c12",
+      "start": 29.1,
+      "end": 31.06,
+      "text": "It goes by the name Haniya."
+    },
+    {
+      "id": "c13",
+      "start": 31.92,
+      "end": 34.81,
+      "text": "Within twenty four hours, a virtual host,"
+    },
+    {
+      "id": "c14",
+      "start": 34.85,
+      "end": 36.94,
+      "text": "QR codes and a pre-pay system"
+    },
+    {
+      "id": "c15",
+      "start": 36.98,
+      "end": 38.64,
+      "text": "were running the front of the house."
+    },
+    {
+      "id": "c16",
+      "start": 39.5,
+      "end": 41.84,
+      "text": "Walk in and there's no host desk."
+    },
+    {
+      "id": "c17",
+      "start": 42.2,
+      "end": 44.4,
+      "text": "The tablet asks how many people,"
+    },
+    {
+      "id": "c18",
+      "start": 44.46,
+      "end": 46.6,
+      "text": "then tells you which table to go to."
+    },
+    {
+      "id": "c19",
+      "start": 47.22,
+      "end": 48.16,
+      "text": "At the table,"
+    },
+    {
+      "id": "c20",
+      "start": 48.2,
+      "end": 49.715,
+      "text": "you scan a code and"
+    },
+    {
+      "id": "c21",
+      "start": 49.755,
+      "end": 51.74,
+      "text": "Haniya asks which language you want."
+    },
+    {
+      "id": "c22",
+      "start": 52.4,
+      "end": 55.32,
+      "text": "English, Spanish, Urdu, Hindi,"
+    },
+    {
+      "id": "c23",
+      "start": 55.51,
+      "end": 57.94,
+      "text": "Gujarati, Punjabi or Arabic."
+    },
+    {
+      "id": "c24",
+      "start": 58.72,
+      "end": 60.52,
+      "text": "You pay from your own phone."
+    },
+    {
+      "id": "c25",
+      "start": 61.0,
+      "end": 63.18,
+      "text": "Nothing is cooked until it's paid for."
+    },
+    {
+      "id": "c26",
+      "start": 63.86,
+      "end": 66.04,
+      "text": "So the kitchen gets a clean ticket."
+    },
+    {
+      "id": "c27",
+      "start": 66.74,
+      "end": 69.22,
+      "text": "The head chef says it saves them time,"
+    },
+    {
+      "id": "c28",
+      "start": 69.3,
+      "end": 70.92,
+      "text": "and the dish comes out fresh."
+    },
+    {
+      "id": "c29",
+      "start": 71.88,
+      "end": 73.94,
+      "text": "Then the tips changed hands."
+    },
+    {
+      "id": "c30",
+      "start": 74.34,
+      "end": 76.01,
+      "text": "The chef and the kitchen staff"
+    },
+    {
+      "id": "c31",
+      "start": 76.05,
+      "end": 78.2,
+      "text": "now get one hundred percent of them."
+    },
+    {
+      "id": "c32",
+      "start": 78.84,
+      "end": 81.22,
+      "text": "After closing, the phone still rings."
+    },
+    {
+      "id": "c33",
+      "start": 81.82,
+      "end": 83.33,
+      "text": "Late catering callers used"
+    },
+    {
+      "id": "c34",
+      "start": 83.37,
+      "end": 84.34,
+      "text": "to find nobody there."
+    },
+    {
+      "id": "c35",
+      "start": 85.18,
+      "end": 87.98,
+      "text": "Now Haniya books the order for the next day."
+    },
+    {
+      "id": "c36",
+      "start": 88.56,
+      "end": 90.28,
+      "text": "The software costs about"
+    },
+    {
+      "id": "c37",
+      "start": 90.34,
+      "end": 91.64,
+      "text": "three hundred dollars a month,"
+    },
+    {
+      "id": "c38",
+      "start": 91.94,
+      "end": 93.68,
+      "text": "roughly ten dollars a day."
+    },
+    {
+      "id": "c39",
+      "start": 94.1,
+      "end": 96.56,
+      "text": "Zoeb claims it saves or wins back"
+    },
+    {
+      "id": "c40",
+      "start": 96.93,
+      "end": 98.76,
+      "text": "nine thousand six hundred fifty a month."
+    },
+    {
+      "id": "c41",
+      "start": 99.54,
+      "end": 100.96,
+      "text": "Not everyone is sold."
+    },
+    {
+      "id": "c42",
+      "start": 101.4,
+      "end": 103.24,
+      "text": "One customer says the QR code"
+    },
+    {
+      "id": "c43",
+      "start": 103.28,
+      "end": 104.72,
+      "text": "isn't for people like her mom."
+    },
+    {
+      "id": "c44",
+      "start": 105.16,
+      "end": 106.71,
+      "text": "A Houston professor says it"
+    },
+    {
+      "id": "c45",
+      "start": 106.75,
+      "end": 108.12,
+      "text": "suits a quick lunch spot,"
+    },
+    {
+      "id": "c46",
+      "start": 108.28,
+      "end": 109.51,
+      "text": "but for fine dining,"
+    },
+    {
+      "id": "c47",
+      "start": 109.55,
+      "end": 111.84,
+      "text": "the AI is only as good as the prompts."
+    },
+    {
+      "id": "c48",
+      "start": 112.62,
+      "end": 114.92,
+      "text": "So the open question isn't the tablet."
+    },
+    {
+      "id": "c49",
+      "start": 115.29,
+      "end": 117.78,
+      "text": "It's whether diners want a person at the door."
+    },
+    {
+      "id": "c50",
+      "start": 118.42,
+      "end": 119.36,
+      "text": "In Spring,"
+    },
+    {
+      "id": "c51",
+      "start": 119.4,
+      "end": 121.78,
+      "text": "the tips already go to the people who cook."
+    }
+  ],
+  "credits_s": 5.0,
+  "look": "v2",
+  "words": [
+    {
+      "word": "The",
+      "start": 0.92,
+      "end": 1.3
+    },
+    {
+      "word": "only",
+      "start": 1.3,
+      "end": 1.77
+    },
+    {
+      "word": "server",
+      "start": 1.77,
+      "end": 2.2
+    },
+    {
+      "word": "at",
+      "start": 2.2,
+      "end": 2.64
+    },
+    {
+      "word": "Wok",
+      "start": 2.64,
+      "end": 2.94
+    },
+    {
+      "word": "and",
+      "start": 2.94,
+      "end": 2.98
+    },
+    {
+      "word": "Karahi,",
+      "start": 2.98,
+      "end": 3.32
+    },
+    {
+      "word": "a",
+      "start": 3.62,
+      "end": 4.1
+    },
+    {
+      "word": "family",
+      "start": 4.1,
+      "end": 4.46
+    },
+    {
+      "word": "restaurant",
+      "start": 4.46,
+      "end": 4.77
+    },
+    {
+      "word": "in",
+      "start": 4.77,
+      "end": 5.06
+    },
+    {
+      "word": "Spring,",
+      "start": 5.06,
+      "end": 5.56
+    },
+    {
+      "word": "walked",
+      "start": 5.64,
+      "end": 6.07
+    },
+    {
+      "word": "off",
+      "start": 6.07,
+      "end": 6.26
+    },
+    {
+      "word": "the",
+      "start": 6.26,
+      "end": 6.5
+    },
+    {
+      "word": "job.",
+      "start": 6.5,
+      "end": 6.98
+    },
+    {
+      "word": "It",
+      "start": 7.46,
+      "end": 7.95
+    },
+    {
+      "word": "serves",
+      "start": 7.95,
+      "end": 8.43
+    },
+    {
+      "word": "Chinese,",
+      "start": 8.43,
+      "end": 9.05
+    },
+    {
+      "word": "Indian",
+      "start": 9.05,
+      "end": 9.59
+    },
+    {
+      "word": "and",
+      "start": 9.59,
+      "end": 9.99
+    },
+    {
+      "word": "Pakistani",
+      "start": 9.99,
+      "end": 10.41
+    },
+    {
+      "word": "food.",
+      "start": 10.41,
+      "end": 10.98
+    },
+    {
+      "word": "The",
+      "start": 11.48,
+      "end": 11.96
+    },
+    {
+      "word": "owner,",
+      "start": 11.96,
+      "end": 12.44
+    },
+    {
+      "word": "Abbas",
+      "start": 12.54,
+      "end": 13.065
+    },
+    {
+      "word": "Zoeb,",
+      "start": 13.065,
+      "end": 13.59
+    },
+    {
+      "word": "used",
+      "start": 13.82,
+      "end": 14.22
+    },
+    {
+      "word": "to",
+      "start": 14.22,
+      "end": 14.36
+    },
+    {
+      "word": "be",
+      "start": 14.36,
+      "end": 14.51
+    },
+    {
+      "word": "a",
+      "start": 14.51,
+      "end": 14.78
+    },
+    {
+      "word": "software",
+      "start": 14.78,
+      "end": 15.12
+    },
+    {
+      "word": "engineer",
+      "start": 15.12,
+      "end": 15.42
+    },
+    {
+      "word": "at",
+      "start": 15.42,
+      "end": 15.7
+    },
+    {
+      "word": "Google.",
+      "start": 15.7,
+      "end": 16.16
+    },
+    {
+      "word": "Zoeb",
+      "start": 17.08,
+      "end": 17.57
+    },
+    {
+      "word": "says",
+      "start": 17.57,
+      "end": 17.86
+    },
+    {
+      "word": "it",
+      "start": 17.86,
+      "end": 18.17
+    },
+    {
+      "word": "started",
+      "start": 18.17,
+      "end": 18.51
+    },
+    {
+      "word": "out",
+      "start": 18.51,
+      "end": 18.75
+    },
+    {
+      "word": "of",
+      "start": 18.75,
+      "end": 19.13
+    },
+    {
+      "word": "desperation.",
+      "start": 19.13,
+      "end": 19.74
+    },
+    {
+      "word": "They",
+      "start": 20.28,
+      "end": 20.71
+    },
+    {
+      "word": "couldn't",
+      "start": 20.71,
+      "end": 20.96
+    },
+    {
+      "word": "keep",
+      "start": 20.96,
+      "end": 21.29
+    },
+    {
+      "word": "begging",
+      "start": 21.29,
+      "end": 21.69
+    },
+    {
+      "word": "one",
+      "start": 21.69,
+      "end": 22.12
+    },
+    {
+      "word": "person",
+      "start": 22.12,
+      "end": 22.46
+    },
+    {
+      "word": "to",
+      "start": 22.46,
+      "end": 22.67
+    },
+    {
+      "word": "show",
+      "start": 22.67,
+      "end": 22.95
+    },
+    {
+      "word": "up.",
+      "start": 22.95,
+      "end": 23.46
+    },
+    {
+      "word": "So",
+      "start": 24.18,
+      "end": 24.69
+    },
+    {
+      "word": "instead",
+      "start": 24.69,
+      "end": 24.96
+    },
+    {
+      "word": "of",
+      "start": 24.96,
+      "end": 25.19
+    },
+    {
+      "word": "posting",
+      "start": 25.19,
+      "end": 25.43
+    },
+    {
+      "word": "a",
+      "start": 25.43,
+      "end": 25.64
+    },
+    {
+      "word": "job",
+      "start": 25.64,
+      "end": 25.94
+    },
+    {
+      "word": "listing,",
+      "start": 25.94,
+      "end": 26.44
+    },
+    {
+      "word": "he",
+      "start": 26.48,
+      "end": 26.9
+    },
+    {
+      "word": "built",
+      "start": 26.9,
+      "end": 27.11
+    },
+    {
+      "word": "the",
+      "start": 27.11,
+      "end": 27.34
+    },
+    {
+      "word": "new",
+      "start": 27.34,
+      "end": 27.62
+    },
+    {
+      "word": "host",
+      "start": 27.62,
+      "end": 27.99
+    },
+    {
+      "word": "himself.",
+      "start": 27.99,
+      "end": 28.52
+    },
+    {
+      "word": "It",
+      "start": 29.1,
+      "end": 29.53
+    },
+    {
+      "word": "goes",
+      "start": 29.53,
+      "end": 29.77
+    },
+    {
+      "word": "by",
+      "start": 29.77,
+      "end": 29.93
+    },
+    {
+      "word": "the",
+      "start": 29.93,
+      "end": 30.08
+    },
+    {
+      "word": "name",
+      "start": 30.08,
+      "end": 30.47
+    },
+    {
+      "word": "Haniya.",
+      "start": 30.47,
+      "end": 31.06
+    },
+    {
+      "word": "Within",
+      "start": 31.92,
+      "end": 32.54
+    },
+    {
+      "word": "twenty",
+      "start": 32.54,
+      "end": 32.86
+    },
+    {
+      "word": "four",
+      "start": 32.86,
+      "end": 33.05
+    },
+    {
+      "word": "hours,",
+      "start": 33.05,
+      "end": 33.48
+    },
+    {
+      "word": "a",
+      "start": 33.48,
+      "end": 33.93
+    },
+    {
+      "word": "virtual",
+      "start": 33.93,
+      "end": 34.33
+    },
+    {
+      "word": "host,",
+      "start": 34.33,
+      "end": 34.85
+    },
+    {
+      "word": "QR",
+      "start": 34.85,
+      "end": 35.33
+    },
+    {
+      "word": "codes",
+      "start": 35.33,
+      "end": 35.69
+    },
+    {
+      "word": "and",
+      "start": 35.69,
+      "end": 35.97
+    },
+    {
+      "word": "a",
+      "start": 35.97,
+      "end": 36.23
+    },
+    {
+      "word": "pre-pay",
+      "start": 36.23,
+      "end": 36.62
+    },
+    {
+      "word": "system",
+      "start": 36.62,
+      "end": 36.98
+    },
+    {
+      "word": "were",
+      "start": 36.98,
+      "end": 37.28
+    },
+    {
+      "word": "running",
+      "start": 37.28,
+      "end": 37.56
+    },
+    {
+      "word": "the",
+      "start": 37.56,
+      "end": 37.75
+    },
+    {
+      "word": "front",
+      "start": 37.75,
+      "end": 37.9
+    },
+    {
+      "word": "of",
+      "start": 37.9,
+      "end": 38.01
+    },
+    {
+      "word": "the",
+      "start": 38.01,
+      "end": 38.18
+    },
+    {
+      "word": "house.",
+      "start": 38.18,
+      "end": 38.64
+    },
+    {
+      "word": "Walk",
+      "start": 39.5,
+      "end": 39.96
+    },
+    {
+      "word": "in",
+      "start": 39.96,
+      "end": 40.28
+    },
+    {
+      "word": "and",
+      "start": 40.28,
+      "end": 40.535
+    },
+    {
+      "word": "there's",
+      "start": 40.535,
+      "end": 40.745
+    },
+    {
+      "word": "no",
+      "start": 40.745,
+      "end": 41.03
+    },
+    {
+      "word": "host",
+      "start": 41.03,
+      "end": 41.35
+    },
+    {
+      "word": "desk.",
+      "start": 41.35,
+      "end": 41.84
+    },
+    {
+      "word": "The",
+      "start": 42.2,
+      "end": 42.69
+    },
+    {
+      "word": "tablet",
+      "start": 42.69,
+      "end": 43.04
+    },
+    {
+      "word": "asks",
+      "start": 43.04,
+      "end": 43.37
+    },
+    {
+      "word": "how",
+      "start": 43.37,
+      "end": 43.62
+    },
+    {
+      "word": "many",
+      "start": 43.62,
+      "end": 43.9
+    },
+    {
+      "word": "people,",
+      "start": 43.9,
+      "end": 44.4
+    },
+    {
+      "word": "then",
+      "start": 44.46,
+      "end": 44.9
+    },
+    {
+      "word": "tells",
+      "start": 44.9,
+      "end": 45.12
+    },
+    {
+      "word": "you",
+      "start": 45.12,
+      "end": 45.31
+    },
+    {
+      "word": "which",
+      "start": 45.31,
+      "end": 45.53
+    },
+    {
+      "word": "table",
+      "start": 45.53,
+      "end": 45.76
+    },
+    {
+      "word": "to",
+      "start": 45.76,
+      "end": 45.93
+    },
+    {
+      "word": "go",
+      "start": 45.93,
+      "end": 46.14
+    },
+    {
+      "word": "to.",
+      "start": 46.14,
+      "end": 46.6
+    },
+    {
+      "word": "At",
+      "start": 47.22,
+      "end": 47.61
+    },
+    {
+      "word": "the",
+      "start": 47.61,
+      "end": 47.83
+    },
+    {
+      "word": "table,",
+      "start": 47.83,
+      "end": 48.2
+    },
+    {
+      "word": "you",
+      "start": 48.2,
+      "end": 48.55
+    },
+    {
+      "word": "scan",
+      "start": 48.55,
+      "end": 48.76
+    },
+    {
+      "word": "a",
+      "start": 48.76,
+      "end": 49.0
+    },
+    {
+      "word": "code",
+      "start": 49.0,
+      "end": 49.39
+    },
+    {
+      "word": "and",
+      "start": 49.39,
+      "end": 49.755
+    },
+    {
+      "word": "Haniya",
+      "start": 49.755,
+      "end": 50.085
+    },
+    {
+      "word": "asks",
+      "start": 50.085,
+      "end": 50.43
+    },
+    {
+      "word": "which",
+      "start": 50.43,
+      "end": 50.74
+    },
+    {
+      "word": "language",
+      "start": 50.74,
+      "end": 51.03
+    },
+    {
+      "word": "you",
+      "start": 51.03,
+      "end": 51.29
+    },
+    {
+      "word": "want.",
+      "start": 51.29,
+      "end": 51.74
+    },
+    {
+      "word": "English,",
+      "start": 52.4,
+      "end": 53.04
+    },
+    {
+      "word": "Spanish,",
+      "start": 53.18,
+      "end": 53.82
+    },
+    {
+      "word": "Urdu,",
+      "start": 53.91,
+      "end": 54.55
+    },
+    {
+      "word": "Hindi,",
+      "start": 54.68,
+      "end": 55.32
+    },
+    {
+      "word": "Gujarati,",
+      "start": 55.51,
+      "end": 56.15
+    },
+    {
+      "word": "Punjabi",
+      "start": 56.36,
+      "end": 56.99
+    },
+    {
+      "word": "or",
+      "start": 56.99,
+      "end": 57.46
+    },
+    {
+      "word": "Arabic.",
+      "start": 57.46,
+      "end": 57.94
+    },
+    {
+      "word": "You",
+      "start": 58.72,
+      "end": 59.14
+    },
+    {
+      "word": "pay",
+      "start": 59.14,
+      "end": 59.33
+    },
+    {
+      "word": "from",
+      "start": 59.33,
+      "end": 59.49
+    },
+    {
+      "word": "your",
+      "start": 59.49,
+      "end": 59.67
+    },
+    {
+      "word": "own",
+      "start": 59.67,
+      "end": 59.99
+    },
+    {
+      "word": "phone.",
+      "start": 59.99,
+      "end": 60.52
+    },
+    {
+      "word": "Nothing",
+      "start": 61.0,
+      "end": 61.44
+    },
+    {
+      "word": "is",
+      "start": 61.44,
+      "end": 61.67
+    },
+    {
+      "word": "cooked",
+      "start": 61.67,
+      "end": 61.96
+    },
+    {
+      "word": "until",
+      "start": 61.96,
+      "end": 62.225
+    },
+    {
+      "word": "it's",
+      "start": 62.225,
+      "end": 62.415
+    },
+    {
+      "word": "paid",
+      "start": 62.415,
+      "end": 62.69
+    },
+    {
+      "word": "for.",
+      "start": 62.69,
+      "end": 63.18
+    },
+    {
+      "word": "So",
+      "start": 63.86,
+      "end": 64.24
+    },
+    {
+      "word": "the",
+      "start": 64.24,
+      "end": 64.46
+    },
+    {
+      "word": "kitchen",
+      "start": 64.46,
+      "end": 64.78
+    },
+    {
+      "word": "gets",
+      "start": 64.78,
+      "end": 65.02
+    },
+    {
+      "word": "a",
+      "start": 65.02,
+      "end": 65.25
+    },
+    {
+      "word": "clean",
+      "start": 65.25,
+      "end": 65.56
+    },
+    {
+      "word": "ticket.",
+      "start": 65.56,
+      "end": 66.04
+    },
+    {
+      "word": "The",
+      "start": 66.74,
+      "end": 67.15
+    },
+    {
+      "word": "head",
+      "start": 67.15,
+      "end": 67.33
+    },
+    {
+      "word": "chef",
+      "start": 67.33,
+      "end": 67.58
+    },
+    {
+      "word": "says",
+      "start": 67.58,
+      "end": 67.91
+    },
+    {
+      "word": "it",
+      "start": 67.91,
+      "end": 68.2
+    },
+    {
+      "word": "saves",
+      "start": 68.2,
+      "end": 68.42
+    },
+    {
+      "word": "them",
+      "start": 68.42,
+      "end": 68.71
+    },
+    {
+      "word": "time,",
+      "start": 68.71,
+      "end": 69.22
+    },
+    {
+      "word": "and",
+      "start": 69.3,
+      "end": 69.67
+    },
+    {
+      "word": "the",
+      "start": 69.67,
+      "end": 69.8
+    },
+    {
+      "word": "dish",
+      "start": 69.8,
+      "end": 69.99
+    },
+    {
+      "word": "comes",
+      "start": 69.99,
+      "end": 70.18
+    },
+    {
+      "word": "out",
+      "start": 70.18,
+      "end": 70.43
+    },
+    {
+      "word": "fresh.",
+      "start": 70.43,
+      "end": 70.92
+    },
+    {
+      "word": "Then",
+      "start": 71.88,
+      "end": 72.42
+    },
+    {
+      "word": "the",
+      "start": 72.42,
+      "end": 72.76
+    },
+    {
+      "word": "tips",
+      "start": 72.76,
+      "end": 73.03
+    },
+    {
+      "word": "changed",
+      "start": 73.03,
+      "end": 73.4
+    },
+    {
+      "word": "hands.",
+      "start": 73.4,
+      "end": 73.94
+    },
+    {
+      "word": "The",
+      "start": 74.34,
+      "end": 74.77
+    },
+    {
+      "word": "chef",
+      "start": 74.77,
+      "end": 75.01
+    },
+    {
+      "word": "and",
+      "start": 75.01,
+      "end": 75.2
+    },
+    {
+      "word": "the",
+      "start": 75.2,
+      "end": 75.38
+    },
+    {
+      "word": "kitchen",
+      "start": 75.38,
+      "end": 75.67
+    },
+    {
+      "word": "staff",
+      "start": 75.67,
+      "end": 76.05
+    },
+    {
+      "word": "now",
+      "start": 76.05,
+      "end": 76.36
+    },
+    {
+      "word": "get",
+      "start": 76.36,
+      "end": 76.77
+    },
+    {
+      "word": "one",
+      "start": 76.77,
+      "end": 77.1
+    },
+    {
+      "word": "hundred",
+      "start": 77.1,
+      "end": 77.14
+    },
+    {
+      "word": "percent",
+      "start": 77.14,
+      "end": 77.41
+    },
+    {
+      "word": "of",
+      "start": 77.41,
+      "end": 77.77
+    },
+    {
+      "word": "them.",
+      "start": 77.77,
+      "end": 78.2
+    },
+    {
+      "word": "After",
+      "start": 78.84,
+      "end": 79.36
+    },
+    {
+      "word": "closing,",
+      "start": 79.36,
+      "end": 79.83
+    },
+    {
+      "word": "the",
+      "start": 79.83,
+      "end": 80.21
+    },
+    {
+      "word": "phone",
+      "start": 80.21,
+      "end": 80.45
+    },
+    {
+      "word": "still",
+      "start": 80.45,
+      "end": 80.74
+    },
+    {
+      "word": "rings.",
+      "start": 80.74,
+      "end": 81.22
+    },
+    {
+      "word": "Late",
+      "start": 81.82,
+      "end": 82.33
+    },
+    {
+      "word": "catering",
+      "start": 82.33,
+      "end": 82.725
+    },
+    {
+      "word": "callers",
+      "start": 82.725,
+      "end": 83.115
+    },
+    {
+      "word": "used",
+      "start": 83.115,
+      "end": 83.37
+    },
+    {
+      "word": "to",
+      "start": 83.37,
+      "end": 83.55
+    },
+    {
+      "word": "find",
+      "start": 83.55,
+      "end": 83.82
+    },
+    {
+      "word": "nobody",
+      "start": 83.82,
+      "end": 84.0
+    },
+    {
+      "word": "there.",
+      "start": 84.0,
+      "end": 84.34
+    },
+    {
+      "word": "Now",
+      "start": 85.18,
+      "end": 85.8
+    },
+    {
+      "word": "Haniya",
+      "start": 85.8,
+      "end": 86.25
+    },
+    {
+      "word": "books",
+      "start": 86.25,
+      "end": 86.51
+    },
+    {
+      "word": "the",
+      "start": 86.51,
+      "end": 86.71
+    },
+    {
+      "word": "order",
+      "start": 86.71,
+      "end": 86.91
+    },
+    {
+      "word": "for",
+      "start": 86.91,
+      "end": 87.07
+    },
+    {
+      "word": "the",
+      "start": 87.07,
+      "end": 87.23
+    },
+    {
+      "word": "next",
+      "start": 87.23,
+      "end": 87.5
+    },
+    {
+      "word": "day.",
+      "start": 87.5,
+      "end": 87.98
+    },
+    {
+      "word": "The",
+      "start": 88.56,
+      "end": 89.1
+    },
+    {
+      "word": "software",
+      "start": 89.1,
+      "end": 89.51
+    },
+    {
+      "word": "costs",
+      "start": 89.51,
+      "end": 89.83
+    },
+    {
+      "word": "about",
+      "start": 89.83,
+      "end": 90.28
+    },
+    {
+      "word": "three",
+      "start": 90.34,
+      "end": 90.68
+    },
+    {
+      "word": "hundred",
+      "start": 90.68,
+      "end": 90.72
+    },
+    {
+      "word": "dollars",
+      "start": 90.72,
+      "end": 90.91
+    },
+    {
+      "word": "a",
+      "start": 90.91,
+      "end": 91.2
+    },
+    {
+      "word": "month,",
+      "start": 91.2,
+      "end": 91.64
+    },
+    {
+      "word": "roughly",
+      "start": 91.94,
+      "end": 92.43
+    },
+    {
+      "word": "ten",
+      "start": 92.43,
+      "end": 92.62
+    },
+    {
+      "word": "dollars",
+      "start": 92.62,
+      "end": 92.79
+    },
+    {
+      "word": "a",
+      "start": 92.79,
+      "end": 93.15
+    },
+    {
+      "word": "day.",
+      "start": 93.15,
+      "end": 93.68
+    },
+    {
+      "word": "Zoeb",
+      "start": 94.1,
+      "end": 94.62
+    },
+    {
+      "word": "claims",
+      "start": 94.62,
+      "end": 94.94
+    },
+    {
+      "word": "it",
+      "start": 94.94,
+      "end": 95.26
+    },
+    {
+      "word": "saves",
+      "start": 95.26,
+      "end": 95.59
+    },
+    {
+      "word": "or",
+      "start": 95.59,
+      "end": 95.85
+    },
+    {
+      "word": "wins",
+      "start": 95.85,
+      "end": 96.11
+    },
+    {
+      "word": "back",
+      "start": 96.11,
+      "end": 96.56
+    },
+    {
+      "word": "nine",
+      "start": 96.93,
+      "end": 97.27
+    },
+    {
+      "word": "thousand",
+      "start": 97.27,
+      "end": 97.31
+    },
+    {
+      "word": "six",
+      "start": 97.31,
+      "end": 97.35
+    },
+    {
+      "word": "hundred",
+      "start": 97.35,
+      "end": 97.39
+    },
+    {
+      "word": "fifty",
+      "start": 97.39,
+      "end": 97.73
+    },
+    {
+      "word": "a",
+      "start": 97.9,
+      "end": 98.33
+    },
+    {
+      "word": "month.",
+      "start": 98.33,
+      "end": 98.76
+    },
+    {
+      "word": "Not",
+      "start": 99.54,
+      "end": 100.02
+    },
+    {
+      "word": "everyone",
+      "start": 100.02,
+      "end": 100.27
+    },
+    {
+      "word": "is",
+      "start": 100.27,
+      "end": 100.5
+    },
+    {
+      "word": "sold.",
+      "start": 100.5,
+      "end": 100.96
+    },
+    {
+      "word": "One",
+      "start": 101.4,
+      "end": 101.88
+    },
+    {
+      "word": "customer",
+      "start": 101.88,
+      "end": 102.19
+    },
+    {
+      "word": "says",
+      "start": 102.19,
+      "end": 102.43
+    },
+    {
+      "word": "the",
+      "start": 102.43,
+      "end": 102.67
+    },
+    {
+      "word": "QR",
+      "start": 102.67,
+      "end": 102.98
+    },
+    {
+      "word": "code",
+      "start": 102.98,
+      "end": 103.28
+    },
+    {
+      "word": "isn't",
+      "start": 103.28,
+      "end": 103.52
+    },
+    {
+      "word": "for",
+      "start": 103.52,
+      "end": 103.72
+    },
+    {
+      "word": "people",
+      "start": 103.72,
+      "end": 103.93
+    },
+    {
+      "word": "like",
+      "start": 103.93,
+      "end": 104.11
+    },
+    {
+      "word": "her",
+      "start": 104.11,
+      "end": 104.29
+    },
+    {
+      "word": "mom.",
+      "start": 104.29,
+      "end": 104.72
+    },
+    {
+      "word": "A",
+      "start": 105.16,
+      "end": 105.62
+    },
+    {
+      "word": "Houston",
+      "start": 105.62,
+      "end": 105.97
+    },
+    {
+      "word": "professor",
+      "start": 105.97,
+      "end": 106.34
+    },
+    {
+      "word": "says",
+      "start": 106.34,
+      "end": 106.57
+    },
+    {
+      "word": "it",
+      "start": 106.57,
+      "end": 106.75
+    },
+    {
+      "word": "suits",
+      "start": 106.75,
+      "end": 106.93
+    },
+    {
+      "word": "a",
+      "start": 106.93,
+      "end": 107.09
+    },
+    {
+      "word": "quick",
+      "start": 107.09,
+      "end": 107.32
+    },
+    {
+      "word": "lunch",
+      "start": 107.32,
+      "end": 107.63
+    },
+    {
+      "word": "spot,",
+      "start": 107.63,
+      "end": 108.12
+    },
+    {
+      "word": "but",
+      "start": 108.28,
+      "end": 108.68
+    },
+    {
+      "word": "for",
+      "start": 108.68,
+      "end": 108.88
+    },
+    {
+      "word": "fine",
+      "start": 108.88,
+      "end": 109.16
+    },
+    {
+      "word": "dining,",
+      "start": 109.16,
+      "end": 109.55
+    },
+    {
+      "word": "the",
+      "start": 109.55,
+      "end": 109.94
+    },
+    {
+      "word": "AI",
+      "start": 109.94,
+      "end": 110.23
+    },
+    {
+      "word": "is",
+      "start": 110.23,
+      "end": 110.51
+    },
+    {
+      "word": "only",
+      "start": 110.51,
+      "end": 110.77
+    },
+    {
+      "word": "as",
+      "start": 110.77,
+      "end": 110.93
+    },
+    {
+      "word": "good",
+      "start": 110.93,
+      "end": 111.05
+    },
+    {
+      "word": "as",
+      "start": 111.05,
+      "end": 111.19
+    },
+    {
+      "word": "the",
+      "start": 111.19,
+      "end": 111.39
+    },
+    {
+      "word": "prompts.",
+      "start": 111.39,
+      "end": 111.84
+    },
+    {
+      "word": "So",
+      "start": 112.62,
+      "end": 113.0
+    },
+    {
+      "word": "the",
+      "start": 113.0,
+      "end": 113.2
+    },
+    {
+      "word": "open",
+      "start": 113.2,
+      "end": 113.51
+    },
+    {
+      "word": "question",
+      "start": 113.51,
+      "end": 113.87
+    },
+    {
+      "word": "isn't",
+      "start": 113.87,
+      "end": 114.15
+    },
+    {
+      "word": "the",
+      "start": 114.15,
+      "end": 114.42
+    },
+    {
+      "word": "tablet.",
+      "start": 114.42,
+      "end": 114.92
+    },
+    {
+      "word": "It's",
+      "start": 115.29,
+      "end": 115.705
+    },
+    {
+      "word": "whether",
+      "start": 115.705,
+      "end": 115.96
+    },
+    {
+      "word": "diners",
+      "start": 115.96,
+      "end": 116.33
+    },
+    {
+      "word": "want",
+      "start": 116.33,
+      "end": 116.65
+    },
+    {
+      "word": "a",
+      "start": 116.65,
+      "end": 116.86
+    },
+    {
+      "word": "person",
+      "start": 116.86,
+      "end": 117.05
+    },
+    {
+      "word": "at",
+      "start": 117.05,
+      "end": 117.19
+    },
+    {
+      "word": "the",
+      "start": 117.19,
+      "end": 117.35
+    },
+    {
+      "word": "door.",
+      "start": 117.35,
+      "end": 117.78
+    },
+    {
+      "word": "In",
+      "start": 118.42,
+      "end": 118.91
+    },
+    {
+      "word": "Spring,",
+      "start": 118.91,
+      "end": 119.4
+    },
+    {
+      "word": "the",
+      "start": 119.4,
+      "end": 119.83
+    },
+    {
+      "word": "tips",
+      "start": 119.83,
+      "end": 120.22
+    },
+    {
+      "word": "already",
+      "start": 120.22,
+      "end": 120.62
+    },
+    {
+      "word": "go",
+      "start": 120.62,
+      "end": 120.81
+    },
+    {
+      "word": "to",
+      "start": 120.81,
+      "end": 120.91
+    },
+    {
+      "word": "the",
+      "start": 120.91,
+      "end": 121.05
+    },
+    {
+      "word": "people",
+      "start": 121.05,
+      "end": 121.25
+    },
+    {
+      "word": "who",
+      "start": 121.25,
+      "end": 121.45
+    },
+    {
+      "word": "cook.",
+      "start": 121.45,
+      "end": 121.78
+    }
+  ],
+  "beats": [
+    0.279,
+    0.766,
+    1.231,
+    1.695,
+    2.159,
+    2.624,
+    3.088,
+    3.553,
+    4.04,
+    4.505,
+    4.969,
+    5.433,
+    5.898,
+    6.362,
+    6.827,
+    7.314,
+    7.779,
+    8.243,
+    8.707,
+    9.172,
+    9.636,
+    10.124,
+    10.588,
+    11.076,
+    11.54,
+    12.005,
+    12.469,
+    12.934,
+    13.398,
+    13.862,
+    14.327,
+    14.814,
+    15.279,
+    15.743,
+    16.208,
+    16.672,
+    17.16,
+    17.624,
+    18.065,
+    18.553,
+    19.017,
+    19.505,
+    19.969,
+    20.434,
+    20.898,
+    21.362,
+    21.827,
+    22.314,
+    22.779,
+    23.243,
+    23.708,
+    24.172,
+    24.636,
+    25.101,
+    25.565,
+    26.053,
+    26.494,
+    26.982,
+    27.446,
+    27.887,
+    28.352,
+    28.816,
+    29.28,
+    29.768,
+    30.232,
+    30.697,
+    31.161,
+    31.626,
+    32.09,
+    32.554,
+    33.065,
+    33.506,
+    33.971,
+    34.435,
+    34.9,
+    35.364,
+    35.828,
+    36.293,
+    36.78,
+    37.245,
+    37.709,
+    38.174,
+    38.638,
+    39.102,
+    39.567,
+    40.031,
+    40.519,
+    40.983,
+    41.448,
+    41.912,
+    42.376,
+    42.841,
+    43.305,
+    43.77,
+    44.257,
+    44.722,
+    45.186,
+    45.65,
+    46.115,
+    46.579,
+    47.044,
+    47.531,
+    47.996,
+    48.46,
+    48.924,
+    49.389,
+    49.853,
+    50.318,
+    50.782,
+    51.27,
+    51.734,
+    52.198,
+    52.663,
+    53.127,
+    53.592,
+    54.056,
+    54.52,
+    55.008,
+    55.472,
+    55.937,
+    56.401,
+    56.866,
+    57.33,
+    57.794,
+    58.259,
+    58.746,
+    59.211,
+    59.675,
+    60.14,
+    60.604,
+    61.068,
+    61.533,
+    61.997,
+    62.485,
+    62.949,
+    63.414,
+    63.878,
+    64.342,
+    64.807,
+    65.271,
+    65.759,
+    66.223,
+    66.688,
+    67.152,
+    67.593,
+    68.081,
+    68.545,
+    69.01,
+    69.497,
+    69.962,
+    70.426,
+    70.891,
+    71.332,
+    71.819,
+    72.284,
+    72.748,
+    73.236,
+    73.677,
+    74.165,
+    74.629,
+    75.07,
+    75.558,
+    75.999,
+    76.463,
+    76.974,
+    77.415,
+    77.903,
+    78.344,
+    78.809,
+    79.273,
+    79.737,
+    80.225,
+    80.689,
+    81.154,
+    81.618,
+    82.083,
+    82.547,
+    83.011,
+    83.476,
+    83.963,
+    84.428,
+    84.892,
+    85.357,
+    85.821,
+    86.309,
+    86.773,
+    87.237,
+    87.702,
+    88.166,
+    88.631,
+    89.118,
+    89.583,
+    90.047,
+    90.511,
+    90.976,
+    91.44,
+    91.928,
+    92.392,
+    92.857,
+    93.344,
+    93.809,
+    94.273,
+    94.737,
+    95.202,
+    95.689,
+    96.154,
+    96.595,
+    97.083,
+    97.547,
+    98.011,
+    98.476,
+    98.963,
+    99.428,
+    99.892,
+    100.357,
+    100.798,
+    101.285,
+    101.75,
+    102.237,
+    102.702,
+    103.166,
+    103.631,
+    104.095,
+    104.536,
+    105.001,
+    105.465,
+    105.976,
+    106.44,
+    106.881,
+    107.369,
+    107.81,
+    108.275,
+    108.739,
+    109.25,
+    109.691,
+    110.155,
+    110.62,
+    111.084,
+    111.549,
+    112.013,
+    112.454,
+    112.965,
+    113.429,
+    113.894,
+    114.358,
+    114.823,
+    115.287,
+    115.751,
+    116.216,
+    116.703,
+    117.168,
+    117.632,
+    118.097,
+    118.561,
+    119.025,
+    119.49,
+    119.954,
+    120.442,
+    120.906,
+    121.371,
+    121.835,
+    122.3
+  ],
+  "timed_at": "2026-11-29T11:26:33+00:00",
+  "run_id": "2026-11-28"
+}
