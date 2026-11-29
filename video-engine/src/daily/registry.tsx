@@ -36,6 +36,7 @@ import {DroneDinnerFilm} from './episodes/2026-11-24/DroneDinnerFilm';
 import {SmokeWatchFilm} from './episodes/2026-11-25/SmokeWatchFilm';
 import {SteamAheadFilm} from './episodes/2026-11-26/SteamAheadFilm';
 import {ScanLineFilm} from './episodes/2026-11-27/ScanLineFilm';
+import {HostFilm} from './episodes/2026-11-28/HostFilm';
 import {LeakReviewFilm} from '../modern/episodes/2026-10-21/LeakReviewFilm';
 
 /**
@@ -109,4 +110,5 @@ export const dailyEpisodes: Record<string, React.FC<FilmRenderProps>> = {
   'smoke-watch-1125': SmokeWatchFilm,
   'steam-ahead-1126': SteamAheadFilm,
   'scan-line-1127': ScanLineFilm,
+  'ai-host-1128': HostFilm,
 };
