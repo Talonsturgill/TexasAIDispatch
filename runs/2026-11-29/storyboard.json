@@ -1,0 +1,3389 @@
+{
+  "date": "2026-11-29",
+  "title": "The line that listens",
+  "topic": "At the Brazos County 911 District's dispatch center in Bryan, an AI assistant from Prepared is being tested on the non-emergency line, answering routine calls in English and Spanish while a human dispatcher listens in and takes over when emergency words are flagged.",
+  "tone": "explainer",
+  "hook": "Which of these calls is the emergency?",
+  "beat": "weather-and-emergency",
+  "episode": "line-listens-1129",
+  "entities": [
+    "Brazos County 911 District",
+    "Prepared",
+    "Axon",
+    "Bryan",
+    "Brazos County"
+  ],
+  "treatment": {
+    "logline": "A Bryan dispatcher hands the routine calls to a bilingual AI on a trial, and the film opens up how one flagged word gets the call straight back to her.",
+    "cold_open": "An illustrative dispatcher in a headset reaches across her console as five line lamps blink, four amber and one red, post oaks gold through the window. Before second three the red lamp flares and her hand jumps to it.",
+    "turn": "It is still a trial. By December 10th, 2025 it had answered the public for about an hour, and permanence was only hoped for.",
+    "button": "Real emergencies still go to 911. The console from the open, the amber lamps quiet in the speaker, the red lamp under her hand.",
+    "grafts": "Explainer base (lamps, two towers, the sieve). Comedian's sad-eyed abandoned sedan and the Hello to Hola flip. Dramatist's hot-potato handoff of the flagged card. Enthusiast's fair upside on cost, attributed."
+  },
+  "hero": {
+    "name": "the call assistant, a round desk speaker with a face",
+    "why": "the software is a new voice in the room, and a speaker that wakes, sprouts cords to several callers, flips from Hello to Hola and slides a flagged call to the dispatcher like a hot potato is the one image no film has drawn"
+  },
+  "throughline": {
+    "object": "the dispatcher's row of five line lamps",
+    "states": [
+      {
+        "scene_id": "s1",
+        "state": "four amber lamps blinking around the one red lamp, all on her side"
+      },
+      {
+        "scene_id": "s6",
+        "state": "the four amber lamps slide into the speaker and the first red lamp is answered and goes dark, leaving her row empty"
+      },
+      {
+        "scene_id": "s11",
+        "state": "one amber lamp turns red and jumps back to her side"
+      },
+      {
+        "scene_id": "s14",
+        "state": "only the red lamp is left on her row, under her hand"
+      }
+    ]
+  },
+  "fingerprint": {
+    "pov": "the dispatcher's console at desk height, then the callers out in the post oak streets of Bryan",
+    "layout": "a dim blue dispatch room with a window onto gold grass and post oaks",
+    "hero_treatment": "a round speaker with a face that sprouts phone cords",
+    "palette": "night blue room, amber call lamps, one red emergency lamp, gold savannah"
+  },
+  "music": {
+    "track": "thinking_music"
+  },
+  "wall_views": [
+    "county-calls",
+    "quote-card",
+    "calendar"
+  ],
+  "credits": "TEXAS AI DOCKET\nSOURCES\nThe Battalion, December 10th, 2025\nWTAW, November 18th, 2025\nKXXV 25 News, December 2nd, 2025\nILLUSTRATION\nOriginal authored drawings\nPeople shown are illustrative\nMUSIC\n\"Thinking Music\" by Kevin MacLeod (incompetech.com) - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) - trimmed and synced to picture",
+  "scenes": [
+    {
+      "id": "s1",
+      "county": "Brazos",
+      "region": "post_oak",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "Calls blink at a dispatch console in Bryan. Most of them are not emergencies.",
+      "vo_claims": [
+        "c35",
+        "c3"
+      ],
+      "visual_events": [
+        {
+          "id": "s1-lamps",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "sensor_heartbeat",
+          "label": "Bryan, Texas",
+          "draw": {
+            "subject": "the dispatcher",
+            "action": "reaches across the console as four amber lamps and one red lamp blink",
+            "emotion": "strained, eyes darting"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s1-red",
+          "at_phrase": "Most of them",
+          "duration_s": 1.2,
+          "sound": "warning_bloom",
+          "label": "Most aren't emergencies",
+          "draw": {
+            "subject": "the one red lamp",
+            "action": "flares and swells among the amber lamps as amber call cards pile up around it"
+          },
+          "at_s": 4.4
+        }
+      ],
+      "start_s": 0.0,
+      "duration_s": 6.72,
+      "planes": []
+    },
+    {
+      "id": "s2",
+      "county": "Brazos",
+      "region": "post_oak",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "The Brazos County 911 District takes police, fire and EMS calls for Bryan and the county, all in one room.",
+      "vo_claims": [
+        "c35",
+        "c4"
+      ],
+      "visual_events": [
+        {
+          "id": "s2-room",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "server_hall",
+          "label": "Brazos County 911",
+          "draw": {
+            "subject": "the dispatch room",
+            "action": "lights up console by console as three dispatchers turn to their screens"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s2-funnel",
+          "at_phrase": "police, fire and EMS",
+          "duration_s": 1.6,
+          "sound": "record_join",
+          "label": "Police, fire and EMS",
+          "draw": {
+            "subject": "three call streams",
+            "action": "pour from a badge, a flame and a cross across the county map into one building"
+          },
+          "at_s": 2.67
+        },
+        {
+          "id": "s2-one",
+          "at_phrase": "all in one room",
+          "duration_s": 1.0,
+          "sound": "result_shelf_stop",
+          "label": "One room",
+          "draw": {
+            "subject": "the building in Bryan",
+            "action": "swells and lights every window as the three streams merge into it"
+          },
+          "at_s": 5.68
+        }
+      ],
+      "start_s": 6.72,
+      "duration_s": 7.12,
+      "planes": []
+    },
+    {
+      "id": "s3",
+      "county": "Brazos",
+      "region": "post_oak",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "In 2024 that room answered 49,917 emergency calls. It also took nearly 200,000 that weren't emergencies, about four times as many.",
+      "vo_claims": [
+        "c32",
+        "c3"
+      ],
+      "visual_events": [
+        {
+          "id": "s3-red",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "freight_count",
+          "label": "49,917 emergency calls",
+          "draw": {
+            "subject": "a red tower of call slips",
+            "action": "stacks up beside the dispatcher as the counter climbs to 49,917"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s3-year",
+          "at_phrase": "that room answered",
+          "duration_s": 1.2,
+          "sound": "review_stamp",
+          "label": "In 2024",
+          "draw": {
+            "subject": "a 2024 stamp",
+            "action": "slams onto the red tower as the counter lands on 49,917",
+            "emotion": "the dispatcher nods, lips pressed"
+          },
+          "at_s": 1.37
+        },
+        {
+          "id": "s3-also",
+          "at_phrase": "It also took",
+          "duration_s": 1.0,
+          "sound": "freight_door",
+          "draw": {
+            "subject": "the dispatcher",
+            "action": "swings round to the empty floor beside the red tower and points up"
+          },
+          "at_s": 5.88
+        },
+        {
+          "id": "s3-amber",
+          "at_phrase": "nearly 200,000",
+          "duration_s": 2.0,
+          "sound": "matrix_bus_rise",
+          "label": "Nearly 200,000 others",
+          "draw": {
+            "subject": "an amber tower",
+            "action": "shoots up four times taller and throws its shadow over the red one",
+            "emotion": "the dispatcher cranes her neck up at it, stunned"
+          },
+          "at_s": 6.75
+        },
+        {
+          "id": "s3-four",
+          "at_phrase": "about four times",
+          "duration_s": 1.0,
+          "sound": "result_shelf_stop",
+          "label": "About four to one",
+          "draw": {
+            "subject": "four amber blocks",
+            "action": "drop beside one red block at the top of the stacks"
+          },
+          "at_s": 9.48
+        },
+        {
+          "id": "s3-land",
+          "at_phrase": "emergency calls",
+          "duration_s": 0.8,
+          "sound": "pads_pop",
+          "draw": {
+            "subject": "the 49,917 counter",
+            "action": "thumps down onto the red stack",
+            "emotion": "the dispatcher nods"
+          },
+          "at_s": 4.68
+        }
+      ],
+      "start_s": 13.84,
+      "duration_s": 11.54,
+      "planes": []
+    },
+    {
+      "id": "s4",
+      "county": "Brazos",
+      "region": "post_oak",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "A dispatcher there put it simply. The more non-emergency calls they take, the less room they have for emergencies.",
+      "vo_claims": [
+        "c5"
+      ],
+      "visual_events": [
+        {
+          "id": "s4-chairs",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "screen_door",
+          "label": "Only so many people",
+          "draw": {
+            "subject": "the dispatcher",
+            "action": "rolls her chair down a row of empty seats as phones ring at every station",
+            "emotion": "frazzled"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s4-squeeze",
+          "at_phrase": "the less room",
+          "duration_s": 1.4,
+          "sound": "proof_gate_clamp",
+          "label": "Less room for 911",
+          "draw": {
+            "subject": "amber call cards",
+            "action": "pile onto her desk and squeeze the red 911 card toward the edge"
+          },
+          "at_s": 4.62
+        },
+        {
+          "id": "s4-more",
+          "at_phrase": "The more non-emergency",
+          "duration_s": 1.0,
+          "sound": "sensor_heartbeat",
+          "draw": {
+            "subject": "the dispatcher",
+            "action": "skids her chair to a stop and grabs for two ringing handsets",
+            "emotion": "frazzled"
+          },
+          "at_s": 2.22
+        }
+      ],
+      "start_s": 25.38,
+      "duration_s": 7.2,
+      "planes": []
+    },
+    {
+      "id": "s5",
+      "county": "Brazos",
+      "region": "post_oak",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "So on November 18th, 2025, the district began testing an AI assistant on its non-emergency line.",
+      "vo_claims": [
+        "c19",
+        "c20",
+        "c46"
+      ],
+      "visual_events": [
+        {
+          "id": "s5-date",
+          "at": 0.0,
+          "duration_s": 1.2,
+          "sound": "paper_photo_slide",
+          "label": "November 18th, 2025",
+          "draw": {
+            "subject": "a wall calendar",
+            "action": "flips its pages and lands on November 18th, 2025"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s5-wake",
+          "at_phrase": "an AI assistant",
+          "duration_s": 1.6,
+          "sound": "robot_servo",
+          "label": "A trial begins",
+          "draw": {
+            "subject": "the call assistant",
+            "action": "rises out of the console, opens its eyes and blinks at the dispatcher",
+            "emotion": "the dispatcher leans back, wary"
+          },
+          "at_s": 3.92
+        },
+        {
+          "id": "s5-mark",
+          "at_phrase": "the district began",
+          "duration_s": 1.0,
+          "sound": "pencil_scratch",
+          "draw": {
+            "subject": "a green marker",
+            "action": "circles the 18 on the calendar"
+          },
+          "at_s": 2.62
+        }
+      ],
+      "start_s": 32.58,
+      "duration_s": 6.76,
+      "planes": []
+    },
+    {
+      "id": "s6",
+      "county": "Brazos",
+      "region": "post_oak",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "It comes from Prepared, an Axon company. It can answer several callers at once, in English or in Spanish.",
+      "vo_claims": [
+        "c31",
+        "c6",
+        "c21"
+      ],
+      "visual_events": [
+        {
+          "id": "s6-slide",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "lora_packet",
+          "label": "Prepared, an Axon company",
+          "draw": {
+            "subject": "the four amber lamps",
+            "action": "slide off the dispatcher's row and pop into the speaker as her hand presses the red lamp and it goes dark",
+            "emotion": "the dispatcher exhales"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s6-cords",
+          "at_phrase": "several callers at once",
+          "duration_s": 1.6,
+          "sound": "candidate_branch",
+          "label": "Several calls at once",
+          "draw": {
+            "subject": "the call assistant",
+            "action": "sprouts four curly phone cords and holds a handset on each"
+          },
+          "at_s": 3.91
+        },
+        {
+          "id": "s6-hola",
+          "at_phrase": "in Spanish",
+          "duration_s": 1.2,
+          "sound": "offer_card",
+          "label": "English or Spanish",
+          "draw": {
+            "subject": "the speaker's speech bubble",
+            "action": "flips from Hello to Hola as its brows hop"
+          },
+          "at_s": 6.19
+        }
+      ],
+      "start_s": 39.34,
+      "duration_s": 7.46,
+      "planes": []
+    },
+    {
+      "id": "s7",
+      "county": "Brazos",
+      "region": "post_oak",
+      "interior": false,
+      "camera_strategy": "dollyThrough",
+      "vo": "A car left on a street. A noise complaint. A question about a city rule. The assistant asks for the same details a dispatcher would.",
+      "vo_claims": [
+        "c22",
+        "c38",
+        "c23"
+      ],
+      "visual_events": [
+        {
+          "id": "s7-sedan",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "diesel_idle",
+          "label": "Abandoned car",
+          "draw": {
+            "subject": "a dusty abandoned sedan",
+            "action": "sags on flat tyres under a post oak and droops its headlight eyes",
+            "emotion": "the neighbour on the phone frowns at it"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s7-noise",
+          "at_phrase": "A noise complaint",
+          "duration_s": 1.2,
+          "sound": "drumline_cadence",
+          "label": "Noise complaint",
+          "draw": {
+            "subject": "a boom box on the porch next door",
+            "action": "thumps and shakes as a neighbour presses a phone to one ear and covers the other"
+          },
+          "at_s": 1.86
+        },
+        {
+          "id": "s7-rule",
+          "at_phrase": "a city rule",
+          "duration_s": 1.0,
+          "sound": "document_parse",
+          "label": "City rules",
+          "draw": {
+            "subject": "a rule book",
+            "action": "flops open on a kitchen table as the caller holding the phone scratches her head",
+            "emotion": "puzzled"
+          },
+          "at_s": 4.25
+        },
+        {
+          "id": "s7-form",
+          "at_phrase": "the same details",
+          "duration_s": 1.4,
+          "sound": "pencil_scratch",
+          "label": "Same questions",
+          "draw": {
+            "subject": "a form on the speaker's screen",
+            "action": "fills its boxes one by one with a tick on each"
+          },
+          "at_s": 6.85
+        }
+      ],
+      "start_s": 46.8,
+      "duration_s": 9.44,
+      "planes": []
+    },
+    {
+      "id": "s8",
+      "county": "Brazos",
+      "region": "post_oak",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "When a caller rambles, it sits through the whole story and turns it into short notes. Some simple calls it finishes start to end without a person stepping in.",
+      "vo_claims": [
+        "c9",
+        "c12",
+        "c7"
+      ],
+      "visual_events": [
+        {
+          "id": "s8-scroll",
+          "at": 0.0,
+          "duration_s": 1.8,
+          "sound": "derivation_unfold",
+          "label": "A long story",
+          "draw": {
+            "subject": "a caller's speech scroll",
+            "action": "unrolls across the floor into the speaker"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s8-note",
+          "at_phrase": "short notes",
+          "duration_s": 1.2,
+          "sound": "review_stamp",
+          "label": "Short notes",
+          "draw": {
+            "subject": "a sticky note",
+            "action": "pops out of the speaker with three short lines and sticks to the dispatcher's screen",
+            "emotion": "the dispatcher raises her eyebrows, impressed"
+          },
+          "at_s": 3.98
+        },
+        {
+          "id": "s8-done",
+          "at_phrase": "start to end",
+          "duration_s": 1.2,
+          "sound": "suitability_gate",
+          "label": "Start to finish",
+          "draw": {
+            "subject": "the call assistant",
+            "action": "hangs up a handset with a green tick and a transfer arrow sends another call on"
+          },
+          "at_s": 7.09
+        },
+        {
+          "id": "s8-long",
+          "at_phrase": "the whole story",
+          "duration_s": 1.0,
+          "sound": "paper_photo_slide",
+          "draw": {
+            "subject": "the story scroll",
+            "action": "keeps unrolling across the desk past the keyboard"
+          },
+          "at_s": 2.39
+        }
+      ],
+      "start_s": 56.24,
+      "duration_s": 10.4,
+      "planes": []
+    },
+    {
+      "id": "s9",
+      "county": "Brazos",
+      "region": "post_oak",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "Others go back to a person. The AI keeps a transcript, so a dispatcher can text the caller back later.",
+      "vo_claims": [
+        "c8",
+        "c30"
+      ],
+      "visual_events": [
+        {
+          "id": "s9-transcript",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "protocol_upload",
+          "draw": {
+            "subject": "a transcript page",
+            "action": "slides from the speaker across the desk to the dispatcher"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s9-text",
+          "at_phrase": "text the caller back",
+          "duration_s": 1.4,
+          "sound": "camera_reacquire",
+          "label": "A person texts back",
+          "draw": {
+            "subject": "the dispatcher",
+            "action": "types a reply and the caller's phone buzzes in her hand on the porch",
+            "emotion": "the caller smiles, relieved"
+          },
+          "at_s": 4.8
+        },
+        {
+          "id": "s9-keep",
+          "at_phrase": "keeps a transcript",
+          "duration_s": 1.0,
+          "sound": "review_stamp",
+          "label": "Transcript kept",
+          "draw": {
+            "subject": "the transcript page",
+            "action": "lands on her desk and she pulls it close"
+          },
+          "at_s": 2.76
+        }
+      ],
+      "start_s": 66.64,
+      "duration_s": 7.46,
+      "planes": []
+    },
+    {
+      "id": "s10",
+      "county": "Brazos",
+      "region": "post_oak",
+      "interior": false,
+      "camera_strategy": "dollyThrough",
+      "vo": "A machine on the line at all worries some people. A Bryan resident, Colleen Blair, said people need to be answered by people.",
+      "vo_claims": [
+        "c27"
+      ],
+      "visual_events": [
+        {
+          "id": "s10-porch",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "cricket_night",
+          "label": "Some are worried",
+          "draw": {
+            "subject": "a resident on her porch",
+            "action": "pulls the phone from her ear and frowns at the machine voice",
+            "emotion": "doubtful, then firm"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s10-who",
+          "at_phrase": "A Bryan resident",
+          "duration_s": 1.0,
+          "sound": "pencil_scratch",
+          "label": "Bryan resident",
+          "draw": {
+            "subject": "the resident",
+            "action": "shakes her head and lowers the phone from her ear",
+            "emotion": "doubtful"
+          },
+          "at_s": 3.12
+        },
+        {
+          "id": "s10-quote",
+          "at_phrase": "people need to be answered",
+          "duration_s": 1.6,
+          "sound": "courthouse_bell",
+          "label": "Colleen Blair",
+          "draw": {
+            "subject": "the resident",
+            "action": "says her line in a big speech bubble, people need to be answered by people, and taps the phone screen",
+            "emotion": "firm"
+          },
+          "at_s": 5.18
+        }
+      ],
+      "start_s": 74.1,
+      "duration_s": 8.04,
+      "planes": []
+    },
+    {
+      "id": "s11",
+      "county": "Brazos",
+      "region": "post_oak",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "Even on the calls it handles, a human is always listening in. When words that may signal an emergency are flagged, that person can take the call at once.",
+      "vo_claims": [
+        "c10",
+        "c24",
+        "c36"
+      ],
+      "visual_events": [
+        {
+          "id": "s11-listen",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "sensor_heartbeat",
+          "label": "A human listens in",
+          "draw": {
+            "subject": "the dispatcher",
+            "action": "presses one ear cup of her headset and leans toward the speaker's call",
+            "emotion": "focused"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s11-words",
+          "at_phrase": "When words",
+          "duration_s": 1.0,
+          "sound": "document_parse",
+          "draw": {
+            "subject": "the words of the call",
+            "action": "pour out of the speaker into a sieve and rattle through it"
+          },
+          "at_s": 4.1
+        },
+        {
+          "id": "s11-flag",
+          "at_phrase": "are flagged",
+          "duration_s": 1.4,
+          "sound": "warning_bloom",
+          "label": "Word flagged",
+          "draw": {
+            "subject": "a word in the call stream",
+            "action": "drops through a sieve and lights red while the others fall through grey"
+          },
+          "at_s": 5.97
+        },
+        {
+          "id": "s11-take",
+          "at_phrase": "take the call at once",
+          "duration_s": 1.4,
+          "sound": "decision_stop",
+          "label": "A person takes over",
+          "draw": {
+            "subject": "the call assistant",
+            "action": "slides the red call to the dispatcher like a hot potato and one amber lamp turns red and jumps back to her row",
+            "emotion": "the dispatcher snaps up the handset, determined"
+          },
+          "at_s": 7.58
+        }
+      ],
+      "start_s": 82.14,
+      "duration_s": 9.82,
+      "planes": []
+    },
+    {
+      "id": "s12",
+      "county": "Brazos",
+      "region": "post_oak",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "According to the district's director, Patrick Corley, it cost $60,000 to start and can handle the calls of about eight or nine people. He says he doesn't see it cutting staff.",
+      "vo_claims": [
+        "c13",
+        "c14",
+        "c16"
+      ],
+      "visual_events": [
+        {
+          "id": "s12-tag",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "pads_pop",
+          "label": "$60,000 to start",
+          "draw": {
+            "subject": "a price tag",
+            "action": "swings onto the speaker and counts up to $60,000",
+            "emotion": "the director nods at it"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s12-nine",
+          "at_phrase": "to start",
+          "duration_s": 1.6,
+          "sound": "freight_count",
+          "label": "Eight or nine people",
+          "draw": {
+            "subject": "nine headset outlines",
+            "action": "pop up one by one in a row behind the speaker"
+          },
+          "at_s": 4.065
+        },
+        {
+          "id": "s12-stay",
+          "at_phrase": "cutting staff",
+          "duration_s": 1.4,
+          "sound": "concrete_footsteps",
+          "label": "Staff stays, he says",
+          "draw": {
+            "subject": "the dispatcher",
+            "action": "grins and spins her chair once at her seated team as the director spreads his hands",
+            "emotion": "relieved grin"
+          },
+          "at_s": 9.02
+        },
+        {
+          "id": "s12-name",
+          "at_phrase": "Patrick Corley",
+          "duration_s": 1.0,
+          "sound": "field_marker",
+          "label": "Patrick Corley, director",
+          "draw": {
+            "subject": "the director",
+            "action": "steps forward and points at the speaker",
+            "emotion": "proud"
+          },
+          "at_s": 1.71
+        },
+        {
+          "id": "s12-says",
+          "at_phrase": "He says he",
+          "duration_s": 1.0,
+          "sound": "concrete_footsteps",
+          "draw": {
+            "subject": "the team",
+            "action": "turns in their seats toward the director",
+            "emotion": "curious"
+          },
+          "at_s": 7.86
+        }
+      ],
+      "start_s": 91.96,
+      "duration_s": 10.84,
+      "planes": []
+    },
+    {
+      "id": "s13",
+      "county": "Brazos",
+      "region": "post_oak",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "Early on, it was still a trial. It had answered the public for about an hour, and the district hoped to make it permanent early the next year. The reports stop there.",
+      "vo_claims": [
+        "c18",
+        "c29"
+      ],
+      "visual_events": [
+        {
+          "id": "s13-trial",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "field_marker",
+          "label": "Still a trial",
+          "draw": {
+            "subject": "a TRIAL sign",
+            "action": "drops onto the speaker on a string and swings"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s13-hour",
+          "at_phrase": "about an hour",
+          "duration_s": 1.6,
+          "sound": "pencil_scratch",
+          "label": "About an hour live",
+          "draw": {
+            "subject": "a small hourglass",
+            "action": "turns over beside the speaker and runs out as a clock hand sweeps one lap"
+          },
+          "at_s": 3.39
+        },
+        {
+          "id": "s13-hope",
+          "at_phrase": "early the next year",
+          "duration_s": 1.4,
+          "sound": "paper_photo_slide",
+          "label": "Hoped for next year",
+          "draw": {
+            "subject": "the dispatcher",
+            "action": "writes next year with a question mark on a sticky note and presses it onto the speaker",
+            "emotion": "hopeful, one eyebrow up"
+          },
+          "at_s": 5.82
+        },
+        {
+          "id": "s13-stop",
+          "at_phrase": "The reports stop there",
+          "duration_s": 1.2,
+          "sound": "decision_stop",
+          "label": "Reports stop here",
+          "draw": {
+            "subject": "the stack of news pages",
+            "action": "runs out at the last page and a dashed empty page slides in after it",
+            "emotion": "the dispatcher shrugs, curious"
+          },
+          "at_s": 7.7
+        }
+      ],
+      "start_s": 102.8,
+      "duration_s": 9.9,
+      "planes": []
+    },
+    {
+      "id": "s14",
+      "county": "Brazos",
+      "region": "post_oak",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "Real emergencies still go to 911. On that line, a person picks up.",
+      "vo_claims": [
+        "c25",
+        "c26",
+        "c5"
+      ],
+      "visual_events": [
+        {
+          "id": "s14-red",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "warning_bloom",
+          "label": "Emergencies dial 911",
+          "draw": {
+            "subject": "the red lamp",
+            "action": "lights alone on her row while the amber calls hum quietly in the speaker"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s14-pick",
+          "at_phrase": "a person picks up",
+          "duration_s": 1.6,
+          "sound": "seatbelt_latch",
+          "label": "A person answers",
+          "draw": {
+            "subject": "the dispatcher's hand",
+            "action": "presses the one red lamp and she answers on the first ring as the speaker nods at the edge of frame",
+            "emotion": "calm and steady"
+          },
+          "at_s": 3.67
+        }
+      ],
+      "start_s": 112.7,
+      "duration_s": 5.72,
+      "planes": []
+    }
+  ],
+  "shots": [
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s1-lamps",
+      "id": "s1-a",
+      "scene_id": "s1",
+      "framing": "medium",
+      "view": "console-lamps",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 0.0,
+      "duration_s": 4.4
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s1-lamps",
+      "id": "s1-b",
+      "scene_id": "s1",
+      "framing": "close",
+      "view": "lamps-detail",
+      "at_phrase": "Most of them",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 4.4,
+      "duration_s": 2.32
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s2-room",
+      "id": "s2-a",
+      "scene_id": "s2",
+      "framing": "wide",
+      "view": "room-wide",
+      "cast": [
+        "technician",
+        "dctech",
+        "nurse"
+      ],
+      "start_s": 6.72,
+      "duration_s": 2.67
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s2-room",
+      "id": "s2-b",
+      "scene_id": "s2",
+      "framing": "overhead",
+      "view": "county-calls",
+      "at_phrase": "police, fire and EMS",
+      "start_s": 9.39,
+      "duration_s": 4.45
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s3-red",
+      "id": "s3-a",
+      "scene_id": "s3",
+      "framing": "wide",
+      "view": "towers",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 13.84,
+      "duration_s": 4.68
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s3-red",
+      "id": "s3-d",
+      "scene_id": "s3",
+      "framing": "close",
+      "view": "red-close",
+      "at_phrase": "emergency calls",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 18.52,
+      "duration_s": 1.2
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s3-red",
+      "id": "s3-c",
+      "scene_id": "s3",
+      "framing": "close",
+      "view": "tower-low",
+      "at_phrase": "It also took",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 19.72,
+      "duration_s": 3.6
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s3-red",
+      "id": "s3-b",
+      "scene_id": "s3",
+      "framing": "detail",
+      "view": "tower-top",
+      "at_phrase": "about four times",
+      "start_s": 23.32,
+      "duration_s": 2.06
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s4-chairs",
+      "id": "s4-a",
+      "scene_id": "s4",
+      "framing": "medium",
+      "view": "empty-chairs",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 25.38,
+      "duration_s": 4.62
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s4-chairs",
+      "id": "s4-b",
+      "scene_id": "s4",
+      "framing": "close",
+      "view": "desk-pile",
+      "at_phrase": "the less room",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 30.0,
+      "duration_s": 2.58
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s5-date",
+      "id": "s5-a",
+      "scene_id": "s5",
+      "framing": "detail",
+      "view": "calendar",
+      "start_s": 32.58,
+      "duration_s": 3.92
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s5-date",
+      "id": "s5-b",
+      "scene_id": "s5",
+      "framing": "close",
+      "view": "speaker-wakes",
+      "at_phrase": "an AI assistant",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 36.5,
+      "duration_s": 2.84
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s6-slide",
+      "id": "s6-a",
+      "scene_id": "s6",
+      "framing": "close",
+      "view": "lamps-slide",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 39.34,
+      "duration_s": 3.91
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s6-slide",
+      "id": "s6-b",
+      "scene_id": "s6",
+      "framing": "medium",
+      "view": "cords",
+      "at_phrase": "several callers at once",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 43.25,
+      "duration_s": 3.55
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s7-sedan",
+      "id": "s7-a",
+      "scene_id": "s7",
+      "framing": "wide",
+      "view": "sad-sedan",
+      "cast": [
+        "farmer"
+      ],
+      "start_s": 46.8,
+      "duration_s": 1.86
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s7-sedan",
+      "id": "s7-b",
+      "scene_id": "s7",
+      "framing": "medium",
+      "view": "noise-porch",
+      "at_phrase": "A noise complaint",
+      "cast": [
+        "coder"
+      ],
+      "start_s": 48.66,
+      "duration_s": 2.39
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s7-sedan",
+      "id": "s7-r",
+      "scene_id": "s7",
+      "framing": "medium",
+      "view": "rule-table",
+      "at_phrase": "a city rule",
+      "cast": [
+        "resident"
+      ],
+      "start_s": 51.05,
+      "duration_s": 2.6
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s7-sedan",
+      "id": "s7-c",
+      "scene_id": "s7",
+      "framing": "close",
+      "view": "form-fill",
+      "at_phrase": "the same details",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 53.65,
+      "duration_s": 2.59
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s8-scroll",
+      "id": "s8-a",
+      "scene_id": "s8",
+      "framing": "wide",
+      "view": "scroll",
+      "cast": [
+        "technician",
+        "trucker"
+      ],
+      "start_s": 56.24,
+      "duration_s": 5.56
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s8-scroll",
+      "id": "s8-b",
+      "scene_id": "s8",
+      "framing": "overhead",
+      "view": "done-check",
+      "at_phrase": "Some simple calls",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 61.8,
+      "duration_s": 4.84
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s9-transcript",
+      "id": "s9-a",
+      "scene_id": "s9",
+      "framing": "split",
+      "view": "transcript-text",
+      "cast": [
+        "technician",
+        "resident"
+      ],
+      "start_s": 66.64,
+      "duration_s": 4.8
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s9-transcript",
+      "id": "s9-b",
+      "scene_id": "s9",
+      "framing": "close",
+      "view": "phone-buzz",
+      "at_phrase": "text the caller back",
+      "cast": [
+        "resident"
+      ],
+      "start_s": 71.44,
+      "duration_s": 2.66
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s10-porch",
+      "id": "s10-a",
+      "scene_id": "s10",
+      "framing": "medium",
+      "view": "porch",
+      "cast": [
+        "teacher"
+      ],
+      "start_s": 74.1,
+      "duration_s": 5.18
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s10-porch",
+      "id": "s10-b",
+      "scene_id": "s10",
+      "framing": "close",
+      "view": "porch-say",
+      "at_phrase": "people need to be answered",
+      "cast": [
+        "teacher"
+      ],
+      "start_s": 79.28,
+      "duration_s": 2.86
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s11-listen",
+      "id": "s11-a",
+      "scene_id": "s11",
+      "framing": "close",
+      "view": "listen-in",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 82.14,
+      "duration_s": 4.1
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s11-listen",
+      "id": "s11-b",
+      "scene_id": "s11",
+      "framing": "detail",
+      "view": "sieve",
+      "at_phrase": "When words",
+      "start_s": 86.24,
+      "duration_s": 3.48
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s11-listen",
+      "id": "s11-c",
+      "scene_id": "s11",
+      "framing": "medium",
+      "view": "hot-potato",
+      "at_phrase": "take the call at once",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 89.72,
+      "duration_s": 2.24
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s12-tag",
+      "id": "s12-a",
+      "scene_id": "s12",
+      "framing": "close",
+      "view": "director-close",
+      "cast": [
+        "executive"
+      ],
+      "start_s": 91.96,
+      "duration_s": 2.61
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s12-tag",
+      "id": "s12-d",
+      "scene_id": "s12",
+      "framing": "medium",
+      "view": "cost-tag",
+      "at_phrase": "it cost",
+      "cast": [
+        "executive"
+      ],
+      "start_s": 94.57,
+      "duration_s": 3.65
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s12-tag",
+      "id": "s12-c",
+      "scene_id": "s12",
+      "framing": "close",
+      "view": "headset-row",
+      "at_phrase": "eight or nine people",
+      "cast": [
+        "executive"
+      ],
+      "start_s": 98.22,
+      "duration_s": 1.6
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s12-tag",
+      "id": "s12-b",
+      "scene_id": "s12",
+      "framing": "close",
+      "view": "grin",
+      "at_phrase": "He says he doesn't",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 99.82,
+      "duration_s": 2.98
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s13-trial",
+      "id": "s13-a",
+      "scene_id": "s13",
+      "framing": "close",
+      "view": "trial",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 102.8,
+      "duration_s": 2.1
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s13-trial",
+      "id": "s13-d",
+      "scene_id": "s13",
+      "framing": "detail",
+      "view": "trial-sign",
+      "at_phrase": "It had answered",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 104.9,
+      "duration_s": 1.29
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s13-trial",
+      "id": "s13-c",
+      "scene_id": "s13",
+      "framing": "close",
+      "view": "hourglass-close",
+      "at_phrase": "about an hour",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 106.19,
+      "duration_s": 2.43
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s13-trial",
+      "id": "s13-b",
+      "scene_id": "s13",
+      "framing": "close",
+      "view": "sticky-2026",
+      "at_phrase": "early the next year",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 108.62,
+      "duration_s": 1.88
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s13-trial",
+      "id": "s13-e",
+      "scene_id": "s13",
+      "framing": "medium",
+      "view": "reports-stop",
+      "at_phrase": "The reports stop there",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 110.5,
+      "duration_s": 2.2
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s14-red",
+      "id": "s14-a",
+      "scene_id": "s14",
+      "framing": "medium",
+      "view": "console-lamps",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 112.7,
+      "duration_s": 3.67
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s14-red",
+      "id": "s14-b",
+      "scene_id": "s14",
+      "framing": "close",
+      "view": "red-hand",
+      "at_phrase": "a person picks up",
+      "cast": [
+        "technician"
+      ],
+      "start_s": 116.37,
+      "duration_s": 2.05
+    }
+  ],
+  "runtime_s": 118.42,
+  "captions": [
+    {
+      "id": "c1",
+      "start": 1.32,
+      "end": 4.0,
+      "text": "Calls blink at a dispatch console in Bryan."
+    },
+    {
+      "id": "c2",
+      "start": 4.4,
+      "end": 6.32,
+      "text": "Most of them are not emergencies."
+    },
+    {
+      "id": "c3",
+      "start": 6.9,
+      "end": 9.83,
+      "text": "The Brazos County 911 District takes police,"
+    },
+    {
+      "id": "c4",
+      "start": 9.87,
+      "end": 12.36,
+      "text": "fire and EMS calls for Bryan and the county,"
+    },
+    {
+      "id": "c5",
+      "start": 12.4,
+      "end": 13.52,
+      "text": "all in one room."
+    },
+    {
+      "id": "c6",
+      "start": 14.02,
+      "end": 15.8,
+      "text": "In 2024 that room"
+    },
+    {
+      "id": "c7",
+      "start": 15.84,
+      "end": 19.48,
+      "text": "answered 49,917 emergency calls."
+    },
+    {
+      "id": "c8",
+      "start": 19.72,
+      "end": 21.06,
+      "text": "It also took nearly"
+    },
+    {
+      "id": "c9",
+      "start": 21.34,
+      "end": 23.18,
+      "text": "200,000 that weren't emergencies,"
+    },
+    {
+      "id": "c10",
+      "start": 23.32,
+      "end": 24.96,
+      "text": "about four times as many."
+    },
+    {
+      "id": "c11",
+      "start": 25.56,
+      "end": 27.42,
+      "text": "A dispatcher there put it simply."
+    },
+    {
+      "id": "c12",
+      "start": 27.6,
+      "end": 29.96,
+      "text": "The more non-emergency calls they take,"
+    },
+    {
+      "id": "c13",
+      "start": 30.0,
+      "end": 31.98,
+      "text": "the less room they have for emergencies."
+    },
+    {
+      "id": "c14",
+      "start": 32.76,
+      "end": 35.1,
+      "text": "So on November 18th, 2025,"
+    },
+    {
+      "id": "c15",
+      "start": 35.2,
+      "end": 36.75,
+      "text": "the district began testing an"
+    },
+    {
+      "id": "c16",
+      "start": 36.79,
+      "end": 39.02,
+      "text": "AI assistant on its non-emergency line."
+    },
+    {
+      "id": "c17",
+      "start": 39.52,
+      "end": 42.16,
+      "text": "It comes from Prepared, an Axon company."
+    },
+    {
+      "id": "c18",
+      "start": 42.36,
+      "end": 44.49,
+      "text": "It can answer several callers at once,"
+    },
+    {
+      "id": "c19",
+      "start": 44.53,
+      "end": 46.2,
+      "text": "in English or in Spanish."
+    },
+    {
+      "id": "c20",
+      "start": 46.98,
+      "end": 48.52,
+      "text": "A car left on a street."
+    },
+    {
+      "id": "c21",
+      "start": 48.66,
+      "end": 49.86,
+      "text": "A noise complaint."
+    },
+    {
+      "id": "c22",
+      "start": 50.16,
+      "end": 51.86,
+      "text": "A question about a city rule."
+    },
+    {
+      "id": "c23",
+      "start": 52.42,
+      "end": 53.81,
+      "text": "The assistant asks for the"
+    },
+    {
+      "id": "c24",
+      "start": 53.85,
+      "end": 55.56,
+      "text": "same details a dispatcher would."
+    },
+    {
+      "id": "c25",
+      "start": 56.42,
+      "end": 57.78,
+      "text": "When a caller rambles,"
+    },
+    {
+      "id": "c26",
+      "start": 57.82,
+      "end": 59.4,
+      "text": "it sits through the whole story"
+    },
+    {
+      "id": "c27",
+      "start": 59.44,
+      "end": 61.04,
+      "text": "and turns it into short notes."
+    },
+    {
+      "id": "c28",
+      "start": 61.8,
+      "end": 63.56,
+      "text": "Some simple calls it finishes start"
+    },
+    {
+      "id": "c29",
+      "start": 63.6,
+      "end": 65.76,
+      "text": "to end without a person stepping in."
+    },
+    {
+      "id": "c30",
+      "start": 66.82,
+      "end": 68.38,
+      "text": "Others go back to a person."
+    },
+    {
+      "id": "c31",
+      "start": 68.7,
+      "end": 70.37,
+      "text": "The AI keeps a transcript,"
+    },
+    {
+      "id": "c32",
+      "start": 70.41,
+      "end": 71.4,
+      "text": "so a dispatcher can"
+    },
+    {
+      "id": "c33",
+      "start": 71.44,
+      "end": 72.74,
+      "text": "text the caller back later."
+    },
+    {
+      "id": "c34",
+      "start": 74.28,
+      "end": 75.35,
+      "text": "A machine on the line"
+    },
+    {
+      "id": "c35",
+      "start": 75.39,
+      "end": 77.02,
+      "text": "at all worries some people."
+    },
+    {
+      "id": "c36",
+      "start": 77.22,
+      "end": 78.96,
+      "text": "A Bryan resident, Colleen Blair,"
+    },
+    {
+      "id": "c37",
+      "start": 79.0,
+      "end": 81.06,
+      "text": "said people need to be answered by people."
+    },
+    {
+      "id": "c38",
+      "start": 82.32,
+      "end": 83.76,
+      "text": "Even on the calls it handles,"
+    },
+    {
+      "id": "c39",
+      "start": 83.8,
+      "end": 85.74,
+      "text": "a human is always listening in."
+    },
+    {
+      "id": "c40",
+      "start": 86.24,
+      "end": 87.26,
+      "text": "When words that may"
+    },
+    {
+      "id": "c41",
+      "start": 87.3,
+      "end": 88.85,
+      "text": "signal an emergency are flagged,"
+    },
+    {
+      "id": "c42",
+      "start": 88.89,
+      "end": 90.88,
+      "text": "that person can take the call at once."
+    },
+    {
+      "id": "c43",
+      "start": 92.14,
+      "end": 93.63,
+      "text": "According to the district's director,"
+    },
+    {
+      "id": "c44",
+      "start": 93.67,
+      "end": 94.53,
+      "text": "Patrick Corley,"
+    },
+    {
+      "id": "c45",
+      "start": 94.57,
+      "end": 97.5,
+      "text": "it cost $60,000 to start and can handle"
+    },
+    {
+      "id": "c46",
+      "start": 97.54,
+      "end": 99.36,
+      "text": "the calls of about eight or nine people."
+    },
+    {
+      "id": "c47",
+      "start": 99.82,
+      "end": 101.72,
+      "text": "He says he doesn't see it cutting staff."
+    },
+    {
+      "id": "c48",
+      "start": 102.98,
+      "end": 104.82,
+      "text": "Early on, it was still a trial."
+    },
+    {
+      "id": "c49",
+      "start": 104.9,
+      "end": 106.92,
+      "text": "It had answered the public for about an hour,"
+    },
+    {
+      "id": "c50",
+      "start": 106.96,
+      "end": 108.03,
+      "text": "and the district hoped to make"
+    },
+    {
+      "id": "c51",
+      "start": 108.07,
+      "end": 109.62,
+      "text": "it permanent early the next year."
+    },
+    {
+      "id": "c52",
+      "start": 110.5,
+      "end": 112.12,
+      "text": "The reports stop there."
+    },
+    {
+      "id": "c53",
+      "start": 112.88,
+      "end": 114.98,
+      "text": "Real emergencies still go to 911."
+    },
+    {
+      "id": "c54",
+      "start": 115.32,
+      "end": 117.52,
+      "text": "On that line, a person picks up."
+    }
+  ],
+  "credits_s": 5.0,
+  "look": "v2",
+  "words": [
+    {
+      "word": "Calls",
+      "start": 1.32,
+      "end": 1.71
+    },
+    {
+      "word": "blink",
+      "start": 1.71,
+      "end": 2.1
+    },
+    {
+      "word": "at",
+      "start": 2.1,
+      "end": 2.39
+    },
+    {
+      "word": "a",
+      "start": 2.39,
+      "end": 2.62
+    },
+    {
+      "word": "dispatch",
+      "start": 2.62,
+      "end": 2.99
+    },
+    {
+      "word": "console",
+      "start": 2.99,
+      "end": 3.34
+    },
+    {
+      "word": "in",
+      "start": 3.34,
+      "end": 3.56
+    },
+    {
+      "word": "Bryan.",
+      "start": 3.56,
+      "end": 4.0
+    },
+    {
+      "word": "Most",
+      "start": 4.4,
+      "end": 4.81
+    },
+    {
+      "word": "of",
+      "start": 4.81,
+      "end": 4.96
+    },
+    {
+      "word": "them",
+      "start": 4.96,
+      "end": 5.13
+    },
+    {
+      "word": "are",
+      "start": 5.13,
+      "end": 5.38
+    },
+    {
+      "word": "not",
+      "start": 5.38,
+      "end": 5.76
+    },
+    {
+      "word": "emergencies.",
+      "start": 5.76,
+      "end": 6.32
+    },
+    {
+      "word": "The",
+      "start": 6.9,
+      "end": 7.35
+    },
+    {
+      "word": "Brazos",
+      "start": 7.35,
+      "end": 7.66
+    },
+    {
+      "word": "County",
+      "start": 7.66,
+      "end": 8.1
+    },
+    {
+      "word": "911",
+      "start": 8.1,
+      "end": 8.6
+    },
+    {
+      "word": "District",
+      "start": 8.6,
+      "end": 9.02
+    },
+    {
+      "word": "takes",
+      "start": 9.02,
+      "end": 9.39
+    },
+    {
+      "word": "police,",
+      "start": 9.39,
+      "end": 9.87
+    },
+    {
+      "word": "fire",
+      "start": 9.87,
+      "end": 10.3
+    },
+    {
+      "word": "and",
+      "start": 10.3,
+      "end": 10.62
+    },
+    {
+      "word": "EMS",
+      "start": 10.62,
+      "end": 10.93
+    },
+    {
+      "word": "calls",
+      "start": 10.93,
+      "end": 11.19
+    },
+    {
+      "word": "for",
+      "start": 11.19,
+      "end": 11.49
+    },
+    {
+      "word": "Bryan",
+      "start": 11.49,
+      "end": 11.73
+    },
+    {
+      "word": "and",
+      "start": 11.73,
+      "end": 11.86
+    },
+    {
+      "word": "the",
+      "start": 11.86,
+      "end": 12.03
+    },
+    {
+      "word": "county,",
+      "start": 12.03,
+      "end": 12.4
+    },
+    {
+      "word": "all",
+      "start": 12.4,
+      "end": 12.72
+    },
+    {
+      "word": "in",
+      "start": 12.72,
+      "end": 12.87
+    },
+    {
+      "word": "one",
+      "start": 12.87,
+      "end": 13.08
+    },
+    {
+      "word": "room.",
+      "start": 13.08,
+      "end": 13.52
+    },
+    {
+      "word": "In",
+      "start": 14.02,
+      "end": 14.62
+    },
+    {
+      "word": "2024",
+      "start": 14.62,
+      "end": 15.21
+    },
+    {
+      "word": "that",
+      "start": 15.21,
+      "end": 15.6
+    },
+    {
+      "word": "room",
+      "start": 15.6,
+      "end": 15.84
+    },
+    {
+      "word": "answered",
+      "start": 15.84,
+      "end": 16.32
+    },
+    {
+      "word": "49,917",
+      "start": 17.12,
+      "end": 17.76
+    },
+    {
+      "word": "emergency",
+      "start": 18.52,
+      "end": 19.0
+    },
+    {
+      "word": "calls.",
+      "start": 19.0,
+      "end": 19.48
+    },
+    {
+      "word": "It",
+      "start": 19.72,
+      "end": 20.13
+    },
+    {
+      "word": "also",
+      "start": 20.13,
+      "end": 20.33
+    },
+    {
+      "word": "took",
+      "start": 20.33,
+      "end": 20.59
+    },
+    {
+      "word": "nearly",
+      "start": 20.59,
+      "end": 21.06
+    },
+    {
+      "word": "200,000",
+      "start": 21.34,
+      "end": 21.87
+    },
+    {
+      "word": "that",
+      "start": 21.87,
+      "end": 22.2
+    },
+    {
+      "word": "weren't",
+      "start": 22.2,
+      "end": 22.59
+    },
+    {
+      "word": "emergencies,",
+      "start": 22.59,
+      "end": 23.18
+    },
+    {
+      "word": "about",
+      "start": 23.32,
+      "end": 23.78
+    },
+    {
+      "word": "four",
+      "start": 23.78,
+      "end": 24.07
+    },
+    {
+      "word": "times",
+      "start": 24.07,
+      "end": 24.31
+    },
+    {
+      "word": "as",
+      "start": 24.31,
+      "end": 24.52
+    },
+    {
+      "word": "many.",
+      "start": 24.52,
+      "end": 24.96
+    },
+    {
+      "word": "A",
+      "start": 25.56,
+      "end": 26.05
+    },
+    {
+      "word": "dispatcher",
+      "start": 26.05,
+      "end": 26.35
+    },
+    {
+      "word": "there",
+      "start": 26.35,
+      "end": 26.57
+    },
+    {
+      "word": "put",
+      "start": 26.57,
+      "end": 26.73
+    },
+    {
+      "word": "it",
+      "start": 26.73,
+      "end": 26.95
+    },
+    {
+      "word": "simply.",
+      "start": 26.95,
+      "end": 27.42
+    },
+    {
+      "word": "The",
+      "start": 27.6,
+      "end": 28.03
+    },
+    {
+      "word": "more",
+      "start": 28.03,
+      "end": 28.43
+    },
+    {
+      "word": "non-emergency",
+      "start": 28.43,
+      "end": 28.97
+    },
+    {
+      "word": "calls",
+      "start": 28.97,
+      "end": 29.32
+    },
+    {
+      "word": "they",
+      "start": 29.32,
+      "end": 29.55
+    },
+    {
+      "word": "take,",
+      "start": 29.55,
+      "end": 30.0
+    },
+    {
+      "word": "the",
+      "start": 30.0,
+      "end": 30.41
+    },
+    {
+      "word": "less",
+      "start": 30.41,
+      "end": 30.6
+    },
+    {
+      "word": "room",
+      "start": 30.6,
+      "end": 30.78
+    },
+    {
+      "word": "they",
+      "start": 30.78,
+      "end": 30.96
+    },
+    {
+      "word": "have",
+      "start": 30.96,
+      "end": 31.13
+    },
+    {
+      "word": "for",
+      "start": 31.13,
+      "end": 31.43
+    },
+    {
+      "word": "emergencies.",
+      "start": 31.43,
+      "end": 31.98
+    },
+    {
+      "word": "So",
+      "start": 32.76,
+      "end": 33.15
+    },
+    {
+      "word": "on",
+      "start": 33.15,
+      "end": 33.34
+    },
+    {
+      "word": "November",
+      "start": 33.34,
+      "end": 33.74
+    },
+    {
+      "word": "18th,",
+      "start": 33.74,
+      "end": 34.34
+    },
+    {
+      "word": "2025,",
+      "start": 34.46,
+      "end": 35.1
+    },
+    {
+      "word": "the",
+      "start": 35.2,
+      "end": 35.66
+    },
+    {
+      "word": "district",
+      "start": 35.66,
+      "end": 35.96
+    },
+    {
+      "word": "began",
+      "start": 35.96,
+      "end": 36.26
+    },
+    {
+      "word": "testing",
+      "start": 36.26,
+      "end": 36.5
+    },
+    {
+      "word": "an",
+      "start": 36.5,
+      "end": 36.79
+    },
+    {
+      "word": "AI",
+      "start": 36.79,
+      "end": 37.14
+    },
+    {
+      "word": "assistant",
+      "start": 37.14,
+      "end": 37.45
+    },
+    {
+      "word": "on",
+      "start": 37.45,
+      "end": 37.67
+    },
+    {
+      "word": "its",
+      "start": 37.67,
+      "end": 37.94
+    },
+    {
+      "word": "non-emergency",
+      "start": 37.94,
+      "end": 38.42
+    },
+    {
+      "word": "line.",
+      "start": 38.42,
+      "end": 39.02
+    },
+    {
+      "word": "It",
+      "start": 39.52,
+      "end": 39.93
+    },
+    {
+      "word": "comes",
+      "start": 39.93,
+      "end": 40.16
+    },
+    {
+      "word": "from",
+      "start": 40.16,
+      "end": 40.445
+    },
+    {
+      "word": "Prepared,",
+      "start": 40.445,
+      "end": 40.895
+    },
+    {
+      "word": "an",
+      "start": 40.895,
+      "end": 41.32
+    },
+    {
+      "word": "Axon",
+      "start": 41.32,
+      "end": 41.64
+    },
+    {
+      "word": "company.",
+      "start": 41.64,
+      "end": 42.16
+    },
+    {
+      "word": "It",
+      "start": 42.36,
+      "end": 42.74
+    },
+    {
+      "word": "can",
+      "start": 42.74,
+      "end": 42.91
+    },
+    {
+      "word": "answer",
+      "start": 42.91,
+      "end": 43.25
+    },
+    {
+      "word": "several",
+      "start": 43.25,
+      "end": 43.625
+    },
+    {
+      "word": "callers",
+      "start": 43.625,
+      "end": 43.875
+    },
+    {
+      "word": "at",
+      "start": 43.875,
+      "end": 44.14
+    },
+    {
+      "word": "once,",
+      "start": 44.14,
+      "end": 44.53
+    },
+    {
+      "word": "in",
+      "start": 44.53,
+      "end": 44.9
+    },
+    {
+      "word": "English",
+      "start": 44.9,
+      "end": 45.25
+    },
+    {
+      "word": "or",
+      "start": 45.25,
+      "end": 45.53
+    },
+    {
+      "word": "in",
+      "start": 45.53,
+      "end": 45.74
+    },
+    {
+      "word": "Spanish.",
+      "start": 45.74,
+      "end": 46.2
+    },
+    {
+      "word": "A",
+      "start": 46.98,
+      "end": 47.39
+    },
+    {
+      "word": "car",
+      "start": 47.39,
+      "end": 47.58
+    },
+    {
+      "word": "left",
+      "start": 47.58,
+      "end": 47.77
+    },
+    {
+      "word": "on",
+      "start": 47.77,
+      "end": 47.92
+    },
+    {
+      "word": "a",
+      "start": 47.92,
+      "end": 48.09
+    },
+    {
+      "word": "street.",
+      "start": 48.09,
+      "end": 48.52
+    },
+    {
+      "word": "A",
+      "start": 48.66,
+      "end": 49.08
+    },
+    {
+      "word": "noise",
+      "start": 49.08,
+      "end": 49.36
+    },
+    {
+      "word": "complaint.",
+      "start": 49.36,
+      "end": 49.86
+    },
+    {
+      "word": "A",
+      "start": 50.16,
+      "end": 50.63
+    },
+    {
+      "word": "question",
+      "start": 50.63,
+      "end": 50.88
+    },
+    {
+      "word": "about",
+      "start": 50.88,
+      "end": 51.05
+    },
+    {
+      "word": "a",
+      "start": 51.05,
+      "end": 51.2
+    },
+    {
+      "word": "city",
+      "start": 51.2,
+      "end": 51.41
+    },
+    {
+      "word": "rule.",
+      "start": 51.41,
+      "end": 51.86
+    },
+    {
+      "word": "The",
+      "start": 52.42,
+      "end": 52.88
+    },
+    {
+      "word": "assistant",
+      "start": 52.88,
+      "end": 53.18
+    },
+    {
+      "word": "asks",
+      "start": 53.18,
+      "end": 53.46
+    },
+    {
+      "word": "for",
+      "start": 53.46,
+      "end": 53.65
+    },
+    {
+      "word": "the",
+      "start": 53.65,
+      "end": 53.85
+    },
+    {
+      "word": "same",
+      "start": 53.85,
+      "end": 54.19
+    },
+    {
+      "word": "details",
+      "start": 54.19,
+      "end": 54.5
+    },
+    {
+      "word": "a",
+      "start": 54.5,
+      "end": 54.75
+    },
+    {
+      "word": "dispatcher",
+      "start": 54.75,
+      "end": 55.07
+    },
+    {
+      "word": "would.",
+      "start": 55.07,
+      "end": 55.56
+    },
+    {
+      "word": "When",
+      "start": 56.42,
+      "end": 56.86
+    },
+    {
+      "word": "a",
+      "start": 56.86,
+      "end": 57.02
+    },
+    {
+      "word": "caller",
+      "start": 57.02,
+      "end": 57.26
+    },
+    {
+      "word": "rambles,",
+      "start": 57.26,
+      "end": 57.78
+    },
+    {
+      "word": "it",
+      "start": 57.82,
+      "end": 58.23
+    },
+    {
+      "word": "sits",
+      "start": 58.23,
+      "end": 58.44
+    },
+    {
+      "word": "through",
+      "start": 58.44,
+      "end": 58.63
+    },
+    {
+      "word": "the",
+      "start": 58.63,
+      "end": 58.83
+    },
+    {
+      "word": "whole",
+      "start": 58.83,
+      "end": 59.14
+    },
+    {
+      "word": "story",
+      "start": 59.14,
+      "end": 59.44
+    },
+    {
+      "word": "and",
+      "start": 59.44,
+      "end": 59.66
+    },
+    {
+      "word": "turns",
+      "start": 59.66,
+      "end": 59.83
+    },
+    {
+      "word": "it",
+      "start": 59.83,
+      "end": 59.99
+    },
+    {
+      "word": "into",
+      "start": 59.99,
+      "end": 60.22
+    },
+    {
+      "word": "short",
+      "start": 60.22,
+      "end": 60.54
+    },
+    {
+      "word": "notes.",
+      "start": 60.54,
+      "end": 61.04
+    },
+    {
+      "word": "Some",
+      "start": 61.8,
+      "end": 62.29
+    },
+    {
+      "word": "simple",
+      "start": 62.29,
+      "end": 62.57
+    },
+    {
+      "word": "calls",
+      "start": 62.57,
+      "end": 62.77
+    },
+    {
+      "word": "it",
+      "start": 62.77,
+      "end": 63.01
+    },
+    {
+      "word": "finishes",
+      "start": 63.01,
+      "end": 63.33
+    },
+    {
+      "word": "start",
+      "start": 63.33,
+      "end": 63.6
+    },
+    {
+      "word": "to",
+      "start": 63.6,
+      "end": 63.84
+    },
+    {
+      "word": "end",
+      "start": 63.84,
+      "end": 64.22
+    },
+    {
+      "word": "without",
+      "start": 64.22,
+      "end": 64.53
+    },
+    {
+      "word": "a",
+      "start": 64.53,
+      "end": 64.69
+    },
+    {
+      "word": "person",
+      "start": 64.69,
+      "end": 64.92
+    },
+    {
+      "word": "stepping",
+      "start": 64.92,
+      "end": 65.25
+    },
+    {
+      "word": "in.",
+      "start": 65.25,
+      "end": 65.76
+    },
+    {
+      "word": "Others",
+      "start": 66.82,
+      "end": 67.25
+    },
+    {
+      "word": "go",
+      "start": 67.25,
+      "end": 67.44
+    },
+    {
+      "word": "back",
+      "start": 67.44,
+      "end": 67.6
+    },
+    {
+      "word": "to",
+      "start": 67.6,
+      "end": 67.74
+    },
+    {
+      "word": "a",
+      "start": 67.74,
+      "end": 67.93
+    },
+    {
+      "word": "person.",
+      "start": 67.93,
+      "end": 68.38
+    },
+    {
+      "word": "The",
+      "start": 68.7,
+      "end": 69.14
+    },
+    {
+      "word": "AI",
+      "start": 69.14,
+      "end": 69.4
+    },
+    {
+      "word": "keeps",
+      "start": 69.4,
+      "end": 69.61
+    },
+    {
+      "word": "a",
+      "start": 69.61,
+      "end": 69.91
+    },
+    {
+      "word": "transcript,",
+      "start": 69.91,
+      "end": 70.41
+    },
+    {
+      "word": "so",
+      "start": 70.41,
+      "end": 70.74
+    },
+    {
+      "word": "a",
+      "start": 70.74,
+      "end": 70.94
+    },
+    {
+      "word": "dispatcher",
+      "start": 70.94,
+      "end": 71.2
+    },
+    {
+      "word": "can",
+      "start": 71.2,
+      "end": 71.44
+    },
+    {
+      "word": "text",
+      "start": 71.44,
+      "end": 71.63
+    },
+    {
+      "word": "the",
+      "start": 71.63,
+      "end": 71.79
+    },
+    {
+      "word": "caller",
+      "start": 71.79,
+      "end": 71.99
+    },
+    {
+      "word": "back",
+      "start": 71.99,
+      "end": 72.26
+    },
+    {
+      "word": "later.",
+      "start": 72.26,
+      "end": 72.74
+    },
+    {
+      "word": "A",
+      "start": 74.28,
+      "end": 74.72
+    },
+    {
+      "word": "machine",
+      "start": 74.72,
+      "end": 74.93
+    },
+    {
+      "word": "on",
+      "start": 74.93,
+      "end": 75.08
+    },
+    {
+      "word": "the",
+      "start": 75.08,
+      "end": 75.23
+    },
+    {
+      "word": "line",
+      "start": 75.23,
+      "end": 75.39
+    },
+    {
+      "word": "at",
+      "start": 75.39,
+      "end": 75.59
+    },
+    {
+      "word": "all",
+      "start": 75.59,
+      "end": 75.92
+    },
+    {
+      "word": "worries",
+      "start": 75.92,
+      "end": 76.24
+    },
+    {
+      "word": "some",
+      "start": 76.24,
+      "end": 76.53
+    },
+    {
+      "word": "people.",
+      "start": 76.53,
+      "end": 77.02
+    },
+    {
+      "word": "A",
+      "start": 77.22,
+      "end": 77.66
+    },
+    {
+      "word": "Bryan",
+      "start": 77.66,
+      "end": 77.97
+    },
+    {
+      "word": "resident,",
+      "start": 77.97,
+      "end": 78.34
+    },
+    {
+      "word": "Colleen",
+      "start": 78.34,
+      "end": 78.68
+    },
+    {
+      "word": "Blair,",
+      "start": 78.68,
+      "end": 79.0
+    },
+    {
+      "word": "said",
+      "start": 79.0,
+      "end": 79.28
+    },
+    {
+      "word": "people",
+      "start": 79.28,
+      "end": 79.53
+    },
+    {
+      "word": "need",
+      "start": 79.53,
+      "end": 79.71
+    },
+    {
+      "word": "to",
+      "start": 79.71,
+      "end": 79.81
+    },
+    {
+      "word": "be",
+      "start": 79.81,
+      "end": 80.03
+    },
+    {
+      "word": "answered",
+      "start": 80.03,
+      "end": 80.31
+    },
+    {
+      "word": "by",
+      "start": 80.31,
+      "end": 80.58
+    },
+    {
+      "word": "people.",
+      "start": 80.58,
+      "end": 81.06
+    },
+    {
+      "word": "Even",
+      "start": 82.32,
+      "end": 82.7
+    },
+    {
+      "word": "on",
+      "start": 82.7,
+      "end": 82.82
+    },
+    {
+      "word": "the",
+      "start": 82.82,
+      "end": 82.97
+    },
+    {
+      "word": "calls",
+      "start": 82.97,
+      "end": 83.13
+    },
+    {
+      "word": "it",
+      "start": 83.13,
+      "end": 83.37
+    },
+    {
+      "word": "handles,",
+      "start": 83.37,
+      "end": 83.8
+    },
+    {
+      "word": "a",
+      "start": 83.8,
+      "end": 84.15
+    },
+    {
+      "word": "human",
+      "start": 84.15,
+      "end": 84.34
+    },
+    {
+      "word": "is",
+      "start": 84.34,
+      "end": 84.61
+    },
+    {
+      "word": "always",
+      "start": 84.61,
+      "end": 84.97
+    },
+    {
+      "word": "listening",
+      "start": 84.97,
+      "end": 85.29
+    },
+    {
+      "word": "in.",
+      "start": 85.29,
+      "end": 85.74
+    },
+    {
+      "word": "When",
+      "start": 86.24,
+      "end": 86.67
+    },
+    {
+      "word": "words",
+      "start": 86.67,
+      "end": 86.87
+    },
+    {
+      "word": "that",
+      "start": 86.87,
+      "end": 87.06
+    },
+    {
+      "word": "may",
+      "start": 87.06,
+      "end": 87.3
+    },
+    {
+      "word": "signal",
+      "start": 87.3,
+      "end": 87.52
+    },
+    {
+      "word": "an",
+      "start": 87.52,
+      "end": 87.79
+    },
+    {
+      "word": "emergency",
+      "start": 87.79,
+      "end": 88.11
+    },
+    {
+      "word": "are",
+      "start": 88.11,
+      "end": 88.41
+    },
+    {
+      "word": "flagged,",
+      "start": 88.41,
+      "end": 88.89
+    },
+    {
+      "word": "that",
+      "start": 88.89,
+      "end": 89.3
+    },
+    {
+      "word": "person",
+      "start": 89.3,
+      "end": 89.52
+    },
+    {
+      "word": "can",
+      "start": 89.52,
+      "end": 89.72
+    },
+    {
+      "word": "take",
+      "start": 89.72,
+      "end": 89.88
+    },
+    {
+      "word": "the",
+      "start": 89.88,
+      "end": 90.03
+    },
+    {
+      "word": "call",
+      "start": 90.03,
+      "end": 90.17
+    },
+    {
+      "word": "at",
+      "start": 90.17,
+      "end": 90.4
+    },
+    {
+      "word": "once.",
+      "start": 90.4,
+      "end": 90.88
+    },
+    {
+      "word": "According",
+      "start": 92.14,
+      "end": 92.56
+    },
+    {
+      "word": "to",
+      "start": 92.56,
+      "end": 92.71
+    },
+    {
+      "word": "the",
+      "start": 92.71,
+      "end": 92.9
+    },
+    {
+      "word": "district's",
+      "start": 92.9,
+      "end": 93.23
+    },
+    {
+      "word": "director,",
+      "start": 93.23,
+      "end": 93.67
+    },
+    {
+      "word": "Patrick",
+      "start": 93.67,
+      "end": 94.09
+    },
+    {
+      "word": "Corley,",
+      "start": 94.09,
+      "end": 94.57
+    },
+    {
+      "word": "it",
+      "start": 94.57,
+      "end": 94.98
+    },
+    {
+      "word": "cost",
+      "start": 94.98,
+      "end": 95.4
+    },
+    {
+      "word": "$60,000",
+      "start": 95.43,
+      "end": 96.025
+    },
+    {
+      "word": "to",
+      "start": 96.025,
+      "end": 96.44
+    },
+    {
+      "word": "start",
+      "start": 96.44,
+      "end": 96.84
+    },
+    {
+      "word": "and",
+      "start": 96.84,
+      "end": 97.16
+    },
+    {
+      "word": "can",
+      "start": 97.16,
+      "end": 97.35
+    },
+    {
+      "word": "handle",
+      "start": 97.35,
+      "end": 97.54
+    },
+    {
+      "word": "the",
+      "start": 97.54,
+      "end": 97.69
+    },
+    {
+      "word": "calls",
+      "start": 97.69,
+      "end": 97.85
+    },
+    {
+      "word": "of",
+      "start": 97.85,
+      "end": 98.0
+    },
+    {
+      "word": "about",
+      "start": 98.0,
+      "end": 98.22
+    },
+    {
+      "word": "eight",
+      "start": 98.22,
+      "end": 98.42
+    },
+    {
+      "word": "or",
+      "start": 98.42,
+      "end": 98.59
+    },
+    {
+      "word": "nine",
+      "start": 98.59,
+      "end": 98.87
+    },
+    {
+      "word": "people.",
+      "start": 98.87,
+      "end": 99.36
+    },
+    {
+      "word": "He",
+      "start": 99.82,
+      "end": 100.19
+    },
+    {
+      "word": "says",
+      "start": 100.19,
+      "end": 100.32
+    },
+    {
+      "word": "he",
+      "start": 100.32,
+      "end": 100.49
+    },
+    {
+      "word": "doesn't",
+      "start": 100.49,
+      "end": 100.68
+    },
+    {
+      "word": "see",
+      "start": 100.68,
+      "end": 100.84
+    },
+    {
+      "word": "it",
+      "start": 100.84,
+      "end": 100.98
+    },
+    {
+      "word": "cutting",
+      "start": 100.98,
+      "end": 101.23
+    },
+    {
+      "word": "staff.",
+      "start": 101.23,
+      "end": 101.72
+    },
+    {
+      "word": "Early",
+      "start": 102.98,
+      "end": 103.46
+    },
+    {
+      "word": "on,",
+      "start": 103.46,
+      "end": 103.71
+    },
+    {
+      "word": "it",
+      "start": 103.71,
+      "end": 103.87
+    },
+    {
+      "word": "was",
+      "start": 103.87,
+      "end": 104.04
+    },
+    {
+      "word": "still",
+      "start": 104.04,
+      "end": 104.19
+    },
+    {
+      "word": "a",
+      "start": 104.19,
+      "end": 104.37
+    },
+    {
+      "word": "trial.",
+      "start": 104.37,
+      "end": 104.82
+    },
+    {
+      "word": "It",
+      "start": 104.9,
+      "end": 105.27
+    },
+    {
+      "word": "had",
+      "start": 105.27,
+      "end": 105.44
+    },
+    {
+      "word": "answered",
+      "start": 105.44,
+      "end": 105.64
+    },
+    {
+      "word": "the",
+      "start": 105.64,
+      "end": 105.82
+    },
+    {
+      "word": "public",
+      "start": 105.82,
+      "end": 106.01
+    },
+    {
+      "word": "for",
+      "start": 106.01,
+      "end": 106.19
+    },
+    {
+      "word": "about",
+      "start": 106.19,
+      "end": 106.35
+    },
+    {
+      "word": "an",
+      "start": 106.35,
+      "end": 106.55
+    },
+    {
+      "word": "hour,",
+      "start": 106.55,
+      "end": 106.96
+    },
+    {
+      "word": "and",
+      "start": 106.96,
+      "end": 107.28
+    },
+    {
+      "word": "the",
+      "start": 107.28,
+      "end": 107.42
+    },
+    {
+      "word": "district",
+      "start": 107.42,
+      "end": 107.63
+    },
+    {
+      "word": "hoped",
+      "start": 107.63,
+      "end": 107.82
+    },
+    {
+      "word": "to",
+      "start": 107.82,
+      "end": 107.95
+    },
+    {
+      "word": "make",
+      "start": 107.95,
+      "end": 108.07
+    },
+    {
+      "word": "it",
+      "start": 108.07,
+      "end": 108.31
+    },
+    {
+      "word": "permanent",
+      "start": 108.31,
+      "end": 108.62
+    },
+    {
+      "word": "early",
+      "start": 108.62,
+      "end": 108.85
+    },
+    {
+      "word": "the",
+      "start": 108.85,
+      "end": 109.02
+    },
+    {
+      "word": "next",
+      "start": 109.02,
+      "end": 109.2
+    },
+    {
+      "word": "year.",
+      "start": 109.2,
+      "end": 109.62
+    },
+    {
+      "word": "The",
+      "start": 110.5,
+      "end": 110.95
+    },
+    {
+      "word": "reports",
+      "start": 110.95,
+      "end": 111.22
+    },
+    {
+      "word": "stop",
+      "start": 111.22,
+      "end": 111.58
+    },
+    {
+      "word": "there.",
+      "start": 111.58,
+      "end": 112.12
+    },
+    {
+      "word": "Real",
+      "start": 112.88,
+      "end": 113.39
+    },
+    {
+      "word": "emergencies",
+      "start": 113.39,
+      "end": 113.77
+    },
+    {
+      "word": "still",
+      "start": 113.77,
+      "end": 114.05
+    },
+    {
+      "word": "go",
+      "start": 114.05,
+      "end": 114.2
+    },
+    {
+      "word": "to",
+      "start": 114.2,
+      "end": 114.46
+    },
+    {
+      "word": "911.",
+      "start": 114.46,
+      "end": 114.98
+    },
+    {
+      "word": "On",
+      "start": 115.32,
+      "end": 115.72
+    },
+    {
+      "word": "that",
+      "start": 115.72,
+      "end": 115.93
+    },
+    {
+      "word": "line,",
+      "start": 115.93,
+      "end": 116.37
+    },
+    {
+      "word": "a",
+      "start": 116.37,
+      "end": 116.79
+    },
+    {
+      "word": "person",
+      "start": 116.79,
+      "end": 117.0
+    },
+    {
+      "word": "picks",
+      "start": 117.0,
+      "end": 117.2
+    },
+    {
+      "word": "up.",
+      "start": 117.2,
+      "end": 117.52
+    }
+  ],
+  "beats": [],
+  "timed_at": "2026-11-30T12:35:03+00:00",
+  "run_id": "2026-11-29"
+}
