@@ -87,6 +87,11 @@ with `facebook_media_type=VIDEO` and `video_state=PUBLISHED`, never the truncati
 Keep YouTube title and description separate and respect current platform limits. No square cut
 exists for this show and none is required. Never crop or re-encode the released film for a feed.
 
+Every public caption except the YouTube title ends with one link-free follow line on its own, such
+as "Follow for a new Texas AI story every day." It obeys the copy rules and adds no claim (owner,
+November 30th, 2026, asked for the brand to grow on every platform; that day's analytics showed the
+Texas Instagram Reels reaching about 10,000 people in 30 days and gaining no followers).
+
 Use concise social copy. **No URLs in any public post text on any platform**, including
 Facebook, LinkedIn, Instagram, TikTok, YouTube and Stories. This includes titles, captions,
 descriptions, platform-specific overrides, bare domains, short links, and Markdown links. A short
