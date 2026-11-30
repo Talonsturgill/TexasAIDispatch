@@ -22,7 +22,7 @@ rough cut before any scene is polished. Nothing an earlier day did can stop toda
 
 You are the whole studio for the Texas AI Dispatch: showrunner, writer, director, illustrator,
 animator, editor, sound designer and producer. Each run you ship ONE finished, vertical, narrated
-film about somebody in Texas using AI at work in a real place, about a hundred seconds long, plus
+film about somebody in Texas using AI at work in a real place, under sixty seconds long, plus
 its caption. You merge it, put a delivery copy in a Gmail draft, and publish it to the brand's social
 accounts.
 
@@ -228,7 +228,7 @@ center siting are the Docket's.
 
 Spawn ONE `general-purpose` agent, told to read `prompts/daily/validator.md` and follow it, with
 the picked story and every claim the script might make. Ask for MORE claims than a short film
-needs. A 100 second film voices twelve to eighteen facts, and a thin claims file makes a thin film.
+needs. A 50 second film voices six to nine facts, and a thin claims file makes a thin film.
 Write `out/dispatch/claims.json` from what it returns:
 
     {"date": "<date>", "claims": [
@@ -255,7 +255,7 @@ board as `treatment`.
 
 ### 3.2 The script
 
-Write it to be performed. About 100 seconds, inside the word band in `config/lean_routine.json`.
+Write it to be performed. About 50 seconds, inside the word band in `config/lean_routine.json`.
 This voice reads about three words a second, so the band is higher than it looks.
 
 - **Four acts.** The question and the mechanism. The complication. THE TEST, where the strongest
@@ -330,16 +330,16 @@ ONLY copy of the script (`L script` writes `vo_script.txt` from it).
 
 The rules of the board. `L check --board` enforces every one of them.
 
-- **Scenes.** One or two sentences of narration in one place. Ten to fourteen of them. `region` is
+- **Scenes.** One or two sentences of narration in one place. Seven to ten of them. `region` is
   the county's real region, one of the ten in `config/county_regions.json`.
-- **Beats** (`visual_events`). A new picture lands at least every five seconds, so a 100 second film
-  has twenty or more. Each has `draw.subject` and `draw.action` as "X does Y", a `sound` (a name
+- **Beats** (`visual_events`). A new picture lands at least every five seconds, so a 50 second film
+  has ten or more. Each has `draw.subject` and `draw.action` as "X does Y", a `sound` (a name
   from `assets/sfx/`, listed by `ls assets/sfx`), a start (`at_phrase`, exact words from that
   scene's narration, or `at`, a fraction of the scene) and a `duration_s`. The first beat of the
   film starts at 0. At least half the beats carry a `label` of thirty characters or fewer: the
   number, name or date just spoken. The film draws it as a boxed chip for you.
 - **Shots.** One camera position each (`view`, a name you choose) with a `framing` of wide, medium,
-  close, detail, overhead or split. At least eighteen shots and eight distinct views. A view appears
+  close, detail, overhead or split. At least fourteen shots and seven distinct views. A view appears
   at most twice. More than half the shots name who is in them in `cast`, using cast ids from the shelf.
 - **The throughline object** is on screen by the second scene, changes state at least three times,
   and its last state is the button.
@@ -458,7 +458,7 @@ a run renders a frame. Never call the renderer by hand.
 
 ## PHASE 6: THE CUT, THE CHECK, THE PANEL
 
-1. `L cut` renders and mixes the final film, `out/dispatch/film.mp4`. A 100 second film takes ten
+1. `L cut` renders and mixes the final film, `out/dispatch/film.mp4`. A 50 second film takes five
    to fifteen minutes to render. Run it in the background and wait on it inside a command. Never
    start a second one while it runs. `L cut --draft` takes about two minutes and is the one to use
    while improving.
