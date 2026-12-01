@@ -95,6 +95,14 @@ first 6. The measured gap says Texas loses it there.
   lifts away by 3.2 seconds (`look/Hook.tsx`).
 - **The first sentence of narration pays the hook off within 6 seconds.**
 - **Something changes before second three.** A snag pops free, a box locks, a number lands.
+- **The picture keeps moving through seconds 1 to 3.** Measured December 1st on the fifteen studio
+  films of November 14th to 29th: picture motion in that window (hook and caption rows masked)
+  tracked the share of TikTok viewers still there at second 3 (r = 0.57, small sample). The three
+  stillest openings held 31 to 35 percent, the trash truck and the server walking out 53 to 59. So
+  the first shot's action runs through the whole hook, not one pop at 0.0 s and a held pose after,
+  and the engine adds an opening drive (`openingDrive` in `daily/DailyFilm.tsx`): the camera pushes
+  in and sways across the first shot for its first 3.4 seconds. `motion_check.py` measures the
+  window, and `lean.py check` notes an opening under 3.0.
 
 ## The tone rotation
 
