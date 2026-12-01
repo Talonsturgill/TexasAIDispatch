@@ -105,6 +105,27 @@ const v2Camera = (shot: FilmShot, shots: FilmShot[], time: number) => {
   };
 };
 
+/**
+ * THE OPENING DRIVE (December 1st, 2026). Measured on the fifteen studio films of November 14th to
+ * 29th: how much the PICTURE moves in seconds 1 to 3 (hook and caption rows masked out) tracked how
+ * many TikTok viewers were still there at second 3 (r = 0.57). The three stillest openings (Mars,
+ * the refinery gauge, the dispatch console) held 31 to 35 percent. The strongest (the trash truck,
+ * the server walking out) kept moving through the whole window and held 53 to 59 percent.
+ *
+ * So the first shot never holds still while the hook is up: the camera travels in and across it
+ * for the first OPEN_S seconds (a push in, with a sideways sway out and back), then hands the shot
+ * back to its own push. Only the first shot, and only with the studio on. Every value comes from the clock.
+ */
+export const OPEN_S = 3.4;
+export const openingDrive = (index: number, time: number) => {
+  if (index !== 0) return {scale: 0, x: 0, y: 0};
+  const u = Math.min(1, Math.max(0, time / OPEN_S));
+  const e = 0.5 - 0.5 * Math.cos(Math.PI * u);
+  // In and across, then back across: the sideways travel returns to centre by OPEN_S, so a cast
+  // member standing near either edge is never pushed out of frame (the shot has no subject position).
+  return {scale: 0.15 * e, x: 52 * Math.sin(Math.PI * u), y: 10 * e};
+};
+
 export const DailyFilm: React.FC<DispatchProps> = (props) => {
   if (lookActive(props as DailyBoard)) return <DailyFilmV2 {...props} />;
   return <DailyFilmV1 {...props} />;
@@ -219,8 +240,9 @@ const DailyFilmV2: React.FC<DispatchProps> = (props) => {
   const acting = studio ? {time, beats, hits} : null;
   const sw = studio ? whip(time, shots.map((s) => Math.round(s.start_s * fps) / fps)) : {x: 0, blur: 0, scale: 0};
   const pulse = studio ? Math.exp(-sinceBeat(time, beats) / 0.18) : 0;
-  const camX = cam.x + hit.x + sw.x, camY = cam.y + hit.y;
-  const camScale = (studio ? 1 + (cam.scale - 1) * 0.8 : cam.scale) + hit.scale + sw.scale;
+  const drive = studio ? openingDrive(shots.indexOf(shot), time) : {scale: 0, x: 0, y: 0};
+  const camX = cam.x + hit.x + sw.x + drive.x, camY = cam.y + hit.y + drive.y;
+  const camScale = (studio ? 1 + (cam.scale - 1) * 0.8 : cam.scale) + hit.scale + sw.scale + drive.scale;
   const blurId = `studio-mb-${frame}`;
   const camFilter = studio
     ? (sw.blur > 0.5 ? `url(#${blurId})` : undefined)
