@@ -1,0 +1,1604 @@
+{
+  "date": "2026-11-30",
+  "title": "The draft and the check",
+  "topic": "In Wise County, staff upload the National Weather Service forecast to GovAI, the county's internal AI platform, which drafts the weather briefing in the county's format in minutes, while staff verify every draft and a sheriff's captain checks its answers against the source after it sometimes cited outdated law.",
+  "tone": "win",
+  "hook": "Storm's coming. No briefing yet.",
+  "beat": "weather-and-emergency",
+  "episode": "draft-check-1130",
+  "entities": [
+    "Wise County",
+    "GovAI",
+    "Wise County Sheriff's Office",
+    "National Weather Service"
+  ],
+  "treatment": {
+    "logline": "A gray forecast PDF goes into Wise County's GovAI and comes back as a sorted draft briefing in minutes, and a person still checks every draft because the tool once handed a sheriff's captain outdated law.",
+    "cold_open": "An emergency management staffer at her desk braces as the forecast PDF pours out of her monitor as a long gray scroll and slaps onto the desk, while a storm shelf rolls over the post oaks outside and lightning flashes the window.",
+    "turn": "A sheriff's captain asks GovAI about the legal age for selling cigarettes and it proudly hands back a yellowed, cobwebbed law page with a moth flying out, so he lays the original source beside it and checks.",
+    "button": "The captain hands the VERIFIED briefing back, it folds into a paper plane and flies out the window over the post oaks under a clearing sky while the staffer lifts a coffee that is still steaming."
+  },
+  "hero": {
+    "name": "GovAI, the county's drafting machine",
+    "why": "a friendly console with a face and a feed slot that eats a gray scroll and deals it into three coloured lanes; no film has drawn it and it is the tool the story is about"
+  },
+  "throughline": {
+    "object": "the weather briefing page",
+    "states": [
+      {
+        "scene_id": "s1",
+        "state": "a gray forecast scroll spilling off the desk"
+      },
+      {
+        "scene_id": "s3",
+        "state": "a draft page with three coloured bands and a DRAFT stamp"
+      },
+      {
+        "scene_id": "s8",
+        "state": "every band ticked in red pen and stamped VERIFIED"
+      },
+      {
+        "scene_id": "s9",
+        "state": "folded into a paper plane and flying out the window"
+      }
+    ]
+  },
+  "fingerprint": {
+    "pov": "over the staffer's desk, then inside the machine",
+    "layout": "a county office with a tall window onto Cross Timbers post oaks",
+    "hero_treatment": "a rounded cream console with a screen face, a feed slot and a dealing arm",
+    "palette": "warm amber office, violet storm sky, red, amber and blue bands"
+  },
+  "music": {
+    "track": "amazing_plan"
+  },
+  "wall_views": [
+    "machine-cutaway",
+    "source-split",
+    "clock-wedge",
+    "badge-board"
+  ],
+  "credits": "TEXAS AI DOCKET\nSOURCES\nTexas County Progress, June 15th, 2026\nTexas County Progress, June 9th, 2025\nILLUSTRATION\nOriginal authored drawings\nPeople shown are illustrative\nMUSIC\n\"Amazing Plan\" by Kevin MacLeod (incompetech.com) - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) - trimmed and synced to picture",
+  "scenes": [
+    {
+      "id": "s1",
+      "county": "Wise",
+      "region": "cross_timbers",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "When weather heads for Wise County, somebody turns the forecast into a briefing.",
+      "vo_claims": [
+        "c4"
+      ],
+      "visual_events": [
+        {
+          "id": "s1-pour",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "paper_photo_slide",
+          "label": "Wise County, Texas",
+          "draw": {
+            "subject": "the gray forecast scroll",
+            "action": "pours out of the monitor and spills off the desk",
+            "emotion": "the staffer braces, brows up"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s1-storm",
+          "at_phrase": "somebody turns",
+          "duration_s": 1.2,
+          "sound": "thunder_far",
+          "draw": {
+            "subject": "the storm shelf outside the window",
+            "action": "flashes with lightning as the scroll slaps down on the desk",
+            "emotion": "the staffer turns to the window, worried"
+          },
+          "at_s": 2.61
+        }
+      ],
+      "start_s": 0.0,
+      "duration_s": 4.95,
+      "planes": []
+    },
+    {
+      "id": "s2",
+      "county": "Wise",
+      "region": "cross_timbers",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "Staff upload the National Weather Service forecast to an assistant on GovAI.",
+      "vo_claims": [
+        "c4",
+        "c2b"
+      ],
+      "visual_events": [
+        {
+          "id": "s2-feed",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "document_parse",
+          "label": "Weather Service forecast",
+          "draw": {
+            "subject": "the staffer",
+            "action": "feeds the gray scroll into the machine's slot",
+            "emotion": "determined"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s2-wake",
+          "at_phrase": "an assistant on GovAI",
+          "duration_s": 1.2,
+          "sound": "robot_servo",
+          "label": "GovAI",
+          "draw": {
+            "subject": "GovAI",
+            "action": "wakes, opens its eyes and leans in to swallow the scroll",
+            "emotion": "eager"
+          },
+          "at_s": 2.76
+        }
+      ],
+      "start_s": 4.95,
+      "duration_s": 4.43,
+      "planes": []
+    },
+    {
+      "id": "s3",
+      "county": "Wise",
+      "region": "cross_timbers",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "Back comes a draft in the county's format, with hazards, timing and impacts organized.",
+      "vo_claims": [
+        "c4"
+      ],
+      "visual_events": [
+        {
+          "id": "s3-deal",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "derivation_unfold",
+          "label": "Draft in the county format",
+          "draw": {
+            "subject": "the machine's rollers and dealing arm",
+            "action": "cut the scroll into strips and deal them into three lit lanes"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s3-bands",
+          "at_phrase": "with hazards, timing and impacts",
+          "duration_s": 1.4,
+          "sound": "result_shelf_stop",
+          "label": "Hazards. Timing. Impacts.",
+          "draw": {
+            "subject": "the draft page",
+            "action": "slides out with three coloured bands slamming in one by one and a gray DRAFT stamp",
+            "emotion": "the staffer leans in, surprised"
+          },
+          "at_s": 2.16
+        }
+      ],
+      "start_s": 9.38,
+      "duration_s": 4.94,
+      "planes": []
+    },
+    {
+      "id": "s4",
+      "county": "Wise",
+      "region": "cross_timbers",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "A briefing that took fifteen to twenty minutes can now be done in under five.",
+      "vo_claims": [
+        "c6"
+      ],
+      "visual_events": [
+        {
+          "id": "s4-wedge",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "decision_stop",
+          "label": "15 to 20 minutes",
+          "draw": {
+            "subject": "a red wedge on the office clock",
+            "action": "sweeps out from twelve to the twenty minute mark"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s4-shrink",
+          "at_phrase": "can now be done",
+          "duration_s": 1.2,
+          "sound": "reuse_tile_lock",
+          "label": "Under five minutes",
+          "draw": {
+            "subject": "the red wedge",
+            "action": "snaps back to a green sliver under five",
+            "emotion": "the staffer grins with her coffee still steaming"
+          },
+          "at_s": 2.52
+        }
+      ],
+      "start_s": 14.32,
+      "duration_s": 4.48,
+      "planes": []
+    },
+    {
+      "id": "s5",
+      "county": "Wise",
+      "region": "cross_timbers",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "Over two hundred workers signed up, and the platform has handled more than twenty five hundred prompts.",
+      "vo_claims": [
+        "c7",
+        "c9"
+      ],
+      "visual_events": [
+        {
+          "id": "s5-badges",
+          "duration_s": 1.6,
+          "sound": "sensor_heartbeat",
+          "label": "200+ registered users",
+          "draw": {
+            "subject": "a pegboard of county ID badges",
+            "action": "flips on row after row, gray to lit",
+            "emotion": "the staffer watches, eyebrows up"
+          },
+          "at": 0.0,
+          "at_s": 0.0
+        },
+        {
+          "id": "s5-count",
+          "at_phrase": "more than twenty five hundred",
+          "duration_s": 1.4,
+          "sound": "freight_count",
+          "label": "2,500+ prompts",
+          "draw": {
+            "subject": "prompt slips",
+            "action": "pile into GovAI's slot until they overflow as its counter rolls to 2,500",
+            "emotion": "GovAI beams"
+          },
+          "at_s": 3.38
+        }
+      ],
+      "start_s": 18.8,
+      "duration_s": 5.54,
+      "planes": []
+    },
+    {
+      "id": "s6",
+      "county": "Wise",
+      "region": "cross_timbers",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "Then a sheriff's captain tested it on the legal age for selling cigarettes. Sometimes it cited outdated law.",
+      "vo_claims": [
+        "c15",
+        "c10",
+        "c10b"
+      ],
+      "visual_events": [
+        {
+          "id": "s6-ask",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "document_parse",
+          "label": "Sheriff's captain",
+          "draw": {
+            "subject": "the captain",
+            "action": "types a question into GovAI",
+            "emotion": "thinking, one brow up"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s6-dust",
+          "at_phrase": "Sometimes it cited",
+          "duration_s": 1.6,
+          "sound": "warning_bloom",
+          "label": "Outdated law",
+          "draw": {
+            "subject": "GovAI",
+            "action": "proudly hands out a yellowed, cobwebbed law page as a moth flies out of it",
+            "emotion": "the captain's brows go flat"
+          },
+          "at_s": 4.52
+        }
+      ],
+      "start_s": 24.34,
+      "duration_s": 6.74,
+      "planes": []
+    },
+    {
+      "id": "s7",
+      "county": "Wise",
+      "region": "cross_timbers",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "So he checks its conclusions against the source, every time.",
+      "vo_claims": [
+        "c11"
+      ],
+      "visual_events": [
+        {
+          "id": "s7-split",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "proof_gate_clamp",
+          "label": "Checked against the source",
+          "draw": {
+            "subject": "the captain",
+            "action": "lays the original source beside the dusty answer and a red seam glows where they differ",
+            "emotion": "determined"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s7-strike",
+          "at_phrase": "every time",
+          "duration_s": 1.0,
+          "sound": "pencil_scratch",
+          "label": "Every time",
+          "draw": {
+            "subject": "the captain's red pen",
+            "action": "strikes a line through the cobwebbed page"
+          },
+          "at_s": 2.66
+        }
+      ],
+      "start_s": 31.08,
+      "duration_s": 3.7,
+      "planes": []
+    },
+    {
+      "id": "s8",
+      "county": "Wise",
+      "region": "cross_timbers",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "Each draft gets the same check. Staff verify it before it goes out.",
+      "vo_claims": [
+        "c5"
+      ],
+      "visual_events": [
+        {
+          "id": "s8-tick",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "pencil_scratch",
+          "label": "Reviewed and verified",
+          "draw": {
+            "subject": "the staffer's red pen",
+            "action": "ticks each coloured band of the draft",
+            "emotion": "focused"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s8-stamp",
+          "at_phrase": "before it goes out",
+          "duration_s": 1.02,
+          "sound": "review_stamp",
+          "label": "VERIFIED",
+          "draw": {
+            "subject": "the stamp",
+            "action": "lands on the page from above and DRAFT flips to VERIFIED",
+            "emotion": "the staffer is proud"
+          },
+          "at_s": 3.2
+        }
+      ],
+      "start_s": 34.78,
+      "duration_s": 4.22,
+      "planes": []
+    },
+    {
+      "id": "s9",
+      "county": "Wise",
+      "region": "cross_timbers",
+      "interior": true,
+      "camera_strategy": "dollyThrough",
+      "vo": "The captain trusts it for speed, not for the final word. A machine writes the draft. A person still checks it.",
+      "vo_claims": [
+        "c14"
+      ],
+      "visual_events": [
+        {
+          "id": "s9-hand",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "paper_photo_slide",
+          "label": "Speed, then a person's check",
+          "draw": {
+            "subject": "the captain",
+            "action": "hands the VERIFIED page back to the staffer and nods as she folds it",
+            "emotion": "both smile"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s9-plane",
+          "at_phrase": "A person still checks it",
+          "duration_s": 1.8,
+          "sound": "whip_whoosh",
+          "draw": {
+            "subject": "the staffer",
+            "action": "gives the verified briefing one last check, then launches it as a paper plane out the window",
+            "emotion": "happy"
+          },
+          "at_s": 5.19
+        }
+      ],
+      "start_s": 39.0,
+      "duration_s": 7.74,
+      "planes": []
+    }
+  ],
+  "shots": [
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s1-pour",
+      "id": "s1-a",
+      "scene_id": "s1",
+      "framing": "medium",
+      "view": "desk-close",
+      "cast": [
+        "operator"
+      ],
+      "start_s": 0.0,
+      "duration_s": 2.61
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s1-pour",
+      "id": "s1-b",
+      "scene_id": "s1",
+      "framing": "close",
+      "view": "window-storm",
+      "cast": [
+        "operator"
+      ],
+      "at_phrase": "somebody turns",
+      "start_s": 2.61,
+      "duration_s": 2.34
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s2-feed",
+      "id": "s2-a",
+      "scene_id": "s2",
+      "framing": "medium",
+      "view": "feed-slot",
+      "cast": [
+        "operator"
+      ],
+      "start_s": 4.95,
+      "duration_s": 2.76
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s2-feed",
+      "id": "s2-b",
+      "scene_id": "s2",
+      "framing": "close",
+      "view": "govai-face",
+      "at_phrase": "an assistant on GovAI",
+      "start_s": 7.71,
+      "duration_s": 1.67
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s3-deal",
+      "id": "s3-a",
+      "scene_id": "s3",
+      "framing": "detail",
+      "view": "machine-cutaway",
+      "start_s": 9.38,
+      "duration_s": 2.16
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s3-deal",
+      "id": "s3-b",
+      "scene_id": "s3",
+      "framing": "medium",
+      "view": "draft-out",
+      "cast": [
+        "operator"
+      ],
+      "at_phrase": "with hazards, timing and impacts",
+      "start_s": 11.54,
+      "duration_s": 2.78
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s4-wedge",
+      "id": "s4-a",
+      "scene_id": "s4",
+      "framing": "close",
+      "view": "clock-wedge",
+      "cast": [
+        "operator"
+      ],
+      "start_s": 14.32,
+      "duration_s": 4.48
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s5-badges",
+      "id": "s5-a",
+      "scene_id": "s5",
+      "framing": "wide",
+      "view": "badge-board",
+      "cast": [
+        "operator"
+      ],
+      "start_s": 18.8,
+      "duration_s": 3.38
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s5-badges",
+      "id": "s5-b",
+      "scene_id": "s5",
+      "framing": "medium",
+      "view": "prompt-stream",
+      "cast": [
+        "operator"
+      ],
+      "at_phrase": "more than twenty five hundred",
+      "start_s": 22.18,
+      "duration_s": 2.16
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s6-ask",
+      "id": "s6-a",
+      "scene_id": "s6",
+      "framing": "medium",
+      "view": "captain-desk",
+      "cast": [
+        "resident"
+      ],
+      "start_s": 24.34,
+      "duration_s": 4.52
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s6-ask",
+      "id": "s6-b",
+      "scene_id": "s6",
+      "framing": "close",
+      "view": "cobweb-page",
+      "cast": [
+        "resident"
+      ],
+      "at_phrase": "Sometimes it cited",
+      "start_s": 28.86,
+      "duration_s": 2.22
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s7-split",
+      "id": "s7-a",
+      "scene_id": "s7",
+      "framing": "split",
+      "view": "source-split",
+      "cast": [
+        "resident"
+      ],
+      "start_s": 31.08,
+      "duration_s": 3.7
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s8-tick",
+      "id": "s8-a",
+      "scene_id": "s8",
+      "framing": "detail",
+      "view": "pen-ticks",
+      "cast": [
+        "operator"
+      ],
+      "start_s": 34.78,
+      "duration_s": 3.2
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s8-tick",
+      "id": "s8-b",
+      "scene_id": "s8",
+      "framing": "overhead",
+      "view": "stamp-top",
+      "cast": [
+        "operator"
+      ],
+      "at_phrase": "before it goes out",
+      "start_s": 37.98,
+      "duration_s": 1.02
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s9-hand",
+      "id": "s9-a",
+      "scene_id": "s9",
+      "framing": "medium",
+      "view": "handoff",
+      "cast": [
+        "operator",
+        "resident"
+      ],
+      "start_s": 39.0,
+      "duration_s": 3.54
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s9-hand",
+      "id": "s9-c",
+      "scene_id": "s9",
+      "framing": "detail",
+      "view": "draft-out",
+      "cast": [
+        "operator"
+      ],
+      "at_phrase": "A machine writes the draft",
+      "start_s": 42.54,
+      "duration_s": 1.65
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s9-hand",
+      "id": "s9-b",
+      "scene_id": "s9",
+      "framing": "wide",
+      "view": "plane-out",
+      "cast": [
+        "operator"
+      ],
+      "at_phrase": "A person still checks it",
+      "start_s": 44.19,
+      "duration_s": 2.55
+    }
+  ],
+  "runtime_s": 46.74,
+  "captions": [
+    {
+      "id": "c1",
+      "start": 0.72,
+      "end": 2.57,
+      "text": "When weather heads for Wise County,"
+    },
+    {
+      "id": "c2",
+      "start": 2.61,
+      "end": 4.86,
+      "text": "somebody turns the forecast into a briefing."
+    },
+    {
+      "id": "c3",
+      "start": 5.04,
+      "end": 7.1,
+      "text": "Staff upload the National Weather Service"
+    },
+    {
+      "id": "c4",
+      "start": 7.14,
+      "end": 9.145,
+      "text": "forecast to an assistant on GovAI."
+    },
+    {
+      "id": "c5",
+      "start": 9.56,
+      "end": 11.5,
+      "text": "Back comes a draft in the county's format,"
+    },
+    {
+      "id": "c6",
+      "start": 11.54,
+      "end": 14.24,
+      "text": "with hazards, timing and impacts organized."
+    },
+    {
+      "id": "c7",
+      "start": 14.4,
+      "end": 16.45,
+      "text": "A briefing that took fifteen to twenty"
+    },
+    {
+      "id": "c8",
+      "start": 16.49,
+      "end": 18.62,
+      "text": "minutes can now be done in under five."
+    },
+    {
+      "id": "c9",
+      "start": 18.98,
+      "end": 20.95,
+      "text": "Over two hundred workers signed up,"
+    },
+    {
+      "id": "c10",
+      "start": 20.99,
+      "end": 22.14,
+      "text": "and the platform has handled"
+    },
+    {
+      "id": "c11",
+      "start": 22.18,
+      "end": 24.16,
+      "text": "more than twenty five hundred prompts."
+    },
+    {
+      "id": "c12",
+      "start": 24.52,
+      "end": 26.25,
+      "text": "Then a sheriff's captain tested it"
+    },
+    {
+      "id": "c13",
+      "start": 26.29,
+      "end": 28.4,
+      "text": "on the legal age for selling cigarettes."
+    },
+    {
+      "id": "c14",
+      "start": 28.86,
+      "end": 30.94,
+      "text": "Sometimes it cited outdated law."
+    },
+    {
+      "id": "c15",
+      "start": 31.22,
+      "end": 32.26,
+      "text": "So he checks its"
+    },
+    {
+      "id": "c16",
+      "start": 32.3,
+      "end": 33.7,
+      "text": "conclusions against the source,"
+    },
+    {
+      "id": "c17",
+      "start": 33.74,
+      "end": 34.64,
+      "text": "every time."
+    },
+    {
+      "id": "c18",
+      "start": 34.92,
+      "end": 36.8,
+      "text": "Each draft gets the same check."
+    },
+    {
+      "id": "c19",
+      "start": 36.9,
+      "end": 38.9,
+      "text": "Staff verify it before it goes out."
+    },
+    {
+      "id": "c20",
+      "start": 39.1,
+      "end": 40.85,
+      "text": "The captain trusts it for speed,"
+    },
+    {
+      "id": "c21",
+      "start": 40.89,
+      "end": 42.32,
+      "text": "not for the final word."
+    },
+    {
+      "id": "c22",
+      "start": 42.54,
+      "end": 44.15,
+      "text": "A machine writes the draft."
+    },
+    {
+      "id": "c23",
+      "start": 44.19,
+      "end": 45.84,
+      "text": "A person still checks it."
+    }
+  ],
+  "credits_s": 5.0,
+  "look": "v2",
+  "words": [
+    {
+      "word": "When",
+      "start": 0.72,
+      "end": 1.04
+    },
+    {
+      "word": "weather",
+      "start": 1.04,
+      "end": 1.32
+    },
+    {
+      "word": "heads",
+      "start": 1.32,
+      "end": 1.58
+    },
+    {
+      "word": "for",
+      "start": 1.58,
+      "end": 1.83
+    },
+    {
+      "word": "Wise",
+      "start": 1.83,
+      "end": 2.16
+    },
+    {
+      "word": "County,",
+      "start": 2.16,
+      "end": 2.61
+    },
+    {
+      "word": "somebody",
+      "start": 2.61,
+      "end": 3.03
+    },
+    {
+      "word": "turns",
+      "start": 3.03,
+      "end": 3.3
+    },
+    {
+      "word": "the",
+      "start": 3.3,
+      "end": 3.59
+    },
+    {
+      "word": "forecast",
+      "start": 3.59,
+      "end": 3.91
+    },
+    {
+      "word": "into",
+      "start": 3.91,
+      "end": 4.13
+    },
+    {
+      "word": "a",
+      "start": 4.13,
+      "end": 4.38
+    },
+    {
+      "word": "briefing.",
+      "start": 4.38,
+      "end": 4.86
+    },
+    {
+      "word": "Staff",
+      "start": 5.04,
+      "end": 5.59
+    },
+    {
+      "word": "upload",
+      "start": 5.59,
+      "end": 5.91
+    },
+    {
+      "word": "the",
+      "start": 5.91,
+      "end": 6.17
+    },
+    {
+      "word": "National",
+      "start": 6.17,
+      "end": 6.45
+    },
+    {
+      "word": "Weather",
+      "start": 6.45,
+      "end": 6.75
+    },
+    {
+      "word": "Service",
+      "start": 6.75,
+      "end": 7.14
+    },
+    {
+      "word": "forecast",
+      "start": 7.14,
+      "end": 7.5
+    },
+    {
+      "word": "to",
+      "start": 7.5,
+      "end": 7.71
+    },
+    {
+      "word": "an",
+      "start": 7.71,
+      "end": 7.95
+    },
+    {
+      "word": "assistant",
+      "start": 7.95,
+      "end": 8.3
+    },
+    {
+      "word": "on",
+      "start": 8.3,
+      "end": 8.643
+    },
+    {
+      "word": "GovAI.",
+      "start": 8.643,
+      "end": 9.145
+    },
+    {
+      "word": "Back",
+      "start": 9.56,
+      "end": 9.99
+    },
+    {
+      "word": "comes",
+      "start": 9.99,
+      "end": 10.16
+    },
+    {
+      "word": "a",
+      "start": 10.16,
+      "end": 10.34
+    },
+    {
+      "word": "draft",
+      "start": 10.34,
+      "end": 10.55
+    },
+    {
+      "word": "in",
+      "start": 10.55,
+      "end": 10.7
+    },
+    {
+      "word": "the",
+      "start": 10.7,
+      "end": 10.88
+    },
+    {
+      "word": "county's",
+      "start": 10.88,
+      "end": 11.18
+    },
+    {
+      "word": "format,",
+      "start": 11.18,
+      "end": 11.54
+    },
+    {
+      "word": "with",
+      "start": 11.54,
+      "end": 11.93
+    },
+    {
+      "word": "hazards,",
+      "start": 11.93,
+      "end": 12.4
+    },
+    {
+      "word": "timing",
+      "start": 12.4,
+      "end": 12.8
+    },
+    {
+      "word": "and",
+      "start": 12.8,
+      "end": 13.15
+    },
+    {
+      "word": "impacts",
+      "start": 13.15,
+      "end": 13.64
+    },
+    {
+      "word": "organized.",
+      "start": 13.64,
+      "end": 14.24
+    },
+    {
+      "word": "A",
+      "start": 14.4,
+      "end": 14.84
+    },
+    {
+      "word": "briefing",
+      "start": 14.84,
+      "end": 15.08
+    },
+    {
+      "word": "that",
+      "start": 15.08,
+      "end": 15.29
+    },
+    {
+      "word": "took",
+      "start": 15.29,
+      "end": 15.64
+    },
+    {
+      "word": "fifteen",
+      "start": 15.64,
+      "end": 15.97
+    },
+    {
+      "word": "to",
+      "start": 15.97,
+      "end": 16.19
+    },
+    {
+      "word": "twenty",
+      "start": 16.19,
+      "end": 16.49
+    },
+    {
+      "word": "minutes",
+      "start": 16.49,
+      "end": 16.84
+    },
+    {
+      "word": "can",
+      "start": 16.84,
+      "end": 17.13
+    },
+    {
+      "word": "now",
+      "start": 17.13,
+      "end": 17.28
+    },
+    {
+      "word": "be",
+      "start": 17.28,
+      "end": 17.42
+    },
+    {
+      "word": "done",
+      "start": 17.42,
+      "end": 17.57
+    },
+    {
+      "word": "in",
+      "start": 17.57,
+      "end": 17.77
+    },
+    {
+      "word": "under",
+      "start": 17.77,
+      "end": 18.1
+    },
+    {
+      "word": "five.",
+      "start": 18.1,
+      "end": 18.62
+    },
+    {
+      "word": "Over",
+      "start": 18.98,
+      "end": 19.58
+    },
+    {
+      "word": "two",
+      "start": 19.58,
+      "end": 19.88
+    },
+    {
+      "word": "hundred",
+      "start": 19.88,
+      "end": 20.1
+    },
+    {
+      "word": "workers",
+      "start": 20.1,
+      "end": 20.44
+    },
+    {
+      "word": "signed",
+      "start": 20.44,
+      "end": 20.69
+    },
+    {
+      "word": "up,",
+      "start": 20.69,
+      "end": 20.99
+    },
+    {
+      "word": "and",
+      "start": 20.99,
+      "end": 21.23
+    },
+    {
+      "word": "the",
+      "start": 21.23,
+      "end": 21.46
+    },
+    {
+      "word": "platform",
+      "start": 21.46,
+      "end": 21.72
+    },
+    {
+      "word": "has",
+      "start": 21.72,
+      "end": 21.94
+    },
+    {
+      "word": "handled",
+      "start": 21.94,
+      "end": 22.18
+    },
+    {
+      "word": "more",
+      "start": 22.18,
+      "end": 22.37
+    },
+    {
+      "word": "than",
+      "start": 22.37,
+      "end": 22.725
+    },
+    {
+      "word": "twenty",
+      "start": 22.725,
+      "end": 23.01
+    },
+    {
+      "word": "five",
+      "start": 23.01,
+      "end": 23.05
+    },
+    {
+      "word": "hundred",
+      "start": 23.05,
+      "end": 23.39
+    },
+    {
+      "word": "prompts.",
+      "start": 23.52,
+      "end": 24.16
+    },
+    {
+      "word": "Then",
+      "start": 24.52,
+      "end": 24.93
+    },
+    {
+      "word": "a",
+      "start": 24.93,
+      "end": 25.175
+    },
+    {
+      "word": "sheriff's",
+      "start": 25.175,
+      "end": 25.455
+    },
+    {
+      "word": "captain",
+      "start": 25.455,
+      "end": 25.79
+    },
+    {
+      "word": "tested",
+      "start": 25.79,
+      "end": 26.11
+    },
+    {
+      "word": "it",
+      "start": 26.11,
+      "end": 26.29
+    },
+    {
+      "word": "on",
+      "start": 26.29,
+      "end": 26.42
+    },
+    {
+      "word": "the",
+      "start": 26.42,
+      "end": 26.63
+    },
+    {
+      "word": "legal",
+      "start": 26.63,
+      "end": 26.92
+    },
+    {
+      "word": "age",
+      "start": 26.92,
+      "end": 27.16
+    },
+    {
+      "word": "for",
+      "start": 27.16,
+      "end": 27.42
+    },
+    {
+      "word": "selling",
+      "start": 27.42,
+      "end": 27.83
+    },
+    {
+      "word": "cigarettes.",
+      "start": 27.83,
+      "end": 28.4
+    },
+    {
+      "word": "Sometimes",
+      "start": 28.86,
+      "end": 29.29
+    },
+    {
+      "word": "it",
+      "start": 29.29,
+      "end": 29.55
+    },
+    {
+      "word": "cited",
+      "start": 29.55,
+      "end": 29.97
+    },
+    {
+      "word": "outdated",
+      "start": 29.97,
+      "end": 30.43
+    },
+    {
+      "word": "law.",
+      "start": 30.43,
+      "end": 30.94
+    },
+    {
+      "word": "So",
+      "start": 31.22,
+      "end": 31.61
+    },
+    {
+      "word": "he",
+      "start": 31.61,
+      "end": 31.8
+    },
+    {
+      "word": "checks",
+      "start": 31.8,
+      "end": 32.01
+    },
+    {
+      "word": "its",
+      "start": 32.01,
+      "end": 32.3
+    },
+    {
+      "word": "conclusions",
+      "start": 32.3,
+      "end": 32.73
+    },
+    {
+      "word": "against",
+      "start": 32.73,
+      "end": 33.07
+    },
+    {
+      "word": "the",
+      "start": 33.07,
+      "end": 33.31
+    },
+    {
+      "word": "source,",
+      "start": 33.31,
+      "end": 33.74
+    },
+    {
+      "word": "every",
+      "start": 33.74,
+      "end": 34.18
+    },
+    {
+      "word": "time.",
+      "start": 34.18,
+      "end": 34.64
+    },
+    {
+      "word": "Each",
+      "start": 34.92,
+      "end": 35.4
+    },
+    {
+      "word": "draft",
+      "start": 35.4,
+      "end": 35.66
+    },
+    {
+      "word": "gets",
+      "start": 35.66,
+      "end": 35.85
+    },
+    {
+      "word": "the",
+      "start": 35.85,
+      "end": 36.05
+    },
+    {
+      "word": "same",
+      "start": 36.05,
+      "end": 36.32
+    },
+    {
+      "word": "check.",
+      "start": 36.32,
+      "end": 36.8
+    },
+    {
+      "word": "Staff",
+      "start": 36.9,
+      "end": 37.4
+    },
+    {
+      "word": "verify",
+      "start": 37.4,
+      "end": 37.72
+    },
+    {
+      "word": "it",
+      "start": 37.72,
+      "end": 37.98
+    },
+    {
+      "word": "before",
+      "start": 37.98,
+      "end": 38.16
+    },
+    {
+      "word": "it",
+      "start": 38.16,
+      "end": 38.27
+    },
+    {
+      "word": "goes",
+      "start": 38.27,
+      "end": 38.45
+    },
+    {
+      "word": "out.",
+      "start": 38.45,
+      "end": 38.9
+    },
+    {
+      "word": "The",
+      "start": 39.1,
+      "end": 39.52
+    },
+    {
+      "word": "captain",
+      "start": 39.52,
+      "end": 39.77
+    },
+    {
+      "word": "trusts",
+      "start": 39.77,
+      "end": 40.0
+    },
+    {
+      "word": "it",
+      "start": 40.0,
+      "end": 40.15
+    },
+    {
+      "word": "for",
+      "start": 40.15,
+      "end": 40.4
+    },
+    {
+      "word": "speed,",
+      "start": 40.4,
+      "end": 40.89
+    },
+    {
+      "word": "not",
+      "start": 40.89,
+      "end": 41.28
+    },
+    {
+      "word": "for",
+      "start": 41.28,
+      "end": 41.41
+    },
+    {
+      "word": "the",
+      "start": 41.41,
+      "end": 41.57
+    },
+    {
+      "word": "final",
+      "start": 41.57,
+      "end": 41.84
+    },
+    {
+      "word": "word.",
+      "start": 41.84,
+      "end": 42.32
+    },
+    {
+      "word": "A",
+      "start": 42.54,
+      "end": 43.01
+    },
+    {
+      "word": "machine",
+      "start": 43.01,
+      "end": 43.28
+    },
+    {
+      "word": "writes",
+      "start": 43.28,
+      "end": 43.49
+    },
+    {
+      "word": "the",
+      "start": 43.49,
+      "end": 43.73
+    },
+    {
+      "word": "draft.",
+      "start": 43.73,
+      "end": 44.19
+    },
+    {
+      "word": "A",
+      "start": 44.19,
+      "end": 44.65
+    },
+    {
+      "word": "person",
+      "start": 44.65,
+      "end": 44.97
+    },
+    {
+      "word": "still",
+      "start": 44.97,
+      "end": 45.26
+    },
+    {
+      "word": "checks",
+      "start": 45.26,
+      "end": 45.5
+    },
+    {
+      "word": "it.",
+      "start": 45.5,
+      "end": 45.84
+    }
+  ],
+  "beats": [
+    0.557,
+    1.068,
+    1.602,
+    2.136,
+    2.647,
+    3.181,
+    3.715,
+    4.226,
+    4.76,
+    5.248,
+    5.782,
+    6.316,
+    6.827,
+    7.384,
+    7.918,
+    8.429,
+    8.94,
+    9.451,
+    9.985,
+    10.519,
+    11.029,
+    11.564,
+    12.098,
+    12.632,
+    13.142,
+    13.677,
+    14.187,
+    14.698,
+    15.209,
+    15.766,
+    16.277,
+    16.811,
+    17.322,
+    17.856,
+    18.367,
+    18.878,
+    19.412,
+    19.923,
+    20.503,
+    21.014,
+    21.525,
+    22.036,
+    22.547,
+    23.057,
+    23.615,
+    24.126,
+    24.66,
+    25.194,
+    25.704,
+    26.215,
+    26.773,
+    27.283,
+    27.818,
+    28.328,
+    28.862,
+    29.396,
+    29.884,
+    30.418,
+    30.929,
+    31.44,
+    31.974,
+    32.531,
+    33.065,
+    33.53,
+    34.087,
+    34.621,
+    35.155,
+    35.689,
+    36.2,
+    36.711,
+    37.222,
+    37.779,
+    38.29,
+    38.801,
+    39.335,
+    39.869,
+    40.38,
+    40.914,
+    41.424,
+    41.958,
+    42.469,
+    42.98,
+    43.514,
+    44.095,
+    44.582,
+    45.093,
+    45.604,
+    46.161,
+    46.672
+  ],
+  "timed_at": "2026-12-01T06:53:50+00:00",
+  "run_id": "2026-11-30"
+}
