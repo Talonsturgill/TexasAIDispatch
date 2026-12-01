@@ -69,9 +69,12 @@ export const CreditsCard: React.FC<{text: string}> = ({text}) => {
             fill="#ede6d6">Docket</text>
         </g>
         <path d={`M78 627H${78 + CREDIT_W * enter}`} stroke="#e0956a" strokeWidth={3}/>
-        <text x={78} y={704} fontSize={28} fontFamily={FONT.body} fill="#c9bece">Visit the Docket</text>
+        {/* THE CARD ASKS FOR THE FOLLOW. Reels reached about 10,000 people in 30 days and
+            gained no followers, and nobody can tap a printed address in a Reel, so the big line
+            is the one action a viewer can take from the film and the site rides in the small one. */}
+        <text x={78} y={704} fontSize={28} fontFamily={FONT.body} fill="#c9bece">A new story every day at texasaidocket.com</text>
         <text x={78} y={766} fontSize={46} fontWeight={700} fontFamily={FONT.body}
-          fill="#ede6d6">texasaidocket.com</text>
+          fill="#ede6d6">Follow Texas AI Docket</text>
         <path d={`M${SAFE_RIGHT - 57} 747h44m-15 -15 15 15-15 15`}
           fill="none" stroke="#e0956a" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round"/>
         {rows.map((row, i) => <text key={i} x={78} y={row.y} fontSize={row.size}
