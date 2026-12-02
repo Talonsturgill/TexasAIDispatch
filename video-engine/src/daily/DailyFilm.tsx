@@ -6,6 +6,7 @@ import {ArtDirectionProvider} from '../lib/artDirection';
 import {FONT, wrapToWidth} from '../lib/type';
 import {PlaceStage} from '../modern/PlaceStage';
 import {RegionStageV2} from '../look/regions';
+import {RegionStageV3} from '../look3/RegionV3';
 import {SHELF_CLASS, ShelfLight, ShelfStyle} from '../look/ShelfLift';
 import type {FilmShot} from '../modern/types';
 import {dailyEpisodes} from './registry';
@@ -389,7 +390,7 @@ const DailyFilmV3: React.FC<DispatchProps> = (props) => {
                 </div>
               ) : (
                 <PlaceStage board={board} scene={scene} shot={shot} time_s={time}>
-                  <RegionStageV2 frame={frame} shot_s={time - shot.start_s} scene_s={time - scene.start_s} />
+                  <RegionStageV3 frame={frame} shot_s={time - shot.start_s} scene_s={time - scene.start_s} />
                   <ShelfLight region={(scene as {region?: string}).region}>
                     <Episode board={board} scene={scene} shot={shot} time_s={time}
                       shot_s={time - shot.start_s} variant="a" />

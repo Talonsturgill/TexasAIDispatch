@@ -563,8 +563,11 @@ def plan_problems(board: dict, limits: dict, words: int) -> list[str]:
         label = str(e.get("label") or "").strip()
         if label:
             labels += 1
-            if len(label) > limits["label_chars_max"]:
+            claim, _, source = label.partition("\u00b7")    # look v3 plates set "CLAIM \u00b7 PER SOURCE" on two lines
+            if len(claim.strip()) > limits["label_chars_max"]:
                 out.append(f"label {label!r} is over {limits['label_chars_max']} characters")
+            if len(source.strip()) > 24:
+                out.append(f"label {label!r}: the source after the dot is over 24 characters")
             out += copy_problems("a label", label)
     if events and labels < len(events) / 2:
         out.append(f"{labels} of {len(events)} beats carry a label. At least half do: the number, name or date "

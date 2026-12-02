@@ -25,6 +25,7 @@ import {FieldsShelfGallery} from './episodes/sample-v2/shelf/FieldsGallery';
 import {ScienceShelfGallery} from './episodes/sample-v2/shelf/ScienceGallery';
 import {ChromeGalleryV3} from './episodes/sample-v3/ChromeGalleryV3';
 import {CastGalleryV3} from './episodes/sample-v3/CastGalleryV3';
+import {CottonTwinV3} from './episodes/sample-v3/CottonTwinV3';
 import {BoxOnBottomFilm} from './episodes/2026-11-15/BoxOnBottomFilm';
 import {SetsItDownFilm} from './episodes/2026-11-14/SetsItDownFilm';
 import {CreekWatchFilm} from './episodes/2026-11-16/CreekWatchFilm';
@@ -109,6 +110,7 @@ export const dailyEpisodes: Record<string, React.FC<FilmRenderProps>> = {
   'look-v2-shelf-science': ScienceShelfGallery,
   'look-v3-chrome': ChromeGalleryV3,
   'look-v3-cast': CastGalleryV3,
+  'sample-v3-cotton': CottonTwinV3,
   'sets-it-down-1114': SetsItDownFilm,
   'box-on-bottom-1115': BoxOnBottomFilm,
   'red-zone-1117': RedZoneFilm,
