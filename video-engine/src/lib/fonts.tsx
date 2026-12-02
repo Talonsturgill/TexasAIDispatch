@@ -49,13 +49,6 @@ export const FACES: Face[] = [
    probe: '400 16px'},
   {family: 'JetBrains Mono', file: 'fonts/JetBrainsMono-Bold.ttf', weight: '700',
    probe: '700 16px'},
-  // LOOK V3 (December 2nd, 2026). The slab and condensed voices a v3 film's art direction can pick.
-  // They live in public/fonts-v3, not public/fonts, because every file in public/fonts is a pinned
-  // capture dependency (config/retained_capture_sources.json). Licence: public/fonts-v3/OFL.txt.
-  {family: 'Zilla Slab', file: 'fonts-v3/ZillaSlab-Medium.ttf', weight: '500', probe: '500 16px'},
-  {family: 'Zilla Slab', file: 'fonts-v3/ZillaSlab-Bold.ttf', weight: '700', probe: '700 16px'},
-  {family: 'Oswald', file: 'fonts-v3/Oswald-Medium.ttf', weight: '500', probe: '500 16px'},
-  {family: 'Oswald', file: 'fonts-v3/Oswald-Bold.ttf', weight: '700', probe: '700 16px'},
 ];
 
 const faceCss = (f: Face) =>

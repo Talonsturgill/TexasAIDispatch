@@ -18,6 +18,7 @@ import {gradeFor, lookActive} from '../look/tokens';
 import {mix as mixHex} from '../look/color';
 import {ActingContext, Atmosphere, MotionBlurDefs, beatGrid, hitCamera, hitsFor, sinceBeat, studioOn, whip} from '../look/studio';
 import {ArtV3Provider, artFrom, lookV3} from '../look3/art';
+import {V3FontFaces} from '../look3/faces';
 import {GradeStageV3, TextureV3} from '../look3/Grade3';
 import {PlateV3} from '../look3/Plate';
 import {HOOK_V3_HOLD, TypeHookV3} from '../look3/TypeHook';
@@ -135,7 +136,7 @@ export const openingDrive = (index: number, time: number) => {
 };
 
 export const DailyFilm: React.FC<DispatchProps> = (props) => {
-  if (lookV3(props as DailyBoard)) return <DailyFilmV3 {...props} />;
+  if (lookV3(props as DailyBoard)) return <V3FontFaces><DailyFilmV3 {...props} /></V3FontFaces>;
   if (lookActive(props as DailyBoard)) return <DailyFilmV2 {...props} />;
   return <DailyFilmV1 {...props} />;
 };
