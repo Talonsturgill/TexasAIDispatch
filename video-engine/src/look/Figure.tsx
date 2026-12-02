@@ -1,6 +1,8 @@
 import React, {useId} from 'react';
 import {line, light, mix, shade} from './color';
 import {ActingContext, actedBlend, takeFor} from './studio';
+import {useArtV3} from '../look3/art';
+import {FigureV3} from '../look3/FigureV3';
 
 /**
  * FIGURE, the look v2 person (November 13th, 2026).
@@ -108,7 +110,14 @@ const blinkAt = (frame: number, seed: number) => {
   return k < 4 ? [1, 0.25, 0.1, 0.5][k] : 1;
 };
 
-export const Figure: React.FC<FigureProps> = ({
+/** inside a look v3 film (an ArtV3 context) every Figure is drawn by the v3 rig; elsewhere exactly as before */
+export const Figure: React.FC<FigureProps> = (props) => {
+  const art = useArtV3();
+  if (art) return <FigureV3 {...props} />;
+  return <FigureV2 {...props} />;
+};
+
+const FigureV2: React.FC<FigureProps> = ({
   frame, x, y, scale = 1, pose = 'stand', emotion = 'neutral', skin = SKIN_TONES[2], hair = 'short',
   hairColor = '#2b1a12', hat = 'none', hatColor = '#e8c36a', top = 'tee', shirt = '#3b82f6',
   pants = '#334155', turn = 0, poseBlend = 1, fromPose, walk, seed = 1, holding, glasses = false, build = 0.5,

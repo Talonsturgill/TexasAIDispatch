@@ -69,6 +69,9 @@ export const FONT = {
   display: '"Fraunces", Georgia, serif',
   body: '"Manrope", system-ui, sans-serif',
   mono: '"JetBrains Mono", ui-monospace, monospace',
+  // Look v3 only (look3/fonts.ts). Shipped in public/fonts-v3. No v1 or v2 drawing names these.
+  slab: '"Zilla Slab", Georgia, serif',
+  condensed: '"Oswald", system-ui, sans-serif',
 } as const;
 
 /** Advance width in ems, per character class, ABOVE the measured worst realistic case. */

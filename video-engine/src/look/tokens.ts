@@ -17,7 +17,13 @@ export const LOOK_V2_FROM = '2026-11-14';   // documentation only; config/lean_r
 
 export type LookBoard = {date?: string; look?: string; tone?: string};
 
-export const lookActive = (board: LookBoard): boolean => board.look === 'v2';
+/**
+ * True on a v2 board AND on a v3 board. Look v3 (look3/art.tsx) is built on the v2 machinery: the
+ * camera, the motion studio, the region stage and every v2 drawing an episode picks with this. Only
+ * the chrome, the grade and the people differ, and DailyFilm routes a v3 board to DailyFilmV3 before
+ * it asks this. Use `lookV3` from look3/art.tsx to tell the two apart.
+ */
+export const lookActive = (board: LookBoard): boolean => board.look === 'v2' || board.look === 'v3';
 
 /**
  * THE FIVE TONES. Every film declares one, the board check rotates them, and the tone picks the

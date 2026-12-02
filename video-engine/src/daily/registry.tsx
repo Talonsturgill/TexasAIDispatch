@@ -23,6 +23,8 @@ import {ClinicShelfGallery} from './episodes/sample-v2/shelf/ClinicGallery';
 import {ComputeShelfGallery} from './episodes/sample-v2/shelf/ComputeGallery';
 import {FieldsShelfGallery} from './episodes/sample-v2/shelf/FieldsGallery';
 import {ScienceShelfGallery} from './episodes/sample-v2/shelf/ScienceGallery';
+import {ChromeGalleryV3} from './episodes/sample-v3/ChromeGalleryV3';
+import {CastGalleryV3} from './episodes/sample-v3/CastGalleryV3';
 import {BoxOnBottomFilm} from './episodes/2026-11-15/BoxOnBottomFilm';
 import {SetsItDownFilm} from './episodes/2026-11-14/SetsItDownFilm';
 import {CreekWatchFilm} from './episodes/2026-11-16/CreekWatchFilm';
@@ -56,6 +58,10 @@ import {LeakReviewFilm} from '../modern/episodes/2026-10-21/LeakReviewFilm';
  * reference sheet for src/look/regions.tsx. Not an edition.
  * `look-v2-machines` stands each hero machine, library drawing or v2 by the board's look.
  * `look-v2-props` stands each common animal and prop, library drawing or v2 by the board's look.
+ * `look-v3-chrome` lays out the look v3 frame chrome: three art directions side by side, and every
+ * plate style with and without its source. Render it on a board with `look: "v3"`. Not an edition.
+ * `look-v3-cast` stands 24 people on the look v3 rig (look3/FigureV3.tsx): the roster and six invented
+ * ids, then faces close up, then one person through every turn and pose. Carries its own art. Not an edition.
  * `look-v2-shelf-kit` stands the kit set, library drawing or v2 by the board's look.
  * `look-v2-shelf-sensing` stands the sensing set, library drawing or v2 by the board's look.
  * `look-v2-shelf-football` stands the football set, library drawing or v2 by the board's look.
@@ -101,6 +107,8 @@ export const dailyEpisodes: Record<string, React.FC<FilmRenderProps>> = {
   'look-v2-shelf-compute': ComputeShelfGallery,
   'look-v2-shelf-fields': FieldsShelfGallery,
   'look-v2-shelf-science': ScienceShelfGallery,
+  'look-v3-chrome': ChromeGalleryV3,
+  'look-v3-cast': CastGalleryV3,
   'sets-it-down-1114': SetsItDownFilm,
   'box-on-bottom-1115': BoxOnBottomFilm,
   'red-zone-1117': RedZoneFilm,
