@@ -48,6 +48,8 @@ REPO = Path(__file__).resolve().parents[1]
 ENGINE = REPO / "video-engine" / "src"
 FONTS_TSX = ENGINE / "lib" / "fonts.tsx"
 TYPE_TS = ENGINE / "lib" / "type.ts"
+# Look v3 declares its two extra families beside the v3 film, outside the isolated renderer closure.
+V3_FACES_TSX = ENGINE / "look3" / "faces.tsx"
 PUBLIC = REPO / "video-engine" / "public"
 
 # Generic CSS families. A stack is allowed to end on one so a missing file degrades to
@@ -82,7 +84,13 @@ def check(verbose: bool = True) -> list[str]:
                 f"is set in and this checker read nothing at all"]
 
     faces = declared_faces(FONTS_TSX.read_text(encoding="utf-8"))
-    if not faces:
+    base_count = len(faces)
+    if V3_FACES_TSX.exists():
+        faces += declared_faces(V3_FACES_TSX.read_text(encoding="utf-8"))
+        if not (PUBLIC / "fonts-v3" / "OFL.txt").exists():
+            bad.append("video-engine/public/fonts-v3/OFL.txt is missing. The look v3 faces are "
+                       "redistributed under SIL OFL 1.1 and the licence has to travel with them.")
+    if not base_count:
         bad.append(f"{FONTS_TSX.relative_to(REPO)} declares no FACES, so either the list moved "
                    f"or the format changed and this check is reading nothing.")
     shipped = {f for f, _ in faces}
@@ -104,7 +112,7 @@ def check(verbose: bool = True) -> list[str]:
     for path in sorted(ENGINE.rglob("*.tsx")) + [TYPE_TS]:
         rel = path.relative_to(REPO)
         src = path.read_text(encoding="utf-8")
-        if path != TYPE_TS:
+        if path not in (TYPE_TS, V3_FACES_TSX):
             for m in LITERAL_RE.finditer(src):
                 line = src[:m.start()].count("\n") + 1
                 bad.append(f"{rel}:{line}: a font stack is written out here. Stacks live in "

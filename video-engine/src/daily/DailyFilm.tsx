@@ -6,6 +6,7 @@ import {ArtDirectionProvider} from '../lib/artDirection';
 import {FONT, wrapToWidth} from '../lib/type';
 import {PlaceStage} from '../modern/PlaceStage';
 import {RegionStageV2} from '../look/regions';
+import {RegionStageV3} from '../look3/RegionV3';
 import {SHELF_CLASS, ShelfLight, ShelfStyle} from '../look/ShelfLift';
 import type {FilmShot} from '../modern/types';
 import {dailyEpisodes} from './registry';
@@ -14,7 +15,15 @@ import {WordCaptions, type Word} from '../look/Captions';
 import {GradeStage} from '../look/Grade';
 import {HookTitle} from '../look/Hook';
 import {gradeFor, lookActive} from '../look/tokens';
+import {mix as mixHex} from '../look/color';
 import {ActingContext, Atmosphere, MotionBlurDefs, beatGrid, hitCamera, hitsFor, sinceBeat, studioOn, whip} from '../look/studio';
+import {ArtV3Provider, artFrom, lookV3} from '../look3/art';
+import {V3FontFaces} from '../look3/faces';
+import {GradeStageV3, TextureV3} from '../look3/Grade3';
+import {PlateV3} from '../look3/Plate';
+import {HOOK_V3_HOLD, TypeHookV3} from '../look3/TypeHook';
+import {CaptionBarV3} from '../look3/CaptionBar';
+import {CreditsCardV3} from '../look3/Credits';
 
 /**
  * THE DAILY FILM (November 12th, 2026). The composition the daily routine renders.
@@ -29,7 +38,7 @@ import {ActingContext, Atmosphere, MotionBlurDefs, beatGrid, hitCamera, hitsFor,
  * the wrong thing silently is worse than one that stops and says why.
  */
 type DailyBoard = DispatchProps & {episode?: string; shots?: FilmShot[]; wall_views?: string[];
-  look?: string; tone?: string; hook?: string; words?: Word[]; motion?: string; beats?: number[]};
+  look?: string; tone?: string; hook?: string; words?: Word[]; motion?: string; beats?: number[]; art?: unknown; ask?: string};
 
 /** A diagram or a document is not in a room. A view the board lists in `wall_views` gets plain
  * paper behind it instead of the region, so no skyline runs through thin lines and small labels. */
@@ -127,6 +136,7 @@ export const openingDrive = (index: number, time: number) => {
 };
 
 export const DailyFilm: React.FC<DispatchProps> = (props) => {
+  if (lookV3(props as DailyBoard)) return <V3FontFaces><DailyFilmV3 {...props} /></V3FontFaces>;
   if (lookActive(props as DailyBoard)) return <DailyFilmV2 {...props} />;
   return <DailyFilmV1 {...props} />;
 };
@@ -288,6 +298,117 @@ const DailyFilmV2: React.FC<DispatchProps> = (props) => {
         beats={studio ? beats : undefined} />
       <WordCaptions cues={board.captions ?? []} words={board.words ?? []} grade={grade} />
     </div>
+  );
+};
+
+/**
+ * THE DAILY FILM, LOOK V3 (December 2nd, 2026). The v2 film's machinery (same board, episodes,
+ * region stage, camera, whip cuts and acting), with the frame chrome taken from the board's own art
+ * direction (`board.art`, look3/art.tsx), so two days never look alike:
+ *  - ArtV3Provider is outermost, so Figure, the Kit pieces and the shelf ink all draw in the film's art
+ *  - GradeStageV3: a restrained grade from the palette and the light, and the film's texture
+ *  - PlateV3, TypeHookV3, CaptionBarV3 and CreditsCardV3 in place of the v2 chip, hook, captions, card
+ *  - no Atmosphere (no bokeh, dust, shafts or beat pulse), hits at half strength, no white cut flash
+ *  - wall views on the film's own paper with a faint fibre, not the v2 lavender gradient
+ * The loop into frame zero works as in v2.
+ */
+const HIT_V3 = 0.5;
+
+const DailyFilmV3: React.FC<DispatchProps> = (props) => {
+  const board = props as DailyBoard;
+  const art = React.useMemo(() => artFrom(board.art), [board.art]);
+  const {fps} = useVideoConfig(), frame = useCurrentFrame(), time = frame / fps;
+  const scenes = board.scenes ?? [];
+  const endFrame = Math.ceil(storyEnd(scenes) * fps - 1e-6);
+  const creditFrames = (board.credits ?? '').trim() ? Math.ceil((board.credits_s ?? 5) * fps) : 0;
+  if (frame >= endFrame) {
+    const last = endFrame + Math.max(1, creditFrames) - 1;
+    const loopFrames = Math.round(LOOP_S * fps);
+    const u = studioOn(board) && creditFrames > loopFrames * 2
+      ? Math.min(1, Math.max(0, (frame - (last - loopFrames)) / loopFrames)) : 0;
+    return (
+      <ArtV3Provider art={art}>
+        <Sequence from={endFrame} durationInFrames={Math.max(1, creditFrames)}>
+          <CreditsCardV3 text={board.credits ?? ''} art={art} ask={board.ask} />
+        </Sequence>
+        {u > 0 && (
+          <div style={{position: 'absolute', inset: 0, opacity: u * u * (3 - 2 * u)}}>
+            <Freeze frame={0}><DailyFilmV3 {...props} /></Freeze>
+          </div>
+        )}
+      </ArtV3Provider>
+    );
+  }
+  const id = dailyEpisodeId(board);
+  const Episode = dailyEpisodes[id];
+  if (!Episode) {
+    throw new Error(`Daily episode "${id}" is not registered. Add its import and one line to ` +
+      'video-engine/src/daily/registry.tsx.');
+  }
+  const shots = dailyShots(board);
+  if (!shots.length) throw new Error('The daily board has no shots. Run scripts/lean.py time.');
+  const started = shots.filter((s) => Math.round(s.start_s * fps) <= frame);
+  const shot = started.length ? started[started.length - 1] : shots[0];
+  const scene = scenes.find((s) => s.id === shot.scene_id) ??
+    scenes.find((s) => time >= s.start_s && time < s.start_s + s.duration_s) ?? scenes[0];
+  const cam = v2Camera(shot, shots, time);
+  const wall = (board.wall_views ?? []).includes(shot.view);
+  const studio = studioOn(board);
+  const beats = studio ? beatGrid(board) : [];
+  // the hits still land, at half strength: the frame answers a beat without shaking the reader off it
+  const hits = studio ? hitsFor(board).map((h) => ({...h, strength: h.strength * HIT_V3})) : [];
+  const hit = studio ? hitCamera(time, fps, hits) : {scale: 0, x: 0, y: 0, rot: 0, glow: 0};
+  const acting = studio ? {time, beats, hits} : null;
+  const sw = studio ? whip(time, shots.map((s) => Math.round(s.start_s * fps) / fps)) : {x: 0, blur: 0, scale: 0};
+  const drive = studio ? openingDrive(shots.indexOf(shot), time) : {scale: 0, x: 0, y: 0};
+  const camX = cam.x + hit.x + sw.x + drive.x, camY = cam.y + hit.y + drive.y;
+  const camScale = (studio ? 1 + (cam.scale - 1) * 0.8 : cam.scale) + hit.scale + sw.scale + drive.scale;
+  const blurId = `studio-mb-${frame}`;
+  const camFilter = studio
+    ? (sw.blur > 0.5 ? `url(#${blurId})` : undefined)
+    : (cam.blur > 0.2 ? `blur(${cam.blur.toFixed(2)}px)` : undefined);
+  const hook = String(board.hook ?? '');
+  const wallBg = `linear-gradient(170deg, ${art.palette.paper} 0%, ${mixHex(art.palette.paper, art.palette.shade, 0.1)} 100%)`;
+  return (
+    <ArtV3Provider art={art}>
+    <div className={SHELF_CLASS} style={{position: 'absolute', inset: 0, overflow: 'hidden', background: art.palette.ink}}>
+      <ShelfStyle />
+      <GradeStageV3 art={art} frame={frame}>
+        {studio && sw.blur > 0.5 && <MotionBlurDefs id={blurId} blur={sw.blur} />}
+        <div style={{position: 'absolute', inset: -40, transformOrigin: '50% 44%',
+          transform: `translate(${camX}px, ${camY}px) scale(${camScale}) rotate(${cam.rot + hit.rot}deg)`,
+          filter: camFilter}}>
+          <div style={{position: 'absolute', left: 40, top: 40, width: 1080, height: 1920}}>
+            <ActingContext.Provider value={acting}>
+            <ArtDirectionProvider profile={board.art_direction as never} scenes={scenes as never}>
+              {wall ? (
+                <div style={{position: 'absolute', inset: 0, background: wallBg}}>
+                  <TextureV3 texture="paper" frame={frame} ink={art.palette.ink} strength={0.6} />
+                  <ShelfLight region={(scene as {region?: string}).region}>
+                    <Episode board={board} scene={scene} shot={shot} time_s={time}
+                      shot_s={time - shot.start_s} variant="a" />
+                  </ShelfLight>
+                </div>
+              ) : (
+                <PlaceStage board={board} scene={scene} shot={shot} time_s={time}>
+                  <RegionStageV3 frame={frame} shot_s={time - shot.start_s} scene_s={time - scene.start_s} />
+                  <ShelfLight region={(scene as {region?: string}).region}>
+                    <Episode board={board} scene={scene} shot={shot} time_s={time}
+                      shot_s={time - shot.start_s} variant="a" />
+                  </ShelfLight>
+                </PlaceStage>
+              )}
+            </ArtDirectionProvider>
+            </ActingContext.Provider>
+          </div>
+        </div>
+      </GradeStageV3>
+      <PlateV3 scene={scene} time={time} fps={fps} beats={studio ? beats : undefined}
+        holdUntil={hook.trim() ? HOOK_V3_HOLD + 0.1 : 0} />
+      <TypeHookV3 text={hook} time={time} fps={fps} />
+      <CaptionBarV3 cues={board.captions ?? []} words={board.words ?? []} />
+    </div>
+    </ArtV3Provider>
   );
 };
 

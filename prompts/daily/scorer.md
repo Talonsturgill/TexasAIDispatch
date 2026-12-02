@@ -10,6 +10,8 @@ agents and you edit nothing.
 - `out/dispatch/storyboard.json`: the timed board, with the narration (`scenes[].vo`), the shots,
   the captions and the credits.
 - `out/dispatch/claims.json`: the verified claims the narration may draw from.
+- `runs/<date>/poster.png` and `runs/<date>/storyboard.json` for the two newest shipped films, the
+  films a returning viewer saw yesterday and the day before. Open both posters.
 
 ## How to grade
 
@@ -31,8 +33,16 @@ You are judging stills and the script, so judge what they can show.
 - Is the subject big in the frame, or a small thing on an empty plain?
 - Is the biggest number made into something you can see, or only printed?
 - Is there one object that changes from the first scene to the last, and one image you would remember?
-- Does it look lit and rounded (LOOK_V2.md)? Sharp corners, black outlines, flat fills, an arm or
-  hand that floats off a body, or anything standing with no shadow under it is a defect.
+- On a board with `"look": "v3"` (LOOK_V3.md): is it one art directed film, flat and printed in its
+  own palette with one accent? Glass, glow, candy saturation or a face on any machine is a defect.
+  An arm or hand that floats off a body, or anything standing with no shadow under it, is a defect.
+  On an older board, judge it by LOOK_V2.md: lit and rounded.
+- Would a returning viewer think this is yesterday's film again? The same lead, the same faces, the
+  same colours or the same opening as either of the last two films costs picture points.
+- Is it smart? Can you say the film's take in one sentence, does it show how the AI works, and do
+  its numbers carry their source on screen? A film that names the AI and never explains it, or ends
+  on the stock line that a person still checks, costs story points.
+- Does the last frame ask the viewer something specific they could answer in the comments?
 - Is the place drawn as the county's real region? Is type readable at phone size and clear of the
   caption band and the label chip?
 

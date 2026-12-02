@@ -47,6 +47,12 @@ PEOPLE = [
 
 
 V2_FIRST = [
+    "## On a look v3 board (from `look.v3_from`), read `knowledge/craft/LOOK_V3.md` first", "",
+    "A v3 film casts this story's own people as new role ids (`castV3('grower-salinas')`, `personFromSpec`",
+    "in `src/look3/FigureV3.tsx`), draws its lead and props fresh and flat from `useArtV3()` colours, and",
+    "gives no machine a face. The v2 shelf below is drawn with gradients and faces, so on a v3 board use it",
+    "only for a small background prop with no face. `src/daily/episodes/sample-v3/CottonTwinV3.tsx` is the",
+    "worked example.", "",
     "## On a look v2 board, cast from `src/look/` first", "",
     "Every board dated on or after `look.v2_from` renders in look v2. Its people, machines, animals and",
     "props come from these files, drawn to `knowledge/craft/LOOK_V2.md`. The registry galleries",

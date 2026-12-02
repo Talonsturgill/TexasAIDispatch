@@ -1,6 +1,7 @@
 import React from 'react';
 import {LIGHTS, LIGHT_DEFAULT, RegionLight} from '../lib/lighting';
 import type {Light, RegionName} from '../lib/lighting';
+import {useArtV3} from '../look3/art';
 
 /**
  * THE SHELF LIFT (November 13th, 2026). What a library drawing gets on a v2 board, with no redraw.
@@ -23,12 +24,20 @@ export const SHELF_CLASS = 'v2shelf';
 export const SHELF_INK = '#2a2156';
 
 const STROKES = 'path, polyline, polygon, line, rect, circle, ellipse';
-const css = `.${SHELF_CLASS} :is(${STROKES}) { stroke-linejoin: round; stroke-linecap: round; }
+const cssFor = (ink: string) => `.${SHELF_CLASS} :is(${STROKES}) { stroke-linejoin: round; stroke-linecap: round; }
 .${SHELF_CLASS} [stroke="#101423"], .${SHELF_CLASS} [stroke="#000"], .${SHELF_CLASS} [stroke="#000000"],
-.${SHELF_CLASS} [stroke="black"] { stroke: ${SHELF_INK}; }`;
+.${SHELF_CLASS} [stroke="black"] { stroke: ${ink}; }`;
+const css = cssFor(SHELF_INK);
 
-/** The stylesheet. Mount once inside the element that carries `SHELF_CLASS`. */
-export const ShelfStyle: React.FC = () => <style>{css}</style>;
+/**
+ * The stylesheet. Mount once inside the element that carries `SHELF_CLASS`. Inside a look v3 film
+ * (look3/art.tsx) the library's ink is repainted in the film's own ink instead of the v2 violet;
+ * the round joins stay.
+ */
+export const ShelfStyle: React.FC = () => {
+  const v3 = useArtV3();
+  return <style>{v3 ? cssFor(v3.palette.ink) : css}</style>;
+};
 
 /** A region's light with more key and deeper shade, the v2 way. */
 export const liftLight = (base: Light): Light => ({

@@ -1,0 +1,711 @@
+{
+ "date": "2026-12-03",
+ "title": "June or July (look v3 worked example)",
+ "look": "v3",
+ "tone": "explainer",
+ "episode": "sample-v3-cotton",
+ "hook": "Who called this cotton harvest right?",
+ "ask": "Would you move your harvest date because a model said so?",
+ "topic": "On a 200 acre South Texas farm, a Texas A&M AgriLife team turned more than 250,000 drone data points into an AI digital twin of the cotton crop, which called harvest prep as early as June 18th while the farmer said July, and the field proved the model right before rain and an approaching hurricane pushed harvest to late July at a cost of about $70 an acre.",
+ "entities": [
+  "Texas A&M AgriLife",
+  "AgriLife Research and Extension Center at Corpus Christi",
+  "Coastal Bend",
+  "South Texas"
+ ],
+ "art": {
+  "world": "a dryland cotton field on the flat South Texas coast near Corpus Christi at first light in June, wind turbines on the horizon and the Gulf just out of sight",
+  "palette": {
+   "paper": "#f2ede1",
+   "ink": "#23271f",
+   "accent": "#c2482c",
+   "accent2": "#2e6670",
+   "shade": "#5e6578",
+   "sky": "#dfe4e2",
+   "ground": "#7a6b57"
+  },
+  "palette_jobs": {
+   "accent": "the model's call: every drone reading, the twin's open bolls and its June 18 pin",
+   "accent2": "the grower's July: the marker and the ring round JULY on the calendar",
+   "shade": "the cool dawn shade every form turns toward, lit from screen left",
+   "ground": "the dark coastal clay between the rows",
+   "paper": "the field notebook the twin is drawn in, and the label stock",
+   "ink": "all line work and type, a field green so dark it reads as ink"
+  },
+  "plate": "ledger",
+  "type": "slab",
+  "light": "dawn",
+  "texture": "paper",
+  "lead": {
+   "name": "the paper twin",
+   "is": "the field drawn again on graph paper, one ink dot per drone reading, whose plants grow ahead of the real ones",
+   "stands_for": "Texas A&M AgriLife's AI crop digital twin built from drone data"
+  },
+  "signature_shot": "the real cotton row in the dirt and its paper twin beside it, the twin already open white, a red pin driven through June 18"
+ },
+ "beat": "farm-ranch-water",
+ "treatment": {
+  "logline": "A drawn twin of a South Texas cotton field, built from drone readings, calls harvest prep for June 18 while the grower says July.",
+  "cold_open": "An agronomist holds up a field tablet reading JUNE 18; at the tailgate the grower rings JULY in teal.",
+  "turn": "The cutaway shows what the drones measured and how the dots became a twin that grows ahead of the field.",
+  "button": "The grower jabs the teal July ring while the red June 18 pin sits in the same calendar."
+ },
+ "throughline": {
+  "object": "the grower's tailgate calendar",
+  "states": [
+   {
+    "scene_id": "s1",
+    "state": "JULY ringed in teal marker"
+   },
+   {
+    "scene_id": "s4",
+    "state": "the twin's date rule drives its red pin into June 18"
+   },
+   {
+    "scene_id": "s5",
+    "state": "the red June 18 pin and the teal July ring on one calendar, the grower tapping July"
+   }
+  ]
+ },
+ "hero": {
+  "name": "the paper twin",
+  "why": "a drawn second field shows what the model knows and the real one does not yet"
+ },
+ "wall_views": [
+  "mech-readings",
+  "mech-twin",
+  "twin-ahead"
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "county": "Nueces",
+   "region": "gulf",
+   "interior": false,
+   "vo": "The model said June. The farmer said July.",
+   "vo_claims": [
+    "c5",
+    "c6"
+   ],
+   "visual_events": [
+    {
+     "id": "s1-june",
+     "at_s": 0.0,
+     "duration_s": 1.4,
+     "sound": "field_marker",
+     "draw": {
+      "subject": "the agronomist's field tablet",
+      "action": "shows the twin's call, JUNE 18, inked in red"
+     }
+    },
+    {
+     "id": "s1-july",
+     "at_s": 2.3,
+     "duration_s": 1.6,
+     "sound": "pencil_scratch",
+     "draw": {
+      "subject": "the grower",
+      "action": "rings JULY on the tailgate calendar in teal marker and caps the pen",
+      "emotion": "sure of it"
+     },
+     "label": "2024 crop · per AgriLife"
+    }
+   ],
+   "start_s": 0.0,
+   "duration_s": 4.4
+  },
+  {
+   "id": "s2",
+   "county": "Nueces",
+   "region": "gulf",
+   "interior": false,
+   "vo": "A Texas A&M AgriLife team flew drones over a South Texas cotton farm.",
+   "vo_claims": [
+    "c17",
+    "c1",
+    "c2"
+   ],
+   "visual_events": [
+    {
+     "id": "s2-launch",
+     "at_s": 0.0,
+     "duration_s": 1.3,
+     "sound": "aircraft_rotor",
+     "draw": {
+      "subject": "the agronomist",
+      "action": "lifts the drone off its case and it climbs out of frame",
+      "emotion": "intent"
+     },
+     "label": "200 acres · per AgriLife"
+    },
+    {
+     "id": "s2-passes",
+     "at_s": 2.41,
+     "duration_s": 2.4,
+     "sound": "aircraft_rotor",
+     "draw": {
+      "subject": "the drone",
+      "action": "flies lane after lane over the rows, each pass leaving a dotted ink line"
+     },
+     "label": "Texas A&M AgriLife"
+    }
+   ],
+   "start_s": 4.4,
+   "duration_s": 5.22
+  },
+  {
+   "id": "s3",
+   "county": "Nueces",
+   "region": "gulf",
+   "interior": false,
+   "vo": "More than 250,000 data points later, AI modeling built the crop a digital twin.",
+   "vo_claims": [
+    "c2",
+    "c3",
+    "c4",
+    "c16"
+   ],
+   "visual_events": [
+    {
+     "id": "s3-points",
+     "at_s": 0.0,
+     "duration_s": 3.2,
+     "sound": "document_parse",
+     "draw": {
+      "subject": "the cutaway, what goes in",
+      "action": "each pass drops red dots into three ledger columns, canopy cover, plant height and NDVI, while a tally runs to 250,000"
+     },
+     "label": "250,000 points · per AgriLife"
+    },
+    {
+     "id": "s3-twin",
+     "at_s": 3.9,
+     "duration_s": 2.6,
+     "sound": "matrix_bus_rise",
+     "draw": {
+      "subject": "the dots",
+      "action": "lift off the columns and settle into the paper twin, a field plan of the same rows"
+     },
+     "label": "Digital twin · per AgriLife"
+    }
+   ],
+   "start_s": 9.62,
+   "duration_s": 7.0,
+   "mechanism": true
+  },
+  {
+   "id": "s4",
+   "county": "Nueces",
+   "region": "gulf",
+   "interior": false,
+   "vo": "In 2024, it said harvest prep could start as early as June 18th.",
+   "vo_claims": [
+    "c5"
+   ],
+   "visual_events": [
+    {
+     "id": "s4-ahead",
+     "at_s": 0.0,
+     "duration_s": 2.2,
+     "sound": "forecast_clue",
+     "draw": {
+      "subject": "the paper twin plant",
+      "action": "grows ahead of the real plant beside it and its bolls crack open"
+     }
+    },
+    {
+     "id": "s4-date",
+     "at_s": 2.89,
+     "duration_s": 1.4,
+     "sound": "field_marker",
+     "draw": {
+      "subject": "the date rule under them",
+      "action": "runs June to July and a red pin drives into June 18"
+     },
+     "label": "June 18 · per AgriLife"
+    }
+   ],
+   "start_s": 16.62,
+   "duration_s": 5.095
+  },
+  {
+   "id": "s5",
+   "county": "Nueces",
+   "region": "gulf",
+   "interior": false,
+   "vo": "The farmer said no way. July, as usual.",
+   "vo_claims": [
+    "c6"
+   ],
+   "visual_events": [
+    {
+     "id": "s5-no",
+     "at_s": 0.0,
+     "duration_s": 1.2,
+     "sound": "decision_stop",
+     "draw": {
+      "subject": "the grower",
+      "action": "folds both arms and shakes a no at the pinned calendar",
+      "emotion": "certain"
+     },
+     "label": "\"No way\" · per AgriLife"
+    },
+    {
+     "id": "s5-july",
+     "at_s": 1.735,
+     "duration_s": 1.2,
+     "sound": "pencil_scratch",
+     "draw": {
+      "subject": "the grower",
+      "action": "taps the teal JULY circle twice",
+      "emotion": "settled"
+     },
+     "label": "July, as usual"
+    }
+   ],
+   "start_s": 21.715,
+   "duration_s": 3.265
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1-a",
+   "scene_id": "s1",
+   "start_s": 0.0,
+   "duration_s": 2.3,
+   "framing": "medium",
+   "view": "june-tablet",
+   "cast": [
+    "agrilife-agronomist"
+   ]
+  },
+  {
+   "id": "s1-b",
+   "scene_id": "s1",
+   "start_s": 2.3,
+   "duration_s": 2.1,
+   "framing": "medium",
+   "view": "july-tailgate",
+   "cast": [
+    "coastal-bend-grower"
+   ]
+  },
+  {
+   "id": "s2-a",
+   "scene_id": "s2",
+   "start_s": 4.4,
+   "duration_s": 2.41,
+   "framing": "medium",
+   "view": "drone-launch",
+   "cast": [
+    "agrilife-agronomist",
+    "coastal-bend-grower"
+   ]
+  },
+  {
+   "id": "s2-b",
+   "scene_id": "s2",
+   "start_s": 6.81,
+   "duration_s": 2.81,
+   "framing": "wide",
+   "view": "drone-passes",
+   "cast": [
+    "coastal-bend-grower"
+   ]
+  },
+  {
+   "id": "s3-a",
+   "scene_id": "s3",
+   "start_s": 9.62,
+   "duration_s": 3.9,
+   "framing": "detail",
+   "view": "mech-readings",
+   "cast": []
+  },
+  {
+   "id": "s3-b",
+   "scene_id": "s3",
+   "start_s": 13.52,
+   "duration_s": 3.1,
+   "framing": "detail",
+   "view": "mech-twin",
+   "cast": [
+    "agrilife-agronomist"
+   ]
+  },
+  {
+   "id": "s4-a",
+   "scene_id": "s4",
+   "start_s": 16.62,
+   "duration_s": 5.095,
+   "framing": "close",
+   "view": "twin-ahead",
+   "cast": []
+  },
+  {
+   "id": "s5-a",
+   "scene_id": "s5",
+   "start_s": 21.715,
+   "duration_s": 3.265,
+   "framing": "close",
+   "view": "no-way",
+   "cast": [
+    "coastal-bend-grower"
+   ]
+  }
+ ],
+ "runtime_s": 24.98,
+ "credits_s": 5.0,
+ "credits": "TEXAS AI DOCKET\nSOURCES\nAgriLife Today, January 9th, 2025\nFarms.com, reprint of AgriLife Today\nILLUSTRATION\nOriginal authored drawings\nPeople shown are illustrative\nLOOK V3 WORKED EXAMPLE\nNot an edition",
+ "captions": [
+  {
+   "id": "c1",
+   "start": 0.78,
+   "end": 2.26,
+   "text": "The model said June."
+  },
+  {
+   "id": "c2",
+   "start": 2.3,
+   "end": 4.04,
+   "text": "The farmer said July."
+  },
+  {
+   "id": "c3",
+   "start": 4.58,
+   "end": 7.18,
+   "text": "A Texas A&M AgriLife team flew"
+  },
+  {
+   "id": "c4",
+   "start": 7.22,
+   "end": 9.44,
+   "text": "drones over a South Texas cotton farm."
+  },
+  {
+   "id": "c5",
+   "start": 9.8,
+   "end": 13.34,
+   "text": "More than 250,000 data points later,"
+  },
+  {
+   "id": "c6",
+   "start": 13.52,
+   "end": 16.36,
+   "text": "AI modeling built the crop a digital twin."
+  },
+  {
+   "id": "c7",
+   "start": 16.8,
+   "end": 17.87,
+   "text": "In 2024,"
+  },
+  {
+   "id": "c8",
+   "start": 17.91,
+   "end": 19.25,
+   "text": "it said harvest prep could"
+  },
+  {
+   "id": "c9",
+   "start": 19.29,
+   "end": 21.68,
+   "text": "start as early as June 18th."
+  },
+  {
+   "id": "c10",
+   "start": 21.72,
+   "end": 23.41,
+   "text": "The farmer said no way."
+  },
+  {
+   "id": "c11",
+   "start": 23.45,
+   "end": 24.72,
+   "text": "July, as usual."
+  }
+ ],
+ "words": [
+  {
+   "word": "The",
+   "start": 0.78,
+   "end": 1.08
+  },
+  {
+   "word": "model",
+   "start": 1.08,
+   "end": 1.34
+  },
+  {
+   "word": "said",
+   "start": 1.34,
+   "end": 1.71
+  },
+  {
+   "word": "June.",
+   "start": 1.71,
+   "end": 2.26
+  },
+  {
+   "word": "The",
+   "start": 2.3,
+   "end": 2.77
+  },
+  {
+   "word": "farmer",
+   "start": 2.77,
+   "end": 3.12
+  },
+  {
+   "word": "said",
+   "start": 3.12,
+   "end": 3.52
+  },
+  {
+   "word": "July.",
+   "start": 3.52,
+   "end": 4.04
+  },
+  {
+   "word": "A",
+   "start": 4.58,
+   "end": 5.04
+  },
+  {
+   "word": "Texas",
+   "start": 5.04,
+   "end": 5.405
+  },
+  {
+   "word": "A&M",
+   "start": 5.405,
+   "end": 5.885
+  },
+  {
+   "word": "AgriLife",
+   "start": 5.885,
+   "end": 6.38
+  },
+  {
+   "word": "team",
+   "start": 6.38,
+   "end": 6.81
+  },
+  {
+   "word": "flew",
+   "start": 6.81,
+   "end": 7.22
+  },
+  {
+   "word": "drones",
+   "start": 7.22,
+   "end": 7.56
+  },
+  {
+   "word": "over",
+   "start": 7.56,
+   "end": 7.76
+  },
+  {
+   "word": "a",
+   "start": 7.76,
+   "end": 7.93
+  },
+  {
+   "word": "South",
+   "start": 7.93,
+   "end": 8.24
+  },
+  {
+   "word": "Texas",
+   "start": 8.24,
+   "end": 8.61
+  },
+  {
+   "word": "cotton",
+   "start": 8.61,
+   "end": 8.94
+  },
+  {
+   "word": "farm.",
+   "start": 8.94,
+   "end": 9.44
+  },
+  {
+   "word": "More",
+   "start": 9.8,
+   "end": 10.21
+  },
+  {
+   "word": "than",
+   "start": 10.21,
+   "end": 10.62
+  },
+  {
+   "word": "250,000",
+   "start": 11.29,
+   "end": 11.93
+  },
+  {
+   "word": "data",
+   "start": 12.0,
+   "end": 12.48
+  },
+  {
+   "word": "points",
+   "start": 12.48,
+   "end": 12.83
+  },
+  {
+   "word": "later,",
+   "start": 12.83,
+   "end": 13.34
+  },
+  {
+   "word": "AI",
+   "start": 13.52,
+   "end": 14.03
+  },
+  {
+   "word": "modeling",
+   "start": 14.03,
+   "end": 14.4
+  },
+  {
+   "word": "built",
+   "start": 14.4,
+   "end": 14.68
+  },
+  {
+   "word": "the",
+   "start": 14.68,
+   "end": 14.89
+  },
+  {
+   "word": "crop",
+   "start": 14.89,
+   "end": 15.13
+  },
+  {
+   "word": "a",
+   "start": 15.13,
+   "end": 15.45
+  },
+  {
+   "word": "digital",
+   "start": 15.45,
+   "end": 15.84
+  },
+  {
+   "word": "twin.",
+   "start": 15.84,
+   "end": 16.36
+  },
+  {
+   "word": "In",
+   "start": 16.8,
+   "end": 17.38
+  },
+  {
+   "word": "2024,",
+   "start": 17.38,
+   "end": 17.91
+  },
+  {
+   "word": "it",
+   "start": 17.91,
+   "end": 18.27
+  },
+  {
+   "word": "said",
+   "start": 18.27,
+   "end": 18.54
+  },
+  {
+   "word": "harvest",
+   "start": 18.54,
+   "end": 18.85
+  },
+  {
+   "word": "prep",
+   "start": 18.85,
+   "end": 19.07
+  },
+  {
+   "word": "could",
+   "start": 19.07,
+   "end": 19.29
+  },
+  {
+   "word": "start",
+   "start": 19.29,
+   "end": 19.51
+  },
+  {
+   "word": "as",
+   "start": 19.51,
+   "end": 19.76
+  },
+  {
+   "word": "early",
+   "start": 19.76,
+   "end": 20.06
+  },
+  {
+   "word": "as",
+   "start": 20.06,
+   "end": 20.35
+  },
+  {
+   "word": "June",
+   "start": 20.35,
+   "end": 20.82
+  },
+  {
+   "word": "18th.",
+   "start": 21.07,
+   "end": 21.71
+  },
+  {
+   "word": "The",
+   "start": 21.72,
+   "end": 22.16
+  },
+  {
+   "word": "farmer",
+   "start": 22.16,
+   "end": 22.42
+  },
+  {
+   "word": "said",
+   "start": 22.42,
+   "end": 22.74
+  },
+  {
+   "word": "no",
+   "start": 22.74,
+   "end": 23.04
+  },
+  {
+   "word": "way.",
+   "start": 23.04,
+   "end": 23.45
+  },
+  {
+   "word": "July,",
+   "start": 23.45,
+   "end": 23.91
+  },
+  {
+   "word": "as",
+   "start": 23.91,
+   "end": 24.24
+  },
+  {
+   "word": "usual.",
+   "start": 24.24,
+   "end": 24.72
+  }
+ ],
+ "beats": []
+}

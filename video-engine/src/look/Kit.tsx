@@ -1,5 +1,6 @@
 import React, {useId} from 'react';
 import {light, line, mix, shade} from './color';
+import {useArtV3, type ArtV3} from '../look3/art';
 
 /**
  * THE V2 KIT. Soft, lit, rounded parts an episode can build a world from.
@@ -162,6 +163,8 @@ export const HeroDrone: React.FC<{x: number; y: number; s?: number; frame: numbe
   x, y, s = 1, frame, tilt = 0, mood = 'happy', body = '#f6f3ee', eye = '#38f2e0', shadowY, look = 0,
 }) => {
   const id = useUid();
+  // LOOK V3: no face. The visor, the eyes and the gloss go, and the camera is a plain dark dome.
+  const v3 = useArtV3();
   const hover = Math.sin(frame / 30 * 2 * Math.PI * 0.9) * 8;
   const blink = (frame % 84) < 4 ? [1, 0.3, 0.1, 0.6][frame % 84] : 1;
   const eyeH = (mood === 'surprised' ? 30 : mood === 'focused' ? 14 : 24) * blink;
@@ -200,24 +203,35 @@ export const HeroDrone: React.FC<{x: number; y: number; s?: number; frame: numbe
         {rotor(-150, 0)}{rotor(150, 2)}
         {/* body */}
         <rect x={-108} y={-62} width={216} height={124} rx={62} fill={`url(#${id}-body)`} stroke={line(body)} strokeWidth={7} />
-        <path d="M-80 -44 Q-20 -60 60 -50" stroke="#ffffff" strokeWidth={10} strokeLinecap="round" opacity={0.7} fill="none" />
+        {!v3 && <path d="M-80 -44 Q-20 -60 60 -50" stroke="#ffffff" strokeWidth={10} strokeLinecap="round" opacity={0.7} fill="none" />}
         {/* visor face */}
+        {!v3 && <>
         <rect x={-74} y={-36} width={148} height={72} rx={36} fill={`url(#${id}-visor)`} />
         <g filter={`url(#${id}-eg)`} opacity={0.9}>{eyeShape(-30)}{eyeShape(30)}</g>
         {eyeShape(-30)}{eyeShape(30)}
         {mood === 'worried' && <path d="M-50 -24 L-14 -16 M50 -24 L14 -16" stroke={eye} strokeWidth={6} strokeLinecap="round" />}
         {mood === 'focused' && <path d="M-50 -18 L-12 -22 M50 -18 L12 -22" stroke={eye} strokeWidth={6} strokeLinecap="round" />}
         <ellipse cx={-48} cy={-24} rx={14} ry={6} fill="#ffffff" opacity={0.35} />
+        </>}
+        {v3 && <path d="M-80 -14 L80 -14" stroke={line(body)} strokeWidth={5} strokeLinecap="round" opacity={0.5} />}
         {/* gimbal camera */}
         <g transform="translate(0 72)">
           <rect x={-10} y={-14} width={20} height={20} rx={8} fill={shade(body, 0.4)} />
+          {v3 ? <>
+            {/* a plain dome with a dark lens and one small reflection, nothing that reads as an eye */}
+            <path d="M-34 4 A34 34 0 0 0 34 4 Z" fill={shade(body, 0.25)} stroke={line(body)} strokeWidth={6} strokeLinejoin="round" />
+            <circle cx={0} cy={20} r={12} fill={mix(v3.palette.ink, '#000000', 0.2)} />
+            <rect x={-7} y={13} width={5} height={3} fill="#ffffff" opacity={0.35} />
+          </> : <>
           <circle cx={0} cy={22} r={30} fill={shade(body, 0.25)} stroke={line(body)} strokeWidth={6} />
           <circle cx={0} cy={22} r={17} fill="#0d0f2a" />
           <circle cx={0} cy={22} r={11} fill={eye} opacity={0.9} />
           <circle cx={-6} cy={16} r={5} fill="#ffffff" />
+          </>}
         </g>
         {/* status light */}
-        <circle cx={92} cy={-8} r={7} fill={mood === 'worried' ? '#ff5d5d' : '#7dff8a'} />
+        <circle cx={92} cy={-8} r={7} fill={v3 ? (mood === 'worried' ? v3.palette.accent : v3.palette.accent2)
+          : (mood === 'worried' ? '#ff5d5d' : '#7dff8a')} />
       </g>
     </g>
   );
@@ -319,6 +333,8 @@ export const CalfV2: React.FC<{x: number; y: number; s?: number; frame: number; 
 export const GlassPanel: React.FC<{x: number; y: number; w: number; h: number; r?: number; tint?: string; rot?: number;
   children?: React.ReactNode}> = ({x, y, w, h, r = 44, tint = '#1b2350', rot = 0, children}) => {
   const id = useUid();
+  const v3 = useArtV3();
+  if (v3) return <FlatPanelV3 id={id} art={v3} x={x} y={y} w={w} h={h} tint={tint} rot={rot}>{children}</FlatPanelV3>;
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot})`}>
       <defs>
@@ -342,9 +358,53 @@ export const GlassPanel: React.FC<{x: number; y: number; w: number; h: number; r
   );
 };
 
+/**
+ * LOOK V3 PANEL. What GlassPanel draws inside a v3 film: a flat art-directed screen. Paper or ink
+ * fill by how dark the episode asked the glass to be (episodes draw light content on a dark tint, so
+ * a dark tint stays dark), an ink border, a 4 px radius, and a hard offset shadow in the film's shade
+ * colour. No sheen, no frosted gradient, no glow.
+ */
+const darkHex = (c: string) => {
+  const m = /^#([0-9a-fA-F]{6})$/.exec(c);
+  if (!m) return true;
+  const v = parseInt(m[1], 16);
+  return (0.299 * (v >> 16) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255)) < 128;
+};
+const FlatPanelV3: React.FC<{id: string; art: ArtV3; x: number; y: number; w: number; h: number; tint: string; rot: number;
+  children?: React.ReactNode}> = ({id, art, x, y, w, h, tint, rot, children}) => {
+  const p = art.palette;
+  const dark = darkHex(tint);
+  const face = dark ? mix(p.ink, tint, 0.18) : mix(p.paper, tint, 0.12);
+  const bezel = dark ? mix(p.ink, p.paper, 0.32) : p.ink;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+      <defs><clipPath id={`${id}-clip`}><rect x={14} y={14} width={w - 28} height={h - 28} rx={2} /></clipPath></defs>
+      <rect x={12} y={14} width={w} height={h} rx={4} fill={p.shade} opacity={0.55} />
+      <rect x={0} y={0} width={w} height={h} rx={4} fill={face} stroke={p.ink} strokeWidth={3} />
+      <rect x={8} y={8} width={w - 16} height={h - 16} rx={3} fill="none" stroke={bezel} strokeWidth={2} />
+      <g clipPath={`url(#${id}-clip)`}>{children}</g>
+    </g>
+  );
+};
+
 /** A rounded detection box with corner brackets that breathe. `lock` 0 to 1 tightens and recolours it. */
 export const ScanBox: React.FC<{x: number; y: number; w: number; h: number; lock?: number; frame: number;
   color?: string; lockColor?: string}> = ({x, y, w, h, lock = 0, frame, color = '#38f2e0', lockColor = '#ffcc00'}) => {
+  const v3 = useArtV3();
+  if (v3) {
+    // LOOK V3: square ink brackets that turn accent on lock. No breathing, no glow, no fill.
+    const k = lock > 0.5 ? v3.palette.accent : v3.palette.ink;
+    const L = 40, pad = (1 - Math.min(1, Math.max(0, lock))) * 6;
+    const c3 = (cx: number, cy: number, sx: number, sy: number) => (
+      <path d={`M${cx} ${cy + sy * L} L${cx} ${cy} L${cx + sx * L} ${cy}`} stroke={k} strokeWidth={7}
+        strokeLinecap="square" strokeLinejoin="miter" fill="none" />
+    );
+    return (
+      <g>
+        {c3(x - pad, y - pad, 1, 1)}{c3(x + w + pad, y - pad, -1, 1)}{c3(x - pad, y + h + pad, 1, -1)}{c3(x + w + pad, y + h + pad, -1, -1)}
+      </g>
+    );
+  }
   const c = lock > 0.5 ? lockColor : color;
   const breathe = (1 - lock) * Math.sin(frame / 30 * 2 * Math.PI * 1.2) * 8;
   const L = 46;
@@ -365,8 +425,23 @@ export const ScanBox: React.FC<{x: number; y: number; w: number; h: number; lock
 export const Burst: React.FC<{x: number; y: number; p: number; color?: string; n?: number; r?: number}> = ({
   x, y, p, color = '#ffe066', n = 10, r = 150,
 }) => {
+  const v3 = useArtV3();
   if (p <= 0 || p >= 1) return null;
   const e = 1 - Math.pow(1 - p, 3);
+  if (v3) {
+    // LOOK V3: a small ink tick burst, eight short strokes, a third of the v2 reach
+    const rr = r * 0.45;
+    return (
+      <g opacity={1 - p * p}>
+        {Array.from({length: 8}).map((_, i) => {
+          const a = (i / 8) * Math.PI * 2 + 0.2;
+          const r0 = rr * (0.35 + 0.4 * e), r1 = rr * (0.6 + 0.4 * e);
+          return <line key={i} x1={x + Math.cos(a) * r0} y1={y + Math.sin(a) * r0} x2={x + Math.cos(a) * r1}
+            y2={y + Math.sin(a) * r1} stroke={v3.palette.ink} strokeWidth={5} strokeLinecap="round" />;
+        })}
+      </g>
+    );
+  }
   return (
     <g opacity={1 - p}>
       {Array.from({length: n}).map((_, i) => {

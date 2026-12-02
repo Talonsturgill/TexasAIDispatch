@@ -1,0 +1,30 @@
+SIL Open Font License 1.1
+=========================
+
+The two typefaces in this directory are used by the look v3 daily film under the SIL Open Font
+License, Version 1.1, which permits embedding and redistribution. The licence text and its FAQ are
+published by SIL at https://openfontlicense.org.
+
+They live in their own directory, not in ../fonts, because every file in ../fonts is a pinned
+capture dependency in config/retained_capture_sources.json, and a new file there would fail the
+archive source identity check on the next shipment closure.
+
+The copyright line and licence statement below are read out of each font's own `name` table. The
+files are the unmodified static instances Google Fonts serves (fonts.gstatic.com).
+
+Zilla Slab
+----------
+Copyright 2017, The Mozilla Foundation
+Licence URL in the font: http://scripts.sil.org/OFL
+Version: Version 1.1; 2017; ttfautohint (v1.6)
+Files: ZillaSlab-Medium.ttf (500), ZillaSlab-Bold.ttf (700)
+
+Oswald
+------
+Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)
+Licence URL in the font: https://scripts.sil.org/OFL
+Version: Version 4.103
+Files: Oswald-Medium.ttf (500), Oswald-Bold.ttf (700)
+
+No font here is renamed or modified, so the reserved font name provisions of the licence are
+untouched.

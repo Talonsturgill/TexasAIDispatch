@@ -93,6 +93,14 @@ as "Follow for a new Texas AI story every day." It obeys the copy rules and adds
 November 30th, 2026, asked for the brand to grow on every platform; that day's analytics showed the
 Texas Instagram Reels reaching about 10,000 people in 30 days and gaining no followers).
 
+The line just before the follow line is the film's question for the comments, when its storyboard
+has `ask` (look v3, from December 3rd, 2026): the same words the end card shows, on their own line,
+on every feed caption that carries a body (Instagram, TikTok, Facebook, LinkedIn and the YouTube
+description). It is never the opening line and never the YouTube title. The owner asked on December
+2nd, 2026 for films people want to comment on, and that day's analytics showed the two Texas posts
+that ended on a question for the viewer drew the best Texas Instagram likes (42 and 28) and the only
+Texas reel with more than one comment.
+
 ### LinkedIn organization tags (owner, November 30th, 2026)
 
 Tag the organizations a LinkedIn post names on their own LinkedIn Pages. Texas page only, LinkedIn

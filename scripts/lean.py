@@ -194,11 +194,25 @@ def copy_problems(label: str, text: str) -> list[str]:
     return [f"{label} carries {why}: {text.strip()[:70]!r}" for rx, why in BANNED_COPY if rx.search(text or "")]
 
 
+def look_name(board: dict) -> str:
+    """Mirrors the renderer: an explicit look wins, else the date decides (config look.v3_from, look.v2_from).
+    The timed storyboard always carries the stamp, since src/look/tokens.ts and src/look3/art.tsx read only it."""
+    if board.get("look") in ("v1", "v2", "v3"):
+        return board["look"]
+    look = cfg().get("look", {})
+    date = str(board.get("date") or "")
+    if date >= look.get("v3_from", "9999"):
+        return "v3"
+    return "v2" if date >= look.get("v2_from", "9999") else "v1"
+
+
 def look_v2(board: dict) -> bool:
-    """Mirrors video-engine/src/look/tokens.ts lookActive: an explicit look wins, else the date decides."""
-    if board.get("look") in ("v1", "v2"):
-        return board["look"] == "v2"
-    return str(board.get("date") or "") >= cfg().get("look", {}).get("v2_from", "9999")
+    """True for every film on the studio machinery (whip cuts, lit words, tone rotation). Look v3 is built on it."""
+    return look_name(board) in ("v2", "v3")
+
+
+def look_v3(board: dict) -> bool:
+    return look_name(board) == "v3"
 
 
 def recent_tones(date: str, days: int = 7) -> list[tuple[str, str]]:
@@ -256,6 +270,174 @@ def tone_problems(board: dict, date: str) -> list[str]:
         out += copy_problems("the hook", hook)
         if hook.lower().rstrip(".?!") == str(board.get("title") or "").lower().rstrip(".?!"):
             out.append("board.hook repeats the title. The hook is the question, the title is the answer")
+    return out
+
+
+# ------------------------------------------------------------------ look v3: art direction and variety
+
+ART_PLATES = ("stencil", "ledger", "tag", "sign", "receipt", "blueprint", "index", "tape")
+ART_TYPES = ("serif", "grotesk", "mono", "slab", "condensed")
+ART_LIGHTS = ("noon", "golden", "overcast", "dusk", "night", "lamplit", "dawn", "fluorescent")
+ART_TEXTURES = ("paper", "grain", "halftone", "none")
+ART_PALETTE = ("paper", "ink", "accent", "accent2", "shade", "sky", "ground")
+HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
+FACE_WORDS = re.compile(r"\b(face|faces|eyes|smil\w*|grin\w*|frown\w*|mouth|wink\w*|cute|mascot)\b", re.I)
+SOURCED = re.compile(r"\b(per|via|says|said)\b|·", re.I)
+ROSTER_SPARE = {"hand", "hands", "crowd"}
+
+
+def _rgb(hexcode: str) -> tuple[float, float, float]:
+    return tuple(int(hexcode[i:i + 2], 16) / 255 for i in (1, 3, 5))
+
+
+def _lum(hexcode: str) -> float:
+    def lin(c):
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (lin(c) for c in _rgb(hexcode))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contrast(a: str, b: str) -> float:
+    la, lb = sorted((_lum(a), _lum(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def _hue(hexcode: str) -> tuple[float, float]:
+    """(hue in degrees, saturation 0 to 1)"""
+    import colorsys
+    h, l, s = colorsys.rgb_to_hls(*_rgb(hexcode))
+    return h * 360, s
+
+
+def art_problems(board: dict) -> list[str]:
+    """Look v3 (owner, December 2nd, 2026): every film is art directed on its own, so no two days look alike
+    and nothing is glass, candy or a gadget with a face. knowledge/craft/LOOK_V3.md is the blueprint."""
+    out = []
+    art = board.get("art")
+    if not isinstance(art, dict):
+        return ["board.art is missing. A look v3 film is art directed before it is boarded: world, palette, "
+                "plate, type, light, texture, lead and signature_shot (knowledge/craft/LOOK_V3.md)"]
+    if len(str(art.get("world") or "").split()) < 6:
+        out.append("art.world needs one full sentence of where and when, as 'a Lubbock gin yard at first light in "
+                   "October'")
+    pal = art.get("palette") if isinstance(art.get("palette"), dict) else {}
+    bad = [k for k in ART_PALETTE if not HEX.match(str(pal.get(k) or ""))]
+    if bad:
+        out.append(f"art.palette needs a #rrggbb colour for each of {list(ART_PALETTE)}; missing or malformed: {bad}")
+    else:
+        if contrast(pal["ink"], pal["paper"]) < 7.0:
+            out.append(f"art.palette ink {pal['ink']} on paper {pal['paper']} is {contrast(pal['ink'], pal['paper']):.1f}:1. "
+                       "Labels and captions need 7:1 or more")
+        if pal["ink"].lower() in ("#000000", "#111111"):
+            out.append("art.palette ink is pure black. Pick the darkest colour of this world (a navy, an umber, a green)")
+        sats = [_hue(pal[k])[1] for k in ART_PALETTE]
+        if sum(1 for x in sats if x > 0.75) > 2:
+            out.append("more than two palette colours are near full saturation. That is the old candy look. One "
+                       "accent carries the colour, the rest are the world's own muted tones")
+    for key, allowed in (("plate", ART_PLATES), ("type", ART_TYPES), ("light", ART_LIGHTS)):
+        if art.get(key) not in allowed:
+            out.append(f"art.{key} is {art.get(key)!r}; pick one of {list(allowed)}")
+    if art.get("texture") is not None and art.get("texture") not in ART_TEXTURES:
+        out.append(f"art.texture is {art.get('texture')!r}; pick one of {list(ART_TEXTURES)}")
+    lead = art.get("lead") if isinstance(art.get("lead"), dict) else {}
+    for key in ("name", "is", "stands_for"):
+        if not str(lead.get(key) or "").strip():
+            out.append(f"art.lead.{key} is missing. The lead is the one real object the film is remembered for "
+                       "and what it stands for in the story")
+    hero = board.get("hero") or {}
+    for label, text in (("art.lead", " ".join(str(lead.get(k) or "") for k in ("name", "is"))),
+                        ("board.hero", f"{hero.get('name', '')} {hero.get('why', '')}")):
+        hit = FACE_WORDS.search(text)
+        if hit:
+            out.append(f"{label} gives a machine a {hit.group(0)!r}. In look v3 only people have faces. Draw the real "
+                       "object and let a person react to it")
+    shot = str(art.get("signature_shot") or "").strip()
+    if not shot:
+        out.append("art.signature_shot is missing: the one frame a viewer will remember, in a sentence")
+    ask = " ".join(str(board.get("ask") or "").split())
+    if not ask:
+        out.append("board.ask is missing. The film ends on one specific question a Texan can answer in the "
+                   "comments from their own life, as 'Would you let a drone pick your harvest day?'")
+    else:
+        if not ask.endswith("?"):
+            out.append(f"board.ask must be a question: {ask!r}")
+        if len(ask.split()) > 14:
+            out.append(f"board.ask is {len(ask.split())} words; keep it to 14 or fewer: {ask!r}")
+        if re.search(r"\b(what do you think|thoughts|let us know|comment below)\b", ask, re.I):
+            out.append(f"board.ask is generic: {ask!r}. Ask the one thing this story makes a viewer want to answer")
+        out += copy_problems("the ask", ask)
+    scenes = board.get("scenes") or []
+    if not any(s.get("mechanism") and s.get("visual_events") for s in scenes):
+        out.append("no scene is marked \"mechanism\": true. One scene shows HOW the AI does its job (what goes in, "
+                   "what it compares or counts, what comes out) as a drawn cutaway, in plain words")
+    labels = [str(e.get("label") or "") for s in scenes for e in (s.get("visual_events") or []) if e.get("label")]
+    sourced = [x for x in labels if SOURCED.search(x)]
+    if labels and len(sourced) < 2:
+        out.append(f"{len(sourced)} labels name their source. At least two of the film's numbers carry it, as "
+                   "'1 IN 9 FLAGGED · PER UT HEALTH', so the film is sourced on screen")
+    return out
+
+
+def recent_boards(date: str, n: int = 2, runs: Path | None = None) -> list[tuple[str, dict]]:
+    """(date, storyboard) for the last n shipped editions before `date`, newest first."""
+    out = []
+    for d in sorted((runs or REPO / "runs").glob("????-??-??"), reverse=True):
+        if d.name >= date or not (d / "storyboard.json").is_file():
+            continue
+        try:
+            out.append((d.name, read(d / "storyboard.json")))
+        except (OSError, ValueError):
+            continue
+        if len(out) >= n:
+            break
+    return out
+
+
+def _words(text: str) -> set[str]:
+    stop = {"the", "a", "an", "of", "and", "with", "its", "his", "her", "their", "that", "this", "for", "on", "in"}
+    return {w for w in re.findall(r"[a-z0-9']+", str(text).lower()) if w not in stop}
+
+
+def _cast(board: dict) -> set[str]:
+    return {str(c) for x in board.get("shots") or [] for c in (x.get("cast") or [])} - ROSTER_SPARE
+
+
+def variety_problems(board: dict, date: str, runs: Path | None = None) -> list[str]:
+    """No two days alike (owner, December 2nd, 2026: 'the same characters every single time. There's no real
+    variety in between two days videos'). Held against the last two shipped films."""
+    out = []
+    past = recent_boards(date, 2, runs)
+    if not past:
+        return out
+    art = board.get("art") if isinstance(board.get("art"), dict) else {}
+    lead = art.get("lead") if isinstance(art.get("lead"), dict) else {}
+    mine = _words(lead.get("name") or (board.get("hero") or {}).get("name") or "")
+    for day, old in past:
+        theirs = _words(((old.get("art") or {}).get("lead") or {}).get("name") or (old.get("hero") or {}).get("name") or "")
+        if mine and theirs and len(mine & theirs) / len(mine | theirs) >= 0.5:
+            out.append(f"the lead {lead.get('name') or (board.get('hero') or {}).get('name')!r} is the {day} film's "
+                       "lead again. Lead with another object")
+    again = sorted(_cast(board) & set().union(*(_cast(old) for _, old in past)))
+    if len(again) > 1:
+        out.append(f"{len(again)} cast ids were on screen in the last two films ({', '.join(again)}). The same id "
+                   "draws the same person. Cast this story's own people as new role ids, as 'grower-ruiz' or "
+                   "'nurse-okafor', with personFromSpec; at most one face may come back")
+    day, last = past[0]
+    old_art = last.get("art") if isinstance(last.get("art"), dict) else {}
+    if old_art:
+        for key in ("plate", "type", "light"):
+            if art.get(key) and art.get(key) == old_art.get(key):
+                out.append(f"art.{key} {art.get(key)!r} repeats the {day} film. Pick another, so tomorrow's film "
+                           "does not look like yesterday's")
+        a, b = str((art.get("palette") or {}).get("accent") or ""), str((old_art.get("palette") or {}).get("accent") or "")
+        if HEX.match(a) and HEX.match(b):
+            (ha, sa), (hb, sb) = _hue(a), _hue(b)
+            gap = min(abs(ha - hb), 360 - abs(ha - hb))
+            if gap < 40 and min(sa, sb) > 0.25:
+                out.append(f"art.palette accent {a} sits {gap:.0f} degrees of hue from the {day} film's {b}. Move "
+                           "the accent at least 40 degrees round the wheel")
+    if str(board.get("episode") or "") and any(str(old.get("episode") or "") == str(board.get("episode")) for _, old in past):
+        out.append(f"episode {board.get('episode')!r} was already used. Each film draws its own episode")
     return out
 
 
@@ -324,6 +506,8 @@ def board_problems(board: dict, date: str) -> tuple[list[str], list[str]]:
         hard.append(f"the narration is {words} words; the band is {lo} to {hi}. Add story or cut it, never pad")
     hard += plan_problems(board, limits, words)
     hard += tone_problems(board, date)
+    if look_v3(board):
+        hard += art_problems(board) + variety_problems(board, date)
     if not str(board.get("credits") or "").strip():
         soft.append("board.credits is empty. Sources and illustration credit belong on the end card.")
     try:
@@ -379,8 +563,11 @@ def plan_problems(board: dict, limits: dict, words: int) -> list[str]:
         label = str(e.get("label") or "").strip()
         if label:
             labels += 1
-            if len(label) > limits["label_chars_max"]:
+            claim, _, source = label.partition("\u00b7")    # look v3 plates set "CLAIM \u00b7 PER SOURCE" on two lines
+            if len(claim.strip()) > limits["label_chars_max"]:
                 out.append(f"label {label!r} is over {limits['label_chars_max']} characters")
+            if len(source.strip()) > 24:
+                out.append(f"label {label!r}: the source after the dot is over 24 characters")
             out += copy_problems("a label", label)
     if events and labels < len(events) / 2:
         out.append(f"{labels} of {len(events)} beats carry a label. At least half do: the number, name or date "
@@ -710,7 +897,7 @@ def timed_board(board: dict, words: list[dict], cues: list[dict]) -> tuple[dict,
                        for i, c in enumerate(cues) if float(c["start"]) < story_end]
     out["credits_s"] = float(board.get("credits_s") or film["credits_s"])
     # the renderer turns look v2 on only from this stamp, so a storyboard timed before it stays v1
-    out["look"] = "v2" if look_v2(board) else "v1"
+    out["look"] = look_name(board)
     # look v2 lights each word as it is said (src/look/Captions.tsx), from the forced alignment's own times
     out["words"] = [{"word": str(w.get("word", "")), "start": round(float(w["start"]), 3), "end": round(float(w["end"]), 3)}
                     for w in words if float(w["start"]) < story_end]
@@ -1186,7 +1373,7 @@ def cmd_deliver(a) -> int:
     publish_feed.renditions(dest)
     write(dest / "lean.json", {
         "schema": "lean_edition/1", "date": date, "title": board.get("title"), "episode": board.get("episode"),
-        "tone": board.get("tone") or "", "look": "v2" if look_v2(board) else "v1",
+        "tone": board.get("tone") or "", "look": look_name(board),
         "film_sha256": sha(dest / "dispatch.mp4"), "duration_s": facts.get("duration_s"),
         "lufs": facts.get("lufs"), "peak_dbfs": facts.get("peak_dbfs"),
         "panel": {"median": card["median"], "rounds": len(card["rounds"]), "release": card["release"],
@@ -1522,6 +1709,52 @@ def cmd_selftest(a) -> int:
             "shots": [{"id": f"h{i}", "scene_id": f"s{i // 2 + 1}", "framing": "wide", "view": f"v{i // 2}",
                        "cast": ["lineworker"] if i % 3 else []} for i in range(2 * n)]}
     ok("a board with the full plan passes", plan_problems(rich, limits, 300) == [], plan_problems(rich, limits, 300))
+    v3_from = cfg()["look"].get("v3_from", "9999")
+    ok("the look is stamped from the dates, and an explicit look wins",
+       look_name({"date": v3_from}) == "v3" and look_name({"date": "2026-11-20"}) == "v2"
+       and look_name({"date": "2026-10-01"}) == "v1" and look_name({"date": v3_from, "look": "v2"}) == "v2"
+       and look_v2({"look": "v3"}) and not look_v3({"look": "v2"}))
+    art = {"world": "a Lubbock gin yard at first light in October", "plate": "stencil", "type": "slab",
+           "light": "golden", "texture": "grain", "signature_shot": "the bale rises past the sun",
+           "palette": {"paper": "#efe6d2", "ink": "#1f2a2e", "accent": "#d0662a", "accent2": "#3d6d7a",
+                       "shade": "#5a5566", "sky": "#e9d7b4", "ground": "#b99a6a"},
+           "lead": {"name": "the moisture probe", "is": "a steel rod in the module", "stands_for": "the model"}}
+    good = {**rich, "hero": {"name": "the moisture probe", "why": "it decides the day"}, "art": art,
+            "ask": "Would you let a probe pick your harvest day?",
+            "scenes": [{**sc, "mechanism": i == 3, "visual_events": [
+                {**e, "label": "1 IN 9 WET · PER AGRILIFE" if j == 0 else e["label"]}
+                for j, e in enumerate(sc["visual_events"])]} for i, sc in enumerate(rich["scenes"])]}
+    ok("a fully art directed v3 board passes", art_problems(good) == [], art_problems(good))
+    candy = {**good, "hero": {"name": "Gizmo, the drone with a face", "why": "it smiles"}, "ask": "Thoughts",
+             "art": {**art, "plate": "glass", "palette": {**art["palette"], "accent": "#ff00ff", "accent2": "#00ffff",
+                                                          "sky": "#ffff00", "ink": "#9a9a9a"}},
+             "scenes": [{k: v for k, v in sc.items() if k != "mechanism"} for sc in rich["scenes"]]}
+    bad = art_problems(candy)
+    ok("v3 catches a gadget face, candy colour, weak ink, a bad plate, no mechanism, unsourced numbers and a "
+       "generic ask", sum(any(k in p for p in bad) for k in ("a 'face'", "saturation", "ink #9a9a9a", "art.plate",
+                                                           "mechanism", "name their source", "must be a question"))
+       == 7, bad)
+    ok("a v3 board with no art is told to art direct", "board.art is missing" in art_problems({})[0])
+    hist = REPO / "out" / "selftest-runs"
+    shutil.rmtree(hist, ignore_errors=True)
+    for day, lead, cast, plate in (("2026-12-01", "the digital twin", ["farmer", "owner"], "tag"),
+                                   ("2026-12-02", "the moisture probe", ["scientist"], "stencil")):
+        (hist / day).mkdir(parents=True)
+        write(hist / day / "storyboard.json", {"date": day, "episode": f"ep-{day}", "hero": {"name": lead},
+                                               "art": {**art, "plate": plate, "lead": {"name": lead}},
+                                               "shots": [{"id": "x", "cast": cast}]})
+    same = {**good, "date": "2026-12-03", "episode": "ep-2026-12-02",
+            "shots": good["shots"] + [{"id": "z", "cast": ["farmer", "scientist", "hand"]}]}
+    vp = variety_problems(same, "2026-12-03", hist)
+    ok("variety catches yesterday's lead, plate, type, light and accent, two returning faces and a reused episode",
+       sum(any(k in p for p in vp) for k in ("lead again", "art.plate", "art.type", "art.light", "accent",
+                                             "cast ids", "already used")) == 7, vp)
+    fresh = {**same, "episode": "ep-new", "shots": good["shots"] + [{"id": "z", "cast": ["grower-ruiz", "farmer"]}],
+             "art": {**art, "plate": "ledger", "type": "serif", "light": "overcast",
+                     "palette": {**art["palette"], "accent": "#3f7d4a"}, "lead": {**art["lead"], "name": "the gin's camera"}}}
+    ok("a fresh film after the same two days passes variety", variety_problems(fresh, "2026-12-03", hist) == [],
+       variety_problems(fresh, "2026-12-03", hist))
+    shutil.rmtree(hist, ignore_errors=True)
     held = {"runtime_s": 30.0, "scenes": [{"start_s": 0.0, "visual_events": [{"at_s": 0.0}, {"at_s": 4.0}]},
                                           {"start_s": 12.0, "visual_events": [{"at_s": 9.5}]}]}
     ok("a stretch with no new picture is named on the measured clock",
