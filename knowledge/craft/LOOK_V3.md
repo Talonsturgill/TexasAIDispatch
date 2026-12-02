@@ -156,7 +156,7 @@ type voice and holds about three seconds; the first label plate waits until it l
 - `look/Figure.tsx` renders `FigureV3` inside the v3 context: adult proportions, a face built from
   the id, three-quarter view by default, emotion through brows, lids, mouth and head tilt.
 - `GlassPanel` becomes a flat panel, `ScanBox` square brackets, `Burst` an ink tick burst,
-  `HeroDrone` a plain drone with no visor or eyes. The county locator takes the palette.
+  `HeroDrone` a plain drone with no visor or eyes. The county locator stays as it is, because its file is a pinned renderer input of the October film tests.
 - The motion studio from LOOK_V2.md stays: camera hits on events, whip cuts with their whoosh,
   acting figures, the loop into frame zero. Hits run at half strength and the white cut flash is off.
 

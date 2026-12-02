@@ -1,7 +1,6 @@
 import React from 'react';
 import {Easing,interpolate} from 'remotion';
 import map from './texasCounties.json';
-import {useArtV3} from '../look3/art';
 
 /** WHERE IN TEXAS, for a few seconds near the start of a current film (October 9th, 2026).
  *
@@ -39,10 +38,7 @@ export function countyKey(county:string):string{
 const clamp=(v:number)=>Math.max(0,Math.min(1,v));
 
 export const CountyLocator:React.FC<{county:string;time_s:number;ink:string;paper:string;accent:string}>=
- ({county,time_s,ink:ink0,paper:paper0,accent:accent0})=>{
- // look v3 (December 2nd, 2026): the film's own palette, square corners, no drop shadow
- const art=useArtV3();
- const ink=art?art.palette.ink:ink0,paper=art?art.palette.paper:paper0,accent=art?art.palette.accent:accent0;
+ ({county,time_s,ink,paper,accent})=>{
  const t=time_s-LOCATOR_START_S;
  if(t<0||time_s>=LOCATOR_END_S)return null;
  const c=MAP.counties[countyKey(county)];
@@ -58,8 +54,8 @@ export const CountyLocator:React.FC<{county:string;time_s:number;ink:string;pape
  const [lx,ly]=c.label;
  return <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position:'absolute',inset:0}}
   data-county-locator={countyKey(county)} opacity={card}>
-  {!art&&<rect x={CARD.x+5} y={CARD.y+7} width={CARD.w} height={CARD.h} rx={12} fill={ink} opacity={.16}/>}
-  <rect x={CARD.x} y={CARD.y} width={CARD.w} height={CARD.h} rx={art?2:12} fill={paper} stroke={ink} strokeWidth={art?2.5:3}/>
+  <rect x={CARD.x+5} y={CARD.y+7} width={CARD.w} height={CARD.h} rx={12} fill={ink} opacity={.16}/>
+  <rect x={CARD.x} y={CARD.y} width={CARD.w} height={CARD.h} rx={12} fill={paper} stroke={ink} strokeWidth={3}/>
   <g transform={`translate(${ox} ${oy}) scale(${k})`}>
    {/* the whole state, faint, from the first frame, so a still caught mid-draw is a map being marked */}
    <path d={MAP.outline} fill="none" stroke={ink} strokeWidth={2.2/k} strokeLinejoin="round" opacity={.16}/>
