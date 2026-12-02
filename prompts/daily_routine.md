@@ -209,6 +209,12 @@ a tool, at work, in a real place in Texas.** It is not the Docket's video editio
 center siting are the Docket's.
 
 1. `bash scripts/run_with_env.sh python3 scripts/dedupe.py list`. Nothing in that list repeats.
+   Then `bash scripts/run_with_env.sh python3 scripts/docket_leads.py --today <date>`. It prints the
+   Docket trackers' fresh leads that no story has told yet, and what the Docket itself published in
+   the last two weeks. **A lead is one input among many, never the film by itself.** An agency
+   buying an AI tool can point to a person at work with that tool, and a bill is policy, which is
+   the Docket's. Give the output to every researcher below. A story the Docket told in the last two
+   weeks is not retold. An empty list is the usual answer and never blocks the film.
 2. Spawn up to three `general-purpose` agents in ONE message with `model: sonnet`, each told to
    read `prompts/daily/researcher.md` and follow it, each on a different beat from APPLICATIONS.md,
    each asked for stories from the last ten days.

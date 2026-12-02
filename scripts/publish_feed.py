@@ -138,6 +138,11 @@ def entry(date: str, board: dict, caption: str, county: str,
         e["poster_thumb"] = f"/runs/{date}/poster-540.jpg"
     e["county"] = county
     e["beat"] = board.get("beat") or ""
+    # WHAT THE FILM NAMED, so the Docket's coverage record can tell which tracker leads a film
+    # already told (owner, 2026-12-02). The storyboard's own entity list, copied as written.
+    ents = [str(x).strip() for x in board.get("entities") or [] if str(x).strip()]
+    if ents:
+        e["entities"] = ents
     return e
 
 
