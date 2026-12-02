@@ -26,7 +26,8 @@ Do not add a GitHub Actions publisher or change the routine's schedule.
 - Facebook Page: `113073681274871`.
 - LinkedIn organization: `78748279`; Instagram handle: `texasaidocket`.
 - Brand website CTA: https://texasaidocket.com/
-- Authorized brand destinations: Facebook, LinkedIn, YouTube, Instagram, TikTok and X, limited
+- Authorized brand destinations: Facebook, LinkedIn, YouTube, Instagram, TikTok and X, and from
+  December 1st, 2026 Threads, Bluesky, Pinterest, Telegram and Discord, limited
   to the accounts already connected to this profile. Do not connect new accounts during a run.
 
 At wake, before production, run the offline transport and durable-state regression suites:
@@ -163,6 +164,8 @@ for those production and duplicate checks. Use the same receipt directory on eve
 Exit 0 is a dry-run/read success. Every real upload exits 3, including an accepted request:
 this means reconciliation is required, not a failed command or permission to retry. Read its
 receipt and poll the original request. Exit 2 is a blocker; preserve any existing receipt.
+Exit 4 means the helper skipped one of the five December 1st platforms (not connected, or no
+Pinterest board) and sent nothing. Record it as SKIPPED with its reason.
 
 ### X (Twitter) — OWNER UPDATE, NOVEMBER 30TH, 2026
 
@@ -212,6 +215,104 @@ Manifest example (shape only): `"platform": "x", "placement": "feed", "segment_i
 **Evidence.** Poll the original request like any other platform and record the X post ID and
 its `x.com` permalink when the provider returns them. Upload-Post's per-profile X cap on this
 plan is 10 posts in a rolling 24 hours; a cap refusal is X BLOCKED, never a retry loop.
+
+### Threads, Bluesky, Pinterest, Telegram and Discord — OWNER UPDATE, DECEMBER 1ST, 2026
+
+The owner asked that every daily post also go to Threads, Bluesky, Pinterest, Telegram and
+Discord, each written for that platform, fully autonomously with no human review step. Each is one
+more authorized destination, one logical delivery (`platform` `threads`, `bluesky`, `pinterest`,
+`telegram` or `discord`, `placement` `feed`, `segment_index` 0) through the same helper, the same
+durable claim, history reconciliation and receipts as every other platform. Texas profile
+`default` only. Do not connect accounts during a run: the owner connects them in Upload-Post.
+
+**Connected first.** At wake, after `read users`, run
+`bash scripts/run_with_env.sh python scripts/upload_post_rest.py connected --repository Talonsturgill/TexasAIDispatch`. It reports each of the
+five as `connected` (present on the bound profile with `reauth_required` false) or
+`not connected`, and for Pinterest the brand board it will use. Write copy only for the connected
+ones. The helper checks again at upload: for a platform that is not connected it makes no claim
+and no POST, prints state `SKIPPED` with `skip_reason` `not connected`, and exits 4. Exit 4 is not
+an error and not a retry. Record that platform as SKIPPED (not connected) in `out/` run state, the
+Gmail draft and the final report, and carry on. A SKIPPED platform is not a required destination
+that day, so it never makes the run's social delivery incomplete.
+
+**Pinterest board.** The helper reads `read pinterest-boards --query profile=default` and pins to
+the one board named like the brand (exactly "Texas AI Docket" first, otherwise the only board whose
+name contains "Texas AI"). Do not pass `pinterest_board_id` yourself. With no such board, or more
+than one, the helper skips Pinterest (exit 4) with a `no board` or `more than one` reason: report
+Pinterest as SKIPPED with that reason. Never create a board during a run. The helper sets the pin's
+destination link to https://texasaidocket.com/ itself.
+
+**Order and isolation.** Publish these five AFTER every existing feed placement, Story and X post of
+this edition has been submitted, in this order: Threads, Bluesky, Pinterest, Telegram, Discord.
+A problem on one of them (copy refused by the helper, a media limit, a provider error, a rate cap, a
+pending or unknown result) never delays, skips or retries another platform, and never fails the
+edition. Report it on its own line as FAILED, BLOCKED or UNKNOWN with the exact helper or provider
+message, like any other destination. Exit 2 from the helper on one of them blocks that platform
+only.
+
+**Copy written for each platform, not a cut-down caption.** Write fresh copy per platform from this
+edition's facts, in this channel's own voice (the caption rules above: concrete, declarative, Texas
+first, measurement over assertion). The helper refuses anything that breaks the
+rules below, so rewrite and re-run the dry run rather than forcing it. Rules for all five:
+- Lead with the most concrete fact of the edition (who, where, the number) in plain words. No
+  question as a hook, no "breaking", no "thread" or "1/" markers, no emoji strings.
+- No link, URL, bare domain or "link in bio" pointer in the copy or alt text. Pinterest carries the
+  site in its own link field, which the helper fills.
+- Zero or one hashtag, and only a real, specific tag people follow. Never a tag stack.
+- The owner's rules for anything published under their name: no em dash or en dash, no semicolon,
+  no colon (write a time as "8 a.m.", never "8:00"), never the word "pattern", and never the "it's
+  not X, it's Y" construction. They apply to alt text and the Pinterest description too.
+- Every fact must already be in the released edition. Same sourcing bar as the caption.
+- Send no `first_comment`. The helper drops it on these five.
+- Pass each platform's post as the manifest `title`.
+
+Per platform (limits are the helper's, counted in characters):
+- **Threads**, at most 500 (aim for 200 to 400). Conversational and direct: the hook line, two or
+  three short lines with the detail a reader would repeat, and an optional short brand line.
+  Optional `threads_topic_tag` (one topic, 1 to 50 characters, no period, ampersand or hash), for
+  example `Texas AI`. Optional `threads_alt_text` (at most 1,000). Set `threads_is_made_with_ai` to
+  `true` only where the other platforms already disclose AI-generated media for this edition.
+- **Bluesky**, at most 300 (aim for 180 to 280). Newsroom plain: the hook and one detail, nothing
+  else. Set `bluesky_alt_text` (at most 2,000) describing what the media shows. Language defaults to
+  English.
+- **Pinterest**, the `title` at most 100 (aim for 50 to 90), a plain searchable headline people
+  would type into search, for example the agency, the place and the decision. Required
+  `pinterest_description` at most 800 (aim for 250 to 500): two to four plain sentences with the
+  words a Texan would search for, what the post explains and why it matters, ending with a line
+  such as "The full record is on the Texas AI Docket site." Optional `pinterest_alt_text` (at most
+  500).
+- **Telegram**, a caption of at most 1,024 (aim for 300 to 700). A channel brief: the hook line,
+  two to four short lines of the key facts, and a short brand sign-off. Optional
+  `telegram_disable_notification` `false` (the default) so subscribers are notified.
+- **Discord**, at most 2,000 (aim for 300 to 900). A community update: the hook line, a few short
+  lines of the facts and what happens next, and a short brand sign-off. Optional
+  `discord_alt_text` (at most 1,024, one per attachment, separated by `|`).
+
+**Media.** Upload the released film as a native video, never a link to it. Never trim, speed up,
+crop or re-cut it, and never make a new encode for these platforms.
+- **Threads**: the released master `runs/<date>/dispatch.mp4` (at most 300 s and 1 GB).
+- **Bluesky**: the released master (at most 10 min and 300 MB).
+- **Pinterest**: the released master as a video pin (4 s to 15 min, at most 2 GB). Optional
+  `pinterest_cover_image_key_frame_time` in whole seconds, on a frame where the title reads.
+- **Telegram**: the released master when it is at most 50 MB, the Bot API's upload limit.
+  Otherwise the phone rendition `runs/<date>/dispatch-720.mp4` that `lean.py deliver` already made
+  from the same master, when it is at most 50 MB. Otherwise report Telegram BLOCKED with the size.
+- **Discord**: the phone rendition `runs/<date>/dispatch-720.mp4` when it is at most 10 MB, an
+  unboosted server's attachment limit (or the master, if the master itself is that small).
+  Otherwise report Discord BLOCKED, "film over Discord's 10 MB attachment limit".
+The phone rendition is the same released film at 720p. The owner allows it for Telegram and
+Discord only, December 1st, 2026, because their attachment limits are far below the master's size.
+
+Manifest example (shape only): `"platform": "bluesky", "placement": "feed", "segment_index": 0,
+"media_type": "video", "media": [the released master], "title": "<Bluesky post>",
+"options": {"bluesky_alt_text": "<what the film shows>"}`.
+
+**Evidence.** Poll the original request like any other platform and record each post ID and its
+permalink when the provider returns one (threads.com, bsky.app, pinterest.com, t.me,
+discord.com/channels), in `out/dispatch/social.json` like every other destination. A Discord post
+may return no permalink: record the request ID and the provider's per-platform success. Never
+record a Discord webhook address, which carries a secret (the helper refuses one). A rate or plan
+cap is BLOCKED, never a retry loop.
 
 ### Stories
 
@@ -278,7 +379,8 @@ A cross-container re-fire may publish an unclaimed missing destination only afte
 reconciliation and all released-edition gates. An already-claimed ambiguous destination stays
 blocked, even if its owner disappeared. No expiration, takeover or forced retry is authorized.
 Read/init commands exit 0 on success; upload exits 3 after submission because reconciliation is
-still required, never because publication was proved. Errors exit 2. Inspect the saved state and
+still required, never because publication was proved. Errors exit 2. An upload the helper
+skipped because the platform is not connected or has no brand board exits 4 and sent nothing. Inspect the saved state and
 provider result, not the exit code alone, before assigning a final social status.
 
 The REST API does not document a universal idempotency-key parameter. Do not invent
@@ -302,7 +404,8 @@ the actual platform post ID/permalink or account media entry. Preserve failures 
 
 In the existing Gmail draft and final report list each platform and placement separately:
 PUBLISHED with verified post ID/link, FAILED with the provider error, BLOCKED with the missing
-setup/capability, UNKNOWN for an uncertain outcome, or NOT_APPLICABLE for an unsupported format.
+setup/capability, UNKNOWN for an uncertain outcome, NOT_APPLICABLE for an unsupported format, or SKIPPED with
+its reason (not connected, or no Pinterest board) for one of the five December 1st platforms.
 Story receipts include every segment and its order. Never mark the whole run's social delivery
 complete if any required destination is failed, pending, blocked or unknown. Production can remain
 successfully delivered under its original controller while social delivery is separately incomplete.
