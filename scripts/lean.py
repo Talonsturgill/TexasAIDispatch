@@ -495,6 +495,17 @@ def align() -> None:
         print("lean: the strict aligner disagreed with the recognizer's spelling, so the captions are\n"
               "      timed from the recognizer's measured word times instead. " + str(exc).splitlines()[-1][:160])
         tolerant_align(work)
+    else:
+        # The strict aligner measures every cue boundary but can model most words inside a phrase
+        # by an even split. On December 1st it measured 34 of 118, and two panel judges proved the
+        # lit word drifted off the read (a hard fail, "approximated rather than force-aligned").
+        # When it models more words than it measures, time every word from the recognizer instead.
+        strict = read(work / "words.json")
+        if (isinstance(strict, dict) and strict.get("words_modelled", 0) > strict.get("words_anchored", 0)
+                and (work / "acoustic-asr.json").is_file()):
+            print(f"lean: the strict aligner measured {strict.get('words_anchored')} of {strict.get('words_total')} word "
+                  "times, so every word is timed from the recognizer's measured word times instead.")
+            tolerant_align(work)
     for name in ("words.json", "captions.json"):
         shutil.copyfile(work / name, OUT / name)
 
