@@ -127,6 +127,9 @@ brand CTA may use `https://texasaidocket.com/` only in Upload-Post's optional `f
 on a feed placement that supports it. Omit the link if a first comment is unavailable, fails,
 or is disabled, including on Stories and on TikTok without the verified comments capability.
 Never move a failed or unsupported comment link into the post and never republish to retry a comment.
+The helper ends every Texas Instagram, Facebook and LinkedIn feed comment with one line pointing
+at the email signup, `https://texasaidocket.com/subscribe/`, and sends that line alone when no
+comment is given. Do not add it yourself or remove it.
 Use the existing media or archive for attribution. Write the post without duplicating source links
 or music credits already present in the released media. Do not change account settings, captions' core editorial content, or attached media
 for this placement policy. If a license requires a link in the post body, use replacement media
