@@ -134,21 +134,29 @@ image from. Every five seconds of it pays in at least one of three currencies.
 The test at every stage: would a stranger stop on this frame? If unsure, the answer is no and the
 frame is redone.
 
-## LOOK V2 AND THE TONE ROTATION
+## LOOK V3, THE TONE ROTATION, AND NO TWO DAYS ALIKE
 
-The owner, November 13th, 2026: *"it's very 2D. every corner is very sharp. Everything is faded
-colors. I want more pungent ... Sometimes I'll see a floating arm ... I don't want them all to be
-negative. I want them to be educational."* The same day the TikTok curves showed the Texas film
-keeping 48% of viewers at three seconds and the Alaska film 74%.
+The owner, December 2nd, 2026, after watching the Texas and Alaska films side by side: *"a lot of it
+is just these same characters every single time. There's no real like variety in between two days
+videos. It's all just kind of like this glass morphic coloring it just it just doesn't seem smart.
+And so I want to level up the intelligence factor of our videos."* The definition of done that day:
+the next film is clearly upgraded, and makes people want to comment.
 
-Every board dated on or after `look.v2_from` in `config/lean_routine.json` renders in look v2
-(`L time` stamps it): a
-saturated grade picked by the film's tone, a punch-in on every cut, big centred captions with the
-spoken word lit, a hook line on the first frame and rounded glass label chips. All of that is drawn
-for you. What you draw is the episode, and it is drawn in the v2 idiom (Phase 5).
+Every board dated on or after `look.v3_from` in `config/lean_routine.json` renders in look v3
+(`L time` stamps it). Each film is ART DIRECTED ON ITS OWN in `board.art` (world, palette, plate,
+type, light, texture, lead), and the engine draws the grade, the label plates, the captions, the
+hook, the end card, the people and the outdoor regions from it. Nothing is glass, nothing is candy,
+and only people have faces. What you draw is the episode, in the v3 idiom (Phase 5).
 
-**Read `knowledge/craft/LOOK_V2.md` once, before Phase 3.** It is the blueprint: the ten rules of
-the look, the first three seconds, the five tones and the evidence behind each.
+**Read `knowledge/craft/LOOK_V3.md` once, before Phase 3.** It is the blueprint: why, the art
+direction, the ten rules, the kit and the evidence. `knowledge/craft/LOOK_V2.md` still governs the
+first three seconds, the motion studio and the five tones. Its colour, glass and faces-on-machines
+rules are retired for v3 boards.
+
+`L check --board` holds a v3 board to its art direction (`art_problems`) and to the last two shipped
+films (`variety_problems`): a different lead, new people, a different plate, type and light from
+yesterday, an accent at least 40 degrees of hue away from yesterday's, a mechanism scene, two
+sourced labels and a closing question for the comments (`board.ask`).
 
 ## THE CLOCK
 
@@ -170,14 +178,14 @@ the same mistake as being late. A cut that is under the bar before the 4:30 mark
 pass, not a delivery.
 
 Behind a checkpoint means spend the scope ladder, not skip the checkpoint. Cap the fan-out: at most
-three researchers, one validator, four pitchers, one board critic, one voice director, three scorers
+three researchers, one validator, four pitchers, one art director, one board critic, one voice director, three scorers
 per round, six agents in flight. Brief a subagent once, in one message, and use what it returns.
 Authoring the film is yours. Every agent this routine spawns is the built-in `general-purpose` type
 with a brief from `prompts/daily/`. The agent types defined under `.claude/agents/` belong to the
 retired lane and expect its ledgers. Do not spawn them.
 
-**Models and effort for the people who judge and invent.** Spawn the four pitchers, the board
-critic and the three scorers with `model: opus` and `effort: high`. The owner asks for this here,
+**Models and effort for the people who judge and invent.** Spawn the four pitchers, the art
+director, the board critic and the three scorers with `model: opus` and `effort: high`. The owner asks for this here,
 explicitly, because taste is where the smaller tier was measured to fall short on the sibling
 product. Researchers and the voice director run on `model: sonnet`.
 
@@ -220,7 +228,9 @@ center siting are the Docket's.
    each asked for stories from the last ten days.
 3. Pick the story with the most FILMABLE action AND a person in it: somebody at work doing a
    specific thing with a specific machine in a specific county. A press release with no action and
-   nobody in it is the wrong pick however new it is.
+   nobody in it is the wrong pick however new it is. Between two filmable stories, take the one with
+   a TAKE (a number, a result, a surprise a viewer can repeat at dinner) and a mechanism the claims
+   can explain. Take the newer one when they tie: a viewer can tell a fresh story from an old one.
 4. **Rotate the tone.** `ls runs/` and read the `tone` in the last three editions' `lean.json`. Today's
    film may not repeat yesterday's tone, and at most two `watch` films run in any seven days
    (`L check --board` enforces both). The five are `wonder`, `explainer`, `win`, `watch` and
@@ -229,6 +239,8 @@ center siting are the Docket's.
 5. The story ladder, so there is always a story. (a) The last 10 days. (b) The last 30 days.
    (c) A Texas application first reported earlier that has a new fact this month. (d) An evergreen
    explainer of one named, sourced Texas application the ledger has not covered. Rung (d) always exists.
+   Climb past (b) only when the researchers found nothing filmable in 30 days, and say which rung the
+   film came from in the PR body.
 
 ## PHASE 2: THE FACT-CHECK
 
@@ -259,13 +271,28 @@ then GRAFT the best beats of the other three into it: the Explainer's number mad
 Dramatist's test, the Comedian's gag, the Enthusiast's fair upside. Write the result into the
 board as `treatment`.
 
+### 3.1b The art direction and the cast
+
+Spawn ONE `general-purpose` agent, told to read `prompts/daily/art_director.md` and follow it, with
+the story, the claims, the treatment and the tone. Read what it returns, take its ART block or the
+other one (or fix either), and write it into the board as `art`. Take its cast ids and its mechanism
+sketch into the board, and pick or improve one of its two `ask` lines. Look at the last two posters
+yourself (`runs/*/poster.png`): today's film should be unmistakably a different day.
+
 ### 3.2 The script
 
 Write it to be performed. About 50 seconds, inside the word band in `config/lean_routine.json`.
 This voice reads about three words a second, so the band is higher than it looks.
 
+- **The take.** Write the film's take in one sentence before the first line: the one thing a viewer
+  will know at the end that they did not know this morning. Every line serves it.
 - **Four acts.** The question and the mechanism. The complication. THE TEST, where the strongest
   fair case against the film's angle gets its own scene at full strength. The turn and the button.
+- **Explain the AI.** One scene says, in plain words from the claims, what goes in, what the AI
+  does with it and what comes out. Naming a model is not explaining it.
+- **No stock hedge.** Do not end on "a person still checks" or "the call still belongs to a person".
+  Every film used to, and viewers stop hearing it. If human review is the story, show it as a scene.
+  The button is what happens next, the open question, or the ask said out loud.
 - **A causal chain.** Every line after the hook answers "therefore", "but" or "because" against the
   line before. If two adjacent lines can swap with no loss, it is a list. Rewrite it.
 - **Name actors before using them.** The viewer has no Texas context and no memory of last week.
@@ -293,10 +320,14 @@ Scene recipes, so a fact is never just printed:
   burying a desk), PLUS somebody reacting.
 - **A comparison**: a split with a hard seam, or a stack against a known object, the smaller side
   visibly dwarfed.
-- **A mechanism**: a cutaway with MOVING parts and a person operating it. Each stage clicks in.
+- **A mechanism**: a cutaway with MOVING parts and a person operating it, in three steps (what goes
+  in, what the AI does, what comes out). Each stage clicks in. Mark its scene `"mechanism": true`.
 - **A place**: the county's region is already behind the shot. Put the person and the machine IN it.
-- **A person or an organization**: a cast member with a boxed name label. Never a real person's likeness.
+- **A person or an organization**: a NEW cast member for this story (a role id like
+  `grower-salinas`), with a name label. Never a real person's likeness, never an old roster id.
 - **A quote or a claim**: the words on a card with its source named, and who is saying it reacting.
+- **A sourced number**: the label reads `250,000 POINTS · PER AGRILIFE`, the claim before the dot,
+  the source after it. The plate sets the source on its own line.
 - **The turn**: the loudest picture of its act. A caveat is drawn (a dashed ghost outline, an empty
   box where the proof would go). An upside is the thing working.
 
@@ -310,6 +341,15 @@ ONLY copy of the script (`L script` writes `vo_script.txt` from it).
      "beat": "oilfield", "episode": "leak-review-1113", "entities": ["Chevron", "Percepto"],
      "treatment": {"logline": "...", "cold_open": "...", "turn": "...", "button": "..."},
      "hero": {"name": "the inspection drone", "why": "it is the machine the story is about and no film has drawn it"},
+     "art": {"world": "a Permian Basin well pad in Ector County at golden hour in late summer",
+             "palette": {"paper": "#efe7d6", "ink": "#2a2420", "accent": "#d2642a", "accent2": "#3b6e74",
+                         "shade": "#6a5f6e", "sky": "#e6dcc4", "ground": "#b59468"},
+             "palette_jobs": {"accent": "what the drone flags", "accent2": "the inspector's sign-off"},
+             "plate": "stencil", "type": "condensed", "light": "golden", "texture": "grain",
+             "lead": {"name": "the inspection drone", "is": "a quadcopter with a gas camera under its belly",
+                      "stands_for": "the model that reads the camera"},
+             "signature_shot": "the drone's camera view turns a plume visible over the tank battery"},
+     "ask": "Would you sign off on a leak report a drone wrote?",
      "throughline": {"object": "the inspector's clipboard", "states": [
         {"scene_id": "s1", "state": "blank"}, {"scene_id": "s4", "state": "one box ticked"},
         {"scene_id": "s9", "state": "signed, with one box still empty"}]},
@@ -318,20 +358,20 @@ ONLY copy of the script (`L script` writes `vo_script.txt` from it).
      "wall_views": ["letter-close"],
      "credits": "TEXAS AI DOCKET\nSOURCES\nEPA approval letter, September 30th, 2025\nILLUSTRATION\nOriginal authored drawings",
      "scenes": [
-       {"id": "s1", "county": "Ector", "region": "high_plains", "interior": false,
+       {"id": "s1", "county": "Ector", "region": "high_plains", "interior": false, "mechanism": false,
         "camera_strategy": "dollyThrough",
         "vo": "In the Permian Basin, Chevron tested autonomous drones from a company located in Austin.",
         "vo_claims": ["c1", "c3"],
         "visual_events": [
           {"id": "s1-lift", "at": 0.0, "duration_s": 1.4, "sound": "aircraft_rotor",
-           "label": "Permian Basin",
+           "label": "Permian Basin \u00b7 per Chevron",
            "draw": {"subject": "the drone", "action": "lifts out of its station as the hood opens",
                     "emotion": "the operator squints up at it"}},
           {"id": "s1-pin", "at_phrase": "a company located", "duration_s": 1.0, "sound": "field_marker",
            "label": "Built in Austin",
            "draw": {"subject": "a map pin", "action": "drops on Austin and a line runs to the pad"}}]}],
      "shots": [
-       {"id": "s1-a", "scene_id": "s1", "framing": "wide", "view": "pad-wide", "cast": ["operator"]},
+       {"id": "s1-a", "scene_id": "s1", "framing": "wide", "view": "pad-wide", "cast": ["pilot-okonkwo"]},
        {"id": "s1-b", "scene_id": "s1", "framing": "close", "view": "drone-close", "at_phrase": "a company located"}]}
 
 The rules of the board. `L check --board` enforces every one of them.
@@ -346,10 +386,21 @@ The rules of the board. `L check --board` enforces every one of them.
   number, name or date just spoken. The film draws it as a boxed chip for you.
 - **Shots.** One camera position each (`view`, a name you choose) with a `framing` of wide, medium,
   close, detail, overhead or split. At least fourteen shots and seven distinct views. A view appears
-  at most twice. More than half the shots name who is in them in `cast`, using cast ids from the shelf.
+  at most twice. More than half the shots name who is in them in `cast`. On a v3 board each person
+  is a NEW role id for this story (`pilot-okonkwo`, `inspector-garza`); at most one cast id may
+  appear in either of the last two films.
 - **The throughline object** is on screen by the second scene, changes state at least three times,
   and its last state is the button.
-- **The hero** is the one fresh drawing this film is remembered for. Everything else comes off the shelf.
+- **The hero** is the one fresh drawing this film is remembered for, and on a v3 board it is
+  `art.lead`. It has no face, and it is not either recent film's lead.
+- **Art** (`art`, v3). The art director's block (3.1b), complete: world, seven palette colours,
+  palette_jobs, plate, type, light, texture, lead, signature_shot. Plate, type and light differ from
+  yesterday's film.
+- **The mechanism.** One scene carries `"mechanism": true` and draws how the AI works in three steps.
+- **Sourced numbers.** At least two labels read `CLAIM · PER SOURCE`: the claim at most thirty
+  characters, the source at most twenty four.
+- **The ask** (`ask`, v3). One specific question for the comments, at most fourteen words, ending in
+  a question mark. The end card shows it, and Phase 7's captions end on it.
 - **The hook is a picture AND a line.** The first frame shows somebody or something already doing
   something. `hook` is the line on that frame: the film's question or stakes in at most eight words,
   never the title, under the same copy rules as the narration. The first sentence pays it off by
@@ -387,7 +438,10 @@ audio and never hand-edit a caption time.** If the read runs long, cut whole fac
 
 Read `video-engine/src/daily/episodes/sample/SampleFilm.tsx`. It is the contract and a worked
 example: a person who reacts, a hero object, a throughline object that changes state, beats driven
-by event windows. Skim `knowledge/craft/MODERN_FILM.md` for craft only. Its commands are the old
+by event windows. **On a v3 board, read `video-engine/src/daily/episodes/sample-v3/CottonTwinV3.tsx`
+and its `cotton-board.json` next.** It is the v3 worked example, the December 1st cotton film retold
+in look v3: the art direction and why, fresh people, a lead with no face, the three step mechanism,
+sourced plates and props placed in hands. Imitate its idiom, not its story. Skim `knowledge/craft/MODERN_FILM.md` for craft only. Its commands are the old
 lane's and are not run.
 
 **Author the episode.** Create `video-engine/src/daily/episodes/<date>/<Name>Film.tsx` exporting
@@ -400,16 +454,17 @@ three files in that directory: the hero drawing, the props, the film.
 - **Every beat is drawn.** For each `visual_events` id there is code that changes the picture when
   its window opens. Read windows with `actionWindows` and `actionProgress` from `lib/direction.ts`.
   No wall clock, no random input.
-- **Cast from the shelf.** `knowledge/craft/ASSET_INDEX.md` lists it, the v2 shelf first. On a v2
-  board people come from `look/Figure.tsx` (`castV2` takes every roster id): give each a pose and
-  an emotion and CHANGE them on the beat, moving the arms with `fromPose` and `poseBlend` so nothing
-  pops. Hero machines come from `look/machines.tsx` (driverless truck, robotaxi, drilling rig,
-  centre pivot, robot arm, data hall row, sensor mast, tablet, clinic screen), animals and common
-  props from `look/props.tsx` (cattle, hog, deer, dog, pickup, windmill, barn, map pin, document)
-  and plants from `look/regions.tsx`. Library sets redrawn for v2 live in `look/shelf/` under the
-  library name plus `V2` with the same props (`MesquiteV2`, `HelmetV2`, `IcehouseV2`), listed in
-  ASSET_INDEX.md. Use a `lib/` drawing on a v2 board only for what that shelf lacks. Older boards use `lib/Character.tsx` and the library. Draw the hero fresh when the shelf
-  has nothing like it, to the same idiom.
+- **Cast this story's people.** On a v3 board people come from `look/Figure.tsx`, which draws
+  `FigureV3` inside the film's art: `castV3('<role-id>')` gives a person built from the id, and
+  `personFromSpec('<role-id>', {...})` fixes what the story fixes (scrubs, a hard hat, an age).
+  Use the role ids the art director cast, never the old roster ids. Give each a pose and an emotion
+  and CHANGE them on the beat (`fromPose`, `poseBlend`), so nothing pops. Place anything held with
+  `figureHandsV3`, never with the v2 `figureHands`.
+- **Draw the lead and the props fresh, flat, from the palette.** Read every colour from
+  `useArtV3()?.palette`. The v2 shelf (`look/machines.tsx`, `look/props.tsx`, `look/shelf/`) is
+  drawn with gradients and faces, so on a v3 board it is only for a small background prop with no
+  face. Animals are drawn as animals, without a mascot face. Older boards keep using the shelf and
+  `lib/Character.tsx` as before.
 - **Fill the frame.** The subject of a shot is a third to two thirds of the frame's height. A
   subject a tenth of the frame high on an empty plain is a location still, not a shot.
 - **Nothing moves linearly and nothing pops.** Entrances anticipate, overshoot and settle
@@ -423,22 +478,22 @@ three files in that directory: the hero drawing, the props, the film.
   on its own. None of that is the story's action. So each event's subject acts at its own `at_s`: a wind-up before, an overshoot after, a squash where it lands, loose parts
   following through, and a path that arcs. A shot where only the camera moves is a held frame, and
   `L check` names every one it measures.
-- **The v2 idiom** on everything you draw (LOOK_V2.md, the ten rules). Round every corner. Light
-  every form from the upper left with a lit side, a violet-leaning shade side and a rim. Give
-  everything that stands a contact shadow and everything that flies a shadow on the ground. Outline
-  in the fill's own deep hue (`look/color.ts` `line`), never black. Make far things paler and
-  bluer. Give the hero machine, the animal and the threat a face that acts. Build from
-  `look/Kit.tsx` (`Landscape`, `Bush`, `HeroDrone`, `GlassPanel`, `ScanBox`, `Burst` and more).
-  `daily/episodes/sample-v2/BrushHidesV2.tsx` is the worked example, five shots of a real film.
+- **The v3 idiom** on everything you draw (LOOK_V3.md, the ten rules). One flat fill per form and
+  one flat shade toward `palette.shade`, lit from screen left. Line work in `palette.ink`. The accent
+  only on what the sentence is about. No gradients, glass, blur, glow, rim light, bokeh or round
+  candy chips. Only people have faces. A contact shadow in ink at low opacity under everything that
+  stands. Lettering inside a drawing (a ledger head, a tag) uses the film's voice (`voiceFor`,
+  `PlateFace`). The mechanism scene is a figure in a field guide: three steps, each labelled, each
+  clicking in on its phrase. On an older board the v2 idiom of LOOK_V2.md still applies.
 - **No floating limbs.** An arm or leg starts inside the body and its hand or foot sits at its end.
   `look/Figure.tsx` does this for people. A machine's arm, a tool or a prop in a hand is drawn the
   same way, joined, never laid over.
 - The slow camera push and the label chips are drawn for you. Keep faces, type and the point of
   the action out of the chip's band (the top left, y 250 to 400) and out of the caption band at
   the bottom (`lib/safearea.ts`). In a near shot stand the person lower, feet behind the captions.
-- **Outdoors, never paint a full-frame background.** On a v2 board the stage stands every exterior
-  shot in its county's region, redrawn (`look/regions.tsx` `RegionStageV2`, ten regions, with
-  parallax and a blurred foreground), so draw only what stands in it. Older boards may use
+- **Outdoors, never paint a full-frame background.** On a v3 board the stage stands every exterior
+  shot in its county's region drawn flat in the film's palette and light (`look3/RegionV3.tsx`
+  `RegionStageV3`), and on a v2 board in `RegionStageV2`, so draw only what stands in it. Older boards may use
   `Landscape` from `look/Kit.tsx` with a `Land` preset, and otherwise the stage stands each shot in its county's
   region. `PlaceSubject` seats a drawing on that ground. Indoors the region shows through a window.
   A diagram or document view is listed in `board.wall_views` and gets plain paper.

@@ -21,6 +21,16 @@ ids:
    entity used before it is introduced.
 8. THE THROUGHLINE. Is the object visible at every state it claims, and is its last state the button?
 9. FACTS. Name any figure, name or date in the narration or a label that no claim's quote supports.
+10. LOOK V3 (`knowledge/craft/LOOK_V3.md`). Does `board.art` fit this story's real place and time?
+    Does any beat give a machine a face? Is every person a new role id from this story, not an old
+    roster id? Does the mechanism scene show what goes in, what the AI does and what comes out, as
+    three pictures? Do at least two labels carry their source?
+11. SMARTER. State the film's take in one sentence. If you cannot, that is fix one. Does the ending
+    fall back on a stock hedge ("a person still checks")? Is `board.ask` a question a Texan could
+    answer from their own life, tied to the take?
+12. LAST TWO FILMS. Read `title`, `hero`, `art` and the shots' `cast` in the two newest
+    `runs/*/storyboard.json`. Name anything today's board repeats: the lead, a person, the plate,
+    the type, the light, the colour, the shape of the opening.
 
 Return:
 
