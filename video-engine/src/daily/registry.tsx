@@ -39,6 +39,7 @@ import {ScanLineFilm} from './episodes/2026-11-27/ScanLineFilm';
 import {HostFilm} from './episodes/2026-11-28/HostFilm';
 import {LineFilm} from './episodes/2026-11-29/LineFilm';
 import {DraftFilm} from './episodes/2026-11-30/DraftFilm';
+import {JuneFilm} from './episodes/2026-12-01/JuneFilm';
 import {LeakReviewFilm} from '../modern/episodes/2026-10-21/LeakReviewFilm';
 
 /**
@@ -115,4 +116,5 @@ export const dailyEpisodes: Record<string, React.FC<FilmRenderProps>> = {
   'ai-host-1128': HostFilm,
   'line-listens-1129': LineFilm,
   'draft-check-1130': DraftFilm,
+  'june-july-1201': JuneFilm,
 };

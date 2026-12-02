@@ -1,0 +1,115 @@
+{
+  "duration_s": 55.567,
+  "cut_s": 55.5667,
+  "peak_dbfs_premaster": -1.37,
+  "lufs_premaster": -20.32,
+  "lufs_target": -16.0,
+  "lufs_achieved": -16.08,
+  "lufs_shortfall_db": 0.0799999999999983,
+  "crest_factor_db": 18.96,
+  "limiter": true,
+  "mix_notes": [
+    "Explicit dynamic mastering applied after the unclipped mix. Sample count unchanged."
+  ],
+  "master_gain_db": 1.37,
+  "time_stretch": 1.0,
+  "tracks": [
+    {
+      "id": "vo",
+      "time_stretch": 1.0
+    },
+    {
+      "id": "sfx",
+      "time_stretch": 1.0,
+      "events": 40
+    },
+    {
+      "id": "thinking_music",
+      "role": "bed",
+      "time_stretch": 1.0,
+      "gap_below_voice_db": 20.0,
+      "source_lufs": -24.1,
+      "gain_db": -16.06
+    }
+  ],
+  "bed": true,
+  "bed_track_id": "thinking_music",
+  "bed_gap_below_voice_db": 20.0,
+  "bed_source_lufs": -24.1,
+  "bed_gain_db": -16.06,
+  "sfx_events": 40,
+  "mastering": {
+    "method": "FFmpeg loudnorm dynamic gain control",
+    "before": {
+      "integrated_lufs": -19.01,
+      "true_peak_dbtp": 0.0
+    },
+    "after": {
+      "integrated_lufs": -16.08,
+      "true_peak_dbtp": -1.99
+    },
+    "filter": "acompressor=threshold=0.1259:ratio=3:attack=10:release=160:knee=2.828:makeup=1,loudnorm=I=-15.04:TP=-2.0:LRA=11:linear=false:print_format=json:measured_I=-24.53:measured_TP=-5.40:measured_LRA=12.40:measured_thresh=-35.89:offset=1.59",
+    "measurement": {
+      "input_i": "-24.53",
+      "input_tp": "-5.40",
+      "input_lra": "12.40",
+      "input_thresh": "-35.89",
+      "output_i": "-16.13",
+      "output_tp": "-2.00",
+      "output_lra": "5.70",
+      "output_thresh": "-26.87",
+      "normalization_type": "dynamic",
+      "target_offset": "1.09"
+    },
+    "attempts": [
+      {
+        "requested_lufs": -16.0,
+        "measured": {
+          "integrated_lufs": -16.62,
+          "true_peak_dbtp": -1.98
+        },
+        "filter": "acompressor=threshold=0.1259:ratio=3:attack=10:release=160:knee=2.828:makeup=1,loudnorm=I=-16.0:TP=-2.0:LRA=11:linear=false:print_format=json:measured_I=-24.53:measured_TP=-5.40:measured_LRA=12.40:measured_thresh=-35.89:offset=1.27"
+      },
+      {
+        "requested_lufs": -15.379999999999999,
+        "measured": {
+          "integrated_lufs": -16.34,
+          "true_peak_dbtp": -1.96
+        },
+        "filter": "acompressor=threshold=0.1259:ratio=3:attack=10:release=160:knee=2.828:makeup=1,loudnorm=I=-15.379999999999999:TP=-2.0:LRA=11:linear=false:print_format=json:measured_I=-24.53:measured_TP=-5.40:measured_LRA=12.40:measured_thresh=-35.89:offset=1.47"
+      },
+      {
+        "requested_lufs": -15.04,
+        "measured": {
+          "integrated_lufs": -16.27,
+          "true_peak_dbtp": -1.96
+        },
+        "filter": "acompressor=threshold=0.1259:ratio=3:attack=10:release=160:knee=2.828:makeup=1,loudnorm=I=-15.04:TP=-2.0:LRA=11:linear=false:print_format=json:measured_I=-24.53:measured_TP=-5.40:measured_LRA=12.40:measured_thresh=-35.89:offset=1.59"
+      }
+    ],
+    "correction": {
+      "filter": "aresample=192000,volume=0.2699999999999996dB,alimiter=limit=0.7943282347242815:level=false:latency=true,aresample=48000",
+      "before": {
+        "integrated_lufs": -16.27,
+        "true_peak_dbtp": -1.96
+      },
+      "after": {
+        "integrated_lufs": -16.08,
+        "true_peak_dbtp": -1.99
+      }
+    },
+    "samples": 2667202,
+    "sample_rate": 48000,
+    "time_stretch": 1.0,
+    "limiter": true
+  },
+  "master_file": "/home/user/TexasAIDispatch/out/dispatch/audio/mix.wav",
+  "master_sha256": "eb0f41263ed56fa1f56e0b751dc2522336e7e1ff88c997047f6dd3f0e93fcd82",
+  "bed_file": "/home/user/TexasAIDispatch/out/dispatch/music_bed.wav",
+  "bed_file_sha256": "18a2af1e753896f07e16ba206e15d395b520a89540edcee1d9286250c0eb2346",
+  "bed_source_sha256": "891d3ea47e443e590a6562a1e2bff37c8830817b3cdf604091f92bfe87e5cc4f",
+  "bed_preparation_manifest": "/home/user/TexasAIDispatch/out/dispatch/music_bed.json",
+  "bed_preparation_sha256": "b94c013d68b792efe5d0a6776155840e2c09e4f703c48e2ac01b2cd4f5d78b27",
+  "voice_stem": "/home/user/TexasAIDispatch/out/dispatch/audio/mix_vo.wav",
+  "voice_stem_samples": 2667202
+}

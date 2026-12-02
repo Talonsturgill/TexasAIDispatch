@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-01",
+  "rounds": [
+    {
+      "round": 1,
+      "scores": [
+        6.4,
+        6.6,
+        7.1
+      ],
+      "median": 6.6,
+      "film_sha256": "432703707a190b41d1d7a774452270c98e92f3bed1c48a7274796aaf61da6afa",
+      "hard_fails": [
+        "caption word times modelled inside phrases (84 of 118), not measured"
+      ],
+      "defects": "hook super says 'The drone said June' while the voice says 'The model said June'; s3 counter shows unsupported interim numbers 63,000 and 110,000; s9-b tablet covers the grower's face and s6-a people stand instead of kneel",
+      "graded_at": "2026-12-02T05:57:54+00:00"
+    },
+    {
+      "round": 2,
+      "scores": [
+        6.6,
+        6.9,
+        6.9
+      ],
+      "median": 6.9,
+      "film_sha256": "7294d51c0e6b405e012e607a2449bee3f71ac5fd0d2c1c97ace8acd8957a0cf0",
+      "hard_fails": [
+        "s9 narrates 'this year', which no claim quote supports"
+      ],
+      "defects": "hook headline repeats the caption and wraps mid-sentence; s10 the farmer's arm hides the June 18th star, so the calendar's last state is not seen",
+      "graded_at": "2026-12-02T06:22:39+00:00"
+    },
+    {
+      "round": 3,
+      "scores": [
+        6.2,
+        6.6,
+        6.9
+      ],
+      "median": 6.6,
+      "film_sha256": "d7320ecafed28dc1f2d3a4f5b0b6c905ef811bf4f98054176fef40a5f09b882b",
+      "hard_fails": [
+        "the HARVEST tag on the calendar is clipped to HARVES in s10-a"
+      ],
+      "defects": "s7-a opens on a sunny sky under the HURRICANE RAIN chip; the digital twin in s3-b is small and faint and the real plants read as trees, not cotton",
+      "graded_at": "2026-12-02T06:45:17+00:00"
+    },
+    {
+      "round": 4,
+      "scores": [
+        6.5,
+        6.5,
+        6.7
+      ],
+      "median": 6.5,
+      "film_sha256": "41791685da885a6e6569d3b3815b077d9a4e60763fc6c1fe6d7018134de9f2b7",
+      "hard_fails": [
+        "s2 narrates 'A Texas A&M AgriLife team' but no claim quote contains the name"
+      ],
+      "defects": "s1-a hook shows only the farmer and July, the model's June side is missing from the first frame; s3 repeats the scientist's arms-up pose across both shots while the 250,000 is only printed",
+      "graded_at": "2026-12-02T07:07:21+00:00"
+    },
+    {
+      "round": 5,
+      "scores": [
+        6.3,
+        6.5,
+        6.9
+      ],
+      "median": 6.5,
+      "film_sha256": "a53aa9a43af440eec1c55bc52b0f0d99d001615d7cc036d6eb4c1ff5c25495b3",
+      "hard_fails": [],
+      "defects": "s2-a and s3-a hold the scientist in one tablet pose while 250,000 is only printed with a thin sprinkle of dots; the caption band covers the payoff marks on the calendar in s10-b and the coins in s8-b",
+      "graded_at": "2026-12-02T07:29:05+00:00"
+    },
+    {
+      "round": 6,
+      "scores": [
+        6.7,
+        6.7,
+        6.9
+      ],
+      "median": 6.7,
+      "film_sha256": "08d1a67778198a67b9618e0ed86fe1c77cdbf6c82bcc9709791cdd12f934ec96",
+      "hard_fails": [],
+      "defects": "hook frame: the JUNE 18 chip and the farmer cover the July circle and June page, so June against July cannot be read; the scientist and farmer repeat one straight-arm point across s2 to s9 and the drone never skims the rows large in s2-b",
+      "graded_at": "2026-12-02T07:53:05+00:00"
+    },
+    {
+      "round": 7,
+      "scores": [
+        6.5,
+        6.5,
+        6.9
+      ],
+      "median": 6.5,
+      "film_sha256": "7f12fda6d44045896b0849ea51514422b511c44f6af01d1cdca98385625b1e26",
+      "hard_fails": [],
+      "defects": "hook s1-a crops the farmer to an arm and half a face at the right edge; the field soil is bright orange-red where Coastal Bend cotton grows on dark grey clay",
+      "graded_at": "2026-12-02T08:15:33+00:00"
+    },
+    {
+      "round": 8,
+      "scores": [
+        6.5,
+        6.8,
+        6.8
+      ],
+      "median": 6.8,
+      "film_sha256": "c48306f3408dfcb386205fd3b19f7e8f789d5709bbdd4b024a6e7e253d96ef59",
+      "hard_fails": [],
+      "defects": "s3 holds the scientist in one composition for 7 seconds while the twin stays faint; s6-a the farmer and scientist stand instead of kneeling to check the boll, and the hook crops JUNE off the calendar",
+      "graded_at": "2026-12-02T08:37:59+00:00"
+    },
+    {
+      "round": 9,
+      "scores": [
+        6.3,
+        6.7,
+        6.8
+      ],
+      "median": 6.7,
+      "film_sha256": "8b87838a557f86a1e8addf4fbc790e9ff891738c52841d6426ecb8b36fbe8f69",
+      "hard_fails": [],
+      "defects": "s3 and s8-b hold one composition for three to four seconds; the hook frame makes the calendar the subject and crops the farmer at the right edge",
+      "graded_at": "2026-12-02T08:59:51+00:00"
+    }
+  ],
+  "bar_source": "config/dispatch_rubric.yaml",
+  "median": 6.7,
+  "passed": false,
+  "shortfall": 0.3,
+  "verdict": "ship",
+  "release": "bounded_creative_release"
+}

@@ -1,0 +1,1532 @@
+{
+  "date": "2026-12-01",
+  "title": "June or July",
+  "topic": "On a 200 acre South Texas farm, a Texas A&M AgriLife team turned more than 250,000 drone data points into an AI digital twin of the cotton crop, which called harvest prep as early as June 18th while the farmer said July, and the field proved the model right before rain and an approaching hurricane pushed harvest to late July at a cost of about $70 an acre.",
+  "tone": "explainer",
+  "hook": "Who called the harvest right?",
+  "beat": "farm-and-ranch",
+  "episode": "june-july-1201",
+  "entities": [
+    "Texas A&M AgriLife",
+    "AgriLife Research and Extension Center at Corpus Christi",
+    "Coastal Bend",
+    "South Texas"
+  ],
+  "treatment": {
+    "logline": "A drone's digital twin of a South Texas cotton field picks June 18th for harvest prep, the farmer says July, the field proves the twin right, and then the rain gets the last word.",
+    "cold_open": "At the pickup's tailgate the farmer circles JULY on a calendar in red. The drone drops in, squints at it, flips the page back to June and pins the 18th before second three.",
+    "turn": "The model was right on June 24th, and hurricane rain still held the harvest to late July. A forecast reads the crop. It does not dry the ground.",
+    "button": "The farmer keeps the red marker and stars June 18th beside the July circle, a heat map strip clipped over the calendar, while a cloud rumbles on the horizon."
+  },
+  "hero": {
+    "name": "the digital twin, a glass cotton field built from drone dots",
+    "why": "it is the thing the story is about, a crop that grows ahead of the real one, and no film has drawn it"
+  },
+  "throughline": {
+    "object": "the farmer's tailgate calendar",
+    "states": [
+      {
+        "scene_id": "s1",
+        "state": "July circled in red, then a June 18th pin stuck in by the drone"
+      },
+      {
+        "scene_id": "s4",
+        "state": "the June 18th pin glows as the twin's date"
+      },
+      {
+        "scene_id": "s6",
+        "state": "June 24th gets a green check"
+      },
+      {
+        "scene_id": "s8",
+        "state": "soaked and blown forward to late July"
+      },
+      {
+        "scene_id": "s10",
+        "state": "both marks kept, a star by June 18th, a heat map strip clipped on top, a cloud on the horizon"
+      }
+    ]
+  },
+  "fingerprint": {
+    "pov": "the farmer's tailgate, then above the rows with the drone",
+    "layout": "real field below, glowing twin field above",
+    "hero_treatment": "a translucent mint glass twin of the cotton rows, built from rising dots",
+    "palette": "warm green cotton and coastal gold ground under a big blue Gulf sky, mint for the twin, red for July"
+  },
+  "music": {
+    "track": "thinking_music"
+  },
+  "wall_views": [
+    "coastal-map",
+    "acre-coins"
+  ],
+  "credits": "TEXAS AI DOCKET\nSOURCES\nAgriLife Today, January 9th, 2025\nAgriLife Today, April 22nd, 2026\nFarms.com, reprint of AgriLife Today\nILLUSTRATION\nOriginal authored drawings\nPeople shown are illustrative\nMUSIC\n\"Thinking Music\" by Kevin MacLeod (incompetech.com) - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) - trimmed and synced to picture",
+  "scenes": [
+    {
+      "id": "s1",
+      "county": "Nueces",
+      "region": "gulf",
+      "interior": false,
+      "camera_strategy": "dollyThrough",
+      "vo": "The model said June. The farmer said July.",
+      "vo_claims": [
+        "c5",
+        "c6"
+      ],
+      "visual_events": [
+        {
+          "id": "s1-circle",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "pencil_scratch",
+          "label": "South Texas cotton",
+          "draw": {
+            "subject": "the farmer",
+            "action": "swings a red marker round and circles JULY on the tailgate calendar",
+            "emotion": "the farmer grins, sure of it"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s1-pin",
+          "at_phrase": "The farmer said",
+          "duration_s": 1.2,
+          "sound": "field_marker",
+          "label": "June vs July",
+          "draw": {
+            "subject": "the drone",
+            "action": "dives in, flips the page back and stabs a pin into June 18th",
+            "emotion": "the farmer's grin drops into a double take"
+          },
+          "at_s": 2.3
+        }
+      ],
+      "start_s": 0.0,
+      "duration_s": 4.4,
+      "planes": []
+    },
+    {
+      "id": "s2",
+      "county": "Nueces",
+      "region": "gulf",
+      "interior": false,
+      "camera_strategy": "dollyThrough",
+      "vo": "A Texas A&M AgriLife team flew drones over a South Texas cotton farm.",
+      "vo_claims": [
+        "c17",
+        "c1",
+        "c2"
+      ],
+      "visual_events": [
+        {
+          "id": "s2-launch",
+          "at": 0.0,
+          "duration_s": 1.3,
+          "sound": "aircraft_rotor",
+          "label": "200 acres",
+          "draw": {
+            "subject": "the AgriLife scientist",
+            "action": "thumbs the tablet and the drone leaps off its case into the sky",
+            "emotion": "the scientist looks up, eager"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s2-sweep",
+          "at_phrase": "flew drones",
+          "duration_s": 1.6,
+          "sound": "aircraft_rotor",
+          "label": "Texas A&M AgriLife",
+          "draw": {
+            "subject": "the drone",
+            "action": "skims low along the cotton rows, a scan beam sweeping each plant",
+            "emotion": "the farmer leans on the pickup, sceptical"
+          },
+          "at_s": 2.41
+        }
+      ],
+      "start_s": 4.4,
+      "duration_s": 5.22,
+      "planes": []
+    },
+    {
+      "id": "s3",
+      "county": "Nueces",
+      "region": "gulf",
+      "interior": false,
+      "camera_strategy": "crane",
+      "vo": "More than 250,000 data points later, AI modeling built the crop a digital twin.",
+      "vo_claims": [
+        "c2",
+        "c3",
+        "c4",
+        "c16"
+      ],
+      "visual_events": [
+        {
+          "id": "s3-dots",
+          "at": 0.0,
+          "duration_s": 1.8,
+          "sound": "document_parse",
+          "label": "250,000 data points",
+          "draw": {
+            "subject": "glowing dots",
+            "action": "pour up out of every plant into a counter that races to 250,000",
+            "emotion": "the scientist's eyebrows lift"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s3-twin",
+          "at_phrase": "AI modeling built",
+          "duration_s": 1.6,
+          "sound": "matrix_bus_rise",
+          "label": "Digital twin",
+          "draw": {
+            "subject": "the dots",
+            "action": "stack into a mint glass twin of the cotton rows floating above the real field"
+          },
+          "at_s": 3.9
+        }
+      ],
+      "start_s": 9.62,
+      "duration_s": 7.0,
+      "planes": []
+    },
+    {
+      "id": "s4",
+      "county": "Nueces",
+      "region": "gulf",
+      "interior": false,
+      "camera_strategy": "dollyThrough",
+      "vo": "In 2024, it said harvest prep could start as early as June 18th.",
+      "vo_claims": [
+        "c5"
+      ],
+      "visual_events": [
+        {
+          "id": "s4-grow",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "forecast_clue",
+          "draw": {
+            "subject": "the glass twin plant",
+            "action": "races ahead of the real green plant, its bolls cracking open white"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s4-date",
+          "at_phrase": "as early as",
+          "duration_s": 1.0,
+          "sound": "field_marker",
+          "label": "June 18th",
+          "draw": {
+            "subject": "the June 18th pin on the calendar",
+            "action": "lights up and pulses as the twin's date",
+            "emotion": "the farmer squints at it"
+          },
+          "at_s": 2.89
+        }
+      ],
+      "start_s": 16.62,
+      "duration_s": 5.095,
+      "planes": []
+    },
+    {
+      "id": "s5",
+      "county": "Nueces",
+      "region": "gulf",
+      "interior": false,
+      "camera_strategy": "dollyThrough",
+      "vo": "The farmer said no way. July, as usual.",
+      "vo_claims": [
+        "c6"
+      ],
+      "visual_events": [
+        {
+          "id": "s5-no",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "decision_stop",
+          "label": "\"No way\"",
+          "draw": {
+            "subject": "the farmer",
+            "action": "crosses both arms and shakes a head at the drone",
+            "emotion": "smug, certain"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s5-july",
+          "at_phrase": "July, as usual",
+          "duration_s": 1.2,
+          "sound": "pencil_scratch",
+          "label": "July",
+          "draw": {
+            "subject": "the farmer",
+            "action": "jabs a finger on the red JULY circle while the drone droops",
+            "emotion": "determined"
+          },
+          "at_s": 1.735
+        }
+      ],
+      "start_s": 21.715,
+      "duration_s": 3.265,
+      "planes": []
+    },
+    {
+      "id": "s6",
+      "county": "Nueces",
+      "region": "gulf",
+      "interior": false,
+      "camera_strategy": "dollyThrough",
+      "vo": "So on June 24th, the team checked. The model was right.",
+      "vo_claims": [
+        "c7"
+      ],
+      "visual_events": [
+        {
+          "id": "s6-kneel",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "concrete_footsteps",
+          "label": "June 24th",
+          "draw": {
+            "subject": "the farmer and the scientist",
+            "action": "kneel in the row and part the leaves",
+            "emotion": "the farmer still doubtful"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s6-boll",
+          "at_phrase": "The model was right",
+          "duration_s": 1.2,
+          "sound": "review_stamp",
+          "label": "Twin was right",
+          "draw": {
+            "subject": "a cotton boll",
+            "action": "cracks open white in the farmer's hand, matching the glass twin beside it, while the calendar on the fence post behind gets a green check on June 24th",
+            "emotion": "the farmer's hat tips back in surprise"
+          },
+          "at_s": 3.06
+        }
+      ],
+      "start_s": 24.98,
+      "duration_s": 4.58,
+      "planes": []
+    },
+    {
+      "id": "s7",
+      "county": "Nueces",
+      "region": "gulf",
+      "interior": false,
+      "camera_strategy": "dollyThrough",
+      "vo": "Then rain, and an approaching hurricane dropped another 4 inches.",
+      "vo_claims": [
+        "c8"
+      ],
+      "visual_events": [
+        {
+          "id": "s7-rain",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "thunder_near",
+          "label": "Hurricane rain",
+          "draw": {
+            "subject": "a wall of grey cloud",
+            "action": "rolls in off the Gulf and drops sheets of rain on the field",
+            "emotion": "the farmer pulls the hat down, worried"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s7-gauge",
+          "at_phrase": "dropped another",
+          "duration_s": 1.2,
+          "sound": "storm_runoff",
+          "label": "Another 4 inches",
+          "draw": {
+            "subject": "a rain gauge on the fence post",
+            "action": "fills past a 4 inch mark and overflows"
+          },
+          "at_s": 2.78
+        },
+        {
+          "id": "s7-mud",
+          "duration_s": 1.069,
+          "sound": "diesel_idle",
+          "draw": {
+            "subject": "the pickup",
+            "action": "spins its back wheels and sinks into the mud",
+            "emotion": "the farmer grimaces at the wheel"
+          },
+          "at": 0.78,
+          "at_s": 3.791
+        }
+      ],
+      "start_s": 29.56,
+      "duration_s": 4.86,
+      "planes": []
+    },
+    {
+      "id": "s8",
+      "county": "Nueces",
+      "region": "gulf",
+      "interior": false,
+      "camera_strategy": "dollyThrough",
+      "vo": "Harvest slipped to late July, losing about $70 an acre in potential profit.",
+      "vo_claims": [
+        "c9"
+      ],
+      "visual_events": [
+        {
+          "id": "s8-flip",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "paper_photo_slide",
+          "label": "Late July",
+          "draw": {
+            "subject": "the soaked calendar",
+            "action": "flaps its wet pages forward past June to late July",
+            "emotion": "the farmer grabs at it, too late"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s8-coins",
+          "at_phrase": "about $70 an acre",
+          "duration_s": 1.6,
+          "sound": "storm_runoff",
+          "label": "About $70 an acre",
+          "draw": {
+            "subject": "a stack of 70 dollars on one staked acre",
+            "action": "tips over and sinks into the mud",
+            "emotion": "the farmer at the stake, rueful"
+          },
+          "at_s": 2.56
+        }
+      ],
+      "start_s": 34.42,
+      "duration_s": 6.28,
+      "planes": []
+    },
+    {
+      "id": "s9",
+      "county": "Nueces",
+      "region": "gulf",
+      "interior": false,
+      "camera_strategy": "dollyThrough",
+      "vo": "Now the team takes its tools to 11 cotton growers across the Coastal Bend.",
+      "vo_claims": [
+        "c12",
+        "c13"
+      ],
+      "visual_events": [
+        {
+          "id": "s9-pins",
+          "at": 0.0,
+          "duration_s": 1.8,
+          "sound": "route_marker",
+          "label": "11 cotton growers",
+          "draw": {
+            "subject": "the scientist's pickup",
+            "action": "drives the coast road while 11 map pins drop one after another along the Coastal Bend and a satellite slides over"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s9-map",
+          "at_phrase": "across the Coastal Bend",
+          "duration_s": 1.4,
+          "sound": "sensor_heartbeat",
+          "label": "Coastal Bend",
+          "draw": {
+            "subject": "another grower's tablet",
+            "action": "blooms a canopy heat map, green to gold, row by row",
+            "emotion": "the grower leans in at her own truck, curious"
+          },
+          "at_s": 3.03
+        }
+      ],
+      "start_s": 40.7,
+      "duration_s": 4.58,
+      "planes": []
+    },
+    {
+      "id": "s10",
+      "county": "Nueces",
+      "region": "gulf",
+      "interior": false,
+      "camera_strategy": "dollyThrough",
+      "vo": "The twin reads the field. The sky still gets the last word.",
+      "vo_claims": [
+        "c7",
+        "c9"
+      ],
+      "visual_events": [
+        {
+          "id": "s10-marker",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "field_marker",
+          "draw": {
+            "subject": "the farmer",
+            "action": "keeps the red marker and draws a small star by June 18th beside the July circle while the drone hovers close",
+            "emotion": "a rueful grin"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s10-cloud",
+          "at_phrase": "The sky still",
+          "duration_s": 1.4,
+          "sound": "thunder_far",
+          "label": "The sky decides",
+          "draw": {
+            "subject": "a cloud on the horizon",
+            "action": "rumbles as the camera pulls back from the calendar, now with a heat map strip clipped over it",
+            "emotion": "farmer and drone both glance up"
+          },
+          "at_s": 2.26
+        }
+      ],
+      "start_s": 45.28,
+      "duration_s": 5.26,
+      "planes": []
+    }
+  ],
+  "shots": [
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s1-circle",
+      "id": "s1-a",
+      "scene_id": "s1",
+      "framing": "medium",
+      "view": "tailgate-calendar",
+      "cast": [
+        "farmer"
+      ],
+      "start_s": 0.0,
+      "duration_s": 2.3
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s1-circle",
+      "id": "s1-b",
+      "scene_id": "s1",
+      "framing": "close",
+      "view": "drone-pin",
+      "cast": [
+        "farmer"
+      ],
+      "at_phrase": "The farmer said",
+      "start_s": 2.3,
+      "duration_s": 2.1
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s2-launch",
+      "id": "s2-a",
+      "scene_id": "s2",
+      "framing": "medium",
+      "view": "scientist-launch",
+      "cast": [
+        "scientist"
+      ],
+      "start_s": 4.4,
+      "duration_s": 2.41
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s2-launch",
+      "id": "s2-b",
+      "scene_id": "s2",
+      "framing": "wide",
+      "view": "row-sweep",
+      "cast": [
+        "farmer"
+      ],
+      "at_phrase": "flew drones",
+      "start_s": 6.81,
+      "duration_s": 2.81
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s3-dots",
+      "id": "s3-a",
+      "scene_id": "s3",
+      "framing": "wide",
+      "view": "dots-rise",
+      "cast": [
+        "scientist"
+      ],
+      "start_s": 9.62,
+      "duration_s": 3.9
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s3-dots",
+      "id": "s3-b",
+      "scene_id": "s3",
+      "framing": "wide",
+      "view": "twin-field",
+      "cast": [
+        "scientist"
+      ],
+      "at_phrase": "AI modeling built",
+      "start_s": 13.52,
+      "duration_s": 3.1
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s4-grow",
+      "id": "s4-a",
+      "scene_id": "s4",
+      "framing": "close",
+      "view": "twin-race",
+      "cast": [
+        "scientist"
+      ],
+      "start_s": 16.62,
+      "duration_s": 2.89
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s4-grow",
+      "id": "s4-b",
+      "scene_id": "s4",
+      "framing": "close",
+      "view": "pin-glow",
+      "cast": [
+        "farmer"
+      ],
+      "at_phrase": "as early as",
+      "start_s": 19.51,
+      "duration_s": 2.205
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s5-no",
+      "id": "s5-a",
+      "scene_id": "s5",
+      "framing": "close",
+      "view": "farmer-no",
+      "cast": [
+        "farmer"
+      ],
+      "start_s": 21.715,
+      "duration_s": 3.265
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s6-kneel",
+      "id": "s6-a",
+      "scene_id": "s6",
+      "framing": "medium",
+      "view": "row-kneel",
+      "cast": [
+        "farmer",
+        "scientist"
+      ],
+      "start_s": 24.98,
+      "duration_s": 3.06
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s6-kneel",
+      "id": "s6-b",
+      "scene_id": "s6",
+      "framing": "detail",
+      "view": "boll-open",
+      "cast": [
+        "farmer"
+      ],
+      "at_phrase": "The model was right",
+      "start_s": 28.04,
+      "duration_s": 1.52
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s7-rain",
+      "id": "s7-a",
+      "scene_id": "s7",
+      "framing": "wide",
+      "view": "storm-field",
+      "cast": [
+        "farmer"
+      ],
+      "start_s": 29.56,
+      "duration_s": 2.78
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s7-rain",
+      "id": "s7-b",
+      "scene_id": "s7",
+      "framing": "close",
+      "view": "rain-gauge",
+      "at_phrase": "dropped another",
+      "start_s": 32.34,
+      "duration_s": 1.011
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s7-rain",
+      "id": "s7-c",
+      "scene_id": "s7",
+      "framing": "medium",
+      "view": "mud-pickup",
+      "cast": [
+        "farmer"
+      ],
+      "at": 0.78,
+      "start_s": 33.351,
+      "duration_s": 1.069
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s8-flip",
+      "id": "s8-a",
+      "scene_id": "s8",
+      "framing": "close",
+      "view": "calendar-soaked",
+      "cast": [
+        "farmer"
+      ],
+      "start_s": 34.42,
+      "duration_s": 2.56
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s8-flip",
+      "id": "s8-b",
+      "scene_id": "s8",
+      "framing": "overhead",
+      "view": "acre-coins",
+      "cast": [
+        "farmer"
+      ],
+      "at_phrase": "about $70 an acre",
+      "start_s": 36.98,
+      "duration_s": 3.72
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s9-pins",
+      "id": "s9-a",
+      "scene_id": "s9",
+      "framing": "overhead",
+      "view": "coastal-map",
+      "cast": [
+        "scientist"
+      ],
+      "start_s": 40.7,
+      "duration_s": 3.03
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s9-pins",
+      "id": "s9-b",
+      "scene_id": "s9",
+      "framing": "medium",
+      "view": "heatmap-tablet",
+      "cast": [
+        "owner"
+      ],
+      "at_phrase": "across the Coastal Bend",
+      "start_s": 43.73,
+      "duration_s": 1.55
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s10-marker",
+      "id": "s10-a",
+      "scene_id": "s10",
+      "framing": "wide",
+      "view": "final-hand",
+      "cast": [
+        "farmer"
+      ],
+      "start_s": 45.28,
+      "duration_s": 2.26
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s10-marker",
+      "id": "s10-b",
+      "scene_id": "s10",
+      "framing": "close",
+      "view": "calendar-final",
+      "cast": [
+        "farmer"
+      ],
+      "at_phrase": "The sky still",
+      "start_s": 47.54,
+      "duration_s": 3.0
+    }
+  ],
+  "runtime_s": 50.54,
+  "captions": [
+    {
+      "id": "c1",
+      "start": 0.78,
+      "end": 2.26,
+      "text": "The model said June."
+    },
+    {
+      "id": "c2",
+      "start": 2.3,
+      "end": 4.04,
+      "text": "The farmer said July."
+    },
+    {
+      "id": "c3",
+      "start": 4.58,
+      "end": 7.18,
+      "text": "A Texas A&M AgriLife team flew"
+    },
+    {
+      "id": "c4",
+      "start": 7.22,
+      "end": 9.44,
+      "text": "drones over a South Texas cotton farm."
+    },
+    {
+      "id": "c5",
+      "start": 9.8,
+      "end": 13.34,
+      "text": "More than 250,000 data points later,"
+    },
+    {
+      "id": "c6",
+      "start": 13.52,
+      "end": 16.36,
+      "text": "AI modeling built the crop a digital twin."
+    },
+    {
+      "id": "c7",
+      "start": 16.8,
+      "end": 17.87,
+      "text": "In 2024,"
+    },
+    {
+      "id": "c8",
+      "start": 17.91,
+      "end": 19.25,
+      "text": "it said harvest prep could"
+    },
+    {
+      "id": "c9",
+      "start": 19.29,
+      "end": 21.68,
+      "text": "start as early as June 18th."
+    },
+    {
+      "id": "c10",
+      "start": 21.72,
+      "end": 23.41,
+      "text": "The farmer said no way."
+    },
+    {
+      "id": "c11",
+      "start": 23.45,
+      "end": 24.72,
+      "text": "July, as usual."
+    },
+    {
+      "id": "c12",
+      "start": 25.16,
+      "end": 27.76,
+      "text": "So on June 24th, the team checked."
+    },
+    {
+      "id": "c13",
+      "start": 28.04,
+      "end": 29.34,
+      "text": "The model was right."
+    },
+    {
+      "id": "c14",
+      "start": 29.74,
+      "end": 30.66,
+      "text": "Then rain,"
+    },
+    {
+      "id": "c15",
+      "start": 30.7,
+      "end": 32.3,
+      "text": "and an approaching hurricane"
+    },
+    {
+      "id": "c16",
+      "start": 32.34,
+      "end": 34.08,
+      "text": "dropped another 4 inches."
+    },
+    {
+      "id": "c17",
+      "start": 34.6,
+      "end": 36.48,
+      "text": "Harvest slipped to late July,"
+    },
+    {
+      "id": "c18",
+      "start": 36.52,
+      "end": 39.78,
+      "text": "losing about $70 an acre in potential profit."
+    },
+    {
+      "id": "c19",
+      "start": 40.88,
+      "end": 42.57,
+      "text": "Now the team takes its tools to"
+    },
+    {
+      "id": "c20",
+      "start": 42.61,
+      "end": 45.1,
+      "text": "11 cotton growers across the Coastal Bend."
+    },
+    {
+      "id": "c21",
+      "start": 45.46,
+      "end": 47.16,
+      "text": "The twin reads the field."
+    },
+    {
+      "id": "c22",
+      "start": 47.54,
+      "end": 49.64,
+      "text": "The sky still gets the last word."
+    }
+  ],
+  "credits_s": 5.0,
+  "look": "v2",
+  "words": [
+    {
+      "word": "The",
+      "start": 0.78,
+      "end": 1.08
+    },
+    {
+      "word": "model",
+      "start": 1.08,
+      "end": 1.34
+    },
+    {
+      "word": "said",
+      "start": 1.34,
+      "end": 1.71
+    },
+    {
+      "word": "June.",
+      "start": 1.71,
+      "end": 2.26
+    },
+    {
+      "word": "The",
+      "start": 2.3,
+      "end": 2.77
+    },
+    {
+      "word": "farmer",
+      "start": 2.77,
+      "end": 3.12
+    },
+    {
+      "word": "said",
+      "start": 3.12,
+      "end": 3.52
+    },
+    {
+      "word": "July.",
+      "start": 3.52,
+      "end": 4.04
+    },
+    {
+      "word": "A",
+      "start": 4.58,
+      "end": 5.04
+    },
+    {
+      "word": "Texas",
+      "start": 5.04,
+      "end": 5.405
+    },
+    {
+      "word": "A&M",
+      "start": 5.405,
+      "end": 5.885
+    },
+    {
+      "word": "AgriLife",
+      "start": 5.885,
+      "end": 6.38
+    },
+    {
+      "word": "team",
+      "start": 6.38,
+      "end": 6.81
+    },
+    {
+      "word": "flew",
+      "start": 6.81,
+      "end": 7.22
+    },
+    {
+      "word": "drones",
+      "start": 7.22,
+      "end": 7.56
+    },
+    {
+      "word": "over",
+      "start": 7.56,
+      "end": 7.76
+    },
+    {
+      "word": "a",
+      "start": 7.76,
+      "end": 7.93
+    },
+    {
+      "word": "South",
+      "start": 7.93,
+      "end": 8.24
+    },
+    {
+      "word": "Texas",
+      "start": 8.24,
+      "end": 8.61
+    },
+    {
+      "word": "cotton",
+      "start": 8.61,
+      "end": 8.94
+    },
+    {
+      "word": "farm.",
+      "start": 8.94,
+      "end": 9.44
+    },
+    {
+      "word": "More",
+      "start": 9.8,
+      "end": 10.21
+    },
+    {
+      "word": "than",
+      "start": 10.21,
+      "end": 10.62
+    },
+    {
+      "word": "250,000",
+      "start": 11.29,
+      "end": 11.93
+    },
+    {
+      "word": "data",
+      "start": 12.0,
+      "end": 12.48
+    },
+    {
+      "word": "points",
+      "start": 12.48,
+      "end": 12.83
+    },
+    {
+      "word": "later,",
+      "start": 12.83,
+      "end": 13.34
+    },
+    {
+      "word": "AI",
+      "start": 13.52,
+      "end": 14.03
+    },
+    {
+      "word": "modeling",
+      "start": 14.03,
+      "end": 14.4
+    },
+    {
+      "word": "built",
+      "start": 14.4,
+      "end": 14.68
+    },
+    {
+      "word": "the",
+      "start": 14.68,
+      "end": 14.89
+    },
+    {
+      "word": "crop",
+      "start": 14.89,
+      "end": 15.13
+    },
+    {
+      "word": "a",
+      "start": 15.13,
+      "end": 15.45
+    },
+    {
+      "word": "digital",
+      "start": 15.45,
+      "end": 15.84
+    },
+    {
+      "word": "twin.",
+      "start": 15.84,
+      "end": 16.36
+    },
+    {
+      "word": "In",
+      "start": 16.8,
+      "end": 17.38
+    },
+    {
+      "word": "2024,",
+      "start": 17.38,
+      "end": 17.91
+    },
+    {
+      "word": "it",
+      "start": 17.91,
+      "end": 18.27
+    },
+    {
+      "word": "said",
+      "start": 18.27,
+      "end": 18.54
+    },
+    {
+      "word": "harvest",
+      "start": 18.54,
+      "end": 18.85
+    },
+    {
+      "word": "prep",
+      "start": 18.85,
+      "end": 19.07
+    },
+    {
+      "word": "could",
+      "start": 19.07,
+      "end": 19.29
+    },
+    {
+      "word": "start",
+      "start": 19.29,
+      "end": 19.51
+    },
+    {
+      "word": "as",
+      "start": 19.51,
+      "end": 19.76
+    },
+    {
+      "word": "early",
+      "start": 19.76,
+      "end": 20.06
+    },
+    {
+      "word": "as",
+      "start": 20.06,
+      "end": 20.35
+    },
+    {
+      "word": "June",
+      "start": 20.35,
+      "end": 20.82
+    },
+    {
+      "word": "18th.",
+      "start": 21.07,
+      "end": 21.71
+    },
+    {
+      "word": "The",
+      "start": 21.72,
+      "end": 22.16
+    },
+    {
+      "word": "farmer",
+      "start": 22.16,
+      "end": 22.42
+    },
+    {
+      "word": "said",
+      "start": 22.42,
+      "end": 22.74
+    },
+    {
+      "word": "no",
+      "start": 22.74,
+      "end": 23.04
+    },
+    {
+      "word": "way.",
+      "start": 23.04,
+      "end": 23.45
+    },
+    {
+      "word": "July,",
+      "start": 23.45,
+      "end": 23.91
+    },
+    {
+      "word": "as",
+      "start": 23.91,
+      "end": 24.24
+    },
+    {
+      "word": "usual.",
+      "start": 24.24,
+      "end": 24.72
+    },
+    {
+      "word": "So",
+      "start": 25.16,
+      "end": 25.55
+    },
+    {
+      "word": "on",
+      "start": 25.55,
+      "end": 25.74
+    },
+    {
+      "word": "June",
+      "start": 25.74,
+      "end": 26.18
+    },
+    {
+      "word": "24th,",
+      "start": 26.24,
+      "end": 26.72
+    },
+    {
+      "word": "the",
+      "start": 26.72,
+      "end": 26.99
+    },
+    {
+      "word": "team",
+      "start": 26.99,
+      "end": 27.27
+    },
+    {
+      "word": "checked.",
+      "start": 27.27,
+      "end": 27.76
+    },
+    {
+      "word": "The",
+      "start": 28.04,
+      "end": 28.46
+    },
+    {
+      "word": "model",
+      "start": 28.46,
+      "end": 28.66
+    },
+    {
+      "word": "was",
+      "start": 28.66,
+      "end": 28.89
+    },
+    {
+      "word": "right.",
+      "start": 28.89,
+      "end": 29.34
+    },
+    {
+      "word": "Then",
+      "start": 29.74,
+      "end": 30.23
+    },
+    {
+      "word": "rain,",
+      "start": 30.23,
+      "end": 30.7
+    },
+    {
+      "word": "and",
+      "start": 30.7,
+      "end": 31.05
+    },
+    {
+      "word": "an",
+      "start": 31.05,
+      "end": 31.3
+    },
+    {
+      "word": "approaching",
+      "start": 31.3,
+      "end": 31.79
+    },
+    {
+      "word": "hurricane",
+      "start": 31.79,
+      "end": 32.34
+    },
+    {
+      "word": "dropped",
+      "start": 32.34,
+      "end": 32.79
+    },
+    {
+      "word": "another",
+      "start": 32.79,
+      "end": 33.16
+    },
+    {
+      "word": "4",
+      "start": 33.16,
+      "end": 33.55
+    },
+    {
+      "word": "inches.",
+      "start": 33.55,
+      "end": 34.08
+    },
+    {
+      "word": "Harvest",
+      "start": 34.6,
+      "end": 35.13
+    },
+    {
+      "word": "slipped",
+      "start": 35.13,
+      "end": 35.46
+    },
+    {
+      "word": "to",
+      "start": 35.46,
+      "end": 35.67
+    },
+    {
+      "word": "late",
+      "start": 35.67,
+      "end": 35.97
+    },
+    {
+      "word": "July,",
+      "start": 35.97,
+      "end": 36.5
+    },
+    {
+      "word": "losing",
+      "start": 36.52,
+      "end": 36.98
+    },
+    {
+      "word": "about",
+      "start": 36.98,
+      "end": 37.38
+    },
+    {
+      "word": "$70",
+      "start": 37.38,
+      "end": 37.89
+    },
+    {
+      "word": "an",
+      "start": 37.89,
+      "end": 38.26
+    },
+    {
+      "word": "acre",
+      "start": 38.26,
+      "end": 38.55
+    },
+    {
+      "word": "in",
+      "start": 38.55,
+      "end": 38.88
+    },
+    {
+      "word": "potential",
+      "start": 38.88,
+      "end": 39.25
+    },
+    {
+      "word": "profit.",
+      "start": 39.25,
+      "end": 39.78
+    },
+    {
+      "word": "Now",
+      "start": 40.88,
+      "end": 41.27
+    },
+    {
+      "word": "the",
+      "start": 41.27,
+      "end": 41.44
+    },
+    {
+      "word": "team",
+      "start": 41.44,
+      "end": 41.65
+    },
+    {
+      "word": "takes",
+      "start": 41.65,
+      "end": 41.86
+    },
+    {
+      "word": "its",
+      "start": 41.86,
+      "end": 42.08
+    },
+    {
+      "word": "tools",
+      "start": 42.08,
+      "end": 42.32
+    },
+    {
+      "word": "to",
+      "start": 42.32,
+      "end": 42.61
+    },
+    {
+      "word": "11",
+      "start": 42.61,
+      "end": 42.96
+    },
+    {
+      "word": "cotton",
+      "start": 42.96,
+      "end": 43.31
+    },
+    {
+      "word": "growers",
+      "start": 43.31,
+      "end": 43.73
+    },
+    {
+      "word": "across",
+      "start": 43.73,
+      "end": 44.1
+    },
+    {
+      "word": "the",
+      "start": 44.1,
+      "end": 44.36
+    },
+    {
+      "word": "Coastal",
+      "start": 44.36,
+      "end": 44.64
+    },
+    {
+      "word": "Bend.",
+      "start": 44.64,
+      "end": 45.1
+    },
+    {
+      "word": "The",
+      "start": 45.46,
+      "end": 45.89
+    },
+    {
+      "word": "twin",
+      "start": 45.89,
+      "end": 46.21
+    },
+    {
+      "word": "reads",
+      "start": 46.21,
+      "end": 46.51
+    },
+    {
+      "word": "the",
+      "start": 46.51,
+      "end": 46.72
+    },
+    {
+      "word": "field.",
+      "start": 46.72,
+      "end": 47.16
+    },
+    {
+      "word": "The",
+      "start": 47.54,
+      "end": 48.01
+    },
+    {
+      "word": "sky",
+      "start": 48.01,
+      "end": 48.39
+    },
+    {
+      "word": "still",
+      "start": 48.39,
+      "end": 48.7
+    },
+    {
+      "word": "gets",
+      "start": 48.7,
+      "end": 48.86
+    },
+    {
+      "word": "the",
+      "start": 48.86,
+      "end": 49.03
+    },
+    {
+      "word": "last",
+      "start": 49.03,
+      "end": 49.27
+    },
+    {
+      "word": "word.",
+      "start": 49.27,
+      "end": 49.64
+    }
+  ],
+  "beats": [],
+  "timed_at": "2026-12-02T08:39:00+00:00",
+  "run_id": "2026-12-01"
+}
