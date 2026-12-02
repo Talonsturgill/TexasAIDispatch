@@ -36,7 +36,7 @@ import {CreditsCardV3} from '../look3/Credits';
  * the wrong thing silently is worse than one that stops and says why.
  */
 type DailyBoard = DispatchProps & {episode?: string; shots?: FilmShot[]; wall_views?: string[];
-  look?: string; tone?: string; hook?: string; words?: Word[]; motion?: string; beats?: number[]; art?: unknown};
+  look?: string; tone?: string; hook?: string; words?: Word[]; motion?: string; beats?: number[]; art?: unknown; ask?: string};
 
 /** A diagram or a document is not in a room. A view the board lists in `wall_views` gets plain
  * paper behind it instead of the region, so no skyline runs through thin lines and small labels. */
@@ -327,7 +327,7 @@ const DailyFilmV3: React.FC<DispatchProps> = (props) => {
     return (
       <ArtV3Provider art={art}>
         <Sequence from={endFrame} durationInFrames={Math.max(1, creditFrames)}>
-          <CreditsCardV3 text={board.credits ?? ''} art={art} />
+          <CreditsCardV3 text={board.credits ?? ''} art={art} ask={board.ask} />
         </Sequence>
         {u > 0 && (
           <div style={{position: 'absolute', inset: 0, opacity: u * u * (3 - 2 * u)}}>
