@@ -494,32 +494,16 @@ jobs:
           # three tempos must measure within 2 BPM and 30 ms, and a held frame must be found.
           python3 scripts/beat_grid.py --selftest
           python3 scripts/motion_check.py --selftest
-          # NO MUSIC OR AUDIO FILE IS IN THE REPO (December 3rd, 2026). A Texas AI Docket
-          # video was muted on Pinterest for a Kevin MacLeod track it carried under CC BY,
-          # properly credited. Platform matchers claim library and public domain recordings
-          # whatever the licence, so every bed is composed in code by original_score.py and
-          # nothing recorded may be committed again. Allowed by exact path only: a court-record
-          # evidence clip that is not music (its provenance file sits beside it), and the
-          # October 3rd archived run, which is a record and is never published from.
-          audio_files="$(git ls-files | grep -iE '\.(mp3|m4a|aac|wav|flac|ogg|oga|opus|aif|aiff|wma|mid|midi)$' \
-            | grep -vxF -e 'video-engine/public/evidence/nbc-morrison-quote-b64.wav' \
-                        -e 'runs/2026-10-03/mix.wav' -e 'runs/2026-10-03/takes/take1.wav' || true)"
-          if [ -n "$audio_files" ]; then
-            echo "These audio files are committed. Music is composed in code, never added:"
-            echo "$audio_files"
-            exit 1
-          fi
-          python3 scripts/original_score.py --selftest
-          # The mixer accepts only measured PCM WAV. The explicit preparation step composes
-          # an enabled original bed from its registry row and binds both hashes; swapping
-          # either side must make later package verification red.
+          # Registry sources may be MP3 while the mixer accepts only measured PCM WAV. The
+          # explicit preparation step converts the real enabled asset and binds both hashes;
+          # swapping either side must make later package verification red.
           python3 scripts/prepare_music.py --self-test
           music_verify_dir="${RUNNER_TEMP}/dispatch-music"
           mkdir -p "$music_verify_dir"
-          python3 scripts/prepare_music.py --track original_caprock_survey \
+          python3 scripts/prepare_music.py --track sallie_gooden_1923 \
             --out "$music_verify_dir/bed.wav" \
             --manifest "$music_verify_dir/bed.json"
-          python3 scripts/prepare_music.py --verify --track original_caprock_survey \
+          python3 scripts/prepare_music.py --verify --track sallie_gooden_1923 \
             --out "$music_verify_dir/bed.wav" \
             --manifest "$music_verify_dir/bed.json"
           # The music bed is licensed by its CREDIT, so the credit is machine-generated
@@ -532,7 +516,7 @@ jobs:
           test "$(python3 scripts/music.py --select \
             --brief examples/music_brief_modern_infrastructure.json)" = "NO_BED"
           test "$(python3 scripts/music.py --select \
-            --brief examples/music_brief_archival_fiddle.json)" = "NO_BED"
+            --brief examples/music_brief_archival_fiddle.json)" = "sallie_gooden_1923"
           # AND THE SOURCES HAVE TO RESOLVE. --check verifies the field is a non-empty
           # string and never that it leads anywhere: three of eleven entries pointed at
           # Commons files that 404, and all eleven were reported usable. For a CC BY

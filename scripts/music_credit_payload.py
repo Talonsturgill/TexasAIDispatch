@@ -17,7 +17,7 @@ def block(mix_path, registry=None):
         ids.append(mix['bed_track_id'])
     ids = list(dict.fromkeys(ids))
     if not ids:
-        raise ValueError('the delivered mix identifies no music bed')
+        raise ValueError('the delivered mix identifies no licensed music bed')
     tracks = {t['id']: t for t in music.load(registry or music.REGISTRY)}
     lines = []
     for tid in ids:
@@ -28,9 +28,6 @@ def block(mix_path, registry=None):
         if errors:
             raise ValueError('; '.join(errors))
         lines.append(music.credit_line(track))
-        if isinstance(track.get('generator'), dict):
-            # An original score licenses nothing, so there is no source page to cite.
-            continue
         # Screen credits may use a compact source label. Copy/paste attribution also
         # includes the exact source URL and license URL from the authoritative registry.
         lines.append(track['source_url'])
