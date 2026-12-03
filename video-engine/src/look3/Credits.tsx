@@ -74,7 +74,7 @@ export const CreditsCardV3: React.FC<{text: string; art: ArtV3; ask?: string}> =
         </g>
         )}
         <path d={`M78 ${askLines.length ? 690 : 627}H${78 + W * enter}`} stroke={accent} strokeWidth={3} />
-        {!askLines.length && <text x={78} y={704} fontSize={28} fontFamily={v.body} fill={muted}>A new story every day at texasaidocket.com</text>}
+        {!askLines.length && <text x={78} y={704} fontSize={28} fontFamily={v.body} fill={muted}>texasaidocket.com</text>}
         <text x={78} y={766} fontSize={46} fontWeight={700} fontFamily={v.display} fill={fg}>Follow Texas AI Docket</text>
         <path d={`M${SAFE_RIGHT - 57} 747h44m-15 -15 15 15-15 15`}
           fill="none" stroke={accent} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />

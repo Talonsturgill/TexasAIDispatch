@@ -88,12 +88,12 @@ with `facebook_media_type=VIDEO` and `video_state=PUBLISHED`, never the truncati
 Keep YouTube title and description separate and respect current platform limits. No square cut
 exists for this show and none is required. Never crop or re-encode the released film for a feed.
 
-Every public caption except the YouTube title ends with one link-free follow line on its own, such
-as "Follow for a new Texas AI story every day." It obeys the copy rules and adds no claim (owner,
-November 30th, 2026, asked for the brand to grow on every platform; that day's analytics showed the
-Texas Instagram Reels reaching about 10,000 people in 30 days and gaining no followers).
+No caption carries a follow line. Never close with "Follow for a new Texas AI story every day" or
+any line like it (follow for daily AI, a new story every day, subscribe for daily). The owner,
+December 3rd, 2026, said that line makes the publication read as an automation. The publish helper
+strips any such line before a post goes out, so writing one only wastes the caption's last line.
 
-The line just before the follow line is the film's question for the comments, when its storyboard
+The caption's last line, before any hashtags, is the film's question for the comments, when its storyboard
 has `ask` (look v3, from December 3rd, 2026): the same words the end card shows, on their own line,
 on every feed caption that carries a body (Instagram, TikTok, Facebook, LinkedIn and the YouTube
 description). It is never the opening line and never the YouTube title. The owner asked on December
