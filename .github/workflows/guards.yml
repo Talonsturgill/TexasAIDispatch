@@ -383,7 +383,11 @@ jobs:
           # measured on the composition signature rather than the label: six scenes that all say
           # dollyThrough over the same planes read as a varied board and play as one shot.
           python3 scripts/storyboard_check.py --self-test
-          python3 scripts/storyboard_check.py --board examples/board.json
+          # The fixture board is judged on its own. Divergence and the beat mix read the live
+          # ledger, which every edition moves, so judging a fixed board against it made every
+          # pull request red whenever the show's mix drifted. The self-test above pins both
+          # rules on fixed histories, and the routine judges its real board against the ledger.
+          python3 scripts/storyboard_check.py --board examples/board.json --without-history
 
       - name: Expensive work is bounded and no run ends empty
         run: |
