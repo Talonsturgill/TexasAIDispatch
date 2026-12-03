@@ -209,6 +209,8 @@ Below, `L <command>` is short for `bash scripts/run_with_env.sh python3 scripts/
 4. `L init --date <date>`. This arms the run. Everything before it is setup.
 5. Social preflight, which never blocks the film. Follow "Route and startup preflight" in
    `prompts/social_delivery.md`, and write what it found to `out/dispatch/social_preflight.txt`.
+6. The view loop, which never blocks the film. Follow "At wake" in `prompts/view_loop.md` with
+   brand `dispatch`.
 
 ## PHASE 1: THE STORY
 
@@ -231,6 +233,8 @@ center siting are the Docket's.
    nobody in it is the wrong pick however new it is. Between two filmable stories, take the one with
    a TAKE (a number, a result, a surprise a viewer can repeat at dinner) and a mechanism the claims
    can explain. Take the newer one when they tie: a viewer can tell a fresh story from an old one.
+   Before that last tie-break, read `out/views/directive.json` and apply it exactly as
+   `prompts/view_loop.md` says, between stories that already pass everything above.
 4. **Rotate the tone.** `ls runs/` and read the `tone` in the last three editions' `lean.json`. Today's
    film may not repeat yesterday's tone, and at most two `watch` films run in any seven days
    (`L check --board` enforces both). The five are `wonder`, `explainer`, `win`, `watch` and
@@ -298,6 +302,8 @@ This voice reads about three words a second, so the band is higher than it looks
 - **Name actors before using them.** The viewer has no Texas context and no memory of last week.
 - **One story question.** The hook plants it, the middle escalates it, the turn answers it, the
   button echoes it. A fact that does not serve it is cut however good.
+- **Hold.** When `out/views/directive.json` names a platform in `hold_platforms`, the opening follows
+  the hold priority in `prompts/view_loop.md`, and `lean_opening`, when set, picks the hook's form.
 - **Short sentences**, conversational and concrete. Numbers written the way the voice should say
   them and shown as numerals on screen. Trim by cutting WHOLE FACTS, never the little words that
   hold the chain ("so", "but", "because").
@@ -675,10 +681,10 @@ on an already-shipped wake, finish those outstanding deliveries first and then r
 
 ## THE LAST MESSAGE
 
-After Phase 7's last step, and only then, end with at most eight lines: the title, the film's public URL,
+After Phase 7's last step, and only then, end with at most nine lines: the title, the film's public URL,
 the panel median and rounds, whether it shipped on a pass or at the round cap, each social
-destination's result, the Docket feed pull request's state, the draft id, and anything that broke
-with the one-line fix you made. If `scripts/lean.py` itself had a bug, you fixed it on the run
+destination's result, the Docket feed pull request's state, the draft id, the view loop line from
+`prompts/view_loop.md`, and anything that broke with the one-line fix you made. If `scripts/lean.py` itself had a bug, you fixed it on the run
 branch in the same pull request and say what it was.
 
 ## ACCURACY AND RESPECT
