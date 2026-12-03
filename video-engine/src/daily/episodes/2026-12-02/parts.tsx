@@ -328,7 +328,7 @@ export const ResultRows: React.FC<{P: Paint; w: number; h: number; shuffle: numb
               stroke={p.ink} strokeWidth={3} />
             {isK
               ? <g>
-                  <text x={w * 0.08} y={rowH * 0.42} fontFamily="'WenQuanYi Zen Hei', 'Noto Sans CJK KR', sans-serif" fontWeight={700}
+                  <text x={w * 0.08} y={rowH * 0.42} fontFamily={voice.body} fontWeight={700}
                     fontSize={rowH * 0.32} fill={p.ink}>시각장애 학생의 정보 접근</text>
                   <rect x={w * 0.7} y={rowH * 0.1} width={w * 0.18} height={rowH * 0.3} rx={6} fill={p.accent2} />
                   <text x={w * 0.79} y={rowH * 0.32} textAnchor="middle" fontFamily={voice.body} fontWeight={800} fontSize={rowH * 0.2} fill={p.paper}>KOREAN</text>
