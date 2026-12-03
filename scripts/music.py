@@ -697,24 +697,29 @@ def self_test() -> int:
             return contextlib.nullcontext(type("Reply", (), {"status": code})())
         return urlopen
 
+    # A licensed row, because an original score has no licence page and is skipped.
+    linked = dict(good, generator=None, licence="cc-by-4.0",
+                  source_url="https://example.org/t1")
     real_open, real_sleep = urllib.request.urlopen, time.sleep
     try:
         time.sleep = lambda s: None
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             urllib.request.urlopen = answering([503, 503, 503])
-            busy = check_links([good])
+            busy = check_links([linked])
             urllib.request.urlopen = answering([503, 200])
-            recovered = check_links([good])
+            recovered = check_links([linked])
             urllib.request.urlopen = answering([429, 429, 429])
-            limited = check_links([good])
+            limited = check_links([linked])
             urllib.request.urlopen = answering([404])
-            gone = check_links([good])
+            gone = check_links([linked])
     finally:
         urllib.request.urlopen, time.sleep = real_open, real_sleep
     ok("a page answered 503 three times is set aside, not failed as a dead licence", busy == 0)
     ok("a 503 asked again and answered 200 resolves", recovered == 0)
     ok("a 429 three times is set aside too", limited == 0)
     ok("a 404 is still a dead licence", gone == 1)
+    ok("an original score has no licence page to check",
+       check_links([dict(good, source_url="")]) == 0)
 
     print(f"\nmusic self-test: {'all passed' if not fails else f'{fails} FAILED'}")
     return 1 if fails else 0
