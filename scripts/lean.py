@@ -1013,6 +1013,11 @@ def mix(board: dict) -> None:
                  "--manifest", OUT / "music_bed.json"], quiet=True)
             gap = (board.get("music") or {}).get("gap_db")
             if gap is None:
+                # The registry row is the approved level the package gate holds the mix to.
+                approved = [r for r in read(REPO / "config" / "music" / "tracks.json")
+                            if isinstance(r, dict) and r.get("id") == track]
+                gap = approved[0].get("mix_gap_db") if approved else None
+            if gap is None:
                 rows = read(REPO / "config" / "music" / "sources.json")
                 rows = rows.get("tracks", rows) if isinstance(rows, dict) else rows
                 found = [r for r in (rows.values() if isinstance(rows, dict) else rows)
@@ -1682,11 +1687,11 @@ def cmd_selftest(a) -> int:
        len(copy_problems("x", "A \u2014 b: c at 9:30")) == 2, copy_problems("x", "A \u2014 b: c at 9:30"))
     limits = cfg()["film"]
     thin = plan_problems(board, limits, 120)
-    fb = film_beats({"music": {"track": "amazing_plan"}}, 30.0)
+    fb = film_beats({"music": {"track": "original_county_clerk"}}, 30.0)
     ok("a film with a beat-led bed carries its beats, in order and inside the film",
        len(fb) > 30 and fb == sorted(fb) and fb[-1] <= 30.0, fb[:4])
     ok("a bed with no clear beat, or no bed, carries none (the film falls back to 120 BPM)",
-       film_beats({"music": {"track": "echoes_of_time_v2"}}, 30.0) == [] and film_beats({}, 30.0) == [])
+       film_beats({"music": {"track": "retired_or_unknown"}}, 30.0) == [] and film_beats({}, 30.0) == [])
     cut_shots = [{"id": "a", "start_s": 0.0}, {"id": "b", "start_s": 3.0}, {"id": "c", "start_s": 6.0}]
     hits = cut_whooshes({"look": "v2"}, cut_shots, [{"at_s": 5.8}, {"at_s": 3.0}])
     have = (REPO / WHOOSH_WAV).is_file()

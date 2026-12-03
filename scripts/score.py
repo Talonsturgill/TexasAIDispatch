@@ -147,7 +147,7 @@ def self_test() -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--out", default="assets/music/texas_signal_bed.wav")
+    ap.add_argument("--out", default="out/music/texas_signal_bed.wav")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args()
     if args.self_test:

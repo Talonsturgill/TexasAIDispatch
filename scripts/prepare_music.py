@@ -101,7 +101,7 @@ def manifest_problems(manifest: dict, track_id: str, source: Path, prepared: Pat
 
 def registry_source(track_id: str) -> tuple[dict, Path]:
     sys.path.insert(0, str(REPO / "scripts"))
-    from music import load, problems_with
+    from music import load, materialize, problems_with
 
     track = next((t for t in load() if t.get("id") == track_id), None)
     if not track:
@@ -111,7 +111,9 @@ def registry_source(track_id: str) -> tuple[dict, Path]:
         problems.append(f"{track_id}: disabled; no approved playable asset")
     if problems:
         raise ValueError("; ".join(problems))
-    return track, REPO / str(track["file"])
+    # An original bed is composed from its row on first use (deterministic, so the hash the
+    # package gate binds is the same every time). No recording is ever downloaded here.
+    return track, materialize(track)
 
 
 def prepare(track_id: str, out: Path, manifest_path: Path) -> None:
