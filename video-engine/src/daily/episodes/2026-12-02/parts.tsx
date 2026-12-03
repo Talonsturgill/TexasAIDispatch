@@ -176,7 +176,7 @@ export const Speaker: React.FC<{P: Paint; x: number; y: number; s?: number; talk
   );
 };
 
-export type TapeLine = {t: string; c: 'old' | 'new' | 'ink'} | {bar: number; c: 'new' | 'old'};
+export type TapeLine = {t: string; c: 'old' | 'new' | 'ink'} | {dash: number; c: 'new' | 'old'};
 /**
  * THE SPEECH TAPE, the lead. A thermal paper strip that prints every word the computer speaks. It feeds
  * from (x, y) downward along a gentle S, `len` px long, and prints `lines` top to bottom, the last one
@@ -210,13 +210,13 @@ export const Tape: React.FC<{P: Paint; x: number; y: number; len: number; lines:
         const [lx, ly] = pts[Math.min(seg, k)];
         if (40 + i * lh > len - 10) return null;
         const col = ln.c === 'old' ? p.accent2 : ln.c === 'new' ? mix(p.accent, p.ink, 0.15) : p.ink;
-        if ('bar' in ln) {
+        if ('dash' in ln) {
           return (
             <g key={i}>
               {[0, 1, 2].map((j) => {
                 const ww = (w - 30) * (0.2 + hash01(i * 5 + j) * 0.25);
                 const xs = lx - w / 2 + 14 + [0, 0.36, 0.7][j] * (w - 30);
-                return j < Math.ceil(ln.bar * 3) ? <rect key={j} x={xs} y={ly - 14} width={Math.min(ww, (w - 30) * 0.3)} height={14} rx={7} fill={col} /> : null;
+                return j < Math.ceil(ln.dash * 3) ? <rect key={j} x={xs} y={ly - 14} width={Math.min(ww, (w - 30) * 0.3)} height={14} rx={7} fill={col} /> : null;
               })}
             </g>
           );

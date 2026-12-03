@@ -89,7 +89,7 @@ export const ClearDayFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, sh
   const stampIn = clamp01((since('s1-box') + 0.0) / 0.3);
   // THE LEAD: what the tape has printed so far
   const described = Math.max(0, since('s5-describe'));
-  const descLines: TapeLine[] = Array.from({length: Math.min(7, Math.floor(described / 0.3))}, () => ({bar: 1, c: 'new' as const}));
+  const descLines: TapeLine[] = Array.from({length: Math.min(7, Math.floor(described / 0.3))}, () => ({dash: 1, c: 'new' as const}));
 
   switch (shot.view) {
     // ------------------------------------------------------------------ s1-a: seen from the screen, his face at the glass
@@ -222,7 +222,7 @@ export const ClearDayFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, sh
         {person(JAX, 250, 2050, 2.25, beat(j - 0.3, 'think', 'shrug'), j > 0.8 ? 'happy' : 'thinking', 0.75)}
         <Desk P={P} y={1300} />
         <Speaker P={P} x={760} y={1290} s={1.7} talk={j > 0 && j < 1.6 ? 0.5 + 0.5 * Math.sin(frame / 2) : 0.1} />
-        <Tape P={P} x={760} y={930 - 340 * feed} len={30 + 340 * feed} lines={[{t: 'JOAN', c: 'new'}, {bar: 1, c: 'new'}, {bar: 1, c: 'new'}]}
+        <Tape P={P} x={760} y={930 - 340 * feed} len={30 + 340 * feed} lines={[{t: 'JOAN', c: 'new'}, {dash: 1, c: 'new'}, {dash: 1, c: 'new'}]}
           w={200} sway={0} frame={frame} curl={0} />
       </g>);
     }
@@ -301,7 +301,7 @@ export const ClearDayFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, sh
         </Monitor>
         <Speaker P={P} x={tx} y={ty} s={0.7} talk={0.5 + 0.5 * Math.sin(frame / 2)} />
         <Tape P={P} x={tx} y={ty - 140} len={140 + 4 * 92} lines={[{t: 'IMAGE', c: 'old'}, ...Array.from({length: Math.min(4, Math.ceil(named)) * 2},
-          () => ({bar: 1, c: 'new' as const}))]} w={170} sway={0} frame={frame} curl={0} />
+          () => ({dash: 1, c: 'new' as const}))]} w={170} sway={0} frame={frame} curl={0} />
         {/* the leader lines: each described line runs to the part it names, which lights as it lands */}
         {parts.map((r, i) => {
           const on = clamp01(named - i);
@@ -321,7 +321,7 @@ export const ClearDayFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, sh
     case 'sit-back': {
       const s = since('s5-sitback');
       const back = ease(clamp01(s / 0.8));
-      const tl: TapeLine[] = [{t: 'IMAGE', c: 'old'}, ...Array.from({length: 8}, () => ({bar: 1, c: 'new' as const}))];
+      const tl: TapeLine[] = [{t: 'IMAGE', c: 'old'}, ...Array.from({length: 8}, () => ({dash: 1, c: 'new' as const}))];
       return svg(screenView({lean: back, scale: lerp(3.9, 3.0, back), y: lerp(2900, 2560, back), emotion: s > 0.25 ? 'excited' : 'surprised',
         pose: 'stand', tapeLines: tl, tapeLen: 520, tapeX: 890, tapeY: 600, tapeRot: -4,
 }));
@@ -380,8 +380,8 @@ export const ClearDayFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, sh
         <Desk P={P} y={1240} />
         <Laptop P={P} x={330} y={1220} s={1.0} />
         <g opacity={0.95}>
-          <Tape P={P} x={lerp(380, 560, pull)} y={1040} len={lerp(120, 480, pull)} lines={[{bar: 1, c: 'new'}, {bar: 1, c: 'new'}, {bar: 1, c: 'new'},
-            {bar: 1, c: 'new'}, {bar: 1, c: 'new'}, {bar: 1, c: 'new'}, {bar: 1, c: 'new'}]} w={160} sway={20} frame={frame} />
+          <Tape P={P} x={lerp(380, 560, pull)} y={1040} len={lerp(120, 480, pull)} lines={[{dash: 1, c: 'new'}, {dash: 1, c: 'new'}, {dash: 1, c: 'new'},
+            {dash: 1, c: 'new'}, {dash: 1, c: 'new'}, {dash: 1, c: 'new'}, {dash: 1, c: 'new'}]} w={160} sway={20} frame={frame} />
         </g>
         <text x={560} y={1010} textAnchor="middle" fontFamily={voice.body} fontWeight={700} fontSize={26} fill={p.accent} opacity={pull}>MOCK UP</text>
       </g>);
@@ -411,8 +411,8 @@ export const ClearDayFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, sh
         <Room P={P} frame={frame} win={null} kind="hall" />
         {person(JAX, jx, jy, js, {pose: 'raise'}, s > 0.6 ? 'determined' : 'happy', turn)}
         <g transform={`translate(${hx} ${hy}) rotate(${Math.sin(frame / 14) * 1.5})`}>
-          <Tape P={P} x={330} y={-30} len={760} lines={[{t: 'THINK', c: 'ink'}, {t: 'WITH', c: 'ink'}, {t: 'PEOPLE', c: 'ink'}, {bar: 1, c: 'new'},
-            {bar: 1, c: 'new'}, {bar: 1, c: 'new'}, {bar: 1, c: 'new'}]} w={240} sway={0} frame={frame} curl={0.6} />
+          <Tape P={P} x={330} y={-30} len={760} lines={[{t: 'THINK', c: 'ink'}, {t: 'WITH', c: 'ink'}, {t: 'PEOPLE', c: 'ink'}, {dash: 1, c: 'new'},
+            {dash: 1, c: 'new'}, {dash: 1, c: 'new'}, {dash: 1, c: 'new'}]} w={240} sway={0} frame={frame} curl={0.6} />
           {/* his fingers pinch the top of the strip */}
           <rect x={0} y={-36} width={220} height={16} rx={8} fill={mix(p.paper, "#ffffff", 0.4)} stroke={p.ink} strokeWidth={4} /><rect x={-20} y={-44} width={44} height={30} rx={12} fill={JAX.skin ?? '#c98c5e'} stroke={p.ink} strokeWidth={4} />
           {circ > 0 && <ellipse cx={340} cy={40} rx={160} ry={84} fill="none" stroke={p.accent} strokeWidth={11} pathLength={100}
