@@ -1035,6 +1035,32 @@ def mix(board: dict) -> None:
     for name in ("mix.wav", "mix.json", "mix_vo.wav"):
         if (audio / name).is_file():
             shutil.copyfile(audio / name, OUT / name)
+    pinterest_mix(cmd, audio)
+
+
+def pinterest_mix(cmd: list, audio: Path) -> None:
+    """The Pinterest cut's audio: the same voice and sound effects, with no music bed.
+
+    Owner, December 3rd, 2026: a Texas AI Docket video pinned to Pinterest was muted for its Kevin
+    MacLeod track. Pinterest mutes music it does not see permission for and does not read credits.
+    The owner limited the fix to Pinterest and chose no music there. Every other platform keeps the
+    film's MacLeod bed and its credit. A failure here never stops the film: Pinterest is then
+    reported BLOCKED."""
+    out = audio / "mix_pinterest.wav"
+    for stale in (out, OUT / "mix_pinterest.wav"):
+        stale.unlink(missing_ok=True)
+    args = [str(c) for c in cmd]
+    try:
+        if "--bed" in args:
+            args = args[:args.index("--bed")]
+            args[args.index("--out") + 1] = str(out)
+            run(args, quiet=True)
+        else:
+            shutil.copyfile(audio / "mix.wav", out)
+        shutil.copyfile(out, OUT / "mix_pinterest.wav")
+    except (Problem, OSError) as exc:
+        print(f"lean: the Pinterest mix without music failed, so Pinterest gets no film today.\n{str(exc)[:300]}")
+        (OUT / "mix_pinterest.wav").unlink(missing_ok=True)
 
 
 def render(board_file: Path, output: Path, draft: bool) -> None:
@@ -1366,11 +1392,12 @@ def cmd_deliver(a) -> int:
                  "credits.txt", "report_card.json", "post.txt", "vo_direction.json", "check.json"):
         if (OUT / name).is_file():
             shutil.copyfile(OUT / name, dest / name)
-    for stale in ("dispatch-720.mp4", "poster-540.jpg"):
+    for stale in ("dispatch-720.mp4", "poster-540.jpg", "dispatch-pinterest.mp4", "dispatch-pinterest.mp4.music.json"):
         (dest / stale).unlink(missing_ok=True)
     sys.path.insert(0, str(REPO / "scripts"))
     import publish_feed
     publish_feed.renditions(dest)
+    pinterest = pinterest_cut(dest)
     write(dest / "lean.json", {
         "schema": "lean_edition/1", "date": date, "title": board.get("title"), "episode": board.get("episode"),
         "tone": board.get("tone") or "", "look": look_name(board),
@@ -1378,7 +1405,7 @@ def cmd_deliver(a) -> int:
         "lufs": facts.get("lufs"), "peak_dbfs": facts.get("peak_dbfs"),
         "panel": {"median": card["median"], "rounds": len(card["rounds"]), "release": card["release"],
                   "shortfall": card["shortfall"]},
-        "notes": soft, "delivered_at": now()})
+        "pinterest_sha256": pinterest, "notes": soft, "delivered_at": now()})
     history = read(REPO / "ledger" / "dispatch_history.json")
     if not any(e.get("date") == date and e.get("slug") == publish_feed.slug(board["title"]) for e in history["dispatches"]):
         history["dispatches"].append({
@@ -1391,6 +1418,36 @@ def cmd_deliver(a) -> int:
     print(f"lean: runs/{date}/ holds the edition ({size:.1f} MB). NEXT: lean.py email, commit, push, open a READY "
           f"pull request, merge it, then the Docket feed, the Gmail draft and the social posts.")
     return 0
+
+
+def pinterest_cut(dest: Path) -> str | None:
+    """runs/<date>/dispatch-pinterest.mp4, the only file Pinterest gets: the phone rendition's
+    picture (the master's when there is none), untouched, over the mix with no music bed, and a
+    sidecar recording its SHA-256 and that it carries no music. The Upload-Post helper refuses a
+    Pinterest video without that sidecar. Returns the cut's SHA-256, or None when there is none."""
+    audio = OUT / "mix_pinterest.wav"
+    picture = dest / "dispatch-720.mp4" if (dest / "dispatch-720.mp4").is_file() else dest / "dispatch.mp4"
+    out = dest / "dispatch-pinterest.mp4"
+    if not audio.is_file():
+        print("lean: no mix without music, so no Pinterest cut. Report Pinterest BLOCKED.")
+        return None
+    try:
+        run(["ffmpeg", "-v", "error", "-y", "-i", picture, "-i", audio, "-map", "0:v:0", "-map", "1:a:0",
+             "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-shortest",
+             "-movflags", "+faststart", out], quiet=True)
+        seconds = lambda f: float(subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
+            capture_output=True, text=True).stdout.strip() or 0)
+        if abs(seconds(out) - seconds(dest / "dispatch.mp4")) > 0.25:
+            raise Problem("the Pinterest cut runs a different length from the film")
+    except (Problem, OSError, ValueError) as exc:
+        out.unlink(missing_ok=True)
+        print(f"lean: the Pinterest cut failed, so Pinterest gets no film today.\n{str(exc)[:300]}")
+        return None
+    digest = sha(out)
+    write(out.with_name(out.name + ".music.json"), {"video_sha256": digest, "source": "none"})
+    print(f"  {out.name}  {out.stat().st_size / 1e6:.1f} MB, no music")
+    return digest
 
 
 def git_read(repo: Path, *args: str) -> bytes:

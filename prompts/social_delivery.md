@@ -383,7 +383,14 @@ best Central-time window, so write for the reader who sees it then.
 crop or re-cut it, and never make a new encode for these platforms.
 - **Threads**: the released master `runs/<date>/dispatch.mp4` (at most 300 s and 1 GB).
 - **Bluesky**: the released master (at most 10 min and 300 MB).
-- **Pinterest**: the released master as a video pin (4 s to 15 min, at most 2 GB). Optional
+- **Pinterest**: the Pinterest cut `runs/<date>/dispatch-pinterest.mp4` that `lean.py deliver`
+  made, as a video pin (4 s to 15 min, at most 2 GB). It is the released picture with the same voice
+  and sound effects and no music. Owner, December 3rd, 2026: Pinterest muted a Texas video for its
+  Kevin MacLeod track, because it mutes music it does not see permission for and does not read
+  credits, and the owner chose no music on Pinterest. Every other platform keeps the master with
+  the MacLeod bed and its credit. Never pin `dispatch.mp4` or `dispatch-720.mp4`, and never write
+  the cut's `.music.json` by hand: the helper refuses a Pinterest video without a matching one. If
+  the cut is missing, report Pinterest BLOCKED with that reason. Optional
   `pinterest_cover_image_key_frame_time` in whole seconds, on a frame where the title reads.
 - **Telegram**: the released master when it is at most 50 MB, the Bot API's upload limit.
   Otherwise the phone rendition `runs/<date>/dispatch-720.mp4` that `lean.py deliver` already made
