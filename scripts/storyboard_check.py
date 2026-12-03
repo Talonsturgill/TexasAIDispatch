@@ -67,6 +67,7 @@ import json
 import hashlib
 import math
 import re
+import os
 import sys
 import subprocess
 from pathlib import Path
@@ -76,6 +77,11 @@ import shot_coherence
 REPO = Path(__file__).resolve().parents[1]
 AXES_FILE = REPO / "config" / "composition_axes.yaml"
 HISTORY = REPO / "ledger" / "dispatch_history.json"
+# CI judges the fixture board, examples/board.json, and points this at a fixed ledger. The live
+# ledger moves with every edition, so a fixed board judged against it turned every pull request
+# red whenever the show's beat mix drifted. A routine never sets this and reads the real ledger.
+if os.environ.get("DISPATCH_STORYBOARD_HISTORY"):
+    HISTORY = Path(os.environ["DISPATCH_STORYBOARD_HISTORY"]).resolve()
 RUN_LIMITS = REPO / "config" / "run_limits.json"
 
 REGIONS = {"high_plains", "rolling_plains", "cross_timbers", "blackland", "post_oak",

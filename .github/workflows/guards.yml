@@ -154,6 +154,11 @@ jobs:
     # Pin the runner image. Media measurements are part of the product contract,
     # so silently inheriting a new `ubuntu-latest` image is not reproducible CI.
     runs-on: ubuntu-24.04
+    env:
+      # Every step here judges the fixture board. Judge it against a fixed empty ledger, never
+      # the live one, which every edition moves. The storyboard self-test still pins divergence
+      # and the beat mix on its own fixed histories, and routines read the real ledger.
+      DISPATCH_STORYBOARD_HISTORY: ${{ github.workspace }}/examples/dispatch_history.json
     steps:
       - uses: actions/checkout@v4
       - name: Finish Git maintenance before fixture cleanup
