@@ -1,25 +1,3 @@
-# Music — original scores composed in code (since December 3rd, 2026)
-
-**What changed, and why.** On December 3rd, 2026 a Texas AI Docket video on Pinterest was muted
-for copyright. It carried a Kevin MacLeod track under CC BY 4.0, correctly credited, from the same
-library this film had used since September. A licence and a credit do nothing about the platforms'
-audio matchers: Pinterest, Meta and YouTube compare every upload against fingerprints other people
-register, and widely used library and public domain recordings sit in those databases under
-somebody's claim. One claim mutes the video or takes its revenue, whoever is right.
-
-So the film, the deck Reel and the weekly roundup now use only music composed in code by
-`scripts/original_score.py`. Each enabled row in `config/music/tracks.json` is a `project-original`
-row with a `generator` (seed, mood, seconds). `prepare_music.py` composes the bed from the row on
-first use, deterministically, so the hash the package gate binds is the same every time. The gate
-refuses every enabled third-party recording, CC BY, CC0 and public domain alike, and the guards
-fail if any music or audio file is committed. To add a bed, add a generator row; never add a file.
-
-The rest of this file is the earlier approach, kept because the licence rules in `music.py` still
-run on the disabled rows and would apply again only if the owner deliberately turned third-party
-recordings back on (`THIRD_PARTY_OK` in `music.py`).
-
----
-
 # Music — real Texas musicians, used under a licence, paid for with the credit
 
 `scripts/source_music.py` sources and validates real recordings from the vetted candidate pool.
@@ -211,7 +189,7 @@ synthetic bed is never an expedient. If a real legal track still cannot be sourc
 
 ## What this is not
 
-(Superseded on December 3rd, 2026, see the top of this file.) This is not a case for generating music. A synthesized bed avoids the licensing question and
+This is not a case for generating music. A synthesized bed avoids the licensing question and
 loses the thing that made the question worth answering, which is that a real player from this
 state sounds like this state. The sound effects are synthesized because there is no foley artist
 being credited; the music is sourced because there is a musician, and crediting them is the point.

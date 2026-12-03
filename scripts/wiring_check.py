@@ -99,12 +99,9 @@ STANDALONE = {
     # is the opposite of what it exists for. Its answer lives in prompts/dispatch_routine.md
     # and in out/dispatch/render_bench.json.
     "render_bench.py": "a container-level benchmark, run when the machine changes",
-    # Historical only. The old signal bed stays refused; since December 3rd, 2026 every bed
-    # is composed by original_score.py from a registry row, through prepare_music.py.
+    # Historical only. Project-original synthesis is now an explicitly unshippable fallback;
+    # source_music.py obtains real, named-artist recordings for every daily run.
     "score.py": "historical generator for an explicitly disabled and unshippable old score",
-    # Retired December 3rd, 2026: it downloads third-party recordings, which platform audio
-    # matchers mute or claim. Its --check still runs in deliver_run.sh on the old pool.
-    "source_music.py": "retired downloader of third-party recordings; refuses to download",
 }
 
 

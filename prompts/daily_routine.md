@@ -360,7 +360,7 @@ ONLY copy of the script (`L script` writes `vo_script.txt` from it).
         {"scene_id": "s1", "state": "blank"}, {"scene_id": "s4", "state": "one box ticked"},
         {"scene_id": "s9", "state": "signed, with one box still empty"}]},
      "fingerprint": {"pov": "...", "layout": "...", "hero_treatment": "...", "palette": "..."},
-     "music": {"track": "original_pecan_light"},
+     "music": {"track": "wholesome"},
      "wall_views": ["letter-close"],
      "credits": "TEXAS AI DOCKET\nSOURCES\nEPA approval letter, September 30th, 2025\nILLUSTRATION\nOriginal authored drawings",
      "scenes": [
@@ -415,11 +415,7 @@ The rules of the board. `L check --board` enforces every one of them.
   colour grade and is rotated (Phase 1). It is how the story should leave a viewer, never a
   judgment of the people in it.
 - **Music** is optional. `bash scripts/run_with_env.sh python3 scripts/music.py --list` shows the
-  tracks marked `ready`. Every one is an original score composed in code by
-  `scripts/original_score.py` from its registry row, so a platform's audio matcher has nothing to
-  claim. Never add, download or point the film at any other music or audio file: on December 3rd,
-  2026 a Texas AI Docket video was muted on Pinterest for a properly credited Kevin MacLeod track,
-  and the gate now refuses every third-party recording. Its credit is added to the end card.
+  tracks marked `ready`. Its credit is added to the end card for you.
 
 Then `L check --board`. Exit 1 is a list of things to fix. Fix them and run it again.
 

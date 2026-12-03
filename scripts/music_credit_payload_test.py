@@ -17,8 +17,8 @@ class CreditTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
         self.mix = self.root / 'mix.json'
-        self.mix.write_text(json.dumps({'bed': True, 'bed_track_id': 'original_llano_quiet',
-                                       'tracks': [{'id': 'original_llano_quiet', 'role': 'bed'}]}))
+        self.mix.write_text(json.dumps({'bed': True, 'bed_track_id': 'immersed',
+                                       'tracks': [{'id': 'immersed', 'role': 'bed'}]}))
         self.email = self.root / 'email.md'
         self.base = 'Film\n-----BEGIN CAPTION-----\nA supported post.\n-----END CAPTION-----\n'
         self.email.write_text(self.base)
@@ -36,17 +36,17 @@ class CreditTests(unittest.TestCase):
         text = self.email.read_text()
         self.assertEqual(text.count(credit.OPEN), 1)
         self.assertEqual(credit.problems(self.email, '2026-10-15'), [])
-        track = next(t for t in music.load() if t['id'] == 'original_llano_quiet')
+        track = next(t for t in music.load() if t['id'] == 'immersed')
         self.assertIn(music.credit_line(track), text)
-        # An original score cites no source page and no licence deed.
-        self.assertNotIn('http', text.split(credit.OPEN, 1)[1])
+        self.assertIn(track['source_url'], text)
+        self.assertIn('https://creativecommons.org/licenses/by/4.0/', text)
 
     def test_missing_wrong_track_or_changed_license_fails(self):
         self.assertTrue(credit.problems(self.email, '2026-10-15'))
         good = self.base + credit.block(self.mix)
-        for bad in [good.replace('Llano Quiet', 'Another track'),
-                    good.replace('original score', 'licensed library track'),
-                    good.replace('Texas AI Docket', 'Kevin MacLeod'),
+        for bad in [good.replace('Immersed', 'Another track'),
+                    good.replace('by/4.0', 'by-nc/4.0'),
+                    good.replace('trimmed and synced to picture', 'unmodified'),
                     good.replace(credit.OPEN, 'Internal report\n\n' + credit.OPEN),
                     good + '\n' + credit.block(self.mix)]:
             self.email.write_text(bad)
@@ -70,7 +70,7 @@ class CreditTests(unittest.TestCase):
         index = text.index(marker) + len(marker)
         self.email.write_text(text[:index] + '\n\n' + credit.block(self.mix) + text[index:])
         self.assertEqual(email_check.check(self.email, '2026-10-15'), [])
-        self.email.write_text(self.email.read_text().replace('original score', 'CC BY 4.0 track'))
+        self.email.write_text(self.email.read_text().replace('CC BY 4.0', 'CC BY-NC 4.0'))
         self.assertTrue(any('music' in p for p in email_check.check(self.email, '2026-10-15')))
 
 

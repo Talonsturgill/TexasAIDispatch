@@ -21,7 +21,7 @@ No librosa. It needs only numpy and the ffmpeg the pipeline already has, so CI n
 
 Usage:
   python3 scripts/beat_grid.py                 # measure every enabled track with a file
-  python3 scripts/beat_grid.py --track original_pecan_light
+  python3 scripts/beat_grid.py --track wholesome
   python3 scripts/beat_grid.py --selftest
 """
 from __future__ import annotations
