@@ -67,6 +67,7 @@ import json
 import hashlib
 import math
 import re
+import os
 import sys
 import subprocess
 from pathlib import Path
@@ -76,6 +77,11 @@ import shot_coherence
 REPO = Path(__file__).resolve().parents[1]
 AXES_FILE = REPO / "config" / "composition_axes.yaml"
 HISTORY = REPO / "ledger" / "dispatch_history.json"
+# CI judges the fixture board, examples/board.json, and points this at a fixed ledger. The live
+# ledger moves with every edition, so a fixed board judged against it turned every pull request
+# red whenever the show's beat mix drifted. A routine never sets this and reads the real ledger.
+if os.environ.get("DISPATCH_STORYBOARD_HISTORY"):
+    HISTORY = Path(os.environ["DISPATCH_STORYBOARD_HISTORY"]).resolve()
 RUN_LIMITS = REPO / "config" / "run_limits.json"
 
 REGIONS = {"high_plains", "rolling_plains", "cross_timbers", "blackland", "post_oak",
@@ -1472,19 +1478,12 @@ def main() -> int:
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--delivery-state")
     ap.add_argument("--delivery-slug")
-    ap.add_argument("--without-history", action="store_true",
-                    help="check the board as if it were the first Dispatch. For CI's fixture board "
-                         "only: the live ledger moves with every edition, so a fixture judged "
-                         "against it turns every pull request red whenever the show drifts. The "
-                         "routine's own board is always judged against the real ledger.")
     a = ap.parse_args()
     if a.self_test:
         return self_test()
     if not a.board:
         print("storyboard_check: pass --board, or --self-test", file=sys.stderr)
         return 2
-    if a.without_history and a.delivery_state:
-        ap.error('--without-history is for the fixture board, never a delivery board')
     if bool(a.delivery_state) != bool(a.delivery_slug):
         ap.error('delivery state and slug must be supplied together')
     try:
@@ -1493,7 +1492,7 @@ def main() -> int:
         print(f"storyboard_check: cannot read the board: {exc}", file=sys.stderr)
         return 2
     cfg = load_rule()
-    history, hist_err = ([], None) if a.without_history else load_history()
+    history, hist_err = load_history()
     if not hist_err and a.delivery_state:
         history = delivery_history(history,a.board,a.delivery_state,a.delivery_slug)
     problems = check(board)

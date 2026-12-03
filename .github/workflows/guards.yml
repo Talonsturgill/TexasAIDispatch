@@ -154,6 +154,11 @@ jobs:
     # Pin the runner image. Media measurements are part of the product contract,
     # so silently inheriting a new `ubuntu-latest` image is not reproducible CI.
     runs-on: ubuntu-24.04
+    env:
+      # Every step here judges the fixture board. Judge it against a fixed empty ledger, never
+      # the live one, which every edition moves. The storyboard self-test still pins divergence
+      # and the beat mix on its own fixed histories, and routines read the real ledger.
+      DISPATCH_STORYBOARD_HISTORY: ${{ github.workspace }}/examples/dispatch_history.json
     steps:
       - uses: actions/checkout@v4
       - name: Finish Git maintenance before fixture cleanup
@@ -383,11 +388,7 @@ jobs:
           # measured on the composition signature rather than the label: six scenes that all say
           # dollyThrough over the same planes read as a varied board and play as one shot.
           python3 scripts/storyboard_check.py --self-test
-          # The fixture board is judged on its own. Divergence and the beat mix read the live
-          # ledger, which every edition moves, so judging a fixed board against it made every
-          # pull request red whenever the show's mix drifted. The self-test above pins both
-          # rules on fixed histories, and the routine judges its real board against the ledger.
-          python3 scripts/storyboard_check.py --board examples/board.json --without-history
+          python3 scripts/storyboard_check.py --board examples/board.json
 
       - name: Expensive work is bounded and no run ends empty
         run: |
