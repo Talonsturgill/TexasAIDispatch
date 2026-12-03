@@ -205,6 +205,12 @@ def main() -> int:
             return 0
         if problems:
             raise ValueError("source library is invalid; run --check")
+        # RETIRED, December 3rd, 2026. A downloaded recording, however well licensed, gets
+        # the video muted or claimed by the platforms' audio matchers (Pinterest muted a
+        # Texas AI Docket video for a credited Kevin MacLeod track that day). Beds are
+        # composed in code now: pick one with music.py --select. --check still runs.
+        raise ValueError("downloading recordings is retired since December 3rd, 2026; "
+                         "pick an original score with music.py --select")
         if not args.brief:
             raise ValueError("--brief is required")
         brief = json.loads(Path(args.brief).read_text(encoding="utf-8"))

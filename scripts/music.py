@@ -20,9 +20,23 @@ WHAT MAY BE USED, and this is the part that is easy to get wrong.
     CC0 / public domain dedication  no attribution legally required; we credit anyway
     CC BY (any version)             attribution required, commercial ok, edits ok
 
-  NOT A SHIPPABLE MUSIC BED
-    project-original synthesis     this is the generic fallback that repeatedly degraded the
-                                   show. Keep old rows readable, but never enable or ship one.
+  THE ONLY THING THAT SHIPS (owner, December 3rd, 2026)
+    project-original + generator   a bed composed in code by scripts/original_score.py, from
+                                   a seed and a mood in the row. We own every note, so there
+                                   is nothing for a platform's audio matcher to claim.
+
+  WHY A LICENCE IS NO LONGER ENOUGH. On December 3rd, 2026 a Texas AI Docket video on
+  Pinterest was muted for copyright. It carried a Kevin MacLeod track under CC BY 4.0,
+  properly credited, the same library this film used. Pinterest, Meta and YouTube match
+  audio against fingerprints that other people register, and widely used library and
+  public domain recordings sit in those databases under someone's claim. A credit pays
+  the licence and does nothing about the matcher. So every third-party recording, CC BY,
+  CC0 or public domain, is refused when enabled. The licence rules below still run, so
+  an old row keeps explaining its status, and they still apply if the owner ever enables
+  a third-party row again by changing THIRD_PARTY_OK.
+
+  The older `project-original` rows with no generator (scripts/score.py, the 2026 "signal
+  bed") stay refused: they were the generic fallback this file once complained about.
 
   REFUSED, each for a specific reason rather than caution
     CC BY-NC (any NonCommercial)  the Dispatch supports a commercial practice, so the
@@ -66,6 +80,14 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 REGISTRY = REPO / "config" / "music" / "tracks.json"
 
+# December 3rd, 2026. False means no third-party recording may be enabled, whatever its
+# licence, because the platforms' audio matchers mute or claim them. See the docstring.
+THIRD_PARTY_OK = False
+CLAIM_RISK = ("a third-party recording. Platform audio matchers mute or claim videos that "
+              "carry library and public domain recordings whatever their licence (Pinterest "
+              "muted one on December 3rd, 2026). Only a bed composed in code ships: use a "
+              "project-original row with a generator")
+
 # Read once. The public-domain boundary depends on it and it must not shift mid-run.
 TODAY_YEAR = date.today().year
 
@@ -76,8 +98,8 @@ LICENCES = {
     # Historical rows remain parseable so the registry can explain their status. An enabled
     # project-original row is refused explicitly in problems_with(): the daily show uses a real
     # recording by a named musician, never this old crash-net path.
-    "project-original": {"ok": True, "name": "Project original", "url": "",
-                         "why": "historical project synthesis; never a shippable Dispatch bed"},
+    "project-original": {"ok": True, "name": "Original score", "url": "",
+                         "why": "composed in code for this show by scripts/original_score.py"},
     "cc0": {"ok": True, "name": "CC0 1.0",
             "url": "https://creativecommons.org/publicdomain/zero/1.0/",
             "why": "public domain dedication, no conditions"},
@@ -167,14 +189,16 @@ def credit_line(track: dict) -> str:
     licence. Generated, never typed, because this string IS the licence payment."""
     lic = licence_of(track) or {}
     name = lic.get("name", track.get("licence", "?"))
+    if str(track.get("licence")).lower() == "project-original":
+        # Nothing is licensed, so there is no source or deed to name. The card still says
+        # what the music is, so a viewer or a reviewer is never left guessing.
+        return f'"{track["title"]}", original score by {track["artist"]}, composed in code for this film'
     bits = [f'"{track["title"]}" by {track["artist"]}']
     if track.get("source_url"):
         # A compact human source belongs on screen. The full evidence URL stays in the registry,
         # but raw repository paths, blob SHAs and tracking-heavy URLs do not belong in credits.
         bits.append(f'({track.get("source_label") or track["source_url"]})')
-    if str(track.get("licence")).lower() == "project-original":
-        bits.append("- Project original, synthesised in the Texas AI Docket repository")
-    elif str(track.get("licence")).lower() == "public_domain":
+    if str(track.get("licence")).lower() == "public_domain":
         bits.append(f'- {name}: {track.get("pd_basis", "basis not stated")}')
     else:
         url = lic.get("url", "")
@@ -228,9 +252,11 @@ def problems_with(track: dict) -> list[str]:
         return out
     if not lic["ok"]:
         out.append(f"{tid}: {lic['name']} is refused. {lic['why']}")
-    if track.get("enabled") is True and str(track.get("licence")).lower() == "project-original":
-        out.append(f"{tid}: project-original synthesis is not a shippable music bed. "
-                   "Source a real recording by a named artist and generate its attribution.")
+    original = str(track.get("licence")).lower() == "project-original"
+    if track.get("enabled") is True and original:
+        out.extend(generator_problems(track))
+    if track.get("enabled") is True and not original and not THIRD_PARTY_OK:
+        out.append(f"{tid}: {CLAIM_RISK}.")
     if str(track.get("licence")).lower() == "public_domain":
         if not track.get("pd_basis"):
             out.append(f"{tid}: claims public domain without pd_basis. Say WHICH right is "
@@ -300,12 +326,50 @@ def problems_with(track: dict) -> list[str]:
             if f"-{term}" in url and f"-{term}" not in str(track.get("licence")).lower():
                 out.append(f"{tid}: licence says '{track.get('licence')}' but "
                            f"licence_url points at a '{term}' deed. One of them is wrong.")
-    if track.get("enabled") is True:
+    if track.get("enabled") is True and not isinstance(track.get("generator"), dict):
         asset = REPO / str(track.get("file", ""))
         if not asset.is_file():
             out.append(f"{tid}: enabled but its playable asset is missing at {asset}. "
                        "A catalogue row is not a music library.")
     return out
+
+
+def generator_problems(track: dict) -> list[str]:
+    """An enabled original row must say how to compose its bed, so the file is rebuilt
+    from the row and never fetched, uploaded or swapped."""
+    tid = track.get("id", "<no id>")
+    gen = track.get("generator")
+    if not isinstance(gen, dict):
+        return [f"{tid}: an enabled original bed needs a generator (script, seed, mood, "
+                "seconds). A project-original row with no generator is the old generic "
+                "signal bed, which stays refused."]
+    out = []
+    if gen.get("script") != "scripts/original_score.py":
+        out.append(f"{tid}: generator.script must be scripts/original_score.py")
+    if not str(gen.get("seed", "")).strip():
+        out.append(f"{tid}: generator.seed is empty")
+    sys.path.insert(0, str(REPO / "scripts"))
+    import original_score
+    if gen.get("mood") not in original_score.MOODS:
+        out.append(f"{tid}: generator.mood must be one of {', '.join(sorted(original_score.MOODS))}")
+    secs = gen.get("seconds")
+    if not isinstance(secs, (int, float)) or isinstance(secs, bool) or not 30 <= secs <= 600:
+        out.append(f"{tid}: generator.seconds must be 30 to 600")
+    if not str(track.get("file", "")).startswith("out/"):
+        out.append(f"{tid}: a composed bed is written under out/, never committed")
+    return out
+
+
+def materialize(track: dict) -> Path:
+    """Compose a generator row's bed if it is not on disk. Deterministic: the same row
+    always gives the same file, so the source hash mix.py binds is reproducible."""
+    path = REPO / str(track["file"])
+    gen = track.get("generator")
+    if isinstance(gen, dict) and not path.is_file():
+        sys.path.insert(0, str(REPO / "scripts"))
+        import original_score
+        original_score.render(float(gen["seconds"]), str(gen["seed"]), path, gen.get("mood"))
+    return path
 
 
 def check(tracks: list[dict]) -> list[str]:
@@ -426,15 +490,22 @@ def self_test() -> int:
             # carries it, so requiring it costs nothing and closes the hole.
             "transfer_rights": "none"}
 
-    ok("a complete CC BY entry is usable", not problems_with(good))
+    ok("a complete CC BY entry passes the licence rules",
+       not problems_with(dict(good, enabled=False)))
+    ok("...and is still refused when enabled, because matchers claim library recordings",
+       any("third-party recording" in p for p in problems_with(good)))
+    ok("a public domain recording is refused when enabled for the same reason",
+       any("third-party recording" in p for p in problems_with(dict(
+           good, licence="public_domain", publication_year=1922, licence_url="",
+           pd_basis="the RECORDING, published 1922", pd_evidence="https://www.copyright.gov/"))))
     ok("its credit carries title, artist, source and licence",
        all(s in credit_line(good) for s in
            ("Caliche Road", "A Texan", "example.org/t1", "CC BY 4.0")))
     ok("and it declares that we changed it", "trimmed and synced" in credit_line(good))
-    ok("an enabled project-original fallback is unshippable",
-       any("not a shippable music bed" in p for p in problems_with(
+    ok("an enabled project-original row with no generator is refused",
+       any("needs a generator" in p for p in problems_with(
            dict(good, licence="project-original", licence_url=""))))
-    labelled = dict(good, source_label="example.org")
+    labelled = dict(good, source_label="example.org")  # a licensed row, for the label rule
     ok("a screen credit uses the compact source label instead of a raw URL",
        "(example.org)" in credit_line(labelled)
        and labelled["source_url"] not in credit_line(labelled))
@@ -497,13 +568,29 @@ def self_test() -> int:
     ok("a public domain work with an NC TRANSFER is refused",
        any("TRANSFER" in p for p in problems_with(dict(pd, transfer_rights="cc-by-nc"))))
     ok("a clean transfer passes", not problems_with(dict(pd, transfer_rights="none")))
+    # Everything below exercises fit, selection and the package gate on a shippable row:
+    # an original bed composed in code. Its file is a scratch copy, never the repo's.
+    good = dict(good, licence="project-original", licence_url="", title="Caliche Road",
+                artist="Texas AI Docket", source_label="composed in code",
+                generator={"script": "scripts/original_score.py", "seed": "t1",
+                           "mood": "measured", "seconds": 30},
+                file="out/music/original/t1.wav")
+    ok("a generator-backed original row is shippable", not problems_with(good))
+    ok("its credit names the original score",
+       credit_line(good) == '"Caliche Road", original score by Texas AI Docket, composed in code for this film')
+    ok("a generator with an unknown mood is refused",
+       any("generator.mood" in p for p in problems_with(dict(
+           good, file="out/x.wav", generator=dict(good["generator"], mood="epic")))))
+    ok("a composed bed may not be committed outside out/",
+       any("under out/" in p for p in problems_with(dict(good, file="assets/music/x.wav"))))
     ok("a BY label pointing at an NC deed is caught",
        any("one of them is wrong" in p.lower() for p in problems_with(
-           dict(good, licence_url="https://creativecommons.org/licenses/by-nc/4.0/"))))
+           dict(good, licence="cc-by-4.0",
+                licence_url="https://creativecommons.org/licenses/by-nc/4.0/"))))
     ok("duplicate ids are caught", any("duplicate" in p for p in check([good, dict(good)])))
     ok("an enabled catalogue row with no playable asset is refused",
        any("playable asset is missing" in p for p in problems_with(
-           dict(good, id="missing", file="assets/music/does-not-exist.wav"))))
+           dict(good, id="missing", generator=None, file="assets/music/does-not-exist.wav"))))
 
     brief = {"moods": ["measured"], "use": "policy-history", "energy": "low",
              "era": "contemporary", "avoid": ["busy-midrange"], "topics": ["water"]}
@@ -534,7 +621,14 @@ def self_test() -> int:
                                      "credits_s": 2}) + "\n", encoding="utf-8")
         master.write_bytes(b"master")
         prepared.write_bytes(b"prepared-bed")
-        source_hash = file_sha256(REPO / good["file"])
+        # The package gate reads the composed bed from REPO/file, so point REPO at the
+        # scratch tree for the length of this block.
+        global REPO
+        real_repo, REPO = REPO, root
+        bed = root / good["file"]
+        bed.parent.mkdir(parents=True)
+        bed.write_bytes(b"composed-bed")
+        source_hash = file_sha256(bed)
         preparation.write_text(json.dumps({
             "schema": "dispatch_music_preparation/1", "track_id": "t1",
             "source_sha256": source_hash, "prepared_sha256": file_sha256(prepared),
@@ -577,6 +671,7 @@ def self_test() -> int:
         board.write_text('{"credits": ""}\n', encoding="utf-8")
         ok("no bed and no music credit is a clean package",
            not verify_package(credits, mix_report, board, master, [good]))
+        REPO = real_repo
 
     # an empty registry is a legitimate state, not a crash
     ok("an empty registry validates cleanly", check([]) == [])
@@ -602,24 +697,29 @@ def self_test() -> int:
             return contextlib.nullcontext(type("Reply", (), {"status": code})())
         return urlopen
 
+    # A licensed row, because an original score has no licence page and is skipped.
+    linked = dict(good, generator=None, licence="cc-by-4.0",
+                  source_url="https://example.org/t1")
     real_open, real_sleep = urllib.request.urlopen, time.sleep
     try:
         time.sleep = lambda s: None
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             urllib.request.urlopen = answering([503, 503, 503])
-            busy = check_links([good])
+            busy = check_links([linked])
             urllib.request.urlopen = answering([503, 200])
-            recovered = check_links([good])
+            recovered = check_links([linked])
             urllib.request.urlopen = answering([429, 429, 429])
-            limited = check_links([good])
+            limited = check_links([linked])
             urllib.request.urlopen = answering([404])
-            gone = check_links([good])
+            gone = check_links([linked])
     finally:
         urllib.request.urlopen, time.sleep = real_open, real_sleep
     ok("a page answered 503 three times is set aside, not failed as a dead licence", busy == 0)
     ok("a 503 asked again and answered 200 resolves", recovered == 0)
     ok("a 429 three times is set aside too", limited == 0)
     ok("a 404 is still a dead licence", gone == 1)
+    ok("an original score has no licence page to check",
+       check_links([dict(good, source_url="")]) == 0)
 
     print(f"\nmusic self-test: {'all passed' if not fails else f'{fails} FAILED'}")
     return 1 if fails else 0
@@ -665,6 +765,10 @@ def check_links(tracks: list[dict]) -> int:
     for t in tracks:
         url = str(t.get("source_url", "")).strip()
         tid = t.get("id", "<no id>")
+        if isinstance(t.get("generator"), dict):
+            # Composed in code. Nothing is licensed, so no page stands in for a licence.
+            print(f"  ---  {tid} (original score, no licence page)")
+            continue
         if not url:
             dead.append(f"{tid}: no source_url at all")
             continue

@@ -73,7 +73,6 @@ Do not attach generic impacts to every cut.
 
 ```sh
 python scripts/foley.py --build assets/sfx
-python scripts/source_music.py --brief out/dispatch/music_brief.json
 python scripts/music.py --select --brief out/dispatch/music_brief.json
 python scripts/music.py --fit <track-id> --brief out/dispatch/music_brief.json
 python scripts/music.py --credits <track-id> > out/dispatch/music_credit.txt
