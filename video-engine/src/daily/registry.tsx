@@ -44,6 +44,7 @@ import {LineFilm} from './episodes/2026-11-29/LineFilm';
 import {DraftFilm} from './episodes/2026-11-30/DraftFilm';
 import {JuneFilm} from './episodes/2026-12-01/JuneFilm';
 import {ClearDayFilm} from './episodes/2026-12-02/ClearDayFilm';
+import {KeepingTrapFilm} from './episodes/2026-12-03/KeepingTrapFilm';
 import {LeakReviewFilm} from '../modern/episodes/2026-10-21/LeakReviewFilm';
 
 /**
@@ -129,4 +130,5 @@ export const dailyEpisodes: Record<string, React.FC<FilmRenderProps>> = {
   'draft-check-1130': DraftFilm,
   'june-july-1201': JuneFilm,
   'clear-day-1202': ClearDayFilm,
+  'keeping-trap-1203': KeepingTrapFilm,
 };
