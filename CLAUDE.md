@@ -261,3 +261,10 @@ Never "cannot", always "can't". Never open a sentence with "And" or "But".
 No first person in published copy.
 Every fact carries a claim id and traces to a fetched source.
 Honest scores, honest emails. If it is not in the claims file, it does not exist.
+
+## One music rotation for every Texas post (owner, December 5th, 2026)
+
+"No two posts ever should use like the same track back to back." `scripts/music_rotation.py` is
+shared byte for byte with the Docket repo. It fixes the deck Reel and roundup tracks by date and
+tells the film which tracks are free (`music.py --list --date`). Change both copies together, and
+add any one-off post's track to `OTHER_USES` in both.

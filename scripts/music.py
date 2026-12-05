@@ -829,6 +829,8 @@ def main() -> int:
     ap.add_argument("--master", default="out/dispatch/mix.wav",
                     help="mixed master whose hash is used by --verify-package")
     ap.add_argument("--track", metavar="TRACK_ID")
+    ap.add_argument("--date", metavar="YYYY-MM-DD",
+                    help="with --list, mark which ready tracks the Texas music rotation allows that day")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--check-links", action="store_true",
                     help="fetch every source_url and refuse a dead one. Separate from "
@@ -856,9 +858,21 @@ def main() -> int:
         return check_links(tracks)
 
     if a.list:
+        allowed, blocked = None, {}
+        if a.date:
+            # Owner, December 5th, 2026: no two Texas posts back to back on the same track.
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            import music_rotation
+            from lean import released_film_tracks
+            allowed, blocked = music_rotation.film_choices(
+                a.date, [t["id"] for t in usable(tracks)], released_film_tracks(a.date))
         for t in tracks:
             mark = "ready" if t in usable(tracks) else ("off  " if not problems_with(t) else "NO   ")
-            print(f"  {mark} {t.get('id'):24} {t.get('licence'):18} {t.get('title')}")
+            if allowed is not None and mark == "ready":
+                mark = f"pick{allowed.index(t['id']) + 1:<2}" if t["id"] in allowed else "taken"
+            note = f"  ({blocked[t.get('id')]})" if t.get("id") in blocked else ""
+            moods = ", ".join(t.get("moods", []))
+            print(f"  {mark} {t.get('id'):24} {t.get('licence'):18} {t.get('title')}  [{moods}]{note}")
         if not tracks:
             print("  (registry is empty: no vetted track has been added yet)")
         return 0
