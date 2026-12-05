@@ -1,0 +1,1730 @@
+{
+  "date": "2026-12-04",
+  "title": "The car felt the pothole",
+  "topic": "In Austin, Waymo robotaxis log the dip when a wheel drops into a pothole and send its location free through Waze for Cities to city crews, who review it and fill it, several dozen so far beside more than 1,800 resident reports a year.",
+  "tone": "win",
+  "hook": "Nobody's driving. Who reported this pothole?",
+  "beat": "the-road",
+  "episode": "dip-pin-1204",
+  "entities": [
+    "Waymo",
+    "Waze",
+    "Austin Transportation and Public Works",
+    "Austin",
+    "Travis County"
+  ],
+  "treatment": {
+    "logline": "In Austin a robotaxi's wheel drops into a pothole, the dip it logs becomes a free pin on a city crew's map, and a crew fills the hole, several dozen so far beside more than 1,800 resident calls.",
+    "cold_open": "Inside a driverless robotaxi on a Hancock side street, a rider's iced coffee sits in the cupholder. The front wheel drops, every ice cube jumps, the rider stays deadpan, and an orange pin lifts off the car's roof.",
+    "turn": "The cars have flagged several dozen and drive 130 of the city's 305 square miles, so the city keeps 311 and folds the car reports into it while it learns to verify them.",
+    "button": "The same street with the hole filled. The robotaxi rolls over the patch, the coffee does not move and no pin rises."
+  },
+  "hero": {
+    "name": "the dip pin",
+    "why": "the one orange map pin that lifts off the robotaxi's roof when its wheel drops, carries a latitude, a longitude and a side of the street, and lands on a city crew's map. No film has drawn it."
+  },
+  "art": {
+    "world": "a Hancock side street of small 1930s and 1940s cottages under live oaks in central Austin, Travis County, at noon in late June 2026, hot and hazy, crape myrtles in bloom, the asphalt patched and worn",
+    "palette": {
+      "paper": "#f6f1e3",
+      "ink": "#2a2622",
+      "accent": "#e0581f",
+      "accent2": "#3f6d8c",
+      "shade": "#6b6358",
+      "sky": "#f2ecd4",
+      "ground": "#8a8276"
+    },
+    "palette_jobs": {
+      "accent": "what the car reports: the logged dip, its pin, the car flags on the crew's map",
+      "accent2": "what residents report: the 311 slips, the caller's phone, the tall stack",
+      "shade": "the warm noon shade every form turns toward, lit from screen left",
+      "paper": "the street sign stock and the label plates",
+      "ink": "all line work and type, the dark of fresh hot mix",
+      "sky": "the hot pale sky of an Austin June noon",
+      "ground": "the sun-bleached old asphalt of a Hancock side street"
+    },
+    "plate": "sign",
+    "type": "condensed",
+    "light": "noon",
+    "texture": "none",
+    "lead": {
+      "name": "the dip pin",
+      "is": "one map pin on the city crew's Waze for Cities map, carrying a latitude, a longitude and a side of the street, which lifts off the robotaxi's roof the moment its front wheel drops into a hole",
+      "stands_for": "Waymo's system that logs the dip and sends it to the city"
+    },
+    "signature_shot": "on the Hancock street at noon the front wheel drops into the water-filled hole, every ice cube in the cupholder jumps, and one orange pin lifts off the car's roof into the white haze"
+  },
+  "ask": "Have you ever reported a pothole to 311, or just driven around it?",
+  "throughline": {
+    "object": "the pothole on the cottage street",
+    "states": [
+      {
+        "scene_id": "s1",
+        "state": "an open hole full of water that the wheel drops into"
+      },
+      {
+        "scene_id": "s4",
+        "state": "an orange pin on the crew's map"
+      },
+      {
+        "scene_id": "s6",
+        "state": "coned, then filled with hot mix and tamped"
+      },
+      {
+        "scene_id": "s9",
+        "state": "a flat patch the robotaxi rolls over with no dip and no pin"
+      }
+    ]
+  },
+  "fingerprint": {
+    "pov": "street level and inside the car, then the crew's own map",
+    "layout": "sign panels on a noon street",
+    "hero_treatment": "an orange pin rising off a faceless car",
+    "palette": "noon haze, hot-mix ink, orange for the car, blue for residents"
+  },
+  "music": {
+    "track": "amazing_plan"
+  },
+  "wall_views": [
+    "mech-dip",
+    "mech-point",
+    "mech-route",
+    "coverage-map"
+  ],
+  "credits": "TEXAS AI DOCKET\nSOURCES\nCommunity Impact, CBS Austin, FOX 7, KVUE\nWaymo blog\nILLUSTRATION\nOriginal drawings, people illustrative\nMUSIC\n\"Amazing Plan\" by Kevin MacLeod (incompetech.com) - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) - trimmed and synced to picture",
+  "scenes": [
+    {
+      "id": "s1",
+      "county": "Travis",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": false,
+      "vo": "A driverless Waymo dropped into a pothole in Austin. The car reported it.",
+      "vo_claims": [
+        "c21",
+        "c1"
+      ],
+      "visual_events": [
+        {
+          "id": "s1-jolt",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "decision_stop",
+          "draw": {
+            "subject": "the front wheel",
+            "action": "drops into the hole, the empty driver's seat jolts and every ice cube in the rider's cup jumps",
+            "emotion": "the rider stays deadpan"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s1-wheel",
+          "at_phrase": "dropped into a pothole",
+          "duration_s": 1.3,
+          "sound": "highway_pass",
+          "label": "Driverless robotaxi",
+          "draw": {
+            "subject": "the robotaxi",
+            "action": "sags on its front corner as water slaps out of the hole"
+          },
+          "at_s": 1.985
+        },
+        {
+          "id": "s1-pin",
+          "at_phrase": "The car reported",
+          "duration_s": 1.4,
+          "sound": "route_marker",
+          "label": "Austin",
+          "draw": {
+            "subject": "an orange map pin",
+            "action": "lifts off the car's roof and floats up into the haze"
+          },
+          "at_s": 3.98
+        }
+      ],
+      "start_s": 0.0,
+      "duration_s": 5.8,
+      "planes": []
+    },
+    {
+      "id": "s2",
+      "county": "Travis",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": false,
+      "vo": "Last year, Austin crews filled more than 1,800 potholes. Residents reported every one.",
+      "vo_claims": [
+        "c12",
+        "c2"
+      ],
+      "visual_events": [
+        {
+          "id": "s2-call",
+          "at": 0.0,
+          "duration_s": 1.5,
+          "sound": "paper_photo_slide",
+          "draw": {
+            "subject": "an older resident on his porch",
+            "action": "holds a flip phone to his ear to report the hole and a blue slip flies off it",
+            "emotion": "fed up with the hole"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s2-tower",
+          "at_phrase": "more than 1,800",
+          "duration_s": 2.0,
+          "sound": "freight_count",
+          "label": "1,800+ in 2025 · PER AUSTIN TPW",
+          "draw": {
+            "subject": "blue 311 slips",
+            "action": "stack up into a tower taller than the porch while a counter runs to 1,800"
+          },
+          "at_s": 1.81
+        },
+        {
+          "id": "s2-every",
+          "at_phrase": "reported every one",
+          "duration_s": 1.2,
+          "sound": "review_stamp",
+          "label": "All reported by residents",
+          "draw": {
+            "subject": "the resident",
+            "action": "slaps one more slip on top of the tower and crosses his arms"
+          },
+          "at_s": 4.49
+        }
+      ],
+      "start_s": 5.8,
+      "duration_s": 6.09,
+      "planes": []
+    },
+    {
+      "id": "s3",
+      "county": "Travis",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": true,
+      "vo": "When a wheel drops, the car's sensors log the dip. The dip becomes a point. A latitude, a longitude, the side of the street.",
+      "vo_claims": [
+        "c8",
+        "c21",
+        "c15",
+        "c18"
+      ],
+      "visual_events": [
+        {
+          "id": "s3-drop",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "decision_stop",
+          "label": "STEP 1, THE WHEEL DROPS",
+          "draw": {
+            "subject": "a cutaway of the car's front wheel",
+            "action": "rolls into the hole and the spring compresses"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s3-log",
+          "at_phrase": "log the dip",
+          "duration_s": 1.6,
+          "sound": "sensor_heartbeat",
+          "label": "THE DIP IT LOGS · PER WAYMO",
+          "draw": {
+            "subject": "an orange trace",
+            "action": "runs flat across a strip and jags down exactly where the wheel dropped"
+          },
+          "at_s": 2.35
+        },
+        {
+          "id": "s3-point",
+          "at_phrase": "becomes a point",
+          "duration_s": 1.4,
+          "sound": "candidate_branch",
+          "label": "STEP 2, A POINT",
+          "draw": {
+            "subject": "the jag in the trace",
+            "action": "folds up into one orange pin"
+          },
+          "at_s": 3.97
+        },
+        {
+          "id": "s3-lat",
+          "at_phrase": "A latitude",
+          "duration_s": 1.0,
+          "sound": "field_marker",
+          "draw": {
+            "subject": "a sign panel",
+            "action": "clicks in under the pin reading LATITUDE"
+          },
+          "at_s": 4.79
+        },
+        {
+          "id": "s3-side",
+          "at_phrase": "the side of the street",
+          "duration_s": 1.3,
+          "sound": "field_marker",
+          "label": "SIDE OF STREET · PER WAYMO",
+          "draw": {
+            "subject": "two more sign panels",
+            "action": "click in for LONGITUDE and SIDE OF STREET, an arrow pointing to the curb"
+          },
+          "at_s": 6.33
+        }
+      ],
+      "start_s": 11.89,
+      "duration_s": 7.63,
+      "planes": []
+    },
+    {
+      "id": "s4",
+      "county": "Travis",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": true,
+      "vo": "It goes free through Waze for Cities to city crews.",
+      "vo_claims": [
+        "c11",
+        "c22"
+      ],
+      "visual_events": [
+        {
+          "id": "s4-route",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "protocol_upload",
+          "label": "STEP 3, TO THE CITY",
+          "draw": {
+            "subject": "the orange pin",
+            "action": "rides a dashed line across the city map to a crew tablet"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s4-land",
+          "at_phrase": "to city crews",
+          "duration_s": 1.13,
+          "sound": "route_marker",
+          "label": "FREE · PER CBS AUSTIN",
+          "draw": {
+            "subject": "the pin",
+            "action": "lands on the crew lead's tablet map with a bounce and a zero price tag swings off it",
+            "emotion": "the crew lead raises an eyebrow"
+          },
+          "at_s": 2.24
+        }
+      ],
+      "start_s": 19.52,
+      "duration_s": 3.37,
+      "planes": []
+    },
+    {
+      "id": "s5",
+      "county": "Travis",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": false,
+      "vo": "A person decides whether it needs a repair.",
+      "vo_claims": [
+        "c13"
+      ],
+      "visual_events": [
+        {
+          "id": "s5-review",
+          "at": 0.0,
+          "duration_s": 1.5,
+          "sound": "document_parse",
+          "draw": {
+            "subject": "the crew lead",
+            "action": "pinches the map to zoom on the pin and leans in",
+            "emotion": "suspicious, a car sent this"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s5-decide",
+          "at_phrase": "decides whether",
+          "duration_s": 1.2,
+          "sound": "review_stamp",
+          "label": "Crew decides",
+          "draw": {
+            "subject": "the crew lead",
+            "action": "taps REPAIR and the truck's amber light starts turning",
+            "emotion": "a short nod"
+          },
+          "at_s": 0.97
+        }
+      ],
+      "start_s": 22.89,
+      "duration_s": 2.65,
+      "planes": []
+    },
+    {
+      "id": "s6",
+      "county": "Travis",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": false,
+      "vo": "In Hancock, a crew filled one that came from the car's data.",
+      "vo_claims": [
+        "c6"
+      ],
+      "visual_events": [
+        {
+          "id": "s6-cones",
+          "at": 0.0,
+          "duration_s": 1.2,
+          "sound": "concrete_footsteps",
+          "label": "Hancock, June 29th",
+          "draw": {
+            "subject": "the crew lead",
+            "action": "drops two cones beside the hole and points at it"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s6-fill",
+          "at_phrase": "filled one",
+          "duration_s": 1.4,
+          "sound": "yard_broom_sweep",
+          "draw": {
+            "subject": "the crew hand",
+            "action": "shovels steaming hot mix into the hole"
+          },
+          "at_s": 1.67
+        },
+        {
+          "id": "s6-tamp",
+          "at_phrase": "the car's data",
+          "duration_s": 1.3,
+          "sound": "test_press",
+          "label": "Found by the car's data",
+          "draw": {
+            "subject": "the tamper",
+            "action": "slams down three times and the patch goes flat",
+            "emotion": "the crew lead grins"
+          },
+          "at_s": 2.72
+        }
+      ],
+      "start_s": 25.54,
+      "duration_s": 4.02,
+      "planes": []
+    },
+    {
+      "id": "s7",
+      "county": "Travis",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": false,
+      "vo": "The catch. By late June, the cars had flagged several dozen. They drive 130 of the city's 305 square miles.",
+      "vo_claims": [
+        "c3",
+        "c9",
+        "c25"
+      ],
+      "visual_events": [
+        {
+          "id": "s7-stack",
+          "at": 0.0,
+          "duration_s": 1.8,
+          "sound": "paper_photo_slide",
+          "label": "Several dozen · PER CMTY IMPACT",
+          "draw": {
+            "subject": "a short stack of orange pins",
+            "action": "drops beside the blue 311 tower and looks tiny next to it",
+            "emotion": "the resident raises his eyebrows"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s7-map",
+          "at_phrase": "They drive",
+          "duration_s": 1.6,
+          "sound": "lane_choice",
+          "label": "130 of 305 sq mi · PER CBS",
+          "draw": {
+            "subject": "the city outline",
+            "action": "shades the 130 square miles the cars drive and leaves the rest bare"
+          },
+          "at_s": 3.74
+        }
+      ],
+      "start_s": 29.56,
+      "duration_s": 7.74,
+      "planes": []
+    },
+    {
+      "id": "s8",
+      "county": "Travis",
+      "region": "blackland",
+      "interior": true,
+      "mechanism": false,
+      "vo": "So 311 stays. The city started folding car reports into it and is still learning to verify them.",
+      "vo_claims": [
+        "c14",
+        "c20",
+        "c17"
+      ],
+      "visual_events": [
+        {
+          "id": "s8-keep",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "courthouse_bell",
+          "label": "311 stays",
+          "draw": {
+            "subject": "a blue 311 slip",
+            "action": "drops into the crew lead's inbox tray on her desk"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s8-merge",
+          "at_phrase": "folding car reports",
+          "duration_s": 1.5,
+          "sound": "record_join",
+          "draw": {
+            "subject": "an orange car report",
+            "action": "slides into the same tray on top of the blue slip"
+          },
+          "at_s": 3.0
+        },
+        {
+          "id": "s8-verify",
+          "at_phrase": "learning to verify",
+          "duration_s": 1.29,
+          "sound": "pencil_scratch",
+          "label": "Still verifying",
+          "draw": {
+            "subject": "the crew lead",
+            "action": "holds a pen over an empty VERIFIED box on the orange slip",
+            "emotion": "thinking"
+          },
+          "at_s": 5.05
+        }
+      ],
+      "start_s": 37.3,
+      "duration_s": 6.34,
+      "planes": []
+    },
+    {
+      "id": "s9",
+      "county": "Travis",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": false,
+      "vo": "The car reports what it drives over. Residents report the rest.",
+      "vo_claims": [
+        "c8",
+        "c9",
+        "c14"
+      ],
+      "visual_events": [
+        {
+          "id": "s9-roll",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "highway_pass",
+          "label": "No dip, no pin",
+          "draw": {
+            "subject": "the robotaxi",
+            "action": "rolls over the flat patch without a dip and no pin rises"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s9-cup",
+          "at_phrase": "Residents report the rest",
+          "duration_s": 1.4,
+          "sound": "screen_door",
+          "draw": {
+            "subject": "the resident on his porch",
+            "action": "raises his flip phone toward a hole on the cross street as the robotaxi passes with the coffee still",
+            "emotion": "a small knowing smile"
+          },
+          "label": "311 stays open",
+          "at_s": 2.32
+        }
+      ],
+      "start_s": 43.64,
+      "duration_s": 4.52,
+      "planes": []
+    }
+  ],
+  "shots": [
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s1-jolt",
+      "id": "s1-a",
+      "scene_id": "s1",
+      "framing": "medium",
+      "view": "backseat",
+      "cast": [
+        "rider-tran"
+      ],
+      "start_s": 0.0,
+      "duration_s": 1.985
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s1-jolt",
+      "id": "s1-b",
+      "scene_id": "s1",
+      "framing": "wide",
+      "view": "car-street",
+      "at_phrase": "dropped into a pothole",
+      "cast": [
+        "rider-tran"
+      ],
+      "start_s": 1.985,
+      "duration_s": 3.815
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s2-call",
+      "id": "s2-a",
+      "scene_id": "s2",
+      "framing": "medium",
+      "view": "porch-call",
+      "cast": [
+        "caller-whitfield"
+      ],
+      "start_s": 5.8,
+      "duration_s": 1.81
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s2-call",
+      "id": "s2-b",
+      "scene_id": "s2",
+      "framing": "wide",
+      "view": "slip-tower",
+      "at_phrase": "more than 1,800",
+      "cast": [
+        "caller-whitfield"
+      ],
+      "start_s": 7.61,
+      "duration_s": 4.28
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s3-drop",
+      "id": "s3-a",
+      "scene_id": "s3",
+      "framing": "detail",
+      "view": "mech-dip",
+      "start_s": 11.89,
+      "duration_s": 3.97
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s3-drop",
+      "id": "s3-b",
+      "scene_id": "s3",
+      "framing": "detail",
+      "view": "mech-point",
+      "at_phrase": "becomes a point",
+      "start_s": 15.86,
+      "duration_s": 3.66
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s4-route",
+      "id": "s4-a",
+      "scene_id": "s4",
+      "framing": "overhead",
+      "view": "mech-route",
+      "start_s": 19.52,
+      "duration_s": 2.24
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s4-route",
+      "id": "s4-b",
+      "scene_id": "s4",
+      "framing": "close",
+      "view": "crew-tablet",
+      "at_phrase": "to city crews",
+      "cast": [
+        "crew-lead-ybarra"
+      ],
+      "start_s": 21.76,
+      "duration_s": 1.13
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s5-review",
+      "id": "s5-a",
+      "scene_id": "s5",
+      "framing": "medium",
+      "view": "crew-review",
+      "cast": [
+        "crew-lead-ybarra"
+      ],
+      "start_s": 22.89,
+      "duration_s": 0.97
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s5-review",
+      "id": "s5-b",
+      "scene_id": "s5",
+      "framing": "wide",
+      "view": "crew-truck",
+      "at_phrase": "decides whether",
+      "cast": [
+        "crew-lead-ybarra"
+      ],
+      "start_s": 23.86,
+      "duration_s": 1.68
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s6-cones",
+      "id": "s6-a",
+      "scene_id": "s6",
+      "framing": "wide",
+      "view": "crew-fill",
+      "cast": [
+        "crew-lead-ybarra",
+        "crew-hand-dunn"
+      ],
+      "start_s": 25.54,
+      "duration_s": 2.72
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s6-cones",
+      "id": "s6-b",
+      "scene_id": "s6",
+      "framing": "detail",
+      "view": "patch-close",
+      "at_phrase": "the car's data",
+      "cast": [
+        "crew-hand-dunn"
+      ],
+      "start_s": 28.26,
+      "duration_s": 1.3
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s7-stack",
+      "id": "s7-a",
+      "scene_id": "s7",
+      "framing": "close",
+      "view": "orange-stack",
+      "cast": [
+        "caller-whitfield"
+      ],
+      "start_s": 29.56,
+      "duration_s": 3.74
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s7-stack",
+      "id": "s7-b",
+      "scene_id": "s7",
+      "framing": "overhead",
+      "view": "coverage-map",
+      "at_phrase": "They drive",
+      "start_s": 33.3,
+      "duration_s": 4.0
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s8-keep",
+      "id": "s8-a",
+      "scene_id": "s8",
+      "framing": "medium",
+      "view": "inbox",
+      "cast": [
+        "crew-lead-ybarra"
+      ],
+      "start_s": 37.3,
+      "duration_s": 5.05
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s8-keep",
+      "id": "s8-b",
+      "scene_id": "s8",
+      "framing": "close",
+      "view": "verify-close",
+      "at_phrase": "learning to verify",
+      "cast": [
+        "crew-lead-ybarra"
+      ],
+      "start_s": 42.35,
+      "duration_s": 1.29
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s9-roll",
+      "id": "s9-a",
+      "scene_id": "s9",
+      "framing": "detail",
+      "view": "patch-wheel",
+      "cast": [
+        "rider-tran"
+      ],
+      "start_s": 43.64,
+      "duration_s": 2.32
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s9-roll",
+      "id": "s9-b",
+      "scene_id": "s9",
+      "framing": "wide",
+      "view": "porch-pass",
+      "at_phrase": "Residents report the rest",
+      "cast": [
+        "caller-whitfield",
+        "rider-tran"
+      ],
+      "start_s": 45.96,
+      "duration_s": 2.2
+    }
+  ],
+  "runtime_s": 48.16,
+  "captions": [
+    {
+      "id": "c1",
+      "start": 0.72,
+      "end": 2.25,
+      "text": "A driverless Waymo dropped"
+    },
+    {
+      "id": "c2",
+      "start": 2.29,
+      "end": 3.8,
+      "text": "into a pothole in Austin."
+    },
+    {
+      "id": "c3",
+      "start": 3.98,
+      "end": 5.74,
+      "text": "The car reported it."
+    },
+    {
+      "id": "c4",
+      "start": 5.86,
+      "end": 6.66,
+      "text": "Last year,"
+    },
+    {
+      "id": "c5",
+      "start": 6.7,
+      "end": 9.5,
+      "text": "Austin crews filled more than 1,800 potholes."
+    },
+    {
+      "id": "c6",
+      "start": 9.72,
+      "end": 11.74,
+      "text": "Residents reported every one."
+    },
+    {
+      "id": "c7",
+      "start": 12.04,
+      "end": 13.2,
+      "text": "When a wheel drops,"
+    },
+    {
+      "id": "c8",
+      "start": 13.24,
+      "end": 15.14,
+      "text": "the car's sensors log the dip."
+    },
+    {
+      "id": "c9",
+      "start": 15.18,
+      "end": 16.64,
+      "text": "The dip becomes a point."
+    },
+    {
+      "id": "c10",
+      "start": 16.68,
+      "end": 18.18,
+      "text": "A latitude, a longitude,"
+    },
+    {
+      "id": "c11",
+      "start": 18.22,
+      "end": 19.42,
+      "text": "the side of the street."
+    },
+    {
+      "id": "c12",
+      "start": 19.62,
+      "end": 21.14,
+      "text": "It goes free through Waze"
+    },
+    {
+      "id": "c13",
+      "start": 21.18,
+      "end": 22.76,
+      "text": "for Cities to city crews."
+    },
+    {
+      "id": "c14",
+      "start": 23.02,
+      "end": 25.34,
+      "text": "A person decides whether it needs a repair."
+    },
+    {
+      "id": "c15",
+      "start": 25.72,
+      "end": 26.61,
+      "text": "In Hancock,"
+    },
+    {
+      "id": "c16",
+      "start": 26.65,
+      "end": 27.89,
+      "text": "a crew filled one that"
+    },
+    {
+      "id": "c17",
+      "start": 27.93,
+      "end": 29.14,
+      "text": "came from the car's data."
+    },
+    {
+      "id": "c18",
+      "start": 29.74,
+      "end": 30.28,
+      "text": "The catch."
+    },
+    {
+      "id": "c19",
+      "start": 30.32,
+      "end": 31.15,
+      "text": "By late June,"
+    },
+    {
+      "id": "c20",
+      "start": 31.19,
+      "end": 33.14,
+      "text": "the cars had flagged several dozen."
+    },
+    {
+      "id": "c21",
+      "start": 33.3,
+      "end": 37.24,
+      "text": "They drive 130 of the city's 305 square miles."
+    },
+    {
+      "id": "c22",
+      "start": 37.36,
+      "end": 39.12,
+      "text": "So 311 stays."
+    },
+    {
+      "id": "c23",
+      "start": 39.32,
+      "end": 41.45,
+      "text": "The city started folding car reports into"
+    },
+    {
+      "id": "c24",
+      "start": 41.49,
+      "end": 43.58,
+      "text": "it and is still learning to verify them."
+    },
+    {
+      "id": "c25",
+      "start": 43.7,
+      "end": 45.78,
+      "text": "The car reports what it drives over."
+    },
+    {
+      "id": "c26",
+      "start": 45.96,
+      "end": 47.26,
+      "text": "Residents report the rest."
+    }
+  ],
+  "credits_s": 5.0,
+  "look": "v3",
+  "words": [
+    {
+      "word": "A",
+      "start": 0.72,
+      "end": 1.13
+    },
+    {
+      "word": "driverless",
+      "start": 1.13,
+      "end": 1.575
+    },
+    {
+      "word": "Waymo",
+      "start": 1.575,
+      "end": 1.985
+    },
+    {
+      "word": "dropped",
+      "start": 1.985,
+      "end": 2.29
+    },
+    {
+      "word": "into",
+      "start": 2.29,
+      "end": 2.47
+    },
+    {
+      "word": "a",
+      "start": 2.47,
+      "end": 2.68
+    },
+    {
+      "word": "pothole",
+      "start": 2.68,
+      "end": 2.99
+    },
+    {
+      "word": "in",
+      "start": 2.99,
+      "end": 3.32
+    },
+    {
+      "word": "Austin.",
+      "start": 3.32,
+      "end": 3.8
+    },
+    {
+      "word": "The",
+      "start": 3.98,
+      "end": 4.43
+    },
+    {
+      "word": "car",
+      "start": 4.43,
+      "end": 4.8
+    },
+    {
+      "word": "reported",
+      "start": 4.8,
+      "end": 5.23
+    },
+    {
+      "word": "it.",
+      "start": 5.23,
+      "end": 5.74
+    },
+    {
+      "word": "Last",
+      "start": 5.86,
+      "end": 6.32
+    },
+    {
+      "word": "year,",
+      "start": 6.32,
+      "end": 6.7
+    },
+    {
+      "word": "Austin",
+      "start": 6.7,
+      "end": 7.06
+    },
+    {
+      "word": "crews",
+      "start": 7.06,
+      "end": 7.33
+    },
+    {
+      "word": "filled",
+      "start": 7.33,
+      "end": 7.61
+    },
+    {
+      "word": "more",
+      "start": 7.61,
+      "end": 7.83
+    },
+    {
+      "word": "than",
+      "start": 7.83,
+      "end": 8.11
+    },
+    {
+      "word": "1,800",
+      "start": 8.11,
+      "end": 8.62
+    },
+    {
+      "word": "potholes.",
+      "start": 8.86,
+      "end": 9.5
+    },
+    {
+      "word": "Residents",
+      "start": 9.72,
+      "end": 10.29
+    },
+    {
+      "word": "reported",
+      "start": 10.29,
+      "end": 10.8
+    },
+    {
+      "word": "every",
+      "start": 10.8,
+      "end": 11.24
+    },
+    {
+      "word": "one.",
+      "start": 11.24,
+      "end": 11.74
+    },
+    {
+      "word": "When",
+      "start": 12.04,
+      "end": 12.42
+    },
+    {
+      "word": "a",
+      "start": 12.42,
+      "end": 12.58
+    },
+    {
+      "word": "wheel",
+      "start": 12.58,
+      "end": 12.86
+    },
+    {
+      "word": "drops,",
+      "start": 12.86,
+      "end": 13.24
+    },
+    {
+      "word": "the",
+      "start": 13.24,
+      "end": 13.575
+    },
+    {
+      "word": "car's",
+      "start": 13.575,
+      "end": 13.885
+    },
+    {
+      "word": "sensors",
+      "start": 13.885,
+      "end": 14.24
+    },
+    {
+      "word": "log",
+      "start": 14.24,
+      "end": 14.53
+    },
+    {
+      "word": "the",
+      "start": 14.53,
+      "end": 14.74
+    },
+    {
+      "word": "dip.",
+      "start": 14.74,
+      "end": 15.16
+    },
+    {
+      "word": "The",
+      "start": 15.18,
+      "end": 15.6
+    },
+    {
+      "word": "dip",
+      "start": 15.6,
+      "end": 15.86
+    },
+    {
+      "word": "becomes",
+      "start": 15.86,
+      "end": 16.1
+    },
+    {
+      "word": "a",
+      "start": 16.1,
+      "end": 16.3
+    },
+    {
+      "word": "point.",
+      "start": 16.3,
+      "end": 16.68
+    },
+    {
+      "word": "A",
+      "start": 16.68,
+      "end": 17.15
+    },
+    {
+      "word": "latitude,",
+      "start": 17.15,
+      "end": 17.5
+    },
+    {
+      "word": "a",
+      "start": 17.5,
+      "end": 17.82
+    },
+    {
+      "word": "longitude,",
+      "start": 17.82,
+      "end": 18.22
+    },
+    {
+      "word": "the",
+      "start": 18.22,
+      "end": 18.54
+    },
+    {
+      "word": "side",
+      "start": 18.54,
+      "end": 18.7
+    },
+    {
+      "word": "of",
+      "start": 18.7,
+      "end": 18.81
+    },
+    {
+      "word": "the",
+      "start": 18.81,
+      "end": 18.98
+    },
+    {
+      "word": "street.",
+      "start": 18.98,
+      "end": 19.42
+    },
+    {
+      "word": "It",
+      "start": 19.62,
+      "end": 20.03
+    },
+    {
+      "word": "goes",
+      "start": 20.03,
+      "end": 20.31
+    },
+    {
+      "word": "free",
+      "start": 20.31,
+      "end": 20.65
+    },
+    {
+      "word": "through",
+      "start": 20.65,
+      "end": 20.92
+    },
+    {
+      "word": "Waze",
+      "start": 20.92,
+      "end": 21.18
+    },
+    {
+      "word": "for",
+      "start": 21.18,
+      "end": 21.46
+    },
+    {
+      "word": "Cities",
+      "start": 21.46,
+      "end": 21.76
+    },
+    {
+      "word": "to",
+      "start": 21.76,
+      "end": 22.04
+    },
+    {
+      "word": "city",
+      "start": 22.04,
+      "end": 22.3
+    },
+    {
+      "word": "crews.",
+      "start": 22.3,
+      "end": 22.76
+    },
+    {
+      "word": "A",
+      "start": 23.02,
+      "end": 23.5
+    },
+    {
+      "word": "person",
+      "start": 23.5,
+      "end": 23.86
+    },
+    {
+      "word": "decides",
+      "start": 23.86,
+      "end": 24.17
+    },
+    {
+      "word": "whether",
+      "start": 24.17,
+      "end": 24.36
+    },
+    {
+      "word": "it",
+      "start": 24.36,
+      "end": 24.52
+    },
+    {
+      "word": "needs",
+      "start": 24.52,
+      "end": 24.65
+    },
+    {
+      "word": "a",
+      "start": 24.65,
+      "end": 24.86
+    },
+    {
+      "word": "repair.",
+      "start": 24.86,
+      "end": 25.34
+    },
+    {
+      "word": "In",
+      "start": 25.72,
+      "end": 26.22
+    },
+    {
+      "word": "Hancock,",
+      "start": 26.22,
+      "end": 26.65
+    },
+    {
+      "word": "a",
+      "start": 26.65,
+      "end": 26.99
+    },
+    {
+      "word": "crew",
+      "start": 26.99,
+      "end": 27.21
+    },
+    {
+      "word": "filled",
+      "start": 27.21,
+      "end": 27.49
+    },
+    {
+      "word": "one",
+      "start": 27.49,
+      "end": 27.74
+    },
+    {
+      "word": "that",
+      "start": 27.74,
+      "end": 27.93
+    },
+    {
+      "word": "came",
+      "start": 27.93,
+      "end": 28.11
+    },
+    {
+      "word": "from",
+      "start": 28.11,
+      "end": 28.26
+    },
+    {
+      "word": "the",
+      "start": 28.26,
+      "end": 28.435
+    },
+    {
+      "word": "car's",
+      "start": 28.435,
+      "end": 28.685
+    },
+    {
+      "word": "data.",
+      "start": 28.685,
+      "end": 29.14
+    },
+    {
+      "word": "The",
+      "start": 29.74,
+      "end": 30.08
+    },
+    {
+      "word": "catch.",
+      "start": 30.08,
+      "end": 30.32
+    },
+    {
+      "word": "By",
+      "start": 30.32,
+      "end": 30.64
+    },
+    {
+      "word": "late",
+      "start": 30.64,
+      "end": 30.9
+    },
+    {
+      "word": "June,",
+      "start": 30.9,
+      "end": 31.19
+    },
+    {
+      "word": "the",
+      "start": 31.19,
+      "end": 31.43
+    },
+    {
+      "word": "cars",
+      "start": 31.43,
+      "end": 31.63
+    },
+    {
+      "word": "had",
+      "start": 31.63,
+      "end": 31.85
+    },
+    {
+      "word": "flagged",
+      "start": 31.85,
+      "end": 32.2
+    },
+    {
+      "word": "several",
+      "start": 32.2,
+      "end": 32.62
+    },
+    {
+      "word": "dozen.",
+      "start": 32.62,
+      "end": 33.14
+    },
+    {
+      "word": "They",
+      "start": 33.3,
+      "end": 33.73
+    },
+    {
+      "word": "drive",
+      "start": 33.73,
+      "end": 34.16
+    },
+    {
+      "word": "130",
+      "start": 34.4,
+      "end": 34.87
+    },
+    {
+      "word": "of",
+      "start": 34.87,
+      "end": 35.09
+    },
+    {
+      "word": "the",
+      "start": 35.09,
+      "end": 35.26
+    },
+    {
+      "word": "city's",
+      "start": 35.26,
+      "end": 35.68
+    },
+    {
+      "word": "305",
+      "start": 35.84,
+      "end": 36.34
+    },
+    {
+      "word": "square",
+      "start": 36.34,
+      "end": 36.72
+    },
+    {
+      "word": "miles.",
+      "start": 36.72,
+      "end": 37.24
+    },
+    {
+      "word": "So",
+      "start": 37.36,
+      "end": 37.94
+    },
+    {
+      "word": "311",
+      "start": 37.94,
+      "end": 38.5
+    },
+    {
+      "word": "stays.",
+      "start": 38.5,
+      "end": 39.12
+    },
+    {
+      "word": "The",
+      "start": 39.32,
+      "end": 39.71
+    },
+    {
+      "word": "city",
+      "start": 39.71,
+      "end": 39.94
+    },
+    {
+      "word": "started",
+      "start": 39.94,
+      "end": 40.3
+    },
+    {
+      "word": "folding",
+      "start": 40.3,
+      "end": 40.66
+    },
+    {
+      "word": "car",
+      "start": 40.66,
+      "end": 40.99
+    },
+    {
+      "word": "reports",
+      "start": 40.99,
+      "end": 41.28
+    },
+    {
+      "word": "into",
+      "start": 41.28,
+      "end": 41.49
+    },
+    {
+      "word": "it",
+      "start": 41.49,
+      "end": 41.73
+    },
+    {
+      "word": "and",
+      "start": 41.73,
+      "end": 41.95
+    },
+    {
+      "word": "is",
+      "start": 41.95,
+      "end": 42.11
+    },
+    {
+      "word": "still",
+      "start": 42.11,
+      "end": 42.35
+    },
+    {
+      "word": "learning",
+      "start": 42.35,
+      "end": 42.58
+    },
+    {
+      "word": "to",
+      "start": 42.58,
+      "end": 42.82
+    },
+    {
+      "word": "verify",
+      "start": 42.82,
+      "end": 43.12
+    },
+    {
+      "word": "them.",
+      "start": 43.12,
+      "end": 43.58
+    },
+    {
+      "word": "The",
+      "start": 43.7,
+      "end": 44.11
+    },
+    {
+      "word": "car",
+      "start": 44.11,
+      "end": 44.38
+    },
+    {
+      "word": "reports",
+      "start": 44.38,
+      "end": 44.65
+    },
+    {
+      "word": "what",
+      "start": 44.65,
+      "end": 44.8
+    },
+    {
+      "word": "it",
+      "start": 44.8,
+      "end": 45.02
+    },
+    {
+      "word": "drives",
+      "start": 45.02,
+      "end": 45.32
+    },
+    {
+      "word": "over.",
+      "start": 45.32,
+      "end": 45.78
+    },
+    {
+      "word": "Residents",
+      "start": 45.96,
+      "end": 46.46
+    },
+    {
+      "word": "report",
+      "start": 46.46,
+      "end": 46.74
+    },
+    {
+      "word": "the",
+      "start": 46.74,
+      "end": 46.94
+    },
+    {
+      "word": "rest.",
+      "start": 46.94,
+      "end": 47.26
+    }
+  ],
+  "beats": [
+    0.557,
+    1.068,
+    1.602,
+    2.136,
+    2.647,
+    3.181,
+    3.715,
+    4.226,
+    4.76,
+    5.248,
+    5.782,
+    6.316,
+    6.827,
+    7.384,
+    7.918,
+    8.429,
+    8.94,
+    9.451,
+    9.985,
+    10.519,
+    11.029,
+    11.564,
+    12.098,
+    12.632,
+    13.142,
+    13.677,
+    14.187,
+    14.698,
+    15.209,
+    15.766,
+    16.277,
+    16.811,
+    17.322,
+    17.856,
+    18.367,
+    18.878,
+    19.412,
+    19.923,
+    20.503,
+    21.014,
+    21.525,
+    22.036,
+    22.547,
+    23.057,
+    23.615,
+    24.126,
+    24.66,
+    25.194,
+    25.704,
+    26.215,
+    26.773,
+    27.283,
+    27.818,
+    28.328,
+    28.862,
+    29.396,
+    29.884,
+    30.418,
+    30.929,
+    31.44,
+    31.974,
+    32.531,
+    33.065,
+    33.53,
+    34.087,
+    34.621,
+    35.155,
+    35.689,
+    36.2,
+    36.711,
+    37.222,
+    37.779,
+    38.29,
+    38.801,
+    39.335,
+    39.869,
+    40.38,
+    40.914,
+    41.424,
+    41.958,
+    42.469,
+    42.98,
+    43.514,
+    44.095,
+    44.582,
+    45.093,
+    45.604,
+    46.161,
+    46.672,
+    47.206,
+    47.74
+  ],
+  "timed_at": "2026-12-05T08:00:28+00:00",
+  "run_id": "2026-12-04"
+}
