@@ -154,6 +154,7 @@ jobs:
     # Pin the runner image. Media measurements are part of the product contract,
     # so silently inheriting a new `ubuntu-latest` image is not reproducible CI.
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     env:
       # Every step here judges the fixture board. Judge it against a fixed empty ledger, never
       # the live one, which every edition moves. The storyboard self-test still pins divergence
@@ -390,6 +391,58 @@ jobs:
           python3 scripts/storyboard_check.py --self-test
           python3 scripts/storyboard_check.py --board examples/board.json
 
+
+  # THE MIDDLE THIRD OF THE GUARD SUITE.
+  # Split out of `guards` on 2026-12-06 so the three thirds of the suite run side by side
+  # instead of one after another. Same runner, same environment, same setup steps and the same
+  # commands, verbatim and in their original order. A third begins where the steps before it
+  # share no state with it: nothing ahead of `Engine typechecks` uses node_modules, and the
+  # TPWD cache restore stays with the step that reads it.
+  guards-media:
+    if: ${{ !inputs.capture_request }}
+    # Pin the runner image. Media measurements are part of the product contract,
+    # so silently inheriting a new `ubuntu-latest` image is not reproducible CI.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      # Every step here judges the fixture board. Judge it against a fixed empty ledger, never
+      # the live one, which every edition moves. The storyboard self-test still pins divergence
+      # and the beat mix on its own fixed histories, and routines read the real ledger.
+      DISPATCH_STORYBOARD_HISTORY: ${{ github.workspace }}/examples/dispatch_history.json
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Finish Git maintenance before fixture cleanup
+        # Temporary repositories must have no detached writer when a test removes them.
+        # Keep maintenance enabled and synchronous on this disposable runner only.
+        run: |
+          git config --global gc.autoDetach false
+          git config --global maintenance.autoDetach false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install media tooling
+        # Use only SHA256-locked conda-forge media tools. Host Python, Remotion,
+        # browser libraries and global package sources remain unchanged.
+        run: |
+          bash scripts/run_with_env.sh python3 scripts/ci_ffmpeg.py --ensure --conda-lock config/ci_ffmpeg_linux64.explicit.txt
+
+      - name: Install dependencies
+        run: |
+          # numpy is not optional here. The voice gates decode raw PCM, measure BS.1770
+          # loudness and track pitch with it, and a run that pip-installs less than the gates
+          # need does not skip them, it FAILS them. This repo has already lost a first push to
+          # exactly that, and the wrong fix is to make a gate skip when its dependency is
+          # missing: a skipped test and a passing test are the same colour.
+          pip install --quiet -r requirements.txt
+
+
       - name: Expensive work is bounded and no run ends empty
         run: |
           # The August run reached 27 panels because its budgets printed notes and exited 0.
@@ -435,6 +488,7 @@ jobs:
           bash -n scripts/render_dispatch.sh scripts/package_review_run.sh
           python3 scripts/render_dispatch_credit_test.py
 
+
       - name: The exact final film fits the phone and desktop feed
         run: |
           # Code geometry alone missed the first shipped collision. This also exercises the
@@ -446,12 +500,14 @@ jobs:
           python3 scripts/render_manifest.py --self-test
           python3 scripts/freshness_check.py --self-test
 
+
       - name: The cut flows, and the ear moves with the eye
         run: |
           # A film can pass every per-scene check and still be good frames with nothing pulling
           # the viewer across the joins. This measures rests ACROSS boundaries, a motivated sound
           # on every beat, and whether the picture ever shows what the voice is talking about.
           python3 scripts/flow_check.py --self-test
+
 
       - name: The voice is synthesised, measured and aligned honestly
         run: |
@@ -526,6 +582,7 @@ jobs:
           # gate that goes red on a runner with no network is a gate everyone ignores.
           python3 scripts/music.py --check-links
 
+
       - name: The rubric's hard fails, checked rather than promised
         run: |
           # Six of the seven hard fails are mechanical, so they are mechanical. The numeral
@@ -534,6 +591,7 @@ jobs:
           # gets switched off. The bar is READ from the rubric and never restated here.
           python3 scripts/ship_gate.py --self-test
           python3 scripts/gmail_mime_check_test.py
+
 
       - name: Every region has a world, and the county has a map
         run: |
@@ -553,10 +611,12 @@ jobs:
           # the real-photo search keeps only records that carry their own publication advisory
           python3 scripts/place_photos.py --self-test
 
+
       - name: Name the TPWD file the county table was computed from
         id: gould
         run: |
           python3 -c "import json; print('sha256=' + json.load(open('config/county_regions.json'))['source']['regions']['sha256'])" >> "$GITHUB_OUTPUT"
+
 
       - name: Restore that file if an earlier run fetched it
         # TPWD's polygons are not committed here. The cache keeps CI from depending on TPWD's
@@ -566,6 +626,7 @@ jobs:
         with:
           path: ${{ runner.temp }}/gould
           key: tpwd-gould-${{ steps.gould.outputs.sha256 }}
+
 
       - name: The county decides the region, measured rather than typed
         run: |
@@ -580,6 +641,7 @@ jobs:
           # shares and region together, passes the line above, so the table is rebuilt from
           # TPWD's own file and every county the polygons disagree with fails by name.
           python3 scripts/county_regions.py --check --gould "$RUNNER_TEMP/gould/GouldRegions.zip"
+
 
       - name: The shipping gate reads fields that exist, on the board that really ships
         run: |
@@ -609,6 +671,7 @@ jobs:
                 f"{len(board['scenes'])} scenes")
           PY
 
+
       - name: If the number moved, would the test notice
         run: |
           # Every gate has a --self-test, CI runs all of them, and they are all green. None of
@@ -621,6 +684,58 @@ jobs:
           python3 scripts/mutation_check.py --self-test
           python3 scripts/mutation_check.py
 
+
+  # THE LAST THIRD, which installs the engine's packages and renders with them.
+  # Split out of `guards` on 2026-12-06 so the three thirds of the suite run side by side
+  # instead of one after another. Same runner, same environment, same setup steps and the same
+  # commands, verbatim and in their original order. A third begins where the steps before it
+  # share no state with it: nothing ahead of `Engine typechecks` uses node_modules, and the
+  # TPWD cache restore stays with the step that reads it.
+  guards-engine:
+    if: ${{ !inputs.capture_request }}
+    # Pin the runner image. Media measurements are part of the product contract,
+    # so silently inheriting a new `ubuntu-latest` image is not reproducible CI.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      # Every step here judges the fixture board. Judge it against a fixed empty ledger, never
+      # the live one, which every edition moves. The storyboard self-test still pins divergence
+      # and the beat mix on its own fixed histories, and routines read the real ledger.
+      DISPATCH_STORYBOARD_HISTORY: ${{ github.workspace }}/examples/dispatch_history.json
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Finish Git maintenance before fixture cleanup
+        # Temporary repositories must have no detached writer when a test removes them.
+        # Keep maintenance enabled and synchronous on this disposable runner only.
+        run: |
+          git config --global gc.autoDetach false
+          git config --global maintenance.autoDetach false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install media tooling
+        # Use only SHA256-locked conda-forge media tools. Host Python, Remotion,
+        # browser libraries and global package sources remain unchanged.
+        run: |
+          bash scripts/run_with_env.sh python3 scripts/ci_ffmpeg.py --ensure --conda-lock config/ci_ffmpeg_linux64.explicit.txt
+
+      - name: Install dependencies
+        run: |
+          # numpy is not optional here. The voice gates decode raw PCM, measure BS.1770
+          # loudness and track pitch with it, and a run that pip-installs less than the gates
+          # need does not skip them, it FAILS them. This repo has already lost a first push to
+          # exactly that, and the wrong fix is to make a gate skip when its dependency is
+          # missing: a skipped test and a passing test are the same colour.
+          pip install --quiet -r requirements.txt
+
+
       - name: Engine typechecks
         run: |
           cd video-engine
@@ -630,10 +745,12 @@ jobs:
           node tests/proven_actions.mjs
           node tests/direction.mjs
 
+
       - name: Shipped fonts load before Daily text lays out
         run: |
           bash scripts/run_with_env.sh node video-engine/tests/fonts.mjs
           bash scripts/run_with_env.sh python3 scripts/lean.py selftest --render
+
 
       - name: Bounded native storage authorization and proof freshness
         run: |
@@ -643,6 +760,7 @@ jobs:
           bash scripts/run_with_env.sh python3 scripts/bounded_capture.py --verify-proof
           bash scripts/run_with_env.sh python3 scripts/phone_review_storage.py --verify-proof
 
+
       - name: The dimensional and illustrated subjects really render
         timeout-minutes: 5
         run: |
@@ -651,6 +769,7 @@ jobs:
           npx remotion still src/cinema/index.tsx Cinema-vector "$RUNNER_TEMP/cinema-vector.png" --frame=230 --scale=.25 --gl=angle
           npx remotion still src/cinema/index.tsx Cinema-dimensional "$RUNNER_TEMP/cinema-dimensional.png" --frame=230 --scale=.25 --gl=angle
           python3 tests/cinema_pixels.py "$RUNNER_TEMP/cinema-hybrid.png" "$RUNNER_TEMP/cinema-vector.png" "$RUNNER_TEMP/cinema-dimensional.png"
+
 
       - name: The cheap animatic really renders
         timeout-minutes: 10
@@ -676,6 +795,7 @@ jobs:
             --film "$verify_dir/preflight.mp4" \
             --verify-report "$verify_dir/preflight.json"
 
+
       - name: Two of a thing are two things
         run: |
           # An SVG gradient is referenced by DOCUMENT-GLOBAL id and the browser silently takes
@@ -689,6 +809,7 @@ jobs:
           node tests/paint_ids.mjs --self-test
           node tests/paint_ids.mjs
 
+
       - name: Every metre table is checked, not just fauna's
         run: |
           # Seventeen modules export a *_M table of real dimensions and ONE of them was read
@@ -698,6 +819,7 @@ jobs:
           # cart's entry, and a raspa cup that scaled quadratically.
           python3 scripts/scale_check.py --self-test
           python3 scripts/scale_check.py
+
 
       - name: The person next to a thing is the same size as it
         run: |
@@ -711,6 +833,7 @@ jobs:
           # A ruler nobody checked is worse than no ruler, because a reviewer trusts it.
           python3 scripts/sheet_ruler_check.py --self-test
           python3 scripts/sheet_ruler_check.py
+
 
       - name: Current films require modern directing and fresh charged artwork
         run: |
@@ -737,6 +860,7 @@ jobs:
           cd ..
           python3 scripts/place_check.py --board "$fixture_board" --opt-in --render --report "$RUNNER_TEMP/place_check.json"
 
+
       - name: The hat rules are called by something
         run: |
           # headgearConflict() and seasonalHat() are two carefully written functions in
@@ -752,6 +876,7 @@ jobs:
           node tests/cast_safety.mjs --self-test
           node tests/cast_safety.mjs
 
+
       - name: The drawing is the right size, measured not read
         run: |
           # scale_check reads TSX and cannot see whether what came out is the right SIZE,
@@ -762,6 +887,7 @@ jobs:
           cd video-engine
           node tests/true_scale.mjs --self-test
           node tests/true_scale.mjs
+
 
       - name: The film is set in the faces this repo ships
         run: |
@@ -776,6 +902,7 @@ jobs:
           # the OFL licence travels with the files.
           python3 scripts/font_check.py --self-test
           python3 scripts/font_check.py
+
 
       - name: Text that has a box is inside it
         run: |
