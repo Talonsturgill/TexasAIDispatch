@@ -1459,12 +1459,14 @@ def cmd_deliver(a) -> int:
                  "credits.txt", "report_card.json", "post.txt", "vo_direction.json", "check.json"):
         if (OUT / name).is_file():
             shutil.copyfile(OUT / name, dest / name)
-    for stale in ("dispatch-720.mp4", "poster-540.jpg", "dispatch-pinterest.mp4", "dispatch-pinterest.mp4.music.json"):
+    for stale in ("dispatch-720.mp4", "poster-540.jpg", "dispatch-pinterest.mp4", "dispatch-pinterest.mp4.music.json",
+                  "dispatch-facebook.mp4", "dispatch-facebook.mp4.music.json"):
         (dest / stale).unlink(missing_ok=True)
     sys.path.insert(0, str(REPO / "scripts"))
     import publish_feed
     publish_feed.renditions(dest)
     pinterest = pinterest_cut(dest)
+    facebook = facebook_cut(dest, board, date)
     write(dest / "lean.json", {
         "schema": "lean_edition/1", "date": date, "title": board.get("title"), "episode": board.get("episode"),
         "tone": board.get("tone") or "", "look": look_name(board),
@@ -1472,7 +1474,7 @@ def cmd_deliver(a) -> int:
         "lufs": facts.get("lufs"), "peak_dbfs": facts.get("peak_dbfs"),
         "panel": {"median": card["median"], "rounds": len(card["rounds"]), "release": card["release"],
                   "shortfall": card["shortfall"]},
-        "pinterest_sha256": pinterest, "notes": soft, "delivered_at": now()})
+        "pinterest_sha256": pinterest, "facebook": facebook, "notes": soft, "delivered_at": now()})
     history = read(REPO / "ledger" / "dispatch_history.json")
     if not any(e.get("date") == date and e.get("slug") == publish_feed.slug(board["title"]) for e in history["dispatches"]):
         history["dispatches"].append({
@@ -1515,6 +1517,93 @@ def pinterest_cut(dest: Path) -> str | None:
     write(out.with_name(out.name + ".music.json"), {"video_sha256": digest, "source": "none"})
     print(f"  {out.name}  {out.stat().st_size / 1e6:.1f} MB, no music")
     return digest
+
+
+def facebook_picture(board: dict, master: Path, work: Path) -> tuple[Path, str]:
+    """The master's picture with the music credit taken off the end card, and which card it carries.
+
+    Only the credits frames are rendered again, from the same board with the library credit lines
+    removed, and joined to the master's own frames before them. Any failure returns the master's
+    picture untouched (its card then still names the MacLeod track, while its audio carries none)."""
+    credit = music_credit(board)
+    lines = [l for l in credit.splitlines() if l.strip()]
+    credits = str(board.get("credits") or "")
+    if not lines or not any(l in credits.splitlines() for l in lines):
+        return master, "master (no library credit on it)"
+    kept = "\n".join(l for l in credits.splitlines() if l not in lines).strip() or "TEXAS AI DOCKET"
+    try:
+        start, frames = int(round(float(board["runtime_s"]) * 30)), frames_of(board)
+        props = work / "storyboard.json"
+        write(props, dict(board, credits=kept))
+        quality = cfg()["render"]["final"]
+        card = work / "credits.mp4"
+        proc = subprocess.run(["npx", "--no-install", "remotion", "render", "src/index.ts", "Daily", str(card),
+                               f"--props={props}", f"--frames={start}-{frames - 1}", "--codec=h264",
+                               f"--crf={quality['crf']}", "--pixel-format=yuv420p", "--muted",
+                               f"--image-format={quality['image_format']}", f"--scale={quality['scale']}",
+                               f"--concurrency={os.environ.get('DISPATCH_RENDER_CONCURRENCY', quality['concurrency'])}",
+                               "--log=error"], cwd=ENGINE, capture_output=True, text=True)
+        if proc.returncode != 0 or not card.is_file():
+            raise Problem("the credits render failed: " + (proc.stdout + proc.stderr).strip()[-400:])
+        v = next(x for x in ffprobe(master)["streams"] if x.get("codec_type") == "video")
+        w, h = v["width"], v["height"]
+        picture = work / "picture.mp4"
+        run(["ffmpeg", "-v", "error", "-y", "-i", master, "-i", card, "-filter_complex",
+             f"[0:v]trim=end_frame={start},setpts=PTS-STARTPTS,setsar=1[a];"
+             f"[1:v]scale={w}:{h},fps=30,setsar=1,setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0[v]",
+             "-map", "[v]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+             "-r", "30", "-movflags", "+faststart", picture], quiet=True)
+        seconds = lambda f: float(ffprobe(f)["format"]["duration"])
+        if abs(seconds(picture) - seconds(master)) > 0.15:
+            raise Problem(f"the credit-free picture runs {seconds(picture):.2f}s against {seconds(master):.2f}s")
+        return picture, "credit-free"
+    except (Problem, OSError, ValueError, KeyError, StopIteration) as exc:
+        print(f"lean: the Facebook end card kept the master's credit card ({str(exc)[:200]})")
+        return master, "master (credit card kept)"
+
+
+def facebook_cut(dest: Path, board: dict, date: str) -> dict | None:
+    """runs/<date>/dispatch-facebook.mp4, the only film Facebook gets (feed and Stories).
+
+    Owner, December 6th, 2026: Facebook Reels drew copyright money claims on the MacLeod beds,
+    which the owner had to dispute by hand. Rights Manager matches audio and does not read credits.
+    So Facebook gets the master's picture with the music credit off its end card, over the voice and
+    sound effects with no library music (mix_pinterest.wav), with an original bed made for this
+    film by scripts/facebook_music.py, and a sidecar the Upload-Post helper checks. Every other
+    platform keeps the master with its MacLeod bed and credit. A failure here never stops the film:
+    Facebook is then reported BLOCKED."""
+    out = dest / "dispatch-facebook.mp4"
+    master = dest / "dispatch.mp4"
+    work = OUT / "facebook"
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    try:
+        picture, card = facebook_picture(board, master, work)
+        base = work / "base.mp4"
+        audio = OUT / "mix_pinterest.wav"
+        if audio.is_file():
+            run(["ffmpeg", "-v", "error", "-y", "-i", picture, "-i", audio, "-map", "0:v:0", "-map", "1:a:0",
+                 "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-shortest",
+                 "-movflags", "+faststart", base], quiet=True)
+        else:
+            print("lean: no mix without music, so the Facebook copy's bed goes over silence.")
+            run(["ffmpeg", "-v", "error", "-y", "-i", picture, "-map", "0:v:0", "-c:v", "copy", "-an",
+                 "-movflags", "+faststart", base], quiet=True)
+        sys.path.insert(0, str(REPO / "scripts"))
+        import facebook_music
+        text = " ".join(str(board.get(k) or "") for k in ("title", "topic", "beat"))
+        made = facebook_music.make_copy(base, out, text, f"film:{date}:{sha(master)}")
+    except (Problem, OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+        out.unlink(missing_ok=True)
+        out.with_name(out.name + ".music.json").unlink(missing_ok=True)
+        print(f"lean: the Facebook copy failed, so Facebook gets no film today.\n{str(exc)[:300]}")
+        return None
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    music = made["music"]
+    print(f"  {out.name}  {out.stat().st_size / 1e6:.1f} MB, {music['source']} bed ({music['lane']}), {card} end card"
+          + (f", {music['reason']}" if music.get("reason") else ""))
+    return {"sha256": made["sha256"], "source": music["source"], "lane": music["lane"], "end_card": card}
 
 
 def git_read(repo: Path, *args: str) -> bytes:

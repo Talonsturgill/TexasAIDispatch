@@ -268,3 +268,23 @@ Honest scores, honest emails. If it is not in the claims file, it does not exist
 shared byte for byte with the Docket repo. It fixes the deck Reel and roundup tracks by date and
 tells the film which tracks are free (`music.py --list --date`). Change both copies together, and
 add any one-off post's track to `OTHER_USES` in both.
+
+## Facebook gets an original bed, never a library track (AUTHORITATIVE, owner, December 6th, 2026)
+
+*"On those Facebook posts that you posted, I got blasted with people claiming monetary claims on the
+music."* Facebook's Rights Manager matches the audio of widely used library tracks, credit or not,
+so other parties' claims land on our MacLeod Reels and the owner disputes each by hand. Attribution
+licensed music does not fix that. So every Texas video Facebook gets (feed, Reel or Story) is a
+Facebook copy whose bed `scripts/facebook_music.py` generated for that one post with Google's Lyria
+(the `GEMINI_API_KEY` the voice uses, about $0.08 a song), or no music when the bed cannot be made.
+A bed nobody else has can match nobody's claim, and no two posts share one. Six lanes, as the owner
+set the taste ("not super hood", music a room can move to, five to seven types): pop dance (default,
+most posts), melodic hip hop, warm house, cinematic electronic (serious stories), disco pop (light
+stories), trapsoul (smooth R&B in the Bryson Tiller sense, never hard trap, a rare test judged by
+views). Prompts never name an artist and never ask for a real song. LinkedIn, if it ever takes these
+beds, gets only pop dance, warm house or cinematic electronic. The Facebook copy's caption credits
+no library track. Both repositories' Upload-Post helpers refuse a Texas Facebook video without a
+matching `.music.json` (`source` `lyria` or `none`) and a Facebook caption naming Kevin MacLeod.
+These beds are not the CC registry's tracks and never enter `music_rotation.py`. Every other
+platform keeps the MacLeod track and its credit (December 3rd rule), and Pinterest stays silent.
+TexasAIDispatch carries `facebook_music.py` byte for byte.

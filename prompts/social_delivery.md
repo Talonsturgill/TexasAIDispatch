@@ -83,8 +83,16 @@ edition means reconcile its social status, not render or publish another copy.
 
 Use REST `POST /api/upload`. This show releases ONE cut, the vertical master
 `runs/<date>/dispatch.mp4`, and every destination receives it: LinkedIn, Instagram Reels, TikTok
-and YouTube. Facebook receives the complete released video
-with `facebook_media_type=VIDEO` and `video_state=PUBLISHED`, never the truncating REELS placement.
+and YouTube. Facebook receives the complete released film as its Facebook copy
+`runs/<date>/dispatch-facebook.mp4`, with `facebook_media_type=VIDEO` and `video_state=PUBLISHED`,
+never the truncating REELS placement. Owner, December 6th, 2026: Facebook Reels drew copyright money
+claims on the MacLeod beds, because Rights Manager matches audio and does not read credits. `lean.py
+deliver` makes the Facebook copy: the master's picture with the music credit off its end card, the
+same voice and sound effects, and an original bed `scripts/facebook_music.py` generated for this
+film (or no music, with the reason in its `.music.json`). Never post `dispatch.mp4` or
+`dispatch-720.mp4` to Facebook, never write the sidecar by hand, and never credit a library track in
+the Facebook caption: the helper refuses all three. If `lean.json` has no `facebook`, report Facebook
+BLOCKED with the reason `deliver` printed. Report the copy's `source`, `lane` and `end_card`.
 Keep YouTube title and description separate and respect current platform limits. No square cut
 exists for this show and none is required. Never crop or re-encode the released film for a feed.
 
@@ -418,7 +426,9 @@ cap is BLOCKED, never a retry loop.
 
 Publish Instagram and Facebook Stories as separate placements when supported for the connected
 account. For video, derive ordered contiguous 9:16 segments of at most 60 seconds from the released
-master, covering the entire film once, preserving audio and captions with no stretched crop.
+master for Instagram, and for Facebook from the Facebook copy only, with
+`python3 scripts/facebook_music.py segment --from runs/<date>/dispatch-facebook.mp4 --out-dir
+runs/<date>/facebook-stories`, which writes each segment's own sidecar, covering the entire film once, preserving audio and captions with no stretched crop.
 Probe each encoded segment's actual duration, keep it below the platform's current limit and
 inspect its boundary frames. If the current API limit is lower, use that lower limit. Submit
 segments in order and verify each before continuing. Facebook's full-length feed post must use
