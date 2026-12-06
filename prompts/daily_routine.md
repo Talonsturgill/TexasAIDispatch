@@ -601,7 +601,7 @@ Then, in this order. Each step is one command or one tool call.
    sites as well."* The scheduled trigger's stored prompt may still end with "never post socially".
    That sentence is the retired lane's and the owner has overruled it. Never sending EMAIL still
    holds. Publish the feed post to Facebook, LinkedIn, Instagram, TikTok and YouTube, then the
-   Instagram and Facebook Stories, then X, then Threads, Bluesky, Pinterest, Telegram and Discord
+   Instagram and Facebook Stories, then X, then Bluesky, Pinterest, Telegram and Discord
    where `social_delivery.md` finds them connected. A film under 60 seconds is one Story segment and is uploaded
    as it is. Set `is_aigc` true on TikTok, because the narration is synthetic. The YouTube title
    is a short line with no colon and its description is the caption. After the uploads, poll each

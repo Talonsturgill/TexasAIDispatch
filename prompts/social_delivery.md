@@ -280,6 +280,8 @@ Manifest examples (shape only): `"platform": "x", "placement": "feed", "segment_
 
 ### Threads, Bluesky, Pinterest, Telegram and Discord — OWNER UPDATE, DECEMBER 1ST, 2026
 
+**Threads dropped, owner, December 5th, 2026.** Texas does not post to Threads any more. Write no Threads copy and submit no Threads delivery, daily or weekly. The helper reports it `dropped by the owner` and, if a Threads delivery is ever submitted, skips it with state `SKIPPED`, `skip_reason` `dropped by the owner`, exit 4, before any claim or POST. Record Threads as SKIPPED (dropped by the owner) and never treat it as a missing or failed destination. The Threads rules below stay only as a record.
+
 The owner asked that every daily post also go to Threads, Bluesky, Pinterest, Telegram and
 Discord, each written for that platform, fully autonomously with no human review step. Each is one
 more authorized destination, one logical delivery (`platform` `threads`, `bluesky`, `pinterest`,
