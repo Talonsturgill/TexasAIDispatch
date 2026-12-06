@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""The film's Facebook copy (owner, December 6th, 2026): no library track, a credit-free end card,
-an original bed or none, and a sidecar the Upload-Post helper accepts. No network, no Remotion."""
+"""The film's music on Facebook and on Lyria days (owner, December 6th, 2026).
+
+Facebook gets the released master itself with its music and a sidecar the Upload-Post helper
+accepts. On a Lyria day the film plays a fresh beat under the voice with no credit, Pinterest stays
+silent, and a beat that cannot be made leaves the rotation track to play. No network, no Remotion."""
 import contextlib
 import io
 import json
@@ -13,7 +16,7 @@ from unittest.mock import patch
 import facebook_music
 import lean
 
-RUN = subprocess.run   # the real one; the tests stand in for the Remotion call only
+RUN = subprocess.run
 CREDIT = 'MUSIC\n"Amazing Plan" by Kevin MacLeod (incompetech.com)'
 
 
@@ -21,81 +24,94 @@ def ffmpeg(*args):
     RUN(["ffmpeg", "-v", "error", "-y", *map(str, args)], check=True)
 
 
-class FacebookCut(unittest.TestCase):
+def stand_in(prompt, out):
+    p = Path(out).with_suffix(".wav")
+    ffmpeg("-f", "lavfi", "-i", "sine=frequency=110:sample_rate=44100:duration=8", "-ac", "2", p)
+    return p
+
+
+class FilmMusic(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         root = Path(self.tmp.name)
-        self.out, self.dest = root / "out", root / "runs" / "2026-12-07"
+        self.out, self.dest = root / "out", root / "runs" / "2026-12-08"
         self.out.mkdir()
         self.dest.mkdir(parents=True)
-        # a 4 s story (red) then a 2 s credits card (blue), with a voice-like tone
-        ffmpeg("-f", "lavfi", "-i", "color=c=red:s=216x384:r=30:d=4", "-f", "lavfi", "-i",
-               "color=c=blue:s=216x384:r=30:d=2", "-filter_complex", "[0:v][1:v]concat=n=2:v=1[v]",
-               "-map", "[v]", "-c:v", "libx264", "-pix_fmt", "yuv420p", self.dest / "picture.mp4")
-        ffmpeg("-f", "lavfi", "-i", "sine=frequency=330:sample_rate=48000:duration=6,volume=0.3",
-               self.out / "mix_pinterest.wav")
-        ffmpeg("-i", self.dest / "picture.mp4", "-i", self.out / "mix_pinterest.wav", "-map", "0:v", "-map", "1:a",
-               "-c:v", "copy", "-c:a", "aac", self.dest / "dispatch.mp4")
-        self.board = {"title": "Robots deliver dinner in Spring", "runtime_s": 4.0, "credits_s": 2.0,
-                      "scenes": [{"start_s": 0.0, "duration_s": 4.0}],
+        ffmpeg("-f", "lavfi", "-i", "color=c=red:s=216x384:r=30:d=6", "-f", "lavfi", "-i",
+               "sine=frequency=330:sample_rate=48000:duration=6,volume=0.3", "-map", "0:v", "-map", "1:a",
+               "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", self.dest / "dispatch.mp4")
+        self.board = {"title": "Robots deliver dinner in Spring", "date": "2026-12-08", "runtime_s": 4.0,
+                      "credits_s": 2.0, "music": {"track": "amazing_plan"},
                       "credits": "SOURCES\nCity of Spring\n" + CREDIT}
-        for p in (patch.object(lean, "OUT", self.out), patch.object(lean, "music_credit", lambda b: CREDIT),
-                  patch.object(lean, "cfg", lambda: {"render": {"final": {"crf": 18, "image_format": "jpeg",
-                                                                          "scale": 1, "concurrency": 1}}})):
+        for p in (patch.object(lean, "OUT", self.out), patch.object(lean, "music_credit", lambda b: CREDIT)):
             p.start()
             self.addCleanup(p.stop)
-        self.seen = {}
 
-    def fake_render(self, cmd, **kw):
-        if cmd[0] != "npx":
-            return RUN(cmd, **kw)
-        self.seen["props"] = json.loads(Path(next(c for c in cmd if c.startswith("--props=")).split("=", 1)[1]).read_text())
-        self.seen["frames"] = next(c for c in cmd if c.startswith("--frames="))
-        ffmpeg("-f", "lavfi", "-i", "color=c=green:s=216x384:r=30:d=2", "-c:v", "libx264", "-pix_fmt", "yuv420p", cmd[6])
-        return subprocess.CompletedProcess(cmd, 0, "", "")
+    def cut(self, board):
+        with contextlib.redirect_stdout(io.StringIO()):
+            return lean.facebook_cut(self.dest, board, board["date"])
 
-    def colour_at(self, path, t):
-        raw = RUN(["ffmpeg", "-v", "error", "-ss", str(t), "-i", str(path), "-frames:v", "1", "-vf",
-                              "scale=1:1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
-        return tuple(raw[:3])
-
-    def test_the_copy_drops_the_credit_and_carries_a_cleared_bed(self):
-        def stand_in(prompt, out):
-            p = Path(out).with_suffix(".wav")
-            ffmpeg("-f", "lavfi", "-i", "sine=frequency=110:sample_rate=44100:duration=8", "-ac", "2", p)
-            return p
-        real = facebook_music.make_copy
-        with patch.object(lean.subprocess, "run", self.fake_render), \
-                patch.object(facebook_music, "make_copy", lambda *a, **k: real(*a, generator=stand_in, **k)), \
-                contextlib.redirect_stdout(io.StringIO()):
-            got = lean.facebook_cut(self.dest, self.board, "2026-12-07")
+    def test_facebook_gets_the_master_with_its_library_track(self):
+        got = self.cut(self.board)
         out = self.dest / "dispatch-facebook.mp4"
-        self.assertEqual(got["source"], "lyria")
-        self.assertEqual(got["end_card"], "credit-free")
-        self.assertEqual(self.seen["frames"], "--frames=120-179")
-        self.assertNotIn("MacLeod", self.seen["props"]["credits"])
-        self.assertIn("City of Spring", self.seen["props"]["credits"])
+        self.assertEqual(got["source"], "library")
+        self.assertEqual(got["track"], "amazing_plan")
+        self.assertEqual(lean.sha(out), lean.sha(self.dest / "dispatch.mp4"))
         self.assertEqual(facebook_music.cleared(out), [])
-        r, g, b = self.colour_at(out, 1.0)
-        self.assertGreater(r, g)            # the story frames are the master's own
-        r, g, b = self.colour_at(out, 5.0)
-        self.assertGreater(g, r)            # the end card is the credit-free render
-        self.assertAlmostEqual(facebook_music.seconds_of(out), 6.0, delta=0.15)
 
-    def test_a_failed_render_keeps_the_master_picture_and_no_key_means_no_music(self):
-        def broken(cmd, **kw):
-            if cmd[0] == "npx":
-                return subprocess.CompletedProcess(cmd, 1, "", "no engine")
-            return RUN(cmd, **kw)
-        with patch.object(lean.subprocess, "run", broken), patch.dict("os.environ", {"GEMINI_API_KEY": ""}), \
+    def test_a_film_whose_bed_fell_out_says_none(self):
+        board = dict(self.board, credits="SOURCES\nCity of Spring")
+        self.assertEqual(self.cut(board)["source"], "none")
+        self.assertEqual(facebook_music.cleared(self.dest / "dispatch-facebook.mp4"), [])
+
+    def test_a_lyria_day_mixes_a_fresh_beat_and_facebook_says_lyria(self):
+        self.assertTrue(lean.lyria_turn("2026-12-08"))
+        self.assertFalse(lean.lyria_turn("2026-12-07"))   # the deck Reel's Lyria day, never the film's
+        audio = self.out / "audio"
+        audio.mkdir()
+        voice = audio / "mix.wav"
+
+        def fake_run(cmd, quiet=False):   # mix.py with no bed: voice and sound effects
+            ffmpeg("-f", "lavfi", "-i", "sine=frequency=330:sample_rate=48000:duration=6,volume=0.3,apulsator=hz=1.5",
+                   "-ac", "2", voice)
+        real = facebook_music.make_beat
+        with patch.object(lean, "run", fake_run), \
+                patch.object(facebook_music, "make_beat", lambda *a, **k: real(*a, generator=stand_in, **k)), \
                 contextlib.redirect_stdout(io.StringIO()):
-            got = lean.facebook_cut(self.dest, self.board, "2026-12-07")
-        out = self.dest / "dispatch-facebook.mp4"
-        self.assertEqual(got["source"], "none")
-        self.assertTrue(got["end_card"].startswith("master"))
-        self.assertEqual(facebook_music.cleared(out), [])
-        self.assertTrue(facebook_music.has_audio(out))   # the voice stays
+            self.assertTrue(lean.lyria_mix(self.board, ["mix.py"], audio, 6.0))
+            first = json.loads((self.out / "music_lyria.json").read_text())
+            self.assertTrue(lean.lyria_mix(self.board, ["mix.py"], audio, 6.0))
+        again = json.loads((self.out / "music_lyria.json").read_text())
+        self.assertEqual(first["beat_sha256"], again["beat_sha256"])   # a re-cut keeps its own beat
+        self.assertIn(first["lane"], facebook_music.PLATFORM_LANES["linkedin"])
+        self.assertEqual(first["mix"]["gap_db"], lean.LYRIA_FILM_GAP_DB)
+        self.assertFalse((self.out / "music_bed.wav").exists())        # so cmd_cut takes the credit off
+        self.assertNotEqual(lean.sha(self.out / "mix.wav"), lean.sha(self.out / "mix_pinterest.wav"))
+        board = dict(self.board, credits="SOURCES\nCity of Spring")
+        got = self.cut(board)
+        self.assertEqual((got["source"], got["lane"]), ("lyria", first["lane"]))
+        self.assertEqual(facebook_music.cleared(self.dest / "dispatch-facebook.mp4"), [])
+
+    def test_no_beat_means_the_rotation_track_plays(self):
+        audio = self.out / "audio"
+        audio.mkdir()
+        (self.out / "music_lyria.json").write_text("{}")
+
+        def fake_run(cmd, quiet=False):
+            ffmpeg("-f", "lavfi", "-i", "sine=frequency=330:sample_rate=48000:duration=6", audio / "mix.wav")
+        with patch.object(lean, "run", fake_run), patch.dict("os.environ", {"GEMINI_API_KEY": ""}), \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertFalse(lean.lyria_mix(self.board, ["mix.py"], audio, 6.0))
+        self.assertFalse((self.out / "music_lyria.json").exists())
+
+    def test_a_lyria_film_never_counts_as_its_rotation_track(self):
+        runs = Path(self.tmp.name)
+        (runs / "runs" / "2026-12-05").mkdir(parents=True)
+        (runs / "runs" / "2026-12-05" / "storyboard.json").write_text(json.dumps({"music": {"track": "carefree"}}))
+        (self.dest / "storyboard.json").write_text(json.dumps({"music": {"track": "sincerely", "played": "lyria"}}))
+        with patch.object(lean, "REPO", runs):
+            self.assertEqual(lean.released_film_tracks("2026-12-09"), {"2026-12-05": "carefree"})
 
 
 if __name__ == "__main__":

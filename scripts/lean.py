@@ -457,12 +457,24 @@ def released_film_tracks(before: str) -> dict[str, str]:
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) or date >= before:
             continue
         try:
-            track = (read(board).get("music") or {}).get("track")
+            music_spec = read(board).get("music") or {}
         except Exception:
             continue
-        if track:
-            out[date] = str(track)
+        if music_spec.get("track") and music_spec.get("played") != "lyria":
+            out[date] = str(music_spec["track"])
     return out
+
+
+def lyria_turn(date) -> bool:
+    """Owner, December 6th, 2026, on the first Lyria beat: "it's approved. I don't want to use it for
+    every single post". scripts/music_rotation.py gives the film about one day in three (never two
+    films in a row, never the deck Reel's day); on that day the film plays a fresh beat made for it
+    alone, with no credit, and its rotation track waits as the fallback."""
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(date or "")):
+        return False
+    sys.path.insert(0, str(REPO / "scripts"))
+    import music_rotation
+    return music_rotation.lyria_turn("film", str(date))
 
 
 def film_track_choices(date: str) -> tuple[list[str], dict[str, str], dict[str, dict]]:
@@ -966,7 +978,8 @@ def timed_board(board: dict, words: list[dict], cues: list[dict]) -> tuple[dict,
                     for w in words if float(w["start"]) < story_end]
     # the studio motion lands chips, hook words and the light pulse on the bed's beats
     # (src/look/studio.tsx). A track with no clear beat leaves this empty and the film uses 120 BPM.
-    out["beats"] = film_beats(board, story_end)
+    # A Lyria day has no beat table (its beat is made after timing), so the film uses 120 BPM.
+    out["beats"] = [] if lyria_turn(board.get("date")) else film_beats(board, story_end)
     out["timed_at"] = now()
     return out, sfx
 
@@ -1074,6 +1087,9 @@ def mix(board: dict) -> None:
     cmd = [PY, "scripts/mix.py", "--vo", OUT / "vo.wav", "--sfx", OUT / "sfx_events.json", "--vo-at",
            str(lead_s()), "--out", audio / "mix.wav", "--cut", f"{cut:.4f}"]
     track = (board.get("music") or {}).get("track")
+    if track and lyria_turn(board.get("date")) and lyria_mix(board, cmd, audio, cut):
+        return
+    (OUT / "music_lyria.json").unlink(missing_ok=True)
     if track:
         try:
             run([PY, "scripts/prepare_music.py", "--track", track, "--out", OUT / "music_bed.wav",
@@ -1103,6 +1119,47 @@ def mix(board: dict) -> None:
         if (audio / name).is_file():
             shutil.copyfile(audio / name, OUT / name)
     pinterest_mix(cmd, audio)
+
+
+LYRIA_FILM_GAP_DB = 19.0   # where the film's MacLeod beds sit under the voice (sources.json, 19 to 22)
+
+
+def lyria_mix(board: dict, cmd: list, audio: Path, cut: float) -> bool:
+    """The film's mix on a Lyria day: the voice and sound effects with no library bed, then one
+    fresh Lyria beat laid under them. Returns False, having changed nothing that matters, when no
+    beat can be made, and the rotation track plays with its credit as on any other day.
+
+    The beat is made once per edition and kept as out/dispatch/lyria_beat.* with its record in
+    music_lyria.json, so a re-cut of the same film keeps the same beat and no other film reuses it."""
+    date = str(board.get("date") or "")
+    record_path = OUT / "music_lyria.json"
+    try:
+        run(cmd)
+        for name in ("mix.wav", "mix.json", "mix_vo.wav"):
+            if (audio / name).is_file():
+                shutil.copyfile(audio / name, OUT / name)
+        shutil.copyfile(audio / "mix.wav", OUT / "mix_pinterest.wav")   # Pinterest stays silent
+        sys.path.insert(0, str(REPO / "scripts"))
+        import facebook_music
+        record = read(record_path) if record_path.is_file() else {}
+        beat = Path(str(record.get("file") or ""))
+        if not (record.get("date") == date and beat.is_file() and sha(beat) == record.get("beat_sha256")):
+            text = " ".join(str(board.get(k) or "") for k in ("title", "topic", "beat"))
+            record = facebook_music.make_beat(text, f"film:{date}", cut, OUT / "lyria_beat.mp3",
+                                              under_voice=True, platform="linkedin")
+            record["date"] = date
+            beat = Path(record["file"])
+        record["mix"] = facebook_music.lay_under(OUT / "mix_pinterest.wav", beat, cut, audio / "mix_lyria.wav",
+                                                 gap_db=LYRIA_FILM_GAP_DB)
+        shutil.copyfile(audio / "mix_lyria.wav", OUT / "mix.wav")
+        write(record_path, record)
+        (OUT / "music_bed.wav").unlink(missing_ok=True)   # no library bed, so its credit comes off
+        print(f"lean: a Lyria day. A fresh {record['lane']} beat plays under the voice, with no credit.")
+        return True
+    except (Problem, RuntimeError, OSError, ValueError, subprocess.SubprocessError) as exc:
+        record_path.unlink(missing_ok=True)
+        print(f"lean: no Lyria beat could be made, so the rotation track plays.\n{str(exc)[:300]}")
+        return False
 
 
 def pinterest_mix(cmd: list, audio: Path) -> None:
@@ -1452,6 +1509,10 @@ def cmd_deliver(a) -> int:
     dest.mkdir(parents=True, exist_ok=True)
     board = read(OUT / "storyboard.json")
     board["run_id"] = date
+    lyria = read(OUT / "music_lyria.json") if (OUT / "music_lyria.json").is_file() else None
+    if lyria and isinstance(board.get("music"), dict):
+        # the rotation track waited unplayed, so the rotation never counts it as this film's
+        board["music"] = {**board["music"], "played": "lyria", "lyria_lane": lyria.get("lane")}
     write(dest / "storyboard.json", board)
     shutil.copyfile(film, dest / "dispatch.mp4")
     shutil.copyfile(OUT / "poster.png", dest / "poster.png")
@@ -1474,7 +1535,12 @@ def cmd_deliver(a) -> int:
         "lufs": facts.get("lufs"), "peak_dbfs": facts.get("peak_dbfs"),
         "panel": {"median": card["median"], "rounds": len(card["rounds"]), "release": card["release"],
                   "shortfall": card["shortfall"]},
-        "pinterest_sha256": pinterest, "facebook": facebook, "notes": soft, "delivered_at": now()})
+        "pinterest_sha256": pinterest, "facebook": facebook,
+        "music": ({"source": "lyria", "lane": lyria.get("lane"), "model": lyria.get("model"),
+                   "beat_sha256": lyria.get("beat_sha256"), "credit": ""} if lyria else
+                  {"source": "library", "track": (board.get("music") or {}).get("track"),
+                   "credit": music_credit(board) if (OUT / "music_bed.wav").is_file() else ""}),
+        "notes": soft, "delivered_at": now()})
     history = read(REPO / "ledger" / "dispatch_history.json")
     if not any(e.get("date") == date and e.get("slug") == publish_feed.slug(board["title"]) for e in history["dispatches"]):
         history["dispatches"].append({
@@ -1519,91 +1585,38 @@ def pinterest_cut(dest: Path) -> str | None:
     return digest
 
 
-def facebook_picture(board: dict, master: Path, work: Path) -> tuple[Path, str]:
-    """The master's picture with the music credit taken off the end card, and which card it carries.
-
-    Only the credits frames are rendered again, from the same board with the library credit lines
-    removed, and joined to the master's own frames before them. Any failure returns the master's
-    picture untouched (its card then still names the MacLeod track, while its audio carries none)."""
-    credit = music_credit(board)
-    lines = [l for l in credit.splitlines() if l.strip()]
-    credits = str(board.get("credits") or "")
-    if not lines or not any(l in credits.splitlines() for l in lines):
-        return master, "master (no library credit on it)"
-    kept = "\n".join(l for l in credits.splitlines() if l not in lines).strip() or "TEXAS AI DOCKET"
-    try:
-        start, frames = int(round(float(board["runtime_s"]) * 30)), frames_of(board)
-        props = work / "storyboard.json"
-        write(props, dict(board, credits=kept))
-        quality = cfg()["render"]["final"]
-        card = work / "credits.mp4"
-        proc = subprocess.run(["npx", "--no-install", "remotion", "render", "src/index.ts", "Daily", str(card),
-                               f"--props={props}", f"--frames={start}-{frames - 1}", "--codec=h264",
-                               f"--crf={quality['crf']}", "--pixel-format=yuv420p", "--muted",
-                               f"--image-format={quality['image_format']}", f"--scale={quality['scale']}",
-                               f"--concurrency={os.environ.get('DISPATCH_RENDER_CONCURRENCY', quality['concurrency'])}",
-                               "--log=error"], cwd=ENGINE, capture_output=True, text=True)
-        if proc.returncode != 0 or not card.is_file():
-            raise Problem("the credits render failed: " + (proc.stdout + proc.stderr).strip()[-400:])
-        v = next(x for x in ffprobe(master)["streams"] if x.get("codec_type") == "video")
-        w, h = v["width"], v["height"]
-        picture = work / "picture.mp4"
-        run(["ffmpeg", "-v", "error", "-y", "-i", master, "-i", card, "-filter_complex",
-             f"[0:v]trim=end_frame={start},setpts=PTS-STARTPTS,setsar=1[a];"
-             f"[1:v]scale={w}:{h},fps=30,setsar=1,setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0[v]",
-             "-map", "[v]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
-             "-r", "30", "-movflags", "+faststart", picture], quiet=True)
-        seconds = lambda f: float(ffprobe(f)["format"]["duration"])
-        if abs(seconds(picture) - seconds(master)) > 0.15:
-            raise Problem(f"the credit-free picture runs {seconds(picture):.2f}s against {seconds(master):.2f}s")
-        return picture, "credit-free"
-    except (Problem, OSError, ValueError, KeyError, StopIteration) as exc:
-        print(f"lean: the Facebook end card kept the master's credit card ({str(exc)[:200]})")
-        return master, "master (credit card kept)"
-
-
 def facebook_cut(dest: Path, board: dict, date: str) -> dict | None:
     """runs/<date>/dispatch-facebook.mp4, the only film Facebook gets (feed and Stories).
 
-    Owner, December 6th, 2026: Facebook Reels drew copyright money claims on the MacLeod beds,
-    which the owner had to dispute by hand. Rights Manager matches audio and does not read credits.
-    So Facebook gets the master's picture with the music credit off its end card, over the voice and
-    sound effects with no library music (mix_pinterest.wav), with an original bed made for this
-    film by scripts/facebook_music.py, and a sidecar the Upload-Post helper checks. Every other
-    platform keeps the master with its MacLeod bed and credit. A failure here never stops the film:
-    Facebook is then reported BLOCKED."""
+    Owner, December 6th, 2026: Facebook gets music again. The morning's copyright claims were
+    occasional and voice only was an overreaction, so the Facebook copy is the released master itself,
+    byte for byte, with its music and end card, plus a sidecar naming what it plays (`library` with
+    the track, `lyria` with the lane, or `none`) that the Upload-Post helper checks. A failure here
+    never stops the film: Facebook is then reported BLOCKED."""
     out = dest / "dispatch-facebook.mp4"
     master = dest / "dispatch.mp4"
-    work = OUT / "facebook"
-    shutil.rmtree(work, ignore_errors=True)
-    work.mkdir(parents=True)
+    lyria = read(OUT / "music_lyria.json") if (OUT / "music_lyria.json").is_file() else None
+    track = (board.get("music") or {}).get("track")
+    if lyria:
+        music_spec = {"source": "lyria", "lane": lyria.get("lane"), "model": lyria.get("model")}
+    elif track and (credit := music_credit(board)) and credit.splitlines()[-1] in str(board.get("credits") or ""):
+        music_spec = {"source": "library", "track": track}
+    else:
+        music_spec = {"source": "none", "reason": "the film carries no music bed"}
     try:
-        picture, card = facebook_picture(board, master, work)
-        base = work / "base.mp4"
-        audio = OUT / "mix_pinterest.wav"
-        if audio.is_file():
-            run(["ffmpeg", "-v", "error", "-y", "-i", picture, "-i", audio, "-map", "0:v:0", "-map", "1:a:0",
-                 "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-shortest",
-                 "-movflags", "+faststart", base], quiet=True)
-        else:
-            print("lean: no mix without music, so the Facebook copy's bed goes over silence.")
-            run(["ffmpeg", "-v", "error", "-y", "-i", picture, "-map", "0:v:0", "-c:v", "copy", "-an",
-                 "-movflags", "+faststart", base], quiet=True)
         sys.path.insert(0, str(REPO / "scripts"))
         import facebook_music
-        text = " ".join(str(board.get(k) or "") for k in ("title", "topic", "beat"))
-        made = facebook_music.make_copy(base, out, text, f"film:{date}:{sha(master)}")
+        made = facebook_music.facebook_copy(master, out, music_spec)
     except (Problem, OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         out.unlink(missing_ok=True)
         out.with_name(out.name + ".music.json").unlink(missing_ok=True)
         print(f"lean: the Facebook copy failed, so Facebook gets no film today.\n{str(exc)[:300]}")
         return None
-    finally:
-        shutil.rmtree(work, ignore_errors=True)
     music = made["music"]
-    print(f"  {out.name}  {out.stat().st_size / 1e6:.1f} MB, {music['source']} bed ({music['lane']}), {card} end card"
-          + (f", {music['reason']}" if music.get("reason") else ""))
-    return {"sha256": made["sha256"], "source": music["source"], "lane": music["lane"], "end_card": card}
+    print(f"  {out.name}  {out.stat().st_size / 1e6:.1f} MB, the master with its music ({music['source']}"
+          + (f", {music.get('track') or music.get('lane')}" if music.get("track") or music.get("lane") else "") + ")")
+    return {"sha256": made["sha256"], "source": music["source"], "track": music.get("track"),
+            "lane": music.get("lane")}
 
 
 def git_read(repo: Path, *args: str) -> bytes:
