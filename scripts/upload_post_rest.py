@@ -19,6 +19,7 @@ import sys
 from datetime import datetime, timezone
 from upload_post_state import GitState
 import post_windows
+import caption_gate
 from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
 
 BASE = 'https://api.upload-post.com/api'
@@ -843,6 +844,15 @@ def build(manifest):
         require(bool(options.get('youtube_description')), 'YouTube needs separate description')
     elif 'privacyStatus' in options:
         raise ValueError('YouTube privacy on another platform')
+    if user == 'default':
+        # One caption gate holds every Texas post to the owner's caption rules (December 6th, 2026).
+        # It repairs what it can without changing what the post says and refuses the rest.
+        gated = {'title': title, **options}
+        comment_ok = placement == 'feed' and not x_extra and str(options.get('disable_comment', '')).lower() not in {'true', '1'}
+        for line in caption_gate.gate_fields(platform, kind, placement, gated, user=user,
+                                             allowed_comment=comment_ok, x_text=manifest.get('x_text', '')):
+            print('caption gate fixed ' + platform + ' ' + line, file=sys.stderr)
+        title, options = gated.pop('title'), gated
     fields = {'user': user, 'platform[]': platform, 'title': title, **options}
     if kind != 'document':
         fields['async_upload'] = True
@@ -918,7 +928,9 @@ def read(route, query, send=transport):
         require(bool(query.get('profile')), 'TikTok profile required')
     if route == 'comments':
         require(query.get('user') == REPLY_USER, 'comments are read for the Texas profile only')
-        require(query.get('platform') in REPLY_PLATFORMS, 'comments are read on ' + ', '.join(sorted(REPLY_PLATFORMS)) + ' only')
+        # LinkedIn is read too, only so the caption read-back never posts the same sources comment twice.
+        require(query.get('platform') in REPLY_PLATFORMS | {'linkedin'},
+                'comments are read on ' + ', '.join(sorted(REPLY_PLATFORMS | {'linkedin'})) + ' only')
         require(bool(query.get('post_id')) != bool(query.get('post_url')), 'supply one post_id or post_url')
     if route == 'media':
         require(bool(query.get('user')) and bool(query.get('platform')), 'media user and platform required')
