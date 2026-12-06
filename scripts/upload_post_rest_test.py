@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from datetime import date
 from unittest.mock import patch
 import upload_post_rest as rest
 
@@ -46,12 +47,55 @@ class MemoryState:
         self.results[claim['key']] = receipt
 
 
+# A Monday, so the Tuesday and Thursday BILLS ask never changes another test's caption.
+_BILLS_DAY = patch.object(rest, 'central_today', return_value=date(2026, 12, 7))
+
+
+def setUpModule():
+    _BILLS_DAY.start()
+
+
+def tearDownModule():
+    _BILLS_DAY.stop()
+
+
 class RestTests(unittest.TestCase):
     def setUp(self):
         self.remote = MemoryState()
         mock = patch.object(rest, 'GitState', return_value=self.remote)
         mock.start()
         self.addCleanup(mock.stop)
+
+    def test_bills_ask_on_film_instagram_tuesday_and_thursday_only(self):
+        m = manifest('instagram', 'video')
+        self.assertNotIn('BILLS', rest.build(m)[1]['title'])
+        for day in (date(2026, 12, 8), date(2026, 12, 10)):
+            with patch.object(rest, 'central_today', return_value=day):
+                fields = rest.build(manifest('instagram', 'video'))[1]
+                self.assertIn('\n\nComment BILLS', fields['title'])
+                self.assertIn('January 12', fields['title'])
+                self.assertEqual(fields['title'].count('BILLS'), 1)
+        with patch.object(rest, 'central_today', return_value=date(2027, 1, 14)):
+            self.assertTrue(rest.build(manifest('instagram', 'video'))[1]['title']
+                            .endswith('daily Texas AI email, bills included.'))
+
+    def test_bills_ask_follows_the_caption_into_description(self):
+        with patch.object(rest, 'central_today', return_value=date(2026, 12, 8)):
+            m = manifest('instagram', 'video')
+            m['options'] = dict(m.get('options') or {}, description='Body of the caption.')
+            fields = rest.build(m)[1]
+            self.assertNotIn('BILLS', fields['title'])
+            self.assertIn('\n\nComment BILLS', fields['description'])
+
+    def test_bills_ask_never_on_other_platforms_stories_or_alaska(self):
+        with patch.object(rest, 'central_today', return_value=date(2026, 12, 8)):
+            for m in (manifest('facebook', 'video'), manifest('tiktok', 'video'),
+                      manifest('instagram', 'video', placement='story')):
+                fields = rest.build(m)[1]
+                self.assertNotIn('BILLS', fields.get('title', '') + fields.get('description', ''))
+            self.assertEqual(rest.with_bills_ask('Talonsturgill/alaska-ai-weekly', 'instagram',
+                                                 'feed', 'Caption'), 'Caption')
+
 
     # LinkedIn organization tags (owner, November 30th, 2026).
     HM = {'name': 'Houston Methodist', 'urn': 'urn:li:organization:4529'}
@@ -1063,7 +1107,7 @@ class ScheduleTests(unittest.TestCase):
     """Owner, December 2nd, 2026: every Texas post lands in its platform's hot slot, daily."""
 
     def setUp(self):
-        from datetime import datetime, timezone
+        from datetime import datetime, timezone, date
         import post_windows
         self.w, self.dt, self.utc = post_windows, datetime, timezone.utc
 

@@ -644,6 +644,43 @@ def verify_mentions(manifest, send):
     return out, [item['name'] for item in skipped]
 
 
+# Comment BILLS on the films too (December 6th, 2026). The owner approved the Texas Instagram
+# account rule that DMs the newsletter signup to anyone who comments BILLS (December 2nd), and the
+# deck carries the ask on Tuesdays and Thursdays. The films are the Reels that reach people: about
+# 15,000 Instagram views in 30 days, nearly all from non-followers, with 0 profile link taps and 0
+# BILLS DMs because no film ever asked. Same two days, same one line, Instagram feed only.
+BILLS_REPOSITORY = 'Talonsturgill/TexasAIDispatch'
+BILLS_WEEKDAYS = {1, 3}  # Tuesday and Thursday in Central time (Monday is 0)
+BILLS_SESSION_OPENS = (2027, 1, 12)  # the 90th Legislature convenes January 12th, 2027
+INSTAGRAM_CAPTION_LIMIT = 2200
+
+
+def central_today():
+    """Today's date in the brand's time zone (America/Chicago)."""
+    return post_windows.to_local(datetime.now(timezone.utc)).date()
+
+
+def bills_ask(day):
+    """The comment BILLS line for this Central date, or None on the other five days."""
+    if day.weekday() not in BILLS_WEEKDAYS:
+        return None
+    if (day.year, day.month, day.day) < BILLS_SESSION_OPENS:
+        return ("Comment BILLS and we'll DM you a link to our free daily Texas AI email, "
+                "with the bills to watch before the Legislature opens January 12.")
+    return "Comment BILLS and we'll DM you a link to our free daily Texas AI email, bills included."
+
+
+def with_bills_ask(repo, platform, placement, title, day=None):
+    """Append the BILLS ask to the Texas film's Instagram feed caption on its two days."""
+    if repo != BILLS_REPOSITORY or platform != 'instagram' or placement != 'feed':
+        return title
+    ask = bills_ask(day or central_today())
+    if ask is None or re.search(r'\bBILLS\b', title):
+        return title
+    out = title.rstrip() + '\n\n' + ask
+    return out if len(out) <= INSTAGRAM_CAPTION_LIMIT else title
+
+
 def build(manifest):
     """Validate a single bound destination and return path, fields, media, identity."""
     require(isinstance(manifest, dict), 'manifest must be an object')
@@ -710,6 +747,12 @@ def build(manifest):
         options['first_comment'] = plain_mentions(options['first_comment'])
         if user == 'default':
             options['first_comment'] = follow_line_free(options['first_comment'])
+    # Upload-Post shows `description` as the Instagram caption whenever it is sent, and `title` only
+    # when it is not, so the ask goes wherever the caption is.
+    if isinstance(options.get('description'), str) and options['description'].strip():
+        options['description'] = with_bills_ask(repo, platform, placement, options['description'])
+    else:
+        title = with_bills_ask(repo, platform, placement, title)
     if placement == 'story' or str(options.get('disable_comment', '')).lower() in {'true', '1'}:
         options.pop('first_comment', None)
 
