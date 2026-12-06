@@ -35,6 +35,7 @@ ROUTES = {
     'media': ('/uploadposts/media', {'user', 'platform', 'page_urn', 'limit', 'cursor'}),
     'pinterest-boards': ('/uploadposts/pinterest/boards', {'profile'}),
     'schedule': ('/uploadposts/schedule', {'profile_username', 'from', 'to', 'limit', 'offset'}),
+    'comments': ('/uploadposts/comments', {'platform', 'user', 'post_id', 'post_url', 'limit', 'after', 'comment_id'}),
 }
 BRANDS = {
     'Talonsturgill/alaska-ai-weekly': ('alaska_ai', '117084989', 'video'),
@@ -815,12 +816,15 @@ def build(manifest):
     return ENDPOINTS[kind][0], fields, media, identity
 
 
-def transport(path, fields=None, media=(), media_field=None):
+def transport(path, fields=None, media=(), media_field=None, json_body=None):
     """One curl invocation. Never follow redirects, read curlrc, or retry writes."""
+    posting = fields is not None or json_body is not None
     args = ['curl', '--disable', '--silent', '--show-error', '--retry', '0',
             '--connect-timeout', '30', '--max-time', '180', '--proto', '=https',
-            '--request', 'POST' if fields is not None else 'GET',
+            '--request', 'POST' if posting else 'GET',
             '--header', 'Accept: application/json', '--write-out', '\n%{http_code}']
+    if json_body is not None:
+        args += ['--header', 'Content-Type: application/json', '--data-binary', json.dumps(json_body)]
     if fields is not None:
         for key, value in fields.items():
             value = str(value).lower() if isinstance(value, bool) else str(value)
@@ -878,6 +882,10 @@ def read(route, query, send=transport):
         require(query.get('profile_username') == post_windows.PROFILE, 'scheduled posts are read for the Texas profile only')
     if route == 'tiktok-settings':
         require(bool(query.get('profile')), 'TikTok profile required')
+    if route == 'comments':
+        require(query.get('user') == REPLY_USER, 'comments are read for the Texas profile only')
+        require(query.get('platform') in REPLY_PLATFORMS, 'comments are read on ' + ', '.join(sorted(REPLY_PLATFORMS)) + ' only')
+        require(bool(query.get('post_id')) != bool(query.get('post_url')), 'supply one post_id or post_url')
     if route == 'media':
         require(bool(query.get('user')) and bool(query.get('platform')), 'media user and platform required')
         if query['platform'] == 'linkedin':
@@ -891,6 +899,74 @@ def read(route, query, send=transport):
         path += '?' + urlencode(query)
     status, response = send(path)
     return status, redact(response)
+
+
+# Comment replies in the brand voice (owner approval, December 6th, 2026). Texas profile only.
+# Official contract read December 6th, 2026: https://docs.upload-post.com/api/comments/
+# (GET /uploadposts/comments, POST /uploadposts/comments/create with a JSON body). LinkedIn stays
+# professional and gets no voice replies, Threads is dropped for Texas, and Pinterest stays quiet.
+REPLY_USER = 'default'
+REPLY_PLATFORMS = {'instagram', 'facebook', 'youtube', 'tiktok', 'x', 'bluesky'}
+REPLY_LIMITS = {'x': 280, 'bluesky': 300}
+BRAND_HANDLES = {'texasaidocket', 'texas.ai.docket', 'texas ai docket'}
+SELF_MINIMIZING = re.compile(
+    r"\b(one[- ]man|one[- ]person|solo (?:operation|outlet|project)|small team|tiny team|just me|"
+    r"(?:run|written|made) by (?:ai|a bot|bots|agents|chatgpt|claude|gemini)|our (?:agents|bots)|"
+    r"we(?: are|'re) (?:small|tiny|new))\b", re.I)
+
+
+def reply_problems(platform, message):
+    """Every copy rule a public reply must pass before it is sent."""
+    problems = public_copy_problems('reply', message, REPLY_LIMITS.get(platform, 500))
+    if platform == 'x' and isinstance(message, str):
+        problems = [item for item in problems if 'over' not in item]
+        if x_weight(message) > 280:
+            problems.append('reply is over 280 weighted characters')
+    if isinstance(message, str) and SELF_MINIMIZING.search(message):
+        problems.append('reply talks about how the Docket is made or how big it is')
+    if isinstance(message, str) and message.rstrip().endswith('?') and message.count('?') > 1:
+        problems.append('reply stacks questions')
+    return problems
+
+
+def comment_author(comment):
+    user = comment.get('user') if isinstance(comment, dict) else None
+    if isinstance(user, dict):
+        for key in ('username', 'handle', 'name', 'display_name'):
+            if isinstance(user.get(key), str) and user[key]:
+                return user[key]
+    for key in ('username', 'from', 'author'):
+        value = comment.get(key) if isinstance(comment, dict) else None
+        if isinstance(value, str):
+            return value
+        if isinstance(value, dict):
+            for inner in ('username', 'name'):
+                if isinstance(value.get(inner), str):
+                    return value[inner]
+    return ''
+
+
+def is_brand(name):
+    return name.strip().lstrip('@').lower() in BRAND_HANDLES
+
+
+def reply(platform, comment_id, post_id, message, send=transport):
+    """Post one public reply to one comment, after the copy rules and a no-double-reply check."""
+    require(platform in REPLY_PLATFORMS, 'replies go to ' + ', '.join(sorted(REPLY_PLATFORMS)) + ' only')
+    require(bool(comment_id) and bool(post_id), 'comment_id and the post_id it sits under are required')
+    problems = reply_problems(platform, message)
+    require(not problems, '; '.join(problems))
+    if platform != 'x':  # X lists mentions, not replies under one comment
+        code, response = read('comments', {'platform': platform, 'user': REPLY_USER,
+                                           'post_id': post_id, 'comment_id': comment_id}, send)
+        replies = response.get('comments') if isinstance(response, dict) else None
+        require(200 <= code < 300 and isinstance(replies, list),
+                'could not read the replies under this comment, so it was not answered')
+        require(not any(is_brand(comment_author(item)) for item in replies), 'already replied to this comment')
+    body = {'platform': platform, 'user': REPLY_USER, 'message': message, 'comment_id': comment_id}
+    if platform == 'tiktok':
+        body['post_id'] = post_id
+    return send('/uploadposts/comments/create', json_body=body)
 
 
 def sync_directory(path):
@@ -1177,6 +1253,12 @@ def main():
     post.add_argument('--dry-run', action='store_true')
     connected = sub.add_parser('connected', help='Which of Threads, Bluesky, Pinterest, Telegram and Discord are connected')
     connected.add_argument('--repository', required=True, choices=BRANDS)
+    answer = sub.add_parser('reply', help='One public reply to one comment, Texas profile, brand voice rules')
+    answer.add_argument('--platform', required=True, choices=sorted(REPLY_PLATFORMS))
+    answer.add_argument('--comment-id', required=True)
+    answer.add_argument('--post-id', required=True)
+    answer.add_argument('--message', required=True)
+    answer.add_argument('--dry-run', action='store_true')
     state = sub.add_parser('state')
     state.add_argument('--repository', required=True, choices=BRANDS)
     state.add_argument('--edition-id')
@@ -1198,6 +1280,14 @@ def main():
                 report['pinterest_board'] = {'id': board, 'name': name} if board else reason
             print(canonical({'profile': user, 'platforms': report}))
             return 0
+        if args.command == 'reply':
+            problems = reply_problems(args.platform, args.message)
+            if args.dry_run:
+                print(canonical({'state': 'DRY_RUN' if not problems else 'REFUSED', 'problems': problems}))
+                return 0 if not problems else 2
+            status, response = reply(args.platform, args.comment_id, args.post_id, args.message)
+            print(canonical({'http_status': status, 'response': redact(response)}))
+            return 0 if 200 <= status < 300 else 2
         if args.command == 'read':
             pairs = [item.split('=', 1) for item in args.query]
             require(all(len(item) == 2 for item in pairs), 'query must be KEY=VALUE')
