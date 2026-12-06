@@ -58,7 +58,9 @@ The owner authorized direct Upload-Post publishing of the finished edition to th
 accounts, without an editorial approval link. The rules are `prompts/social_delivery.md`. Never
 send email. No credentials or permissions are created by a run. Missing secure REST access is a
 reported social blocker and never stops the film. Only the three daily media-upload endpoints are
-writable. Do not use comment, DM, account management, feedback, edit or deletion endpoints.
+writable. Do not use comment, DM, account management, feedback, edit or deletion endpoints, except
+the caption read-back's edit of an already published Texas post and the one sources comment it adds
+(`scripts/caption_gate.py audit --fix`, owner, December 6th, 2026).
 
 ## Work in progress
 
