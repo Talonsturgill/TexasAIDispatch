@@ -414,8 +414,12 @@ The rules of the board. `L check --board` enforces every one of them.
 - **Tone.** `tone` is one of `wonder`, `explainer`, `win`, `watch`, `people`. It picks the film's
   colour grade and is rotated (Phase 1). It is how the story should leave a viewer, never a
   judgment of the people in it.
-- **Music** is optional. `bash scripts/run_with_env.sh python3 scripts/music.py --list` shows the
-  tracks marked `ready`. Its credit is added to the end card for you.
+- **Music** is optional. `bash scripts/run_with_env.sh python3 scripts/music.py --list --date <date>`
+  shows the tracks marked `ready`, and with `--date` which of them the Texas music rotation allows
+  today (`pick1` is the freshest) and why the others are `taken`. The owner, December 5th, 2026: "no
+  two posts ever should use like the same track back to back." Pick by the film's mood from the
+  `pick` tracks only. `L check --board` refuses a taken track, and `L time` swaps one for the
+  closest allowed mood as a last resort. Its credit is added to the end card for you.
 
 Then `L check --board`. Exit 1 is a list of things to fix. Fix them and run it again.
 

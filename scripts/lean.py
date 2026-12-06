@@ -441,8 +441,71 @@ def variety_problems(board: dict, date: str, runs: Path | None = None) -> list[s
     return out
 
 
+# ------------------------------------------------------------------ music rotation
+#
+# Owner, December 5th, 2026: "I do want you to start rotating fresh tracks and no two posts ever
+# should use like the same track back to back." Films leaned on three favourites and could match
+# the deck Reel the Docket posted the same morning. scripts/music_rotation.py is the one rotation
+# both Texas repositories carry: the film may not use a track the Docket's deck or roundup Reels
+# own next to its date, or the track of the film before it, and the freshest allowed come first.
+
+def released_film_tracks(before: str) -> dict[str, str]:
+    """date -> bed track of every film released before this edition."""
+    out = {}
+    for board in sorted((REPO / "runs").glob("*/storyboard.json")):
+        date = board.parent.name
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) or date >= before:
+            continue
+        try:
+            track = (read(board).get("music") or {}).get("track")
+        except Exception:
+            continue
+        if track:
+            out[date] = str(track)
+    return out
+
+
+def film_track_choices(date: str) -> tuple[list[str], dict[str, str], dict[str, dict]]:
+    sys.path.insert(0, str(REPO / "scripts"))
+    import music
+    import music_rotation
+    ready = {t["id"]: t for t in music.usable(music.load())}
+    allowed, blocked = music_rotation.film_choices(date, list(ready), released_film_tracks(date))
+    return allowed, blocked, ready
+
+
+def rotation_problem(board: dict, date: str) -> str | None:
+    track = (board.get("music") or {}).get("track")
+    if not track or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(date or "")):
+        return None
+    allowed, blocked, _ = film_track_choices(date)
+    if not allowed or track in allowed:
+        return None
+    why = blocked.get(track, "not a ready track")
+    return (f"music.track {track!r} repeats a nearby Texas post ({why}). Pick one of these, freshest "
+            f"first, by the film's mood: {', '.join(allowed)}")
+
+
+def rotate_music(board: dict, date: str) -> tuple[dict, str | None]:
+    """The safety net behind the board check: never let a repeated bed reach the mix or the credit."""
+    track = (board.get("music") or {}).get("track")
+    if not track or not rotation_problem(board, date):
+        return board, None
+    allowed, _, ready = film_track_choices(date)
+    want = {str(m).lower() for m in (ready.get(track) or {}).get("moods", [])}
+    pool = [t for t in allowed if "archival" not in ready[t].get("moods", []) or "archival" in want] or allowed
+    pick = max(pool, key=lambda t: (len(want & {str(m).lower() for m in ready[t].get("moods", [])}),
+                                    -pool.index(t)))
+    music_spec = {k: v for k, v in board["music"].items() if k != "gap_db"}
+    music_spec["track"] = pick
+    return {**board, "music": music_spec}, f"music: {track!r} repeated a nearby Texas post, so the bed is {pick!r}"
+
+
 def board_problems(board: dict, date: str) -> tuple[list[str], list[str]]:
     hard, soft = [], []
+    rotation = rotation_problem(board, date)
+    if rotation:
+        hard.append(rotation)
     limits = cfg()["film"]
     if board.get("date") != date:
         hard.append(f"board.date is {board.get('date')!r}; this run is {date}")
@@ -967,6 +1030,10 @@ def cmd_time(a) -> int:
             raise Problem(f"out/dispatch/{name} is missing. Run `lean.py voice` first.")
     words = read(OUT / "words.json")["words"]
     cues = read(OUT / "captions.json")["cues"]
+    board, swapped = rotate_music(board, marker()["date"])
+    if swapped:
+        write(board_path(), board)
+        print(f"lean: {swapped}")
     timed, sfx = timed_board(board, words, cues)
     credit = music_credit(board) if (OUT / "music_bed.wav").is_file() or (board.get("music") or {}).get("track") else ""
     credits = str(board.get("credits") or "").rstrip()
@@ -1843,6 +1910,14 @@ def cmd_selftest(a) -> int:
             ok(f"the Daily composition renders the {name} board", proc.returncode == 0 and target.is_file()
                and target.stat().st_size > 20000, (proc.stdout + proc.stderr)[-600:])
     print("\nlean selftest: " + ("clean" if not fails else f"{fails} failure(s)"))
+    import music_rotation
+    ok("the shared music rotation holds", music_rotation.self_test() == 0)
+    taken = {"date": "2026-12-06", "music": {"track": "deep_haze"}}
+    ok("a film on the deck Reel's track the same day is refused", bool(rotation_problem(taken, "2026-12-06")))
+    swapped, note = rotate_music(dict(taken), "2026-12-06")
+    ok("the last resort swap lands on an allowed track",
+       note and not rotation_problem(swapped, "2026-12-06"), (note, swapped.get("music")))
+    ok("a board with no music is left alone", rotation_problem({"date": "2026-12-06"}, "2026-12-06") is None)
     return 1 if fails else 0
 
 
