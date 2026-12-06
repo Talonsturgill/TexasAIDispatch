@@ -1417,5 +1417,58 @@ class XSeriesTests(unittest.TestCase):
         self.assertEqual(result['fields']['scheduled_date'], '2026-12-03T14:00:00Z')
 
 
+class ReplyTests(unittest.TestCase):
+    def sender(self, replies=(), code=200):
+        calls = []
+        def send(path, json_body=None, **_):
+            calls.append((path, json_body))
+            if json_body is None:
+                return code, {'success': True, 'comments': list(replies)}
+            return 200, {'success': True, 'id': 'r1'}
+        return send, calls
+
+    def test_reply_posts_json_to_the_texas_profile(self):
+        send, calls = self.sender()
+        rest.reply('instagram', 'c1', 'p1', 'You clicked though. Welcome in.', send=send)
+        self.assertIn('comment_id=c1', calls[0][0])
+        self.assertIn('user=default', calls[0][0])
+        self.assertEqual(calls[1], ('/uploadposts/comments/create',
+                                    {'platform': 'instagram', 'user': 'default',
+                                     'message': 'You clicked though. Welcome in.', 'comment_id': 'c1'}))
+
+    def test_tiktok_reply_carries_the_post_id(self):
+        send, calls = self.sender()
+        rest.reply('tiktok', 'c1', 'p9', 'Here. Every day.', send=send)
+        self.assertEqual(calls[-1][1]['post_id'], 'p9')
+
+    def test_never_replies_twice(self):
+        send, calls = self.sender(replies=[{'user': {'username': 'texasaidocket'}, 'text': 'Here.'}])
+        with self.assertRaises(ValueError):
+            rest.reply('instagram', 'c1', 'p1', 'Here. Every day.', send=send)
+        self.assertEqual(len(calls), 1)
+
+    def test_unreadable_replies_send_nothing(self):
+        send, calls = self.sender(code=500)
+        with self.assertRaises(ValueError):
+            rest.reply('facebook', 'c1', 'p1', 'Here. Every day.', send=send)
+        self.assertEqual(len(calls), 1)
+
+    def test_copy_rules_and_brand_rules(self):
+        for bad in ('Here: every day.', 'A pattern emerges.', 'See texasaidocket.com',
+                    'We are a small team doing our best.', 'This was written by AI, relax.',
+                    'Honestly our agents did this one.'):
+            self.assertTrue(rest.reply_problems('instagram', bad), bad)
+        self.assertEqual(rest.reply_problems('x', 'Here. Every day.'), [])
+        self.assertTrue(rest.reply_problems('x', 'x' * 281))
+
+    def test_linkedin_and_alaska_are_off_limits(self):
+        send, calls = self.sender()
+        with self.assertRaises(ValueError):
+            rest.reply('linkedin', 'c1', 'p1', 'Here. Every day.', send=send)
+        with self.assertRaises(ValueError):
+            rest.read('comments', {'platform': 'instagram', 'user': 'alaska_ai', 'post_id': 'p1'}, send)
+        self.assertEqual(calls, [])
+
+
 if __name__ == '__main__':
     unittest.main()
