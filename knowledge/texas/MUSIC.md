@@ -195,3 +195,14 @@ state sounds like this state. The sound effects are synthesized because there is
 being credited; the music is sourced because there is a musician, and crediting them is the point.
 An old `project-original` row may remain disabled for history, but the gate refuses it if anyone
 enables it.
+
+## Facebook is the one exception (owner, December 6th, 2026)
+
+Facebook's Rights Manager matched the MacLeod beds to other parties' references and put money
+claims on our Reels, which the owner had to dispute by hand ("I got blasted with people claiming
+monetary claims on the music"). A credit does not stop an audio matcher, so the Facebook copy of
+every Texas video (`runs/<date>/dispatch-facebook.mp4` here, `*_facebook.mp4` beside the Docket's
+Reels) carries a bed `scripts/facebook_music.py` generated for that one post, or no music. That bed
+lives only in the Facebook copy and its sidecar, never in `config/music/sources.json`,
+`tracks.json` or the film's registry, and it changes nothing above for the master every other
+platform gets, which keeps its sourced track and its credit.

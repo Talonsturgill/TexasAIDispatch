@@ -300,6 +300,8 @@ jobs:
         run: |
           bash scripts/run_with_env.sh python3 scripts/lean.py selftest
           bash scripts/run_with_env.sh python3 scripts/lean_feed_test.py
+          bash scripts/run_with_env.sh python3 scripts/facebook_music.py --self-test
+          bash scripts/run_with_env.sh python3 scripts/lean_facebook_test.py
 
       - name: The id the routine renders is an id the engine registers
         run: |
