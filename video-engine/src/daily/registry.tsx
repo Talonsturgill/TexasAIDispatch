@@ -45,6 +45,7 @@ import {DraftFilm} from './episodes/2026-11-30/DraftFilm';
 import {JuneFilm} from './episodes/2026-12-01/JuneFilm';
 import {ClearDayFilm} from './episodes/2026-12-02/ClearDayFilm';
 import {DipPinFilm} from './episodes/2026-12-04/DipPinFilm';
+import {EmptyCabFilm} from './episodes/2026-12-06/EmptyCabFilm';
 import {KeepingTrapFilm} from './episodes/2026-12-03/KeepingTrapFilm';
 import {LeakReviewFilm} from '../modern/episodes/2026-10-21/LeakReviewFilm';
 
@@ -133,4 +134,5 @@ export const dailyEpisodes: Record<string, React.FC<FilmRenderProps>> = {
   'clear-day-1202': ClearDayFilm,
   'keeping-trap-1203': KeepingTrapFilm,
   'dip-pin-1204': DipPinFilm,
+  'empty-cab-1206': EmptyCabFilm,
 };
