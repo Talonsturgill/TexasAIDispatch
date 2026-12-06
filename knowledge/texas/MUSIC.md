@@ -196,13 +196,13 @@ being credited; the music is sourced because there is a musician, and crediting 
 An old `project-original` row may remain disabled for history, but the gate refuses it if anyone
 enables it.
 
-## Facebook is the one exception (owner, December 6th, 2026)
+## Lyria beats and Facebook (owner, December 6th, 2026)
 
-Facebook's Rights Manager matched the MacLeod beds to other parties' references and put money
-claims on our Reels, which the owner had to dispute by hand ("I got blasted with people claiming
-monetary claims on the music"). A credit does not stop an audio matcher, so the Facebook copy of
-every Texas video (`runs/<date>/dispatch-facebook.mp4` here, `*_facebook.mp4` beside the Docket's
-Reels) carries a bed `scripts/facebook_music.py` generated for that one post, or no music. That bed
-lives only in the Facebook copy and its sidecar, never in `config/music/sources.json`,
-`tracks.json` or the film's registry, and it changes nothing above for the master every other
-platform gets, which keeps its sourced track and its credit.
+The owner approved the first Lyria beat ("it's approved. I don't want to use it for every single
+post"). About one film in three (`music_rotation.lyria_turn`) plays a fresh beat Google's Lyria made
+for that film alone, through `scripts/facebook_music.py`, in place of its rotation track. A beat is
+never reused, carries no credit, and lives only in that run's `music_lyria.json`, never in
+`config/music/sources.json`, `tracks.json` or the registry. Every other film plays its sourced track
+with its credit, as above, and a beat that cannot be made leaves the rotation track to play.
+Facebook gets the released master with its music (the morning's claims were occasional), through
+`runs/<date>/dispatch-facebook.mp4` and its sidecar. Pinterest stays silent.

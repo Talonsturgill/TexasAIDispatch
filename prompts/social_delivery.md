@@ -85,14 +85,18 @@ Use REST `POST /api/upload`. This show releases ONE cut, the vertical master
 `runs/<date>/dispatch.mp4`, and every destination receives it: LinkedIn, Instagram Reels, TikTok
 and YouTube. Facebook receives the complete released film as its Facebook copy
 `runs/<date>/dispatch-facebook.mp4`, with `facebook_media_type=VIDEO` and `video_state=PUBLISHED`,
-never the truncating REELS placement. Owner, December 6th, 2026: Facebook Reels drew copyright money
-claims on the MacLeod beds, because Rights Manager matches audio and does not read credits. `lean.py
-deliver` makes the Facebook copy: the master's picture with the music credit off its end card, the
-same voice and sound effects, and an original bed `scripts/facebook_music.py` generated for this
-film (or no music, with the reason in its `.music.json`). Never post `dispatch.mp4` or
-`dispatch-720.mp4` to Facebook, never write the sidecar by hand, and never credit a library track in
-the Facebook caption: the helper refuses all three. If `lean.json` has no `facebook`, report Facebook
-BLOCKED with the reason `deliver` printed. Report the copy's `source`, `lane` and `end_card`.
+never the truncating REELS placement. Owner, December 6th, 2026: Facebook gets music again (the
+morning's copyright claims were occasional, and voice only was an overreaction). `lean.py deliver`
+writes the Facebook copy as the master itself, byte for byte with its music and end card, plus a
+`.music.json` naming what it plays (`library` with the track, `lyria` with the lane, or `none`).
+Never post `dispatch.mp4` or `dispatch-720.mp4` to Facebook and never write the sidecar by hand: the
+helper refuses both. **Credit the music in any caption or YouTube description only when `lean.json`
+`music.credit` is non-empty, with exactly those words.** On a Lyria day (`music.source` `lyria`,
+about one film in three, owner: "it's approved. I don't want to use it for every single post") the
+film plays a fresh beat made for it alone and nothing credits music; the helper refuses a Kevin
+MacLeod credit on a Facebook video that plays no library track. If `lean.json` has no `facebook`,
+report Facebook BLOCKED with the reason `deliver` printed. Report the film's music source (track or
+Lyria lane) once for all platforms.
 Keep YouTube title and description separate and respect current platform limits. No square cut
 exists for this show and none is required. Never crop or re-encode the released film for a feed.
 
