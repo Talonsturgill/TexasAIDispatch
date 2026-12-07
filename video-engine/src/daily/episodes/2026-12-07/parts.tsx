@@ -113,8 +113,8 @@ export const Building: React.FC<{P: Paint; horizon?: number; door?: [number, num
       <rect x={-20} y={horizon} width={1120} height={40} fill={shd(floor, 0.18)} />
       <path d={`M540 ${horizon} L-200 1940 M540 ${horizon} L1280 1940`} stroke={mix(P.hivis, floor, 0.35)} strokeWidth={10} />
       {/* worn patches: maintained but worn */}
-      {[[220, 1500, 160], [760, 1260, 110], [430, 1760, 200]].map(([x, y, w], i) => (
-        <ellipse key={i} cx={x} cy={y} rx={w} ry={w * 0.12} fill={shd(floor, 0.12)} />
+      {[[220, 1500, 260], [700, 1300, 180]].map(([x, y, w], i) => (
+        <path key={i} d={`M${x - w / 2} ${y} L${x + w / 2} ${y} M${x - w / 3} ${y + 14} L${x + w / 4} ${y + 14}`} stroke={shd(floor, 0.12)} strokeWidth={5} />
       ))}
     </g>
   );
