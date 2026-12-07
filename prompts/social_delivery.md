@@ -187,6 +187,15 @@ receipt and poll the original request. Exit 2 is a blocker; preserve any existin
 Exit 4 means the helper skipped one of the five December 1st platforms (not connected, or no
 Pinterest board) and sent nothing. Record it as SKIPPED with its reason.
 
+**The seven day story rule (owner, December 7th, 2026).** Before anything is claimed or sent, the
+helper checks the post against every Texas post of the last seven days on every platform, published
+or scheduled, and against the film ledger. A repeat story or beat is skipped (exit 4,
+`skip_reason` starting `story rule:`), and so is a copy of this edition that would land on a later
+Central day than its first post, unless it can still post today, in which case the helper pulls it in
+to a few minutes from now. Record it as SKIPPED with that reason and never post it by hand. Only a
+major new development passes, written in the manifest as `story_major` (one sentence, what changed),
+which the helper logs. Every receipt keeps the check as `story_check`.
+
 ### X (Twitter) — OWNER UPDATE, NOVEMBER 30TH, 2026
 
 The owner connected this profile's X account in Upload-Post (@TexasAIDocket) and asked that every daily
