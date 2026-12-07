@@ -1,0 +1,1520 @@
+{
+  "date": "2026-12-07",
+  "title": "Twenty-five times what",
+  "topic": "At the Expeditors-operated warehouse in Dallas, a 14 foot Dane robot reads racks up to 38 feet and hands the crew a short list of flagged slots, while the 25x gain in Dane's release has no stated baseline.",
+  "tone": "explainer",
+  "hook": "Who counts pallets 38 feet up?",
+  "beat": "plant-floor",
+  "episode": "rack-count-1207",
+  "entities": [
+    "Expeditors",
+    "Dane Technologies",
+    "NVIDIA",
+    "Dallas"
+  ],
+  "treatment": {
+    "logline": "In a Dallas warehouse run by Expeditors, a 14 foot robot reads racks up to 38 feet, still counts, and hands the crew a short list of what looks wrong, while the 25x everyone will quote has no baseline.",
+    "cold_open": "The inventory lead is high on an order picker lift with a pencil at the tag on slot 4C. The robot's tall mast slides in below and its light bar climbs past her, reading.",
+    "turn": "The 25X stamps down on the release in her hand, then an empty box marked BASELINE drops beside it, because the release gives no baseline and no method.",
+    "button": "The lead rolls a pallet into the empty 4C bin and the slot on her tablet goes from crimson to teal, while her lift sits parked high in the aisle."
+  },
+  "hero": {
+    "name": "the scan mast",
+    "why": "it is the machine the story is about, a 14 foot reading column no Texas film has drawn"
+  },
+  "art": {
+    "world": "the aisles of the Expeditors-operated warehouse in Dallas, Dallas County, in the first week of December 2026, under cool high-bay light between tall pallet racks, with the grey-tan winter Blackland Prairie clay and bare pecans showing through one open dock door",
+    "palette": {
+      "paper": "#f1efe7",
+      "ink": "#1c2a2b",
+      "accent": "#c42a4c",
+      "accent2": "#2f7f78",
+      "shade": "#5d6873",
+      "sky": "#e4e8e3",
+      "ground": "#b8b5aa"
+    },
+    "palette_jobs": {
+      "accent": "the robot's call: a slot flagged for review, the tag on slot 4C when it flips to a flag, the flag on the lead's tablet",
+      "accent2": "known: a slot the scan has read and the digital twin has filled",
+      "paper": "inventory tag card stock, the plates and the unread tags",
+      "ink": "all line work and type, the deep green-black shadow between racks",
+      "shade": "the cool blue-grey every form turns toward under high-bay light, lit from screen left",
+      "sky": "the high-bay ceiling and the pale December daylight in the dock door",
+      "ground": "the sealed concrete floor"
+    },
+    "plate": "tag",
+    "type": "grotesk",
+    "light": "fluorescent",
+    "texture": "paper",
+    "lead": {
+      "name": "the scan mast",
+      "is": "the AiR robot's 14.1 foot plain column on a round wheeled base, with readers stepped up one side and one light bar that climbs the column as it reads the racks",
+      "stands_for": "the onboard vision AI that reads every slot and checks it against the warehouse system's record"
+    },
+    "signature_shot": "flat down the aisle, the inventory lead, the 14.1 foot scan mast and the rack stand side by side with height ticks while the mast's light bar climbs and the paper tag on slot 4C turns teal"
+  },
+  "ask": "How often does anyone count the shelves where you work?",
+  "throughline": {
+    "object": "the paper tag on slot 4C",
+    "states": [
+      {
+        "scene_id": "s1",
+        "state": "a pencil tally in the lead's hand"
+      },
+      {
+        "scene_id": "s4",
+        "state": "read by the mast, teal, known"
+      },
+      {
+        "scene_id": "s5",
+        "state": "flagged crimson, EMPTY BIN"
+      },
+      {
+        "scene_id": "s8",
+        "state": "the bin filled, teal again"
+      }
+    ]
+  },
+  "fingerprint": {
+    "pov": "inside the aisle, low and looking up the racks",
+    "layout": "tall verticals, the rack and the mast cutting the frame",
+    "hero_treatment": "a plain reading column whose light bar climbs",
+    "palette": "cool tag-stock greys with crimson flags and teal known slots"
+  },
+  "music": {
+    "track": "amazing_plan"
+  },
+  "wall_views": [
+    "mech-in",
+    "mech-out"
+  ],
+  "credits": "TEXAS AI DOCKET\nSOURCES\nDane Technologies release, December 2nd\nDane Technologies product page\nWisevoter\nILLUSTRATION\nOriginal drawings, people illustrative\nMUSIC\n\"Amazing Plan\" by Kevin MacLeod (incompetech.com) - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) - trimmed and synced to picture",
+  "scenes": [
+    {
+      "id": "s1",
+      "county": "Dallas",
+      "region": "blackland",
+      "interior": true,
+      "mechanism": false,
+      "camera_strategy": "craneUp",
+      "vo": "Expeditors runs a Dallas warehouse where a robot reads racks up to thirty-eight feet.",
+      "vo_claims": [
+        "c2",
+        "c17",
+        "c7"
+      ],
+      "visual_events": [
+        {
+          "id": "s1-mast",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "robot_servo",
+          "draw": {
+            "subject": "the scan mast",
+            "action": "slides in below the lift and its light bar climbs past the lead",
+            "emotion": "the lead glances down, pencil frozen at the tag"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s1-reach",
+          "at_phrase": "a robot reads",
+          "duration_s": 1.4,
+          "sound": "pencil_scratch",
+          "label": "RACKS TO 38 FT · PER DANE",
+          "draw": {
+            "subject": "the lead",
+            "action": "pencils a tally on the 4C tag while the bar's read beam sweeps the shelf above her",
+            "emotion": "puzzled"
+          },
+          "at_s": 3.36
+        }
+      ],
+      "start_s": 0.0,
+      "duration_s": 6.5,
+      "planes": []
+    },
+    {
+      "id": "s2",
+      "county": "Dallas",
+      "region": "blackland",
+      "interior": true,
+      "mechanism": false,
+      "camera_strategy": "pushIn",
+      "vo": "The robot's maker, Dane, calls hand counts slow and inconsistent, and pitches a daily count.",
+      "vo_claims": [
+        "c14",
+        "c5"
+      ],
+      "visual_events": [
+        {
+          "id": "s2-clip",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "pencil_scratch",
+          "label": "SLOW, INCONSISTENT · PER DANE",
+          "draw": {
+            "subject": "the lead's clipboard",
+            "action": "fills with tallies and one row gets crossed out for a recount",
+            "emotion": "she rubs her eyes"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s2-cal",
+          "at_phrase": "a daily count",
+          "duration_s": 1.23,
+          "sound": "freight_count",
+          "label": "DAILY COUNT · PER DANE",
+          "draw": {
+            "subject": "the wall calendar",
+            "action": "has two lonely COUNT stickers, then teal ticks fill every day",
+            "emotion": "the lead's eyebrows go up"
+          },
+          "at_s": 5.22
+        }
+      ],
+      "start_s": 6.5,
+      "duration_s": 6.45,
+      "planes": []
+    },
+    {
+      "id": "s3",
+      "county": "Dallas",
+      "region": "blackland",
+      "interior": true,
+      "mechanism": false,
+      "camera_strategy": "truckLeft",
+      "vo": "The robot stands fourteen point one feet tall and steers around the crew.",
+      "vo_claims": [
+        "c13",
+        "c15"
+      ],
+      "visual_events": [
+        {
+          "id": "s3-tall",
+          "at": 0.0,
+          "duration_s": 1.8,
+          "sound": "robot_servo",
+          "label": "14.1 FT TALL · PER DANE",
+          "draw": {
+            "subject": "the scan mast",
+            "action": "rolls to a stop beside the lead and a height rule ticks up past her to the top of the mast",
+            "emotion": "the lead tips her head back"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s3-dodge",
+          "at_phrase": "steers around",
+          "duration_s": 1.6,
+          "sound": "carton_roller_place",
+          "draw": {
+            "subject": "the robot",
+            "action": "curves around a picker pushing a pallet jack across the aisle",
+            "emotion": "the picker waves it past"
+          },
+          "at_s": 3.395
+        }
+      ],
+      "start_s": 12.95,
+      "duration_s": 5.06,
+      "planes": []
+    },
+    {
+      "id": "s4",
+      "county": "Dallas",
+      "region": "blackland",
+      "interior": true,
+      "mechanism": true,
+      "camera_strategy": "lockOff",
+      "vo": "Cameras, lidar and radio tags read every slot. An onboard AI checks each against the records, and flags anything off for review.",
+      "vo_claims": [
+        "c6",
+        "c3",
+        "c8"
+      ],
+      "visual_events": [
+        {
+          "id": "s4-read",
+          "at_phrase": "Cameras, lidar",
+          "duration_s": 1.8,
+          "sound": "sensor_heartbeat",
+          "label": "1 · CAMERA, LIDAR, RFID",
+          "draw": {
+            "subject": "three beams from the mast",
+            "action": "read the face of slot 4C one after another, and its tag turns teal"
+          },
+          "at_s": 0.18
+        },
+        {
+          "id": "s4-check",
+          "at_phrase": "An onboard AI",
+          "duration_s": 2.0,
+          "sound": "document_parse",
+          "label": "2 · SLOT VS RECORD",
+          "draw": {
+            "subject": "the slot picture and the record line on the lead's tablet",
+            "action": "slide side by side and three checks tick, one fails",
+            "emotion": "she leans in"
+          },
+          "at_s": 3.93
+        },
+        {
+          "id": "s4-flag",
+          "at_phrase": "flags anything off",
+          "duration_s": 1.6,
+          "sound": "review_stamp",
+          "label": "3 · FLAG FOR REVIEW",
+          "draw": {
+            "subject": "a crimson flag card",
+            "action": "drops out of the AI step into the review tray"
+          },
+          "at_s": 7.28
+        }
+      ],
+      "start_s": 18.01,
+      "duration_s": 9.33,
+      "planes": []
+    },
+    {
+      "id": "s5",
+      "county": "Dallas",
+      "region": "blackland",
+      "interior": true,
+      "mechanism": false,
+      "camera_strategy": "craneUp",
+      "vo": "It still counts, and the crew gets a list. A damaged pallet, an empty bin, a bad label.",
+      "vo_claims": [
+        "c2",
+        "c8"
+      ],
+      "visual_events": [
+        {
+          "id": "s5-rack",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "camera_reacquire",
+          "label": "EMPTY BIN · SLOT 4C",
+          "draw": {
+            "subject": "the 4C tag on the rack",
+            "action": "flips from teal to crimson as the mast rolls past",
+            "emotion": "the lead looks up from the floor"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s5-list",
+          "at_phrase": "A damaged pallet",
+          "duration_s": 2.0,
+          "sound": "field_marker",
+          "label": "FLAGS FOR REVIEW · PER DANE",
+          "draw": {
+            "subject": "the lead's tablet twin",
+            "action": "fills teal slot by slot and three crimson flags pop in turn",
+            "emotion": "focused"
+          },
+          "at_s": 2.9
+        }
+      ],
+      "start_s": 27.34,
+      "duration_s": 6.89,
+      "planes": []
+    },
+    {
+      "id": "s6",
+      "county": "Dallas",
+      "region": "blackland",
+      "interior": true,
+      "mechanism": false,
+      "camera_strategy": "pushIn",
+      "vo": "Dane's release says Expeditors got twenty-five times more efficient at reconciling inventory.",
+      "vo_claims": [
+        "c4"
+      ],
+      "visual_events": [
+        {
+          "id": "s6-sheet",
+          "at": 0.0,
+          "duration_s": 1.2,
+          "sound": "paper_photo_slide",
+          "draw": {
+            "subject": "the press release",
+            "action": "slides into the lead's hands",
+            "emotion": "curious"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s6-stamp",
+          "at_phrase": "twenty-five times",
+          "duration_s": 1.4,
+          "sound": "proof_press_clamp",
+          "label": "25X GAIN · PER DANE RELEASE",
+          "draw": {
+            "subject": "a huge 25X",
+            "action": "stamps down on the release in her hands and the sheet jolts"
+          },
+          "at_s": 2.45
+        }
+      ],
+      "start_s": 34.23,
+      "duration_s": 5.74,
+      "planes": []
+    },
+    {
+      "id": "s7",
+      "county": "Dallas",
+      "region": "blackland",
+      "interior": true,
+      "mechanism": false,
+      "camera_strategy": "pushIn",
+      "vo": "It gives no baseline method or sample size. What you can check is the daily list.",
+      "vo_claims": [
+        "c20",
+        "c5",
+        "c8"
+      ],
+      "visual_events": [
+        {
+          "id": "s7-empty",
+          "at": 0.0,
+          "duration_s": 1.8,
+          "sound": "decision_stop",
+          "label": "NO BASELINE · PER WISEVOTER",
+          "draw": {
+            "subject": "an empty dashed box marked BASELINE",
+            "action": "drops beside the 25X and stays empty",
+            "emotion": "the lead raises one eyebrow"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s7-lists",
+          "at_phrase": "the daily list",
+          "duration_s": 1.28,
+          "sound": "freight_door",
+          "draw": {
+            "subject": "the robot at its charger by the dock door",
+            "action": "docks while a receiving clerk lifts today's printed list off a stack of daily lists"
+          },
+          "at_s": 4.85
+        }
+      ],
+      "start_s": 39.97,
+      "duration_s": 6.13,
+      "planes": []
+    },
+    {
+      "id": "s8",
+      "county": "Dallas",
+      "region": "blackland",
+      "interior": true,
+      "mechanism": false,
+      "camera_strategy": "pullBack",
+      "vo": "How often does anyone count the shelves where you work?",
+      "vo_claims": [
+        "c8"
+      ],
+      "visual_events": [
+        {
+          "id": "s8-fill",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "carton_roller_place",
+          "label": "SLOT 4C FULL AGAIN",
+          "draw": {
+            "subject": "the lead",
+            "action": "rolls a pallet into the empty 4C bin and the slot on her tablet turns from crimson to teal",
+            "emotion": "dry half smile"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s8-park",
+          "at_phrase": "where you work",
+          "duration_s": 1.4,
+          "sound": "robot_servo",
+          "draw": {
+            "subject": "the aisle",
+            "action": "pulls back to the lift parked empty up high while the mast rolls on to the next bay"
+          },
+          "at_s": 1.98
+        }
+      ],
+      "start_s": 46.1,
+      "duration_s": 3.62,
+      "planes": []
+    }
+  ],
+  "shots": [
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s1-mast",
+      "id": "s1-a",
+      "scene_id": "s1",
+      "framing": "wide",
+      "view": "lift-high",
+      "cast": [
+        "inventory-lead-okoro"
+      ],
+      "start_s": 0.0,
+      "duration_s": 3.36
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s1-mast",
+      "id": "s1-b",
+      "scene_id": "s1",
+      "framing": "detail",
+      "view": "tag-close",
+      "at_phrase": "a robot reads",
+      "cast": [
+        "inventory-lead-okoro"
+      ],
+      "start_s": 3.36,
+      "duration_s": 3.14
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s2-clip",
+      "id": "s2-a",
+      "scene_id": "s2",
+      "framing": "close",
+      "view": "clipboard",
+      "cast": [
+        "inventory-lead-okoro"
+      ],
+      "start_s": 6.5,
+      "duration_s": 4.54
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s2-clip",
+      "id": "s2-b",
+      "scene_id": "s2",
+      "framing": "medium",
+      "view": "calendar",
+      "at_phrase": "and pitches",
+      "cast": [
+        "inventory-lead-okoro"
+      ],
+      "start_s": 11.04,
+      "duration_s": 1.91
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s3-tall",
+      "id": "s3-a",
+      "scene_id": "s3",
+      "framing": "wide",
+      "view": "scale-flat",
+      "cast": [
+        "inventory-lead-okoro"
+      ],
+      "start_s": 12.95,
+      "duration_s": 3.395
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s3-tall",
+      "id": "s3-b",
+      "scene_id": "s3",
+      "framing": "wide",
+      "view": "aisle-dodge",
+      "at_phrase": "steers around",
+      "cast": [
+        "picker-villarreal"
+      ],
+      "start_s": 16.345,
+      "duration_s": 1.665
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s4-read",
+      "id": "s4-a",
+      "scene_id": "s4",
+      "framing": "medium",
+      "view": "mech-in",
+      "start_s": 18.01,
+      "duration_s": 3.93
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s4-read",
+      "id": "s4-b",
+      "scene_id": "s4",
+      "framing": "close",
+      "view": "mech-compare",
+      "at_phrase": "An onboard AI",
+      "cast": [
+        "inventory-lead-okoro"
+      ],
+      "start_s": 21.94,
+      "duration_s": 3.35
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s4-read",
+      "id": "s4-c",
+      "scene_id": "s4",
+      "framing": "medium",
+      "view": "mech-out",
+      "at_phrase": "flags anything off",
+      "start_s": 25.29,
+      "duration_s": 2.05
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s5-rack",
+      "id": "s5-a",
+      "scene_id": "s5",
+      "framing": "wide",
+      "view": "rack-flag",
+      "cast": [
+        "inventory-lead-okoro"
+      ],
+      "start_s": 27.34,
+      "duration_s": 2.9
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s5-rack",
+      "id": "s5-b",
+      "scene_id": "s5",
+      "framing": "close",
+      "view": "tablet-twin",
+      "at_phrase": "A damaged pallet",
+      "cast": [
+        "inventory-lead-okoro"
+      ],
+      "start_s": 30.24,
+      "duration_s": 3.99
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s6-sheet",
+      "id": "s6-a",
+      "scene_id": "s6",
+      "framing": "medium",
+      "view": "release-25x",
+      "cast": [
+        "inventory-lead-okoro"
+      ],
+      "start_s": 34.23,
+      "duration_s": 2.45
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s6-sheet",
+      "id": "s6-b",
+      "scene_id": "s6",
+      "framing": "close",
+      "view": "stamp-close",
+      "at_phrase": "twenty-five times",
+      "cast": [
+        "inventory-lead-okoro"
+      ],
+      "start_s": 36.68,
+      "duration_s": 3.29
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s7-empty",
+      "id": "s7-a",
+      "scene_id": "s7",
+      "framing": "medium",
+      "view": "baseline-box",
+      "cast": [
+        "inventory-lead-okoro"
+      ],
+      "start_s": 39.97,
+      "duration_s": 4.85
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s7-empty",
+      "id": "s7-b",
+      "scene_id": "s7",
+      "framing": "wide",
+      "view": "dock-charger",
+      "at_phrase": "the daily list",
+      "cast": [
+        "receiving-clerk-nguyen"
+      ],
+      "start_s": 44.82,
+      "duration_s": 1.28
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s8-fill",
+      "id": "s8-a",
+      "scene_id": "s8",
+      "framing": "medium",
+      "view": "floor-fill",
+      "cast": [
+        "inventory-lead-okoro"
+      ],
+      "start_s": 46.1,
+      "duration_s": 1.98
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s8-fill",
+      "id": "s8-b",
+      "scene_id": "s8",
+      "framing": "wide",
+      "view": "aisle-pull",
+      "at_phrase": "where you work",
+      "start_s": 48.08,
+      "duration_s": 1.64
+    }
+  ],
+  "runtime_s": 49.72,
+  "captions": [
+    {
+      "id": "c1",
+      "start": 0.92,
+      "end": 3.58,
+      "text": "Expeditors runs a Dallas warehouse where a"
+    },
+    {
+      "id": "c2",
+      "start": 3.62,
+      "end": 6.04,
+      "text": "robot reads racks up to thirty-eight feet."
+    },
+    {
+      "id": "c3",
+      "start": 6.68,
+      "end": 8.36,
+      "text": "The robot's maker, Dane,"
+    },
+    {
+      "id": "c4",
+      "start": 8.4,
+      "end": 10.94,
+      "text": "calls hand counts slow and inconsistent,"
+    },
+    {
+      "id": "c5",
+      "start": 11.04,
+      "end": 12.8,
+      "text": "and pitches a daily count."
+    },
+    {
+      "id": "c6",
+      "start": 13.1,
+      "end": 15.19,
+      "text": "The robot stands fourteen point one"
+    },
+    {
+      "id": "c7",
+      "start": 15.23,
+      "end": 17.52,
+      "text": "feet tall and steers around the crew."
+    },
+    {
+      "id": "c8",
+      "start": 18.19,
+      "end": 21.7,
+      "text": "Cameras, lidar and radio tags read every slot."
+    },
+    {
+      "id": "c9",
+      "start": 21.94,
+      "end": 24.85,
+      "text": "An onboard AI checks each against the records,"
+    },
+    {
+      "id": "c10",
+      "start": 24.89,
+      "end": 27.04,
+      "text": "and flags anything off for review."
+    },
+    {
+      "id": "c11",
+      "start": 27.52,
+      "end": 30.18,
+      "text": "It still counts, and the crew gets a list."
+    },
+    {
+      "id": "c12",
+      "start": 30.24,
+      "end": 33.54,
+      "text": "A damaged pallet, an empty bin, a bad label."
+    },
+    {
+      "id": "c13",
+      "start": 34.41,
+      "end": 37.16,
+      "text": "Dane's release says Expeditors got twenty-five"
+    },
+    {
+      "id": "c14",
+      "start": 37.2,
+      "end": 39.8,
+      "text": "times more efficient at reconciling inventory."
+    },
+    {
+      "id": "c15",
+      "start": 40.14,
+      "end": 43.16,
+      "text": "It gives no baseline method or sample size."
+    },
+    {
+      "id": "c16",
+      "start": 43.46,
+      "end": 45.86,
+      "text": "What you can check is the daily list."
+    },
+    {
+      "id": "c17",
+      "start": 46.28,
+      "end": 47.66,
+      "text": "How often does anyone count"
+    },
+    {
+      "id": "c18",
+      "start": 47.7,
+      "end": 48.82,
+      "text": "the shelves where you work?"
+    }
+  ],
+  "credits_s": 5.0,
+  "look": "v3",
+  "words": [
+    {
+      "word": "Expeditors",
+      "start": 0.92,
+      "end": 1.41
+    },
+    {
+      "word": "runs",
+      "start": 1.41,
+      "end": 1.85
+    },
+    {
+      "word": "a",
+      "start": 1.85,
+      "end": 2.16
+    },
+    {
+      "word": "Dallas",
+      "start": 2.16,
+      "end": 2.57
+    },
+    {
+      "word": "warehouse",
+      "start": 2.57,
+      "end": 3.03
+    },
+    {
+      "word": "where",
+      "start": 3.03,
+      "end": 3.36
+    },
+    {
+      "word": "a",
+      "start": 3.36,
+      "end": 3.62
+    },
+    {
+      "word": "robot",
+      "start": 3.62,
+      "end": 3.97
+    },
+    {
+      "word": "reads",
+      "start": 3.97,
+      "end": 4.31
+    },
+    {
+      "word": "racks",
+      "start": 4.31,
+      "end": 4.6
+    },
+    {
+      "word": "up",
+      "start": 4.6,
+      "end": 4.86
+    },
+    {
+      "word": "to",
+      "start": 4.86,
+      "end": 5.2
+    },
+    {
+      "word": "thirty-eight",
+      "start": 5.2,
+      "end": 5.57
+    },
+    {
+      "word": "feet.",
+      "start": 5.57,
+      "end": 6.04
+    },
+    {
+      "word": "The",
+      "start": 6.68,
+      "end": 7.165
+    },
+    {
+      "word": "robot's",
+      "start": 7.165,
+      "end": 7.525
+    },
+    {
+      "word": "maker,",
+      "start": 7.525,
+      "end": 7.93
+    },
+    {
+      "word": "Dane,",
+      "start": 7.93,
+      "end": 8.4
+    },
+    {
+      "word": "calls",
+      "start": 8.4,
+      "end": 8.84
+    },
+    {
+      "word": "hand",
+      "start": 8.84,
+      "end": 9.16
+    },
+    {
+      "word": "counts",
+      "start": 9.16,
+      "end": 9.53
+    },
+    {
+      "word": "slow",
+      "start": 9.53,
+      "end": 9.9
+    },
+    {
+      "word": "and",
+      "start": 9.9,
+      "end": 10.33
+    },
+    {
+      "word": "inconsistent,",
+      "start": 10.33,
+      "end": 10.94
+    },
+    {
+      "word": "and",
+      "start": 11.04,
+      "end": 11.49
+    },
+    {
+      "word": "pitches",
+      "start": 11.49,
+      "end": 11.72
+    },
+    {
+      "word": "a",
+      "start": 11.72,
+      "end": 11.98
+    },
+    {
+      "word": "daily",
+      "start": 11.98,
+      "end": 12.31
+    },
+    {
+      "word": "count.",
+      "start": 12.31,
+      "end": 12.8
+    },
+    {
+      "word": "The",
+      "start": 13.1,
+      "end": 13.56
+    },
+    {
+      "word": "robot",
+      "start": 13.56,
+      "end": 13.88
+    },
+    {
+      "word": "stands",
+      "start": 13.88,
+      "end": 14.38
+    },
+    {
+      "word": "fourteen",
+      "start": 14.62,
+      "end": 14.96
+    },
+    {
+      "word": "point",
+      "start": 14.96,
+      "end": 15.0
+    },
+    {
+      "word": "one",
+      "start": 15.0,
+      "end": 15.23
+    },
+    {
+      "word": "feet",
+      "start": 15.23,
+      "end": 15.63
+    },
+    {
+      "word": "tall",
+      "start": 15.63,
+      "end": 16.0
+    },
+    {
+      "word": "and",
+      "start": 16.0,
+      "end": 16.345
+    },
+    {
+      "word": "steers",
+      "start": 16.345,
+      "end": 16.655
+    },
+    {
+      "word": "around",
+      "start": 16.655,
+      "end": 16.88
+    },
+    {
+      "word": "the",
+      "start": 16.88,
+      "end": 17.08
+    },
+    {
+      "word": "crew.",
+      "start": 17.08,
+      "end": 17.52
+    },
+    {
+      "word": "Cameras,",
+      "start": 18.19,
+      "end": 18.83
+    },
+    {
+      "word": "lidar",
+      "start": 18.85,
+      "end": 19.365
+    },
+    {
+      "word": "and",
+      "start": 19.365,
+      "end": 19.73
+    },
+    {
+      "word": "radio",
+      "start": 19.73,
+      "end": 20.1
+    },
+    {
+      "word": "tags",
+      "start": 20.1,
+      "end": 20.44
+    },
+    {
+      "word": "read",
+      "start": 20.44,
+      "end": 20.79
+    },
+    {
+      "word": "every",
+      "start": 20.79,
+      "end": 21.19
+    },
+    {
+      "word": "slot.",
+      "start": 21.19,
+      "end": 21.7
+    },
+    {
+      "word": "An",
+      "start": 21.94,
+      "end": 22.45
+    },
+    {
+      "word": "onboard",
+      "start": 22.45,
+      "end": 22.83
+    },
+    {
+      "word": "AI",
+      "start": 22.83,
+      "end": 23.25
+    },
+    {
+      "word": "checks",
+      "start": 23.25,
+      "end": 23.67
+    },
+    {
+      "word": "each",
+      "start": 23.67,
+      "end": 24.0
+    },
+    {
+      "word": "against",
+      "start": 24.0,
+      "end": 24.24
+    },
+    {
+      "word": "the",
+      "start": 24.24,
+      "end": 24.5
+    },
+    {
+      "word": "records,",
+      "start": 24.5,
+      "end": 24.89
+    },
+    {
+      "word": "and",
+      "start": 24.89,
+      "end": 25.29
+    },
+    {
+      "word": "flags",
+      "start": 25.29,
+      "end": 25.61
+    },
+    {
+      "word": "anything",
+      "start": 25.61,
+      "end": 25.97
+    },
+    {
+      "word": "off",
+      "start": 25.97,
+      "end": 26.29
+    },
+    {
+      "word": "for",
+      "start": 26.29,
+      "end": 26.56
+    },
+    {
+      "word": "review.",
+      "start": 26.56,
+      "end": 27.04
+    },
+    {
+      "word": "It",
+      "start": 27.52,
+      "end": 27.97
+    },
+    {
+      "word": "still",
+      "start": 27.97,
+      "end": 28.31
+    },
+    {
+      "word": "counts,",
+      "start": 28.31,
+      "end": 28.79
+    },
+    {
+      "word": "and",
+      "start": 28.79,
+      "end": 29.08
+    },
+    {
+      "word": "the",
+      "start": 29.08,
+      "end": 29.18
+    },
+    {
+      "word": "crew",
+      "start": 29.18,
+      "end": 29.36
+    },
+    {
+      "word": "gets",
+      "start": 29.36,
+      "end": 29.55
+    },
+    {
+      "word": "a",
+      "start": 29.55,
+      "end": 29.75
+    },
+    {
+      "word": "list.",
+      "start": 29.75,
+      "end": 30.18
+    },
+    {
+      "word": "A",
+      "start": 30.24,
+      "end": 30.71
+    },
+    {
+      "word": "damaged",
+      "start": 30.71,
+      "end": 31.06
+    },
+    {
+      "word": "pallet,",
+      "start": 31.06,
+      "end": 31.46
+    },
+    {
+      "word": "an",
+      "start": 31.46,
+      "end": 31.77
+    },
+    {
+      "word": "empty",
+      "start": 31.77,
+      "end": 32.04
+    },
+    {
+      "word": "bin,",
+      "start": 32.04,
+      "end": 32.41
+    },
+    {
+      "word": "a",
+      "start": 32.41,
+      "end": 32.73
+    },
+    {
+      "word": "bad",
+      "start": 32.73,
+      "end": 33.03
+    },
+    {
+      "word": "label.",
+      "start": 33.03,
+      "end": 33.54
+    },
+    {
+      "word": "Dane's",
+      "start": 34.41,
+      "end": 34.895
+    },
+    {
+      "word": "release",
+      "start": 34.895,
+      "end": 35.23
+    },
+    {
+      "word": "says",
+      "start": 35.23,
+      "end": 35.62
+    },
+    {
+      "word": "Expeditors",
+      "start": 35.62,
+      "end": 36.08
+    },
+    {
+      "word": "got",
+      "start": 36.08,
+      "end": 36.64
+    },
+    {
+      "word": "twenty-five",
+      "start": 36.68,
+      "end": 37.2
+    },
+    {
+      "word": "times",
+      "start": 37.2,
+      "end": 37.54
+    },
+    {
+      "word": "more",
+      "start": 37.54,
+      "end": 37.91
+    },
+    {
+      "word": "efficient",
+      "start": 37.91,
+      "end": 38.27
+    },
+    {
+      "word": "at",
+      "start": 38.27,
+      "end": 38.64
+    },
+    {
+      "word": "reconciling",
+      "start": 38.64,
+      "end": 39.18
+    },
+    {
+      "word": "inventory.",
+      "start": 39.18,
+      "end": 39.8
+    },
+    {
+      "word": "It",
+      "start": 40.14,
+      "end": 40.59
+    },
+    {
+      "word": "gives",
+      "start": 40.59,
+      "end": 40.86
+    },
+    {
+      "word": "no",
+      "start": 40.86,
+      "end": 41.21
+    },
+    {
+      "word": "baseline",
+      "start": 41.21,
+      "end": 41.66
+    },
+    {
+      "word": "method",
+      "start": 41.66,
+      "end": 42.03
+    },
+    {
+      "word": "or",
+      "start": 42.03,
+      "end": 42.33
+    },
+    {
+      "word": "sample",
+      "start": 42.33,
+      "end": 42.67
+    },
+    {
+      "word": "size.",
+      "start": 42.67,
+      "end": 43.16
+    },
+    {
+      "word": "What",
+      "start": 43.46,
+      "end": 43.88
+    },
+    {
+      "word": "you",
+      "start": 43.88,
+      "end": 44.08
+    },
+    {
+      "word": "can",
+      "start": 44.08,
+      "end": 44.34
+    },
+    {
+      "word": "check",
+      "start": 44.34,
+      "end": 44.62
+    },
+    {
+      "word": "is",
+      "start": 44.62,
+      "end": 44.82
+    },
+    {
+      "word": "the",
+      "start": 44.82,
+      "end": 45.03
+    },
+    {
+      "word": "daily",
+      "start": 45.03,
+      "end": 45.35
+    },
+    {
+      "word": "list.",
+      "start": 45.35,
+      "end": 45.86
+    },
+    {
+      "word": "How",
+      "start": 46.28,
+      "end": 46.72
+    },
+    {
+      "word": "often",
+      "start": 46.72,
+      "end": 46.92
+    },
+    {
+      "word": "does",
+      "start": 46.92,
+      "end": 47.16
+    },
+    {
+      "word": "anyone",
+      "start": 47.16,
+      "end": 47.47
+    },
+    {
+      "word": "count",
+      "start": 47.47,
+      "end": 47.7
+    },
+    {
+      "word": "the",
+      "start": 47.7,
+      "end": 47.87
+    },
+    {
+      "word": "shelves",
+      "start": 47.87,
+      "end": 48.08
+    },
+    {
+      "word": "where",
+      "start": 48.08,
+      "end": 48.29
+    },
+    {
+      "word": "you",
+      "start": 48.29,
+      "end": 48.49
+    },
+    {
+      "word": "work?",
+      "start": 48.49,
+      "end": 48.82
+    }
+  ],
+  "beats": [
+    0.557,
+    1.068,
+    1.602,
+    2.136,
+    2.647,
+    3.181,
+    3.715,
+    4.226,
+    4.76,
+    5.248,
+    5.782,
+    6.316,
+    6.827,
+    7.384,
+    7.918,
+    8.429,
+    8.94,
+    9.451,
+    9.985,
+    10.519,
+    11.029,
+    11.564,
+    12.098,
+    12.632,
+    13.142,
+    13.677,
+    14.187,
+    14.698,
+    15.209,
+    15.766,
+    16.277,
+    16.811,
+    17.322,
+    17.856,
+    18.367,
+    18.878,
+    19.412,
+    19.923,
+    20.503,
+    21.014,
+    21.525,
+    22.036,
+    22.547,
+    23.057,
+    23.615,
+    24.126,
+    24.66,
+    25.194,
+    25.704,
+    26.215,
+    26.773,
+    27.283,
+    27.818,
+    28.328,
+    28.862,
+    29.396,
+    29.884,
+    30.418,
+    30.929,
+    31.44,
+    31.974,
+    32.531,
+    33.065,
+    33.53,
+    34.087,
+    34.621,
+    35.155,
+    35.689,
+    36.2,
+    36.711,
+    37.222,
+    37.779,
+    38.29,
+    38.801,
+    39.335,
+    39.869,
+    40.38,
+    40.914,
+    41.424,
+    41.958,
+    42.469,
+    42.98,
+    43.514,
+    44.095,
+    44.582,
+    45.093,
+    45.604,
+    46.161,
+    46.672,
+    47.206,
+    47.74,
+    48.274,
+    48.762,
+    49.273
+  ],
+  "timed_at": "2026-12-07T08:31:38+00:00",
+  "run_id": "2026-12-07"
+}
