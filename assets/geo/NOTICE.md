@@ -38,3 +38,10 @@ access constraint but states no licence for redistribution, so the polygons stay
 fetches the file from TPWD, refuses it unless its sha256 is the one the table records, and
 rebuilds the table from it (`county_regions.py --check`). The runner's cache keeps that copy
 between runs and never enters the repository.
+
+## tx-places.json
+
+Texas counties and places with their metro areas, read by `scripts/story_guard.py` to tell a
+place from a company name. Copied unchanged from `TexasAIDocket/assets/geo/tx-places.json`; its
+`sources` field names where each column came from (us-atlas for counties, the OMB 2023 metro
+delineation for metros).
