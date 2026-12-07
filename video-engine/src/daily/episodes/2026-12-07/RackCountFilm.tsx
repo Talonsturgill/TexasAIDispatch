@@ -143,7 +143,7 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
         <g>
           <Building P={P} door={[640, 520, 180, 220]} horizon={1150} />
           <RackFace P={P} x={-60} y={1150} bays={2} levels={3} bayW={300} levelH={260} seed={21} slot={(L, b) => ({tag: 'blank', code: `4${'ABCDEF'[L * 2 + b]}`})} />
-          {person(OKORO, 560, 1650, 2.25, s > 2.7 ? beat(s - 2.7, 'hold', 'reach') : {pose: 'hold'}, s > 2.6 ? 'worried' : 'thinking', 0.15, {holding: <g transform="translate(-66 -84)"><Clipboard P={P} x={0} y={0} w={132} rows={s * 3.2} cross={clamp01((s - 2.6) / 0.5)} rot={-3 + Math.sin(time_s * 1.6) * 1.2} /></g>})}
+          {person(OKORO, 560, 1650, 2.25, s > 2.7 ? beat(s - 2.7, 'hold', 'reach') : {pose: 'hold'}, s > 2.6 ? 'worried' : 'thinking', 0.15, {holding: <g transform="translate(-66 -84)"><ellipse cx={-4} cy={96} rx={14} ry={17} fill={SKIN_V3[6]} stroke={p.ink} strokeWidth={2.5} /><ellipse cx={136} cy={96} rx={14} ry={17} fill={SKIN_V3[6]} stroke={p.ink} strokeWidth={2.5} /><Clipboard P={P} x={0} y={0} w={132} rows={s * 3.2} cross={clamp01((s - 2.6) / 0.5)} rot={-3 + Math.sin(time_s * 1.6) * 1.2} /></g>})}
         </g>,
       );
     }
@@ -166,10 +166,10 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
       const s = Math.max(0, since('s3-tall'));
       const mx = lerp(820, 640, ease(s / 1.0));
       const rule = ease(clamp01((s - 0.9) / 1.0));
-      const mastH = 1060, floorY = 1560, mastTop = floorY - 120 * 1.06 - mastH * 0.86;
+      const mastH = 1000, floorY = 1230, mastTop = floorY - 120 * 1.06 - mastH * 0.86;
       return svg(
         <g>
-          <Building P={P} door={[60, 980, 200, 240]} horizon={1300} />
+          <Building P={P} door={[60, 700, 200, 240]} horizon={1000} />
           <RackFace P={P} x={-30} y={floorY} bays={4} levels={7} bayW={280} levelH={250} seed={31}
             slot={(L, b) => ({tag: L < 5 ? 'blank' : undefined, code: `4${'ABCDE'[L] ?? ''}`})} />
           {person(OKORO, 300, floorY + 10, 0.76, beat(s - 1.2, 'stand', 'hips'), s > 1.2 ? 'surprised' : 'neutral', 0.6)}
@@ -322,7 +322,7 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
       return svg(
         <g>
           <Building P={P} door={[60, 380, 160, 200]} horizon={1350} lamps={false} />
-          <g transform={`rotate(-3 540 760)`}>
+          <g transform={`rotate(${-3 + 2 * Math.sin(Math.max(0, s) * 7) * Math.exp(-Math.max(0, s))} 540 760)`}>
             <Tablet P={P} x={60} y={440} w={760} filled={fill} flags={[2, 17, 30]} flagPop={(i) => pop(s - i * 0.45)} hi={2} />
           </g>
           {['DAMAGED PALLET', 'EMPTY BIN', 'BAD LABEL'].map((t, i) => s - i * 0.45 > 0 && (
@@ -331,7 +331,12 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
               <Txt P={P} x={125} y={-3} size={25} fill={p.paper}>{t}</Txt>
             </g>
           ))}
-          {person(OKORO, 955, 2200, 1.8, beat(s, 'hold', 'point'), s > 0.5 ? 'determined' : 'thinking', -0.7)}
+          {(() => {
+            const k = Math.max(0, Math.min(2, Math.floor((s + 0.1) / 0.45)));
+            const tap = s > 0 ? Math.max(0, Math.sin(((s - k * 0.45) / 0.45) * Math.PI)) : 0;
+            return person(OKORO, 955, 2200, 1.8, s > 0 ? {pose: 'point', fromPose: 'hold', poseBlend: 0.55 + 0.45 * tap} : {pose: 'hold'},
+              s > 1.2 ? 'determined' : s > 0 ? 'surprised' : 'thinking', -0.7);
+          })()}
         </g>,
       );
     }
@@ -400,7 +405,8 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
               <rect x={-250} y={-130} width={500} height={240} fill="none" stroke={p.accent} strokeWidth={14} />
               <Txt P={P} x={0} y={70} size={210} fill={p.accent} spacing={4}>25X</Txt>
             </g>}
-            {/* her near hand gripping the corner, joined to the arm the figure already draws */}
+            {/* her near hand gripping the edge, joined to the arm the figure already draws */}
+            <ellipse cx={-6} cy={-235} rx={30} ry={26} fill={SKIN_V3[6]} stroke={p.ink} strokeWidth={4} />
           </g>
           {/* the stamp itself, wound up then driven onto the sheet */}
           {st > -0.2 && st < 1.2 && <g transform={`translate(${gx - W / 2} ${lerp(-200, gy - Hs / 2 - 60, d)}) rotate(-8)`} opacity={st > 0.8 ? 1 - (st - 0.8) / 0.4 : 1}>
@@ -429,7 +435,7 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
             <rect x={60} y={300} width={280} height={60} fill={p.ink} />
             <Txt P={P} x={200} y={343} size={32} fill={p.paper}>BASELINE</Txt>
           </g>
-          {person(OKORO, 760, 2230, 2.4, beat(s - 0.6, 'crossed', 'reach'), s > 0.6 ? (s > 2.2 ? 'smug' : 'surprised') : 'thinking', -0.45)}
+          {person(OKORO, 300, 2230, 2.4, beat(s - 0.6, 'crossed', 'raise'), s > 0.6 ? (s > 2.2 ? 'smug' : 'surprised') : 'thinking', 0.4)}
         </g>,
       );
     }
@@ -446,12 +452,21 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
           {/* the stack of daily lists on the receiving desk */}
           <rect x={60} y={1260} width={420} height={40} fill={P.wood} stroke={p.ink} strokeWidth={4} />
           {Array.from({length: 7}, (_, k) => <rect key={k} x={130 + (k % 2) * 6} y={1250 - k * 12} width={240} height={12} fill={p.paper} stroke={p.ink} strokeWidth={2} />)}
-          <g transform={`translate(${lerp(130, 160, lift)} ${lerp(1160, 980, lift)}) rotate(${-8 * lift})`}>
-            <rect x={0} y={0} width={240} height={300} fill={p.paper} stroke={p.ink} strokeWidth={4} />
-            <Txt P={P} x={120} y={44} size={24}>DAILY LIST</Txt>
-            {[0, 1, 2].map((k) => <rect key={k} x={24} y={80 + k * 50} width={190} height={30} fill={p.accent} />)}
+          <g transform={`translate(${lerp(140, 430, lift)} ${lerp(1150, 560, lift)}) rotate(${-4 + 4 * lift}) scale(${lerp(0.6, 1, lift)})`}>
+            <rect x={8} y={10} width={420} height={470} fill={rgba(p.ink, 0.2)} />
+            <rect x={0} y={0} width={420} height={470} fill={p.paper} stroke={p.ink} strokeWidth={5} />
+            <rect x={0} y={0} width={420} height={70} fill={p.ink} />
+            <Txt P={P} x={210} y={48} size={32} fill={p.paper}>DAILY LIST · AISLE 4</Txt>
+            {['4C  EMPTY BIN', '4G  DAMAGED', '4K  LABEL'].map((r, k) => <g key={r}>
+              <rect x={24} y={100 + k * 74} width={372} height={56} fill={p.accent} />
+              <Txt P={P} x={42} y={140 + k * 74} size={30} anchor="start" fill={p.paper}>{r}</Txt>
+            </g>)}
+            {Array.from({length: 4}, (_, k) => <g key={k}>
+              <rect x={24} y={330 + k * 34} width={372} height={22} fill={rgba(p.accent2, 0.35)} />
+            </g>)}
+            {[0, 1].map((k) => <ellipse key={k} cx={k ? 418 : 2} cy={300} rx={26} ry={34} fill={SKIN_V3[1]} stroke={p.ink} strokeWidth={4} />)}
           </g>
-          {person(NGUYEN, 300, 1640, 1.5, beat(s - 0.2, 'stand', 'raise'), s > 0.6 ? 'thinking' : 'neutral', 0.5)}
+          {person(NGUYEN, 640, 1700, 1.5, beat(s - 0.2, 'stand', 'reach'), s > 0.6 ? 'thinking' : 'neutral', -0.2)}
         </g>,
       );
     }
