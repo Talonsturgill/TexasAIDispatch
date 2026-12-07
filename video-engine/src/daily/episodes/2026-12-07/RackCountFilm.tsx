@@ -92,10 +92,10 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
   );
   const stepTag = (n: string, text: string, x: number, y: number, s: number, on: number) => on > 0 && (
     <g transform={`translate(${x} ${y}) scale(${pop(s)})`}>
-      <rect x={-12} y={-46} width={text.length * 22 + 90} height={66} fill={p.paper} stroke={p.ink} strokeWidth={4} />
-      <circle cx={22} cy={-13} r={22} fill={p.ink} />
-      <Txt P={P} x={22} y={-3} size={28} fill={p.paper}>{n}</Txt>
-      <Txt P={P} x={58} y={-1} size={32} anchor="start">{text}</Txt>
+      <rect x={-12} y={-46} width={text.length * 22 + (n ? 90 : 40)} height={66} fill={p.paper} stroke={p.ink} strokeWidth={4} />
+      {n && <circle cx={22} cy={-13} r={22} fill={p.ink} />}
+      {n && <Txt P={P} x={22} y={-3} size={28} fill={p.paper}>{n}</Txt>}
+      <Txt P={P} x={n ? 58 : 14} y={-1} size={32} anchor="start">{text}</Txt>
     </g>
   );
 
@@ -148,7 +148,7 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
           <Calendar P={P} x={80} y={440} w={720} title="DECEMBER"
             marks={(d) => (lonely.includes(d) ? 'count' : s > 0 && d < 31 ? 'tick' : null)}
             pop={(d) => (lonely.includes(d) ? 1 : pop(s - d * 0.035, 0.3))} />
-          {person(OKORO, 900, 2030, 2.0, s > 0 ? beat(s, 'crossed', 'hips') : {pose: 'crossed'}, s > 0.3 ? 'surprised' : 'neutral', -0.7)}
+          {person(OKORO, 900, 2030, 2.0, s > 0 ? beat(s, 'crossed', 'point') : {pose: 'crossed'}, s > 0.3 ? 'surprised' : 'neutral', -0.7)}
         </g>,
       );
     }
@@ -228,9 +228,9 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
           })}
           {rd(2) > 0 && [1, 2, 3].map((k) => <path key={k} d={`M${300 + k * 60 * rd(2)} ${760 - k * 40} A${k * 70} ${k * 70} 0 0 1 ${300 + k * 60 * rd(2)} ${840 + k * 40}`}
             fill="none" stroke={p.accent2} strokeWidth={6} opacity={1 - k * 0.2} />)}
-          {stepTag('1', 'CAMERA', 470, 1180, s, rd(0))}
-          {stepTag('', 'LIDAR', 720, 1180, s - 0.55, rd(1))}
-          {stepTag('', 'RFID', 900, 1180, s - 1.1, rd(2))}
+          {stepTag('', 'CAMERA', 440, 572, s, rd(0))}
+          {stepTag('', 'LIDAR', 668, 572, s - 0.55, rd(1))}
+          {stepTag('', 'RFID', 872, 572, s - 1.1, rd(2))}
         </g>,
       );
     }
@@ -294,13 +294,13 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
     case 'rack-flag': {
       const s = Math.max(0, since('s5-rack'));
       const mx = lerp(-120, 340, ease(s / 2.2));
-      const flipped = s > 0.9;
+      const flipped = s > 0.2;
       return svg(
         <g>
           <Building P={P} door={[780, 420, 200, 230]} horizon={1300} />
           <RackFace P={P} x={-30} y={1500} bays={3} levels={4} bayW={370} levelH={320} seed={51}
             slot={(L, b) => (L === 2 && b === 1 ? {tag: flipped ? 'flag' : 'known', empty: true, code: '4C', label: 'EMPTY BIN'}
-              : {tag: 'known', code: `4${'ABDEFGHJKLM'[L * 3 + b] ?? ''}`, damaged: L === 1 && b === 2})} tagScale={1.3} />
+              : {tag: 'known', code: `4${'ABDEFGHJKLMNP'[L * 3 + b]}`, damaged: L === 1 && b === 2})} tagScale={1.3} />
           <ScanMast P={P} x={mx} y={1560} h={1000} bar={0.15 + 0.1 * Math.sin(time_s * 3)} beam={0.6} spin={mx / 30} />
           {person(OKORO, 860, 1820, 1.25, beat(s - 1.0, 'stand', 'point'), s > 1.0 ? 'surprised' : 'thinking', -0.6)}
         </g>,
@@ -383,7 +383,7 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
             <rect x={60} y={300} width={280} height={60} fill={p.ink} />
             <Txt P={P} x={200} y={343} size={32} fill={p.paper}>BASELINE</Txt>
           </g>
-          {person(OKORO, 700, 2120, 2.2, beat(s - 1.0, 'crossed', 'hips'), s > 1.0 ? 'smug' : 'thinking', lerp(0.4, -0.3, ease(clamp01((s - 0.9) / 0.5))))}
+          {person(OKORO, 700, 2120, 2.2, beat(s - 1.0, 'crossed', 'shrug'), s > 1.0 ? 'smug' : 'thinking', lerp(0.4, -0.3, ease(clamp01((s - 0.9) / 0.5))))}
         </g>,
       );
     }
