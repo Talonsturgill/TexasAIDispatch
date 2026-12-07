@@ -122,7 +122,17 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
           {Array.from({length: strokes}, (_, k) => k === 4
             ? <path key={k} d="M290 880 L470 840" stroke={mix(p.ink, p.shade, 0.3)} strokeWidth={9} strokeLinecap="round" />
             : <path key={k} d={`M${300 + k * 34} 820 l8 70`} stroke={mix(p.ink, p.shade, 0.3)} strokeWidth={9} strokeLinecap="round" />)}
-          {person(OKORO, 820, 2060, 2.3, s > 0 ? beat(s, 'hold', 'point') : {pose: 'hold'}, sweep > 0.4 && sweep < 0.9 ? 'surprised' : 'thinking', -0.6)}
+          {(() => {
+            const k = Math.min(5, strokes);
+            const hx = 330 + k * 34 + Math.sin(time_s * 30) * (s > 0 && strokes < 6 ? 4 : 0), hy = 900;
+            return <g>
+              <path d={`M${hx + 40} ${hy + 40} L1180 ${hy + 520}`} stroke={mix(P.hivis, p.ink, 0.06)} strokeWidth={150} strokeLinecap="round" />
+              <path d={`M${hx + 120} ${hy + 120} L1180 ${hy + 560}`} stroke={rgba(p.ink, 0.25)} strokeWidth={10} />
+              <ellipse cx={hx + 40} cy={hy + 30} rx={62} ry={50} fill={SKIN_V3[6]} stroke={p.ink} strokeWidth={5} />
+              <path d={`M${hx - 30} ${hy - 26} L${hx + 70} ${hy + 30}`} stroke={P.beam} strokeWidth={16} strokeLinecap="round" />
+              <path d={`M${hx - 30} ${hy - 26} L${hx - 44} ${hy - 34}`} stroke={p.ink} strokeWidth={10} strokeLinecap="round" />
+            </g>;
+          })()}
         </g>,
       );
     }
@@ -132,9 +142,8 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
       return svg(
         <g>
           <Building P={P} door={[640, 520, 180, 220]} horizon={1150} />
-          <RackFace P={P} x={-60} y={1150} bays={2} levels={3} bayW={300} levelH={260} seed={21} slot={(L, b) => ({tag: 'blank', code: `4${'ABC'[L]}${b}`})} />
-          <Clipboard P={P} x={490} y={470} w={500} rows={s * 3.2} cross={clamp01((s - 2.6) / 0.5)} rot={-4 + Math.sin(time_s * 1.6) * 0.8} />
-          {person(OKORO, 250, 2080, 2.2, s > 2.6 ? beat(s - 2.6, 'hold', 'shrug') : {pose: 'hold'}, s > 2.6 ? 'worried' : 'thinking', 0.55)}
+          <RackFace P={P} x={-60} y={1150} bays={2} levels={3} bayW={300} levelH={260} seed={21} slot={(L, b) => ({tag: 'blank', code: `4${'ABCDEF'[L * 2 + b]}`})} />
+          {person(OKORO, 560, 1650, 2.25, {pose: 'hold'}, s > 2.6 ? 'worried' : 'thinking', 0.15, {holding: <g transform="translate(-66 -84)"><Clipboard P={P} x={0} y={0} w={132} rows={s * 3.2} cross={clamp01((s - 2.6) / 0.5)} rot={-3 + Math.sin(time_s * 1.6) * 1.2} /></g>})}
         </g>,
       );
     }
@@ -327,6 +336,43 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
       );
     }
     // ------------------------------------------------------------------ s6-a: the release in her hands, 25X stamps down
+    case 'stamp-close': {
+      const st = since('s6-stamp');
+      const d = drive(st, 0.16, 0.2);
+      const hit = jolt(st - 0.36);
+      const lower = ease(clamp01((st - 1.7) / 0.6)) * 430;
+      const sy = 20 * hit + lower;
+      return svg(
+        <g>
+          <Building P={P} door={[820, 240, 170, 190]} horizon={1350} lamps={false} />
+          {/* she is behind the sheet; when she lowers it her face is there, eyebrows up */}
+          {person(OKORO, 540, 1830, 2.6, {pose: 'hold'}, st > 1.9 ? 'surprised' : 'thinking', 0.05)}
+          <g transform={`translate(0 ${sy}) rotate(${-1.5 + hit * 1.2} 540 780)`}>
+            <rect x={98} y={392} width={884} height={800} fill={rgba(p.ink, 0.2)} />
+            <rect x={90} y={380} width={884} height={800} fill={mix(p.paper, '#ffffff', 0.5)} stroke={p.ink} strokeWidth={6} />
+            <Txt P={P} x={140} y={460} size={34} anchor="start">DANE TECHNOLOGIES · RELEASE</Txt>
+            <Txt P={P} x={140} y={506} size={26} anchor="start" body>MINNEAPOLIS, DEC. 2</Txt>
+            {Array.from({length: 11}, (_, k) => <rect key={k} x={140} y={550 + k * 52} width={hash01(k * 5) * 260 + 480} height={16} fill={mix(p.paper, p.shade, 0.35)} />)}
+            {st > 0.3 && <g transform={`translate(540 800) rotate(-8) scale(${1.15 + 0.08 * hit})`}>
+              <rect x={-260} y={-135} width={520} height={250} fill="none" stroke={p.accent} strokeWidth={16} />
+              <Txt P={P} x={0} y={74} size={220} fill={p.accent} spacing={4}>25X</Txt>
+            </g>}
+            {/* her two hands on the side edges, fingers over the front, sleeves running down behind the sheet */}
+            {[[96, 900, -1], [968, 900, 1]].map(([hx, hy, side], i) => (
+              <g key={i} transform={`translate(${hx + side * 6 * hit} ${hy})`}>
+                <rect x={-34} y={-40} width={68} height={92} rx={30} fill={SKIN_V3[6]} stroke={p.ink} strokeWidth={5} />
+                {[0, 1, 2].map((k) => <path key={k} d={`M${-side * 30} ${-18 + k * 24} L${side * 8} ${-18 + k * 24}`} stroke={p.ink} strokeWidth={3} />)}
+              </g>
+            ))}
+          </g>
+          {/* the stamp, wound up then driven */}
+          {st > -0.2 && st < 1.1 && <g transform={`translate(540 ${lerp(-260, 690 + sy, d)}) rotate(-8)`} opacity={st > 0.75 ? 1 - (st - 0.75) / 0.35 : 1}>
+            <rect x={-70} y={-300} width={140} height={230} rx={24} fill={P.wood} stroke={p.ink} strokeWidth={6} />
+            <rect x={-260} y={-80} width={520} height={80} fill={P.robotDark} stroke={p.ink} strokeWidth={6} />
+          </g>}
+        </g>,
+      );
+    }
     case 'release-25x': {
       const sh = since('s6-sheet'), st = since('s6-stamp');
       const raise = ease(clamp01((sh + 0.2) / 0.7));
@@ -371,7 +417,7 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
       const drop = drive(s - 0.3, 0.12, 0.25);
       return svg(
         <g>
-          <Building P={P} door={[820, 1000, 180, 200]} horizon={1300} lamps={false} />
+          <Building P={P} door={[860, 980, 160, 190]} horizon={1560} lamps />
           <g transform="translate(90 560) rotate(-6)">
             <rect x={0} y={0} width={400} height={220} fill="none" stroke={p.accent} strokeWidth={12} />
             <Txt P={P} x={200} y={175} size={170} fill={p.accent}>25X</Txt>
@@ -383,7 +429,7 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
             <rect x={60} y={300} width={280} height={60} fill={p.ink} />
             <Txt P={P} x={200} y={343} size={32} fill={p.paper}>BASELINE</Txt>
           </g>
-          {person(OKORO, 700, 2120, 2.2, beat(s - 1.0, 'crossed', 'shrug'), s > 1.0 ? 'smug' : 'thinking', lerp(0.4, -0.3, ease(clamp01((s - 0.9) / 0.5))))}
+          {person(OKORO, 760, 2230, 2.4, beat(s - 0.6, 'crossed', 'reach'), s > 0.6 ? (s > 2.2 ? 'smug' : 'surprised') : 'thinking', -0.45)}
         </g>,
       );
     }
@@ -417,7 +463,7 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
       const jx = lerp(520, 1010, push) + (filled ? jolt(s - 1.1) * 8 : 0);
       const bayX = 470, bayW = 560, floorY = 1150, lvl = 330;
       return svg(
-        <g>
+        <g transform="translate(760 1000) scale(1.35) translate(-760 -1000)">
           <Building P={P} door={[110, 420, 180, 210]} horizon={floorY} />
           <RackFace P={P} x={-90} y={floorY} bays={2} levels={3} bayW={bayW} levelH={lvl} seed={61}
             slot={(L, b) => (L === 0 && b === 1 ? {empty: true} : {tag: 'known', code: ''})} tagScale={0.95} />
@@ -439,7 +485,7 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
           <Building P={P} door={[475, 640, 130, 170]} horizon={830} />
           <Aisle P={P} />
           <Lift P={P} x={250} y={1640} lift={620} s={0.9} />
-          {person(OKORO, lerp(700, 640, clamp01(shot_s / 1.6)), lerp(1760, 1640, clamp01(shot_s / 1.6)), 0.95, {pose: 'hold'}, 'happy', 0.2, {walk: time_s})}
+          {person(OKORO, lerp(700, 640, clamp01(shot_s / 1.6)), lerp(1560, 1470, clamp01(shot_s / 1.6)), 0.8, {pose: 'hold'}, 'happy', 0.2, {walk: time_s})}
           <ScanMast P={P} x={lerp(560, 600, s / 1.4)} y={lerp(1400, 1280, s / 1.4)} h={lerp(640, 520, s / 1.4)} bar={0.5 + 0.4 * Math.sin(time_s * 2.5)} beam={0.4} spin={time_s * 5} />
         </g>,
       );
