@@ -143,7 +143,7 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
         <g>
           <Building P={P} door={[640, 520, 180, 220]} horizon={1150} />
           <RackFace P={P} x={-60} y={1150} bays={2} levels={3} bayW={300} levelH={260} seed={21} slot={(L, b) => ({tag: 'blank', code: `4${'ABCDEF'[L * 2 + b]}`})} />
-          {person(OKORO, 560, 1650, 2.25, {pose: 'hold'}, s > 2.6 ? 'worried' : 'thinking', 0.15, {holding: <g transform="translate(-66 -84)"><Clipboard P={P} x={0} y={0} w={132} rows={s * 3.2} cross={clamp01((s - 2.6) / 0.5)} rot={-3 + Math.sin(time_s * 1.6) * 1.2} /></g>})}
+          {person(OKORO, 560, 1650, 2.25, s > 2.7 ? beat(s - 2.7, 'hold', 'reach') : {pose: 'hold'}, s > 2.6 ? 'worried' : 'thinking', 0.15, {holding: <g transform="translate(-66 -84)"><Clipboard P={P} x={0} y={0} w={132} rows={s * 3.2} cross={clamp01((s - 2.6) / 0.5)} rot={-3 + Math.sin(time_s * 1.6) * 1.2} /></g>})}
         </g>,
       );
     }
@@ -273,7 +273,7 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
               <Txt P={P} x={110} y={2} size={30} fill={c.ok ? p.ink : p.paper}>{c.t}</Txt>
             </g>;
           })}
-          {person(OKORO, 200, 2280, 2.2, beat(s - 1.6, 'hold', 'point'), s > 1.6 ? 'determined' : 'thinking', 0.5)}
+          {person(OKORO, 200, 2120, 2.0, beat(s - 1.6, 'hold', 'point'), s > 1.6 ? 'determined' : 'thinking', 0.5)}
         </g>,
       );
     }
@@ -340,25 +340,25 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
       const st = since('s6-stamp');
       const d = drive(st, 0.16, 0.2);
       const hit = jolt(st - 0.36);
-      const lower = ease(clamp01((st - 1.7) / 0.6)) * 430;
+      const lower = ease(clamp01((st - 1.7) / 0.6)) * 340;
       const sy = 20 * hit + lower;
       return svg(
         <g>
           <Building P={P} door={[820, 240, 170, 190]} horizon={1350} lamps={false} />
           {/* she is behind the sheet; when she lowers it her face is there, eyebrows up */}
-          {person(OKORO, 540, 1830, 2.6, {pose: 'hold'}, st > 1.9 ? 'surprised' : 'thinking', 0.05)}
-          <g transform={`translate(0 ${sy}) rotate(${-1.5 + hit * 1.2} 540 780)`}>
-            <rect x={98} y={392} width={884} height={800} fill={rgba(p.ink, 0.2)} />
-            <rect x={90} y={380} width={884} height={800} fill={mix(p.paper, '#ffffff', 0.5)} stroke={p.ink} strokeWidth={6} />
-            <Txt P={P} x={140} y={460} size={34} anchor="start">DANE TECHNOLOGIES · RELEASE</Txt>
-            <Txt P={P} x={140} y={506} size={26} anchor="start" body>MINNEAPOLIS, DEC. 2</Txt>
-            {Array.from({length: 11}, (_, k) => <rect key={k} x={140} y={550 + k * 52} width={hash01(k * 5) * 260 + 480} height={16} fill={mix(p.paper, p.shade, 0.35)} />)}
-            {st > 0.3 && <g transform={`translate(540 800) rotate(-8) scale(${1.15 + 0.08 * hit})`}>
+          {person(OKORO, 540, 1740, 2.6, {pose: 'hold'}, st > 1.9 ? 'surprised' : 'thinking', 0.05)}
+          <g transform={`translate(0 ${sy}) rotate(${-1.5 + hit * 1.2} 540 500)`}>
+            <rect x={98} y={162} width={884} height={660} fill={rgba(p.ink, 0.2)} />
+            <rect x={90} y={150} width={884} height={660} fill={mix(p.paper, '#ffffff', 0.5)} stroke={p.ink} strokeWidth={6} />
+            <Txt P={P} x={140} y={230} size={34} anchor="start">DANE TECHNOLOGIES · RELEASE</Txt>
+            <Txt P={P} x={140} y={276} size={26} anchor="start" body>MINNEAPOLIS, DEC. 2</Txt>
+            {Array.from({length: 9}, (_, k) => <rect key={k} x={140} y={320 + k * 52} width={hash01(k * 5) * 260 + 480} height={16} fill={mix(p.paper, p.shade, 0.35)} />)}
+            {st > 0.3 && <g transform={`translate(540 540) rotate(-8) scale(${1.15 + 0.08 * hit})`}>
               <rect x={-260} y={-135} width={520} height={250} fill="none" stroke={p.accent} strokeWidth={16} />
               <Txt P={P} x={0} y={74} size={220} fill={p.accent} spacing={4}>25X</Txt>
             </g>}
             {/* her two hands on the side edges, fingers over the front, sleeves running down behind the sheet */}
-            {[[96, 900, -1], [968, 900, 1]].map(([hx, hy, side], i) => (
+            {[[96, 640, -1], [968, 640, 1]].map(([hx, hy, side], i) => (
               <g key={i} transform={`translate(${hx + side * 6 * hit} ${hy})`}>
                 <rect x={-34} y={-40} width={68} height={92} rx={30} fill={SKIN_V3[6]} stroke={p.ink} strokeWidth={5} />
                 {[0, 1, 2].map((k) => <path key={k} d={`M${-side * 30} ${-18 + k * 24} L${side * 8} ${-18 + k * 24}`} stroke={p.ink} strokeWidth={3} />)}
@@ -366,7 +366,7 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
             ))}
           </g>
           {/* the stamp, wound up then driven */}
-          {st > -0.2 && st < 1.1 && <g transform={`translate(540 ${lerp(-260, 690 + sy, d)}) rotate(-8)`} opacity={st > 0.75 ? 1 - (st - 0.75) / 0.35 : 1}>
+          {st > -0.2 && st < 1.1 && <g transform={`translate(540 ${lerp(-260, 430 + sy, d)}) rotate(-8)`} opacity={st > 0.75 ? 1 - (st - 0.75) / 0.35 : 1}>
             <rect x={-70} y={-300} width={140} height={230} rx={24} fill={P.wood} stroke={p.ink} strokeWidth={6} />
             <rect x={-260} y={-80} width={520} height={80} fill={P.robotDark} stroke={p.ink} strokeWidth={6} />
           </g>}
@@ -401,7 +401,6 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
               <Txt P={P} x={0} y={70} size={210} fill={p.accent} spacing={4}>25X</Txt>
             </g>}
             {/* her near hand gripping the corner, joined to the arm the figure already draws */}
-            <ellipse cx={-6} cy={-235} rx={26} ry={22} fill={SKIN_V3[6]} stroke={p.ink} strokeWidth={4} />
           </g>
           {/* the stamp itself, wound up then driven onto the sheet */}
           {st > -0.2 && st < 1.2 && <g transform={`translate(${gx - W / 2} ${lerp(-200, gy - Hs / 2 - 60, d)}) rotate(-8)`} opacity={st > 0.8 ? 1 - (st - 0.8) / 0.4 : 1}>
@@ -425,7 +424,8 @@ export const RackCountFilm: React.FC<FilmRenderProps> = ({board, shot, time_s, s
           <Txt P={P} x={540} y={720} size={90}>÷</Txt>
           <g transform={`translate(600 ${lerp(-300, 520, drop)})`}>
             <rect x={0} y={0} width={400} height={280} fill={rgba(p.paper, 0.6)} stroke={p.ink} strokeWidth={7} strokeDasharray="28 18" />
-            <Txt P={P} x={200} y={160} size={34} fill={shd(p.ink, 0.2)}>?</Txt>
+            <path d="M150 110 C150 50 250 50 250 110 C250 150 200 150 200 190 M200 225 L200 232" fill="none" stroke={mix(p.ink, p.shade, 0.3)} strokeWidth={14}
+              strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - ease(clamp01((s - 1.2) / 0.9))} />
             <rect x={60} y={300} width={280} height={60} fill={p.ink} />
             <Txt P={P} x={200} y={343} size={32} fill={p.paper}>BASELINE</Txt>
           </g>
