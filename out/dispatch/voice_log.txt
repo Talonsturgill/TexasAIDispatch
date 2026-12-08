@@ -1,0 +1,35 @@
+lean: wrote out/dispatch/vo_script.txt, 119 words, 8 scenes
+lean: voice attempt 1 (Charon)
+  take1  40.0s  -20.0 LUFS  spread 6.93 st  (gemini-3.1-flash-tts-preview)
+
+vo_synth: 1 take(s) -> /home/runner/work/TexasAIDispatch/TexasAIDispatch/out/dispatch/takes/try1/takes.json. Grade with vo_soundcheck.
+    [  FAIL] take1  acc 0.991  var 6.93  40.0s  -20.0 LUFS
+               - A FIGURE IS WRONG. the script says 2,027 and the take does not. Word accuracy cannot see this, because the script spells figures out and the transcriber writes them as digits, so the tokens never match whatever the take said.
+               - A FIGURE IS WRONG. the take says 47 and the script does not. Word accuracy cannot see this, because the script spells figures out and the transcriber writes them as digits, so the tokens never match whatever the take said.
+    
+    vo_soundcheck: NO TAKE PASSED. Re-synth. If the failures are duration, the fix is a shorter script, never a stretch.
+lean: the soundcheck refused that take (wrong words, or a tag read aloud). Trying again.
+lean: voice attempt 2 (Charon)
+  take1  41.2s  -21.6 LUFS  spread 5.62 st  (gemini-3.1-flash-tts-preview)
+
+vo_synth: 1 take(s) -> /home/runner/work/TexasAIDispatch/TexasAIDispatch/out/dispatch/takes/try2/takes.json. Grade with vo_soundcheck.
+    [CHOSEN] take1  acc 0.991  var 5.62  41.2s  -21.6 LUFS
+    
+    vo_soundcheck: chose take1
+    mix: 42.64s at -16.08 LUFS (gain +2.12 dB), 0 sound events, time_stretch 1.0
+lean: forced alignment (about half a minute)
+    vo_align: ASR does not reconcile with the locked script: - harmattan ?       -
+     + harmatan - harmattan ?       -
+     + harmatan
+lean: the strict aligner disagreed with the recognizer's spelling, so the captions are
+      timed from the recognizer's measured word times instead.  + harmatan
+lean: 21 cues from 115 recognized words
+lean: timed. Story 42.34s plus 5s credits, 8 scenes, 16 shots, 21 cues, 29 sounds.
+    s1      0.00 to   8.40  What gets built inside DUNE Austin? Harmattan AI says it
+    s2      8.40 to  12.27  The company says the site covers one hundred thousand sq
+    s3     12.27 to  15.48  Offices and a factory floor, in one building.
+    s4     15.48 to  21.58  Harmattan AI says it builds mission ready systems for ai
+    s5     21.58 to  26.64  The company says it operates across the United States, E
+    s6     26.64 to  32.30  Its own target is more than three hundred additional job
+    s7     32.30 to  38.23  The announcement does not say where the site is, when it
+    s8     38.23 to  42.34  What would you want to know about DUNE Austin before it 

@@ -1,0 +1,31 @@
+{
+  "voice_sha256": "0adfc6ccbebd6cc53dbb025e95f116e81117e96a1c0cee69b31e97bf37a2e967",
+  "model_sha256": "c6138d6d58ecc8322097e0f987c32f1be8bb0a18532a3f88f734d1bbf9c41e5d",
+  "engine": "whisper.cpp",
+  "version": "1.9.2",
+  "dtw": "small.en",
+  "flash_attention": false,
+  "analysis_duration_s": 42.441271,
+  "asr_sha256": "8ee77adcb5316ece434455c9646cfb1073063716b3ca5a3024126283c4cf0e25",
+  "command": [
+    "whisper-cli",
+    "-m",
+    "/home/runner/aligner/ggml-small.en.bin",
+    "-f",
+    "/home/runner/work/TexasAIDispatch/TexasAIDispatch/out/dispatch/align/alignment-16k.wav",
+    "-l",
+    "en",
+    "-ojf",
+    "-of",
+    "/home/runner/work/TexasAIDispatch/TexasAIDispatch/out/dispatch/align/acoustic-asr",
+    "-dtw",
+    "small.en",
+    "-nfa",
+    "-ml",
+    "1",
+    "-sow",
+    "-t",
+    "4",
+    "-np"
+  ]
+}
