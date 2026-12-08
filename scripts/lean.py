@@ -58,6 +58,8 @@ MARKER = OUT / "lean_run.json"
 CONFIG = REPO / "config" / "lean_routine.json"
 PY = sys.executable
 RAW = "https://raw.githubusercontent.com/Talonsturgill/TexasAIDispatch/main"
+sys.path.insert(0, str(REPO / "scripts"))
+import paid_outputs  # noqa: E402  every paid output is kept; a paid run that ships nothing fails
 SITE = "https://texasaidocket.com/videos/"
 
 BANNED_COPY = [
@@ -116,7 +118,9 @@ def run(cmd: list[str], cwd: Path = REPO, check: bool = True, quiet: bool = Fals
 def marker() -> dict:
     if not MARKER.is_file():
         raise Problem("no run is armed. Start one: lean.py init --date YYYY-MM-DD")
-    return read(MARKER)
+    m = read(MARKER)
+    os.environ.setdefault("PAID_RUN_ID", f"dispatch-{m.get('date')}")
+    return m
 
 
 def run_dir(date: str) -> Path:
@@ -163,6 +167,17 @@ def cmd_init(a) -> int:
         run([PY, "scripts/foley.py", "--build", "assets/sfx"], check=False)
     if run_dir(a.date).joinpath("dispatch.mp4").is_file():
         print(f"lean: runs/{a.date}/dispatch.mp4 already exists. This date shipped. Do not remake it.")
+    # Owner, December 8th, 2026: "Don't you ever burn money and receive no output." A run that paid
+    # and never shipped left its outputs on the paid-assets branch; bring them here to reuse first.
+    os.environ["PAID_RUN_ID"] = f"dispatch-{a.date}"
+    try:
+        waiting = paid_outputs.latest_unpublished(REPO)
+        if waiting:
+            paid_outputs.restore(waiting, OUT / "carried")
+            print(f"lean: {waiting} paid for outputs and shipped nothing. They are in "
+                  f"out/dispatch/carried/. Use what fits today's film before paying for anything new.")
+    except Exception as exc:  # noqa: BLE001
+        print(f"lean: could not check the paid-assets branch ({exc}); carrying on.")
     print(f"lean: armed {a.date}. Scratch is out/dispatch/. Author out/dispatch/board.json and "
           "out/dispatch/claims.json, then: lean.py check --board")
     return 0
@@ -1666,6 +1681,7 @@ def cmd_deliver(a) -> int:
         (REPO / "ledger" / "dispatch_history.json").write_text(json.dumps(history, indent=2, ensure_ascii=False) + "\n",
                                                                 encoding="utf-8")
     size = (dest / "dispatch.mp4").stat().st_size / 1e6
+    paid_outputs.mark_published()   # this run's paid voice and beat shipped; the next run starts clean
     print(f"lean: runs/{date}/ holds the edition ({size:.1f} MB). NEXT: lean.py email, commit, push, open a READY "
           f"pull request, merge it, then the Docket feed, the Gmail draft and the social posts.")
     return 0
@@ -1975,6 +1991,7 @@ def cmd_no_exit(a) -> int:
         print(f"lean no-exit: {date} is delivered. The run may end.")
         return 0
     todo = next(label for label, done in rows if not done)
+    paid_outputs.verify(0)   # loud when this run paid for outputs and has shipped none of them
     print(f"lean no-exit: {date} IS NOT DELIVERED. Next thing owed: {todo}. There is no stop state short of a "
           "delivered film. Out of time, context or budget means a simpler film, never no film. Carry on.")
     return 1

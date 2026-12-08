@@ -14,6 +14,9 @@ import re
 import time
 import uuid
 import requests
+import sys as _sys_po
+_sys_po.path.insert(0, str(Path(__file__).resolve().parent))
+import paid_outputs  # noqa: E402
 from production_quality import policy, digest
 from run_controller import read_state, reserve, record_telemetry, event, save, now
 
@@ -290,6 +293,7 @@ def probe_claimed(state, target, root, previous=None):
     started = time.monotonic(); tokens = 0; status = None
     receipt = {**attempt, 'available': False, 'http_status': None}
     try:
+        paid_outputs.refuse(model)
         response = requests.post('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',
             headers={'x-goog-api-key': key}, json={'contents': [{'role': 'user', 'parts': [{'text': 'Reply OK.'}]}],
                 'generationConfig': {'maxOutputTokens': 64}}, timeout=(30, 90))

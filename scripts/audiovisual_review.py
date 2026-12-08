@@ -12,6 +12,9 @@ import uuid
 from urllib.parse import urlparse
 from pathlib import Path
 import requests
+import sys as _sys_po
+_sys_po.path.insert(0, str(Path(__file__).resolve().parent))
+import paid_outputs  # noqa: E402
 from production_quality import policy, digest, av_problems
 from run_controller import reserve, record_telemetry
 from quality_contract import prompt as quality_prompt
@@ -278,6 +281,7 @@ def _review_serial(film, role, state, out):
     model = policy()["av_model"]
     started = time.monotonic()
     try:
+        paid_outputs.refuse(model)
         response = requests.post(
             f"https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent?alt=sse",
             headers={"x-goog-api-key": key}, json=payload, timeout=(30, 180), stream=True)
