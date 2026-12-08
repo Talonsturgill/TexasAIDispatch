@@ -346,7 +346,7 @@ jobs:
           # The owner, December 7th, 2026: no story, and no topic, twice inside seven days on any
           # platform, unless something is massive. The publish helper's tests cover the gate.
           python3 scripts/story_guard.py self-test
-          cd scripts && python3 upload_post_rest_test.py
+          cd scripts && python3 upload_post_rest_test.py && python3 pacing_test.py
 
       - name: A drawing nothing can stage is dead weight
         run: |
