@@ -60,9 +60,11 @@ in code. So a painted film:
   (`board.cast_bible`) and sending the sheets with every shot they appear in;
 - **paints the place from the county**: the scene's real region goes into every prompt (the first
   law of drawing Texas: style is free, place is not);
-- **animates up to four hero shots** (`shot.move`) from their paintings with Gemini Omni Flash, and
-  moves every other shot with its own camera, a sweep of light and the air in it
-  (`video-engine/src/look3/Painted.tsx`);
+- **animates every painted shot like a cartoon** with Gemini Omni Flash: the painting is the first
+  frame, the cast sheets go with it as references so faces hold, and `shot.move` is the acting. The
+  owner, December 8th, 2026: "in Dream Chase AI, his characters move. It's like a literally cartoon.
+  So why would we not do that?" A shot whose clip fails keeps its still with its own camera, a sweep
+  of light and the air in it (`video-engine/src/look3/Painted.tsx`);
 - **never lets a painting carry text.** Every number, name, label and caption is still drawn by
   the film over the painting, from the sourced claims, exactly as in look v3.
 
@@ -76,8 +78,8 @@ A refused painting or clip never stops a film: that shot keeps its code drawing,
   what, where, in what light. One sentence, concrete, no words or signs in it.
 - `paint_from` with `focus` (`{"x": 0.5, "y": 0.35}`) reuses another shot's painting tighter, so a
   wide and a close come from one painting.
-- `move` on up to four hero shots: the hook, the turn and the last image. Say the motion as acting
-  ("she looks up from the screen and lets out a breath").
+- `move` on every painted shot: the acting, said the way an animator would ("she looks up from the
+  screen, her shoulders drop and she lets out a breath"). No spending ceiling: quality decides.
 - diagrams, documents and the mechanism stay code-drawn in `wall_views`, or as an `overlay` on a
   painting.
 

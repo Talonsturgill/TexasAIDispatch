@@ -5,7 +5,7 @@ import {rgba} from './paint';
 
 /**
  * THE PAINTED SHOT (December 8th, 2026). scripts/paint.py paints a shot's people and place as one
- * feature-animation still (`shot.plate`), and for a hero shot an animated clip of that still
+ * feature-animation still (`shot.plate`), and an animated clip of that still
  * (`shot.clip`, `shot.clip_s`). This draws it on the film's clock: the still with its own camera
  * move, light and air, or the clip with the still under it so no frame is ever empty, frozen on its
  * last frame if the shot outlasts it. Every number, name, label and caption is still drawn by the
@@ -90,8 +90,13 @@ export const PaintedShot: React.FC<{shot: PaintedShotSpec; shot_s: number; time_
   const clip = typeof shot.clip === 'string' && shot.clip ? shot.clip : '';
   const clipFrames = Math.max(1, Math.floor((shot.clip_s ?? 0) * fps) - 1);
   const shotFrame = Math.max(0, Math.round(shot_s * fps));
-  // a clip already moves; the camera over it only breathes
-  const cam = clip ? {scale: 1.02 + 0.02 * ease(shot_s / Math.max(0.5, shot.duration_s)), x: 0, y: 0, rot: 0} : m;
+  // a clip already moves; the camera over it only breathes, still cut in tight on a reused painting
+  const tight = shot.paint_from ? 1.32 : 1;
+  const fx = shot.focus?.x ?? 0.5, fy = shot.focus?.y ?? 0.4;
+  const cam = clip ? {
+    scale: (1.02 + 0.02 * ease(shot_s / Math.max(0.5, shot.duration_s))) * tight,
+    x: (0.5 - fx) * 1080 * (tight - 1), y: (0.4 - fy) * 1920 * (tight - 1), rot: 0,
+  } : m;
   const sweep = interpolate(shot_s, [0, Math.max(0.6, shot.duration_s)], [-0.25, 1.15], {
     extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const warm = art.palette.accent;
