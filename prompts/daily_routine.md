@@ -207,8 +207,8 @@ Below, `L <command>` is short for `bash scripts/run_with_env.sh python3 scripts/
    `bash scripts/run_with_env.sh python3 scripts/cloud_bootstrap.py --install` once and check again.
    Then `python3 scripts/asset_index.py`, which refreshes the list of what the library can draw.
 3b. THE TEXAS LIBRARY. `bash scripts/run_with_env.sh python3 scripts/library.py --fetch` brings the
-   painted cast and places back from the `library-texas` branch. Then `python3 scripts/library.py
-   --status`. Exit 1 means pieces are missing: run `bash scripts/run_with_env.sh python3
+   painted cast and places back from the `library-texas` branch. Then
+   `python3 scripts/library.py --status`. Exit 1 means pieces are missing: run `bash scripts/run_with_env.sh python3
    scripts/library.py --build` NOW, in the foreground, before anything else spends the key. It
    paints only what is missing, pushes every few pieces to the library branch so nothing paid is
    ever lost, and stops at its budget (`config/library.json`) or the first out-of-credit refusal.
