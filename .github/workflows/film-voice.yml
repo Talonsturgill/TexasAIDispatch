@@ -4,7 +4,8 @@ name: film-voice
 # in a session that has no key can still ship with the real voice. The caller pushes a branch whose
 # out/dispatch/ holds an armed run (lean marker, board.json, claims.json, optional vo_direction.json);
 # this job runs `lean.py voice` on it (Gemini take, verbatim soundcheck, forced alignment, timing) and
-# uploads out/dispatch/ as the `film-voice` artifact. Voice only: no image or video model is reachable
+# uploads out/dispatch/ as the `film-voice` artifact, and commits the take back to that branch so a
+# session whose network cannot reach artifact storage can still take it. Voice only: no image or video model is reachable
 # (scripts/paint.py refuses them without TEXAS_LIBRARY_PAINT, which this job never sets).
 
 on:
@@ -15,7 +16,7 @@ on:
         required: true
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: film-voice-${{ inputs.ref }}
@@ -61,6 +62,11 @@ jobs:
           with open(os.environ["GITHUB_PATH"], "a") as f:
               f.write(f"{bindir}\n")
           EOF
+      - name: Restore the painted library and build the sound effects
+        run: |
+          git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*' --depth=1
+          python3 scripts/library.py --fetch
+          python3 scripts/foley.py --build assets/sfx
       - name: Record the voice
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -75,6 +81,13 @@ jobs:
           cp voice.txt out/dispatch/voice_log.txt
           test -f out/dispatch/vo.wav || exit 1
           exit 0
+      - name: Commit the take to the branch
+        if: success()
+        run: |
+          git add -f out/dispatch
+          git reset -q -- 'out/dispatch/takes/**/*.raw' 2>/dev/null || true
+          git commit -q -m "Film voice for ${{ inputs.ref }}"
+          git push origin HEAD:${{ inputs.ref }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
