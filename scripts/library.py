@@ -206,7 +206,7 @@ def key_out(src: Path, dest: Path, chroma: str, crop: bool) -> dict:
 # foreground layers painted people across the middle of the frame, and 14 poses were cut by the frame
 # edge (one inside a phone mock-up). Each gate below is measured against that build.
 
-GATE_VERSION = 1
+GATE_VERSION = 2
 
 
 def frame_edges(png: Path) -> dict:
@@ -224,13 +224,21 @@ def frame_edges(png: Path) -> dict:
 
 
 def letterbox_seam(jpg: Path) -> float:
-    """How hard the picture breaks along a full-width line where a padded square would end (0 = no seam)."""
+    """How hard the picture breaks along a full-width line where padding would end, scaled so 1.0 is the
+    line between a padded picture and a whole one. Two measures, both from the Dec 8 build: a break where a
+    padded square ends (one side is enough, threshold 13), and a matched pair of breaks mirrored top and
+    bottom anywhere in the outer third (threshold 10; a whole painting's best pair was 7)."""
     import numpy as np
     from PIL import Image
     g = np.asarray(Image.open(jpg).convert("L").resize((216, 384)), dtype=float)
     d = np.median(np.abs(np.diff(g, axis=0)), axis=1)
     h = g.shape[0]
-    return float(max(d[int(h * 0.17): int(h * 0.26)].max(), d[int(h * 0.74): int(h * 0.83)].max()))
+    square = max(d[int(h * 0.17): int(h * 0.26)].max(), d[int(h * 0.74): int(h * 0.83)].max())
+    mirrored = 0.0
+    for r in range(int(h * 0.06), int(h * 0.34)):
+        rb = h - 2 - r
+        mirrored = max(mirrored, min(d[max(0, r - 2): r + 3].max(), d[rb - 2: rb + 3].max()))
+    return float(max(square / 13.0, mirrored / 10.0))
 
 
 def gate(item: dict, raw: Path, edges: dict | None) -> str | None:
@@ -238,7 +246,7 @@ def gate(item: dict, raw: Path, edges: dict | None) -> str | None:
     kind = item["kind"]
     if kind == "backdrop":
         seam = letterbox_seam(raw)
-        return f"letterboxed: blurred bands at the top or bottom (seam {seam:.0f})" if seam >= 13 else None
+        return f"letterboxed: blurred bands at the top or bottom (seam {seam:.2f})" if seam >= 1 else None
     if not edges:
         return None
     if kind == "pose":
