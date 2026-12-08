@@ -44,6 +44,7 @@ jobs:
       - name: Paint what is missing
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TEXAS_LIBRARY_PAINT: "1"
         run: |
           test -n "$GEMINI_API_KEY" || { echo "::error::The GEMINI_API_KEY repository secret is not set"; exit 1; }
           set +e

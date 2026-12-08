@@ -208,12 +208,10 @@ Below, `L <command>` is short for `bash scripts/run_with_env.sh python3 scripts/
    Then `python3 scripts/asset_index.py`, which refreshes the list of what the library can draw.
 3b. THE TEXAS LIBRARY. `bash scripts/run_with_env.sh python3 scripts/library.py --fetch` brings the
    painted cast and places back from the `library-texas` branch. Then
-   `python3 scripts/library.py --status`. Exit 1 means pieces are missing: run `bash scripts/run_with_env.sh python3
-   scripts/library.py --build` NOW, in the foreground, before anything else spends the key. It
-   paints only what is missing, pushes every few pieces to the library branch so nothing paid is
-   ever lost, and stops at its budget (`config/library.json`) or the first out-of-credit refusal.
-   Put its last line (pieces, missing, dollars spent) in the run report. A build that ends with
-   pieces still missing is not a stop: the film uses what is there.
+   `python3 scripts/library.py --status` and put its line in the run report. **Never run
+   `library.py --build` here.** The library is final: the film casts only from what is there, and a
+   missing piece is covered in code (see THE LIBRARY LOOK). The image model refuses every call from
+   a film run in code; only the hand-run library workflow may paint.
 4. `L init --date <date>`. This arms the run. Everything before it is setup.
 5. Social preflight, which never blocks the film. Follow "Route and startup preflight" in
    `prompts/social_delivery.md`, and write what it found to `out/dispatch/social_preflight.txt`.
@@ -311,8 +309,13 @@ mechanism, ask, variety). What the library changes:
   framing, actor or pose is a new shot.
 - **Everything that is not a person or a place is drawn in code**: icons, maps, county shapes, the
   Capitol silhouette, documents, charts, the mechanism, every number, name and caption.
-- **At most four new pieces a film**, only when no library piece can play the beat, as
-  `library_add` on the board (see 3.4). They are painted once and stay in the library for good.
+- **No new pieces, ever, in a film.** The owner, December 8th, 2026: *"can't you use all that and
+  reuse assets? Like, for example, think of a cartoon. They have the same characters"* and *"Instead
+  of leaning towards what you can do to make stuff look better. Like, with skill."* The library is
+  the cast. When a story needs a place or pose the library lacks, cover it in code: the nearest
+  backdrop recolored or recropped, a closer framing on a face, a coded map, icon, document or type
+  card. Quality comes from the camera, lighting, staging, timing and typography. Never put
+  `library_add` on the board; the image model refuses film runs in code.
 
 ## PHASE 3: THE WRITERS ROOM AND THE BOARD
 
@@ -479,11 +482,8 @@ The rules of the board. `L check --board` enforces every one of them.
   move. Set `"overlay": true` to draw the episode (labels, props, a chart, a map) over the rig.
   Diagrams, documents and the mechanism stay drawn in code in `wall_views`. `L check --board`
   refuses an id the library does not hold.
-- **New pieces** (rare). `library_add` on the board lists at most four, each `{"id":
-  "<person>--<what>", "kind": "pose" or "face", "char": "<person>", "act": "<one sentence>"}` or
-  `{"id": "<place>--bg", "kind": "backdrop", "place": "<place>", "where": "<one sentence>"}`. Run
-  `bash scripts/run_with_env.sh python3 scripts/library.py --build --board out/dispatch/board.json`
-  right after `L voice` passes, then `L time`.
+- **No new pieces.** A board never carries `library_add`; a gap is covered in code (see THE
+  LIBRARY LOOK).
 - **Music** is optional. `bash scripts/run_with_env.sh python3 scripts/music.py --list --date <date>`
   shows the tracks marked `ready`, and with `--date` which of them the Texas music rotation allows
   today (`pick1` is the freshest) and why the others are `taken`. The owner, December 5th, 2026: "no
@@ -506,8 +506,7 @@ because a thin film is free to fix here and costs an hour to fix after it is dra
    this when the run is behind. The voice works without it.
 2. `L voice`. It makes the Gemini take, soundchecks it word for word, force-aligns the captions and
    times the board. It retries by itself. If it says a take stumbles on a line, rewrite that line in
-   the board and run it again. If the board has `library_add`, run the library build with
-   `--board` as soon as it passes (3.4), then `L time`.
+   the board and run it again.
 
 From here the film's clock is real. `out/dispatch/storyboard.json` is the timed board, with
 `start_s` and `duration_s` on every scene and shot and `at_s` on every beat. **Never time-stretch
