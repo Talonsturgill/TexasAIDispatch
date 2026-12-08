@@ -30,6 +30,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install dependencies
+        run: pip install --quiet -r requirements.txt
       - name: Install media tooling
         run: |
           bash scripts/run_with_env.sh python3 scripts/ci_ffmpeg.py --ensure --conda-lock config/ci_ffmpeg_linux64.explicit.txt
