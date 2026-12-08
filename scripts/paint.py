@@ -51,6 +51,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import threading
 import json
 import os
 import subprocess
@@ -348,6 +349,8 @@ def request_clip(image: bytes, prompt: str, conf: dict, key: str,
                 last = f"{conf['video_model']} returned no video: {text[:300]}"
                 break
             last = f"{conf['video_model']} returned HTTP {status}: {text[:300]}"
+            if status == 402:          # out of prepaid credit: the plainer request would fail the same way
+                raise Problem(last)
             if status < 500:
                 break
     raise Problem(last)
@@ -400,6 +403,7 @@ def run(board: dict, key: str, conf: dict | None = None, *,
     ledger = {"date": date, "model": c["image_model"], "pictures": [], "notes": list(p["notes"]),
               "usd_spent": 0.0, "usd_max": p["usd_max"]}
     made: dict[str, Path] = {}
+    broke = threading.Event()     # the key is out of prepaid credit: every further call would fail too
 
     def paint_one(job: dict) -> tuple[dict, Path | None, dict | None, str | None]:
         refs = [made[x].read_bytes() for x in job.get("cast") or [] if x in made]
@@ -408,11 +412,15 @@ def run(board: dict, key: str, conf: dict | None = None, *,
         if dest.is_file():
             return job, dest, {"id": job["id"], "kind": job["kind"], "file": str(dest.relative_to(public)),
                                "reused": True, "usd": 0.0}, None
+        if broke.is_set():
+            return job, None, None, f"{job['kind']} {job['id']} not painted: the key is out of credit"
         try:
             data = request_image(job["prompt"], refs, c, key, post)
             jpeg(data, dest, int(c["jpeg_quality"]))
         except (Problem, subprocess.CalledProcessError, OSError, ValueError) as exc:
             # one refused picture never stops the film: that shot keeps its code drawing
+            if "HTTP 402" in str(exc):
+                broke.set()
             return job, None, None, f"{job['kind']} {job['id']} not painted: {exc}"
         return job, dest, {"id": job["id"], "kind": job["kind"], "file": str(dest.relative_to(public)),
                            "reused": False, "usd": float(c["price_per_image_usd"])}, None
@@ -443,9 +451,13 @@ def run(board: dict, key: str, conf: dict | None = None, *,
         dest = folder / f"clip-{job['id']}-{key_hash}.mp4"
         if dest.is_file():
             return job, str(dest.relative_to(public)), clip_seconds(dest), True, None
+        if broke.is_set():
+            return job, None, 0.0, False, f"clip {job['id']} stays a still: the key is out of credit"
         try:
             secs = clip_saver(request_clip(still.read_bytes(), job["prompt"], c, key, post, refs), dest)
         except (Problem, subprocess.CalledProcessError, OSError, ValueError) as exc:
+            if "HTTP 402" in str(exc):
+                broke.set()
             return job, None, 0.0, False, f"clip {job['id']} stays a still: {exc}"
         return job, str(dest.relative_to(public)), secs, False, None
 
@@ -657,6 +669,18 @@ def self_test() -> int:
         r4 = r3 / "again"; (r4 / "video-engine" / "public").mkdir(parents=True)
         p4, l4 = run(moving, "k", c, post=broken, jpeg=fake_jpeg, root=r4, clip_saver=fake_clip)
         s1b = next(x for x in p4["shots"] if x["id"] == "s1-b")
+        spent = []
+
+        def no_credit(url: str, key: str, body: dict) -> tuple[int, str]:
+            if "interactions" in url:
+                spent.append(1)
+                return 402, '{"error": "Your prepayment credits are depleted."}'
+            return video_post(url, key, body)
+        r6 = r3 / "dry"; (r6 / "video-engine" / "public").mkdir(parents=True)
+        one = dict(c, clip_workers=1)
+        p6, l6 = run(moving, "k", one, post=no_credit, jpeg=fake_jpeg, root=r6, clip_saver=fake_clip)
+        ok("out of credit stops every further call", len(spent) == 1 and sum(1 for x in p6["shots"] if x.get("clip")) == 0
+           and all(x.get("plate") for x in p6["shots"] if x["id"] != "s2-b"), str(len(spent)))
         ok("a failed clip leaves the still and a note", "clip" not in s1b and s1b.get("plate")
            and any("stays a still" in n for n in l4["notes"]))
     ok("board rules: a thin painted board is named", len(board_problems(board, c)) >= 1)

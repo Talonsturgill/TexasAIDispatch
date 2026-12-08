@@ -1278,6 +1278,11 @@ def paint_run(paint, board: dict, date: str, a) -> int:
     if not paint.active(date) and not a.proof:
         print("lean: the painted look is off for this date (config/paint.json). The film is drawn in code. Nothing spent.")
         return 0
+    if not a.proof and not (OUT / "vo.wav").is_file():
+        # December 8th, 2026: the paintings and clips ran first on the same Gemini key and used up its
+        # prepaid credit, so the voice could not be recorded and no film shipped. The voice comes first.
+        raise Problem("record the voice first (`lean.py voice`). The paintings and clips spend on the same "
+                      "Gemini key, and a film with paintings but no voice cannot ship.")
     key = os.environ.get("GEMINI_API_KEY", "")
     if not key:
         raise Problem("GEMINI_API_KEY is not set. Run lean.py through scripts/run_with_env.sh.")
