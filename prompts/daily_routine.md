@@ -283,8 +283,8 @@ cost as much as they need to. All I care about is that they're the best in the w
 `python3 scripts/paint.py --active --date <date>` exits 0 on a painted day
 (`config/paint.json`, on from December 8th). Then the film is still look v3 in everything above (art
 direction, sourced labels, mechanism, ask, variety), and its people and places are PAINTED: feature
-animation stills from Gemini 3 Pro Image, the same faces in every shot from character sheets, hero
-shots animated, every number, name and caption still drawn by the film over the painting. **Read
+animation stills from Gemini 3 Pro Image, the same faces in every shot from character sheets, every
+shot animated like a cartoon by Gemini Omni Flash, every number, name and caption still drawn by the film over the painting. **Read
 `knowledge/craft/PAINTED.md` once before Phase 3.** What changes on a painted day:
 
 - **The story is a small human story.** A person we care about in the first second, feeling
@@ -458,8 +458,9 @@ The rules of the board. `L check --board` enforces every one of them.
   shot that shows a person or a place carries `paint`: one concrete sentence of who is in frame,
   doing what, feeling what, where, in what light, with no words or signs in it. At least ten. A shot
   with `paint_from` (a shot id) and `focus` (`{"x": 0.5, "y": 0.35}`) reuses that painting tighter.
-  Up to four hero shots carry `move`, the acting the painting should do as a clip ("she looks up
-  from the screen and lets out a breath"): the hook, the turn and the last image. Diagrams,
+  Every painted shot moves: write `move` on each one, the acting its clip should do, the way an
+  animator would ("she looks up from the screen, her shoulders drop and she lets out a breath").
+  Faces and bodies act, not just the camera. A shot without `move` acts out its own `paint` line. Diagrams,
   documents and the mechanism stay drawn in code in `wall_views`, or set `"overlay": true` on a
   painted shot to draw the episode over its painting.
 - **Music** is optional. `bash scripts/run_with_env.sh python3 scripts/music.py --list --date <date>`
@@ -480,7 +481,7 @@ because a thin film is free to fix here and costs an hour to fix after it is dra
 ### 3.6 The paintings (painted day only)
 
 Start `L paint` in the background now and carry on with the voice and the episode while it works.
-It paints the cast sheets, then every `paint` shot and the `move` clips side by side, reuses
+It paints the cast sheets, then every `paint` shot, then animates every painted shot, reuses
 anything already painted for the same request, and writes `plate` (and `clip`) onto the board's
 shots as the board stands when it finishes. A refused picture is a note and that shot keeps its code
 drawing. Before Phase 5's rough cut, wait for it, read its notes, then `L time`. If you change a
