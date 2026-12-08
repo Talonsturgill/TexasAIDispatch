@@ -235,7 +235,25 @@ def find_image(obj) -> tuple[bytes, str] | None:
     return None
 
 
+PAINT_ENV = "TEXAS_LIBRARY_PAINT"
+
+
+def asks_for_image(url: str, body: dict) -> bool:
+    """True when a request would make a picture or a clip: an image model, or IMAGE/VIDEO output."""
+    u = url.lower()
+    if "image" in u or "imagen" in u or "veo" in u or "omni" in u or "/interactions" in u:
+        return True
+    mods = ((body or {}).get("generationConfig") or {}).get("responseModalities") or []
+    return any(str(m).upper() in {"IMAGE", "VIDEO"} for m in mods)
+
+
 def http_post(url: str, key: str, body: dict) -> tuple[int, str]:
+    """Owner, December 8th, 2026: films reuse the painted library, no paid painting per film.
+    A picture call goes out only from the hand-run library workflow, which sets TEXAS_LIBRARY_PAINT=1.
+    Scheduled film runs never set it, so they cannot reach the image model at all."""
+    if asks_for_image(url, body) and os.environ.get(PAINT_ENV) != "1":
+        raise PermissionError("image model refused: films reuse the library; painting runs only "
+                              "from the library-build workflow (TEXAS_LIBRARY_PAINT=1)")
     import requests
     r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=300)
     return r.status_code, r.text
@@ -481,6 +499,20 @@ def self_test() -> int:
     thin = dict(board, shots=board["shots"] + [{"id": "x", "cast": ["nobody"], "paint": "a sign reading OPEN"}])
     probs = " ".join(board_problems(thin, c))
     ok("board rules: missing look and asked-for words are named", "nobody" in probs and "carries no text" in probs)
+    saved = os.environ.pop(PAINT_ENV, None)
+    try:
+        http_post("https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image:generateContent",
+                  "k", {})
+        blocked = False
+    except PermissionError:
+        blocked = True
+    finally:
+        if saved is not None:
+            os.environ[PAINT_ENV] = saved
+    ok("a film run cannot reach the image model", blocked)
+    ok("a voice call is not a picture call", not asks_for_image(
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-tts:generateContent",
+        {"generationConfig": {"responseModalities": ["AUDIO"]}}))
     print("paint self-test: " + ("clean" if not fails else f"{len(fails)} failed"))
     return 1 if fails else 0
 

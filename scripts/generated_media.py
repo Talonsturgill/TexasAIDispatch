@@ -181,7 +181,25 @@ def recursive_image(obj: Any) -> tuple[bytes, str] | None:
     return None
 
 
+def _refused(fn) -> bool:
+    try:
+        fn()
+    except PermissionError:
+        return True
+    except Exception:
+        return False
+    return False
+
+
+def no_paid_media() -> None:
+    """Owner, December 8th, 2026: no paid picture or clip per film. Only the hand-run library workflow
+    (TEXAS_LIBRARY_PAINT=1) may reach an image model."""
+    if os.environ.get("TEXAS_LIBRARY_PAINT") != "1":
+        raise PermissionError("image and video models are off for films; reuse the library")
+
+
 def generate_image(req: dict, cfg: dict, key: str) -> tuple[bytes, str, str]:
+    no_paid_media()
     model = str(req.get("model") or cfg["image_model"])
     payload = {
         "contents": [{"parts": [{"text": prompt_for(req, cfg)}]}],
@@ -211,6 +229,7 @@ def generate_image(req: dict, cfg: dict, key: str) -> tuple[bytes, str, str]:
 
 
 def generate_video(req: dict, cfg: dict, key: str) -> tuple[bytes, str, str]:
+    no_paid_media()
     model = str(req.get("model") or cfg["video_model"])
     response = requests.post(f"{VEO_BASE}/models/{model}:predictLongRunning",
         headers={"x-goog-api-key": key}, json={
@@ -318,7 +337,9 @@ def self_test() -> int:
         print(f"  {'ok  ' if condition else 'FAIL'}  {label}{'' if condition else '  ' + detail}")
         failures += 0 if condition else 1
 
-    cfg = config()
+    cfg = dict(config(), max_images_per_run=2)
+    ok("films are refused the image and video models in code",
+       os.environ.get("TEXAS_LIBRARY_PAINT") == "1" or _refused(lambda: generate_image({}, cfg, "k")))
     req = {"id": "road-plate", "kind": "image", "file": "generated/test/road.png",
            "why": "Native vector components cannot show the wet aggregate texture at inspection distance.",
            "must_depict": ["wet Texas road surface", "field inspection hand"],

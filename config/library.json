@@ -5,7 +5,7 @@
     "So the library is painted once, as stills only, and saved for good: ten recurring Texans (a reference sheet, five full-body poses and five faces each, all cut out on a transparent background so code can move them) and sixteen Texas places (a backdrop plus a foreground layer each, for parallax). Everything that can be drawn in code (icons, maps, county shapes, lower thirds, charts) is drawn in code and costs nothing. No video model is ever called.",
     "Model: Gemini 3 Pro Image (gemini-3-pro-image), $0.134 an image at 1K or 2K on Google's pricing page read December 8th, 2026. It is the model that holds a person's reference sheet best, and the whole library is about 142 images, about $19 once. Gemini 3.1 Flash Image is $0.067 at 1K but Google ranks Pro above it for consistency, and the library is bought once.",
     "budget_usd stops a build before it passes the owner's spend for the library (December 8th, 2026: stop and report past $30). Every picture is pushed to the library branch on GitHub every few pictures, so a failed run never throws away paid art again.",
-    "A board may ask for at most max_new_per_film new pieces (owner: 'I'm not about to do, like, $5 per video'). Four pieces is about 54 cents."
+    "Films paint nothing new (owner, December 8th, 2026: reuse the cast like a cartoon, make it look better with skill). max_new_per_film is 0, a story the library lacks is covered in code, and scripts/paint.py refuses any image call outside the library-build workflow."
   ],
   "image_model": "gemini-3-pro-image",
   "endpoint": "https://generativelanguage.googleapis.com/v1",
@@ -13,7 +13,7 @@
   "budget_usd": 30.0,
   "paint_layers": false,
   "_paint_layers": "Dec 8: 16 of 16 painted foreground layers came back with people across the frame, and 15 still failed after two repaints. The rig codes the foreground from the backdrop instead (Rig.tsx), so layers are not painted.",
-  "max_new_per_film": 4,
+  "max_new_per_film": 0,
   "workers": 4,
   "save_every": 5,
   "branch": "library-texas",
