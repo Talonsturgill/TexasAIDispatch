@@ -248,6 +248,25 @@ class StateTests(unittest.TestCase):
                         {'state': 'ACCEPTED', 'post_url': 'https://storage.example/p'}]:
             with self.assertRaises(state.StateBlocked): state.validate_result(receipt)
 
+    def test_scheduled_receipt_is_durable(self):
+        # December 8th, 2026: every post sent into a hot window came back SCHEDULED, the state
+        # refused that word, and no scheduled post had a durable receipt for six days.
+        claim = self.a.claim(identity(), 'a' * 64)
+        receipt = {'state': 'SCHEDULED', 'http_status': 200, 'job_id': 'j1',
+                   'scheduled_for': '2026-12-08T13:15:00-06:00'}
+        self.a.save_result(claim, receipt)
+        self.assertEqual(self.b.lookup(identity())['result']['job_id'], 'j1')
+        with self.assertRaises(state.StateBlocked):
+            state.validate_result({'state': 'QUEUED'})
+        with self.assertRaises(state.StateBlocked):
+            state.validate_result({'state': 'SCHEDULED', 'scheduled_for': 'tomorrow morning'})
+        # The publish helper's own compact receipt for a scheduled post must pass as it is.
+        import upload_post_rest
+        compact = upload_post_rest.compact_receipt({'state': 'SCHEDULED', 'http_status': 200, 'job_id': 'j2',
+                                                    'scheduled_for': '2026-12-08T13:15:00-06:00',
+                                                    'provider_scheduled_date': '2026-12-08T19:15:00Z'})
+        self.assertEqual(state.validate_result(compact), compact)
+
     def test_new_platforms_and_their_permalinks_are_accepted(self):
         for index, platform in enumerate(('threads', 'bluesky', 'pinterest', 'telegram', 'discord')):
             new = identity(index); new['platform'] = platform; new['placement'] = 'feed'
