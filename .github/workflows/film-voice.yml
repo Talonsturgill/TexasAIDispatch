@@ -64,7 +64,6 @@ jobs:
           EOF
       - name: Restore the painted library and build the sound effects
         run: |
-          git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*' --depth=1
           python3 scripts/library.py --fetch
           python3 scripts/foley.py --build assets/sfx
       - name: Record the voice
