@@ -273,6 +273,33 @@ Write `out/dispatch/claims.json` from what it returns:
 **If it is not in the claims file, it does not exist.** A claim the validator could not verify is
 cut from the story. If cutting leaves no story, take the next candidate. That is a normal run.
 
+## THE PAINTED LOOK (from December 8th, 2026)
+
+The owner, December 7th, 2026, after studying an animated creator whose shorts reach millions: *"our
+humans are like super ... deformed ... I want it to be like showstopper. Like when they watch our
+videos, the last thing they care about is that it's AI."* And December 8th: *"The Texas films can
+cost as much as they need to. All I care about is that they're the best in the world."*
+
+`python3 scripts/paint.py --active --date <date>` exits 0 on a painted day
+(`config/paint.json`, on from December 8th). Then the film is still look v3 in everything above (art
+direction, sourced labels, mechanism, ask, variety), and its people and places are PAINTED: feature
+animation stills from Gemini 3 Pro Image, the same faces in every shot from character sheets, hero
+shots animated, every number, name and caption still drawn by the film over the painting. **Read
+`knowledge/craft/PAINTED.md` once before Phase 3.** What changes on a painted day:
+
+- **The story is a small human story.** A person we care about in the first second, feeling
+  something. Something they want, something in the way, a turn, and a last image that is warm and
+  human. The facts ride on it, and a face reacting is how a fact lands. Never spell the moral out on
+  screen.
+- **Faces carry the cut.** At least half the painted shots are close or medium on a person.
+- **Cut every two or three seconds**: at least eighteen shots. `paint_from` plus `focus` reuses a
+  painting tighter, so the pace costs no extra pictures.
+- **Warm key, cool fill**, deep saturated colour. Texture "grain" or "none".
+- **Labels only where they earn it.** The two sourced labels stay; the rule that half the beats
+  carry a label does not apply. Captions still carry every word.
+- **A painting never carries text, a logo, a sign or a real person's likeness.** People in the news
+  are role characters.
+
 ## PHASE 3: THE WRITERS ROOM AND THE BOARD
 
 Read `knowledge/craft/CREATIVE_DIRECTION.md`, `knowledge/craft/VO_DIRECTION.md` and
@@ -292,7 +319,8 @@ board as `treatment`.
 Spawn ONE `general-purpose` agent, told to read `prompts/daily/art_director.md` and follow it, with
 the story, the claims, the treatment and the tone. Read what it returns, take its ART block or the
 other one (or fix either), and write it into the board as `art`. Take its cast ids and its mechanism
-sketch into the board, and pick or improve one of its two `ask` lines. Look at the last two posters
+sketch into the board, and pick or improve one of its two `ask` lines. On a painted day take its
+`CAST_BIBLE` into the board as `cast_bible`. Look at the last two posters
 yourself (`runs/*/poster.png`): today's film should be unmistakably a different day.
 
 ### 3.2 The script
@@ -426,6 +454,14 @@ The rules of the board. `L check --board` enforces every one of them.
 - **Tone.** `tone` is one of `wonder`, `explainer`, `win`, `watch`, `people`. It picks the film's
   colour grade and is rotated (Phase 1). It is how the story should leave a viewer, never a
   judgment of the people in it.
+- **Painted shots** (painted day only). `cast_bible` gives every cast id one line of look. Every
+  shot that shows a person or a place carries `paint`: one concrete sentence of who is in frame,
+  doing what, feeling what, where, in what light, with no words or signs in it. At least ten. A shot
+  with `paint_from` (a shot id) and `focus` (`{"x": 0.5, "y": 0.35}`) reuses that painting tighter.
+  Up to four hero shots carry `move`, the acting the painting should do as a clip ("she looks up
+  from the screen and lets out a breath"): the hook, the turn and the last image. Diagrams,
+  documents and the mechanism stay drawn in code in `wall_views`, or set `"overlay": true` on a
+  painted shot to draw the episode over its painting.
 - **Music** is optional. `bash scripts/run_with_env.sh python3 scripts/music.py --list --date <date>`
   shows the tracks marked `ready`, and with `--date` which of them the Texas music rotation allows
   today (`pick1` is the freshest) and why the others are `taken`. The owner, December 5th, 2026: "no
@@ -440,6 +476,15 @@ Then `L check --board`. Exit 1 is a list of things to fix. Fix them and run it a
 Spawn ONE `general-purpose` agent, told to read `prompts/daily/board_critic.md` and follow it. Make
 its top five fixes in the board, run `L check --board` again, and move on. One round. It exists
 because a thin film is free to fix here and costs an hour to fix after it is drawn.
+
+### 3.6 The paintings (painted day only)
+
+Start `L paint` in the background now and carry on with the voice and the episode while it works.
+It paints the cast sheets, then every `paint` shot and the `move` clips side by side, reuses
+anything already painted for the same request, and writes `plate` (and `clip`) onto the board's
+shots as the board stands when it finishes. A refused picture is a note and that shot keeps its code
+drawing. Before Phase 5's rough cut, wait for it, read its notes, then `L time`. If you change a
+shot's `paint` after it ran, run `L paint` again: only the changed shots are painted.
 
 ## PHASE 4: THE VOICE
 
@@ -465,6 +510,13 @@ and its `cotton-board.json` next.** It is the v3 worked example, the December 1s
 in look v3: the art direction and why, fresh people, a lead with no face, the three step mechanism,
 sourced plates and props placed in hands. Imitate its idiom, not its story. Skim `knowledge/craft/MODERN_FILM.md` for craft only. Its commands are the old
 lane's and are not run.
+
+**On a painted day** the paintings are the picture. The episode draws the `wall_views` (the
+mechanism, documents, any diagram), the `overlay` shots, and a crude stand-in for every painted view
+in case its painting is refused. Spend the time on the board's `paint` lines and on the stills
+(`L still`), not on redrawing people in code. Look at every painted shot in `L frames`: a face that
+drifts from its sheet, a hand that is wrong, a sign with letters on it, or a place that is not the
+county's region gets its `paint` line fixed and `L paint` again.
 
 **Author the episode.** Create `video-engine/src/daily/episodes/<date>/<Name>Film.tsx` exporting
 one component of type `FilmRenderProps`, and add its import and one line to

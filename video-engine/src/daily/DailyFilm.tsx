@@ -24,6 +24,7 @@ import {PlateV3} from '../look3/Plate';
 import {HOOK_V3_HOLD, TypeHookV3} from '../look3/TypeHook';
 import {CaptionBarV3} from '../look3/CaptionBar';
 import {CreditsCardV3} from '../look3/Credits';
+import {PaintedShot, paintedPlate, type PaintedShotSpec} from '../look3/Painted';
 
 /**
  * THE DAILY FILM (November 12th, 2026). The composition the daily routine renders.
@@ -389,6 +390,16 @@ const DailyFilmV3: React.FC<DispatchProps> = (props) => {
                       shot_s={time - shot.start_s} variant="a" />
                   </ShelfLight>
                 </div>
+              ) : paintedPlate(shot) ? (
+                // THE PAINTED LOOK (scripts/paint.py, look3/Painted.tsx): the shot's painting stands in for
+                // the region and the code drawing. A shot marked `overlay` still draws the episode over it.
+                <>
+                  <PaintedShot shot={shot as unknown as PaintedShotSpec} shot_s={time - shot.start_s} time_s={time} art={art} />
+                  {(shot as {overlay?: boolean}).overlay && (
+                    <Episode board={board} scene={scene} shot={shot} time_s={time}
+                      shot_s={time - shot.start_s} variant="a" />
+                  )}
+                </>
               ) : (
                 <PlaceStage board={board} scene={scene} shot={shot} time_s={time}>
                   <RegionStageV3 frame={frame} shot_s={time - shot.start_s} scene_s={time - scene.start_s} />

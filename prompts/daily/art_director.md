@@ -30,6 +30,12 @@ Texas in `CLAUDE.md`.
    look (a hard hat, scrubs, a county uniform). Cast demographically for the county, as CLAUDE.md
    requires, and keep the cast varied in age, build and face. Never reuse an old roster id
    (`farmer`, `resident`, `trucker`, `owner`, `coder`, `nurse`, `teacher`, `operator`, `scientist`).
+6b. **When the film is painted** (`python3 scripts/paint.py --active --date <date>`
+   exits 0; read `knowledge/craft/PAINTED.md`), write the CAST BIBLE: for every cast id one line a
+   painter can hold across twenty shots: age, build, skin tone, hair, face shape, clothes, one
+   signature detail (reading glasses on a cord, a sunburned neck, a county lanyard). Appealing,
+   well proportioned adults, never caricature. Pick `texture` "grain" or "none" for a painted film,
+   never "paper" or "halftone", and a light with a warm key against a cool fill.
 7. Draft `ask`: one specific question for the comments, at most fourteen words, that a Texan can
    answer from their own life, tied to this story's take. Give two options.
 8. Sketch the mechanism scene in three steps (what goes in, what the AI does, what comes out), each
@@ -41,6 +47,7 @@ Texas in `CLAUDE.md`.
     WHY: <two sentences>
     THE OTHER: <the second art block as JSON, in one line>
     CAST: <id, job, age, look, one line each>
+    CAST_BIBLE: <painted films only: {"<id>": "<one line look>", ...} as JSON>
     ASK: <option 1> | <option 2>
     MECHANISM: <three steps, one line each>
     DIFFERS FROM THE LAST TWO: <one line each for plate, type, light, accent, lead, cast>
