@@ -325,7 +325,7 @@ def fetch(root: Path, c: dict, remote: str = "origin") -> int:
 # ------------------------------------------------------------------ the build
 
 def wanted(c: dict, board: dict | None = None) -> tuple[list[dict], list[str]]:
-    items = [dict(x) for x in c["items"]]
+    items = [dict(x) for x in c["items"] if x["kind"] != "layer" or c.get("paint_layers", True)]
     notes = []
     known = {x["id"] for x in items}
     adds = (board or {}).get("library_add") or []
@@ -651,7 +651,7 @@ def self_test() -> int:
         git(root, "remote", "add", "origin", str(remote))
         small = dict(c, items=[x for x in c["items"] if x["id"] in
                                ("dr-reyes--sheet", "dr-reyes--stand", "dr-reyes--face-smile", "er-hallway--bg",
-                                "er-hallway--fg")], save_every=2, workers=2)
+                                "er-hallway--fg")], save_every=2, workers=2, paint_layers=True)
         calls = []
         sample = t / "sample.png"
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=0x00FF00:s=180x320",
@@ -748,7 +748,7 @@ def self_test() -> int:
         ok("a rig resolves to files and names what is missing", rig and rig["bg"]["file"].endswith(".jpg")
            and len(rig["actors"]) == 1 and rig["actors"][0]["then"]["file"].endswith(".png")
            and any("nobody--stand" in p for p in probs), json.dumps(probs))
-    items, notes = wanted(c, {"library_add": [
+    items, notes = wanted(dict(c, paint_layers=True), {"library_add": [
         {"id": "dr-reyes--phone", "kind": "pose", "char": "dr-reyes", "act": "on the phone, pacing"},
         {"id": "x1", "kind": "backdrop", "where": "a Lubbock gin yard"},
         {"id": "x2", "kind": "backdrop", "where": "a"}, {"id": "x3", "kind": "backdrop", "where": "b"},

@@ -15,7 +15,8 @@ import {Air, paintedMove, type PaintedShotSpec} from './Painted';
  *   entering from a side or rising into frame with a spring and a little overshoot,
  *   breathing, a slow sway, a contact shadow at the feet,
  *   swapping to a second pose or face (`then`, at `then_at` of the shot) with a squash on the cut,
- *   the foreground layer nearest the lens, moving most,
+ *   the foreground nearest the lens, moving most: a painted layer if the shot names one, otherwise the
+ *   room's own floor enlarged and out of focus,
  *   and the warm light sweep and the air from the painted look over all of it.
  *
  * Deterministic: everything comes from the shot id, the actor's place in the list and the clock.
@@ -115,6 +116,15 @@ export const RigShot: React.FC<{shot: PaintedShotSpec & {rig?: RigSpec}; shot_s:
         ))}
       </div>
       {rig.fg && <div style={layer(1.8)}><Img src={staticFile(rig.fg.file)} style={{...fill, filter: 'blur(3px)'}} /></div>}
+      {!rig.fg && rig.bg && (
+        // the near lip, coded: the room's own floor, enlarged and thrown out of focus nearest the lens, so
+        // feet sink into soft ground and the camera's drift reads as depth (painted layers failed, Dec 8)
+        <div style={{...layer(1.8), maskImage: 'linear-gradient(to bottom, transparent 76%, black 91%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, transparent 76%, black 91%)'}}>
+          <Img src={staticFile(rig.bg.file)} style={{position: 'absolute', width: W * 1.45, height: H * 1.45,
+            left: -(W * 0.45) / 2, bottom: 0, objectFit: 'cover', filter: 'blur(16px) brightness(0.88) saturate(1.1)'}} />
+        </div>
+      )}
       <div style={{position: 'absolute', inset: 0, mixBlendMode: 'soft-light', pointerEvents: 'none',
         background: `linear-gradient(115deg, ${rgba(warm, 0)} ${(sweep * 100 - 30).toFixed(1)}%, ${rgba(warm, 0.38)} ${(sweep * 100).toFixed(1)}%, ${rgba(warm, 0)} ${(sweep * 100 + 30).toFixed(1)}%)`}} />
       <Air seed={Math.round(hash(shot.id) * 1000)} time={time_s} tint={rgba(art.palette.paper, 1)} />
