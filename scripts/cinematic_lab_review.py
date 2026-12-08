@@ -12,6 +12,9 @@ import time
 import uuid
 from pathlib import Path
 import requests
+import sys as _sys_po
+_sys_po.path.insert(0, str(Path(__file__).resolve().parent))
+import paid_outputs  # noqa: E402
 from audiovisual_review import media_part, remove_upload, streamed_response
 from cinematic_lab import change
 from production_quality import policy
@@ -109,6 +112,7 @@ def review(root, a, b, sources, ledger=None):
                 parts += [{'text': 'FIRST' if not parts else 'SECOND'}, part]
                 uploads.append(upload)
             parts.append({'text': prompt})
+            paid_outputs.refuse(policy()['av_model'])
             response = requests.post('https://generativelanguage.googleapis.com/v1beta/models/' + policy()['av_model'] + ':streamGenerateContent?alt=sse',
                                      headers={'x-goog-api-key': key}, json={'contents': [{'role': 'user', 'parts': parts}],
                                      'generationConfig': {'responseMimeType': 'application/json', 'temperature': .2}},

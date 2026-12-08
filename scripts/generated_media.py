@@ -34,11 +34,13 @@ import requests
 
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "scripts"))
+import paid_outputs  # noqa: E402
+
 PUBLIC = REPO / "video-engine" / "public"
 CONFIG = REPO / "config" / "generated_media.json"
 DEFAULT_MANIFEST = REPO / "out" / "dispatch" / "generated_media.json"
 GENERATE_BASE = "https://generativelanguage.googleapis.com/v1"
-VEO_BASE = "https://generativelanguage.googleapis.com/v1beta"
 
 ASPECT_ENUM = {
     "1:1": "ASPECT_RATIO_ONE_BY_ONE", "2:3": "ASPECT_RATIO_TWO_BY_THREE",
@@ -90,8 +92,11 @@ def request_problems(board: dict, cfg: dict) -> list[str]:
         kind = str(req.get("kind") or "")
         rid = str(req.get("id") or "")
         file = str(req.get("file") or "")
-        if kind not in {"image", "video"}:
-            out.append(f"scene {sid}: generated_media.kind must be image or video")
+        if kind == "video":
+            out.append(f"scene {sid}: paid video is removed (owner, December 8th, 2026); "
+                       "move the library in code instead")
+        elif kind != "image":
+            out.append(f"scene {sid}: generated_media.kind must be image")
         if not re.fullmatch(r"[a-z][a-z0-9-]*", rid):
             out.append(f"scene {sid}: generated_media.id must be a lower-case slug")
         elif rid in ids:
@@ -201,6 +206,7 @@ def no_paid_media() -> None:
 def generate_image(req: dict, cfg: dict, key: str) -> tuple[bytes, str, str]:
     no_paid_media()
     model = str(req.get("model") or cfg["image_model"])
+    paid_outputs.may_spend(model)
     payload = {
         "contents": [{"parts": [{"text": prompt_for(req, cfg)}]}],
         "generationConfig": {
@@ -225,44 +231,14 @@ def generate_image(req: dict, cfg: dict, key: str) -> tuple[bytes, str, str]:
     if not found:
         raise RuntimeError(f"{model} returned no inline image: {response.text[:500]}")
     data, mime = found
+    paid_outputs.paid(model)
     return data, mime, model
 
 
 def generate_video(req: dict, cfg: dict, key: str) -> tuple[bytes, str, str]:
-    no_paid_media()
-    model = str(req.get("model") or cfg["video_model"])
-    response = requests.post(f"{VEO_BASE}/models/{model}:predictLongRunning",
-        headers={"x-goog-api-key": key}, json={
-            "instances": [{"prompt": prompt_for(req, cfg)}],
-            "parameters": {"aspectRatio": cfg["aspect_ratio"],
-                           "resolution": cfg["video_resolution"], "sampleCount": 1},
-        }, timeout=120)
-    response.raise_for_status()
-    operation = str(response.json().get("name") or "")
-    if not operation:
-        raise RuntimeError(f"{model} returned no operation name: {response.text[:500]}")
-    deadline = time.monotonic() + float(cfg["poll_timeout_seconds"])
-    finished: dict | None = None
-    while time.monotonic() < deadline:
-        polled = requests.get(f"{VEO_BASE}/{operation}", headers={"x-goog-api-key": key},
-                              timeout=60)
-        polled.raise_for_status()
-        body = polled.json()
-        if body.get("done"):
-            finished = body
-            break
-        time.sleep(float(cfg["poll_seconds"]))
-    if finished is None:
-        raise RuntimeError(f"{model} did not complete inside {cfg['poll_timeout_seconds']} seconds")
-    if finished.get("error"):
-        raise RuntimeError(f"{model} failed: {json.dumps(finished['error'])[:500]}")
-    try:
-        uri = finished["response"]["generateVideoResponse"]["generatedSamples"][0]["video"]["uri"]
-    except (KeyError, IndexError) as exc:
-        raise RuntimeError(f"{model} returned no generated video: {json.dumps(finished)[:500]}") from exc
-    media = requests.get(uri, headers={"x-goog-api-key": key}, timeout=300)
-    media.raise_for_status()
-    return media.content, media.headers.get("content-type", "video/mp4"), model
+    """Removed. Owner, December 8th, 2026: no paid video anywhere. A board that asks for a clip is
+    refused before any call; films move the painted library in code."""
+    raise paid_outputs.Refused("paid video is removed (owner, December 8th, 2026)")
 
 
 def load_manifest(path: Path) -> dict:
@@ -314,6 +290,7 @@ def generate(board: dict, manifest_path: Path, cfg: dict, key: str) -> dict:
             data, mime, model = generate_video(req, cfg, key)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
+        paid_outputs.keep(path, req["kind"], model)    # on GitHub before the next paid call
         row = {"scene": sid, "id": req["id"], "kind": req["kind"], "file": req["file"],
                "model": model, "mime_type": mime, "prompt_sha256": expected_prompt,
                "sha256": digest_bytes(data),
@@ -364,6 +341,12 @@ def self_test() -> int:
     }
     ok("a generated plate cannot silently hide an item that proves the claim",
        any("may not replace evidence" in p for p in request_problems(hidden, cfg)))
+    clip = {"scenes": [{"id": "s1", "generated_media": dict(req, kind="video", id="clip-1",
+                                                            file="generated/test/clip.mp4")}]}
+    ok("a board that asks for a paid video clip is refused",
+       any("paid video is removed" in p for p in request_problems(clip, cfg)))
+    ok("generate_video raises before any call, with no switch to turn it back on",
+       _refused(lambda: generate_video({"kind": "video"}, cfg, "k")))
     too_many = {"scenes": [{"id": f"s{i}", "generated_media": dict(req, id=f"plate-{i}",
                          file=f"generated/test/{i}.png")} for i in range(4)]}
     ok("the per-run image ceiling is enforced",

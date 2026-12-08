@@ -65,6 +65,9 @@ from pathlib import Path
 from typing import Callable
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paid_outputs  # noqa: E402
+
 CONFIG = REPO / "config" / "paint.json"
 OUT = REPO / "out" / "dispatch"
 REGIONS = REPO / "config" / "county_regions.json"
@@ -251,6 +254,7 @@ def http_post(url: str, key: str, body: dict) -> tuple[int, str]:
     """Owner, December 8th, 2026: films reuse the painted library, no paid painting per film.
     A picture call goes out only from the hand-run library workflow, which sets TEXAS_LIBRARY_PAINT=1.
     Scheduled film runs never set it, so they cannot reach the image model at all."""
+    paid_outputs.refuse_request(url, body)     # no video model or video output, even when painting
     if asks_for_image(url, body) and os.environ.get(PAINT_ENV) != "1":
         raise PermissionError("image model refused: films reuse the library; painting runs only "
                               "from the library-build workflow (TEXAS_LIBRARY_PAINT=1)")

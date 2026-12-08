@@ -66,6 +66,9 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paid_outputs  # noqa: E402
+
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
 MODELS = ("lyria-3.5", "lyria-3-clip-preview")   # full song first; the 30 s clip model loops
 SOURCES = {"library", "lyria", "none"}           # what a Facebook video's sidecar may say it plays
@@ -196,6 +199,7 @@ def call(prompt: str, out: Path, key: str, model: str, attempts: int = 2) -> Pat
     """One Lyria model, with a short wait and retry on 429 and 5xx. Writes the MP3 to out."""
     body = json.dumps({"model": model, "input": prompt}).encode("utf-8")
     last = ""
+    paid_outputs.may_spend(model)      # no video model, and nothing paid may be left unkept
     for attempt in range(1, attempts + 1):
         req = urllib.request.Request(ENDPOINT, data=body, method="POST",
                                      headers={"Content-Type": "application/json", "x-goog-api-key": key})
@@ -205,7 +209,9 @@ def call(prompt: str, out: Path, key: str, model: str, attempts: int = 2) -> Pat
             data = find_audio(js)
             if not data:
                 raise RuntimeError("the response carried no audio: " + json.dumps(js)[:300])
+            paid_outputs.paid(model)
             out.write_bytes(base64.b64decode(data))
+            paid_outputs.keep(out, "music", model)   # on GitHub before the next paid call
             return out
         except urllib.error.HTTPError as exc:
             last = f"HTTP {exc.code}: {exc.read().decode('utf-8', 'replace')[:300]}"

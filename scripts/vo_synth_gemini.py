@@ -59,6 +59,8 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "scripts"))
+import paid_outputs  # noqa: E402
 
 # Primary and failover. The failover exists because the sibling saw repeated 500s on
 # a preview model mid-run, and a run that dies there has no voice at all.
@@ -477,17 +479,28 @@ def write_wav(path: Path, x: np.ndarray, rate: int) -> None:
 
 # ---------------------------------------------------------------- the API
 
+class CallBudgetExhausted(RuntimeError):
+    """The shared run ledger refused an external audio-model call."""
+
+
+class StopSpending(CallBudgetExhausted):
+    """Billing, quota or key refusals (402, 403) and unkept paid output. Retrying cannot help and
+    every retry would be another paid attempt, so the run stops spending at once."""
+
+
 def call_api(url: str, payload: dict, key: str, timeout: int = 180) -> dict:
     import requests
+    try:
+        paid_outputs.may_spend(url)
+    except paid_outputs.NotSaved as exc:
+        raise StopSpending(str(exc)) from exc
     r = requests.post(f"{url}?key={key}", json=payload, timeout=timeout,
                       headers={"Content-Type": "application/json"})
+    if r.status_code in (402, 403):
+        raise StopSpending(f"HTTP {r.status_code}, no retry: {r.text[:300]}")
     if r.status_code >= 400:
         raise RuntimeError(f"HTTP {r.status_code}: {r.text[:300]}")
     return r.json()
-
-
-class CallBudgetExhausted(RuntimeError):
-    """The shared run ledger refused an external audio-model call."""
 
 
 def response_tokens(js: dict) -> int:
@@ -547,7 +560,9 @@ def synth_one(prompt: str, voice: str, key: str, model: str,
         part = js["candidates"][0]["content"]["parts"][0]["inlineData"]
     except (KeyError, IndexError) as exc:
         raise RuntimeError(f"no audio in response: {json.dumps(js)[:300]}") from exc
-    return parse_pcm(base64.b64decode(part["data"]), part.get("mimeType", ""))
+    pcm = parse_pcm(base64.b64decode(part["data"]), part.get("mimeType", ""))
+    paid_outputs.paid(model)          # paid audio is in hand: it is kept before the next paid call
+    return pcm
 
 
 def transcribe(x: np.ndarray, rate: int, key: str, state_path: Path) -> str:
@@ -613,9 +628,12 @@ def run(script: str, plan: dict, out: Path, n: int, voice: str, key: str,
                 # sound at a rate other than the voice's and named a 48 kHz foley wav as the
                 # odd one out. The mixer was right and it was pointing at the wrong file.
                 x, rate = _to_48k(x, rate), 48000
-                transcript = transcribe(x, rate, key, state_path)
+                # Owner, December 8th, 2026: "Don't you ever burn money and receive no output."
+                # The paid take is written and kept on GitHub before the transcript call spends again.
                 wav = out / f"{tid}.wav"
                 write_wav(wav, x, rate)
+                paid_outputs.keep(wav, "voice", model)
+                transcript = transcribe(x, rate, key, state_path)
                 t = {"id": tid, "model": model, "voice": voice, "wav": str(wav), **measure(x, rate)}
                 t["transcript"] = transcript
                 takes.append(t)

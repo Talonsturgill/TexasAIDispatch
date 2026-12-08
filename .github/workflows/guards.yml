@@ -348,6 +348,18 @@ jobs:
           python3 scripts/story_guard.py self-test
           cd scripts && python3 upload_post_rest_test.py && python3 pacing_test.py
 
+      - name: No paid video, and no paid output thrown away
+        env:
+          PAID_OUTPUTS_OFFLINE: "1"
+        run: |
+          # The owner, December 8th, 2026: one nightly film paid $17.73 for 13 Omni video clips and
+          # $3.41 for paintings, published nothing and lost the files with its machine. "Don't you
+          # ever burn money and receive no output", and no daily run may reach a video model again.
+          # The self-test proves the refusal and the keep-before-next-call rule; the scan fails any
+          # change that names a video model or calls Gemini without going through the guard.
+          python3 scripts/paid_outputs.py --self-test
+          python3 scripts/paid_outputs.py scan
+
       - name: A drawing nothing can stage is dead weight
         run: |
           # registry.tsx opened by claiming this checker already walked the library and failed

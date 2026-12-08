@@ -20,6 +20,9 @@ import uuid
 from pathlib import Path
 
 import requests
+import sys as _sys_po
+_sys_po.path.insert(0, str(Path(__file__).resolve().parent))
+import paid_outputs  # noqa: E402
 from audiovisual_review import media_part, remove_upload, streamed_response
 from production_quality import policy, digest
 from run_controller import read_state, reserve, record_telemetry, event, save, now
@@ -1259,6 +1262,7 @@ def run_claimed(board, claims, film, role, failure_path, state, out,
             parts.append(media)
         append_picture_evidence(parts, text, bindings.get('film_sha256'), key, source_uploads)
         parts.append({'text': request_prompt})
+        paid_outputs.refuse(model)
         response = requests.post(
             f'https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent?alt=sse',
             headers={'x-goog-api-key': key}, json={'contents': [{'role': 'user', 'parts': parts}],
