@@ -63,7 +63,7 @@ export const paintedMove = (shot: PaintedShotSpec, shot_s: number) => {
 };
 
 /** Dust in the light, drifting on the clock. A still that breathes reads as a moment, not a slide. */
-const Air: React.FC<{seed: number; time: number; tint: string}> = ({seed, time, tint}) => {
+export const Air: React.FC<{seed: number; time: number; tint: string}> = ({seed, time, tint}) => {
   const motes = Array.from({length: 26}).map((_, i) => {
     const a = hash(`${seed}-${i}`), b = hash(`${i}-${seed}`);
     const x = (a * 1180 + time * (8 + b * 18)) % 1180 - 50;

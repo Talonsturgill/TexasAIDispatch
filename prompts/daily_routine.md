@@ -206,6 +206,14 @@ Below, `L <command>` is short for `bash scripts/run_with_env.sh python3 scripts/
    `bash scripts/run_with_env.sh python3 scripts/env_check.py`. If either fails, run
    `bash scripts/run_with_env.sh python3 scripts/cloud_bootstrap.py --install` once and check again.
    Then `python3 scripts/asset_index.py`, which refreshes the list of what the library can draw.
+3b. THE TEXAS LIBRARY. `bash scripts/run_with_env.sh python3 scripts/library.py --fetch` brings the
+   painted cast and places back from the `library-texas` branch. Then
+   `python3 scripts/library.py --status`. Exit 1 means pieces are missing: run `bash scripts/run_with_env.sh python3
+   scripts/library.py --build` NOW, in the foreground, before anything else spends the key. It
+   paints only what is missing, pushes every few pieces to the library branch so nothing paid is
+   ever lost, and stops at its budget (`config/library.json`) or the first out-of-credit refusal.
+   Put its last line (pieces, missing, dollars spent) in the run report. A build that ends with
+   pieces still missing is not a stop: the film uses what is there.
 4. `L init --date <date>`. This arms the run. Everything before it is setup.
 5. Social preflight, which never blocks the film. Follow "Route and startup preflight" in
    `prompts/social_delivery.md`, and write what it found to `out/dispatch/social_preflight.txt`.
@@ -277,32 +285,34 @@ Write `out/dispatch/claims.json` from what it returns:
 **If it is not in the claims file, it does not exist.** A claim the validator could not verify is
 cut from the story. If cutting leaves no story, take the next candidate. That is a normal run.
 
-## THE PAINTED LOOK (from December 8th, 2026)
+## THE LIBRARY LOOK (from December 8th, 2026)
 
-The owner, December 7th, 2026, after studying an animated creator whose shorts reach millions: *"our
-humans are like super ... deformed ... I want it to be like showstopper. Like when they watch our
-videos, the last thing they care about is that it's AI."* And December 8th: *"The Texas films can
-cost as much as they need to. All I care about is that they're the best in the world."*
+The owner, December 8th, 2026: *"I wanted you to create the library and then use code to make videos
+from the library ... We have coding capabilities. You can code video."* And: *"It just needs to all
+be like movable."* The Texas library (`scripts/library.py`, `config/library.json`) is ten recurring
+Texans, each as a sheet, five full-body poses and five faces, and sixteen Texas places, each a painted
+backdrop and a foreground layer, all painted once in a feature-animation style. People and layers are
+transparent cutouts. The film moves them in code (`look3/Rig.tsx`): camera moves, parallax, spring
+entrances, breathing, sway, contact shadows, pose and face swaps, the warm light sweep.
 
-`python3 scripts/paint.py --active --date <date>` exits 0 on a painted day
-(`config/paint.json`, on from December 8th). Then the film is still look v3 in everything above (art
-direction, sourced labels, mechanism, ask, variety), and its people and places are PAINTED: feature
-animation stills from Gemini 3 Pro Image, the same faces in every shot from character sheets, every
-shot animated like a cartoon by Gemini Omni Flash, every number, name and caption still drawn by the film over the painting. **Read
-`knowledge/craft/PAINTED.md` once before Phase 3.** What changes on a painted day:
+**NO VIDEO GENERATION, EVER.** No step of this routine calls a video model. Fresh per-film
+paintings are off (`config/paint.json` enabled false), so `L paint` does nothing.
 
-- **The story is a small human story.** A person we care about in the first second, feeling
-  something. Something they want, something in the way, a turn, and a last image that is warm and
-  human. The facts ride on it, and a face reacting is how a fact lands. Never spell the moral out on
-  screen.
-- **Faces carry the cut.** At least half the painted shots are close or medium on a person.
-- **Cut every two or three seconds**: at least eighteen shots. `paint_from` plus `focus` reuses a
-  painting tighter, so the pace costs no extra pictures.
-- **Warm key, cool fill**, deep saturated colour. Texture "grain" or "none".
-- **Labels only where they earn it.** The two sourced labels stay; the rule that half the beats
-  carry a label does not apply. Captions still carry every word.
-- **A painting never carries text, a logo, a sign or a real person's likeness.** People in the news
-  are role characters.
+`python3 scripts/library.py --list` prints the cast (with their looks) and the places. **Read it once
+before Phase 3.** Every film is still look v3 in everything above (art direction, sourced labels,
+mechanism, ask, variety). What the library changes:
+
+- **The story is a small human story** told by the library's cast. Cast a library person in each
+  human role ("the ER doctor" is `dr-reyes`) and keep the casting all film. Pick the places that
+  fit the county's world. People in the news are role characters, never a real likeness.
+- **Faces carry the cut.** At least half the rig shots hold a face or a person's pose, and the face
+  changes with the beat (`then`: `dr-reyes--face-neutral` to `dr-reyes--face-worried`).
+- **Cut every two or three seconds**: at least eighteen shots. The same backdrop with another
+  framing, actor or pose is a new shot.
+- **Everything that is not a person or a place is drawn in code**: icons, maps, county shapes, the
+  Capitol silhouette, documents, charts, the mechanism, every number, name and caption.
+- **At most four new pieces a film**, only when no library piece can play the beat, as
+  `library_add` on the board (see 3.4). They are painted once and stay in the library for good.
 
 ## PHASE 3: THE WRITERS ROOM AND THE BOARD
 
@@ -458,15 +468,22 @@ The rules of the board. `L check --board` enforces every one of them.
 - **Tone.** `tone` is one of `wonder`, `explainer`, `win`, `watch`, `people`. It picks the film's
   colour grade and is rotated (Phase 1). It is how the story should leave a viewer, never a
   judgment of the people in it.
-- **Painted shots** (painted day only). `cast_bible` gives every cast id one line of look. Every
-  shot that shows a person or a place carries `paint`: one concrete sentence of who is in frame,
-  doing what, feeling what, where, in what light, with no words or signs in it. At least ten. A shot
-  with `paint_from` (a shot id) and `focus` (`{"x": 0.5, "y": 0.35}`) reuses that painting tighter.
-  Every painted shot moves: write `move` on each one, the acting its clip should do, the way an
-  animator would ("she looks up from the screen, her shoulders drop and she lets out a breath").
-  Faces and bodies act, not just the camera. A shot without `move` acts out its own `paint` line. Diagrams,
-  documents and the mechanism stay drawn in code in `wall_views`, or set `"overlay": true` on a
-  painted shot to draw the episode over its painting.
+- **Rig shots.** A shot that shows a person or a place carries `rig`, with library ids only:
+  `{"bg": "er-hallway--bg", "fg": "er-hallway--fg", "actors": [{"piece": "dr-reyes--walk", "x": 0.35,
+  "enter": "left"}, {"piece": "nurse-okafor--face-worried", "x": 0.72, "then":
+  "nurse-okafor--face-surprised", "then_at": 0.6}]}`. `x` is where the actor stands across the frame
+  (0 to 1), `y` where the feet are (default 0.9; faces sit on the bottom edge), `height` the share of
+  the frame tall (poses about 0.6, faces about 0.56), `flip` mirrors, `enter` is left, right, rise,
+  fade or none, `delay_s` staggers entrances, `then` swaps to another pose or face of the same person
+  at `then_at` of the shot. `fg` is optional and sits nearest the lens. Use `framing` for the camera
+  move. Set `"overlay": true` to draw the episode (labels, props, a chart, a map) over the rig.
+  Diagrams, documents and the mechanism stay drawn in code in `wall_views`. `L check --board`
+  refuses an id the library does not hold.
+- **New pieces** (rare). `library_add` on the board lists at most four, each `{"id":
+  "<person>--<what>", "kind": "pose" or "face", "char": "<person>", "act": "<one sentence>"}` or
+  `{"id": "<place>--bg", "kind": "backdrop", "place": "<place>", "where": "<one sentence>"}`. Run
+  `bash scripts/run_with_env.sh python3 scripts/library.py --build --board out/dispatch/board.json`
+  right after `L voice` passes, then `L time`.
 - **Music** is optional. `bash scripts/run_with_env.sh python3 scripts/music.py --list --date <date>`
   shows the tracks marked `ready`, and with `--date` which of them the Texas music rotation allows
   today (`pick1` is the freshest) and why the others are `taken`. The owner, December 5th, 2026: "no
@@ -482,18 +499,6 @@ Spawn ONE `general-purpose` agent, told to read `prompts/daily/board_critic.md` 
 its top five fixes in the board, run `L check --board` again, and move on. One round. It exists
 because a thin film is free to fix here and costs an hour to fix after it is drawn.
 
-### 3.6 The paintings (painted day only)
-
-The paintings wait for the voice. Right after `L voice` passes in Phase 4, start `L paint` in the
-background and carry on with the episode while it works. They spend on the same Gemini key as the
-voice, and on December 8th, 2026 they ran first, used up the key's prepaid credit and left no voice,
-so no film shipped. `L paint` refuses to start before `out/dispatch/vo.wav` exists.
-It paints the cast sheets, then every `paint` shot, then animates every painted shot, reuses
-anything already painted for the same request, and writes `plate` (and `clip`) onto the board's
-shots as the board stands when it finishes. A refused picture is a note and that shot keeps its code
-drawing. Before Phase 5's rough cut, wait for it, read its notes, then `L time`. If you change a
-shot's `paint` after it ran, run `L paint` again: only the changed shots are painted.
-
 ## PHASE 4: THE VOICE
 
 1. Run `L script`, then spawn one `general-purpose` agent with `model: sonnet`, told to read
@@ -501,8 +506,8 @@ shot's `paint` after it ran, run `L paint` again: only the changed shots are pai
    this when the run is behind. The voice works without it.
 2. `L voice`. It makes the Gemini take, soundchecks it word for word, force-aligns the captions and
    times the board. It retries by itself. If it says a take stumbles on a line, rewrite that line in
-   the board and run it again. On a painted day, start `L paint` in the background as soon as it
-   passes (3.6).
+   the board and run it again. If the board has `library_add`, run the library build with
+   `--board` as soon as it passes (3.4), then `L time`.
 
 From here the film's clock is real. `out/dispatch/storyboard.json` is the timed board, with
 `start_s` and `duration_s` on every scene and shot and `at_s` on every beat. **Never time-stretch
@@ -520,12 +525,12 @@ in look v3: the art direction and why, fresh people, a lead with no face, the th
 sourced plates and props placed in hands. Imitate its idiom, not its story. Skim `knowledge/craft/MODERN_FILM.md` for craft only. Its commands are the old
 lane's and are not run.
 
-**On a painted day** the paintings are the picture. The episode draws the `wall_views` (the
-mechanism, documents, any diagram), the `overlay` shots, and a crude stand-in for every painted view
-in case its painting is refused. Spend the time on the board's `paint` lines and on the stills
-(`L still`), not on redrawing people in code. Look at every painted shot in `L frames`: a face that
-drifts from its sheet, a hand that is wrong, a sign with letters on it, or a place that is not the
-county's region gets its `paint` line fixed and `L paint` again.
+**The library is the picture** for people and places. The episode draws the `wall_views` (the
+mechanism, documents, maps, any diagram) and the `overlay` shots, in code. Spend the time on the
+rig choices (who, which pose and face, where they stand, when the face changes) and on the stills
+(`L still`), not on redrawing people in code. Look at every rig shot in `L frames`: an actor cut off
+by the frame, standing in the air, too small to read, or the same person twice in one frame gets
+its `rig` fixed and `L time` again.
 
 **Author the episode.** Create `video-engine/src/daily/episodes/<date>/<Name>Film.tsx` exporting
 one component of type `FilmRenderProps`, and add its import and one line to

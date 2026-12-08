@@ -1,0 +1,1700 @@
+{
+  "schema": "texas_library/1",
+  "_why": [
+    "Owner, December 8th, 2026: 'why don't you just use it to, like, create a bunch of assets for us? And then we just reuse a bunch of stuff on videos', 'The Texas AI docket just needs a very extensive like library and assets ... It just needs to all be like movable', 'It takes hardly any money to generate an image', and 'I wanted you to create the library and then use code to make videos from the library ... You can code video.'",
+    "So the library is painted once, as stills only, and saved for good: ten recurring Texans (a reference sheet, five full-body poses and five faces each, all cut out on a transparent background so code can move them) and sixteen Texas places (a backdrop plus a foreground layer each, for parallax). Everything that can be drawn in code (icons, maps, county shapes, lower thirds, charts) is drawn in code and costs nothing. No video model is ever called.",
+    "Model: Gemini 3 Pro Image (gemini-3-pro-image), $0.134 an image at 1K or 2K on Google's pricing page read December 8th, 2026. It is the model that holds a person's reference sheet best, and the whole library is about 142 images, about $19 once. Gemini 3.1 Flash Image is $0.067 at 1K but Google ranks Pro above it for consistency, and the library is bought once.",
+    "budget_usd stops a build before it passes the owner's spend for the library (December 8th, 2026: stop and report past $30). Every picture is pushed to the library branch on GitHub every few pictures, so a failed run never throws away paid art again.",
+    "A board may ask for at most max_new_per_film new pieces (owner: 'I'm not about to do, like, $5 per video'). Four pieces is about 54 cents."
+  ],
+  "image_model": "gemini-3-pro-image",
+  "endpoint": "https://generativelanguage.googleapis.com/v1",
+  "price_per_image_usd": 0.134,
+  "budget_usd": 30.0,
+  "max_new_per_film": 4,
+  "workers": 4,
+  "save_every": 5,
+  "branch": "library-texas",
+  "dir": "video-engine/public/library",
+  "chroma": "0x00FF00",
+  "sizes": {
+    "sheet": [
+      "16:9",
+      "2K"
+    ],
+    "pose": [
+      "9:16",
+      "2K"
+    ],
+    "face": [
+      "3:4",
+      "2K"
+    ],
+    "backdrop": [
+      "9:16",
+      "2K"
+    ],
+    "layer": [
+      "9:16",
+      "2K"
+    ]
+  },
+  "items": [
+    {
+      "id": "dr-reyes--sheet",
+      "kind": "sheet",
+      "char": "dr-reyes",
+      "tags": [
+        "cast",
+        "dr-reyes"
+      ],
+      "look": "a Latina emergency physician in her late thirties, dark hair in a low bun, navy scrubs under a white coat, a stethoscope around her neck, warm tired eyes"
+    },
+    {
+      "id": "dr-reyes--stand",
+      "kind": "pose",
+      "char": "dr-reyes",
+      "tags": [
+        "cast",
+        "dr-reyes",
+        "stand"
+      ],
+      "act": "standing relaxed in a three-quarter view toward the viewer's left, weight on one leg, arms loose, a calm neutral face"
+    },
+    {
+      "id": "dr-reyes--present",
+      "kind": "pose",
+      "char": "dr-reyes",
+      "tags": [
+        "cast",
+        "dr-reyes",
+        "present"
+      ],
+      "act": "standing in a three-quarter view, one hand opened outward to their side as if showing something, an engaged face"
+    },
+    {
+      "id": "dr-reyes--device",
+      "kind": "pose",
+      "char": "dr-reyes",
+      "tags": [
+        "cast",
+        "dr-reyes",
+        "device"
+      ],
+      "act": "standing, head down, reading a tablet held in both hands, absorbed"
+    },
+    {
+      "id": "dr-reyes--think",
+      "kind": "pose",
+      "char": "dr-reyes",
+      "tags": [
+        "cast",
+        "dr-reyes",
+        "think"
+      ],
+      "act": "standing, one hand on the chin, eyes looking up and away, thinking it through"
+    },
+    {
+      "id": "dr-reyes--walk",
+      "kind": "pose",
+      "char": "dr-reyes",
+      "tags": [
+        "cast",
+        "dr-reyes",
+        "walk"
+      ],
+      "act": "walking in a side view toward the viewer's right, mid-stride, arms swinging naturally"
+    },
+    {
+      "id": "dr-reyes--face-neutral",
+      "kind": "face",
+      "char": "dr-reyes",
+      "tags": [
+        "cast",
+        "dr-reyes",
+        "face",
+        "neutral"
+      ],
+      "act": "a calm neutral face, mouth closed, looking just past the camera"
+    },
+    {
+      "id": "dr-reyes--face-smile",
+      "kind": "face",
+      "char": "dr-reyes",
+      "tags": [
+        "cast",
+        "dr-reyes",
+        "face",
+        "smile"
+      ],
+      "act": "a warm genuine smile, eyes crinkled, mouth closed"
+    },
+    {
+      "id": "dr-reyes--face-worried",
+      "kind": "face",
+      "char": "dr-reyes",
+      "tags": [
+        "cast",
+        "dr-reyes",
+        "face",
+        "worried"
+      ],
+      "act": "a worried face, brows pulled together and up, mouth tight"
+    },
+    {
+      "id": "dr-reyes--face-surprised",
+      "kind": "face",
+      "char": "dr-reyes",
+      "tags": [
+        "cast",
+        "dr-reyes",
+        "face",
+        "surprised"
+      ],
+      "act": "a surprised face, brows raised, eyes wide, mouth slightly open"
+    },
+    {
+      "id": "dr-reyes--face-talking",
+      "kind": "face",
+      "char": "dr-reyes",
+      "tags": [
+        "cast",
+        "dr-reyes",
+        "face",
+        "talking"
+      ],
+      "act": "mid-sentence, mouth open on a vowel, an earnest face, looking just past the camera"
+    },
+    {
+      "id": "nurse-okafor--sheet",
+      "kind": "sheet",
+      "char": "nurse-okafor",
+      "tags": [
+        "cast",
+        "nurse-okafor"
+      ],
+      "look": "a Black charge nurse in his forties, shaved head, short beard, ceil-blue scrubs, reading glasses pushed up on his head"
+    },
+    {
+      "id": "nurse-okafor--stand",
+      "kind": "pose",
+      "char": "nurse-okafor",
+      "tags": [
+        "cast",
+        "nurse-okafor",
+        "stand"
+      ],
+      "act": "standing relaxed in a three-quarter view toward the viewer's left, weight on one leg, arms loose, a calm neutral face"
+    },
+    {
+      "id": "nurse-okafor--present",
+      "kind": "pose",
+      "char": "nurse-okafor",
+      "tags": [
+        "cast",
+        "nurse-okafor",
+        "present"
+      ],
+      "act": "standing in a three-quarter view, one hand opened outward to their side as if showing something, an engaged face"
+    },
+    {
+      "id": "nurse-okafor--device",
+      "kind": "pose",
+      "char": "nurse-okafor",
+      "tags": [
+        "cast",
+        "nurse-okafor",
+        "device"
+      ],
+      "act": "standing, head down, reading a tablet held in both hands, absorbed"
+    },
+    {
+      "id": "nurse-okafor--think",
+      "kind": "pose",
+      "char": "nurse-okafor",
+      "tags": [
+        "cast",
+        "nurse-okafor",
+        "think"
+      ],
+      "act": "standing, one hand on the chin, eyes looking up and away, thinking it through"
+    },
+    {
+      "id": "nurse-okafor--walk",
+      "kind": "pose",
+      "char": "nurse-okafor",
+      "tags": [
+        "cast",
+        "nurse-okafor",
+        "walk"
+      ],
+      "act": "walking in a side view toward the viewer's right, mid-stride, arms swinging naturally"
+    },
+    {
+      "id": "nurse-okafor--face-neutral",
+      "kind": "face",
+      "char": "nurse-okafor",
+      "tags": [
+        "cast",
+        "nurse-okafor",
+        "face",
+        "neutral"
+      ],
+      "act": "a calm neutral face, mouth closed, looking just past the camera"
+    },
+    {
+      "id": "nurse-okafor--face-smile",
+      "kind": "face",
+      "char": "nurse-okafor",
+      "tags": [
+        "cast",
+        "nurse-okafor",
+        "face",
+        "smile"
+      ],
+      "act": "a warm genuine smile, eyes crinkled, mouth closed"
+    },
+    {
+      "id": "nurse-okafor--face-worried",
+      "kind": "face",
+      "char": "nurse-okafor",
+      "tags": [
+        "cast",
+        "nurse-okafor",
+        "face",
+        "worried"
+      ],
+      "act": "a worried face, brows pulled together and up, mouth tight"
+    },
+    {
+      "id": "nurse-okafor--face-surprised",
+      "kind": "face",
+      "char": "nurse-okafor",
+      "tags": [
+        "cast",
+        "nurse-okafor",
+        "face",
+        "surprised"
+      ],
+      "act": "a surprised face, brows raised, eyes wide, mouth slightly open"
+    },
+    {
+      "id": "nurse-okafor--face-talking",
+      "kind": "face",
+      "char": "nurse-okafor",
+      "tags": [
+        "cast",
+        "nurse-okafor",
+        "face",
+        "talking"
+      ],
+      "act": "mid-sentence, mouth open on a vowel, an earnest face, looking just past the camera"
+    },
+    {
+      "id": "rancher-hale--sheet",
+      "kind": "sheet",
+      "char": "rancher-hale",
+      "tags": [
+        "cast",
+        "rancher-hale"
+      ],
+      "look": "a white cattle rancher in his sixties, weathered sunburned face, grey stubble, a sweat-stained tan cowboy hat, faded denim shirt, leather work gloves"
+    },
+    {
+      "id": "rancher-hale--stand",
+      "kind": "pose",
+      "char": "rancher-hale",
+      "tags": [
+        "cast",
+        "rancher-hale",
+        "stand"
+      ],
+      "act": "standing relaxed in a three-quarter view toward the viewer's left, weight on one leg, arms loose, a calm neutral face"
+    },
+    {
+      "id": "rancher-hale--present",
+      "kind": "pose",
+      "char": "rancher-hale",
+      "tags": [
+        "cast",
+        "rancher-hale",
+        "present"
+      ],
+      "act": "standing in a three-quarter view, one hand opened outward to their side as if showing something, an engaged face"
+    },
+    {
+      "id": "rancher-hale--device",
+      "kind": "pose",
+      "char": "rancher-hale",
+      "tags": [
+        "cast",
+        "rancher-hale",
+        "device"
+      ],
+      "act": "standing, head down, reading a tablet held in both hands, absorbed"
+    },
+    {
+      "id": "rancher-hale--think",
+      "kind": "pose",
+      "char": "rancher-hale",
+      "tags": [
+        "cast",
+        "rancher-hale",
+        "think"
+      ],
+      "act": "standing, one hand on the chin, eyes looking up and away, thinking it through"
+    },
+    {
+      "id": "rancher-hale--walk",
+      "kind": "pose",
+      "char": "rancher-hale",
+      "tags": [
+        "cast",
+        "rancher-hale",
+        "walk"
+      ],
+      "act": "walking in a side view toward the viewer's right, mid-stride, arms swinging naturally"
+    },
+    {
+      "id": "rancher-hale--face-neutral",
+      "kind": "face",
+      "char": "rancher-hale",
+      "tags": [
+        "cast",
+        "rancher-hale",
+        "face",
+        "neutral"
+      ],
+      "act": "a calm neutral face, mouth closed, looking just past the camera"
+    },
+    {
+      "id": "rancher-hale--face-smile",
+      "kind": "face",
+      "char": "rancher-hale",
+      "tags": [
+        "cast",
+        "rancher-hale",
+        "face",
+        "smile"
+      ],
+      "act": "a warm genuine smile, eyes crinkled, mouth closed"
+    },
+    {
+      "id": "rancher-hale--face-worried",
+      "kind": "face",
+      "char": "rancher-hale",
+      "tags": [
+        "cast",
+        "rancher-hale",
+        "face",
+        "worried"
+      ],
+      "act": "a worried face, brows pulled together and up, mouth tight"
+    },
+    {
+      "id": "rancher-hale--face-surprised",
+      "kind": "face",
+      "char": "rancher-hale",
+      "tags": [
+        "cast",
+        "rancher-hale",
+        "face",
+        "surprised"
+      ],
+      "act": "a surprised face, brows raised, eyes wide, mouth slightly open"
+    },
+    {
+      "id": "rancher-hale--face-talking",
+      "kind": "face",
+      "char": "rancher-hale",
+      "tags": [
+        "cast",
+        "rancher-hale",
+        "face",
+        "talking"
+      ],
+      "act": "mid-sentence, mouth open on a vowel, an earnest face, looking just past the camera"
+    },
+    {
+      "id": "commissioner-pham--sheet",
+      "kind": "sheet",
+      "char": "commissioner-pham",
+      "tags": [
+        "cast",
+        "commissioner-pham"
+      ],
+      "look": "a Vietnamese American county commissioner in her fifties, chin-length black hair, navy blazer over a cream blouse, small pearl earrings"
+    },
+    {
+      "id": "commissioner-pham--stand",
+      "kind": "pose",
+      "char": "commissioner-pham",
+      "tags": [
+        "cast",
+        "commissioner-pham",
+        "stand"
+      ],
+      "act": "standing relaxed in a three-quarter view toward the viewer's left, weight on one leg, arms loose, a calm neutral face"
+    },
+    {
+      "id": "commissioner-pham--present",
+      "kind": "pose",
+      "char": "commissioner-pham",
+      "tags": [
+        "cast",
+        "commissioner-pham",
+        "present"
+      ],
+      "act": "standing in a three-quarter view, one hand opened outward to their side as if showing something, an engaged face"
+    },
+    {
+      "id": "commissioner-pham--device",
+      "kind": "pose",
+      "char": "commissioner-pham",
+      "tags": [
+        "cast",
+        "commissioner-pham",
+        "device"
+      ],
+      "act": "standing, head down, reading a tablet held in both hands, absorbed"
+    },
+    {
+      "id": "commissioner-pham--think",
+      "kind": "pose",
+      "char": "commissioner-pham",
+      "tags": [
+        "cast",
+        "commissioner-pham",
+        "think"
+      ],
+      "act": "standing, one hand on the chin, eyes looking up and away, thinking it through"
+    },
+    {
+      "id": "commissioner-pham--walk",
+      "kind": "pose",
+      "char": "commissioner-pham",
+      "tags": [
+        "cast",
+        "commissioner-pham",
+        "walk"
+      ],
+      "act": "walking in a side view toward the viewer's right, mid-stride, arms swinging naturally"
+    },
+    {
+      "id": "commissioner-pham--face-neutral",
+      "kind": "face",
+      "char": "commissioner-pham",
+      "tags": [
+        "cast",
+        "commissioner-pham",
+        "face",
+        "neutral"
+      ],
+      "act": "a calm neutral face, mouth closed, looking just past the camera"
+    },
+    {
+      "id": "commissioner-pham--face-smile",
+      "kind": "face",
+      "char": "commissioner-pham",
+      "tags": [
+        "cast",
+        "commissioner-pham",
+        "face",
+        "smile"
+      ],
+      "act": "a warm genuine smile, eyes crinkled, mouth closed"
+    },
+    {
+      "id": "commissioner-pham--face-worried",
+      "kind": "face",
+      "char": "commissioner-pham",
+      "tags": [
+        "cast",
+        "commissioner-pham",
+        "face",
+        "worried"
+      ],
+      "act": "a worried face, brows pulled together and up, mouth tight"
+    },
+    {
+      "id": "commissioner-pham--face-surprised",
+      "kind": "face",
+      "char": "commissioner-pham",
+      "tags": [
+        "cast",
+        "commissioner-pham",
+        "face",
+        "surprised"
+      ],
+      "act": "a surprised face, brows raised, eyes wide, mouth slightly open"
+    },
+    {
+      "id": "commissioner-pham--face-talking",
+      "kind": "face",
+      "char": "commissioner-pham",
+      "tags": [
+        "cast",
+        "commissioner-pham",
+        "face",
+        "talking"
+      ],
+      "act": "mid-sentence, mouth open on a vowel, an earnest face, looking just past the camera"
+    },
+    {
+      "id": "teacher-banks--sheet",
+      "kind": "sheet",
+      "char": "teacher-banks",
+      "tags": [
+        "cast",
+        "teacher-banks"
+      ],
+      "look": "a Black high school teacher in her thirties, natural curls tied up in a mustard-yellow headwrap, rust cardigan, a lanyard"
+    },
+    {
+      "id": "teacher-banks--stand",
+      "kind": "pose",
+      "char": "teacher-banks",
+      "tags": [
+        "cast",
+        "teacher-banks",
+        "stand"
+      ],
+      "act": "standing relaxed in a three-quarter view toward the viewer's left, weight on one leg, arms loose, a calm neutral face"
+    },
+    {
+      "id": "teacher-banks--present",
+      "kind": "pose",
+      "char": "teacher-banks",
+      "tags": [
+        "cast",
+        "teacher-banks",
+        "present"
+      ],
+      "act": "standing in a three-quarter view, one hand opened outward to their side as if showing something, an engaged face"
+    },
+    {
+      "id": "teacher-banks--device",
+      "kind": "pose",
+      "char": "teacher-banks",
+      "tags": [
+        "cast",
+        "teacher-banks",
+        "device"
+      ],
+      "act": "standing, head down, reading a tablet held in both hands, absorbed"
+    },
+    {
+      "id": "teacher-banks--think",
+      "kind": "pose",
+      "char": "teacher-banks",
+      "tags": [
+        "cast",
+        "teacher-banks",
+        "think"
+      ],
+      "act": "standing, one hand on the chin, eyes looking up and away, thinking it through"
+    },
+    {
+      "id": "teacher-banks--walk",
+      "kind": "pose",
+      "char": "teacher-banks",
+      "tags": [
+        "cast",
+        "teacher-banks",
+        "walk"
+      ],
+      "act": "walking in a side view toward the viewer's right, mid-stride, arms swinging naturally"
+    },
+    {
+      "id": "teacher-banks--face-neutral",
+      "kind": "face",
+      "char": "teacher-banks",
+      "tags": [
+        "cast",
+        "teacher-banks",
+        "face",
+        "neutral"
+      ],
+      "act": "a calm neutral face, mouth closed, looking just past the camera"
+    },
+    {
+      "id": "teacher-banks--face-smile",
+      "kind": "face",
+      "char": "teacher-banks",
+      "tags": [
+        "cast",
+        "teacher-banks",
+        "face",
+        "smile"
+      ],
+      "act": "a warm genuine smile, eyes crinkled, mouth closed"
+    },
+    {
+      "id": "teacher-banks--face-worried",
+      "kind": "face",
+      "char": "teacher-banks",
+      "tags": [
+        "cast",
+        "teacher-banks",
+        "face",
+        "worried"
+      ],
+      "act": "a worried face, brows pulled together and up, mouth tight"
+    },
+    {
+      "id": "teacher-banks--face-surprised",
+      "kind": "face",
+      "char": "teacher-banks",
+      "tags": [
+        "cast",
+        "teacher-banks",
+        "face",
+        "surprised"
+      ],
+      "act": "a surprised face, brows raised, eyes wide, mouth slightly open"
+    },
+    {
+      "id": "teacher-banks--face-talking",
+      "kind": "face",
+      "char": "teacher-banks",
+      "tags": [
+        "cast",
+        "teacher-banks",
+        "face",
+        "talking"
+      ],
+      "act": "mid-sentence, mouth open on a vowel, an earnest face, looking just past the camera"
+    },
+    {
+      "id": "engineer-patel--sheet",
+      "kind": "sheet",
+      "char": "engineer-patel",
+      "tags": [
+        "cast",
+        "engineer-patel"
+      ],
+      "look": "a South Asian software engineer in his late twenties, short black hair, round tortoiseshell glasses, charcoal grey hoodie"
+    },
+    {
+      "id": "engineer-patel--stand",
+      "kind": "pose",
+      "char": "engineer-patel",
+      "tags": [
+        "cast",
+        "engineer-patel",
+        "stand"
+      ],
+      "act": "standing relaxed in a three-quarter view toward the viewer's left, weight on one leg, arms loose, a calm neutral face"
+    },
+    {
+      "id": "engineer-patel--present",
+      "kind": "pose",
+      "char": "engineer-patel",
+      "tags": [
+        "cast",
+        "engineer-patel",
+        "present"
+      ],
+      "act": "standing in a three-quarter view, one hand opened outward to their side as if showing something, an engaged face"
+    },
+    {
+      "id": "engineer-patel--device",
+      "kind": "pose",
+      "char": "engineer-patel",
+      "tags": [
+        "cast",
+        "engineer-patel",
+        "device"
+      ],
+      "act": "standing, head down, reading a tablet held in both hands, absorbed"
+    },
+    {
+      "id": "engineer-patel--think",
+      "kind": "pose",
+      "char": "engineer-patel",
+      "tags": [
+        "cast",
+        "engineer-patel",
+        "think"
+      ],
+      "act": "standing, one hand on the chin, eyes looking up and away, thinking it through"
+    },
+    {
+      "id": "engineer-patel--walk",
+      "kind": "pose",
+      "char": "engineer-patel",
+      "tags": [
+        "cast",
+        "engineer-patel",
+        "walk"
+      ],
+      "act": "walking in a side view toward the viewer's right, mid-stride, arms swinging naturally"
+    },
+    {
+      "id": "engineer-patel--face-neutral",
+      "kind": "face",
+      "char": "engineer-patel",
+      "tags": [
+        "cast",
+        "engineer-patel",
+        "face",
+        "neutral"
+      ],
+      "act": "a calm neutral face, mouth closed, looking just past the camera"
+    },
+    {
+      "id": "engineer-patel--face-smile",
+      "kind": "face",
+      "char": "engineer-patel",
+      "tags": [
+        "cast",
+        "engineer-patel",
+        "face",
+        "smile"
+      ],
+      "act": "a warm genuine smile, eyes crinkled, mouth closed"
+    },
+    {
+      "id": "engineer-patel--face-worried",
+      "kind": "face",
+      "char": "engineer-patel",
+      "tags": [
+        "cast",
+        "engineer-patel",
+        "face",
+        "worried"
+      ],
+      "act": "a worried face, brows pulled together and up, mouth tight"
+    },
+    {
+      "id": "engineer-patel--face-surprised",
+      "kind": "face",
+      "char": "engineer-patel",
+      "tags": [
+        "cast",
+        "engineer-patel",
+        "face",
+        "surprised"
+      ],
+      "act": "a surprised face, brows raised, eyes wide, mouth slightly open"
+    },
+    {
+      "id": "engineer-patel--face-talking",
+      "kind": "face",
+      "char": "engineer-patel",
+      "tags": [
+        "cast",
+        "engineer-patel",
+        "face",
+        "talking"
+      ],
+      "act": "mid-sentence, mouth open on a vowel, an earnest face, looking just past the camera"
+    },
+    {
+      "id": "owner-garza--sheet",
+      "kind": "sheet",
+      "char": "owner-garza",
+      "tags": [
+        "cast",
+        "owner-garza"
+      ],
+      "look": "a Mexican American taqueria owner in his fifties, thick grey-black moustache, white apron over a maroon polo shirt, kind crinkled eyes"
+    },
+    {
+      "id": "owner-garza--stand",
+      "kind": "pose",
+      "char": "owner-garza",
+      "tags": [
+        "cast",
+        "owner-garza",
+        "stand"
+      ],
+      "act": "standing relaxed in a three-quarter view toward the viewer's left, weight on one leg, arms loose, a calm neutral face"
+    },
+    {
+      "id": "owner-garza--present",
+      "kind": "pose",
+      "char": "owner-garza",
+      "tags": [
+        "cast",
+        "owner-garza",
+        "present"
+      ],
+      "act": "standing in a three-quarter view, one hand opened outward to their side as if showing something, an engaged face"
+    },
+    {
+      "id": "owner-garza--device",
+      "kind": "pose",
+      "char": "owner-garza",
+      "tags": [
+        "cast",
+        "owner-garza",
+        "device"
+      ],
+      "act": "standing, head down, reading a tablet held in both hands, absorbed"
+    },
+    {
+      "id": "owner-garza--think",
+      "kind": "pose",
+      "char": "owner-garza",
+      "tags": [
+        "cast",
+        "owner-garza",
+        "think"
+      ],
+      "act": "standing, one hand on the chin, eyes looking up and away, thinking it through"
+    },
+    {
+      "id": "owner-garza--walk",
+      "kind": "pose",
+      "char": "owner-garza",
+      "tags": [
+        "cast",
+        "owner-garza",
+        "walk"
+      ],
+      "act": "walking in a side view toward the viewer's right, mid-stride, arms swinging naturally"
+    },
+    {
+      "id": "owner-garza--face-neutral",
+      "kind": "face",
+      "char": "owner-garza",
+      "tags": [
+        "cast",
+        "owner-garza",
+        "face",
+        "neutral"
+      ],
+      "act": "a calm neutral face, mouth closed, looking just past the camera"
+    },
+    {
+      "id": "owner-garza--face-smile",
+      "kind": "face",
+      "char": "owner-garza",
+      "tags": [
+        "cast",
+        "owner-garza",
+        "face",
+        "smile"
+      ],
+      "act": "a warm genuine smile, eyes crinkled, mouth closed"
+    },
+    {
+      "id": "owner-garza--face-worried",
+      "kind": "face",
+      "char": "owner-garza",
+      "tags": [
+        "cast",
+        "owner-garza",
+        "face",
+        "worried"
+      ],
+      "act": "a worried face, brows pulled together and up, mouth tight"
+    },
+    {
+      "id": "owner-garza--face-surprised",
+      "kind": "face",
+      "char": "owner-garza",
+      "tags": [
+        "cast",
+        "owner-garza",
+        "face",
+        "surprised"
+      ],
+      "act": "a surprised face, brows raised, eyes wide, mouth slightly open"
+    },
+    {
+      "id": "owner-garza--face-talking",
+      "kind": "face",
+      "char": "owner-garza",
+      "tags": [
+        "cast",
+        "owner-garza",
+        "face",
+        "talking"
+      ],
+      "act": "mid-sentence, mouth open on a vowel, an earnest face, looking just past the camera"
+    },
+    {
+      "id": "lineworker-cole--sheet",
+      "kind": "sheet",
+      "char": "lineworker-cole",
+      "tags": [
+        "cast",
+        "lineworker-cole"
+      ],
+      "look": "a white utility lineworker in her thirties, freckles, auburn ponytail under a white hard hat, bright orange high-visibility vest over a navy work shirt"
+    },
+    {
+      "id": "lineworker-cole--stand",
+      "kind": "pose",
+      "char": "lineworker-cole",
+      "tags": [
+        "cast",
+        "lineworker-cole",
+        "stand"
+      ],
+      "act": "standing relaxed in a three-quarter view toward the viewer's left, weight on one leg, arms loose, a calm neutral face"
+    },
+    {
+      "id": "lineworker-cole--present",
+      "kind": "pose",
+      "char": "lineworker-cole",
+      "tags": [
+        "cast",
+        "lineworker-cole",
+        "present"
+      ],
+      "act": "standing in a three-quarter view, one hand opened outward to their side as if showing something, an engaged face"
+    },
+    {
+      "id": "lineworker-cole--device",
+      "kind": "pose",
+      "char": "lineworker-cole",
+      "tags": [
+        "cast",
+        "lineworker-cole",
+        "device"
+      ],
+      "act": "standing, head down, reading a tablet held in both hands, absorbed"
+    },
+    {
+      "id": "lineworker-cole--think",
+      "kind": "pose",
+      "char": "lineworker-cole",
+      "tags": [
+        "cast",
+        "lineworker-cole",
+        "think"
+      ],
+      "act": "standing, one hand on the chin, eyes looking up and away, thinking it through"
+    },
+    {
+      "id": "lineworker-cole--walk",
+      "kind": "pose",
+      "char": "lineworker-cole",
+      "tags": [
+        "cast",
+        "lineworker-cole",
+        "walk"
+      ],
+      "act": "walking in a side view toward the viewer's right, mid-stride, arms swinging naturally"
+    },
+    {
+      "id": "lineworker-cole--face-neutral",
+      "kind": "face",
+      "char": "lineworker-cole",
+      "tags": [
+        "cast",
+        "lineworker-cole",
+        "face",
+        "neutral"
+      ],
+      "act": "a calm neutral face, mouth closed, looking just past the camera"
+    },
+    {
+      "id": "lineworker-cole--face-smile",
+      "kind": "face",
+      "char": "lineworker-cole",
+      "tags": [
+        "cast",
+        "lineworker-cole",
+        "face",
+        "smile"
+      ],
+      "act": "a warm genuine smile, eyes crinkled, mouth closed"
+    },
+    {
+      "id": "lineworker-cole--face-worried",
+      "kind": "face",
+      "char": "lineworker-cole",
+      "tags": [
+        "cast",
+        "lineworker-cole",
+        "face",
+        "worried"
+      ],
+      "act": "a worried face, brows pulled together and up, mouth tight"
+    },
+    {
+      "id": "lineworker-cole--face-surprised",
+      "kind": "face",
+      "char": "lineworker-cole",
+      "tags": [
+        "cast",
+        "lineworker-cole",
+        "face",
+        "surprised"
+      ],
+      "act": "a surprised face, brows raised, eyes wide, mouth slightly open"
+    },
+    {
+      "id": "lineworker-cole--face-talking",
+      "kind": "face",
+      "char": "lineworker-cole",
+      "tags": [
+        "cast",
+        "lineworker-cole",
+        "face",
+        "talking"
+      ],
+      "act": "mid-sentence, mouth open on a vowel, an earnest face, looking just past the camera"
+    },
+    {
+      "id": "rep-wright--sheet",
+      "kind": "sheet",
+      "char": "rep-wright",
+      "tags": [
+        "cast",
+        "rep-wright"
+      ],
+      "look": "a Black Texas state legislator in his sixties, close-cropped grey hair, charcoal suit, burgundy tie, a small Lone Star lapel pin"
+    },
+    {
+      "id": "rep-wright--stand",
+      "kind": "pose",
+      "char": "rep-wright",
+      "tags": [
+        "cast",
+        "rep-wright",
+        "stand"
+      ],
+      "act": "standing relaxed in a three-quarter view toward the viewer's left, weight on one leg, arms loose, a calm neutral face"
+    },
+    {
+      "id": "rep-wright--present",
+      "kind": "pose",
+      "char": "rep-wright",
+      "tags": [
+        "cast",
+        "rep-wright",
+        "present"
+      ],
+      "act": "standing in a three-quarter view, one hand opened outward to their side as if showing something, an engaged face"
+    },
+    {
+      "id": "rep-wright--device",
+      "kind": "pose",
+      "char": "rep-wright",
+      "tags": [
+        "cast",
+        "rep-wright",
+        "device"
+      ],
+      "act": "standing, head down, reading a tablet held in both hands, absorbed"
+    },
+    {
+      "id": "rep-wright--think",
+      "kind": "pose",
+      "char": "rep-wright",
+      "tags": [
+        "cast",
+        "rep-wright",
+        "think"
+      ],
+      "act": "standing, one hand on the chin, eyes looking up and away, thinking it through"
+    },
+    {
+      "id": "rep-wright--walk",
+      "kind": "pose",
+      "char": "rep-wright",
+      "tags": [
+        "cast",
+        "rep-wright",
+        "walk"
+      ],
+      "act": "walking in a side view toward the viewer's right, mid-stride, arms swinging naturally"
+    },
+    {
+      "id": "rep-wright--face-neutral",
+      "kind": "face",
+      "char": "rep-wright",
+      "tags": [
+        "cast",
+        "rep-wright",
+        "face",
+        "neutral"
+      ],
+      "act": "a calm neutral face, mouth closed, looking just past the camera"
+    },
+    {
+      "id": "rep-wright--face-smile",
+      "kind": "face",
+      "char": "rep-wright",
+      "tags": [
+        "cast",
+        "rep-wright",
+        "face",
+        "smile"
+      ],
+      "act": "a warm genuine smile, eyes crinkled, mouth closed"
+    },
+    {
+      "id": "rep-wright--face-worried",
+      "kind": "face",
+      "char": "rep-wright",
+      "tags": [
+        "cast",
+        "rep-wright",
+        "face",
+        "worried"
+      ],
+      "act": "a worried face, brows pulled together and up, mouth tight"
+    },
+    {
+      "id": "rep-wright--face-surprised",
+      "kind": "face",
+      "char": "rep-wright",
+      "tags": [
+        "cast",
+        "rep-wright",
+        "face",
+        "surprised"
+      ],
+      "act": "a surprised face, brows raised, eyes wide, mouth slightly open"
+    },
+    {
+      "id": "rep-wright--face-talking",
+      "kind": "face",
+      "char": "rep-wright",
+      "tags": [
+        "cast",
+        "rep-wright",
+        "face",
+        "talking"
+      ],
+      "act": "mid-sentence, mouth open on a vowel, an earnest face, looking just past the camera"
+    },
+    {
+      "id": "student-nguyen--sheet",
+      "kind": "sheet",
+      "char": "student-nguyen",
+      "tags": [
+        "cast",
+        "student-nguyen"
+      ],
+      "look": "a Vietnamese American college student about twenty, shoulder-length black hair, oversized burnt-orange sweatshirt, a backpack on one shoulder"
+    },
+    {
+      "id": "student-nguyen--stand",
+      "kind": "pose",
+      "char": "student-nguyen",
+      "tags": [
+        "cast",
+        "student-nguyen",
+        "stand"
+      ],
+      "act": "standing relaxed in a three-quarter view toward the viewer's left, weight on one leg, arms loose, a calm neutral face"
+    },
+    {
+      "id": "student-nguyen--present",
+      "kind": "pose",
+      "char": "student-nguyen",
+      "tags": [
+        "cast",
+        "student-nguyen",
+        "present"
+      ],
+      "act": "standing in a three-quarter view, one hand opened outward to their side as if showing something, an engaged face"
+    },
+    {
+      "id": "student-nguyen--device",
+      "kind": "pose",
+      "char": "student-nguyen",
+      "tags": [
+        "cast",
+        "student-nguyen",
+        "device"
+      ],
+      "act": "standing, head down, reading a tablet held in both hands, absorbed"
+    },
+    {
+      "id": "student-nguyen--think",
+      "kind": "pose",
+      "char": "student-nguyen",
+      "tags": [
+        "cast",
+        "student-nguyen",
+        "think"
+      ],
+      "act": "standing, one hand on the chin, eyes looking up and away, thinking it through"
+    },
+    {
+      "id": "student-nguyen--walk",
+      "kind": "pose",
+      "char": "student-nguyen",
+      "tags": [
+        "cast",
+        "student-nguyen",
+        "walk"
+      ],
+      "act": "walking in a side view toward the viewer's right, mid-stride, arms swinging naturally"
+    },
+    {
+      "id": "student-nguyen--face-neutral",
+      "kind": "face",
+      "char": "student-nguyen",
+      "tags": [
+        "cast",
+        "student-nguyen",
+        "face",
+        "neutral"
+      ],
+      "act": "a calm neutral face, mouth closed, looking just past the camera"
+    },
+    {
+      "id": "student-nguyen--face-smile",
+      "kind": "face",
+      "char": "student-nguyen",
+      "tags": [
+        "cast",
+        "student-nguyen",
+        "face",
+        "smile"
+      ],
+      "act": "a warm genuine smile, eyes crinkled, mouth closed"
+    },
+    {
+      "id": "student-nguyen--face-worried",
+      "kind": "face",
+      "char": "student-nguyen",
+      "tags": [
+        "cast",
+        "student-nguyen",
+        "face",
+        "worried"
+      ],
+      "act": "a worried face, brows pulled together and up, mouth tight"
+    },
+    {
+      "id": "student-nguyen--face-surprised",
+      "kind": "face",
+      "char": "student-nguyen",
+      "tags": [
+        "cast",
+        "student-nguyen",
+        "face",
+        "surprised"
+      ],
+      "act": "a surprised face, brows raised, eyes wide, mouth slightly open"
+    },
+    {
+      "id": "student-nguyen--face-talking",
+      "kind": "face",
+      "char": "student-nguyen",
+      "tags": [
+        "cast",
+        "student-nguyen",
+        "face",
+        "talking"
+      ],
+      "act": "mid-sentence, mouth open on a vowel, an earnest face, looking just past the camera"
+    },
+    {
+      "id": "er-hallway--bg",
+      "kind": "backdrop",
+      "place": "er-hallway",
+      "tags": [
+        "health",
+        "hospital",
+        "night",
+        "interior"
+      ],
+      "where": "a busy Texas hospital emergency department hallway at night, empty gurneys along one wall, fluorescent overheads, a nurses' station with monitors glowing"
+    },
+    {
+      "id": "er-hallway--fg",
+      "kind": "layer",
+      "place": "er-hallway",
+      "tags": [
+        "health",
+        "hospital",
+        "night",
+        "interior",
+        "foreground"
+      ],
+      "where": "a busy Texas hospital emergency department hallway at night, empty gurneys along one wall, fluorescent overheads, a nurses' station with monitors glowing",
+      "fore": "the edge of a gurney rail and an IV pole close to the camera on the left, a privacy curtain edge on the right"
+    },
+    {
+      "id": "exam-room--bg",
+      "kind": "backdrop",
+      "place": "exam-room",
+      "tags": [
+        "health",
+        "hospital",
+        "interior"
+      ],
+      "where": "a small hospital exam room, an exam bed with paper sheet, a wall monitor, a rolling stool, a window with evening light"
+    },
+    {
+      "id": "exam-room--fg",
+      "kind": "layer",
+      "place": "exam-room",
+      "tags": [
+        "health",
+        "hospital",
+        "interior",
+        "foreground"
+      ],
+      "where": "a small hospital exam room, an exam bed with paper sheet, a wall monitor, a rolling stool, a window with evening light",
+      "fore": "a rolling instrument cart close to the camera on the right"
+    },
+    {
+      "id": "capitol-exterior--bg",
+      "kind": "backdrop",
+      "place": "capitol-exterior",
+      "tags": [
+        "government",
+        "austin",
+        "exterior",
+        "capitol"
+      ],
+      "where": "the Texas State Capitol in Austin at golden hour seen from the south lawn, its pink granite dome, live oaks and a long walkway"
+    },
+    {
+      "id": "capitol-exterior--fg",
+      "kind": "layer",
+      "place": "capitol-exterior",
+      "tags": [
+        "government",
+        "austin",
+        "exterior",
+        "capitol",
+        "foreground"
+      ],
+      "where": "the Texas State Capitol in Austin at golden hour seen from the south lawn, its pink granite dome, live oaks and a long walkway",
+      "fore": "live oak branches and leaves hanging into the top corners close to the camera"
+    },
+    {
+      "id": "capitol-chamber--bg",
+      "kind": "backdrop",
+      "place": "capitol-chamber",
+      "tags": [
+        "government",
+        "legislature",
+        "interior",
+        "capitol"
+      ],
+      "where": "inside a grand Texas legislative chamber, rows of carved wooden desks, tall windows, chandeliers, warm light"
+    },
+    {
+      "id": "capitol-chamber--fg",
+      "kind": "layer",
+      "place": "capitol-chamber",
+      "tags": [
+        "government",
+        "legislature",
+        "interior",
+        "capitol",
+        "foreground"
+      ],
+      "where": "inside a grand Texas legislative chamber, rows of carved wooden desks, tall windows, chandeliers, warm light",
+      "fore": "the carved back of a wooden desk close to the camera along the bottom"
+    },
+    {
+      "id": "commissioners-court--bg",
+      "kind": "backdrop",
+      "place": "commissioners-court",
+      "tags": [
+        "government",
+        "county",
+        "interior"
+      ],
+      "where": "a county commissioners courtroom in an old Texas courthouse, a raised wooden dais, ceiling fans, tall windows, a Texas flag and a United States flag on poles"
+    },
+    {
+      "id": "commissioners-court--fg",
+      "kind": "layer",
+      "place": "commissioners-court",
+      "tags": [
+        "government",
+        "county",
+        "interior",
+        "foreground"
+      ],
+      "where": "a county commissioners courtroom in an old Texas courthouse, a raised wooden dais, ceiling fans, tall windows, a Texas flag and a United States flag on poles",
+      "fore": "the top of a wooden public bench close to the camera along the bottom"
+    },
+    {
+      "id": "ranch--bg",
+      "kind": "backdrop",
+      "place": "ranch",
+      "tags": [
+        "rural",
+        "agriculture",
+        "exterior",
+        "west-texas"
+      ],
+      "where": "a West Texas cattle ranch at dawn, a windmill and a steel stock tank, mesquite, a barbed wire fence, red dirt and a huge pink sky"
+    },
+    {
+      "id": "ranch--fg",
+      "kind": "layer",
+      "place": "ranch",
+      "tags": [
+        "rural",
+        "agriculture",
+        "exterior",
+        "west-texas",
+        "foreground"
+      ],
+      "where": "a West Texas cattle ranch at dawn, a windmill and a steel stock tank, mesquite, a barbed wire fence, red dirt and a huge pink sky",
+      "fore": "fence posts and barbed wire close to the camera on the left, tall dry grass along the bottom"
+    },
+    {
+      "id": "hill-country-road--bg",
+      "kind": "backdrop",
+      "place": "hill-country-road",
+      "tags": [
+        "rural",
+        "roads",
+        "exterior",
+        "central-texas"
+      ],
+      "where": "a two-lane Texas Hill Country road winding through limestone cuts and live oaks in spring, bluebonnets on the shoulder"
+    },
+    {
+      "id": "hill-country-road--fg",
+      "kind": "layer",
+      "place": "hill-country-road",
+      "tags": [
+        "rural",
+        "roads",
+        "exterior",
+        "central-texas",
+        "foreground"
+      ],
+      "where": "a two-lane Texas Hill Country road winding through limestone cuts and live oaks in spring, bluebonnets on the shoulder",
+      "fore": "bluebonnets and grass close to the camera along the bottom"
+    },
+    {
+      "id": "houston-night--bg",
+      "kind": "backdrop",
+      "place": "houston-night",
+      "tags": [
+        "city",
+        "houston",
+        "night",
+        "exterior"
+      ],
+      "where": "downtown Houston's skyline at night seen from a freeway overpass, warm office windows, light trails of traffic below"
+    },
+    {
+      "id": "houston-night--fg",
+      "kind": "layer",
+      "place": "houston-night",
+      "tags": [
+        "city",
+        "houston",
+        "night",
+        "exterior",
+        "foreground"
+      ],
+      "where": "downtown Houston's skyline at night seen from a freeway overpass, warm office windows, light trails of traffic below",
+      "fore": "a concrete overpass railing close to the camera along the bottom"
+    },
+    {
+      "id": "refinery-coast--bg",
+      "kind": "backdrop",
+      "place": "refinery-coast",
+      "tags": [
+        "energy",
+        "industry",
+        "gulf-coast",
+        "exterior"
+      ],
+      "where": "a Gulf Coast refinery at dusk, flare stacks, towers and tangled pipes, steam lit orange, a ship channel"
+    },
+    {
+      "id": "refinery-coast--fg",
+      "kind": "layer",
+      "place": "refinery-coast",
+      "tags": [
+        "energy",
+        "industry",
+        "gulf-coast",
+        "exterior",
+        "foreground"
+      ],
+      "where": "a Gulf Coast refinery at dusk, flare stacks, towers and tangled pipes, steam lit orange, a ship channel",
+      "fore": "chain-link fence and a pipe close to the camera on the right"
+    },
+    {
+      "id": "wind-farm--bg",
+      "kind": "backdrop",
+      "place": "wind-farm",
+      "tags": [
+        "energy",
+        "rural",
+        "exterior",
+        "west-texas"
+      ],
+      "where": "a West Texas wind farm at sunset, rows of turbines over flat cotton fields, long shadows"
+    },
+    {
+      "id": "wind-farm--fg",
+      "kind": "layer",
+      "place": "wind-farm",
+      "tags": [
+        "energy",
+        "rural",
+        "exterior",
+        "west-texas",
+        "foreground"
+      ],
+      "where": "a West Texas wind farm at sunset, rows of turbines over flat cotton fields, long shadows",
+      "fore": "cotton plants close to the camera along the bottom"
+    },
+    {
+      "id": "datacenter-aisle--bg",
+      "kind": "backdrop",
+      "place": "datacenter-aisle",
+      "tags": [
+        "tech",
+        "datacenter",
+        "interior"
+      ],
+      "where": "inside a data center, a long cold aisle between server racks with small status lights, cool blue light with one warm work lamp"
+    },
+    {
+      "id": "datacenter-aisle--fg",
+      "kind": "layer",
+      "place": "datacenter-aisle",
+      "tags": [
+        "tech",
+        "datacenter",
+        "interior",
+        "foreground"
+      ],
+      "where": "inside a data center, a long cold aisle between server racks with small status lights, cool blue light with one warm work lamp",
+      "fore": "a server rack edge close to the camera on the left, cable trays along the top"
+    },
+    {
+      "id": "datacenter-exterior--bg",
+      "kind": "backdrop",
+      "place": "datacenter-exterior",
+      "tags": [
+        "tech",
+        "datacenter",
+        "energy",
+        "exterior"
+      ],
+      "where": "a huge windowless data center campus on flat Texas prairie at sunset, transmission towers and power lines, cooling units on the roof"
+    },
+    {
+      "id": "datacenter-exterior--fg",
+      "kind": "layer",
+      "place": "datacenter-exterior",
+      "tags": [
+        "tech",
+        "datacenter",
+        "energy",
+        "exterior",
+        "foreground"
+      ],
+      "where": "a huge windowless data center campus on flat Texas prairie at sunset, transmission towers and power lines, cooling units on the roof",
+      "fore": "tall prairie grass and a fence post close to the camera along the bottom"
+    },
+    {
+      "id": "classroom--bg",
+      "kind": "backdrop",
+      "place": "classroom",
+      "tags": [
+        "education",
+        "school",
+        "interior"
+      ],
+      "where": "a Texas public high school classroom in afternoon sun, rows of desks with laptops, a blank whiteboard, backpacks"
+    },
+    {
+      "id": "classroom--fg",
+      "kind": "layer",
+      "place": "classroom",
+      "tags": [
+        "education",
+        "school",
+        "interior",
+        "foreground"
+      ],
+      "where": "a Texas public high school classroom in afternoon sun, rows of desks with laptops, a blank whiteboard, backpacks",
+      "fore": "the back of a student desk and chair close to the camera along the bottom"
+    },
+    {
+      "id": "main-street--bg",
+      "kind": "backdrop",
+      "place": "main-street",
+      "tags": [
+        "small-town",
+        "business",
+        "exterior"
+      ],
+      "where": "a small-town Texas main street on a courthouse square, brick storefronts with awnings and no readable signs, pickup trucks parked at an angle"
+    },
+    {
+      "id": "main-street--fg",
+      "kind": "layer",
+      "place": "main-street",
+      "tags": [
+        "small-town",
+        "business",
+        "exterior",
+        "foreground"
+      ],
+      "where": "a small-town Texas main street on a courthouse square, brick storefronts with awnings and no readable signs, pickup trucks parked at an angle",
+      "fore": "the hood of a parked pickup truck close to the camera on the left"
+    },
+    {
+      "id": "kitchen-table--bg",
+      "kind": "backdrop",
+      "place": "kitchen-table",
+      "tags": [
+        "home",
+        "family",
+        "night",
+        "interior"
+      ],
+      "where": "a family kitchen in a Texas suburb at night, a laptop and papers on the table, a warm pendant lamp, a dark window"
+    },
+    {
+      "id": "kitchen-table--fg",
+      "kind": "layer",
+      "place": "kitchen-table",
+      "tags": [
+        "home",
+        "family",
+        "night",
+        "interior",
+        "foreground"
+      ],
+      "where": "a family kitchen in a Texas suburb at night, a laptop and papers on the table, a warm pendant lamp, a dark window",
+      "fore": "a coffee mug and the table edge close to the camera along the bottom"
+    },
+    {
+      "id": "taqueria--bg",
+      "kind": "backdrop",
+      "place": "taqueria",
+      "tags": [
+        "business",
+        "food",
+        "small-business",
+        "interior"
+      ],
+      "where": "a busy family taqueria kitchen counter in San Antonio, steam over the flat-top grill, hanging pots, warm light, a tablet ordering screen"
+    },
+    {
+      "id": "taqueria--fg",
+      "kind": "layer",
+      "place": "taqueria",
+      "tags": [
+        "business",
+        "food",
+        "small-business",
+        "interior",
+        "foreground"
+      ],
+      "where": "a busy family taqueria kitchen counter in San Antonio, steam over the flat-top grill, hanging pots, warm light, a tablet ordering screen",
+      "fore": "the edge of the counter and a basket of limes close to the camera along the bottom"
+    }
+  ]
+}
