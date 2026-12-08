@@ -522,6 +522,37 @@ def rotate_music(board: dict, date: str) -> tuple[dict, str | None]:
     return {**board, "music": music_spec}, f"music: {track!r} repeated a nearby Texas post, so the bed is {pick!r}"
 
 
+def _library():
+    import library  # scripts/library.py, the Texas library painted once
+    return library
+
+
+def rig_problems(rig) -> list[str]:
+    """What a shot's `rig` names that the library does not hold (library.py --list shows what it does)."""
+    if not isinstance(rig, dict):
+        return ["rig must be an object with bg, fg and actors"]
+    lib = _library()
+    c = lib.cfg()
+    if not lib.catalog_path(c).is_file():
+        return ["rig used but the library is not here. Run `library.py --fetch` first"]
+    if any(isinstance(v, dict) and v.get("file") for v in (rig.get("bg"), rig.get("fg"))):
+        return []                                   # already resolved
+    _, probs = lib.resolve_rig(rig, lib.load_catalog(c))
+    return probs
+
+
+def resolve_rig(rig: dict) -> dict:
+    if any(isinstance(v, dict) and v.get("file") for v in (rig.get("bg"), rig.get("fg"))) or \
+            any(isinstance(a, dict) and a.get("file") for a in rig.get("actors") or []):
+        return rig
+    lib = _library()
+    c = lib.cfg()
+    out, probs = lib.resolve_rig(rig, lib.load_catalog(c))
+    if probs or out is None:
+        raise Problem("a shot's rig names pieces the library does not hold: " + "; ".join(probs))
+    return out
+
+
 def board_problems(board: dict, date: str) -> tuple[list[str], list[str]]:
     hard, soft = [], []
     rotation = rotation_problem(board, date)
@@ -584,6 +615,8 @@ def board_problems(board: dict, date: str) -> tuple[list[str], list[str]]:
             hard.append(f"shot {shot.get('id')}: framing must be wide, medium, close, detail, overhead or split")
         if not str(shot.get("view") or "").strip():
             hard.append(f"shot {shot.get('id')}: view is missing")
+        if shot.get("rig") is not None:
+            hard += [f"shot {shot.get('id')}: {p}" for p in rig_problems(shot.get("rig"))]
     words = len(script_of(board).split())
     lo, hi = limits["words_min"], limits["words_max"]
     if words and not lo <= words <= hi:
@@ -998,6 +1031,11 @@ def timed_board(board: dict, words: list[dict], cues: list[dict]) -> tuple[dict,
     out["look"] = look_name(board)
     # the painted look (look3/Painted.tsx) draws a shot's `plate` in place of the code drawing
     out["paint"] = any(str(x.get("plate") or "") for x in flat_shots)
+    # the library rig (scripts/library.py, look3/Rig.tsx): piece ids become files and sizes
+    for x in flat_shots:
+        if isinstance(x.get("rig"), dict):
+            x["rig"] = resolve_rig(x["rig"])
+    out["rig"] = any(isinstance(x.get("rig"), dict) for x in flat_shots)
     # look v2 lights each word as it is said (src/look/Captions.tsx), from the forced alignment's own times
     out["words"] = [{"word": str(w.get("word", "")), "start": round(float(w["start"]), 3), "end": round(float(w["end"]), 3)}
                     for w in words if float(w["start"]) < story_end]
