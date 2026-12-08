@@ -1944,9 +1944,91 @@
       "h": 2249,
       "solid": 0.22,
       "gated": 1
+    },
+    "lineworker-cole--device": {
+      "id": "lineworker-cole--device",
+      "kind": "pose",
+      "tags": [
+        "cast",
+        "lineworker-cole",
+        "device"
+      ],
+      "raw": "library/raw/lineworker-cole--device.jpg",
+      "char": "lineworker-cole",
+      "file": "library/lineworker-cole--device.png",
+      "w": 710,
+      "h": 2262,
+      "solid": 0.199,
+      "gated": 1
+    },
+    "teacher-banks--think": {
+      "id": "teacher-banks--think",
+      "kind": "pose",
+      "tags": [
+        "cast",
+        "teacher-banks",
+        "think"
+      ],
+      "raw": "library/raw/teacher-banks--think.jpg",
+      "char": "teacher-banks",
+      "file": "library/teacher-banks--think.png",
+      "w": 570,
+      "h": 2300,
+      "solid": 0.201,
+      "gated": 1
+    },
+    "rep-wright--present": {
+      "id": "rep-wright--present",
+      "kind": "pose",
+      "tags": [
+        "cast",
+        "rep-wright",
+        "present"
+      ],
+      "raw": "library/raw/rep-wright--present.jpg",
+      "char": "rep-wright",
+      "file": "library/rep-wright--present.png",
+      "w": 1122,
+      "h": 2130,
+      "solid": 0.22,
+      "gated": 1
+    },
+    "exam-room--fg": {
+      "id": "exam-room--fg",
+      "kind": "layer",
+      "tags": [
+        "health",
+        "hospital",
+        "interior",
+        "foreground"
+      ],
+      "raw": "library/raw/exam-room--fg.jpg",
+      "place": "exam-room",
+      "file": "library/exam-room--fg.png",
+      "w": 1536,
+      "h": 2752,
+      "solid": 0.3,
+      "gated": 1
+    },
+    "rep-wright--face-talking": {
+      "id": "rep-wright--face-talking",
+      "kind": "face",
+      "tags": [
+        "cast",
+        "rep-wright",
+        "face",
+        "talking"
+      ],
+      "raw": "library/raw/rep-wright--face-talking.jpg",
+      "char": "rep-wright",
+      "file": "library/rep-wright--face-talking.png",
+      "w": 1792,
+      "h": 1988,
+      "solid": 0.485,
+      "gated": 1
     }
   },
-  "spent_usd": 23.048,
+  "spent_usd": 23.852,
   "notes": [
     "failed a quality gate, repainting: exam-room--bg: letterboxed: blurred bands at the top or bottom (seam 39)",
     "failed a quality gate, repainting: capitol-chamber--bg: letterboxed: blurred bands at the top or bottom (seam 48)",
@@ -1994,7 +2076,8 @@
     "taqueria--bg rejected, paint 3: letterboxed: blurred bands at the top or bottom (seam 46)",
     "dr-reyes--device rejected, paint 2: the figure is cut by the top or bottom of the frame",
     "dr-reyes--present rejected, paint 2: the figure is cut by the top or bottom of the frame",
-    "dr-reyes--present rejected, paint 3: the figure is cut by the top or bottom of the frame"
+    "dr-reyes--present rejected, paint 3: the figure is cut by the top or bottom of the frame",
+    "er-hallway--fg rejected, paint 2: covers the middle of the frame (16% of the upper middle is solid)"
   ],
   "unkeyed": [
     "er-hallway--fg",
@@ -2162,8 +2245,8 @@
       "why": "covers the middle of the frame (46% of the upper middle is solid)"
     },
     "er-hallway--fg": {
-      "n": 1,
-      "why": "covers the middle of the frame (77% of the upper middle is solid)"
+      "n": 2,
+      "why": "covers the middle of the frame (16% of the upper middle is solid)"
     },
     "kitchen-table--fg": {
       "n": 1,
