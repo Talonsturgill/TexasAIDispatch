@@ -187,14 +187,25 @@ receipt and poll the original request. Exit 2 is a blocker; preserve any existin
 Exit 4 means the helper skipped one of the five December 1st platforms (not connected, or no
 Pinterest board) and sent nothing. Record it as SKIPPED with its reason.
 
-**The seven day story rule (owner, December 7th, 2026).** Before anything is claimed or sent, the
-helper checks the post against every Texas post of the last seven days on every platform, published
-or scheduled, and against the film ledger. A repeat story or beat is skipped (exit 4,
-`skip_reason` starting `story rule:`), and so is a copy of this edition that would land on a later
-Central day than its first post, unless it can still post today, in which case the helper pulls it in
+**The seven day story rule (owner, December 7th, 2026), per platform (December 8th: "It should be
+per platform on the deduplication checks").** Before anything is claimed or sent, the helper checks
+the post against every Texas post of the last seven days ON THE SAME PLATFORM, published or
+scheduled; the film ledger counts only when the week of posts holds nothing. A story told on X never
+blocks it on LinkedIn, Instagram, Facebook or anywhere else. A repeat story or beat on that platform
+is skipped (exit 4, `skip_reason` starting `story rule:`), and so is a copy of this edition that would
+land on a later Central day than its first post on that platform, unless it can still post today, in which case the helper pulls it in
 to a few minutes from now. Record it as SKIPPED with that reason and never post it by hand. Only a
 major new development passes, written in the manifest as `story_major` (one sentence, what changed),
 which the helper logs. Every receipt keeps the check as `story_check`.
+
+**A post the owner asks for is never blocked or held (owner, December 8th, 2026: "my rules should
+never block... what I'm doing... if I tell a post to go out, it shouldn't say, 'Oh, it can't go out
+till a week from now'... I'm the person operating this").** The story rule, the caption style rules,
+lane formats, hot windows and X slotting govern the automated runs only. For his post, give each
+manifest an `edition_id` that starts `operator-` and an `operator_request` with what he asked, then
+run `upload --operator "<what he asked>"`: it is sent now, unscheduled, with no story check, and any
+rule it breaks comes back as `operator_notes` on the receipt. Only a platform's own limits, file
+checks and the account a post goes to still stop it. Never mark a routine post this way.
 
 ### X (Twitter) — OWNER UPDATE, NOVEMBER 30TH, 2026
 
