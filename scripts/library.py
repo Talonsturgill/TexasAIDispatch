@@ -93,21 +93,28 @@ def prompt_for(item: dict, c: dict, pc: dict) -> str:
     if kind == "pose":
         return (f"{style} The person on the attached character sheet, exactly the same face, build, hair, skin "
                 f"tone and clothes, {item['act']}. Full body from the top of the head to the soles of the shoes, "
-                f"centred, with a small margin all round. {GREEN} {never}")
+                f"centred. The whole figure fits inside the frame with clear green space above the hair and below "
+                f"the shoes; the shoes are fully visible and nothing touches any edge of the frame. No phone, screen or "
+                f"device frame around the picture, no border, no text. {GREEN} {never}")
     if kind == "face":
         return (f"{style} A head-and-shoulders portrait of the person on the attached character sheet, exactly "
                 f"the same face, hair, skin tone and clothes: {item['act']}. Large expressive eyes, the face "
-                f"sharp and well lit, shoulders cut by the bottom edge of the frame. {GREEN} {never}")
+                f"sharp and well lit, clear green space above the hair or hat, shoulders cut by the bottom edge of "
+                f"the frame. No bars, borders or frames at the top or bottom, no text. {GREEN} {never}")
     if kind == "backdrop":
         return (f"{style} An empty environment painting with no people in it: {item['where']}. Deep space; the "
                 "lower half of the frame is open floor or ground where characters can stand, the horizon or "
-                "back wall in the upper middle. A feature-film background plate, rich and detailed. "
+                "back wall in the upper middle. A feature-film background plate, rich and detailed. A tall vertical "
+                "9:16 painting that fills the entire frame edge to edge: no borders, no letterbox, no blurred or "
+                "stretched bands at the top or bottom, no text, titles, logos or lettering anywhere. "
                 f"{never}")
     if kind == "layer":
         return (f"{style} Only the near foreground of this place, as if right in front of the camera and slightly "
                 f"out of focus: {item['fore']}, matching the attached background painting's light and colour. "
-                "These elements touch the edges of the frame only; the whole middle of the frame is empty "
-                f"chroma green. {GREEN} {never}")
+                "No people, characters or figures of any kind. Do not redraw the room or the scene: draw only those "
+                "foreground objects, large and softly blurred, along the bottom edge and the sides of the frame. "
+                "Everything else, the whole middle and the whole upper half of the frame, is empty chroma green. "
+                f"No text. {GREEN} {never}")
     raise Problem(f"unknown library piece kind {kind!r}")
 
 
@@ -170,6 +177,10 @@ def key_out(src: Path, dest: Path, chroma: str, crop: bool) -> dict:
         tmp.unlink(missing_ok=True)
         raise Problem("the key left nothing: the picture was all green")
     x, y, w, h, share = box
+    try:
+        edges = frame_edges(tmp)
+    except ImportError:
+        edges = None
     if share > 0.92:
         tmp.unlink(missing_ok=True)
         raise Problem(f"the key removed almost nothing ({share:.0%} still solid): the background was not green")
@@ -184,7 +195,62 @@ def key_out(src: Path, dest: Path, chroma: str, crop: bool) -> dict:
     else:
         tmp.replace(dest)
     fw, fh = probe_size(dest)
-    return {"w": fw, "h": fh, "solid": round(share, 3)}
+    out = {"w": fw, "h": fh, "solid": round(share, 3)}
+    if edges:
+        out["edges"] = edges
+    return out
+
+
+# ------------------------------------------------------------------ quality gates
+# Dec 8 first build: 7 of 16 backdrops came back as a square picture padded with blurred bands, 16 of 16
+# foreground layers painted people across the middle of the frame, and 14 poses were cut by the frame
+# edge (one inside a phone mock-up). Each gate below is measured against that build.
+
+GATE_VERSION = 1
+
+
+def frame_edges(png: Path) -> dict:
+    """Opaque shares of a full-frame (uncropped) keyed PNG: the four edge bands and the upper middle."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(Image.open(png).convert("RGBA"))[:, :, 3] > 40
+    h, w = a.shape
+    by, bx = max(2, int(h * 0.015)), max(2, int(w * 0.01))
+    share = lambda m: float(m.mean()) if m.size else 0.0
+    return {"top": round(share(a[:by]), 4), "bottom": round(share(a[-by:]), 4),
+            "left": round(share(a[:, :bx]), 4), "right": round(share(a[:, -bx:]), 4),
+            "middle": round(share(a[: int(h * 0.6), int(w * 0.25): int(w * 0.75)]), 4),
+            "solid": round(share(a), 4)}
+
+
+def letterbox_seam(jpg: Path) -> float:
+    """How hard the picture breaks along a full-width line where a padded square would end (0 = no seam)."""
+    import numpy as np
+    from PIL import Image
+    g = np.asarray(Image.open(jpg).convert("L").resize((216, 384)), dtype=float)
+    d = np.median(np.abs(np.diff(g, axis=0)), axis=1)
+    h = g.shape[0]
+    return float(max(d[int(h * 0.17): int(h * 0.26)].max(), d[int(h * 0.74): int(h * 0.83)].max()))
+
+
+def gate(item: dict, raw: Path, edges: dict | None) -> str | None:
+    """Why a painted piece is not fit for a film, or None. Measured on the Dec 8 build (see above)."""
+    kind = item["kind"]
+    if kind == "backdrop":
+        seam = letterbox_seam(raw)
+        return f"letterboxed: blurred bands at the top or bottom (seam {seam:.0f})" if seam >= 13 else None
+    if not edges:
+        return None
+    if kind == "pose":
+        if edges["top"] > 0.01 or edges["bottom"] > 0.01:
+            return "the figure is cut by the top or bottom of the frame"
+        if edges["left"] > 0.05 or edges["right"] > 0.05:
+            return "the figure runs off the side of the frame"
+    if kind == "face" and edges["top"] > 0.02:
+        return "the head is cut by the top of the frame"
+    if kind == "layer" and (edges["middle"] > 0.08 or edges["solid"] > 0.6):
+        return f"covers the middle of the frame ({edges['middle']:.0%} of the upper middle is solid)"
+    return None
 
 
 def to_png(data: bytes, dest: Path) -> None:
@@ -286,20 +352,69 @@ def wanted(c: dict, board: dict | None = None) -> tuple[list[dict], list[str]]:
 
 def missing(c: dict, root: Path = REPO, board: dict | None = None) -> tuple[list[dict], list[str]]:
     items, notes = wanted(c, board)
-    have = load_catalog(c, root)["pieces"]
-    return [x for x in items if x["id"] not in have], notes
+    cat = load_catalog(c, root)
+    have = cat["pieces"]
+    given_up = {k for k, v in (cat.get("rejected") or {}).items() if int(v.get("n", 0)) >= 3}
+    for k in sorted(given_up - set(have)):
+        notes.append(f"{k} gave up after 3 rejected paints: {cat['rejected'][k].get('why')}")
+    return [x for x in items if x["id"] not in have and x["id"] not in given_up], notes
+
+
+def reject(cat: dict, pid: str, why: str) -> int:
+    rj = cat.setdefault("rejected", {}).setdefault(pid, {"n": 0})
+    rj["n"] = int(rj.get("n", 0)) + 1
+    rj["why"] = why
+    return rj["n"]
+
+
+def audit(c: dict, cat: dict, root: Path = REPO,
+          keyer: Callable[[Path, Path, str, bool], dict] = None) -> list[str]:
+    """Run the quality gates over pieces painted before the gates existed; drop the ones that fail
+    so the build repaints them. Free: no paint call, only the key and pixel checks."""
+    keyer = keyer or key_out
+    pub = root / "video-engine" / "public"
+    out = []
+    for pid, row in list((cat.get("pieces") or {}).items()):
+        if row.get("gated") == GATE_VERSION:
+            continue
+        raw = pub / row.get("raw", row["file"])
+        edges, why = None, None
+        if not raw.exists():
+            why = "its painting is missing from the library"
+        elif keyed(row):
+            with tempfile.TemporaryDirectory() as td:
+                try:
+                    edges = keyer(raw, Path(td) / "full.png", c["chroma"], False).get("edges")
+                except (Problem, subprocess.CalledProcessError, OSError) as exc:
+                    why = str(exc)
+        why = why or gate(row, raw, edges)
+        if why:
+            del cat["pieces"][pid]
+            if row.get("file") != row.get("raw"):
+                (pub / row["file"]).unlink(missing_ok=True)
+            reject(cat, pid, why)
+            out.append(f"{pid}: {why}")
+        else:
+            row["gated"] = GATE_VERSION
+    return out
 
 
 def build(c: dict, key: str, *, root: Path = REPO, board: dict | None = None,
           post: Callable = None, png: Callable[[bytes, Path], None] = to_png,
           keyer: Callable[[Path, Path, str, bool], dict] = key_out,
-          saver: Callable[[Path, dict, str], str] = save, pause: Callable[[float], None] = time.sleep) -> dict:
+          saver: Callable[[Path, dict, str], str] = save, pause: Callable[[float], None] = time.sleep,
+          gater: Callable[[dict, Path, dict | None], str | None] = None) -> dict:
     post = post or paint.http_post
+    gater = gater or (gate if png is to_png else (lambda *_: None))
     pc = paint.cfg()
     cat = load_catalog(c, root)
-    todo, notes = missing(c, root, board)
-    cat["notes"] = notes
     folder = lib_dir(c, root)
+    dropped = audit(c, cat, root, keyer) if png is to_png else []
+    if dropped:
+        folder.mkdir(parents=True, exist_ok=True)
+        catalog_path(c, root).write_text(json.dumps(cat, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    todo, notes = missing(c, root, board)
+    cat["notes"] = [f"failed a quality gate, repainting: {d}" for d in dropped] + notes
     price = float(c["price_per_image_usd"])
     lock = threading.Lock()
     broke = threading.Event()
@@ -318,7 +433,7 @@ def build(c: dict, key: str, *, root: Path = REPO, board: dict | None = None,
         except (subprocess.CalledProcessError, OSError) as exc:
             cat["notes"].append(f"save to the library branch failed, will retry at the next save: {exc}")
 
-    def one(item: dict) -> None:
+    def one(item: dict, tries: int = 0) -> None:
         if broke.is_set():
             return
         with lock:
@@ -391,6 +506,18 @@ def build(c: dict, key: str, *, root: Path = REPO, board: dict | None = None,
                 cat.setdefault("unkeyed", []).append(item["id"])
                 write_catalog()
             return
+        why = gater(item, raw, row.pop("edges", None))
+        if why:
+            with lock:
+                n = reject(cat, item["id"], why)
+                cat["notes"].append(f"{item['id']} rejected, paint {n}: {why}")
+                write_catalog()
+            if row.get("file") != row.get("raw"):
+                (root / "video-engine" / "public" / row["file"]).unlink(missing_ok=True)
+            if tries < 1:
+                one(item, tries + 1)
+            return
+        row["gated"] = GATE_VERSION
         with lock:
             cat["pieces"][item["id"]] = row
             write_catalog()
@@ -531,12 +658,18 @@ def self_test() -> int:
                         "-vf", "drawbox=x=40:y=40:w=80:h=240:color=0x334488:t=fill", "-frames:v", "1",
                         str(sample)], check=True)
         pixel = __import__("base64").b64encode(sample.read_bytes()).decode()
+        fore = t / "fore.png"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=0x00FF00:s=180x320",
+                        "-vf", "drawbox=x=0:y=250:w=180:h=70:color=0x553311:t=fill", "-frames:v", "1",
+                        str(fore)], check=True)
+        fore_px = __import__("base64").b64encode(fore.read_bytes()).decode()
 
         def fake_post(url: str, key: str, body: dict) -> tuple[int, str]:
             assert "interactions" not in url
             calls.append(body)
+            px = fore_px if "Do not redraw the room" in json.dumps(body) else pixel
             return 200, json.dumps({"candidates": [{"content": {"parts": [
-                {"inlineData": {"mimeType": "image/png", "data": pixel}}]}}]})
+                {"inlineData": {"mimeType": "image/png", "data": px}}]}}]})
 
         cat = build(small, "k", root=root, post=fake_post, pause=lambda s: None)
         ok("five pieces painted and catalogued", len(cat["pieces"]) == 5 and len(calls) == 5, json.dumps(cat["notes"]))
@@ -576,6 +709,39 @@ def self_test() -> int:
         ok("the build stops before it passes the budget", len(cat3["pieces"]) == 2 and cat3["spent_usd"] <= 0.3,
            str(cat3["spent_usd"]))
 
+        # the quality gates, measured on the Dec 8 build
+        ok("a pose cut by the bottom of the frame fails", bool(gate({"kind": "pose"}, sample, {
+            "top": 0, "bottom": 0.3, "left": 0, "right": 0, "middle": 0.2, "solid": 0.3})))
+        e_pose = key_out(sample, t / "k_pose.png", c["chroma"], False)["edges"]
+        e_fore = key_out(fore, t / "k_fore.png", c["chroma"], False)["edges"]
+        ok("a whole pose passes", gate({"kind": "pose"}, sample, e_pose) is None, json.dumps(e_pose))
+        ok("a layer across the middle fails, one along the bottom passes",
+           bool(gate({"kind": "layer"}, sample, e_pose)) and gate({"kind": "layer"}, fore, e_fore) is None,
+           json.dumps(e_fore))
+        boxed = t / "boxed.jpg"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=432x432", "-vf",
+                        "pad=432:768:0:168:color=0x887766", "-frames:v", "1", str(boxed)], check=True)
+        ok("a square picture padded into the tall frame fails", bool(gate({"kind": "backdrop"}, boxed, None)),
+           f"seam {letterbox_seam(boxed):.1f}")
+        root4 = t / "repo4"
+        root4.mkdir()
+        one_item = dict(small, items=[x for x in small["items"] if x["id"] == "er-hallway--bg"], workers=1)
+        n = len(calls)
+        cat4 = build(one_item, "k", root=root4, post=fake_post, pause=lambda s: None, saver=lambda r, cc, m: "",
+                     gater=lambda item, raw, edges: "always wrong")
+        ok("a rejected piece is painted once more, then left missing", len(calls) - n == 2
+           and not cat4["pieces"] and cat4["rejected"]["er-hallway--bg"]["n"] == 2, str(len(calls) - n))
+        cat4["rejected"]["er-hallway--bg"]["n"] = 3
+        catalog_path(one_item, root4).write_text(json.dumps(cat4), encoding="utf-8")
+        ok("after three rejected paints it stops trying", not missing(one_item, root4)[0])
+        old = load_catalog(small, root)
+        old["pieces"]["er-hallway--fg"].pop("gated", None)
+        old["pieces"]["er-hallway--fg"]["raw"] = "library/raw/dr-reyes--stand.jpg"
+        dropped = audit(small, old, root)
+        ok("the audit drops an old piece that fails a gate and keeps the rest",
+           [d.split(":")[0] for d in dropped] == ["er-hallway--fg"] and "dr-reyes--stand" in old["pieces"],
+           json.dumps(dropped))
+
         rig, probs = resolve_rig({"bg": "er-hallway--bg", "fg": "er-hallway--fg",
                                   "actors": [{"piece": "dr-reyes--stand", "x": 0.4, "then": "dr-reyes--face-smile"},
                                              {"piece": "nobody--stand"}]}, cat)
@@ -598,7 +764,7 @@ def self_test() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = ap.add_mutually_exclusive_group(required=True)
-    for flag in ("--fetch", "--status", "--plan", "--build", "--list", "--self-test"):
+    for flag in ("--fetch", "--status", "--plan", "--build", "--list", "--audit", "--self-test"):
         g.add_argument(flag, action="store_true")
     ap.add_argument("--board", help="with --build or --plan: also paint the board's library_add pieces")
     a = ap.parse_args()
@@ -614,6 +780,13 @@ def main() -> int:
     if a.list:
         print(listing(c))
         return 0
+    if a.audit:
+        cat = load_catalog(c)
+        dropped = audit(c, cat)
+        for d in dropped:
+            print(f"  fails  {d}")
+        print(f"library: {len(dropped)} pieces fail the quality gates (catalog not changed; --build repaints them)")
+        return 0 if not dropped else 2
     todo, notes = missing(c, REPO, board)
     if a.status or a.plan:
         have = len(load_catalog(c)["pieces"])
