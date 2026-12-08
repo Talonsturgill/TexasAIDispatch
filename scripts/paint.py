@@ -27,16 +27,19 @@ It writes each picture under video-engine/public/generated/daily/<date>/ and sta
 board's shots, so `lean.py time` carries it into the storyboard and the film draws it. Text never
 goes in a painting: every number, name, label and caption stays renderer native and sourced.
 
-  3. One clip per painted shot, every shot: Gemini Omni Flash animates the painting as a shot from
-     the same animated film, with the shot's `move` (the acting) and the cast sheets as references,
-     so the people move like a cartoon and keep their faces. A shot with no `move` acts out its own
-     `paint` line. A clip that fails leaves that shot on its still with a camera move.
+NO VIDEO GENERATION
+
+The owner, December 8th, 2026: "I wanted you to create the library and then use code to make videos
+from the library" and "You can code video. That's what the whole purpose is of this whole media
+publication." The December 8th run animated every painting with a paid video model and spent its
+credit before the voice, so no film shipped. No video model is called from this repository: the
+film moves its pictures in code (look3/Painted.tsx, look3/Rig.tsx).
 
 QUALITY, NOT COST
 
 The owner, December 8th, 2026: "I don't want to place limits on ourselves" and "I care about having
 the best ... videos on the planet." There is no per-film spending ceiling: the plan is never cut for
-price. max_paintings and max_clips only stop a broken board from asking for hundreds of pictures. A
+price. max_paintings only stops a broken board from asking for hundreds of pictures. A
 picture already made for the same request is reused from disk, so a rerun after a board fix makes
 only what changed. The ledger is out/dispatch/paint.json.
 
@@ -155,24 +158,6 @@ def shot_prompt(board: dict, scene: dict, shot: dict, conf: dict, cast_names: li
             f"{refs} {conf['never']}").replace("  ", " ")
 
 
-def clip_prompt(motion: str, conf: dict) -> str:
-    return (f"Animate this exact frame as a shot from the same animated feature film: {motion.strip().rstrip('.')}. "
-            "The characters truly move and act like characters in a feature cartoon: faces change with the "
-            "feeling, eyes and brows lead, bodies shift their weight, hands do things, with anticipation, "
-            "follow-through and appealing timing. The action starts in the first second and reads clearly within "
-            "two seconds. Keep every character's face, body, clothes and the art style exactly as in the image. "
-            "A gentle camera move. One continuous shot, no cuts. No dialogue, no lip-synced speech, no music, no "
-            "extra sound effects, no words or text appearing.")
-
-
-def default_motion(shot: dict, source: dict) -> str:
-    """A shot with no `move` still acts: its own painting line, played as a moment."""
-    line = str(source.get("paint") or shot.get("paint") or "").strip().rstrip(".")
-    if source.get("cast") or shot.get("cast"):
-        return f"the people in it live this moment with clear, readable feeling and natural weight: {line}"
-    return f"the place comes alive with natural movement in its light, air, water, machines and people: {line}"
-
-
 # ------------------------------------------------------------------ the plan
 
 def digest(*parts: str | bytes) -> str:
@@ -184,7 +169,7 @@ def digest(*parts: str | bytes) -> str:
 
 
 def plan(board: dict, conf: dict | None = None) -> dict:
-    """Every picture and clip the board asks for. Never cut for price. No calls, no files."""
+    """Every picture the board asks for. Never cut for price. No calls, no files."""
     c = conf or cfg()
     date = str(board.get("date") or "")
     scenes = {s.get("id"): s for s in board.get("scenes") or []}
@@ -221,20 +206,7 @@ def plan(board: dict, conf: dict | None = None) -> dict:
         if r["from"] not in known:
             notes.append(f"shot {r['shot']} reuses {r['from']}, which is not painted")
     jobs = sheets + paints
-    by_id = {str(s.get("id")): s for s in board.get("shots") or []}
-    cast_of = {p["id"]: p["cast"] for p in paints}
-    clips = []
-    for shot in board.get("shots") or []:          # every painted shot moves, reused paintings too
-        source = str(shot.get("paint_from") or shot.get("id"))
-        if source not in known:
-            continue
-        if len(clips) >= int(c.get("max_clips", 0)):
-            notes.append(f"shot {shot.get('id')} stays a still: at most {c.get('max_clips', 0)} clips a film")
-            continue
-        motion = str(shot.get("move") or "").strip() or default_motion(shot, by_id.get(source) or {})
-        clips.append({"kind": "clip", "id": str(shot.get("id")), "source": source,
-                      "cast": list(cast_of.get(source) or []), "prompt": clip_prompt(motion, c)})
-    return {"date": date, "jobs": jobs, "clips": clips, "reused": reused, "notes": notes,
+    return {"date": date, "jobs": jobs, "reused": reused, "notes": notes,
             "images": len(jobs), "usd_max": round(len(jobs) * price, 3)}
 
 
@@ -265,7 +237,7 @@ def find_image(obj) -> tuple[bytes, str] | None:
 
 def http_post(url: str, key: str, body: dict) -> tuple[int, str]:
     import requests
-    r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=int(cfg().get("clip_timeout_s", 600)))
+    r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=300)
     return r.status_code, r.text
 
 
@@ -301,83 +273,6 @@ def request_image(prompt: str, refs: list[bytes], conf: dict, key: str,
     raise Problem(f"{conf['image_model']} refused the request, {last}")
 
 
-def find_video(obj) -> bytes | None:
-    if isinstance(obj, dict):
-        if str(obj.get("type") or "") == "video" and isinstance(obj.get("data"), str):
-            return base64.b64decode(obj["data"])
-        for v in obj.values():
-            got = find_video(v)
-            if got:
-                return got
-    elif isinstance(obj, list):
-        for v in obj:
-            got = find_video(v)
-            if got:
-                return got
-    return None
-
-
-def request_clip(image: bytes, prompt: str, conf: dict, key: str,
-                 post: Callable[[str, str, dict], tuple[int, str]] = http_post,
-                 refs: list[tuple[str, bytes]] | None = None) -> bytes:
-    """Image to video through the Interactions API (Gemini Omni Flash docs, copies of October 27th and
-    November 2nd, 2026): the painting first, then each cast sheet named with an <IMAGE_REF_N> tag as
-    the docs show, then the acting; a 9:16 mp4 back inline. If the model refuses the sheets, the same
-    clip is asked for from the painting alone, the documented image to video shape."""
-    def img(data: bytes) -> dict:
-        return {"type": "image", "data": base64.b64encode(data).decode(), "mime_type": "image/jpeg"}
-
-    fmt = {"type": "video", "aspect_ratio": conf["aspect_ratio"], "resolution": conf.get("video_resolution", "1080p")}
-    tries = []
-    if refs:
-        named = " ".join(f"<IMAGE_REF_{i + 1}> is the character sheet of {who}." for i, (who, _) in enumerate(refs))
-        text = ("<IMAGE_REF_0> is the opening frame of this shot: start exactly on it. " + named +
-                " Use the sheets so every person keeps their face, build, hair and clothes as they move. " + prompt)
-        tries.append({"model": conf["video_model"],
-                      "input": [img(image)] + [img(b) for _, b in refs] + [{"type": "text", "text": text}],
-                      "generation_config": {"video_config": {"task": "image_to_video"}}, "response_format": fmt})
-    tries.append({"model": conf["video_model"], "input": [img(image), {"type": "text", "text": prompt}],
-                  "generation_config": {"video_config": {"task": "image_to_video"}}, "response_format": fmt})
-    last = ""
-    for body in tries:
-        for _attempt in range(2):
-            status, text = post(conf["video_endpoint"], key, body)
-            if status == 200:
-                data = find_video(json.loads(text))
-                if data:
-                    return data
-                last = f"{conf['video_model']} returned no video: {text[:300]}"
-                break
-            last = f"{conf['video_model']} returned HTTP {status}: {text[:300]}"
-            if status == 402:          # out of prepaid credit: the plainer request would fail the same way
-                raise Problem(last)
-            if status < 500:
-                break
-    raise Problem(last)
-
-
-def clip_seconds(path: Path) -> float:
-    proc = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
-                           str(path)], capture_output=True, text=True)
-    try:
-        return round(float(proc.stdout.strip()), 3)
-    except ValueError:
-        return 0.0
-
-
-def save_clip(data: bytes, dest: Path) -> float:
-    """Keep the picture, drop the model's audio: the film's voice, music and foley are its own."""
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as tmp:
-        tmp.write(data)
-    try:
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-an", "-c:v", "libx264",
-                        "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(dest)], check=True)
-    finally:
-        os.unlink(tmp.name)
-    return clip_seconds(dest)
-
-
 def to_jpeg(data: bytes, dest: Path, quality: int) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(suffix=".img", delete=False) as tmp:
@@ -393,8 +288,7 @@ def to_jpeg(data: bytes, dest: Path, quality: int) -> None:
 
 def run(board: dict, key: str, conf: dict | None = None, *,
         post: Callable[[str, str, dict], tuple[int, str]] = http_post,
-        jpeg: Callable[[bytes, Path, int], None] = to_jpeg, root: Path = REPO,
-        clip_saver: Callable[[bytes, Path], float] = save_clip) -> tuple[dict, dict]:
+        jpeg: Callable[[bytes, Path, int], None] = to_jpeg, root: Path = REPO) -> tuple[dict, dict]:
     c = conf or cfg()
     p = plan(board, c)
     date = p["date"]
@@ -435,43 +329,12 @@ def run(board: dict, key: str, conf: dict | None = None, *,
             ledger["usd_spent"] = round(ledger["usd_spent"] + row["usd"], 3)
 
     # the sheets first, since every shot that casts a person carries that person's sheet;
-    # then the shots and the clips side by side, so a twenty-picture film paints in minutes
+    # then the shots side by side, so a twenty-picture film paints in minutes
     workers = max(1, int(c.get("workers", 4)))
     with ThreadPoolExecutor(max_workers=workers) as pool:
         settle(list(pool.map(paint_one, [j for j in p["jobs"] if j["kind"] == "sheet"])))
         settle(list(pool.map(paint_one, [j for j in p["jobs"] if j["kind"] != "sheet"])))
     plates = {x["id"]: x["file"] for x in ledger["pictures"] if x["kind"] == "shot"}
-    clips: dict[str, tuple[str, float]] = {}
-
-    def clip_one(job: dict) -> tuple[dict, str | None, float, bool, str | None]:
-        still = made[job["source"]]
-        refs = [(x.replace("-", " "), made[x].read_bytes()) for x in job.get("cast") or [] if x in made]
-        key_hash = digest(c["video_model"], c.get("video_resolution", ""), job["prompt"], still.read_bytes(),
-                          *[b for _, b in refs])
-        dest = folder / f"clip-{job['id']}-{key_hash}.mp4"
-        if dest.is_file():
-            return job, str(dest.relative_to(public)), clip_seconds(dest), True, None
-        if broke.is_set():
-            return job, None, 0.0, False, f"clip {job['id']} stays a still: the key is out of credit"
-        try:
-            secs = clip_saver(request_clip(still.read_bytes(), job["prompt"], c, key, post, refs), dest)
-        except (Problem, subprocess.CalledProcessError, OSError, ValueError) as exc:
-            if "HTTP 402" in str(exc):
-                broke.set()
-            return job, None, 0.0, False, f"clip {job['id']} stays a still: {exc}"
-        return job, str(dest.relative_to(public)), secs, False, None
-
-    with ThreadPoolExecutor(max_workers=max(1, int(c.get("clip_workers", workers)))) as pool:
-        done = list(pool.map(clip_one, [j for j in p.get("clips") or [] if j["source"] in made]))
-    for job, rel, secs, reused, note in done:
-        if note:
-            ledger["notes"].append(note)
-            continue
-        if secs <= 0.5:
-            ledger["notes"].append(f"clip {job['id']} came back {secs:.1f}s long, so the shot stays a still")
-            continue
-        clips[job["id"]] = (rel, secs)
-        ledger["pictures"].append({"id": job["id"], "kind": "clip", "file": rel, "seconds": secs, "reused": reused})
     out = dict(board)
     shots = []
     for shot in board.get("shots") or []:
@@ -481,11 +344,8 @@ def run(board: dict, key: str, conf: dict | None = None, *,
             s["plate"] = src
         else:
             s.pop("plate", None)
-        if src and str(s.get("id")) in clips:
-            s["clip"], s["clip_s"] = clips[str(s.get("id"))]
-        else:
-            s.pop("clip", None)
-            s.pop("clip_s", None)
+        s.pop("clip", None)
+        s.pop("clip_s", None)
         shots.append(s)
     out["shots"] = shots
     out["paint"] = True
@@ -539,7 +399,8 @@ def self_test() -> int:
     ok("config parses, and an enabled look names its first date",
        isinstance(c["enabled"], bool) and (not c["enabled"] or bool(c["from"])), str((c["enabled"], c["from"])))
     ok("no per-film spending ceiling (owner, December 8th, 2026)", "max_usd_per_film" not in c)
-    ok("the clip cap covers every shot of a fast film", int(c["max_clips"]) >= int(c["shots_min"]) + 6)
+    ok("no video model anywhere in the config (owner, December 8th, 2026: films are coded video)",
+       not any(k.startswith(("video_", "clip")) or k == "max_clips" for k in c))
     on = dict(c, enabled=True, **{"from": "2026-12-09"})
     off = dict(c, enabled=False)
     ok("active only from its date", active("2026-12-09", on) and not active("2026-12-08", on)
@@ -572,19 +433,12 @@ def self_test() -> int:
     ok("the place is the county's region", "High Plains" in next(j for j in p["jobs"] if j["id"] == "s1-a")["prompt"])
     ok("an interior shot says indoors", "indoors" in shot2["prompt"])
     ok("every prompt forbids words", all("No words" in j["prompt"] for j in p["jobs"]))
-    ok("every painted shot moves, the reused painting too", [j["id"] for j in p["clips"]] ==
-       ["s1-a", "s1-b", "s1-c", "s2-a"], json.dumps([j["id"] for j in p["clips"]]))
-    ok("a clip carries its painting's cast as references",
-       next(j for j in p["clips"] if j["id"] == "s2-a")["cast"] == ["tech-boateng", "ginner-alvarez"])
-    ok("a shot with no `move` acts out its own painting line",
-       "squints at a module" in next(j for j in p["clips"] if j["id"] == "s1-c")["prompt"])
-
+    ok("the plan holds pictures only, never a clip", "clips" not in p)
     calls = []
     pixel = base64.b64encode(b"fake-image-bytes").decode()
 
     def fake_post(url: str, key: str, body: dict) -> tuple[int, str]:
-        if "interactions" in url:          # the stills tests leave every shot on its still
-            return 400, '{"error": "no clips in this test"}'
+        assert "interactions" not in url, "no video model is ever called"
         calls.append(body)
         gen = body["generationConfig"]
         if "imageConfig" in gen and len(calls) == 1:
@@ -623,66 +477,6 @@ def self_test() -> int:
         _, again = run(board, "k", c, post=fake_post, jpeg=fake_jpeg, root=root)
         ok("a rerun reuses every picture and spends nothing", len(calls) == n and again["usd_spent"] == 0.0)
 
-    moving = dict(board, shots=[dict(x, move="she turns and smiles") if x["id"] == "s1-b" else x
-                                for x in board["shots"]])
-    vid = base64.b64encode(b"fake-mp4").decode()
-
-    clip_bodies = []
-
-    def video_post(url: str, key: str, body: dict) -> tuple[int, str]:
-        if "interactions" in url:
-            clip_bodies.append(body)
-            return 200, json.dumps({"status": "completed", "steps": [{"type": "model_output", "content": [
-                {"type": "video", "mime_type": "video/mp4", "data": vid}]}]})
-        return 200, json.dumps({"candidates": [{"content": {"parts": [
-            {"inlineData": {"mimeType": "image/png", "data": pixel}}]}}]})
-
-    def fake_clip(data: bytes, dest: Path) -> float:
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(data)
-        return 5.0
-
-    with tempfile.TemporaryDirectory() as tmp3:
-        r3 = Path(tmp3); (r3 / "video-engine" / "public").mkdir(parents=True)
-        p3, l3 = run(moving, "k", c, post=video_post, jpeg=fake_jpeg, root=r3, clip_saver=fake_clip)
-        s1b = next(x for x in p3["shots"] if x["id"] == "s1-b")
-        ok("a shot with `move` gets its clip and length", str(s1b.get("clip", "")).endswith(".mp4")
-           and s1b.get("clip_s") == 5.0 and s1b.get("plate"), json.dumps(s1b))
-        ok("every clip request is image to video in 9:16, the painting first", clip_bodies and all(
-            b["response_format"]["aspect_ratio"] == "9:16" and b["input"][0]["type"] == "image"
-            and b["generation_config"]["video_config"]["task"] == "image_to_video" for b in clip_bodies))
-        ok("every painted shot came back moving", sum(1 for x in p3["shots"] if x.get("clip")) == 4)
-        acting = [b for b in clip_bodies if "she turns and smiles" in b["input"][-1]["text"]]
-        ok("the clip sends the painting then the cast sheet, named", acting and len(acting[0]["input"]) == 3
-           and "<IMAGE_REF_1>" in acting[0]["input"][-1]["text"], json.dumps(acting[0]["input"][-1] if acting else {}))
-
-        def no_refs(url: str, key: str, body: dict) -> tuple[int, str]:
-            if "interactions" in url and len(body["input"]) > 2:
-                return 400, '{"error": "too many images"}'
-            return video_post(url, key, body)
-        r5 = r3 / "plain"; (r5 / "video-engine" / "public").mkdir(parents=True)
-        p5, _ = run(moving, "k", c, post=no_refs, jpeg=fake_jpeg, root=r5, clip_saver=fake_clip)
-        ok("a refused sheet set falls back to the painting alone", sum(1 for x in p5["shots"] if x.get("clip")) == 4)
-
-        def broken(url: str, key: str, body: dict) -> tuple[int, str]:
-            return (500, "down") if "interactions" in url else video_post(url, key, body)
-        r4 = r3 / "again"; (r4 / "video-engine" / "public").mkdir(parents=True)
-        p4, l4 = run(moving, "k", c, post=broken, jpeg=fake_jpeg, root=r4, clip_saver=fake_clip)
-        s1b = next(x for x in p4["shots"] if x["id"] == "s1-b")
-        spent = []
-
-        def no_credit(url: str, key: str, body: dict) -> tuple[int, str]:
-            if "interactions" in url:
-                spent.append(1)
-                return 402, '{"error": "Your prepayment credits are depleted."}'
-            return video_post(url, key, body)
-        r6 = r3 / "dry"; (r6 / "video-engine" / "public").mkdir(parents=True)
-        one = dict(c, clip_workers=1)
-        p6, l6 = run(moving, "k", one, post=no_credit, jpeg=fake_jpeg, root=r6, clip_saver=fake_clip)
-        ok("out of credit stops every further call", len(spent) == 1 and sum(1 for x in p6["shots"] if x.get("clip")) == 0
-           and all(x.get("plate") for x in p6["shots"] if x["id"] != "s2-b"), str(len(spent)))
-        ok("a failed clip leaves the still and a note", "clip" not in s1b and s1b.get("plate")
-           and any("stays a still" in n for n in l4["notes"]))
     ok("board rules: a thin painted board is named", len(board_problems(board, c)) >= 1)
     thin = dict(board, shots=board["shots"] + [{"id": "x", "cast": ["nobody"], "paint": "a sign reading OPEN"}])
     probs = " ".join(board_problems(thin, c))
