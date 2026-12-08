@@ -9,6 +9,7 @@ Social ownership uses a separate durable Git intent, never the production lease.
 Official contract: https://docs.upload-post.com/api/upload-video (2026-11-10).
 """
 import argparse
+import contextvars
 import hashlib
 import json
 import os
@@ -131,6 +132,53 @@ def require(condition, message):
         raise ValueError(message)
 
 
+# A post the owner asked for directly (owner, December 8th, 2026, voice): "my rules should never
+# block, like, what I'm doing, like, if I tell a post to go out, it shouldn't say, 'Oh, it can't go
+# out till a week from now'... I'm the person operating this". Such a post carries
+# `operator_request` (what he asked for, in a few words) and an edition ID starting `operator-`.
+# His content rules (the caption gate, the copy rules, the seven day story rule, the X series
+# repeat check, lane formats, music and pin rules, the hot-window schedule) still repair what they
+# can, and whatever they would have refused is noted in the receipt instead: nothing blocks or
+# delays it. What the platform itself enforces (length caps, file sizes, formats, durations, the
+# bound accounts) and the one-delivery claim still hold, because breaking those fails or doubles
+# the post rather than shaping it. The automated runs never set it.
+OPERATOR_PREFIX = 'operator-'
+_OPERATOR_NOTES = contextvars.ContextVar('operator_notes', default=None)
+
+
+def is_operator(manifest):
+    return isinstance(manifest, dict) and isinstance(manifest.get('operator_request'), str) \
+        and len(manifest['operator_request'].strip()) >= 3
+
+
+def rule(condition, message):
+    """One of the owner's content rules: refuses an automated post, only notes it on his own."""
+    if condition:
+        return
+    notes = _OPERATOR_NOTES.get()
+    if notes is None:
+        raise ValueError(message)
+    notes.append(message)
+
+
+def soft(fn, *args, fallback=None):
+    """Run a content-rule check; on the owner's own post a refusal becomes a note and `fallback`."""
+    try:
+        return fn(*args)
+    except ValueError as error:
+        notes = _OPERATOR_NOTES.get()
+        if notes is None:
+            raise
+        notes.append(str(error))
+        return fallback
+
+
+def hard_and_soft(problems):
+    """Split copy problems: the platform's own limits always hold, the owner's style rules are his."""
+    hard = [p for p in problems if ' is over ' in p or p.endswith('needs text')]
+    return hard, [p for p in problems if p not in hard]
+
+
 # X (Twitter), owner's request 2026-11-30. One post per call like every other platform.
 # Free (non-Premium) X: 280 weighted characters, up to 4 images per post, video up to 140 s.
 # Upload-Post strips URLs from X copy and first comments unless a paid add-on is on, so the
@@ -201,7 +249,8 @@ def x_contract(platform, placement, kind, media, title, options, segment=0):
         return
     require(placement == 'feed', 'X has no Story placement')
     if segment == 0:
-        require(kind in {'photos', 'video'}, 'X takes photos or one video, not a document')
+        require(kind != 'document', 'X takes photos or one video, not a document')
+        rule(kind in {'photos', 'video'}, 'the main X post carries the photos or the video')
     else:
         # An X series extra (owner, December 2nd, 2026) is a text post or one image, never the
         # film or the deck again: the main X post (segment 0) already carries those.
@@ -209,8 +258,9 @@ def x_contract(platform, placement, kind, media, title, options, segment=0):
         require(kind == 'text' or len(media) == 1, 'an X extra image post carries exactly one image')
         require(not (options.keys() & X_OPTIONS - {'made_with_ai'}) and (kind == 'photos' or not options),
                 'an X extra takes no thread layout, and a text extra takes no options')
-    problems = x_copy_problems(title)
-    require(not problems, '; '.join(problems))
+    hard, style = hard_and_soft(x_copy_problems(title))
+    require(not hard, '; '.join(hard))
+    rule(not style, '; '.join(style))
     # No reply is sent: a link-only reply is emptied by the provider, and a plain reply adds nothing.
     options.pop('first_comment', None)
     if kind == 'text':
@@ -477,7 +527,9 @@ def new_platform_contract(platform, placement, kind, media, title, options, raw_
     for key, limit in NEW_TEXT_OPTIONS.items():
         if key in options:
             problems += public_copy_problems(name + ' ' + key, raw_options.get(key), limit)
-    require(not problems, '; '.join(problems))
+    hard, style = hard_and_soft(problems)
+    require(not hard, '; '.join(hard))
+    rule(not style, '; '.join(style))
     if kind == 'photos':
         low, high = limits['photos']
         require(low <= len(media) <= high, name + ' takes ' + str(low) + ' to ' + str(high) + ' images')
@@ -501,7 +553,7 @@ def new_platform_contract(platform, placement, kind, media, title, options, raw_
         require(seconds >= shortest, name + ' video under ' + str(shortest) + ' s')
         require(longest is None or seconds <= longest, name + ' video over ' + str(longest) + ' s')
         if platform == 'pinterest':
-            pinterest_music_cleared(path)
+            soft(pinterest_music_cleared, path)
     if platform == 'threads':
         tag = options.get('threads_topic_tag')
         if tag is not None:
@@ -586,7 +638,7 @@ def gate_new_platform(manifest, send):
     require(manifest.get('repository') in BRANDS, 'repository is not an authorized daily routine')
     user = BRANDS[manifest['repository']][0]
     require(manifest.get('user') == user == NEW_PLATFORM_USER, 'new platforms are for the Texas profile only')
-    if platform in DROPPED_PLATFORMS:
+    if platform in DROPPED_PLATFORMS and not is_operator(manifest):
         return manifest, DROPPED_PLATFORMS[platform]
     if not connected_platforms(user, send)[platform]:
         return manifest, 'not connected'
@@ -721,12 +773,29 @@ def with_bills_ask(repo, platform, placement, title, day=None):
     return out if len(out) <= INSTAGRAM_CAPTION_LIMIT else title
 
 
-def build(manifest):
-    """Validate a single bound destination and return path, fields, media, identity."""
+def build(manifest, notes=None):
+    """Validate a single bound destination and return path, fields, media, identity.
+
+    On a post the owner asked for directly, what his content rules would have refused is appended
+    to `notes` instead of raised."""
+    if not is_operator(manifest):
+        return _build(manifest)
+    token = _OPERATOR_NOTES.set(notes if notes is not None else [])
+    try:
+        return _build(manifest)
+    finally:
+        _OPERATOR_NOTES.reset(token)
+
+
+def _build(manifest):
     require(isinstance(manifest, dict), 'manifest must be an object')
     required = {'repository', 'edition_id', 'user', 'platform', 'placement',
                 'segment_index', 'media_type', 'media', 'title'}
-    require(required <= manifest.keys() <= required | {'options', 'mentions', 'story_major'}, 'invalid manifest fields')
+    require(required <= manifest.keys() <= required | {'options', 'mentions', 'story_major', 'operator_request'}, 'invalid manifest fields')
+    operator = is_operator(manifest)
+    require(('operator_request' in manifest) == operator, 'operator_request is what the owner asked for, in a few words')
+    require(operator == str(manifest.get('edition_id', '')).startswith(OPERATOR_PREFIX),
+            'a post the owner asked for directly has an edition ID starting ' + OPERATOR_PREFIX + ', and only such a post')
     require(not isinstance(manifest.get('story_major'), (dict, list)) and (manifest.get('story_major') is None or isinstance(manifest['story_major'], str)),
             'story_major must be one sentence saying what changed')
     repo = manifest['repository']
@@ -745,15 +814,15 @@ def build(manifest):
             (x_extra and manifest['segment_index'] <= post_windows.X_SERIES_MAX),
             'feed segment index must be zero (X extras 1 to ' + str(post_windows.X_SERIES_MAX) + ')')
     require(kind in ENDPOINTS, 'unsupported media type')
-    require(kind != 'text' or x_extra, 'a text post is an X extra only (X feed, segment 1 or more)')
+    rule(kind != 'text' or x_extra or (operator and platform == 'x'), 'a text post is an X extra only (X feed, segment 1 or more)')
     if x_extra:
         require(user == post_windows.PROFILE, 'X extras are for the Texas profile only')
         require(kind in {'text', 'photos'}, 'an X extra is a text post or one image')
     else:
-        require(kind == 'video' if routine == 'video' else kind in {'document', 'photos'}, 'media does not match routine')
+        rule(operator or (kind == 'video' if routine == 'video' else kind in {'document', 'photos'}), 'media does not match routine')
     require(kind != 'document' or (platform == 'linkedin' and placement == 'feed'), 'documents require LinkedIn feed')
     require(kind != 'photos' or platform != 'youtube', 'YouTube cannot publish a photo carousel')
-    require(routine != 'carousel' or platform != 'linkedin' or kind == 'document', 'LinkedIn carousel requires released PDF')
+    rule(operator or routine != 'carousel' or platform != 'linkedin' or kind == 'document', 'LinkedIn carousel requires released PDF')
     require(placement != 'story' or platform in {'facebook', 'instagram'}, 'unsupported Story destination')
     media = manifest['media']
     if kind == 'text':
@@ -832,8 +901,8 @@ def build(manifest):
         expected_page = '2003130316607965' if user == 'alaska_ai' else '113073681274871'
         require(str(options.get('facebook_page_id', '')) == expected_page, 'verified bound Facebook Page ID required')
         if user == 'default':
-            sources = [facebook_music_cleared(Path(item['path'])) for item in media] if kind == 'video' else []
-            facebook_copy_cleared(manifest['title'], options, sources)
+            sources = [soft(facebook_music_cleared, Path(item['path'])) for item in media] if kind == 'video' else []
+            soft(facebook_copy_cleared, manifest['title'], options, [x for x in sources if x])
         fixed('facebook_media_type', 'STORIES' if placement == 'story' else ('VIDEO' if kind == 'video' else 'POSTS'))
         if kind == 'video':
             fixed('video_state', 'PUBLISHED')
@@ -858,8 +927,11 @@ def build(manifest):
         # It repairs what it can without changing what the post says and refuses the rest.
         gated = {'title': title, **options}
         comment_ok = placement == 'feed' and not x_extra and str(options.get('disable_comment', '')).lower() not in {'true', '1'}
-        for line in caption_gate.gate_fields(platform, kind, placement, gated, user=user,
+        for line in caption_gate.gate_fields(platform, kind, placement, gated, user=user, strict=not operator,
                                              allowed_comment=comment_ok, x_text=manifest.get('x_text', '')):
+            if line.startswith('not fixed: '):
+                rule(False, 'caption gate ' + platform + ' ' + line[len('not fixed: '):])
+                continue
             print('caption gate fixed ' + platform + ' ' + line, file=sys.stderr)
         title, options = gated.pop('title'), gated
     fields = {'user': user, 'platform[]': platform, 'title': title, **options}
@@ -1238,7 +1310,10 @@ def timedelta_minutes(delta):
 
 
 def own_deliveries(manifest, receipt_dir, store):
-    """(request and job IDs, scheduled times) of this edition's other deliveries."""
+    """(request and job IDs, scheduled times) of this edition's other deliveries.
+
+    The IDs are every platform's (none of the edition's own posts counts against it); the times are
+    this platform's only, because the late-copy rule is kept per platform (owner, December 8th, 2026)."""
     ids, times = set(), []
     for receipt in Path(receipt_dir).glob('upload-post-*.json'):
         try:
@@ -1250,7 +1325,8 @@ def own_deliveries(manifest, receipt_dir, store):
             continue
         ids.update(v for v in (info.get('request_id'), info.get('job_id')) if isinstance(v, str) and v)
         moment = post_windows.parse(info.get('provider_scheduled_date') or info.get('scheduled_for'))
-        if moment is not None and info.get('state') in {'SCHEDULED', 'ACCEPTED', 'UNKNOWN', 'PUBLISHED'}:
+        if (moment is not None and info.get('state') in {'SCHEDULED', 'ACCEPTED', 'UNKNOWN', 'PUBLISHED'}
+                and identity.get('platform') == manifest.get('platform')):
             times.append(moment)
     records = getattr(store, 'records', None)
     if callable(records):
@@ -1272,8 +1348,10 @@ def story_text(manifest):
 
 
 def story_gate(manifest, receipt_dir, landing, reader, store, now, can_pull=False):
-    """The owner's seven day rule (December 7th, 2026) at publish: no story or topic told in the last
-    seven days on any platform, and no copy of an edition on a later Central day than its first post.
+    """The owner's seven day rule (December 7th, 2026) at publish, kept per platform (December 8th,
+    2026: "It should be per platform on the deduplication checks"): no story or topic told in the
+    last seven days on THIS platform, and no copy of an edition on this platform on a later Central
+    day than the edition's first post here. Another platform's posts never count against it.
 
     A copy whose hot slot falls on the next day is pulled into the edition's own day when it still
     can be (`can_pull`, every platform but the budgeted X series extras): it posts in
@@ -1291,13 +1369,15 @@ def story_gate(manifest, receipt_dir, landing, reader, store, now, can_pull=Fals
     items, note = story_coverage(receipt_dir, reader, now)
     record['coverage'] = note
     # This edition's own posts, found live, also fix the day it first ran.
-    first_live = [i['at'] for i in items if i['ids'] & ids]
+    platform = manifest.get('platform')
+    first_live = [i['at'] for i in items if i['ids'] & ids
+                  and story_guard.norm_platform(i.get('platform')) == story_guard.norm_platform(platform)]
     if landing is not None and first_live and late is None:
         late = story_guard.spill(min(first_live + times), landing)
     # The film writes its own ledger entry before it publishes, so that date is this edition, not a repeat.
     film_date = edition if re.fullmatch(r'\d{4}-\d{2}-\d{2}', edition or '') else None
     items = items + story_guard.ledger_items(story_guard.central_day(landing or now))
-    result = story_guard.check(story_text(manifest), items, landing or now, exclude_ids=ids,
+    result = story_guard.check(story_text(manifest), items, landing or now, exclude_ids=ids, platform=platform,
                                exclude_deck_date=film_date)
     allowed, reason = story_guard.decide(result, edition, major)
     if late and not story_guard.exempt(edition):
@@ -1332,9 +1412,14 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
         # Nothing is claimed or sent, so a later run can post once the account is connected.
         identity = {k: manifest.get(k) for k in ('repository', 'edition_id', 'user', 'platform', 'placement', 'segment_index')}
         return {'identity': identity, 'state': 'SKIPPED', 'skip_reason': skipped}
-    path, fields, media, identity = build(manifest)
+    operator = is_operator(manifest)
+    operator_notes = []
+    path, fields, media, identity = build(manifest, operator_notes)
     repeat = x_series_duplicate(manifest, receipt_dir)
-    require(repeat is None, str(repeat) + '; write this X post from another angle')
+    if operator and repeat:
+        operator_notes.append(repeat)
+    else:
+        require(repeat is None, str(repeat) + '; write this X post from another angle')
     receipt = Path(receipt_dir) / ('upload-post-' + digest(identity) + '.json')
     fingerprint = digest({'identity': identity, 'media_sha256': [m['sha256'] for m in media],
                           'media_type': manifest['media_type'], 'fields': fields})
@@ -1343,10 +1428,16 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
             'started_at': datetime.now(timezone.utc).isoformat()}
     if untagged:
         info['untagged'] = untagged
+    if operator:
+        info['operator_request'] = manifest['operator_request'].strip()
+        info['operator_notes'] = operator_notes
     if manifest['platform'] == 'x':
         info['x_text'] = manifest['title']  # local receipt only, for the series repeat check
     x_extra = manifest['platform'] == 'x' and manifest['segment_index'] >= 1
-    if x_extra and manifest['user'] == post_windows.PROFILE:
+    if operator:
+        # The owner asked for this post: it goes out now, never held for a hot window or a budget.
+        info.update(slot_rule='owner asked for this post directly; sent now')
+    elif x_extra and manifest['user'] == post_windows.PROFILE:
         # X series extra (owner, December 2nd, 2026): its own slots, and only inside the budget.
         moment_now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
         if dry_run:
@@ -1376,11 +1467,23 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
         fields['scheduled_date'] = post_windows.iso(moment)
         info.update(scheduled_for=post_windows.iso(moment), scheduled_local=post_windows.describe(moment),
                     slot_rule=note, window_confidence=post_windows.table(manifest['platform'], manifest['placement'])['confidence'])
-    # The seven day story rule (owner, December 7th, 2026), before anything is claimed or sent.
+    # The seven day story rule (owner, December 7th, 2026), per platform (December 8th, 2026), before
+    # anything is claimed or sent. Never on a post the owner asked for directly.
     landing = post_windows.parse(info.get('scheduled_for'))
     story_reader = None if dry_run else (pending_reader or (transport if send is transport else None))
     store = None if dry_run else (state_store or GitState(Path(__file__).resolve().parents[1], manifest['repository']))
-    gate = story_gate(manifest, receipt_dir, landing, story_reader, store, now, can_pull=not x_extra)
+    if operator:
+        gate = {'edition_id': manifest['edition_id'], 'allowed': True, 'verdict': 'NOT CHECKED',
+                'reason': 'owner asked for this post directly: ' + manifest['operator_request'].strip()[:120]}
+        if not dry_run:
+            try:
+                story_guard.log_override({'at': post_windows.iso((now or datetime.now(timezone.utc)).astimezone(timezone.utc)),
+                                          'edition_id': manifest['edition_id'], 'platform': manifest['platform'],
+                                          'operator': manifest['operator_request'].strip(), 'verdict': 'NOT CHECKED'})
+            except OSError:
+                pass
+    else:
+        gate = story_gate(manifest, receipt_dir, landing, story_reader, store, now, can_pull=not x_extra)
     info['story_check'] = gate
     if not gate['allowed']:
         return {'identity': identity, 'state': 'SKIPPED', 'skip_reason': 'story rule: ' + gate['reason'],
@@ -1447,6 +1550,8 @@ def main():
     post.add_argument('--manifest', required=True)
     post.add_argument('--receipt-dir', required=True)
     post.add_argument('--dry-run', action='store_true')
+    post.add_argument('--operator', help='what the owner asked for, when he asked for this post directly '
+                                         '(sets operator_request; the edition ID must start operator-)')
     connected = sub.add_parser('connected', help='Which of Threads, Bluesky, Pinterest, Telegram and Discord are connected')
     connected.add_argument('--repository', required=True, choices=BRANDS)
     answer = sub.add_parser('reply', help='One public reply to one comment, Texas profile, brand voice rules')
@@ -1491,7 +1596,10 @@ def main():
             status, response = read(args.route, dict(pairs))
             print(canonical({'http_status': status, 'response': response}))
             return 0 if 200 <= status < 300 else 2
-        result = upload(json.loads(Path(args.manifest).read_text()), args.receipt_dir, args.dry_run)
+        manifest = json.loads(Path(args.manifest).read_text())
+        if args.operator:
+            manifest['operator_request'] = args.operator
+        result = upload(manifest, args.receipt_dir, args.dry_run)
         print(canonical(result))
         if result['state'] == 'SKIPPED':
             return 4  # 4 = skipped (not connected, no Pinterest board, X budget full, or the seven day story rule), nothing claimed or sent

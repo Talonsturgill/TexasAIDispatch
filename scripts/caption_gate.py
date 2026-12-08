@@ -327,11 +327,15 @@ TEXT_FIELD = re.compile(r'^(?:title|description|caption|[a-z]+_(?:title|descript
 
 
 def gate_fields(platform, kind, placement, fields, *, user=PROFILE, allowed_comment=True,
-                x_text=''):
-    """Repair and check the outbound fields in place. Returns fixes; raises ValueError if blocked."""
+                x_text='', strict=True):
+    """Repair and check the outbound fields in place. Returns fixes; raises ValueError if blocked.
+
+    `strict=False` is for a post the owner asked for directly (owner, December 8th, 2026: "my rules
+    should never block... what I'm doing"). Every repair still runs, and what the gate would have
+    refused comes back as a line starting 'not fixed: ' instead of a refusal."""
     if user != PROFILE:
         return []
-    if platform in DROPPED:
+    if platform in DROPPED and strict:
         raise ValueError('caption gate: ' + DROPPED[platform])
     key = body_key(platform, fields)
     headline = fields.get('title', '') if key != 'title' else ''
@@ -360,10 +364,10 @@ def gate_fields(platform, kind, placement, fields, *, user=PROFILE, allowed_comm
         for p in problems(platform, fields[name], body=is_body, headline=headline,
                           x_text=x_text if is_body else '', story=story):
             blockers.append(name + ': ' + p)
-    if blockers:
+    if blockers and strict:
         raise ValueError('caption gate refused the ' + platform + ' post. ' + '; '.join(blockers) +
                          '. Rewrite that copy and send it again')
-    return fixes
+    return fixes + ['not fixed: ' + b for b in blockers]
 
 
 # ---------------------------------------------------------------- one-off posts, MCP shape
@@ -656,6 +660,16 @@ def self_test():
 
     calls = []
 
+    # A post the owner asked for directly: repairs run, nothing is refused (owner, December 8th, 2026).
+    asked = {'title': 'Headline only.'}
+    lines = gate_fields('linkedin', 'photos', 'feed', asked, strict=False)
+    expect('an owner-requested post is noted, never refused', any(l.startswith('not fixed: ') for l in lines))
+    try:
+        gate_fields('linkedin', 'photos', 'feed', {'title': 'Headline only.'})
+        expect('the same post from a routine is still refused', False)
+    except ValueError:
+        expect('the same post from a routine is still refused', True)
+
     def fake_read(route, query):
         return 200, {'history': [
             {'profile_username': 'default', 'success': True, 'platform': 'linkedin',
@@ -703,6 +717,8 @@ def main():
     mcp = sub.add_parser('args', help='gate a one-off Upload-Post MCP upload argument file')
     mcp.add_argument('path')
     mcp.add_argument('--write', action='store_true', help='save the repaired arguments back to the file')
+    mcp.add_argument('--operator', help='what the owner asked for, when he asked for this post directly: '
+                                        'repairs still run, what is left is noted, and the post is never refused')
     aud = sub.add_parser('audit', help='read every Texas post back from Upload-Post and judge it')
     aud.add_argument('--since', help='ISO time; default 26 hours ago')
     aud.add_argument('--hours', type=float, default=26)
@@ -736,6 +752,12 @@ def main():
         if args.write:
             Path(args.path).write_text(json.dumps(data, ensure_ascii=False, indent=2))
             _, _, blockers = check_args(data)
+        if blockers and args.operator and args.operator.strip():
+            # Owner, December 8th, 2026: a post he asked for directly is never refused by his rules.
+            for b in blockers:
+                print('NOTED ' + b)
+            print('OK (owner asked for this post directly: ' + args.operator.strip()[:120] + ')')
+            return 0
         print('OK' if not blockers else 'REFUSED')
         return 1 if blockers else 0
     sys.path.insert(0, str(Path(__file__).resolve().parent))

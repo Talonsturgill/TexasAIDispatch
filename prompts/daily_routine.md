@@ -249,14 +249,18 @@ center siting are the Docket's.
    covering the same story two days in a row ever... we shouldn't even talk about the same thing in
    a week... unless something is massive." Before the fact-check, run
    `bash scripts/run_with_env.sh python3 scripts/story_guard.py check --edition-id <date> --exclude-deck-date <date> --text "<the picked story in two or three sentences, with its names and place>"`.
-   It reads every Texas post on every platform in the last seven days (Docket decks, velocity posts,
-   one-offs, this film), published or scheduled, plus this ledger. No model call. Exit 0 is clear.
-   Exit 3 means the story or its beat was told this week: take the next candidate, as with a failed
-   fact-check. Exit 2 means the week could not be read: run it once more, and if it still fails,
+   It reads every Texas post in the last seven days (Docket decks, velocity posts, one-offs, this
+   film), published or scheduled, and judges each platform on its own (owner, December 8th, 2026:
+   "It should be per platform on the deduplication checks"): a story told on X never blocks it on
+   LinkedIn, Instagram, Facebook or anywhere else. This ledger counts only when the week of posts
+   holds nothing. No model call. Exit 0 means at least one platform is clear; it lists the platforms
+   it would SKIP, and the publish helper skips just those. Exit 3 means the story or its beat was
+   told this week on every platform: take the next candidate, as with a failed fact-check. Exit 2 means the week could not be read: run it once more, and if it still fails,
    pick a story that `story_guard.py recent` and `dedupe.py list` both show untold. Only a major new
    development in that same story may pass. Rerun with `--major "<what changed, in one sentence>"`,
    which is logged, and put the same sentence in every social manifest as `story_major`. The publish
-   helper runs the same check again and skips any post that repeats (exit 4, `story rule:`).
+   helper runs the same check again, per platform, and skips any post that repeats on its own
+   platform (exit 4, `story rule:`).
 
 ## PHASE 2: THE FACT-CHECK
 

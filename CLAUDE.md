@@ -62,6 +62,12 @@ writable. Do not use comment, DM, account management, feedback, edit or deletion
 the caption read-back's edit of an already published Texas post and the one sources comment it adds
 (`scripts/caption_gate.py audit --fix`, owner, December 6th, 2026).
 
+A post the owner asks for directly is never blocked or held (owner, December 8th, 2026: "if I tell
+a post to go out, it shouldn't say, 'Oh, it can't go out till a week from now'... I'm the person
+operating this"). Use an `operator-` edition with `operator_request` and `upload --operator`; rules
+it breaks come back as `operator_notes`. The seven day story rule is per platform (the same day: "It
+should be per platform on the deduplication checks").
+
 ## Work in progress
 
 A daily run keeps no worklog. `scripts/lean.py status` says where it is, from the files in
