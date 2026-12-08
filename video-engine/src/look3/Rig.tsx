@@ -47,22 +47,23 @@ const Actor: React.FC<{a: RigActor; i: number; n: number; shotId: string; shot_s
   cam: {x: number; y: number}; ink: string}> = ({a, i, n, shotId, shot_s, dur, cam, ink}) => {
   const {fps} = useVideoConfig();
   const seed = hash(`${shotId}#${i}`);
-  const face = a.kind === 'face';
-  // where the feet (or, for a face, the shoulders) stand, as fractions of the frame
-  const x = a.x ?? (n === 1 ? 0.5 : 0.28 + (0.44 * i) / Math.max(1, n - 1));
-  const y = a.y ?? (face ? 1.02 : 0.9);
-  const hFrac = a.height ?? (face ? 0.56 : 0.6);
   const delay = a.delay_s ?? 0.12 + i * 0.22;
   const t = shot_s - delay;
   const thenAt = (a.then_at ?? 0.55) * dur;
   const swapped = !!a.then && shot_s >= thenAt;
   const piece = swapped && a.then ? a.then : a;
+  // a face sits on the bottom edge, a full body stands on the floor; a swap between the two re-seats it
+  const face = piece.kind === 'face';
+  const sameKind = piece.kind === a.kind;
+  const x = a.x ?? (n === 1 ? 0.5 : 0.28 + (0.44 * i) / Math.max(1, n - 1));
+  const y = (sameKind ? a.y : undefined) ?? (face ? 1.02 : 0.9);
+  const hFrac = (sameKind ? a.height : undefined) ?? (face ? 0.56 : 0.6);
   const ph = hFrac * H;
   const pw = piece.w && piece.h ? (ph * piece.w) / piece.h : ph * 0.45;
 
   // entrance: a spring with overshoot, the way a cartoon lands
   const sp = spring({frame: Math.max(0, t * fps), fps, config: {damping: 11, stiffness: 120, mass: 0.8}});
-  const enter = a.enter ?? (face ? 'rise' : i % 2 ? 'right' : 'left');
+  const enter = a.enter ?? (a.kind === 'face' ? 'rise' : i % 2 ? 'right' : 'left');
   const ex = enter === 'left' ? -(x * W + pw) * (1 - sp) : enter === 'right' ? ((1 - x) * W + pw) * (1 - sp) : 0;
   const ey = enter === 'rise' ? ph * 0.35 * (1 - sp) : 0;
   const op = enter === 'fade' ? Math.min(1, Math.max(0, t / 0.35)) : t < 0 ? 0 : 1;
