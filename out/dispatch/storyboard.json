@@ -1,0 +1,2205 @@
+{
+  "date": "2026-12-08",
+  "title": "Eyes up",
+  "topic": "In every Memorial Hermann emergency department in Houston, an AI scribe from Ambience listens to the bedside and writes the chart, so the doctor faces the patient, while the hallway of admitted patients waiting for beds stays full.",
+  "tone": "people",
+  "hook": "Who writes the chart when he looks up?",
+  "beat": "clinic",
+  "episode": "er-scribe-1208",
+  "entities": [
+    "Memorial Hermann",
+    "Ambience Healthcare",
+    "Houston",
+    "Harris County"
+  ],
+  "treatment": {
+    "logline": "On a Houston ER night shift a doctor stops typing and turns to his patient while an AI scribe writes the chart, and then he walks into a hallway his speed can't clear.",
+    "cold_open": "Close on an older woman on a gurney under a warm exam lamp, scared, talking fast in her own language. The doctor rolls the glowing computer cart aside, pulls up a stool and meets her eyes before second three.",
+    "turn": "The scribe made him faster, and the hallway of admitted patients holding for a bed did not move. The doctor was never the jam.",
+    "button": "He sits at her eye level, her hand on his forearm, the workstation chair empty behind him and the full hallway past the curtain. He looked up. The hallway is still waiting."
+  },
+  "hero": {
+    "name": "the clip-on phone",
+    "why": "the AI scribe has no body, so the film gives it one honest object, a plain phone clipped to the doctor's pocket whose one small light listens, and no film has drawn it"
+  },
+  "art": {
+    "world": "the emergency department of a Memorial Hermann hospital in Houston, Harris County, on a weekend night shift in late November, warm exam lamps over the beds against the cool humid Gulf night and wet black pavement beyond the ambulance bay doors",
+    "palette": {
+      "paper": "#f4ede1",
+      "ink": "#1a2232",
+      "accent": "#e0962f",
+      "accent2": "#2f7a8c",
+      "shade": "#4c5a74",
+      "sky": "#273349",
+      "ground": "#34343a"
+    },
+    "palette_jobs": {
+      "accent": "the patient's own words, in her language and again in English in the note",
+      "accent2": "the scribe at work, its listening light and the note filling"
+    },
+    "plate": "tape",
+    "type": "serif",
+    "light": "night",
+    "texture": "grain",
+    "lead": {
+      "name": "the clip-on phone",
+      "is": "a plain phone in a dark case clipped mic end up to the chest pocket of the doctor's scrub top, with one small light that pulses when someone speaks",
+      "stands_for": "Ambience's AI scribe, which listens to the room and writes the chart note"
+    },
+    "signature_shot": "the doctor turns from the screen to the patient's face as the pocket phone's teal light pulses and her words settle into the note in English"
+  },
+  "ask": "How long have you waited on an ER hallway stretcher for a bed?",
+  "throughline": {
+    "object": "the note on the scribe's screen",
+    "states": [
+      {
+        "scene_id": "s2",
+        "state": "blank, the listening light pulsing"
+      },
+      {
+        "scene_id": "s5",
+        "state": "her words, in English"
+      },
+      {
+        "scene_id": "s6",
+        "state": "one question: did you perform critical care?"
+      },
+      {
+        "scene_id": "s7",
+        "state": "finished, very little to change"
+      }
+    ]
+  },
+  "fingerprint": {
+    "pov": "at the bedside, eye level with the patient",
+    "layout": "faces close under a warm lamp against a cool blue night",
+    "hero_treatment": "a small pocket light that listens",
+    "palette": "marigold words on a navy night"
+  },
+  "music": {
+    "track": "immersed"
+  },
+  "wall_views": [
+    "mech-sort",
+    "mech-note"
+  ],
+  "credits": "TEXAS AI DOCKET\nSOURCES\nHealthcare Innovation, November 24th\nAmbience Healthcare product page\nILLUSTRATION\nPainted Texas library, people are role characters\nMUSIC\n\"Immersed\" by Kevin MacLeod (incompetech.com) - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) - trimmed and synced to picture",
+  "cast_bible": {
+    "dr-reyes": "the ER doctor, a role character",
+    "commissioner-pham": "the patient, a role character",
+    "nurse-okafor": "the charge nurse, standing in for the team at the bedside",
+    "rancher-hale": "an admitted patient waiting on a hallway stretcher"
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "mechanism": false,
+      "camera_strategy": "pushIn",
+      "vo": "In a Houston ER, the doctor turns from the screen to face her.",
+      "vo_claims": [
+        "c1"
+      ],
+      "visual_events": [
+        {
+          "id": "s1-talk",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "sensor_heartbeat",
+          "draw": {
+            "subject": "the patient",
+            "action": "talks fast with her hands, frightened, as the screen glows behind the doctor",
+            "emotion": "worried"
+          },
+          "label": "HOUSTON · HARRIS COUNTY",
+          "at_s": 0.0
+        },
+        {
+          "id": "s1-turn",
+          "at_phrase": "turns from the screen",
+          "duration_s": 1.4,
+          "sound": "concrete_shoe_contact",
+          "draw": {
+            "subject": "the doctor",
+            "action": "rolls the glowing workstation aside and drops onto a stool at the gurney",
+            "emotion": "her face softens as he meets her eyes"
+          },
+          "label": "EYES ON THE PATIENT",
+          "at_s": 2.94
+        }
+      ],
+      "start_s": 0.0,
+      "duration_s": 5.42,
+      "planes": []
+    },
+    {
+      "id": "s2",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": false,
+      "mechanism": false,
+      "camera_strategy": "dollyThrough",
+      "vo": "An AI scribe from Ambience writes the chart, in every Memorial Hermann ER.",
+      "vo_claims": [
+        "c1"
+      ],
+      "visual_events": [
+        {
+          "id": "s2-bay",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "observation_trace",
+          "draw": {
+            "subject": "the phone on the doctor's pocket",
+            "action": "pulses its small listening light as the doctor starts to talk"
+          },
+          "label": "AI SCRIBE · AMBIENCE",
+          "at_s": 0.0
+        },
+        {
+          "id": "s2-light",
+          "at_phrase": "every Memorial Hermann",
+          "duration_s": 1.4,
+          "sound": "rain_on_tin",
+          "label": "IN ALL ITS ERS · PER HC INNOVATION",
+          "draw": {
+            "subject": "the paramedic",
+            "action": "pushes a stretcher through the ambulance bay doors off the wet Gulf night",
+            "emotion": "focused"
+          },
+          "at_s": 4.05
+        }
+      ],
+      "start_s": 5.42,
+      "duration_s": 6.52,
+      "planes": []
+    },
+    {
+      "id": "s3",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "mechanism": false,
+      "camera_strategy": "trackAlong",
+      "vo": "The doctor running Memorial Hermann's physician group still works shifts. One weekend, that doctor used it on every patient.",
+      "vo_claims": [
+        "c2",
+        "c3"
+      ],
+      "visual_events": [
+        {
+          "id": "s3-curtain",
+          "at": 0.0,
+          "duration_s": 1.5,
+          "sound": "screen_door",
+          "draw": {
+            "subject": "the doctor",
+            "action": "pulls back a curtain and steps into the next bay",
+            "emotion": "tired half smile"
+          },
+          "label": "STILL WORKS SHIFTS",
+          "at_s": 0.0
+        },
+        {
+          "id": "s3-every",
+          "at_phrase": "One weekend",
+          "duration_s": 1.6,
+          "sound": "record_join",
+          "label": "EVERY SINGLE PATIENT · PER HC INNOVATION",
+          "draw": {
+            "subject": "the curtains down the row",
+            "action": "glow warm one after another as the doctor passes each bay"
+          },
+          "at_s": 4.8
+        }
+      ],
+      "start_s": 11.94,
+      "duration_s": 9.22,
+      "planes": []
+    },
+    {
+      "id": "s9",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "mechanism": false,
+      "camera_strategy": "pushIn",
+      "vo": "Not everyone uses it. Doctors here pay for it themselves, and some still dictate.",
+      "vo_claims": [
+        "c12",
+        "c13"
+      ],
+      "visual_events": [
+        {
+          "id": "s9-dictate",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "offer_card",
+          "draw": {
+            "subject": "a colleague",
+            "action": "slides a clip-on phone back across the doctor's desk with a polite shake of the head",
+            "emotion": "courteous, unconvinced"
+          },
+          "label": "DOCTORS PAY · PER HC INNOVATION",
+          "at_s": 0.0
+        },
+        {
+          "id": "s9-chair",
+          "at_phrase": "some still dictate",
+          "duration_s": 1.4,
+          "sound": "pencil_scratch",
+          "draw": {
+            "subject": "the colleague",
+            "action": "lifts the doctor's handheld microphone and starts dictating, eyes on the screen",
+            "emotion": "perfectly content"
+          },
+          "label": "SOME STILL DICTATE",
+          "at_s": 5.26
+        }
+      ],
+      "start_s": 21.16,
+      "duration_s": 7.58,
+      "planes": []
+    },
+    {
+      "id": "s4",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "mechanism": true,
+      "camera_strategy": "pushIn",
+      "vo": "The scribe hears the whole room, sorts who is speaking and drops the noise. It knows when the medic gives the report.",
+      "vo_claims": [
+        "c4"
+      ],
+      "visual_events": [
+        {
+          "id": "s4-in",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "document_parse",
+          "draw": {
+            "subject": "three strands of sound",
+            "action": "pour into the scribe, the medic's voice, the patient's voice and the monitor beeps"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s4-sort",
+          "at_phrase": "sorts who is speaking",
+          "duration_s": 1.6,
+          "sound": "candidate_branch",
+          "label": "SORTS WHO IS SPEAKING",
+          "draw": {
+            "subject": "the scribe",
+            "action": "splits the strands into named voices and lets the beeps fall away"
+          },
+          "at_s": 2.72
+        },
+        {
+          "id": "s4-out",
+          "at_phrase": "drops the noise",
+          "duration_s": 1.4,
+          "sound": "record_join",
+          "label": "KEEPS WHO SAID WHAT",
+          "draw": {
+            "subject": "the note",
+            "action": "fills a line tagged EMS REPORT while the monitor beeps fall away"
+          },
+          "at_s": 4.7
+        },
+        {
+          "id": "s4-medic",
+          "at_phrase": "the medic gives",
+          "duration_s": 1.6,
+          "sound": "passenger_gate_drop",
+          "draw": {
+            "subject": "the paramedic",
+            "action": "reads off her report at the bedside while the doctor listens",
+            "emotion": "brisk, then a nod"
+          },
+          "label": "THE EMS REPORT",
+          "at_s": 6.95
+        }
+      ],
+      "start_s": 28.74,
+      "duration_s": 9.54,
+      "planes": []
+    },
+    {
+      "id": "s5",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "mechanism": false,
+      "camera_strategy": "pushIn",
+      "vo": "She answers in her own language. It writes her words in English. The doctor still calls an official translator.",
+      "vo_claims": [
+        "c5",
+        "c6"
+      ],
+      "visual_events": [
+        {
+          "id": "s5-speak",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "offer_card",
+          "draw": {
+            "subject": "the patient",
+            "action": "answers in her own language, pressing a hand to her chest",
+            "emotion": "earnest"
+          },
+          "label": "HER OWN LANGUAGE",
+          "at_s": 0.0
+        },
+        {
+          "id": "s5-note",
+          "at_phrase": "It writes her words",
+          "duration_s": 1.8,
+          "sound": "pencil_scratch",
+          "label": "IN ENGLISH IN THE NOTE · PER HC INNOVATION",
+          "draw": {
+            "subject": "her line",
+            "action": "rises in marigold and settles into the note in English"
+          },
+          "at_s": 2.9
+        },
+        {
+          "id": "s5-translator",
+          "at_phrase": "an official translator",
+          "duration_s": 1.5,
+          "sound": "camera_reacquire",
+          "draw": {
+            "subject": "the doctor",
+            "action": "holds a phone on speaker between them for the official translator",
+            "emotion": "the patient leans in and smiles"
+          },
+          "label": "OFFICIAL TRANSLATOR TOO",
+          "at_s": 7.09
+        }
+      ],
+      "start_s": 38.28,
+      "duration_s": 9.5,
+      "planes": []
+    },
+    {
+      "id": "s6",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "mechanism": false,
+      "camera_strategy": "pushIn",
+      "vo": "When a patient is pretty sick, it asks the doctor. Did you perform critical care?",
+      "vo_claims": [
+        "c7"
+      ],
+      "visual_events": [
+        {
+          "id": "s6-sick",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "sensor_heartbeat",
+          "draw": {
+            "subject": "the doctor and the charge nurse",
+            "action": "work fast over a very sick patient under the monitor's glow",
+            "emotion": "tense"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s6-ask",
+          "at_phrase": "Did you perform",
+          "duration_s": 1.8,
+          "sound": "decision_stop",
+          "label": "DID YOU PERFORM CRITICAL CARE?",
+          "draw": {
+            "subject": "the scribe's question",
+            "action": "lands on the note and the doctor nods yes",
+            "emotion": "a short exhale"
+          },
+          "at_s": 4.22
+        }
+      ],
+      "start_s": 47.78,
+      "duration_s": 7.44,
+      "planes": []
+    },
+    {
+      "id": "s7",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "mechanism": false,
+      "camera_strategy": "pushIn",
+      "vo": "That doctor has little to change at the end, and sees a few more patients a shift.",
+      "vo_claims": [
+        "c8",
+        "c10"
+      ],
+      "visual_events": [
+        {
+          "id": "s7-sign",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "review_stamp",
+          "draw": {
+            "subject": "the doctor",
+            "action": "sits at the workstation for two seconds, reads the finished note and signs",
+            "emotion": "a small surprised smile"
+          },
+          "label": "LITTLE TO CHANGE",
+          "at_s": 0.0
+        },
+        {
+          "id": "s7-more",
+          "at_phrase": "a few more patients",
+          "duration_s": 1.6,
+          "sound": "screen_door",
+          "label": "A FEW MORE PATIENTS A SHIFT",
+          "draw": {
+            "subject": "the charge nurse",
+            "action": "hands him the next chart and the doctor is already up and walking"
+          },
+          "at_s": 3.54
+        }
+      ],
+      "start_s": 55.22,
+      "duration_s": 6.24,
+      "planes": []
+    },
+    {
+      "id": "s8",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "mechanism": false,
+      "camera_strategy": "dollyThrough",
+      "vo": "The doctor is often not the bottleneck. Admitted patients holding in the department are.",
+      "vo_claims": [
+        "c11"
+      ],
+      "visual_events": [
+        {
+          "id": "s8-hall",
+          "at": 0.0,
+          "duration_s": 1.8,
+          "sound": "concrete_footsteps",
+          "label": "NOT THE BOTTLENECK · PER HC INNOVATION",
+          "draw": {
+            "subject": "the doctor",
+            "action": "rounds a corner into a long hallway lined with stretchers and stops",
+            "emotion": "his face falls"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s8-holding",
+          "at_phrase": "Admitted patients holding",
+          "duration_s": 1.8,
+          "sound": "cricket_night",
+          "draw": {
+            "subject": "an old man on a hallway stretcher",
+            "action": "turns the doctor's cup of ice water in the doctor's hands while the charge nurse calls for a bed",
+            "emotion": "patient and tired"
+          },
+          "label": "WAITING FOR BEDS",
+          "at_s": 3.38
+        }
+      ],
+      "start_s": 61.46,
+      "duration_s": 6.74,
+      "planes": []
+    },
+    {
+      "id": "s10",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "mechanism": false,
+      "camera_strategy": "pullBack",
+      "vo": "The doctor looked up. The hallway is still waiting.",
+      "vo_claims": [
+        "c11"
+      ],
+      "visual_events": [
+        {
+          "id": "s10-look",
+          "at": 0.0,
+          "duration_s": 1.2,
+          "sound": "observation_trace",
+          "draw": {
+            "subject": "the doctor",
+            "action": "looks up from her bedside toward the hallway past the curtain",
+            "emotion": "quiet"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s10-hand",
+          "at_phrase": "still waiting",
+          "duration_s": 1.4,
+          "sound": "offer_card",
+          "draw": {
+            "subject": "the patient",
+            "action": "rests her hand on the doctor's forearm and the doctor turns back to her",
+            "emotion": "she smiles, he smiles back"
+          },
+          "at_s": 3.29
+        }
+      ],
+      "start_s": 68.2,
+      "duration_s": 4.8,
+      "planes": []
+    }
+  ],
+  "shots": [
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s1-talk",
+      "id": "s1-a",
+      "scene_id": "s1",
+      "framing": "medium",
+      "view": "bedside-turn",
+      "cast": [
+        "dr-reyes",
+        "commissioner-pham"
+      ],
+      "rig": {
+        "actors": [
+          {
+            "file": "library/dr-reyes--walk.png",
+            "w": 1015,
+            "h": 2278,
+            "kind": "pose",
+            "x": 0.3,
+            "enter": "left",
+            "then": {
+              "file": "library/dr-reyes--think.png",
+              "w": 560,
+              "h": 2186,
+              "kind": "pose"
+            },
+            "then_at": 0.55
+          },
+          {
+            "file": "library/commissioner-pham--face-worried.png",
+            "w": 1130,
+            "h": 1649,
+            "kind": "face",
+            "x": 0.74,
+            "height": 0.5,
+            "enter": "rise",
+            "delay_s": 0.2
+          }
+        ],
+        "bg": {
+          "file": "library/raw/er-hallway--bg.jpg",
+          "w": 1536,
+          "h": 2752,
+          "kind": "backdrop"
+        }
+      },
+      "start_s": 0.0,
+      "duration_s": 2.94
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s1-talk",
+      "id": "s1-b",
+      "scene_id": "s1",
+      "framing": "close",
+      "view": "patient-worry",
+      "cast": [
+        "commissioner-pham"
+      ],
+      "at_phrase": "turns from the screen",
+      "rig": {
+        "actors": [
+          {
+            "file": "library/commissioner-pham--face-talking.png",
+            "w": 1482,
+            "h": 2186,
+            "kind": "face",
+            "x": 0.5,
+            "height": 0.62,
+            "then": {
+              "file": "library/commissioner-pham--face-worried.png",
+              "w": 1130,
+              "h": 1649,
+              "kind": "face"
+            },
+            "then_at": 0.6
+          }
+        ],
+        "bg": {
+          "file": "library/raw/er-hallway--bg.jpg",
+          "w": 1536,
+          "h": 2752,
+          "kind": "backdrop"
+        }
+      },
+      "start_s": 2.94,
+      "duration_s": 2.48
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s2-bay",
+      "id": "s2-a",
+      "scene_id": "s2",
+      "framing": "wide",
+      "view": "houston-night",
+      "overlay": true,
+      "rig": {
+        "actors": [],
+        "bg": {
+          "file": "library/raw/houston-night--bg.jpg",
+          "w": 1536,
+          "h": 2752,
+          "kind": "backdrop"
+        }
+      },
+      "start_s": 5.42,
+      "duration_s": 4.05
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s2-bay",
+      "id": "s2-b",
+      "scene_id": "s2",
+      "framing": "detail",
+      "view": "pocket-phone",
+      "at_phrase": "every Memorial Hermann",
+      "start_s": 9.47,
+      "duration_s": 2.47
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s3-curtain",
+      "id": "s3-a",
+      "scene_id": "s3",
+      "framing": "medium",
+      "view": "doc-walk",
+      "cast": [
+        "dr-reyes"
+      ],
+      "rig": {
+        "actors": [
+          {
+            "file": "library/dr-reyes--walk.png",
+            "w": 1015,
+            "h": 2278,
+            "kind": "pose",
+            "x": 0.62,
+            "flip": true,
+            "enter": "right"
+          }
+        ],
+        "bg": {
+          "file": "library/raw/er-hallway--bg.jpg",
+          "w": 1536,
+          "h": 2752,
+          "kind": "backdrop"
+        }
+      },
+      "start_s": 11.94,
+      "duration_s": 4.8
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s3-curtain",
+      "id": "s3-b",
+      "scene_id": "s3",
+      "framing": "overhead",
+      "view": "bay-row-above",
+      "at_phrase": "One weekend",
+      "start_s": 16.74,
+      "duration_s": 4.42
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s9-dictate",
+      "id": "s9-a",
+      "scene_id": "s9",
+      "framing": "detail",
+      "view": "fee-card",
+      "start_s": 21.16,
+      "duration_s": 5.26
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s9-dictate",
+      "id": "s9-b",
+      "scene_id": "s9",
+      "framing": "close",
+      "view": "dictation-mic",
+      "at_phrase": "some still dictate",
+      "start_s": 26.42,
+      "duration_s": 2.32
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s4-in",
+      "id": "s4-a",
+      "scene_id": "s4",
+      "framing": "split",
+      "view": "mech-sort",
+      "start_s": 28.74,
+      "duration_s": 6.95
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s4-in",
+      "id": "s4-b",
+      "scene_id": "s4",
+      "framing": "medium",
+      "view": "medic-report",
+      "cast": [
+        "nurse-okafor",
+        "dr-reyes"
+      ],
+      "at_phrase": "the medic gives",
+      "overlay": true,
+      "rig": {
+        "actors": [
+          {
+            "file": "library/nurse-okafor--present.png",
+            "w": 1162,
+            "h": 2298,
+            "kind": "pose",
+            "x": 0.3,
+            "enter": "left"
+          },
+          {
+            "file": "library/dr-reyes--think.png",
+            "w": 560,
+            "h": 2186,
+            "kind": "pose",
+            "x": 0.72,
+            "enter": "fade",
+            "delay_s": 0.2
+          }
+        ],
+        "bg": {
+          "file": "library/raw/er-hallway--bg.jpg",
+          "w": 1536,
+          "h": 2752,
+          "kind": "backdrop"
+        }
+      },
+      "start_s": 35.69,
+      "duration_s": 2.59
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s5-speak",
+      "id": "s5-a",
+      "scene_id": "s5",
+      "framing": "close",
+      "view": "patient-answers",
+      "cast": [
+        "commissioner-pham"
+      ],
+      "rig": {
+        "actors": [
+          {
+            "file": "library/commissioner-pham--face-talking.png",
+            "w": 1482,
+            "h": 2186,
+            "kind": "face",
+            "x": 0.5,
+            "height": 0.62,
+            "then": {
+              "file": "library/commissioner-pham--face-smile.png",
+              "w": 1542,
+              "h": 2326,
+              "kind": "face"
+            },
+            "then_at": 0.7
+          }
+        ],
+        "bg": {
+          "file": "library/raw/er-hallway--bg.jpg",
+          "w": 1536,
+          "h": 2752,
+          "kind": "backdrop"
+        }
+      },
+      "start_s": 38.28,
+      "duration_s": 2.9
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s5-speak",
+      "id": "s5-b",
+      "scene_id": "s5",
+      "framing": "detail",
+      "view": "mech-note",
+      "at_phrase": "It writes her words",
+      "start_s": 41.18,
+      "duration_s": 4.19
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s5-speak",
+      "id": "s5-c",
+      "scene_id": "s5",
+      "framing": "medium",
+      "view": "speaker-call",
+      "cast": [
+        "dr-reyes",
+        "commissioner-pham"
+      ],
+      "at_phrase": "an official translator",
+      "rig": {
+        "actors": [
+          {
+            "file": "library/dr-reyes--device.png",
+            "w": 718,
+            "h": 2382,
+            "kind": "pose",
+            "x": 0.32,
+            "enter": "left"
+          },
+          {
+            "file": "library/commissioner-pham--face-neutral.png",
+            "w": 1368,
+            "h": 2226,
+            "kind": "face",
+            "x": 0.74,
+            "height": 0.5,
+            "then": {
+              "file": "library/commissioner-pham--face-smile.png",
+              "w": 1542,
+              "h": 2326,
+              "kind": "face"
+            },
+            "then_at": 0.55
+          }
+        ],
+        "bg": {
+          "file": "library/raw/er-hallway--bg.jpg",
+          "w": 1536,
+          "h": 2752,
+          "kind": "backdrop"
+        }
+      },
+      "start_s": 45.37,
+      "duration_s": 2.41
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s6-sick",
+      "id": "s6-a",
+      "scene_id": "s6",
+      "framing": "medium",
+      "view": "sick-bay",
+      "cast": [
+        "nurse-okafor",
+        "dr-reyes"
+      ],
+      "rig": {
+        "actors": [
+          {
+            "file": "library/nurse-okafor--face-worried.png",
+            "w": 1788,
+            "h": 1583,
+            "kind": "face",
+            "x": 0.28,
+            "height": 0.5,
+            "enter": "rise"
+          },
+          {
+            "file": "library/dr-reyes--stand.png",
+            "w": 689,
+            "h": 2380,
+            "kind": "pose",
+            "x": 0.7,
+            "enter": "right"
+          }
+        ],
+        "bg": {
+          "file": "library/raw/er-hallway--bg.jpg",
+          "w": 1536,
+          "h": 2752,
+          "kind": "backdrop"
+        }
+      },
+      "start_s": 47.78,
+      "duration_s": 4.22
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s6-sick",
+      "id": "s6-b",
+      "scene_id": "s6",
+      "framing": "close",
+      "view": "doc-nods",
+      "cast": [
+        "dr-reyes"
+      ],
+      "at_phrase": "Did you perform",
+      "overlay": true,
+      "rig": {
+        "actors": [
+          {
+            "file": "library/dr-reyes--face-worried.png",
+            "w": 1643,
+            "h": 2190,
+            "kind": "face",
+            "x": 0.5,
+            "height": 0.6,
+            "then": {
+              "file": "library/dr-reyes--face-neutral.png",
+              "w": 1714,
+              "h": 2312,
+              "kind": "face"
+            },
+            "then_at": 0.55
+          }
+        ],
+        "bg": {
+          "file": "library/raw/er-hallway--bg.jpg",
+          "w": 1536,
+          "h": 2752,
+          "kind": "backdrop"
+        }
+      },
+      "start_s": 52.0,
+      "duration_s": 3.22
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s7-sign",
+      "id": "s7-a",
+      "scene_id": "s7",
+      "framing": "close",
+      "view": "doc-reads",
+      "cast": [
+        "dr-reyes"
+      ],
+      "overlay": true,
+      "rig": {
+        "actors": [
+          {
+            "file": "library/dr-reyes--face-surprised.png",
+            "w": 1622,
+            "h": 2151,
+            "kind": "face",
+            "x": 0.5,
+            "height": 0.6,
+            "then": {
+              "file": "library/dr-reyes--face-smile.png",
+              "w": 1656,
+              "h": 2284,
+              "kind": "face"
+            },
+            "then_at": 0.5
+          }
+        ],
+        "bg": {
+          "file": "library/raw/er-hallway--bg.jpg",
+          "w": 1536,
+          "h": 2752,
+          "kind": "backdrop"
+        }
+      },
+      "start_s": 55.22,
+      "duration_s": 3.54
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s7-sign",
+      "id": "s7-b",
+      "scene_id": "s7",
+      "framing": "medium",
+      "view": "next-chart",
+      "cast": [
+        "nurse-okafor",
+        "dr-reyes"
+      ],
+      "at_phrase": "a few more patients",
+      "rig": {
+        "actors": [
+          {
+            "file": "library/nurse-okafor--device.png",
+            "w": 752,
+            "h": 2161,
+            "kind": "pose",
+            "x": 0.26,
+            "enter": "left"
+          },
+          {
+            "file": "library/dr-reyes--walk.png",
+            "w": 1015,
+            "h": 2278,
+            "kind": "pose",
+            "x": 0.7,
+            "flip": true,
+            "enter": "right"
+          }
+        ],
+        "bg": {
+          "file": "library/raw/er-hallway--bg.jpg",
+          "w": 1536,
+          "h": 2752,
+          "kind": "backdrop"
+        }
+      },
+      "start_s": 58.76,
+      "duration_s": 2.7
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s8-hall",
+      "id": "s8-a",
+      "scene_id": "s8",
+      "framing": "wide",
+      "view": "hallway-hold",
+      "cast": [
+        "dr-reyes",
+        "rancher-hale"
+      ],
+      "rig": {
+        "actors": [
+          {
+            "file": "library/dr-reyes--stand.png",
+            "w": 689,
+            "h": 2380,
+            "kind": "pose",
+            "x": 0.18,
+            "height": 0.5,
+            "enter": "left"
+          },
+          {
+            "file": "library/rancher-hale--face-neutral.png",
+            "w": 1464,
+            "h": 2212,
+            "kind": "face",
+            "x": 0.7,
+            "height": 0.42,
+            "enter": "fade"
+          }
+        ],
+        "bg": {
+          "file": "library/raw/er-hallway--bg.jpg",
+          "w": 1536,
+          "h": 2752,
+          "kind": "backdrop"
+        }
+      },
+      "start_s": 61.46,
+      "duration_s": 3.38
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s8-hall",
+      "id": "s8-b",
+      "scene_id": "s8",
+      "framing": "close",
+      "view": "patient-waits",
+      "cast": [
+        "rancher-hale"
+      ],
+      "at_phrase": "Admitted patients holding",
+      "rig": {
+        "actors": [
+          {
+            "file": "library/rancher-hale--face-worried.png",
+            "w": 1764,
+            "h": 1724,
+            "kind": "face",
+            "x": 0.5,
+            "height": 0.62,
+            "then": {
+              "file": "library/rancher-hale--face-neutral.png",
+              "w": 1464,
+              "h": 2212,
+              "kind": "face"
+            },
+            "then_at": 0.6
+          }
+        ],
+        "bg": {
+          "file": "library/raw/er-hallway--bg.jpg",
+          "w": 1536,
+          "h": 2752,
+          "kind": "backdrop"
+        }
+      },
+      "start_s": 64.84,
+      "duration_s": 3.36
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s10-look",
+      "id": "s10-a",
+      "scene_id": "s10",
+      "framing": "close",
+      "view": "doc-looks-up",
+      "cast": [
+        "dr-reyes"
+      ],
+      "rig": {
+        "actors": [
+          {
+            "file": "library/dr-reyes--face-neutral.png",
+            "w": 1714,
+            "h": 2312,
+            "kind": "face",
+            "x": 0.5,
+            "height": 0.6,
+            "then": {
+              "file": "library/dr-reyes--face-worried.png",
+              "w": 1643,
+              "h": 2190,
+              "kind": "face"
+            },
+            "then_at": 0.55
+          }
+        ],
+        "bg": {
+          "file": "library/raw/er-hallway--bg.jpg",
+          "w": 1536,
+          "h": 2752,
+          "kind": "backdrop"
+        }
+      },
+      "start_s": 68.2,
+      "duration_s": 3.29
+    },
+    {
+      "transition": "cut",
+      "purpose": "",
+      "carry": "",
+      "event_id": "s10-look",
+      "id": "s10-b",
+      "scene_id": "s10",
+      "framing": "medium",
+      "view": "bedside-end",
+      "cast": [
+        "dr-reyes",
+        "commissioner-pham"
+      ],
+      "at_phrase": "still waiting",
+      "rig": {
+        "actors": [
+          {
+            "file": "library/dr-reyes--think.png",
+            "w": 560,
+            "h": 2186,
+            "kind": "pose",
+            "x": 0.32,
+            "enter": "fade"
+          },
+          {
+            "file": "library/commissioner-pham--face-smile.png",
+            "w": 1542,
+            "h": 2326,
+            "kind": "face",
+            "x": 0.74,
+            "height": 0.5,
+            "enter": "rise"
+          }
+        ],
+        "bg": {
+          "file": "library/raw/er-hallway--bg.jpg",
+          "w": 1536,
+          "h": 2752,
+          "kind": "backdrop"
+        }
+      },
+      "start_s": 71.49,
+      "duration_s": 1.51
+    }
+  ],
+  "runtime_s": 73.0,
+  "captions": [
+    {
+      "id": "c1",
+      "start": 0.74,
+      "end": 2.1,
+      "text": "In a Houston ER,"
+    },
+    {
+      "id": "c2",
+      "start": 2.14,
+      "end": 5.16,
+      "text": "the doctor turns from the screen to face her."
+    },
+    {
+      "id": "c3",
+      "start": 5.6,
+      "end": 8.84,
+      "text": "An AI scribe from Ambience writes the chart,"
+    },
+    {
+      "id": "c4",
+      "start": 8.92,
+      "end": 11.56,
+      "text": "in every Memorial Hermann ER."
+    },
+    {
+      "id": "c5",
+      "start": 12.12,
+      "end": 14.18,
+      "text": "The doctor running Memorial Hermann's"
+    },
+    {
+      "id": "c6",
+      "start": 14.22,
+      "end": 16.22,
+      "text": "physician group still works shifts."
+    },
+    {
+      "id": "c7",
+      "start": 16.74,
+      "end": 17.74,
+      "text": "One weekend,"
+    },
+    {
+      "id": "c8",
+      "start": 17.84,
+      "end": 20.4,
+      "text": "that doctor used it on every patient."
+    },
+    {
+      "id": "c9",
+      "start": 21.34,
+      "end": 23.32,
+      "text": "Not everyone uses it."
+    },
+    {
+      "id": "c10",
+      "start": 23.8,
+      "end": 25.78,
+      "text": "Doctors here pay for it themselves,"
+    },
+    {
+      "id": "c11",
+      "start": 25.96,
+      "end": 27.56,
+      "text": "and some still dictate."
+    },
+    {
+      "id": "c12",
+      "start": 28.92,
+      "end": 31.28,
+      "text": "The scribe hears the whole room,"
+    },
+    {
+      "id": "c13",
+      "start": 31.46,
+      "end": 34.42,
+      "text": "sorts who is speaking and drops the noise."
+    },
+    {
+      "id": "c14",
+      "start": 34.84,
+      "end": 37.02,
+      "text": "It knows when the medic gives the report."
+    },
+    {
+      "id": "c15",
+      "start": 38.46,
+      "end": 40.62,
+      "text": "She answers in her own language."
+    },
+    {
+      "id": "c16",
+      "start": 41.18,
+      "end": 43.24,
+      "text": "It writes her words in English."
+    },
+    {
+      "id": "c17",
+      "start": 44.08,
+      "end": 46.68,
+      "text": "The doctor still calls an official translator."
+    },
+    {
+      "id": "c18",
+      "start": 47.96,
+      "end": 49.92,
+      "text": "When a patient is pretty sick,"
+    },
+    {
+      "id": "c19",
+      "start": 49.96,
+      "end": 51.52,
+      "text": "it asks the doctor."
+    },
+    {
+      "id": "c20",
+      "start": 52.0,
+      "end": 54.0,
+      "text": "Did you perform critical care?"
+    },
+    {
+      "id": "c21",
+      "start": 55.4,
+      "end": 57.92,
+      "text": "That doctor has little to change at the end,"
+    },
+    {
+      "id": "c22",
+      "start": 58.12,
+      "end": 60.34,
+      "text": "and sees a few more patients a shift."
+    },
+    {
+      "id": "c23",
+      "start": 61.64,
+      "end": 63.96,
+      "text": "The doctor is often not the bottleneck."
+    },
+    {
+      "id": "c24",
+      "start": 64.84,
+      "end": 65.95,
+      "text": "Admitted patients holding"
+    },
+    {
+      "id": "c25",
+      "start": 65.99,
+      "end": 67.2,
+      "text": "in the department are."
+    },
+    {
+      "id": "c26",
+      "start": 68.38,
+      "end": 69.86,
+      "text": "The doctor looked up."
+    },
+    {
+      "id": "c27",
+      "start": 70.5,
+      "end": 72.1,
+      "text": "The hallway is still waiting."
+    }
+  ],
+  "credits_s": 5.0,
+  "look": "v3",
+  "paint": false,
+  "rig": true,
+  "words": [
+    {
+      "word": "In",
+      "start": 0.74,
+      "end": 0.98
+    },
+    {
+      "word": "a",
+      "start": 0.98,
+      "end": 1.23
+    },
+    {
+      "word": "Houston",
+      "start": 1.23,
+      "end": 1.6
+    },
+    {
+      "word": "ER,",
+      "start": 1.6,
+      "end": 2.1
+    },
+    {
+      "word": "the",
+      "start": 2.14,
+      "end": 2.6
+    },
+    {
+      "word": "doctor",
+      "start": 2.6,
+      "end": 2.94
+    },
+    {
+      "word": "turns",
+      "start": 2.94,
+      "end": 3.31
+    },
+    {
+      "word": "from",
+      "start": 3.31,
+      "end": 3.54
+    },
+    {
+      "word": "the",
+      "start": 3.54,
+      "end": 3.79
+    },
+    {
+      "word": "screen",
+      "start": 3.79,
+      "end": 4.15
+    },
+    {
+      "word": "to",
+      "start": 4.15,
+      "end": 4.44
+    },
+    {
+      "word": "face",
+      "start": 4.44,
+      "end": 4.7
+    },
+    {
+      "word": "her.",
+      "start": 4.7,
+      "end": 5.16
+    },
+    {
+      "word": "An",
+      "start": 5.6,
+      "end": 6.09
+    },
+    {
+      "word": "AI",
+      "start": 6.09,
+      "end": 6.46
+    },
+    {
+      "word": "scribe",
+      "start": 6.46,
+      "end": 6.82
+    },
+    {
+      "word": "from",
+      "start": 6.82,
+      "end": 7.225
+    },
+    {
+      "word": "Ambience",
+      "start": 7.225,
+      "end": 7.715
+    },
+    {
+      "word": "writes",
+      "start": 7.715,
+      "end": 8.09
+    },
+    {
+      "word": "the",
+      "start": 8.09,
+      "end": 8.37
+    },
+    {
+      "word": "chart,",
+      "start": 8.37,
+      "end": 8.84
+    },
+    {
+      "word": "in",
+      "start": 8.92,
+      "end": 9.47
+    },
+    {
+      "word": "every",
+      "start": 9.47,
+      "end": 9.91
+    },
+    {
+      "word": "Memorial",
+      "start": 9.91,
+      "end": 10.32
+    },
+    {
+      "word": "Hermann",
+      "start": 10.32,
+      "end": 10.84
+    },
+    {
+      "word": "ER.",
+      "start": 10.92,
+      "end": 11.56
+    },
+    {
+      "word": "The",
+      "start": 12.12,
+      "end": 12.6
+    },
+    {
+      "word": "doctor",
+      "start": 12.6,
+      "end": 12.95
+    },
+    {
+      "word": "running",
+      "start": 12.95,
+      "end": 13.36
+    },
+    {
+      "word": "Memorial",
+      "start": 13.36,
+      "end": 13.8
+    },
+    {
+      "word": "Hermann's",
+      "start": 13.8,
+      "end": 14.22
+    },
+    {
+      "word": "physician",
+      "start": 14.22,
+      "end": 14.61
+    },
+    {
+      "word": "group",
+      "start": 14.61,
+      "end": 14.98
+    },
+    {
+      "word": "still",
+      "start": 14.98,
+      "end": 15.32
+    },
+    {
+      "word": "works",
+      "start": 15.32,
+      "end": 15.69
+    },
+    {
+      "word": "shifts.",
+      "start": 15.69,
+      "end": 16.22
+    },
+    {
+      "word": "One",
+      "start": 16.74,
+      "end": 17.24
+    },
+    {
+      "word": "weekend,",
+      "start": 17.24,
+      "end": 17.74
+    },
+    {
+      "word": "that",
+      "start": 17.84,
+      "end": 18.33
+    },
+    {
+      "word": "doctor",
+      "start": 18.33,
+      "end": 18.65
+    },
+    {
+      "word": "used",
+      "start": 18.65,
+      "end": 18.88
+    },
+    {
+      "word": "it",
+      "start": 18.88,
+      "end": 19.08
+    },
+    {
+      "word": "on",
+      "start": 19.08,
+      "end": 19.41
+    },
+    {
+      "word": "every",
+      "start": 19.41,
+      "end": 19.85
+    },
+    {
+      "word": "patient.",
+      "start": 19.85,
+      "end": 20.4
+    },
+    {
+      "word": "Not",
+      "start": 21.34,
+      "end": 21.94
+    },
+    {
+      "word": "everyone",
+      "start": 21.94,
+      "end": 22.42
+    },
+    {
+      "word": "uses",
+      "start": 22.42,
+      "end": 22.81
+    },
+    {
+      "word": "it.",
+      "start": 22.81,
+      "end": 23.32
+    },
+    {
+      "word": "Doctors",
+      "start": 23.8,
+      "end": 24.26
+    },
+    {
+      "word": "here",
+      "start": 24.26,
+      "end": 24.53
+    },
+    {
+      "word": "pay",
+      "start": 24.53,
+      "end": 24.79
+    },
+    {
+      "word": "for",
+      "start": 24.79,
+      "end": 24.98
+    },
+    {
+      "word": "it",
+      "start": 24.98,
+      "end": 25.25
+    },
+    {
+      "word": "themselves,",
+      "start": 25.25,
+      "end": 25.78
+    },
+    {
+      "word": "and",
+      "start": 25.96,
+      "end": 26.42
+    },
+    {
+      "word": "some",
+      "start": 26.42,
+      "end": 26.7
+    },
+    {
+      "word": "still",
+      "start": 26.7,
+      "end": 27.04
+    },
+    {
+      "word": "dictate.",
+      "start": 27.04,
+      "end": 27.56
+    },
+    {
+      "word": "The",
+      "start": 28.92,
+      "end": 29.395
+    },
+    {
+      "word": "scribe",
+      "start": 29.395,
+      "end": 29.735
+    },
+    {
+      "word": "hears",
+      "start": 29.735,
+      "end": 30.05
+    },
+    {
+      "word": "the",
+      "start": 30.05,
+      "end": 30.33
+    },
+    {
+      "word": "whole",
+      "start": 30.33,
+      "end": 30.72
+    },
+    {
+      "word": "room,",
+      "start": 30.72,
+      "end": 31.28
+    },
+    {
+      "word": "sorts",
+      "start": 31.46,
+      "end": 31.94
+    },
+    {
+      "word": "who",
+      "start": 31.94,
+      "end": 32.15
+    },
+    {
+      "word": "is",
+      "start": 32.15,
+      "end": 32.39
+    },
+    {
+      "word": "speaking",
+      "start": 32.39,
+      "end": 32.9
+    },
+    {
+      "word": "and",
+      "start": 33.0,
+      "end": 33.44
+    },
+    {
+      "word": "drops",
+      "start": 33.44,
+      "end": 33.68
+    },
+    {
+      "word": "the",
+      "start": 33.68,
+      "end": 33.95
+    },
+    {
+      "word": "noise.",
+      "start": 33.95,
+      "end": 34.42
+    },
+    {
+      "word": "It",
+      "start": 34.84,
+      "end": 35.27
+    },
+    {
+      "word": "knows",
+      "start": 35.27,
+      "end": 35.5
+    },
+    {
+      "word": "when",
+      "start": 35.5,
+      "end": 35.69
+    },
+    {
+      "word": "the",
+      "start": 35.69,
+      "end": 35.85
+    },
+    {
+      "word": "medic",
+      "start": 35.85,
+      "end": 36.06
+    },
+    {
+      "word": "gives",
+      "start": 36.06,
+      "end": 36.27
+    },
+    {
+      "word": "the",
+      "start": 36.27,
+      "end": 36.53
+    },
+    {
+      "word": "report.",
+      "start": 36.53,
+      "end": 37.02
+    },
+    {
+      "word": "She",
+      "start": 38.46,
+      "end": 38.96
+    },
+    {
+      "word": "answers",
+      "start": 38.96,
+      "end": 39.27
+    },
+    {
+      "word": "in",
+      "start": 39.27,
+      "end": 39.48
+    },
+    {
+      "word": "her",
+      "start": 39.48,
+      "end": 39.7
+    },
+    {
+      "word": "own",
+      "start": 39.7,
+      "end": 40.07
+    },
+    {
+      "word": "language.",
+      "start": 40.07,
+      "end": 40.62
+    },
+    {
+      "word": "It",
+      "start": 41.18,
+      "end": 41.62
+    },
+    {
+      "word": "writes",
+      "start": 41.62,
+      "end": 41.88
+    },
+    {
+      "word": "her",
+      "start": 41.88,
+      "end": 42.16
+    },
+    {
+      "word": "words",
+      "start": 42.16,
+      "end": 42.43
+    },
+    {
+      "word": "in",
+      "start": 42.43,
+      "end": 42.74
+    },
+    {
+      "word": "English.",
+      "start": 42.74,
+      "end": 43.24
+    },
+    {
+      "word": "The",
+      "start": 44.08,
+      "end": 44.54
+    },
+    {
+      "word": "doctor",
+      "start": 44.54,
+      "end": 44.84
+    },
+    {
+      "word": "still",
+      "start": 44.84,
+      "end": 45.14
+    },
+    {
+      "word": "calls",
+      "start": 45.14,
+      "end": 45.37
+    },
+    {
+      "word": "an",
+      "start": 45.37,
+      "end": 45.63
+    },
+    {
+      "word": "official",
+      "start": 45.63,
+      "end": 46.08
+    },
+    {
+      "word": "translator.",
+      "start": 46.08,
+      "end": 46.68
+    },
+    {
+      "word": "When",
+      "start": 47.96,
+      "end": 48.35
+    },
+    {
+      "word": "a",
+      "start": 48.35,
+      "end": 48.55
+    },
+    {
+      "word": "patient",
+      "start": 48.55,
+      "end": 48.81
+    },
+    {
+      "word": "is",
+      "start": 48.81,
+      "end": 49.1
+    },
+    {
+      "word": "pretty",
+      "start": 49.1,
+      "end": 49.44
+    },
+    {
+      "word": "sick,",
+      "start": 49.44,
+      "end": 49.94
+    },
+    {
+      "word": "it",
+      "start": 49.96,
+      "end": 50.44
+    },
+    {
+      "word": "asks",
+      "start": 50.44,
+      "end": 50.7
+    },
+    {
+      "word": "the",
+      "start": 50.7,
+      "end": 51.0
+    },
+    {
+      "word": "doctor.",
+      "start": 51.0,
+      "end": 51.52
+    },
+    {
+      "word": "Did",
+      "start": 52.0,
+      "end": 52.41
+    },
+    {
+      "word": "you",
+      "start": 52.41,
+      "end": 52.69
+    },
+    {
+      "word": "perform",
+      "start": 52.69,
+      "end": 53.08
+    },
+    {
+      "word": "critical",
+      "start": 53.08,
+      "end": 53.48
+    },
+    {
+      "word": "care?",
+      "start": 53.48,
+      "end": 54.0
+    },
+    {
+      "word": "That",
+      "start": 55.4,
+      "end": 55.86
+    },
+    {
+      "word": "doctor",
+      "start": 55.86,
+      "end": 56.11
+    },
+    {
+      "word": "has",
+      "start": 56.11,
+      "end": 56.34
+    },
+    {
+      "word": "little",
+      "start": 56.34,
+      "end": 56.59
+    },
+    {
+      "word": "to",
+      "start": 56.59,
+      "end": 56.87
+    },
+    {
+      "word": "change",
+      "start": 56.87,
+      "end": 57.1
+    },
+    {
+      "word": "at",
+      "start": 57.1,
+      "end": 57.24
+    },
+    {
+      "word": "the",
+      "start": 57.24,
+      "end": 57.45
+    },
+    {
+      "word": "end,",
+      "start": 57.45,
+      "end": 57.92
+    },
+    {
+      "word": "and",
+      "start": 58.12,
+      "end": 58.56
+    },
+    {
+      "word": "sees",
+      "start": 58.56,
+      "end": 58.76
+    },
+    {
+      "word": "a",
+      "start": 58.76,
+      "end": 58.92
+    },
+    {
+      "word": "few",
+      "start": 58.92,
+      "end": 59.11
+    },
+    {
+      "word": "more",
+      "start": 59.11,
+      "end": 59.41
+    },
+    {
+      "word": "patients",
+      "start": 59.41,
+      "end": 59.68
+    },
+    {
+      "word": "a",
+      "start": 59.68,
+      "end": 59.89
+    },
+    {
+      "word": "shift.",
+      "start": 59.89,
+      "end": 60.34
+    },
+    {
+      "word": "The",
+      "start": 61.64,
+      "end": 62.1
+    },
+    {
+      "word": "doctor",
+      "start": 62.1,
+      "end": 62.37
+    },
+    {
+      "word": "is",
+      "start": 62.37,
+      "end": 62.64
+    },
+    {
+      "word": "often",
+      "start": 62.64,
+      "end": 62.91
+    },
+    {
+      "word": "not",
+      "start": 62.91,
+      "end": 63.12
+    },
+    {
+      "word": "the",
+      "start": 63.12,
+      "end": 63.42
+    },
+    {
+      "word": "bottleneck.",
+      "start": 63.42,
+      "end": 63.96
+    },
+    {
+      "word": "Admitted",
+      "start": 64.84,
+      "end": 65.36
+    },
+    {
+      "word": "patients",
+      "start": 65.36,
+      "end": 65.72
+    },
+    {
+      "word": "holding",
+      "start": 65.72,
+      "end": 65.99
+    },
+    {
+      "word": "in",
+      "start": 65.99,
+      "end": 66.14
+    },
+    {
+      "word": "the",
+      "start": 66.14,
+      "end": 66.35
+    },
+    {
+      "word": "department",
+      "start": 66.35,
+      "end": 66.7
+    },
+    {
+      "word": "are.",
+      "start": 66.7,
+      "end": 67.2
+    },
+    {
+      "word": "The",
+      "start": 68.38,
+      "end": 68.87
+    },
+    {
+      "word": "doctor",
+      "start": 68.87,
+      "end": 69.16
+    },
+    {
+      "word": "looked",
+      "start": 69.16,
+      "end": 69.41
+    },
+    {
+      "word": "up.",
+      "start": 69.41,
+      "end": 69.86
+    },
+    {
+      "word": "The",
+      "start": 70.5,
+      "end": 70.96
+    },
+    {
+      "word": "hallway",
+      "start": 70.96,
+      "end": 71.25
+    },
+    {
+      "word": "is",
+      "start": 71.25,
+      "end": 71.49
+    },
+    {
+      "word": "still",
+      "start": 71.49,
+      "end": 71.73
+    },
+    {
+      "word": "waiting.",
+      "start": 71.73,
+      "end": 72.1
+    }
+  ],
+  "beats": [],
+  "timed_at": "2026-12-08T20:43:14+00:00"
+}

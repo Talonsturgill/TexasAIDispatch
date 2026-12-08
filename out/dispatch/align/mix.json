@@ -1,0 +1,76 @@
+{
+  "duration_s": 73.28,
+  "cut_s": 73.28,
+  "peak_dbfs_premaster": -2.72,
+  "lufs_premaster": -22.01,
+  "lufs_target": -16.0,
+  "lufs_achieved": -16.11,
+  "lufs_shortfall_db": 0.10999999999999943,
+  "crest_factor_db": 19.29,
+  "limiter": true,
+  "mix_notes": [
+    "Explicit dynamic mastering applied after the unclipped mix. Sample count unchanged."
+  ],
+  "master_gain_db": 2.72,
+  "time_stretch": 1.0,
+  "tracks": [
+    {
+      "id": "vo",
+      "time_stretch": 1.0
+    },
+    {
+      "id": "sfx",
+      "time_stretch": 1.0,
+      "events": 0
+    }
+  ],
+  "bed": false,
+  "bed_track_id": null,
+  "bed_gap_below_voice_db": null,
+  "bed_source_lufs": null,
+  "bed_gain_db": null,
+  "sfx_events": 0,
+  "mastering": {
+    "method": "FFmpeg loudnorm dynamic gain control",
+    "before": {
+      "integrated_lufs": -19.4,
+      "true_peak_dbtp": 0.02
+    },
+    "after": {
+      "integrated_lufs": -16.11,
+      "true_peak_dbtp": -2.0
+    },
+    "filter": "acompressor=threshold=0.1259:ratio=3:attack=10:release=160:knee=2.828:makeup=1,loudnorm=I=-16.0:TP=-2.0:LRA=11:linear=false:print_format=json:measured_I=-24.22:measured_TP=-6.18:measured_LRA=5.00:measured_thresh=-34.74:offset=0.74",
+    "measurement": {
+      "input_i": "-24.22",
+      "input_tp": "-6.18",
+      "input_lra": "5.00",
+      "input_thresh": "-34.74",
+      "output_i": "-16.08",
+      "output_tp": "-2.00",
+      "output_lra": "4.00",
+      "output_thresh": "-26.73",
+      "normalization_type": "dynamic",
+      "target_offset": "0.08"
+    },
+    "attempts": [
+      {
+        "requested_lufs": -16.0,
+        "measured": {
+          "integrated_lufs": -16.11,
+          "true_peak_dbtp": -2.0
+        },
+        "filter": "acompressor=threshold=0.1259:ratio=3:attack=10:release=160:knee=2.828:makeup=1,loudnorm=I=-16.0:TP=-2.0:LRA=11:linear=false:print_format=json:measured_I=-24.22:measured_TP=-6.18:measured_LRA=5.00:measured_thresh=-34.74:offset=0.74"
+      }
+    ],
+    "correction": null,
+    "samples": 3517440,
+    "sample_rate": 48000,
+    "time_stretch": 1.0,
+    "limiter": true
+  },
+  "master_file": "/home/runner/work/TexasAIDispatch/TexasAIDispatch/out/dispatch/align/mix.wav",
+  "master_sha256": "66071fb65245dd0f85065956082cad77026b22a3d0601d6827629b1473acf991",
+  "voice_stem": "/home/runner/work/TexasAIDispatch/TexasAIDispatch/out/dispatch/align/mix_vo.wav",
+  "voice_stem_samples": 3517440
+}
