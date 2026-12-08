@@ -1,0 +1,56 @@
+name: library-build
+
+# The Texas library (scripts/library.py, config/library.json), painted on demand.
+#
+# The owner, December 8th, 2026: "I wanted you to create the library and then use code to make
+# videos from the library." The daily routine builds anything missing at wake, but it only runs at
+# 11:04 PM. This job paints the library now, with the GEMINI_API_KEY repository secret, so the key is
+# never printed, never handled by an agent and never leaves GitHub. It paints only what is missing,
+# pushes to the `library-texas` branch every few pieces and at the end, and stops at the budget in
+# config/library.json or the first out-of-credit refusal. No video model is ever called.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: library-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install media tooling
+        run: |
+          bash scripts/run_with_env.sh python3 scripts/ci_ffmpeg.py --ensure --conda-lock config/ci_ffmpeg_linux64.explicit.txt
+      - name: Restore what is already painted
+        run: |
+          git config --global user.name "Talon Sturgill"
+          git config --global user.email "Talon.sturgill@gmail.com"
+          bash scripts/run_with_env.sh python3 scripts/library.py --fetch
+          bash scripts/run_with_env.sh python3 scripts/library.py --plan || true
+      - name: Paint what is missing
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          test -n "$GEMINI_API_KEY" || { echo "::error::The GEMINI_API_KEY repository secret is not set"; exit 1; }
+          set +e
+          bash scripts/run_with_env.sh python3 scripts/library.py --build | tee build.txt
+          code=${PIPESTATUS[0]}
+          if [ "$code" = "2" ]; then
+            echo "Some pieces were refused; one more pass for those only."
+            bash scripts/run_with_env.sh python3 scripts/library.py --build | tee build.txt
+            code=${PIPESTATUS[0]}
+          fi
+          { echo '## Texas library'; echo '```'; cat build.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $code
