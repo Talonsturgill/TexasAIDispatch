@@ -1,0 +1,85 @@
+name: film-voice
+
+# Records a Texas film's Gemini narration with the GEMINI_API_KEY repository secret, so a film built
+# in a session that has no key can still ship with the real voice. The caller pushes a branch whose
+# out/dispatch/ holds an armed run (lean marker, board.json, claims.json, optional vo_direction.json);
+# this job runs `lean.py voice` on it (Gemini take, verbatim soundcheck, forced alignment, timing) and
+# uploads out/dispatch/ as the `film-voice` artifact. Voice only: no image or video model is reachable
+# (scripts/paint.py refuses them without TEXAS_LIBRARY_PAINT, which this job never sets).
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch holding the armed out/dispatch/ run
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: film-voice-${{ inputs.ref }}
+  cancel-in-progress: false
+
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          sudo apt-get -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg cmake build-essential pkg-config
+          pip install --quiet -r requirements.txt
+      - name: Build the pinned aligner and fetch its model
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib, subprocess, hashlib, urllib.request, shutil, os
+          cfg = json.load(open("config/cloud_bootstrap.json"))
+          al = json.load(open("config/alignment.json"))
+          home = pathlib.Path.home() / "aligner"; home.mkdir(exist_ok=True)
+          src = home / "whisper"
+          subprocess.run(["git", "clone", "--depth", "1", "--branch", cfg["whisper_tag"], cfg["whisper_repository"], str(src)], check=True)
+          head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=src, text=True).strip()
+          assert head == cfg["whisper_commit"], "whisper tag moved"
+          subprocess.run(["cmake", "-S", str(src), "-B", str(src / "build"), "-DGGML_CUDA=OFF", "-DBUILD_SHARED_LIBS=OFF", "-DWHISPER_BUILD_TESTS=OFF"], check=True)
+          subprocess.run(["cmake", "--build", str(src / "build"), "--target", "whisper-cli", "-j", "4"], check=True)
+          bindir = home / "bin"; bindir.mkdir(exist_ok=True)
+          shutil.copy2(src / "build/bin/whisper-cli", bindir / "whisper-cli")
+          model = home / al["filename"]
+          urllib.request.urlretrieve(al["url"], model)
+          assert hashlib.sha256(model.read_bytes()).hexdigest() == al["sha256"], "model hash"
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"DISPATCH_WHISPER_MODEL={model}\n")
+          with open(os.environ["GITHUB_PATH"], "a") as f:
+              f.write(f"{bindir}\n")
+          EOF
+      - name: Record the voice
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          test -n "$GEMINI_API_KEY" || { echo "::error::The GEMINI_API_KEY repository secret is not set"; exit 1; }
+          git config --global user.name "Talon Sturgill"
+          git config --global user.email "Talon.sturgill@gmail.com"
+          set +e
+          python3 scripts/lean.py voice 2>&1 | tee voice.txt
+          code=${PIPESTATUS[0]}
+          { echo '## Film voice'; echo '```'; tail -40 voice.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cp voice.txt out/dispatch/voice_log.txt
+          test -f out/dispatch/vo.wav || exit 1
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: film-voice
+          path: |
+            out/dispatch/
+            !out/dispatch/takes/**/*.raw
+          retention-days: 14
