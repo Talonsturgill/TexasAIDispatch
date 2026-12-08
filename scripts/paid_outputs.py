@@ -47,6 +47,9 @@ IDENTITY = {
     "GIT_COMMITTER_NAME": "Talon Sturgill", "GIT_COMMITTER_EMAIL": "Talon.sturgill@gmail.com",
 }
 
+# One video model name other files' self-tests use, so no other file has to name one.
+VIDEO_PROBE = "veo-3.1-generate-preview"
+
 # Video models and endpoints. Matched case-insensitively against a model name or a URL.
 VIDEO = re.compile(r"(veo|omni|predictlongrunning|generatevideos|video-generation|text_to_video|image_to_video)", re.I)
 
