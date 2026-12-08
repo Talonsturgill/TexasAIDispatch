@@ -1271,7 +1271,7 @@ def cmd_paint(a) -> int:
 def paint_run(paint, board: dict, date: str, a) -> int:
     if a.plan:
         p = paint.plan(board)
-        print(f"lean: {p['images']} pictures and {len(p['clips'])} clips planned.")
+        print(f"lean: {p['images']} pictures planned.")
         for n in p["notes"]:
             print(f"  note  {n}")
         return 0
