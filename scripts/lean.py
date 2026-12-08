@@ -215,6 +215,15 @@ def look_v3(board: dict) -> bool:
     return look_name(board) == "v3"
 
 
+def painted_today(date: str) -> bool:
+    """The painted look (scripts/paint.py, config/paint.json): on from its date once the owner says yes."""
+    try:
+        import paint
+        return paint.active(date)
+    except (ImportError, OSError, ValueError):
+        return False
+
+
 def recent_tones(date: str, days: int = 7) -> list[tuple[str, str]]:
     """(date, tone) for the shipped editions in the `days` before `date`, newest first."""
     out = []
@@ -583,6 +592,12 @@ def board_problems(board: dict, date: str) -> tuple[list[str], list[str]]:
     hard += tone_problems(board, date)
     if look_v3(board):
         hard += art_problems(board) + variety_problems(board, date)
+    if look_v3(board) and painted_today(date):
+        import paint
+        try:
+            hard += paint.board_problems(board)
+        except paint.Problem as exc:
+            hard.append(str(exc))
     if not str(board.get("credits") or "").strip():
         soft.append("board.credits is empty. Sources and illustration credit belong on the end card.")
     try:
@@ -644,15 +659,23 @@ def plan_problems(board: dict, limits: dict, words: int) -> list[str]:
             if len(source.strip()) > 24:
                 out.append(f"label {label!r}: the source after the dot is over 24 characters")
             out += copy_problems("a label", label)
-    if events and labels < len(events) / 2:
+    painted = painted_today(str(board.get("date") or ""))
+    # A painted film tells its story in faces, not words on screen (knowledge/craft/PAINTED.md): the
+    # study's one flop printed its moral on the picture. It keeps its two sourced labels (art_problems).
+    if events and labels < len(events) / 2 and not painted:
         out.append(f"{labels} of {len(events)} beats carry a label. At least half do: the number, name or date "
                    "the narration just said, so a muted viewer can follow")
     for s in board.get("scenes") or []:
         if not s.get("visual_events"):
             out.append(f"{s.get('id')}: a scene with no beat is a held slide")
     shots = board.get("shots") or []
-    if len(shots) < limits["shots_min"]:
-        out.append(f"{len(shots)} shots; this film needs at least {limits['shots_min']}")
+    shots_min = limits["shots_min"]
+    if painted:
+        import paint
+        shots_min = max(shots_min, int(paint.cfg().get("shots_min", shots_min)))
+    if len(shots) < shots_min:
+        out.append(f"{len(shots)} shots; this film needs at least {shots_min}"
+                   + (", a new picture every two to three seconds" if painted else ""))
     views = {x.get("view") for x in shots}
     if len(views) < limits["views_min"]:
         out.append(f"{len(views)} distinct views; this film needs at least {limits['views_min']}")
@@ -973,6 +996,8 @@ def timed_board(board: dict, words: list[dict], cues: list[dict]) -> tuple[dict,
     out["credits_s"] = float(board.get("credits_s") or film["credits_s"])
     # the renderer turns look v2 on only from this stamp, so a storyboard timed before it stays v1
     out["look"] = look_name(board)
+    # the painted look (look3/Painted.tsx) draws a shot's `plate` in place of the code drawing
+    out["paint"] = any(str(x.get("plate") or "") for x in flat_shots)
     # look v2 lights each word as it is said (src/look/Captions.tsx), from the forced alignment's own times
     out["words"] = [{"word": str(w.get("word", "")), "start": round(float(w["start"]), 3), "end": round(float(w["end"]), 3)}
                     for w in words if float(w["start"]) < story_end]
@@ -1228,6 +1253,54 @@ def cmd_cut(a) -> int:
                                   "rendered_at": now()})
     else:
         print("lean: THE ROUGH CUT EXISTS. From here the only question is how good the film gets.")
+    return 0
+
+
+def cmd_paint(a) -> int:
+    """Paint the board's people and shots (scripts/paint.py). Off until config/paint.json says on;
+    `--proof` paints anyway for a proof render. Writes `plate` onto board.json's shots."""
+    import paint
+    board = load_board()
+    date = marker()["date"]
+    try:
+        return paint_run(paint, board, date, a)
+    except paint.Problem as exc:
+        raise Problem(str(exc)) from exc
+
+
+def paint_run(paint, board: dict, date: str, a) -> int:
+    if a.plan:
+        p = paint.plan(board)
+        print(f"lean: {p['images']} pictures planned, at most ${p['usd_max']:.2f}.")
+        for n in p["notes"]:
+            print(f"  note  {n}")
+        return 0
+    if not paint.active(date) and not a.proof:
+        print("lean: the painted look is off for this date (config/paint.json). The film is drawn in code. Nothing spent.")
+        return 0
+    key = os.environ.get("GEMINI_API_KEY", "")
+    if not key:
+        raise Problem("GEMINI_API_KEY is not set. Run lean.py through scripts/run_with_env.sh.")
+    painted, ledger = paint.run(board, key)
+    # painting takes minutes and the run may edit the board meanwhile (`lean.py paint` runs in the
+    # background), so the plates go onto the board as it is NOW, by shot id
+    fresh = load_board()
+    by_id = {str(x.get("id")): x for x in painted.get("shots") or []}
+    for shot in fresh.get("shots") or []:
+        got = by_id.get(str(shot.get("id"))) or {}
+        for k in ("plate", "clip", "clip_s"):
+            if k in got:
+                shot[k] = got[k]
+            else:
+                shot.pop(k, None)
+    fresh["paint"] = True
+    write(board_path(), fresh)
+    write(OUT / "paint.json", ledger)
+    new = sum(1 for x in ledger["pictures"] if not x["reused"])
+    print(f"lean: painted {len(ledger['pictures'])} pictures, {new} new, ${ledger['usd_spent']:.2f} spent. "
+          "Run `lean.py time` so the storyboard carries the plates.")
+    for n in ledger["notes"]:
+        print(f"  note  {n}")
     return 0
 
 
@@ -2030,6 +2103,8 @@ def main() -> int:
     sub.add_parser("script").set_defaults(fn=cmd_script)
     p = sub.add_parser("voice"); p.add_argument("--takes", type=int, default=1); p.set_defaults(fn=cmd_voice)
     sub.add_parser("time").set_defaults(fn=cmd_time)
+    p = sub.add_parser("paint"); p.add_argument("--plan", action="store_true"); p.add_argument("--proof", action="store_true")
+    p.set_defaults(fn=cmd_paint)
     p = sub.add_parser("still"); p.add_argument("--at", required=True); p.add_argument("--scale", default="0.5"); p.set_defaults(fn=cmd_still)
     p = sub.add_parser("cut"); p.add_argument("--draft", action="store_true"); p.set_defaults(fn=cmd_cut)
     sub.add_parser("frames").set_defaults(fn=cmd_frames)

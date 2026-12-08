@@ -20,6 +20,11 @@ stop for it, feel something, and remember one image.
 - THE ENTHUSIAST. Honest wonder: the thing working, drawn without hype, and the fair upside a
   sceptical film would skip.
 
+When the film is painted (`knowledge/craft/PAINTED.md`), every lens pitches a small human story
+first: a person we care about in the first second, something they want, something in the way, a turn,
+and a last image that is warm and human. The facts ride on that story; a face reacting is how a fact
+lands. Nothing on screen spells out the moral.
+
 ## Your pitch, in under 400 words
 
 - LOGLINE: one sentence.
