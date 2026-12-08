@@ -480,7 +480,10 @@ because a thin film is free to fix here and costs an hour to fix after it is dra
 
 ### 3.6 The paintings (painted day only)
 
-Start `L paint` in the background now and carry on with the voice and the episode while it works.
+The paintings wait for the voice. Right after `L voice` passes in Phase 4, start `L paint` in the
+background and carry on with the episode while it works. They spend on the same Gemini key as the
+voice, and on December 8th, 2026 they ran first, used up the key's prepaid credit and left no voice,
+so no film shipped. `L paint` refuses to start before `out/dispatch/vo.wav` exists.
 It paints the cast sheets, then every `paint` shot, then animates every painted shot, reuses
 anything already painted for the same request, and writes `plate` (and `clip`) onto the board's
 shots as the board stands when it finishes. A refused picture is a note and that shot keeps its code
@@ -494,7 +497,8 @@ shot's `paint` after it ran, run `L paint` again: only the changed shots are pai
    this when the run is behind. The voice works without it.
 2. `L voice`. It makes the Gemini take, soundchecks it word for word, force-aligns the captions and
    times the board. It retries by itself. If it says a take stumbles on a line, rewrite that line in
-   the board and run it again.
+   the board and run it again. On a painted day, start `L paint` in the background as soon as it
+   passes (3.6).
 
 From here the film's clock is real. `out/dispatch/storyboard.json` is the timed board, with
 `start_s` and `duration_s` on every scene and shot and `at_s` on every beat. **Never time-stretch
