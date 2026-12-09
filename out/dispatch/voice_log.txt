@@ -1,0 +1,15 @@
+lean: wrote out/dispatch/vo_script.txt, 155 words, 10 scenes
+lean: BACKUP voice attempt 1 (Gemini refused the whole day)
+  take1  66.5s  -19.7 LUFS  spread 3.89 st  (backup en-US-ChristopherNeural)
+  take1 heard: In a Houston ER, the doctor turns from the screen to face her. An AI scribe from Ambience writes the chart in every Memorial Hermann ER. The doctor running Memorial Hermann's physician group still works shifts. One weekend, that doctor used it on every patient. Not everyone uses it. Doctors here pay for it themselves, and some still dictate. The scribe hears the whole room, sorts who is speaking and drops the noise. It knows when the medic gives the report. She answers in her own language. It writes her words in English. The doctor still calls an official translator. When a patient is pretty sick, it asks the doctor. "Did you perform critical care?" That doctor has little to change at the end, and sees a few more patients a shift. The doctor is often not the bottleneck. Admitted patients holding in the department are. The doctor looked up. The hallway is still waiting.
+vo_backup: 1 take(s) -> /home/runner/work/TexasAIDispatch/TexasAIDispatch/out/dispatch/takes/backup1/takes.json. Grade with vo_soundcheck.
+    [CHOSEN] take1  acc 1.000  var 3.89  66.5s  -19.7 LUFS
+    
+    vo_soundcheck: chose take1
+    mix: 67.86s at -16.08 LUFS (gain +1.80 dB), 0 sound events, time_stretch 1.0
+lean: forced alignment (about half a minute)
+    vo_align: ambiguous/outlying acoustic position for 'her.' at 4.620s
+lean: the strict aligner disagreed with the recognizer's spelling, so the captions are
+      timed from the recognizer's measured word times instead. vo_align: ambiguous/outlying acoustic position for 'her.' at 4.620s
+lean: 27 cues from 155 recognized words
+lean: THE VOICE IS LOCKED. Now the picture, line by line: run `lean.py plan`, fill out/dispatch/shot_plan.json, then `lean.py check --plan` and `lean.py time`.
