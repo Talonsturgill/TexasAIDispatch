@@ -21,7 +21,8 @@ Run it through the environment wrapper, from the repository root:
     cut [--draft]              time, mix, render and mux. --draft is the fast rough cut
     frames                     contact sheets and stills from the finished film, for the panel
     check                      the film's mechanical faults. Exit 1 is a work order, never a stop
-    panel --scores a,b,c       record one panel round. Says REVISE or SHIP
+    panel --scores a,b,c --defect "..."   record one panel round. SHIP only at the bar, else work orders
+    fixed --order ID --how "..."          close a work order, saying what was done about it
     deliver                    copy the edition into runs/<date>/ and add it to the ledger
     feed --docket PATH --county C [--date YYYY-MM-DD]   add a released film to the feed
     feed-pending --docket PATH  compare released Daily films with Docket main, read-only
@@ -1544,6 +1545,10 @@ def cmd_check(a) -> int:
         print(f"  note  {p}")
     if facts:
         print(f"  facts {facts}")
+    if not a.board:
+        made = sync_check_orders(hard)
+        for o in made:
+            print(f"  work order {o['id']} opened")
     if hard:
         print(f"\nlean check: {len(hard)} thing(s) to fix. This is a work order. Fix them and run it again.")
         return 1
@@ -1559,6 +1564,83 @@ def bar() -> float:
                  ["rubric"]["ship_threshold"])
 
 
+# THE EDITING LOOP (owner, December 9th, 2026, voice): "that does not explain why a failing video
+# wouldn't get kicked back and reworked until it's a non-failing video. Right. So you need to create
+# editing loops. If something fails, it just needs to get improved until it passes." The round cap
+# and the bounded creative release that let the December 8th film ship at a median of 6.0 are gone.
+# A film under the bar never publishes. Every defect a judge names, every hard fail and every
+# blocker `lean.py check` finds becomes a work order in out/dispatch/work_orders.json. The next
+# round grades only a new cut, and only once every open work order says what was done about it
+# (`lean.py fixed`). The loop repeats until the panel clears the bar; there is no other way to SHIP.
+
+def load_orders() -> dict:
+    path = OUT / "work_orders.json"
+    return read(path) if path.is_file() else {"orders": []}
+
+
+def open_orders(book: dict, kinds: tuple[str, ...] = ("defect", "hard_fail", "check")) -> list[dict]:
+    return [o for o in book["orders"] if o["status"] == "open" and o["kind"] in kinds]
+
+
+def _overlap(a: str, b: str) -> float:
+    wa, wb = _words(a) - STOP_WORDS, _words(b) - STOP_WORDS
+    return len(wa & wb) / max(1, min(len(wa), len(wb)))
+
+
+STOP_WORDS = {"the", "a", "an", "and", "of", "to", "in", "on", "at", "is", "it", "its", "with", "for", "this",
+              "that", "shot", "scene", "film", "s", "fix", "make", "more", "be", "are", "from", "as", "by"}
+
+
+def add_orders(book: dict, round_no: int, kind: str, items: list[str]) -> list[dict]:
+    """Each item becomes a work order. A defect that repeats an earlier round's names the earlier fix
+    as one that did not work, so the next fix changes the approach instead of adjusting the same shot."""
+    made = []
+    for text in items:
+        text = " ".join(str(text).split())
+        if not text:
+            continue
+        before = [o for o in book["orders"] if o["kind"] in ("defect", "hard_fail") and o["round"] < round_no
+                  and _overlap(o["what"], text) >= 0.6]
+        order = {"id": f"r{round_no}-{kind[0]}{sum(1 for o in book['orders'] if o['round'] == round_no) + 1}",
+                 "round": round_no, "kind": kind, "what": text, "status": "open", "opened_at": now(),
+                 "repeat_of": [o["id"] for o in before]}
+        if before:
+            order["instruction"] = (f"named before ({', '.join(o['id'] for o in before)}) and the fix "
+                                    f"({before[-1].get('fix') or 'none recorded'}) did not work. Change the approach: "
+                                    "rebuild or redraw the shot, do not adjust it again.")
+        book["orders"].append(order)
+        made.append(order)
+    return made
+
+
+def grade_round(card: dict, book: dict, scores: list[float], film_hash: str, defects: list[str],
+                hard_fails: list[str], need: float) -> dict:
+    """One panel round. Pure: updates the report card and the work orders and returns the round."""
+    if card["rounds"] and card["rounds"][-1]["film_sha256"] == film_hash:
+        raise Problem("this exact film was already graded. A new round grades a new cut.")
+    still_open = open_orders(book, ("defect", "hard_fail"))
+    if still_open:
+        raise Problem("these work orders from the last round are still open. Fix each, then record what you "
+                      "did with `lean.py fixed --order ID --how \"...\"`, cut again and grade the new cut:\n  "
+                      + "\n  ".join(f"{o['id']}: {o['what']}" for o in still_open))
+    median = sorted(scores)[len(scores) // 2]
+    passed = median >= need and not hard_fails
+    if not passed and not defects and not hard_fails:
+        raise Problem("a round under the bar names its defects. Pass each judge's ranked defects with "
+                      "--defect \"<what is wrong, where, and the fix>\"; every one becomes a work order.")
+    number = len(card["rounds"]) + 1
+    entry = {"round": number, "scores": sorted(scores), "median": median, "film_sha256": film_hash,
+             "hard_fails": hard_fails, "defects": defects, "graded_at": now()}
+    card["rounds"].append(entry)
+    entry["work_orders"] = [o["id"] for o in add_orders(book, number, "hard_fail", hard_fails)
+                            + ([] if passed else add_orders(book, number, "defect", defects))]
+    card.update(bar_source="config/dispatch_rubric.yaml", median=median, passed=passed,
+                shortfall=round(max(0.0, need - median), 2),
+                verdict="ship" if passed else "revise", release="panel_pass" if passed else None)
+    card.pop("round_cap", None)
+    return entry
+
+
 def cmd_panel(a) -> int:
     date = marker()["date"]
     if not (OUT / "film.mp4").is_file():
@@ -1567,46 +1649,68 @@ def cmd_panel(a) -> int:
     judges = int(cfg()["panel"]["judges"])
     if len(scores) != judges:
         raise Problem(f"a round is {judges} independent scores, got {len(scores)}")
-    median = scores[len(scores) // 2]
     path = OUT / "report_card.json"
     card = read(path) if path.is_file() else {"date": date, "rounds": []}
-    film_hash = sha(OUT / "film.mp4")
-    if card["rounds"] and card["rounds"][-1]["film_sha256"] == film_hash:
-        raise Problem("this exact film was already graded. A new round grades a new cut.")
-    card["rounds"].append({"round": len(card["rounds"]) + 1, "scores": scores, "median": median,
-                           "film_sha256": film_hash, "hard_fails": [x for x in (a.hard_fail or []) if x],
-                           "defects": a.defects or "", "graded_at": now()})
-    cap, need = int(cfg()["panel"]["round_cap"]), bar()
-    last = card["rounds"][-1]
-    passed = median >= need and not last["hard_fails"]
-    counted = sum(1 for r in card["rounds"] if not r["hard_fails"])
-    at_cap = counted >= cap
-    card.update(bar_source="config/dispatch_rubric.yaml", median=median, passed=passed,
-                shortfall=round(max(0.0, need - median), 2))
-    if passed:
-        card.update(verdict="ship", release="panel_pass")
-    elif last["hard_fails"]:
-        card.update(verdict="revise", release=None)
-    elif at_cap:
-        # The owner's standing rule: the film ships at the creative boundary with the honest score and
-        # the shortfall named. The bar is never moved and the round is never rewritten as a pass.
-        card.update(verdict="ship", release="bounded_creative_release")
-    else:
-        card.update(verdict="revise", release=None)
+    book = load_orders()
+    defects = [d for d in (a.defect or []) if d and d.strip()]
+    if a.defects:
+        defects += [d.strip() for d in re.split(r"\s*\|\s*|\n+", a.defects) if d.strip()]
+    entry = grade_round(card, book, scores, sha(OUT / "film.mp4"), defects,
+                        [x for x in (a.hard_fail or []) if x], bar())
     write(path, card)
-    r = len(card["rounds"])
-    if card["verdict"] == "ship" and passed:
+    write(OUT / "work_orders.json", book)
+    r, median = entry["round"], entry["median"]
+    if card["verdict"] == "ship":
         print(f"lean panel: round {r}, median {median}. SHIP. Stop editing. Run `lean.py check`, then deliver.")
-    elif card["verdict"] == "ship":
-        print(f"lean panel: graded round {counted} of {cap}, median {median}, short of the bar by {card['shortfall']}. "
-              "This is the last round. SHIP THIS CUT and name the score and the shortfall in the email.")
-    elif last["hard_fails"]:
-        print(f"lean panel: round {r}. HARD FAIL: {'; '.join(last['hard_fails'])}. Fix exactly that, cut, "
-              "and grade again. A hard fail is repaired, never shipped, and it does not use up a round.")
-    else:
-        print(f"lean panel: graded round {counted} of {cap}, median {median}, short by {card['shortfall']}. REVISE: fix the "
-              "two defects the judges ranked highest, cut again, grade again.")
+        return 0
+    medians = [x["median"] for x in card["rounds"]]
+    stalled = len(medians) >= 3 and max(medians[-3:]) <= max(medians[:-3] or [0.0])
+    print(f"lean panel: round {r}, median {median}, {card['shortfall']} under the bar. REVISE. This film does not "
+          "publish until it clears the bar. Work orders:")
+    for oid in entry["work_orders"]:
+        order = next(o for o in book["orders"] if o["id"] == oid)
+        print(f"  {oid} [{order['kind']}] {order['what']}" + (f"\n      {order['instruction']}" if order.get("instruction") else ""))
+    if stalled:
+        print("  The median has not risen in three rounds. Stop polishing: rebuild the weakest scenes from the "
+              "board (new staging, new acting, new camera), then grade the rebuilt cut.")
+    print("Fix each, record it with `lean.py fixed --order ID --how \"...\"`, then `lean.py cut`, `lean.py check`, "
+          "`lean.py frames` and grade again.")
     return 0
+
+
+def cmd_fixed(a) -> int:
+    marker()
+    book = load_orders()
+    order = next((o for o in book["orders"] if o["id"] == a.order), None)
+    if order is None:
+        raise Problem(f"there is no work order {a.order!r}. `lean.py status` lists the open ones.")
+    how = " ".join((a.how or "").split())
+    if len(how) < 12:
+        raise Problem("say what was done about it, in a sentence: the shot, what changed, and how")
+    order.update(status="fixed", fix=how, fixed_at=now(),
+                 film_sha256_before=sha(OUT / "film.mp4") if (OUT / "film.mp4").is_file() else None)
+    write(OUT / "work_orders.json", book)
+    left = open_orders(book)
+    print(f"lean fixed: {order['id']} closed. {len(left)} work order(s) still open"
+          + (": " + ", ".join(o["id"] for o in left) if left else ". Cut again and grade the new cut."))
+    return 0
+
+
+def sync_check_orders(hard: list[str]) -> list[dict]:
+    """`lean.py check` blockers are work orders too: new ones open, ones the latest check no longer
+    finds close themselves, because the check itself is the proof that they were fixed."""
+    book = load_orders()
+    current = {" ".join(h.split())[:600] for h in hard}
+    for o in book["orders"]:
+        if o["kind"] == "check" and o["status"] == "open" and o["what"] not in current:
+            o.update(status="fixed", fix="lean.py check no longer finds it", fixed_at=now())
+    known = {o["what"] for o in book["orders"] if o["kind"] == "check" and o["status"] == "open"}
+    number = len(read(OUT / "report_card.json")["rounds"]) + 1 if (OUT / "report_card.json").is_file() else 1
+    made = []
+    for text in sorted(current - known):
+        made += add_orders(book, number, "check", [text])
+    write(OUT / "work_orders.json", book)
+    return made
 
 
 # ------------------------------------------------------------------ deliver
@@ -1622,6 +1726,13 @@ def cmd_deliver(a) -> int:
     if not card or card.get("verdict") != "ship" or card["rounds"][-1]["film_sha256"] != sha(film):
         raise Problem("the panel has not said SHIP for this exact cut. Grade it: lean.py frames, three "
                       "scorers, then lean.py panel --scores a,b,c")
+    if not card.get("passed") or card.get("release") != "panel_pass" or card["rounds"][-1]["median"] < bar() \
+            or card["rounds"][-1]["hard_fails"]:
+        raise Problem("this cut has not cleared the bar. A film under the bar never publishes: fix its work "
+                      "orders, cut again and grade again until it passes.")
+    left = open_orders(load_orders())
+    if left:
+        raise Problem("work orders are still open:\n  " + "\n  ".join(f"{o['id']}: {o['what']}" for o in left))
     post = OUT / "post.txt"
     if not post.is_file() or len(post.read_text(encoding="utf-8").strip()) < 80:
         raise Problem("out/dispatch/post.txt, the social caption, is missing or under 80 characters")
@@ -1648,7 +1759,7 @@ def cmd_deliver(a) -> int:
     shutil.copyfile(film, dest / "dispatch.mp4")
     shutil.copyfile(OUT / "poster.png", dest / "poster.png")
     for name in ("claims.json", "captions.json", "words.json", "mix.json", "sfx_events.json", "vo_script.txt",
-                 "credits.txt", "report_card.json", "post.txt", "vo_direction.json", "check.json"):
+                 "credits.txt", "report_card.json", "post.txt", "vo_direction.json", "check.json", "work_orders.json"):
         if (OUT / name).is_file():
             shutil.copyfile(OUT / name, dest / name)
     for stale in ("dispatch-720.mp4", "poster-540.jpg", "dispatch-pinterest.mp4", "dispatch-pinterest.mp4.music.json",
@@ -1665,7 +1776,7 @@ def cmd_deliver(a) -> int:
         "film_sha256": sha(dest / "dispatch.mp4"), "duration_s": facts.get("duration_s"),
         "lufs": facts.get("lufs"), "peak_dbfs": facts.get("peak_dbfs"),
         "panel": {"median": card["median"], "rounds": len(card["rounds"]), "release": card["release"],
-                  "shortfall": card["shortfall"]},
+                  "shortfall": card["shortfall"], "work_orders": len(load_orders()["orders"])},
         "pinterest_sha256": pinterest, "facebook": facebook,
         "music": ({"source": "lyria", "lane": lyria.get("lane"), "model": lyria.get("model"),
                    "beat_sha256": lyria.get("beat_sha256"), "credit": ""} if lyria else
@@ -1893,8 +2004,7 @@ def cmd_email(a) -> int:
     base = f"{RAW}/runs/{date}"
     panel = info["panel"]
     score = (f"Panel median {panel['median']} after {panel['rounds']} round(s)."
-             + ("" if panel["release"] == "panel_pass" else
-                f" Shipped at the round cap, {panel['shortfall']} short of the bar. The judges' top defects are in report_card.json."))
+             + (f" {panel['work_orders']} work order(s) fixed on the way." if panel.get("work_orders") else ""))
     claims = read(dest / "claims.json") if (dest / "claims.json").is_file() else {"claims": []}
     rows = claims.get("claims", claims) if isinstance(claims, dict) else claims
     urls = list(dict.fromkeys(str(c.get("url")) for c in rows if isinstance(c, dict) and c.get("url")))
@@ -1981,7 +2091,18 @@ def cmd_status(a) -> int:
     print(f"lean: {date}")
     for label, done in state(date):
         print(f"    {'done' if done else '....'}  {label}")
+    left = open_orders(load_orders())
+    for o in left:
+        print(f"    open  {o['id']} [{o['kind']}] {o['what'][:160]}")
+    print(f"    {hours_left(date):.1f} hours left in the edition's day")
     return 0
+
+
+def hours_left(date: str) -> float:
+    """Hours until the edition's day ends (UTC, the day the scheduler fired). The editing loop runs
+    inside it: the routine fires at 05:00 UTC, so a film has about 19 hours to clear the bar."""
+    end = datetime.fromisoformat(date).replace(tzinfo=timezone.utc).timestamp() + 86400
+    return max(0.0, (end - datetime.now(timezone.utc).timestamp()) / 3600)
 
 
 def cmd_no_exit(a) -> int:
@@ -1992,8 +2113,12 @@ def cmd_no_exit(a) -> int:
         return 0
     todo = next(label for label, done in rows if not done)
     paid_outputs.verify(0)   # loud when this run paid for outputs and has shipped none of them
-    print(f"lean no-exit: {date} IS NOT DELIVERED. Next thing owed: {todo}. There is no stop state short of a "
-          "delivered film. Out of time, context or budget means a simpler film, never no film. Carry on.")
+    left = open_orders(load_orders())
+    print(f"lean no-exit: {date} IS NOT DELIVERED. Next thing owed: {todo}."
+          + (f" {len(left)} work order(s) open: {', '.join(o['id'] for o in left)}." if left else "")
+          + " There is no stop state short of a delivered film that clears the bar. A film under the bar is "
+          "fixed and graded again, never shipped. Out of time, context or budget means simpler scenes "
+          f"done well, never a skipped day. {hours_left(date):.1f} hours left in the edition's day. Carry on.")
     return 1
 
 
@@ -2128,7 +2253,42 @@ def cmd_selftest(a) -> int:
     ok("captions break at the comma and carry every word once",
        [w for a, b in spans for w in said[a:b]] == said and len(spans) == 2, spans)
     ok("the bar is read from the rubric", bar() > 0)
-    ok("the config parses", cfg()["panel"]["judges"] >= 1 and cfg()["panel"]["round_cap"] >= 1)
+    ok("the config parses", cfg()["panel"]["judges"] >= 1)
+    ok("there is no round cap", "round_cap" not in cfg()["panel"] and "bounded_creative_release" not in
+       (REPO / "scripts" / "lean.py").read_text(encoding="utf-8").split("def cmd_panel")[1].split("def cmd_fixed")[0])
+    # The editing loop: under the bar never ships, at any round, and every defect is a work order.
+    card, book, need = {"date": "2030-01-01", "rounds": []}, {"orders": []}, 7.0
+    for n in range(1, 9):
+        grade_round(card, book, [6.0, 6.0, 6.5], "%064x" % n, [f"defect {n} at 3s: the nurse stands still"], [], need)
+        if card["verdict"] != "revise":
+            break
+        for o in open_orders(book):
+            o.update(status="fixed", fix="redrew it")
+    ok("a film under the bar is never released, round after round, with no cap",
+       len(card["rounds"]) == 8 and card["verdict"] == "revise" and card["release"] is None, card.get("verdict"))
+    ok("every defect became a work order", len([o for o in book["orders"] if o["kind"] == "defect"]) == 8)
+    ok("a defect named again points at the fix that did not work",
+       book["orders"][-1].get("repeat_of") and "did not work" in book["orders"][-1].get("instruction", ""))
+    grade_round(card, book, [6.0, 6.0, 6.0], "%064x" % 99, ["the map is flat"], [], need)
+    try:
+        grade_round(card, book, [8.0, 8.0, 8.0], "%064x" % 100, [], [], need)
+        blocked = False
+    except Problem:
+        blocked = True
+    ok("the next round waits until every open work order says what was done", blocked)
+    for o in open_orders(book):
+        o.update(status="fixed", fix="drew the lines on")
+    grade_round(card, book, [7.0, 7.5, 8.0], "%064x" % 100, [], [], need)
+    ok("a cut that clears the bar ships", card["verdict"] == "ship" and card["release"] == "panel_pass")
+    try:
+        grade_round({"date": "x", "rounds": []}, {"orders": []}, [5, 5, 5], "%064x" % 1, [], [], need)
+        silent = False
+    except Problem:
+        silent = True
+    ok("a round under the bar must name its defects", silent)
+    hard = {"date": "x", "rounds": []}
+    grade_round(hard, {"orders": []}, [9, 9, 9], "%064x" % 2, [], ["typo on the card at 12s"], need)
+    ok("a hard fail never ships, whatever the score", hard["verdict"] == "revise")
     if a.render:
         work = REPO / "out" / "selftest"
         work.mkdir(parents=True, exist_ok=True)
@@ -2170,7 +2330,10 @@ def main() -> int:
     sub.add_parser("frames").set_defaults(fn=cmd_frames)
     p = sub.add_parser("check"); p.add_argument("--board", action="store_true"); p.set_defaults(fn=cmd_check)
     p = sub.add_parser("panel"); p.add_argument("--scores", required=True)
-    p.add_argument("--hard-fail", action="append"); p.add_argument("--defects"); p.set_defaults(fn=cmd_panel)
+    p.add_argument("--hard-fail", action="append"); p.add_argument("--defect", action="append")
+    p.add_argument("--defects", help="several defects separated by | or new lines"); p.set_defaults(fn=cmd_panel)
+    p = sub.add_parser("fixed"); p.add_argument("--order", required=True); p.add_argument("--how", required=True)
+    p.set_defaults(fn=cmd_fixed)
     sub.add_parser("deliver").set_defaults(fn=cmd_deliver)
     p = sub.add_parser("feed"); p.add_argument("--docket", required=True); p.add_argument("--county", required=True)
     p.add_argument("--caption"); p.add_argument("--date"); p.set_defaults(fn=cmd_feed)

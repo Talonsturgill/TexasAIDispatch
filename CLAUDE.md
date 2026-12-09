@@ -26,9 +26,13 @@ What is now true:
   API that is truly down halts a run, and the runbook lists which.
 - **The rough cut comes first.** The whole film exists before any scene is polished, so the run
   can only improve a film it already has.
-- **The film always ships.** The panel grades against the bar in `config/dispatch_rubric.yaml`. At
-  the round cap in `config/lean_routine.json` the cut ships with its honest score and the shortfall
-  named. The bar is never moved and a score is never rewritten. A hard fail is repaired, never shipped.
+- **The film ships only when it clears the bar, the same day** (owner, December 9th, 2026: *"If
+  something fails, it just needs to get improved until it passes."*). The panel grades against the
+  bar in `config/dispatch_rubric.yaml`. There is no round cap and no release under the bar. Every
+  defect a judge names, every hard fail and every `lean.py check` blocker is a work order in
+  `out/dispatch/work_orders.json`; the film is fixed, cut, checked and graded again until it passes.
+  The bar is never moved and a score is never rewritten. The run fires at 05:00 UTC, the start of
+  the edition's day, so the loop has the whole day to finish. A day is never skipped.
 - **The film is planned on paper to the sibling's density before anything is drawn** (owner,
   November 12th, 2026: *"bring the Texas video automation up to speed"*). A writers room pitches
   it, every sentence gets a picture that is "X does Y", a person from the cast is in most shots,

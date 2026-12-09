@@ -41,7 +41,8 @@ later run, a message that says "partial". While it exits 1, do the next thing it
 test: if the owner read it, would their next words be "so where is the video?" If yes, delete it
 and build the film. None of these is a reason to stop: out of time, context, budget or turns, the
 remaining work is large, the panel scored low, a check keeps failing, CI is red, an older edition
-is unfinished, a tool printed a refusal.
+is unfinished, a tool printed a refusal. And a low score is never a reason to ship: a film under the
+bar goes back through the editing loop (Phase 6) until it clears it.
 
 **Scope the film down, never the delivery.** When the run is tight, spend this ladder in order.
 Each rung is a normal run.
@@ -49,8 +50,7 @@ Each rung is a normal run.
 1. Fewer shots, toward the floor in `config/lean_routine.json`.
 2. The short end of the word band.
 3. Simpler staging: one hero drawing, fewer moving parts, one camera idea.
-4. Drop the music bed.
-5. Stop polishing and ship the cut you have through the panel.
+4. Stop polishing anything the judges did not name: fix only the open work orders, then grade.
 
 Never on the ladder: the fact-check, looking at real frames before shipping, the voice, the
 captions, or the film itself.
@@ -160,7 +160,11 @@ sourced labels and a closing question for the comments (`board.ask`).
 
 ## THE CLOCK
 
-A run takes four to five and a half hours. Checkpoints, measured from wake:
+The routine fires at 05:00 UTC, the first minutes of the edition's day (the edition carries the UTC
+date it fired on). The editing loop has no round cap, so the day itself is the only limit: a film
+has about nineteen hours to clear the bar, and `lean.py status` prints the hours left. A first pass
+takes four to five and a half hours, which leaves room for many more rounds the same day. Never
+skip a day and never carry an edition into the next one. Checkpoints, measured from wake:
 
 | by | this exists |
 |---|---|
@@ -170,12 +174,12 @@ A run takes four to five and a half hours. Checkpoints, measured from wake:
 | 2:10 | the voice is recorded and the board is timed |
 | 3:20 | `out/dispatch/roughcut.mp4`, the WHOLE film, every view drawn at least crudely |
 | 4:30 | the final cut has had two improvement passes and is graded |
-| 5:15 | merged, posted, drafted |
+| 5:15 | merged, posted, drafted, if it cleared the bar; otherwise the loop goes on |
 
 **Use the time.** The first daily run delivered in 76 minutes with a panel median two points under
 the bar, and the judges named the same two faults in every round. Being early with a weak film is
-the same mistake as being late. A cut that is under the bar before the 4:30 mark gets another real
-pass, not a delivery.
+the same mistake as being late. A cut under the bar at any hour gets another real pass, never a
+delivery.
 
 Behind a checkpoint means spend the scope ladder, not skip the checkpoint. Cap the fan-out: at most
 three researchers, one validator, four pitchers, one art director, one board critic, one voice director, three scorers
@@ -622,22 +626,29 @@ a run renders a frame. Never call the renderer by hand.
    `effort: high`, each told to read `prompts/daily/scorer.md` and follow it, each given the review
    image paths, `out/dispatch/storyboard.json` and `out/dispatch/claims.json`. They do not see each
    other.
-5. `L panel --scores a,b,c --defects "<the two defects ranked highest>"`. Add
-   `--hard-fail "<what>"` for each hard fail a judge proved (a factual error, a typo on screen, a
-   place drawn as the wrong region, unreadable text).
+5. `L panel --scores a,b,c --defect "<defect>" --defect "<defect>" ...`, one `--defect` for EVERY
+   defect the three judges ranked, each as the judge wrote it (what is wrong, where, and the fix).
+   Add `--hard-fail "<what>"` for each hard fail a judge proved (a factual error, a typo on screen, a
+   place drawn as the wrong region, unreadable text). Every one becomes a work order in
+   `out/dispatch/work_orders.json`.
    **Record each round the moment its three scores return, before touching the film again.** The
    command binds the scores to the exact cut they graded. Never write or edit
    `out/dispatch/report_card.json` yourself. If a round was not recorded when it was graded, it is
    gone. Do not reconstruct it.
-6. It answers REVISE or SHIP.
-   - **REVISE**: fix the two highest-ranked defects, `L cut`, `L check`, `L frames`, grade again.
-     A revision changes the pictures the judges named. Look at new stills of those shots and
-     confirm the defect is gone before grading again. If the same defect is named twice, the fix
-     did not work, so change the approach: redraw the shot, do not adjust it.
-   - **SHIP**: stop editing. The bar lives in `config/dispatch_rubric.yaml` and is read from there.
-   - A hard fail is repaired and regraded. It never ships and it does not use up a round.
-   - At the round cap in `config/lean_routine.json` the cut ships with its honest score, and the
-     email names the score and the shortfall. The bar is never moved and a round is never rewritten.
+6. THE EDITING LOOP (owner, December 9th, 2026: "If something fails, it just needs to get improved
+   until it passes."). The panel answers REVISE or SHIP. There is no round cap.
+   - **REVISE**: the film does not publish. Fix every work order it printed. For each one, look at
+     new stills of that shot, confirm the defect is gone, and record it with
+     `L fixed --order <id> --how "<the shot, what changed, how>"`. Then `L cut`, `L check`,
+     `L frames` and grade the new cut. The panel refuses to grade while a work order is open.
+   - A work order marked as a repeat means the earlier fix did not work: change the approach,
+     rebuild or redraw the shot, do not adjust it again. When the median has not risen in three
+     rounds, `L panel` says so: rebuild the weakest scenes from the board with new staging, acting
+     and camera rather than polishing them.
+   - A hard fail is a work order too. It never ships, whatever the score.
+   - **SHIP** only at the bar in `config/dispatch_rubric.yaml`, with no hard fail. `L deliver`
+     refuses any cut that did not clear it and any open work order. The bar is never moved and a
+     round is never rewritten. Repeat until it passes, the same day.
 
 ## PHASE 7: DELIVER
 
@@ -763,7 +774,7 @@ on an already-shipped wake, finish those outstanding deliveries first and then r
 ## THE LAST MESSAGE
 
 After Phase 7's last step, and only then, end with at most nine lines: the title, the film's public URL,
-the panel median and rounds, whether it shipped on a pass or at the round cap, each social
+the panel median and rounds, how many work orders the loop fixed, each social
 destination's result, the Docket feed pull request's state, the draft id, the view loop line from
 `prompts/view_loop.md`, and anything that broke with the one-line fix you made. If `scripts/lean.py` itself had a bug, you fixed it on the run
 branch in the same pull request and say what it was.
