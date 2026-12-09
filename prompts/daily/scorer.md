@@ -76,7 +76,7 @@ Report a hard fail only when you can prove it, quoting the evidence:
     BEST THING: <one line, so the next cut keeps it>
 
 Keep it under 300 words. Every defect you list becomes a work order the run must fix before the
-film is graded again, and a film under the bar never publishes (owner, December 9th, 2026). So
+film is graded again, and the film has five rounds in all to clear the bar (owner, December 9th, 2026). So
 list every defect that costs points, ranked by what would move the score most, and write each one
 as a work order: the shot or time, what is wrong on screen, and the concrete fix. A defect without
 a place and a fix cannot be worked, so it does not count.
