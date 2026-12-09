@@ -619,6 +619,23 @@ nothing. Rewrite that copy so it keeps every rule and send it again; never route
 A one-off post outside this helper is checked first with
 `python3 scripts/caption_gate.py args <upload-arguments.json> --write`.
 
+### Sound and motion check — OWNER UPDATE, DECEMBER 9TH, 2026
+
+The owner, December 9th, 2026: "we should probably have the Texas one also do sound and motion
+check... the Texas one needs that also." Before anything is claimed or sent, the helper runs
+`scripts/sound_motion_check.py` on every Texas video it builds, on every platform, Story and copy
+(the Facebook and Pinterest copies included). It measures the rendered file: the music is in from
+the first frame and ducked under the voice with no clash (voice to music ratio in the speech band),
+the voice is clear and speaks, and the picture moves inside the frame (parts and props acting),
+not stills and not whole pictures pushed, panned, zoomed or slid. A copy whose `.music.json`
+sidecar says it carries no music by the owner's choice (the Pinterest copy) skips the music checks
+only. A failing video makes the helper exit 2 with `sound and motion check failed ... Remake it:`
+and the work orders, and nothing is sent. The run remakes the film from those work orders and
+posts the remade one; it never posts the failing one and never routes around the check. A one-off
+video published outside this helper is checked first with
+`python3 scripts/sound_motion_check.py <video.mp4>` and is published only on exit 0. On a post the
+owner asked for directly the verdict is recorded in `operator_notes` instead, as his other rules are.
+
 **After sending.** At wake, right after "Scheduled posts from earlier runs", and again as the last
 social step of the run, read every Texas post back:
 `python3 scripts/caption_gate.py audit --hours 30 --fix --log out/dispatch/caption_audit.jsonl`.

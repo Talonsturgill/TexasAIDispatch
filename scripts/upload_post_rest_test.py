@@ -136,12 +136,70 @@ class MemoryState:
 _BILLS_DAY = patch.object(rest, 'central_today', return_value=date(2026, 12, 7))
 
 
+# Placeholder bytes stand in for films here, so the sound and motion check is given a passing
+# verdict for them; SoundMotionGateTests puts the real decision back and drives it.
+PASSING = {'passed': True, 'problems': [], 'work_orders': []}
+REAL_VERDICT = rest.sound_motion_verdict
+_SOUND_MOTION = patch.object(rest, 'sound_motion_verdict', return_value=PASSING)
+
+
 def setUpModule():
     _BILLS_DAY.start()
+    _SOUND_MOTION.start()
 
 
 def tearDownModule():
     _BILLS_DAY.stop()
+    _SOUND_MOTION.stop()
+
+
+class SoundMotionGateTests(unittest.TestCase):
+    """Owner, December 9th, 2026: no Texas video posts without passing the sound and motion check."""
+    FAILING = {'passed': False, 'problems': ['motion: this is a slideshow'],
+               'work_orders': ['motion: rebuild the film with rigged, acting characters']}
+
+    def test_a_failing_video_is_refused_with_its_work_orders(self):
+        with patch.object(rest, 'sound_motion_verdict', return_value=self.FAILING):
+            with self.assertRaisesRegex(ValueError, 'sound and motion check failed.*slideshow.*Remake it.*rigged'):
+                rest.build(manifest())
+
+    def test_a_passing_video_goes_on(self):
+        with patch.object(rest, 'sound_motion_verdict', return_value=PASSING) as verdict:
+            rest.build(manifest())
+        verdict.assert_called_once_with(str(MEDIA))
+
+    def test_an_unreadable_video_is_never_posted(self):
+        with patch.object(rest, 'sound_motion_verdict', REAL_VERDICT), \
+                patch.object(rest.sound_motion_check, 'cached', side_effect=RuntimeError('video decode failed')):
+            with self.assertRaisesRegex(ValueError, 'could not read the video'):
+                rest.build(manifest())
+        # And placeholder bytes that are no film at all are refused by the real check.
+        with patch.object(rest, 'sound_motion_verdict', REAL_VERDICT):
+            with self.assertRaisesRegex(ValueError, 'sound and motion'):
+                rest.build(manifest())
+
+    def test_every_platform_and_placement_is_checked(self):
+        for platform, placement in (('instagram', 'story'), ('tiktok', 'feed'), ('youtube', 'feed'), ('linkedin', 'feed')):
+            m = manifest(platform, placement=placement)
+            if platform == 'youtube':
+                m['options'] = {'youtube_description': 'Released daily edition'}
+            with patch.object(rest, 'sound_motion_verdict', return_value=self.FAILING):
+                with self.assertRaisesRegex(ValueError, 'sound and motion', msg=platform):
+                    rest.build(m)
+
+    def test_the_owners_own_post_carries_the_verdict_as_a_note(self):
+        m = dict(manifest(), edition_id='operator-2026-12-09-film', operator_request='post this film now')
+        notes = []
+        with patch.object(rest, 'sound_motion_verdict', return_value=self.FAILING):
+            rest.build(m, notes)
+        self.assertTrue(any('sound and motion check failed' in n for n in notes))
+
+    def test_alaska_videos_are_not_this_check(self):
+        with patch.object(rest, 'sound_motion_verdict', side_effect=AssertionError('not a Texas video')):
+            try:
+                rest.build(manifest(repo='alaska-ai-weekly'))
+            except ValueError as error:
+                self.assertNotIn('sound and motion', str(error))
 
 
 class RestTests(unittest.TestCase):
