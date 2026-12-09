@@ -113,7 +113,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
             <Txt P={P} x={0} y={12} size={28} fill={p.paper} spacing={2}>GAPS</Txt>
           </g>
           {/* the aircraft's flight record, close up in front of it: holes snapping teal */}
-          <g transform="translate(110 460) scale(2)">
+          <g transform="translate(70 450) scale(2.2)">
             <rect x={0} y={0} width={420} height={rows * 36 + 24} fill={p.paper} stroke={p.ink} strokeWidth={4} />
             {Array.from({length: rows * 4}).map((_, i) => {
               const r = Math.floor(i / 4), c = i % 4;
@@ -296,11 +296,11 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           {/* a turboshaft seen three quarters: the intake face as a fan disc, the casing, the exhaust */}
           <g transform="translate(500 760) scale(1.15)">
             <ellipse cx={20} cy={124} rx={330} ry={16} fill={rgba(p.ink, 0.2)} />
-            <path d="M-120 112 L-140 124 M160 104 L180 124" stroke={p.ink} strokeWidth={8} />
+            <path d="M-120 118 L-140 124 M160 110 L180 124" stroke={p.ink} strokeWidth={8} />
             <path d="M-200 -120 L 230 -96 C 290 -90, 330 -60, 330 -30 L 330 30 C 330 60, 290 90, 230 96 L -200 120 Z" fill={mix(p.shade, p.paper, 0.4)} stroke={p.ink} strokeWidth={5} />
             {[-120, -40, 40, 120, 190].map((x, i) => <path key={i} d={`M${x} ${-112 + i * 3} L${x} ${112 - i * 3}`} stroke={rgba(p.ink, 0.4)} strokeWidth={4} />)}
             <rect x={-60} y={-150} width={90} height={34} rx={6} fill={mix(p.shade, p.ink, 0.2)} stroke={p.ink} strokeWidth={3} />
-            <path d="M120 -96 L 150 -150 L 190 -150" fill="none" stroke={p.ink} strokeWidth={6} />
+            <path d="M120 -96 L 140 -118 L 176 -118" fill="none" stroke={p.ink} strokeWidth={6} />
             <ellipse cx={-200} cy={0} rx={70} ry={122} fill={mix(p.shade, p.ink, 0.35)} stroke={p.ink} strokeWidth={5} />
             {Array.from({length: 14}).map((_, i) => {
               const a = fan + (i * Math.PI * 2) / 14;
@@ -330,7 +330,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
       return svg(
         <g>
           <Grid P={P} />
-          <Head P={P} title="FSUI AND PSV" t={t} />
+          <Head P={P} title="BOTH TOOLS, HANDED OVER" t={t} />
           {/* an Army hangar: arched roof, two ribbed doors that part, a helicopter nose inside, one rust drip */}
           <g>
             <path d="M530 600 Q 750 470 990 600 L990 1130 L530 1130 Z" fill={mix(p.shade, p.paper, 0.25)} stroke={p.ink} strokeWidth={5} />
