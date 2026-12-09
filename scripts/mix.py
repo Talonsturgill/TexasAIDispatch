@@ -183,9 +183,12 @@ def music_bus(voice: np.ndarray, bed: np.ndarray | None, under: np.ndarray, rate
     under = np.pad(under[:n], (0, max(0, n - len(under))))
     if bed is None or not len(bed):
         return under, {"bed": False}
-    lead = np.where(np.abs(bed) > 10 ** (-45 / 20))[0]
-    bed = bed[int(lead[0]):] if len(lead) else bed            # frame 0 is music, never a silent intro
-    bed = np.tile(bed, int(np.ceil(n / max(1, len(bed)))))[:n]
+    loud = np.where(np.abs(bed) > 10 ** (-45 / 20))[0]
+    if len(loud):                                              # frame 0 is music, never a silent intro,
+        bed = bed[int(loud[0]):int(loud[-1]) + 1]              # and the last frame is the track's own ending
+    # [A9] backtimed: the track's real ending lands on the cut's last frame and the film opens inside
+    # the track, never a fade of a sustained section. A track shorter than the cut repeats ahead of it.
+    bed = np.tile(bed, int(np.ceil(n / max(1, len(bed)))))[-n:]
     fade = max(1, int(MUSIC_FADE_IN_S * rate))
     bed = bed.copy()
     bed[:fade] *= np.arange(fade) / fade
@@ -209,10 +212,20 @@ def music_bus(voice: np.ndarray, bed: np.ndarray | None, under: np.ndarray, rate
     vdb, mdb = frame_levels(voice, rate), frame_levels(music, rate)
     k = min(len(vdb), len(mdb), len(talk))
     ride = np.zeros(k)
+    # ride on the frames video_gate.py measures: every frame inside a voice span above -40 dB, the
+    # quiet ends of words included, not only the loud frames the level was set on
+    heard = vdb[:k] > -40.0
+    if spans:
+        inside = np.zeros(k, dtype=bool)
+        for a, b in spans:
+            inside[max(0, int(a / 0.1)):min(k, int(np.ceil(b / 0.1)))] = True
+        heard &= inside
+    else:
+        heard &= talk[:k]
     for i in range(0, k, 5):
         sl = slice(i, min(k, i + 30))
-        if talk[sl].sum() >= 10:
-            local = float(np.median((vdb[sl] - mdb[sl])[talk[sl]]))
+        if heard[sl].sum() >= 10:
+            local = float(np.median((vdb[sl] - mdb[sl])[heard[sl]]))
             if local < VOICE_FLOOR_DB:
                 ride[sl] = np.minimum(ride[sl], local - VOICE_FLOOR_DB)
     if ride.min() < 0:

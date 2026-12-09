@@ -1,0 +1,1361 @@
+{
+ "film_id": "texas-2026-12-09-texastech",
+ "proposition": "The Texas Tribune reports Texas Tech's board chair approved 25.7 million dollars for Nvidia equipment without a full board vote, and the university now wants 71 million more from the state without having provided its agreement with Nvidia.",
+ "payoff_frame": "The desk in the first frame's framing: the purchase order signed once, the folder for the Nvidia agreement open and empty beside it.",
+ "hook_question": "Who approved twenty-five point seven million dollars for Nvidia gear at Texas Tech?",
+ "hook_answered_at_s": 7.35,
+ "protagonist": {
+  "cast_id": "purchase-order",
+  "named_in_line": "L1",
+  "objective": "Be a complete public record of the Nvidia purchase, signed and backed by its agreement.",
+  "obstacle": "It carries one signature, and the agreement with Nvidia has not been provided."
+ },
+ "cast": {
+  "purchase-order": {
+   "named_as": "twenty-five point seven million dollars for Nvidia gear",
+   "kind": "coded",
+   "job": "the lead: the purchase order, its one signature and its empty agreement folder"
+  },
+  "engineer-patel": {
+   "named_as": "Nvidia gear at Texas Tech",
+   "kind": "library",
+   "job": "the people who run the equipment, and later the paid-access idea"
+  },
+  "dr-reyes": {
+   "named_as": "disease research",
+   "kind": "library",
+   "job": "the research use, on its word only"
+  },
+  "lineworker-cole": {
+   "named_as": "power grid work",
+   "kind": "library",
+   "job": "the grid use, on its word only"
+  },
+  "rep-wright": {
+   "named_as": "the next state budget",
+   "kind": "library",
+   "job": "a lawmaker weighing the budget request"
+  },
+  "student-nguyen": {
+   "named_as": "Should Texas Tech publish",
+   "kind": "library",
+   "job": "the viewer's stand-in; appears only on the closing question",
+   "card": "A college student. Recurs in Texas AI Docket films only to stand for the viewer when the film turns its question to them."
+  }
+ },
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "The film opens on a purchase order with money on it and no name on the approval line.",
+   "lines": [
+    {
+     "line_id": "L1",
+     "text": "Who approved twenty-five point seven million dollars for Nvidia gear at Texas Tech?",
+     "start_s": 0.22,
+     "end_s": 5.28,
+     "accent_word": "twenty-five",
+     "accent_word_s": 1.64,
+     "claim_ids": [
+      "c1"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1-a",
+       "start_s": 0.0,
+       "duration_s": 3.59,
+       "framing": "wide",
+       "what_the_viewer_sees": "A purchase order on a lamplit desk at night, a closed folder beside it. The amount box is filling on frame 0 and lands full on 'million'; a question mark rises over the empty signature line on 'Who'.",
+       "what_it_adds_beyond_the_words": "The money is on paper and the one line that should say who approved it is empty, so the question has an object.",
+       "action": {
+        "who": "purchase order",
+        "verb": "fills its amount box",
+        "peak_s": 1.64,
+        "peak_word": "twenty-five"
+       },
+       "characters": [
+        {
+         "cast_id": "purchase-order",
+         "acts_on_words": "twenty-five point seven million dollars",
+         "verb": "fills its amount, its signature line still blank",
+         "pose_card_meaning": "the purchase and its missing approver",
+         "entrance": "E1",
+         "objective": "Show what was bought and who approved it.",
+         "obstacle": "The signature line has no name on it yet."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "label-amount",
+         "carries_words": "twenty-five point seven million dollars",
+         "text_on_screen": "$25.7M"
+        },
+        {
+         "id": "label-source-1",
+         "carries_words": "twenty-five point seven million dollars",
+         "text_on_screen": "PER TEXAS TRIBUNE"
+        },
+        {
+         "id": "sig-question",
+         "carries_words": "Who approved",
+         "text_on_screen": "(a drawn question mark, no text)"
+        }
+       ],
+       "camera": {
+        "move": "slow push in toward the signature line",
+        "motivated_by": "The line asks who approved it, so the lens goes to where the approval goes."
+       },
+       "carry_into_next_cut": "The chip on the order's line item becomes the racks of the next shot.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "counter",
+         "at_s": 1.64,
+         "why": "The amount box fills to its total as the number is said.",
+         "wav": "assets/sfx/freight_count.wav"
+        }
+       ],
+       "caption_chunk": "Who approved twenty-five point seven million"
+      },
+      {
+       "shot_id": "s1-b",
+       "start_s": 3.59,
+       "duration_s": 1.89,
+       "framing": "wide",
+       "what_the_viewer_sees": "A blue server aisle. An engineer walks down it and stops to check a tablet on 'Texas Tech'.",
+       "what_it_adds_beyond_the_words": "Shows the kind of equipment the money bought, racks of computers, with a person for scale.",
+       "action": {
+        "who": "engineer",
+        "verb": "stops and checks the tablet",
+        "peak_s": 4.51,
+        "peak_word": "Texas Tech"
+       },
+       "characters": [
+        {
+         "cast_id": "engineer-patel",
+         "acts_on_words": "Nvidia gear at Texas Tech",
+         "verb": "walks the aisle, then checks the tablet",
+         "pose_card_meaning": "the people who run the gear",
+         "entrance": "E1",
+         "objective": "Check on the new equipment.",
+         "obstacle": "Nobody has shown how it was approved.",
+         "reacts_to": "Nvidia gear",
+         "pose_swaps": [
+          {
+           "at_word": "Texas Tech",
+           "to": "device",
+           "at_s": 4.51
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "label-nvidia",
+         "carries_words": "Nvidia gear",
+         "text_on_screen": "NVIDIA GEAR"
+        },
+        {
+         "id": "label-tt",
+         "carries_words": "Texas Tech",
+         "text_on_screen": "TEXAS TECH"
+        }
+       ],
+       "camera": {
+        "move": "slow push down the aisle",
+        "motivated_by": "Walking in with the engineer."
+       },
+       "carry_into_next_cut": "Hard cut back to the order sheet, closer, where the signature goes.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "for Nvidia gear at Texas Tech?"
+      }
+     ]
+    }
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "beat_id": "b2",
+   "summary": "The Tribune reports one board chair signed it, without a full board vote, on the day a rival offer expired.",
+   "lines": [
+    {
+     "line_id": "L2",
+     "text": "The Texas Tribune reports the board chair signed off without a full board vote.",
+     "start_s": 5.48,
+     "end_s": 10.2,
+     "accent_word": "without",
+     "accent_word_s": 8.62,
+     "claim_ids": [
+      "c1"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1-c",
+       "start_s": 5.48,
+       "duration_s": 3.14,
+       "framing": "close",
+       "what_the_viewer_sees": "Close on the order's signature line. The question mark fades as a pencil writes one signature across the line, landing on 'off', then lifts away.",
+       "what_it_adds_beyond_the_words": "One hand, one signature: the approval was a single person's act.",
+       "action": {
+        "who": "pencil",
+        "verb": "signs the order",
+        "peak_s": 7.92,
+        "peak_word": "signed"
+       },
+       "characters": [
+        {
+         "cast_id": "purchase-order",
+         "acts_on_words": "signed off",
+         "verb": "takes one signature",
+         "pose_card_meaning": "one person's approval",
+         "entrance": "E1",
+         "objective": "Get its approval.",
+         "obstacle": "Only one name goes on it."
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "move": "slow pull back off the line",
+        "motivated_by": "Pull back as the signature finishes so the whole line is in frame."
+       },
+       "carry_into_next_cut": "The pencil lifts up and out; the next shot is a long empty table.",
+       "transition": "match",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "pencil scratch",
+         "at_s": 7.92,
+         "why": "The pencil writes the one signature on 'signed off'.",
+         "wav": "assets/sfx/pencil_scratch.wav"
+        }
+       ],
+       "caption_chunk": "the board chair signed off"
+      },
+      {
+       "shot_id": "s1-d",
+       "start_s": 8.62,
+       "duration_s": 1.78,
+       "framing": "wide",
+       "what_the_viewer_sees": "A long board table with empty chairs running off both edges of the frame. Blank ballot cards stand up one after another from 'without' to 'vote', none marked.",
+       "what_it_adds_beyond_the_words": "The vote that did not happen, drawn as empty seats and blank cards, with no count of members claimed.",
+       "action": {
+        "who": "ballot cards",
+        "verb": "flip up blank one by one",
+        "peak_s": 8.62,
+        "peak_word": "without"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "label-novote",
+         "carries_words": "without a full board vote",
+         "text_on_screen": "NO FULL BOARD VOTE"
+        }
+       ],
+       "camera": {
+        "move": "slow pan along the table",
+        "motivated_by": "Following the blank cards as they stand up in order."
+       },
+       "carry_into_next_cut": "Hard cut, time turn: from the empty table to the date it happened.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "without a full board vote."
+      }
+     ]
+    },
+    {
+     "line_id": "L3",
+     "text": "Board chair Cody Campbell authorized it on New Year's Eve, the same day ThisWay Global's offer was set to expire.",
+     "start_s": 10.58,
+     "end_s": 17.1,
+     "accent_word": "New Year's Eve",
+     "accent_word_s": 12.93,
+     "claim_ids": [
+      "c2"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2-a",
+       "start_s": 10.4,
+       "duration_s": 3.44,
+       "framing": "medium",
+       "what_the_viewer_sees": "A desk calendar on the same lamplit desk. Pages tear off and fall, three of them, landing on the last page of the year on 'New Year's Eve'; a firework bursts in the night window on 'Eve'.",
+       "what_it_adds_beyond_the_words": "The date becomes a page you watch arrive, and the firework says which night it was.",
+       "action": {
+        "who": "calendar",
+        "verb": "lands on the last page",
+        "peak_s": 12.93,
+        "peak_word": "New Year's Eve"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "label-chair",
+         "carries_words": "Board chair Cody Campbell",
+         "text_on_screen": "BOARD CHAIR CODY CAMPBELL"
+        },
+        {
+         "id": "label-dec31",
+         "carries_words": "New Year's Eve",
+         "text_on_screen": "DEC 31"
+        }
+       ],
+       "camera": {
+        "move": "slow push in",
+        "motivated_by": "Push in as the pages run down to the date."
+       },
+       "carry_into_next_cut": "The calendar's last page hands the date to the clock in the next shot.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "page flip",
+         "at_s": 12.93,
+         "why": "The last page lands on 'New Year's Eve'.",
+         "wav": "assets/sfx/offer_card.wav"
+        }
+       ],
+       "caption_chunk": "on New Year's Eve"
+      },
+      {
+       "shot_id": "s2-b",
+       "start_s": 13.84,
+       "duration_s": 3.54,
+       "framing": "medium",
+       "what_the_viewer_sees": "A clock above an offer card. The clock's hands close on twelve as the remaining time shrinks, and a stamp comes down on the card on 'expire'.",
+       "what_it_adds_beyond_the_words": "The deadline is shown running out, so 'the same day' reads as pressure, not a coincidence of dates.",
+       "action": {
+        "who": "stamp",
+        "verb": "comes down on the offer",
+        "peak_s": 16.56,
+        "peak_word": "expire"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "label-offer",
+         "carries_words": "ThisWay Global's offer",
+         "text_on_screen": "THISWAY GLOBAL OFFER"
+        },
+        {
+         "id": "label-expires",
+         "carries_words": "set to expire",
+         "text_on_screen": "OFFER EXPIRES"
+        }
+       ],
+       "camera": {
+        "move": "slow settle out",
+        "motivated_by": "Settle out so the clock and the card share the frame as the stamp lands."
+       },
+       "carry_into_next_cut": "Hard cut, topic turn: from one signature to the regents' larger total.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "stamp",
+         "at_s": 16.56,
+         "why": "The stamp hits the offer card on 'expire'.",
+         "wav": "assets/sfx/review_stamp.wav"
+        }
+       ],
+       "caption_chunk": "the same day ThisWay Global's offer"
+      }
+     ]
+    }
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "beat_id": "b3",
+   "summary": "The regents later approved up to 40 million, so the purchase grew.",
+   "lines": [
+    {
+     "line_id": "L4",
+     "text": "Regents later approved up to 40 million dollars for the project, including twelve point five million to renovate the Innovation Hub.",
+     "start_s": 17.56,
+     "end_s": 24.74,
+     "accent_word": "40",
+     "accent_word_s": 19.24,
+     "claim_ids": [
+      "c3"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3-a",
+       "start_s": 17.38,
+       "duration_s": 5.67,
+       "framing": "medium",
+       "what_the_viewer_sees": "A bar on graph paper: the 25.7 million block stands, an outline draws up to 40 million on '40', and a 12.5 million block drops into the space on 'twelve point five'.",
+       "what_it_adds_beyond_the_words": "The three numbers stacked in one bar, so the viewer sees how the later approval contains the first purchase.",
+       "action": {
+        "who": "bar",
+        "verb": "draws its 40 million outline",
+        "peak_s": 19.24,
+        "peak_word": "40"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "label-257",
+         "carries_words": "for the project",
+         "text_on_screen": "$25.7M"
+        },
+        {
+         "id": "label-40",
+         "carries_words": "up to 40 million dollars",
+         "text_on_screen": "UP TO $40M"
+        },
+        {
+         "id": "label-source-2",
+         "carries_words": "Regents later approved",
+         "text_on_screen": "PER TEXAS TRIBUNE"
+        },
+        {
+         "id": "label-125",
+         "carries_words": "twelve point five million",
+         "text_on_screen": "$12.5M"
+        }
+       ],
+       "camera": {
+        "move": "slow push in",
+        "motivated_by": "Push in as the bar fills toward its top."
+       },
+       "carry_into_next_cut": "The 12.5 million block's colour carries into the scaffolding of the next shot.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "tile lock",
+         "at_s": 22.01,
+         "why": "The 12.5 million block seats into the bar on 'twelve point five'.",
+         "wav": "assets/sfx/reuse_tile_lock.wav"
+        }
+       ],
+       "caption_chunk": "up to 40 million dollars"
+      },
+      {
+       "shot_id": "s3-b",
+       "start_s": 23.05,
+       "duration_s": 1.81,
+       "framing": "wide",
+       "what_the_viewer_sees": "A brick building at dusk. Scaffolding rises in front of it on 'renovate' and a crane arm swings in overhead.",
+       "what_it_adds_beyond_the_words": "Part of the money is for a building, so the frame turns from a bar to bricks and scaffolding.",
+       "action": {
+        "who": "scaffolding",
+        "verb": "rises in front of the hub",
+        "peak_s": 23.36,
+        "peak_word": "renovate"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "label-hub",
+         "carries_words": "the Innovation Hub",
+         "text_on_screen": "INNOVATION HUB"
+        }
+       ],
+       "camera": {
+        "move": "slow push in",
+        "motivated_by": "Push in as the scaffolding goes up."
+       },
+       "carry_into_next_cut": "Hard cut, topic turn: from what the money builds to what the machines do.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "to renovate the Innovation Hub."
+      }
+     ]
+    }
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "beat_id": "b4",
+   "summary": "The machines are for disease research and grid work, and companies could pay to use them.",
+   "lines": [
+    {
+     "line_id": "L5",
+     "text": "The systems are meant for disease research and power grid work.",
+     "start_s": 24.98,
+     "end_s": 28.26,
+     "accent_word": "power grid",
+     "accent_word_s": 27.32,
+     "claim_ids": [
+      "c4",
+      "c4c"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4-a",
+       "start_s": 24.86,
+       "duration_s": 3.5,
+       "framing": "medium",
+       "what_the_viewer_sees": "A computing board at the top with two fans spinning. A trace lights down to a cell on 'disease research' as a doctor pops in below it; a second trace lights to a grid tower on 'power grid' as a line worker pops in.",
+       "what_it_adds_beyond_the_words": "The two stated uses become two people and two lit paths from the same machine.",
+       "action": {
+        "who": "trace",
+        "verb": "lights to the grid tower",
+        "peak_s": 27.32,
+        "peak_word": "power grid"
+       },
+       "characters": [
+        {
+         "cast_id": "dr-reyes",
+         "acts_on_words": "disease research",
+         "verb": "pops in under the cell, working on a tablet",
+         "pose_card_meaning": "research use",
+         "entrance": "E5",
+         "objective": "Use the computers for disease research.",
+         "obstacle": "The machines are shared with other work.",
+         "reacts_to": "disease research"
+        },
+        {
+         "cast_id": "lineworker-cole",
+         "acts_on_words": "power grid work",
+         "verb": "pops in under the tower, then presents",
+         "pose_card_meaning": "grid use",
+         "entrance": "E5",
+         "objective": "Use the computers for grid work.",
+         "obstacle": "The machines are shared with other work.",
+         "reacts_to": "power grid",
+         "pose_swaps": [
+          {
+           "at_word": "work",
+           "to": "present",
+           "at_s": 27.83
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "label-disease",
+         "carries_words": "disease research",
+         "text_on_screen": "DISEASE RESEARCH"
+        },
+        {
+         "id": "label-grid",
+         "carries_words": "power grid",
+         "text_on_screen": "POWER GRID"
+        }
+       ],
+       "camera": {
+        "move": "slow settle out",
+        "motivated_by": "Settle out so both people and both paths fit by 'work'."
+       },
+       "carry_into_next_cut": "The lit traces dissolve into the lights of the data center outside.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "route marker",
+         "at_s": 27.32,
+         "why": "The second trace reaches the grid tower on 'power grid'.",
+         "wav": "assets/sfx/route_marker.wav"
+        }
+       ],
+       "caption_chunk": "disease research and power grid work."
+      }
+     ]
+    },
+    {
+     "line_id": "L6",
+     "text": "The university has said companies could pay to use them.",
+     "start_s": 28.36,
+     "end_s": 31.34,
+     "accent_word": "pay",
+     "accent_word_s": 30.24,
+     "claim_ids": [
+      "c4b"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4-b",
+       "start_s": 28.36,
+       "duration_s": 3.16,
+       "framing": "wide",
+       "what_the_viewer_sees": "The data center at dusk with a pay post beside it. An engineer walks up and presents the post on 'pay' as coins drop into it and its meter fills.",
+       "what_it_adds_beyond_the_words": "Paid access shown as coins going into a meter, a plain picture of companies renting time.",
+       "action": {
+        "who": "pay post",
+        "verb": "takes coins",
+        "peak_s": 30.24,
+        "peak_word": "pay"
+       },
+       "characters": [
+        {
+         "cast_id": "engineer-patel",
+         "acts_on_words": "companies could pay to use them",
+         "verb": "walks up, then presents the pay post",
+         "pose_card_meaning": "paid access",
+         "entrance": "E1",
+         "objective": "Show how companies could use the machines.",
+         "obstacle": "It is only something the university has said.",
+         "reacts_to": "companies could pay",
+         "pose_swaps": [
+          {
+           "at_word": "pay",
+           "to": "present",
+           "at_s": 30.24
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "label-pay",
+         "carries_words": "companies could pay",
+         "text_on_screen": "COMPANIES COULD PAY"
+        }
+       ],
+       "camera": {
+        "move": "slow push in",
+        "motivated_by": "Push in on the post as the coins drop."
+       },
+       "carry_into_next_cut": "The coins become the money question of the next shot: how it was paid for.",
+       "transition": "dissolve",
+       "sound": [],
+       "caption_chunk": "companies could pay to use them."
+      }
+     ]
+    }
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "beat_id": "b5",
+   "summary": "It was paid with debt, against a grant that was only expected.",
+   "lines": [
+    {
+     "line_id": "L7",
+     "text": "Texas Tech paid with debt and expected a state grant to repay it.",
+     "start_s": 31.7,
+     "end_s": 35.74,
+     "accent_word": "debt",
+     "accent_word_s": 32.91,
+     "claim_ids": [
+      "c5"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5-a",
+       "start_s": 31.52,
+       "duration_s": 4.27,
+       "framing": "medium",
+       "what_the_viewer_sees": "A ledger page. A dark debt block drops below the line on 'debt'; a dashed outline for the grant appears above it on 'state grant', and a dashed arrow runs from the grant to the debt on 'repay'.",
+       "what_it_adds_beyond_the_words": "The debt is solid and the grant is only a dashed outline, because the grant was expected, not in hand.",
+       "action": {
+        "who": "debt block",
+        "verb": "drops below the line",
+        "peak_s": 32.91,
+        "peak_word": "debt"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "label-debt",
+         "carries_words": "debt",
+         "text_on_screen": "DEBT"
+        },
+        {
+         "id": "label-grant",
+         "carries_words": "expected a state grant",
+         "text_on_screen": "EXPECTED STATE GRANT"
+        }
+       ],
+       "camera": {
+        "move": "slow pull back",
+        "motivated_by": "Pull back so the grant and its arrow fit above the debt."
+       },
+       "carry_into_next_cut": "Hard cut back to the desk, where the folder waits.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "shelf stop",
+         "at_s": 32.91,
+         "why": "The debt block lands below the line on 'debt'.",
+         "wav": "assets/sfx/result_shelf_stop.wav"
+        }
+       ],
+       "caption_chunk": "paid with debt"
+      }
+     ]
+    }
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "beat_id": "b6",
+   "summary": "Officials did not provide the agreement with Nvidia or say whether there was a security review.",
+   "lines": [
+    {
+     "line_id": "L8",
+     "text": "The Tribune says officials did not provide any agreement with Nvidia itself, or say whether Nvidia got a security review.",
+     "start_s": 35.84,
+     "end_s": 42.56,
+     "accent_word": "agreement",
+     "accent_word_s": 38.49,
+     "claim_ids": [
+      "c6",
+      "c6b"
+     ],
+     "shots": [
+      {
+       "shot_id": "s6-a",
+       "start_s": 35.79,
+       "duration_s": 4.21,
+       "framing": "close",
+       "what_the_viewer_sees": "The folder from the first frame, close on the desk. It opens on 'not provide' and is empty inside; a question mark lands in it on 'agreement'.",
+       "what_it_adds_beyond_the_words": "The agreement the Tribune asked for is drawn as the folder that should hold it, open and empty.",
+       "action": {
+        "who": "question mark",
+        "verb": "lands in the empty folder",
+        "peak_s": 38.49,
+        "peak_word": "agreement"
+       },
+       "characters": [
+        {
+         "cast_id": "purchase-order",
+         "acts_on_words": "did not provide any agreement",
+         "verb": "its folder opens with nothing inside",
+         "pose_card_meaning": "the missing agreement",
+         "entrance": "E1",
+         "objective": "Hold the agreement with Nvidia.",
+         "obstacle": "Officials did not provide it."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "label-agreement",
+         "carries_words": "any agreement with Nvidia itself",
+         "text_on_screen": "AGREEMENT WITH NVIDIA"
+        }
+       ],
+       "camera": {
+        "move": "push in on the empty folder",
+        "motivated_by": "The line is about what is missing, so the lens goes into the folder."
+       },
+       "carry_into_next_cut": "The folder's question carries to the empty boxes of the next form.",
+       "transition": "match",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "paper slide",
+         "at_s": 37.47,
+         "why": "The folder's flap opens on 'not provide'.",
+         "wav": "assets/sfx/paper_photo_slide.wav"
+        }
+       ],
+       "caption_chunk": "did not provide any agreement"
+      },
+      {
+       "shot_id": "s6-b",
+       "start_s": 40.0,
+       "duration_s": 2.88,
+       "framing": "close",
+       "what_the_viewer_sees": "A form with two empty boxes. A pencil hovers between them without ticking either, and a question mark lands beside them on 'security review'.",
+       "what_it_adds_beyond_the_words": "Two boxes and no tick: the review is neither confirmed nor ruled out.",
+       "action": {
+        "who": "pencil",
+        "verb": "circles the empty boxes without ticking",
+        "peak_s": 41.66,
+        "peak_word": "security review"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "label-review",
+         "carries_words": "security review",
+         "text_on_screen": "SECURITY REVIEW?"
+        }
+       ],
+       "camera": {
+        "move": "slow push in",
+        "motivated_by": "Push in on the unticked boxes."
+       },
+       "carry_into_next_cut": "Hard cut, topic turn: from what is missing to what is being asked for next.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "soft alert",
+         "at_s": 41.66,
+         "why": "The question mark lands by the empty boxes on 'security review'.",
+         "wav": "assets/sfx/warning_bloom.wav"
+        }
+       ],
+       "caption_chunk": "whether Nvidia got a security review."
+      }
+     ]
+    }
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "beat_id": "b7",
+   "summary": "Texas Tech now asks lawmakers for 71 million more.",
+   "lines": [
+    {
+     "line_id": "L9",
+     "text": "Texas Tech wants 71 million dollars in the next state budget, 35 million of it for upgrades with Nvidia's next generation.",
+     "start_s": 43.06,
+     "end_s": 50.06,
+     "accent_word": "71",
+     "accent_word_s": 44.2,
+     "claim_ids": [
+      "c7",
+      "c7b"
+     ],
+     "shots": [
+      {
+       "shot_id": "s7-a",
+       "start_s": 42.88,
+       "duration_s": 3.98,
+       "framing": "medium",
+       "what_the_viewer_sees": "The House chamber in the Capitol. A lawmaker stands, then stops to think on '71'.",
+       "what_it_adds_beyond_the_words": "The request lands with the people who vote on the budget, so the number has someone to weigh it.",
+       "action": {
+        "who": "lawmaker",
+        "verb": "stops to think",
+        "peak_s": 44.2,
+        "peak_word": "71"
+       },
+       "characters": [
+        {
+         "cast_id": "rep-wright",
+         "acts_on_words": "71 million dollars in the next state budget",
+         "verb": "weighs the request, hand to chin",
+         "pose_card_meaning": "a lawmaker weighing the ask",
+         "entrance": "E1",
+         "objective": "Decide on the next state budget.",
+         "obstacle": "The agreement behind the request has not been shown.",
+         "reacts_to": "Texas Tech wants",
+         "pose_swaps": [
+          {
+           "at_word": "71",
+           "to": "think",
+           "at_s": 44.2
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "label-71",
+         "carries_words": "71 million dollars",
+         "text_on_screen": "$71M"
+        },
+        {
+         "id": "label-source-3",
+         "carries_words": "Texas Tech wants",
+         "text_on_screen": "PER TEXAS TRIBUNE"
+        },
+        {
+         "id": "label-budget",
+         "carries_words": "the next state budget",
+         "text_on_screen": "NEXT STATE BUDGET"
+        }
+       ],
+       "camera": {
+        "move": "slow push in",
+        "motivated_by": "Push in on the lawmaker as the number lands."
+       },
+       "carry_into_next_cut": "Hard cut to the rack the money would fill.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "Texas Tech wants 71 million"
+      },
+      {
+       "shot_id": "s7-b",
+       "start_s": 46.86,
+       "duration_s": 3.44,
+       "framing": "medium",
+       "what_the_viewer_sees": "Half of a tall bar fills on '35'; new blades slide into an empty rack on 'upgrades' and their lights come on at 'next generation'.",
+       "what_it_adds_beyond_the_words": "Shows that half the new request is for more of the same equipment, filling the same kind of rack.",
+       "action": {
+        "who": "blades",
+        "verb": "slide into the rack",
+        "peak_s": 48.16,
+        "peak_word": "upgrades"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "label-35",
+         "carries_words": "35 million of it",
+         "text_on_screen": "$35M OF IT"
+        },
+        {
+         "id": "label-nextgen",
+         "carries_words": "Nvidia's next generation",
+         "text_on_screen": "NVIDIA NEXT GENERATION"
+        }
+       ],
+       "camera": {
+        "move": "slow push in",
+        "motivated_by": "Push in as the rack fills."
+       },
+       "carry_into_next_cut": "Hard cut to a student at school, the people the budget is for.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "seat",
+         "at_s": 48.16,
+         "why": "Each new blade seats in the rack on 'upgrades'.",
+         "wav": "assets/sfx/carton_roller_place.wav"
+        }
+       ],
+       "caption_chunk": "for upgrades with Nvidia's next generation."
+      }
+     ]
+    }
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "beat_id": "b8",
+   "summary": "The question goes to the viewer, on the same desk the film opened on.",
+   "lines": [
+    {
+     "line_id": "L10",
+     "text": "Should Texas Tech publish its Nvidia agreement before lawmakers decide?",
+     "start_s": 50.48,
+     "end_s": 54.48,
+     "accent_word": "publish",
+     "accent_word_s": 51.59,
+     "claim_ids": [
+      "c6"
+     ],
+     "shots": [
+      {
+       "shot_id": "s8-a",
+       "start_s": 50.3,
+       "duration_s": 2.74,
+       "framing": "medium",
+       "what_the_viewer_sees": "A student in an empty classroom reads on a tablet, then looks up to think on 'publish'.",
+       "what_it_adds_beyond_the_words": "The question turns to the viewer, shown as one person deciding what they would want made public.",
+       "action": {
+        "who": "student",
+        "verb": "looks up to think",
+        "peak_s": 51.59,
+        "peak_word": "publish"
+       },
+       "characters": [
+        {
+         "cast_id": "student-nguyen",
+         "acts_on_words": "Should Texas Tech publish",
+         "verb": "looks up from the tablet to think",
+         "pose_card_meaning": "the viewer's own question",
+         "entrance": "E1",
+         "objective": "Decide whether the agreement should be public.",
+         "obstacle": "The agreement has not been shown.",
+         "reacts_to": "Should Texas Tech publish",
+         "pose_swaps": [
+          {
+           "at_word": "publish",
+           "to": "think",
+           "at_s": 51.59
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "move": "slow push in",
+        "motivated_by": "Push in as the question turns to the viewer."
+       },
+       "carry_into_next_cut": "Dissolve to the order and the folder in the first frame's framing.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "Should Texas Tech publish"
+      },
+      {
+       "shot_id": "s8-b",
+       "start_s": 53.04,
+       "duration_s": 2.34,
+       "framing": "wide",
+       "what_the_viewer_sees": "The desk in the first frame's framing: the order now signed, its amount glowing, the folder beside it open and empty with a question mark. On 'decide' rings pulse out from the folder and the signature.",
+       "what_it_adds_beyond_the_words": "The film ends where it began, with the one signature on file and the agreement folder still empty.",
+       "action": {
+        "who": "folder",
+        "verb": "pulses its question",
+        "peak_s": 53.99,
+        "peak_word": "decide"
+       },
+       "characters": [
+        {
+         "cast_id": "purchase-order",
+         "acts_on_words": "before lawmakers decide",
+         "verb": "holds its signature beside the empty folder",
+         "pose_card_meaning": "still unanswered",
+         "entrance": "E1",
+         "objective": "Hold the viewer's question.",
+         "obstacle": "The agreement is not public."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "folder-question",
+         "carries_words": "its Nvidia agreement",
+         "text_on_screen": "(a drawn question mark, no text)"
+        }
+       ],
+       "camera": {
+        "move": "hold, drifting",
+        "motivated_by": "The payoff holds so the question can land."
+       },
+       "carry_into_next_cut": "Loops to frame 0: the same desk and framing, the order unsigned again.",
+       "transition": "dissolve",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "soft pulse",
+         "at_s": 53.99,
+         "why": "Rings pulse out from the folder on 'decide'.",
+         "wav": "assets/sfx/spectral_response.wav"
+        }
+       ],
+       "caption_chunk": "before lawmakers decide?"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "thinking_music",
+  "bpm": 125,
+  "in_at_frame": 0,
+  "ending": "The bed is backtimed so its own final phrase ends with the film on the payoff line, with no fade-out tail.",
+  "edits_on_downbeats": false
+ },
+ "ending": {
+  "last_line_id": "L10",
+  "loops_to_frame_0": "The last frame is the desk, order and folder in the first frame's framing, so a loop restarts on the same desk."
+ },
+ "length_s": 55.38,
+ "metaphors_considered": [
+  {
+   "idea": "a stack of cash on a pallet",
+   "kept": false,
+   "why": "says money, but not who approved it or what is missing"
+  },
+  {
+   "idea": "a locked vault door",
+   "kept": false,
+   "why": "implies something hidden on purpose, which the source does not say"
+  },
+  {
+   "idea": "a purchase order with one signature beside an empty agreement folder",
+   "kept": true,
+   "why": "carries both the single approval and the missing agreement"
+  }
+ ],
+ "room": {
+  "playbook_sha256": "1a772b63904c3d802adaea0d3a99ccd95d5894c8ce00dbf2cece3191f4f71186",
+  "rounds": [
+   {
+    "watched": "animatic out/dispatch/roughcut.mp4 (draft 1, real voice, timing and Thinking Music bed), 16 sampled frames from video_gate frames",
+    "notes": [
+     {
+      "role": "naive_viewer",
+      "at": "1.7s, shot s1-a",
+      "rubric": "T4",
+      "note": "The question mark over the signature line sits right behind the caption box, so the one thing the hook asks about is hidden while I read."
+     },
+     {
+      "role": "naive_viewer",
+      "at": "1.9s, caption cue 1",
+      "rubric": "T2",
+      "note": "The first caption breaks 'twenty-five' from 'point seven million', so for a moment it reads as twenty-five dollars."
+     },
+     {
+      "role": "critic_a",
+      "at": "16.6s, shot s2-b",
+      "rubric": "detector 2",
+      "note": "The stamp lands on the offer card behind the caption box; the payoff of the deadline is covered."
+     },
+     {
+      "role": "critic_a",
+      "at": "32.9s, shot s5-a",
+      "rubric": "frames",
+      "note": "The debt block drops into the caption band and most of it is hidden; the grant outline sits far above it, so the two never read as one ledger."
+     },
+     {
+      "role": "critic_b",
+      "at": "19.0 to 22.5s, shot s3-a",
+      "rubric": "C9 look",
+      "note": "The 25.7 million plate on the stack is under the caption and the bar's base is at the caption line, so the lower half of the frame is used and the key plate is not."
+     },
+     {
+      "role": "critic_b",
+      "at": "41.7s, shot s6-b",
+      "rubric": "frames",
+      "note": "The second checkbox sits under the caption, so the viewer sees one empty box, not two."
+     },
+     {
+      "role": "critic_b",
+      "at": "scene cuts at 10.40, 17.38, 24.86 and later",
+      "rubric": "cuts J or L",
+      "note": "Scene changes cut in the pause before each sentence; there is no J or L cut where the voice leads across a scene change."
+     },
+     {
+      "role": "fact_checker",
+      "at": "s4-a labels and L5",
+      "rubric": "fact",
+      "note": "The take says the systems are meant for disease research. The claims file only quoted the grid half (c4). The Tribune quotes Creighton: 'to study diseases, such as cancer and dementia, and to find ways to make the Texas electric grid more efficient'. Add that as its own claim before DISEASE RESEARCH goes on screen."
+     },
+     {
+      "role": "fact_checker",
+      "at": "s1-a, s3-a and s7-a number plates",
+      "rubric": "fact",
+      "note": "$25.7M, UP TO $40M and $71M are the Tribune's figures; each must carry PER TEXAS TRIBUNE at the moment it appears, and the 40 must keep 'UP TO'."
+     },
+     {
+      "role": "fact_checker",
+      "at": "s1-d empty chairs, s2-a name plate",
+      "rubric": "fact",
+      "note": "The source does not give the number of regents, so the table must not show a countable row, and the film must not draw a face for Cody Campbell; only his name and title may appear, as said in L3."
+     },
+     {
+      "role": "fact_checker",
+      "at": "s2-b OFFER EXPIRES, s5-a grant",
+      "rubric": "fact",
+      "note": "The offer 'was set to expire' that day and the grant was only 'expected'. The stamp must not say EXPIRED and the grant must not be drawn as money received."
+     }
+    ],
+    "responses": [
+     {
+      "note": 1,
+      "decision": "accept",
+      "reason": "",
+      "change": "The purchase order was rebuilt shorter (y 330 to 1030) so the signature line and its question sit at y 840 to 900, above the caption band; the folder moved below the band."
+     },
+     {
+      "note": 2,
+      "decision": "counter",
+      "reason": "The take says 'twenty-five point seven' in 0.4 seconds, and one cue holding the whole number runs over the 20 characters a second limit, so the split stays.",
+      "change": "The re-chunker now never splits words spoken less than 0.15s apart, which keeps 'point seven' and 'point five' whole."
+     },
+     {
+      "note": 3,
+      "decision": "accept",
+      "reason": "",
+      "change": "The clock stays at the top and the offer card moved below the caption band, where the stamp now lands in clear view."
+     },
+     {
+      "note": 4,
+      "decision": "accept",
+      "reason": "",
+      "change": "The ledger line moved up to y 640: the grant outline stands above it, the debt hangs below it, and the dashed arrow runs between them above the captions."
+     },
+     {
+      "note": 5,
+      "decision": "accept",
+      "reason": "",
+      "change": "The bar's base moved up to y 1060 at 15 px per million; the $25.7M and $12.5M plates sit beside their blocks above the caption band."
+     },
+     {
+      "note": 6,
+      "decision": "accept",
+      "reason": "",
+      "change": "Both boxes moved up to y 700 and 880, with the question mark between them."
+     },
+     {
+      "note": 7,
+      "decision": "reject",
+      "reason": "The lean lane cuts on the pause before each sentence and true J or L cuts need a voice and picture offset the lane does not offer; this item is scored no, not faked.",
+      "change": ""
+     },
+     {
+      "note": 8,
+      "decision": "accept",
+      "reason": "",
+      "change": "Claim c4c added to claims.json with the Tribune's own sentence, and scene s4 now names c4 and c4c."
+     },
+     {
+      "note": 9,
+      "decision": "accept",
+      "reason": "",
+      "change": "Each number plate has a PER TEXAS TRIBUNE plate under it at the same moment; the 40 reads UP TO $40M."
+     },
+     {
+      "note": 10,
+      "decision": "accept",
+      "reason": "",
+      "change": "The chairs run off both edges with no end in view, and Cody Campbell appears only as the name plate BOARD CHAIR CODY CAMPBELL while the voice says it; no character stands for him."
+     },
+     {
+      "note": 11,
+      "decision": "accept",
+      "reason": "",
+      "change": "The stamp plate reads OFFER EXPIRES, matching 'set to expire', and the grant is a dashed outline labelled EXPECTED STATE GRANT."
+     }
+    ],
+    "judge": {},
+    "moderator": {
+     "ended": "revise",
+     "why": "Nine notes accepted with changes, one countered and one rejected with reasons. Re-render the animatic and score again."
+    }
+   },
+   {
+    "watched": "animatic draft 2 with the round 1 changes, 19 sampled frames",
+    "notes": [],
+    "responses": [],
+    "judge": {
+     "model_note": "Judged by the same model that directed; no judge from a different model family was available in this run.",
+     "items": {
+      "hook_test_four_questions": {
+       "yes": true,
+       "evidence": "0.22s asks who approved a named sum at a named university, and the amount box is filling on frame 0",
+       "points": 8
+      },
+      "concrete_noun_in_hook": {
+       "yes": true,
+       "evidence": "Nvidia gear and Texas Tech are named in the first line; the $25.7M plate lands at 1.64s",
+       "points": 3
+      },
+      "hook_answered_at_named_second": {
+       "yes": true,
+       "evidence": "hook_answered_at_s 7.35 is 'board chair' in L2, as the pencil signs the order",
+       "points": 3
+      },
+      "first_visual_change_by_1_5s": {
+       "yes": true,
+       "evidence": "the amount box fills from frame 0 and the question rises over the signature line at 0.12s",
+       "points": 3
+      },
+      "nothing_off_hook_first_3s": {
+       "yes": true,
+       "evidence": "0 to 3.5s is only the order, its amount and its empty signature line",
+       "points": 3
+      },
+      "every_link_but_or_therefore": {
+       "yes": true,
+       "evidence": "b1 to b7 link THEREFORE, BUT, THEREFORE, BUT, BUT, THEREFORE, THEREFORE",
+       "points": 5
+      },
+      "stake_line_present": {
+       "yes": true,
+       "evidence": "L8 names what was not provided: the agreement with Nvidia and any word on a security review",
+       "points": 3
+      },
+      "one_new_fact_per_sentence": {
+       "yes": true,
+       "evidence": "each of L2 to L9 adds one sourced fact, claims c1 to c7b",
+       "points": 3
+      },
+      "key_idea_chose_among_three_metaphors": {
+       "yes": true,
+       "evidence": "metaphors_considered lists the cash pallet, the vault door and the order with its empty folder",
+       "points": 4
+      },
+      "every_shot_adds_beyond_words": {
+       "yes": true,
+       "evidence": "each shot's what_it_adds_beyond_the_words passes P4 in director_room check",
+       "points": 6
+      },
+      "no_line_over_3s_without_change": {
+       "yes": true,
+       "evidence": "L3 changes at 10.9, 11.3, 11.9, 12.8, 13.84 and 16.56; L4 at 19.24, 22.01 and 23.05",
+       "points": 4
+      },
+      "one_signal_per_key_word": {
+       "yes": true,
+       "evidence": "each number, name and date gets one plate on its word, nothing doubled",
+       "points": 3
+      },
+      "adjacent_pairs_carry_meaning": {
+       "yes": true,
+       "evidence": "order to racks to signature to empty chairs builds who approved what and how",
+       "points": 4
+      },
+      "sound_off_test_passes_easily": {
+       "yes": true,
+       "evidence": "captions plus plates $25.7M, NO FULL BOARD VOTE, DEC 31, UP TO $40M, AGREEMENT WITH NVIDIA, SECURITY REVIEW?, $71M",
+       "points": 3
+      },
+      "appearances_have_verb_objective_obstacle": {
+       "yes": true,
+       "evidence": "every character in the plan carries acts_on_words, verb, objective and obstacle",
+       "points": 5
+      },
+      "entrances_e1_to_e6_fit": {
+       "yes": true,
+       "evidence": "E5 pops on 'disease research' and 'power grid', E1 elsewhere, nothing slides",
+       "points": 3
+      },
+      "recurring_character_only_for_its_job": {
+       "yes": true,
+       "evidence": "student-nguyen appears only on the closing question, as the cast card says",
+       "points": 3
+      },
+      "moving_holds_one_focal_motion": {
+       "yes": true,
+       "evidence": "people breathe and sway; each shot has one main action on its peak word",
+       "points": 4
+      },
+      "shot_lengths_vary_with_payoff_hold": {
+       "yes": true,
+       "evidence": "shots run 1.8 to 5.7s and s8-b holds the payoff for 2.3s",
+       "points": 4
+      },
+      "half_of_cuts_carry_something": {
+       "yes": true,
+       "evidence": "carry_into_next_cut names a match, motion or shape on 10 of 16 cuts",
+       "points": 4
+      },
+      "at_most_one_in_four_ambient": {
+       "yes": true,
+       "evidence": "no shot is ambient only; every shot has an action peak",
+       "points": 4
+      },
+      "j_or_l_cuts_at_scene_changes": {
+       "yes": false,
+       "evidence": "scene cuts land in the pause before each sentence, no voice overlap across them",
+       "points": 3
+      },
+      "effects_4_to_8_per_45s_with_reason": {
+       "yes": false,
+       "evidence": "11 effects in 55.4s is about 8.9 per 45s, one over the band, though each has a reason",
+       "points": 4
+      },
+      "music_edits_on_downbeats_real_ending": {
+       "yes": false,
+       "evidence": "the edits follow the voice, not the Thinking Music downbeats",
+       "points": 3
+      },
+      "voice_pace_160_185_with_pause": {
+       "yes": true,
+       "evidence": "153 words in about 54.3s is about 169 words a minute, with a 0.42s pause before L10",
+       "points": 3
+      },
+      "loops_to_frame_0": {
+       "yes": true,
+       "evidence": "s8-b ends on the same desk, order and folder in the first frame's framing",
+       "points": 3
+      },
+      "length_within_l3": {
+       "yes": false,
+       "evidence": "55.4s is past the 20 to 35s default of L3",
+       "points": 2
+      }
+     },
+     "hard_fails": [],
+     "score": 88
+    },
+    "moderator": {
+     "ended": "pass",
+     "why": "All fact notes fixed, every note answered, the judge scored 88 with no hard fail."
+    }
+   }
+  ],
+  "approval": {
+   "ruling": "approve",
+   "by": "moderator",
+   "plan_sha256": "473a72607b1fc5d2f740b35c6cec7257382d05e45f9851c2e6e8818b4f957563"
+  }
+ }
+}

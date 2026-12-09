@@ -260,6 +260,34 @@ def spans_mask(spans: list, n: int, step: float) -> np.ndarray:
     return m
 
 
+def voice_only_proof(audio: np.ndarray, stems: dict, voice_spans: list, step: float) -> dict:
+    """For a copy with no music (Pinterest): how far the mix strays from its own stems, and the voice's
+    lowest 3 s margin over everything else in the mix, measured as the main cut's stems are. Empty
+    when the voice stem is missing or too short to measure, so the transcript fallback stays closed."""
+    sv, sx = stems.get("voice"), stems.get("sfx")
+    if not (sv and Path(sv).is_file()):
+        return {}
+    parts = [pcm(Path(sv))] + ([pcm(Path(sx))] if sx and Path(sx).is_file() else [])
+    n = min([len(audio)] + [len(p) for p in parts])
+    if n <= SR:
+        return {}
+    X = np.stack([p[:n] for p in parts], axis=1).astype(np.float64)
+    coef, *_ = np.linalg.lstsq(X, audio[:n].astype(np.float64), rcond=None)
+    out = {"mix_residual_db": round(db(audio[:n] - (X @ coef).astype(np.float32)) - db(audio[:n]), 1)}
+    v = (parts[0][:n] * coef[0]).astype(np.float32)
+    vdb, odb = frame_db(v), frame_db(audio[:n] - v)
+    k = min(len(vdb), len(odb))
+    speaking = (vdb[:k] > -40) & spans_mask(voice_spans, k, step)
+    if speaking.sum() < 5:
+        return out
+    margin = vdb[:k] - odb[:k]
+    win = int(VOICE_WINDOW_S / step)
+    wins = [float(np.median(margin[i:i + win][speaking[i:i + win]]))
+            for i in range(0, k, win // 2) if speaking[i:i + win].sum() >= win // 3]
+    out["voice_floor_db"] = round(min(wins) if wins else float(np.median(margin[speaking])), 1)
+    return out
+
+
 def check(video: Path, kind: str = "main", manifest: dict | None = None, review: dict | None = None,
           plan_check=None, transcript: str | None = None, skip_transcript: bool = False) -> dict:
     """Return {"ok", "problems": [(rule, why)], "facts", "sha256"} for one video file."""
@@ -350,6 +378,11 @@ def check(video: Path, kind: str = "main", manifest: dict | None = None, review:
         if kind == "pinterest":
             if (m or {}).get("music", "none") != "none" or stems.get("music"):
                 problems.append(("pinterest_no_music", "the Pinterest copy carries music"))
+            else:
+                # A voice-only copy is proven from its parts the way the main cut is: its stems (the
+                # voice, and the sound effects when the renderer kept them apart) rebuild the mix, and
+                # the voice clears everything else in it. The transcript fallback below reads these.
+                facts.update(voice_only_proof(audio, stems, voice_spans, step))
         else:
             sv, sm = stems.get("voice"), stems.get("music")
             if not (sv and sm and Path(sv).is_file() and Path(sm).is_file()):
@@ -432,7 +465,9 @@ def check(video: Path, kind: str = "main", manifest: dict | None = None, review:
                 # No transcriber on this machine. The mix is then proven from its parts: the voice in
                 # it is byte for byte the take the aligner transcribed, the stems rebuild the mix to
                 # within RESIDUAL_MAX_DB, and the voice clears the music by VOICE_FLOOR_DB in nine
-                # speech windows out of ten. The report says which path was taken.
+                # speech windows out of ten. A voice-only copy (Pinterest) is held to the same three,
+                # its floor measured over everything in the mix that is not the voice
+                # (voice_only_proof). The report says which path was taken.
                 acc = accuracy(script, take["transcript"])
                 facts.update(script_accuracy=round(acc, 3), script_check="take transcript, mix proven from stems")
                 if acc < SCRIPT_ACCURACY_MIN:

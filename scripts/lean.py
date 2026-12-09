@@ -1518,11 +1518,74 @@ def lyria_mix(board: dict, cmd: list, audio: Path, cut: float) -> bool:
         return False
 
 
+def master_floor_short(v, m, rate: int, spans: list, floor_db: float):
+    """A gain curve (1 where fine) for the music bus that lifts every 3 s speech stretch of the
+    mastered stems to floor_db, measured as video_gate.py measures it; None when none is short."""
+    import numpy as np
+    win = int(0.1 * rate)
+    k = min(len(v), len(m)) // win
+    if k < 30:
+        return None
+    def lv(x):
+        return 20 * np.log10(np.sqrt(np.mean(np.square(x[:k * win].reshape(k, win)), axis=1)) + 1e-9)
+    vdb, mdb = lv(v), lv(m)
+    inside = np.zeros(k, dtype=bool)
+    for a, b in spans:
+        inside[max(0, int(a / 0.1)):min(k, int(np.ceil(b / 0.1)))] = True
+    heard = (vdb > -40) & inside
+    cut = np.zeros(k)
+    for i in range(0, k, 5):
+        sl = slice(i, min(k, i + 30))
+        if heard[sl].sum() >= 10:
+            local = float(np.median((vdb[sl] - mdb[sl])[heard[sl]]))
+            if local < floor_db:
+                cut[sl] = np.minimum(cut[sl], local - floor_db)
+    if cut.min() >= 0:
+        return None
+    cut = np.minimum(cut, np.convolve(cut, np.ones(9) / 9, mode="same"))
+    n = min(len(v), len(m))
+    return 10 ** (np.interp(np.arange(n), np.arange(k) * win + win / 2, cut) / 20)
+
+
+def master_tail_lift(v, m, rate: int, spans: list, want_db: float = 7.0):
+    """A gain curve for the bed: 1 up to the last word, then rising over 0.25 s to the lift that puts
+    the music on the hold (more than 0.4 s from any voice span) want_db over its median while the voice
+    speaks, measured as video_gate.py measures it; None when the hold already sits there or is too short."""
+    import numpy as np
+    win = int(0.1 * rate)
+    k = min(len(v), len(m)) // win
+    if k < 30 or not spans:
+        return None
+    def lv(x):
+        return 20 * np.log10(np.sqrt(np.mean(np.square(x[:k * win].reshape(k, win)), axis=1)) + 1e-9)
+    vdb, mdb = lv(v), lv(m)
+    t = np.arange(k) * 0.1
+    inside = np.zeros(k, dtype=bool)
+    near = np.zeros(k, dtype=bool)
+    for a, b in spans:
+        inside |= (t >= a) & (t < b)
+        near |= (t >= a - 0.4) & (t < b + 0.4)
+    talk = (vdb > -40) & inside
+    hold = ~near & (t > 0.3)
+    if talk.sum() < 5 or hold.sum() < 3:
+        return None
+    depth = float(np.median(mdb[hold]) - np.median(mdb[talk]))
+    if depth >= want_db:
+        return None
+    lift_db = min(9.0, want_db - depth + 0.3)
+    end = max(b for _, b in spans)
+    n = min(len(v), len(m))
+    ts = np.arange(n) / rate
+    ramp = np.clip((ts - (end + 0.1)) / 0.25, 0.0, 1.0)
+    return 10 ** (lift_db * ramp / 20)
+
+
 def master_film(audio: Path, bed, music: dict) -> dict:
     """Lay the bed (or none) under mix.py's voice and sound effects and master the film.
 
     The stems are written at the master's own gain, so voice plus music is the mix sample for
     sample and the gate can prove the voice sits over the music."""
+    import numpy as np
     mixlib = _mixlib()
     if (audio / "mix_stem_voice.wav").is_file() and (audio / "mix_stem_under.wav").is_file():
         voice, rate = mixlib.read_wav(audio / "mix_stem_voice.wav")
@@ -1532,8 +1595,34 @@ def master_film(audio: Path, bed, music: dict) -> dict:
         under = voice * 0.0
     words = read(OUT / "words.json")["words"] if (OUT / "words.json").is_file() else []
     meter = film_meter(rate)
-    bus, bus_report = mixlib.music_bus(voice, bed, under, rate, voice_spans(words))
+    spans = voice_spans(words)
+    bus, bus_report = mixlib.music_bus(voice, bed, under, rate, spans)
     v, m, master = mixlib.master_parts(voice, bus, rate, measure=meter)
+    if bed is not None:
+        # The limiter takes more off the voice's peaks than off the steady bed, so a 3 s stretch can
+        # sit lower after the master than music_bus measured. Measure the mastered stems the way
+        # video_gate.py does and ride the bed down where a stretch falls under the floor, then master again.
+        for _ in range(3):
+            short = master_floor_short(v, m, rate, spans, mixlib.VOICE_FLOOR_DB)
+            if short is None:
+                break
+            u = np.pad(under[:len(bus)], (0, max(0, len(bus) - len(under))))
+            g = np.pad(short, (0, max(0, len(bus) - len(short))), constant_values=1.0)[:len(bus)]
+            bus = (bus - u) * g + u
+            v, m, master = mixlib.master_parts(voice, bus, rate, measure=meter)
+            bus_report["post_master_ride"] = round(float(20 * np.log10(short.min() + 1e-9)), 2)
+        # The bed comes up on the hold after the last word. A take with few pauses leaves only that hold
+        # between lines, and a track's own ending decays there, so the bed is lifted on the hold until it
+        # sits DUCK_LIFT_DB over its level under the voice (at most 9 dB), measured as video_gate.py does.
+        for _ in range(3):
+            lift = master_tail_lift(v, m, rate, spans)
+            if lift is None:
+                break
+            u = np.pad(under[:len(bus)], (0, max(0, len(bus) - len(under))))
+            g = np.pad(lift, (0, max(0, len(bus) - len(lift))), constant_values=lift[-1])[:len(bus)]
+            bus = (bus - u) * g + u
+            v, m, master = mixlib.master_parts(voice, bus, rate, measure=meter)
+            bus_report["tail_lift_db"] = round(float(20 * np.log10(g.max())), 2)
     mixlib.write_wav(OUT / "mix.wav", v + m, rate)
     mixlib.write_wav(OUT / "stem_voice.wav", v, rate)
     mixlib.write_wav(OUT / "stem_music.wav", m, rate)
@@ -1681,11 +1770,24 @@ def render_manifest(video: Path, kind: str, board: dict, plan: Path, plan_sha: s
                 "stems": stems, "music": music,
                 "sfx_cues": [round(float(e["at_s"]), 3) for e in sfx if isinstance(e, dict) and "at_s" in e],
                 "plan": str(plan), "plan_sha256": plan_sha, "beats": beats,
-                "captions": caption_boxes(board.get("captions") or [], caption_voice(board)), "text": [],
+                "captions": caption_boxes(board.get("captions") or [], caption_voice(board)), "text": label_boxes(board),
                 "take": {"voice_sha256": sha(Path(stems["voice"])), "transcript": take_transcript()},
                 "video_sha256": sha(video), "rendered_at": now()}
     write(video.with_name(video.name + ".render.json"), manifest)
     return manifest
+
+
+def label_boxes(board: dict) -> list[dict]:
+    """Every on-screen label a shot on the board names, with its box and its time on
+    screen, so the gate holds the picture's own words to the safe area and sizes (playbook T4, T5)."""
+    out = []
+    for shot in board.get("shots") or []:
+        end = float(shot["start_s"]) + float(shot["duration_s"])
+        for lab in shot.get("labels") or []:
+            out.append({"text": str(lab["text"]), "x": float(lab["x"]), "y": float(lab["y"]), "w": float(lab["w"]),
+                        "h": float(lab["h"]), "px": float(lab["px"]), "start": float(lab["at"]),
+                        "end": float(lab.get("until", end)), "shot": shot.get("id")})
+    return out
 
 
 def gate_env() -> None:
