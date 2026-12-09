@@ -146,7 +146,7 @@ the next film is clearly upgraded, and makes people want to comment.
 Every board dated on or after `look.v3_from` in `config/lean_routine.json` renders in look v3
 (`L time` stamps it). Each film is ART DIRECTED ON ITS OWN in `board.art` (world, palette, plate,
 type, light, texture, lead), and the engine draws the grade, the label plates, the captions, the
-hook, the end card, the people and the outdoor regions from it. Nothing is glass, nothing is candy,
+hook, the people and the outdoor regions from it. There is no end card (docs/video/PLAYBOOK.md L1). Nothing is glass, nothing is candy,
 and only people have faces. What you draw is the episode, in the v3 idiom (Phase 5).
 
 **Read `knowledge/craft/LOOK_V3.md` once, before Phase 3.** It is the blueprint: why, the art
@@ -529,7 +529,8 @@ The rules of the board. `L check --board` enforces every one of them.
 - **Sourced numbers.** At least two labels read `CLAIM · PER SOURCE`: the claim at most thirty
   characters, the source at most twenty four.
 - **The ask** (`ask`, v3). One specific question for the comments, at most fourteen words, ending in
-  a question mark. The end card shows it, and Phase 7's captions end on it.
+  a question mark. The film has no end card (playbook L1), so the ask lives in the post: Phase 7's
+  captions end on it.
 - **The hook is a picture AND a line.** The first frame shows somebody or something already doing
   something. `hook` is the line on that frame: the film's question or stakes in at most eight words,
   never the title, under the same copy rules as the narration. The first sentence pays it off by
@@ -547,7 +548,8 @@ The rules of the board. `L check --board` enforces every one of them.
   today (`pick1` is the freshest) and why the others are `taken`. The owner, December 5th, 2026: "no
   two posts ever should use like the same track back to back." Pick by the film's mood from the
   `pick` tracks only. `L check --board` refuses a taken track, and `L time` swaps one for the
-  closest allowed mood as a last resort. Its credit is added to the end card for you.
+  closest allowed mood as a last resort. Its credit goes into `credits.txt` and the post caption for
+  you, never onto the picture.
 
 Then `L check --board`. Exit 1 is a list of things to fix. Fix them and run it again.
 
@@ -631,6 +633,35 @@ Then `L check --plan` (exit 1 is the list of fixes). Spawn the board critic once
 `prompts/daily/board_critic.md` and answer item 13 on the plan only, and make its top three fixes.
 Then `L time`, then `L still --at ...` on the close
 and wide shots and look at them: a face that is cut off, a person in the air, a prop that floats.
+
+## PHASE 4C: THE SCENE PLAN AND THE ROOM
+
+Every Texas film is planned scene by scene against its voice line, and a director, critic and
+moderator room argues the plan before anything renders (owner, December 9th, 2026: "make sure it's
+good"). Read `docs/video/ROOM.md` for the steps and `docs/video/PLAYBOOK.md` for the rules and the
+scene plan template (section 5). The agents live in `.claude/agents/film-*.md`. The plan is
+`runs/<date>/scene_plan.json`, written from the shot plan above, the script `out/dispatch/vo_script.txt`,
+the word times `out/dispatch/words.json`. `L cut` refuses a final cut without a sealed plan whose
+lines are the board's narration word for word.
+
+1. Spawn `film-producer` with the claims (`out/dispatch/claims.json`) and the board. It writes
+   `runs/<date>/brief.json`. Spawn `film-fact-checker` to sign every claim the script states.
+2. Spawn `film-director` with the brief, the shot plan, the script and the word times. It writes
+   `runs/<date>/scene_plan.json`: for every line its accent word and when the voice says it, every
+   shot's action peaking on that word, the cast who act on named words with their entrance (E1 to
+   E6) and pose swaps on words, the same shots and cues as `out/dispatch/shot_plan.json`. Then run
+   `python3 scripts/director_room.py check runs/<date>/scene_plan.json --script out/dispatch/vo_script.txt --plan-only`
+   and spawn `film-timing-editor`, which runs
+   `python3 scripts/director_room.py timing runs/<date>/scene_plan.json --words out/dispatch/words.json`
+   and fixes what it reports in both plans. Both pass before the room meets, then `L time`.
+3. The room. Spawn `film-naive-viewer`, `film-critic-a`, `film-critic-b` and `film-fact-checker` in
+   ONE message, each writing notes alone. The director answers every note. Spawn `film-judge` to
+   score the plan. Spawn `film-moderator`. It records the round in the plan's room field, with the
+   playbook hash from `python3 scripts/director_room.py playbook`, and ends it on a pass or sends it
+   back.
+4. The seal. The moderator runs
+   `python3 scripts/director_room.py approve runs/<date>/scene_plan.json --script out/dispatch/vo_script.txt`.
+   Never edit the plan after that. A changed line or a moved word means a new round and a new seal.
 
 ## PHASE 5: THE PICTURE
 
@@ -728,8 +759,22 @@ a run renders a frame. Never call the renderer by hand.
    to fifteen minutes to render. Run it in the background and wait on it inside a command. Never
    start a second one while it runs. `L cut --draft` takes about two minutes and is the one to use
    while improving.
-2. `L check`. Exit 1 is a work order: a film that does not play, narration the captions miss,
-   loudness off target, a black picture, a stretch with no new beat, source the lint refuses. Each
+   A final cut needs the sealed plan from Phase 4B. It masters the sound to -14 LUFS with the true
+   peak under -1 dBTP, music from frame 0 and the voice 12 to 15 dB over it (playbook A1 to A4),
+   writes `out/dispatch/film-pinterest.mp4` (the same picture, no music), and writes each cut's
+   `.render.json` for the gate.
+2. Dailies. Run `python3 scripts/video_gate.py frames out/dispatch/film.mp4 --out out/dispatch/watch`
+   and `python3 scripts/video_gate.py frames out/dispatch/film-pinterest.mp4 --out out/dispatch/watch-pinterest`,
+   then spawn `film-judge` with the frames, the plan and the playbook. It watches each cut and writes
+   the judge review files `out/dispatch/film.mp4.review.json` and
+   `out/dispatch/film-pinterest.mp4.review.json` (verdict ship or hold, score, hard fails, every
+   `video_gate.REVIEW_RULES` item with its evidence). Then run
+   `python3 scripts/video_gate.py check out/dispatch/film.mp4` and
+   `python3 scripts/video_gate.py check out/dispatch/film-pinterest.mp4 --kind pinterest`. Both
+   must pass. Each refusal names the playbook rule and why.
+   `L check`. Exit 1 is a work order: a film that does not play, narration the captions miss,
+   loudness off target, a black picture, a stretch with no new beat, source the lint refuses, and
+   every video gate refusal. Each
    takes minutes to fix. Fix, `L cut`, `L check`. Its notes include every stretch where the picture
    barely moves (`scripts/motion_check.py`). Treat each as the weakest shot in the film: give its
    subject an action, then cut again.
@@ -766,6 +811,7 @@ a run renders a frame. Never call the renderer by hand.
      rebuild or redraw the shot, do not adjust it again. When the median has not risen in three
      rounds, `L panel` says so: rebuild the weakest scenes from the board with new staging, acting
      and camera rather than polishing them.
+   - A new cut is a new file, so `film-judge` watches it and writes its review again before the panel.
    - A hard fail is a work order too. It never ships, whatever the score.
    - **SHIP** only at the bar in `config/dispatch_rubric.yaml`, with no hard fail. `L deliver`
      refuses any cut that did not clear it and any open work order. The bar is never moved and a
@@ -781,7 +827,10 @@ no year. No hashtag wall.
 
 Then, in this order. Each step is one command or one tool call.
 
-1. `L deliver`. Copies the edition into `runs/<date>/` and adds it to the ledger.
+1. `L deliver`. Runs the video gate on the film and the Pinterest cut again and refuses on any
+   fail, then copies the edition into `runs/<date>/` (each cut with its `.render.json`,
+   `.review.json` and `.gate.json`, and the stems they name) and adds it to the ledger. The publish
+   helper runs the gate once more on the exact file for every platform before it posts.
 2. `L commit`. Stages and commits it, video files included. Never use a plain `git add` for
    `runs/`. This checkout is sparse and a plain add silently leaves the film out.
 3. `git push -u origin claude/dispatch-<date>`. Open a pull request that is READY, not a draft,

@@ -51,6 +51,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import sys
 import time as clock
 from datetime import datetime, timezone
@@ -661,7 +662,8 @@ def board_problems(board: dict, date: str) -> tuple[list[str], list[str]]:
         except paint.Problem as exc:
             hard.append(str(exc))
     if not str(board.get("credits") or "").strip():
-        soft.append("board.credits is empty. Sources and illustration credit belong on the end card.")
+        soft.append("board.credits is empty. Sources and illustration credit go in the post caption "
+                    "(credits.txt). The film has no end card (playbook L1).")
     try:
         entities = ",".join(board.get("entities") or [])
         if entities:
@@ -767,7 +769,21 @@ def cmd_script(a) -> int:
 # ------------------------------------------------------------------ voice
 
 def lead_s() -> float:
-    return float(cfg()["film"]["voice_lead_s"])
+    """Silence placed ahead of the take, so its first word lands at voice_lead_s (playbook H2:
+    the first word by 0.3 s). A take that already opens on a breath of silence gets less."""
+    want = float(cfg()["film"]["voice_lead_s"])
+    if not (OUT / "vo.wav").is_file():
+        return want
+    import numpy as np
+    x, rate = _mixlib().read_wav(OUT / "vo.wav")
+    win = max(1, int(0.01 * rate))
+    k = len(x) // win
+    if k == 0:
+        return want
+    level = 20 * np.log10(np.sqrt((x[:k * win].reshape(k, win) ** 2).mean(axis=1)) + 1e-9)
+    loud = np.where(level > -40.0)[0]
+    onset = float(loud[0] * win / rate) if len(loud) else 0.0
+    return round(max(0.0, want - onset), 3)
 
 
 # lean.py voice exits with this when Gemini refused for credits or rate: the run parks, never blocks.
@@ -954,6 +970,123 @@ def match_times(tokens: list[str], heard: list[dict]) -> list[float]:
     return [float(c) for c in centers]
 
 
+# ------------------------------------------------------------------ caption boxes
+#
+# The v3 caption bar's own geometry (video-engine/src/look3/CaptionBar.tsx and the width estimate
+# in src/lib/type.ts and src/look3/Plate.tsx), so the render manifest can say where every cue was
+# drawn and video_gate.py can hold it to the playbook (T2, T4, T5). Change them together.
+CAPTION_LEFT, CAPTION_RIGHT, CAPTION_BOTTOM = 120, 900, 1234
+CAPTION_RISE = 6                       # the two-frame settle starts this far below CAPTION_BOTTOM
+CAPTION_PAD_X, CAPTION_PAD_Y = 24, 12
+CAPTION_SIZES = (64, 62, 60)
+CAPTION_EM = {"upper": 0.74, "lower": 0.62, "digit": 0.65, "space": 0.30, "punct": 0.40}
+CAPTION_BOLD = 1.08
+CAPTION_MONO_ADVANCE = 0.6
+# body weight, body tracking, mono, width scale (the slab alone is drawn at 0.95)
+CAPTION_VOICES = {"serif": (700, 0.0, False, 1.0), "grotesk": (600, 0.0, False, 1.0),
+                  "mono": (400, 0.0, True, 1.0), "slab": (500, 0.2, False, 0.95),
+                  "condensed": (700, 0.0, False, 1.0)}
+
+
+def caption_width(s: str, size: float, voice: str) -> float:
+    weight, tracking, mono, scale = CAPTION_VOICES.get(voice, CAPTION_VOICES["grotesk"])
+    if mono:
+        return len(s) * (CAPTION_MONO_ADVANCE * size + tracking)
+    em = 0.0
+    for ch in s:
+        em += CAPTION_EM["space" if ch == " " else "digit" if ch.isdigit() else
+                         "upper" if "A" <= ch <= "Z" else "lower" if "a" <= ch <= "z" else "punct"]
+    if weight >= 600:
+        em *= CAPTION_BOLD
+    return em * size * scale + len(s) * tracking
+
+
+def caption_layout(text: str, voice: str = "grotesk") -> tuple[list[str], int]:
+    """The lines and size CaptionBar.layoutCaption draws: two balanced lines at 64, 62 or 60 px,
+    else the greedy wrap at 60 px (which the gate refuses past two lines)."""
+    inner = (CAPTION_RIGHT - CAPTION_LEFT) - 2 * CAPTION_PAD_X
+    words = text.split()
+
+    def greedy(size):
+        lines, line = [], ""
+        for w in words:
+            cand = f"{line} {w}" if line else w
+            if line and caption_width(cand, size, voice) > inner:
+                lines.append(line)
+                line = w
+            else:
+                line = cand
+        return (lines + [line]) if line else (lines or [""])
+    for size in CAPTION_SIZES:
+        g = greedy(size)
+        if len(g) == 1:
+            return g, size
+        if len(g) > 2:
+            continue
+        best, worst = g, float("inf")
+        for k in range(1, len(words)):
+            a, b = " ".join(words[:k]), " ".join(words[k:])
+            m = max(caption_width(a, size, voice), caption_width(b, size, voice))
+            if m <= inner and m < worst:
+                best, worst = [a, b], m
+        return best, size
+    return greedy(CAPTION_SIZES[-1])[:3], CAPTION_SIZES[-1]
+
+
+def caption_voice(board: dict) -> str:
+    voice = str((board.get("art") or {}).get("type") or "grotesk")
+    return voice if voice in CAPTION_VOICES else "grotesk"
+
+
+def fit_cues(cues: list[dict], words: list[dict], voice: str) -> list[dict]:
+    """Every cue fits the bar in two lines (playbook T2). A cue that does not is split at the word
+    boundary nearest its middle, each half timed from its own words, until all of them fit."""
+    out, cursor = [], 0
+    for c in cues:
+        toks = str(c["text"]).split()
+        span = words[cursor:cursor + len(toks)]
+        aligned = len(span) == len(toks) and all(norm(w.get("word", "")) == norm(t) for w, t in zip(span, toks))
+        if aligned:
+            cursor += len(toks)
+        stack = [(toks, span if aligned else None, float(c["start"]), float(c["end"]))]
+        parts = []
+        while stack:
+            t, sp, a, b = stack.pop(0)
+            if len(caption_layout(" ".join(t), voice)[0]) <= 2 or len(t) < 2 or sp is None:
+                parts.append((t, a, b))
+                continue
+            def score(i):
+                # halves that fit first, then the lower reading speed (T2, 20 characters a second),
+                # then a break after a comma, then the more even halves
+                cut_s = float(sp[i]["start"])
+                a_txt, b_txt = " ".join(t[:i]), " ".join(t[i:])
+                fits = (len(caption_layout(a_txt, voice)[0]) <= 2) + (len(caption_layout(b_txt, voice)[0]) <= 2)
+                cps = max(len(a_txt) / max(0.3, cut_s - 0.04 - a), len(b_txt) / max(0.3, b - cut_s))
+                return (-fits, round(cps, 1), 0 if re.search(r"[,;:]$", t[i - 1]) else 1,
+                        abs(len(a_txt) - len(b_txt)))
+            k = min(range(1, len(t)), key=score)
+            cut = float(sp[k]["start"])
+            stack = [(t[:k], sp[:k], a, round(cut - 0.04, 3)), (t[k:], sp[k:], round(cut, 3), b)] + stack
+        for t, a, b in parts:
+            out.append({**c, "text": " ".join(t), "start": round(a, 3), "end": round(max(b, a + 0.3), 3)})
+    for i, c in enumerate(out):
+        c["id"] = f"c{i + 1}"
+    return out
+
+
+def caption_boxes(captions: list[dict], voice: str) -> list[dict]:
+    """Where the bar draws each cue on the 1080x1920 frame, as the render manifest records it.
+    The box spans the bar's full width and reaches down to where its first frame settles from."""
+    boxes = []
+    for c in captions:
+        lines, size = caption_layout(str(c["text"]), voice)
+        h = len(lines) * round(size * 1.22) + 2 * CAPTION_PAD_Y
+        boxes.append({"start": float(c["start"]), "end": float(c["end"]), "text": str(c["text"]),
+                      "lines": len(lines), "px": size, "x": CAPTION_LEFT, "y": CAPTION_BOTTOM - h,
+                      "w": CAPTION_RIGHT - CAPTION_LEFT, "h": h + CAPTION_RISE})
+    return boxes
+
+
 def cue_spans(tokens: list[str], limit: int = 46) -> list[tuple[int, int]]:
     """Break the script into caption cues at sentence ends, then commas, then the middle."""
     spans, start = [], 0
@@ -1106,9 +1239,10 @@ def timed_board(board: dict, words: list[dict], cues: list[dict]) -> tuple[dict,
         for k, x in enumerate(mine):
             s0 = marks[k]
             s1 = marks[k + 1] if k + 1 < len(marks) else dur
-            flat_shots.append({"transition": "cut", "purpose": "", "carry": "",
-                               "event_id": (events[0]["id"] if events and events[0].get("id") else ""),
-                               **x, "start_s": round(start + s0, 3), "duration_s": round(s1 - s0, 3)})
+            shot = {"transition": "cut", "purpose": "", "carry": "",
+                    "event_id": (events[0]["id"] if events and events[0].get("id") else ""),
+                    **x, "start_s": round(start + s0, 3), "duration_s": round(s1 - s0, 3)}
+            flat_shots.append(shot)
         scenes.append(scene)
     if stage_on(board):
         # the shots come from the plan made against this voice (scripts/shot_plan.py), every cue on its word
@@ -1129,10 +1263,13 @@ def timed_board(board: dict, words: list[dict], cues: list[dict]) -> tuple[dict,
     out["scenes"] = scenes
     out["shots"] = flat_shots
     out["runtime_s"] = story_end
+    fitted = fit_cues(cues, words, caption_voice(board))
     out["captions"] = [{"id": c.get("id", f"c{i + 1}"), "start": float(c["start"]),
                         "end": min(float(c["end"]), story_end), "text": c["text"]}
-                       for i, c in enumerate(cues) if float(c["start"]) < story_end]
-    out["credits_s"] = float(board.get("credits_s") or film["credits_s"])
+                       for i, c in enumerate(fitted) if float(c["start"]) < story_end]
+    # No outro card (playbook L1). The film ends on its last line. The credits text still goes
+    # to credits.txt and to the post caption, never onto the picture.
+    out["credits_s"] = 0.0
     # the renderer turns look v2 on only from this stamp, so a storyboard timed before it stays v1
     out["look"] = look_name(board)
     # the painted look (look3/Painted.tsx) draws a shot's `plate` in place of the code drawing
@@ -1227,7 +1364,7 @@ def cmd_time(a) -> int:
     write(OUT / "storyboard.json", timed)
     write(OUT / "sfx_events.json", sfx)
     (OUT / "credits.txt").write_text(credits + "\n", encoding="utf-8")
-    print(f"lean: timed. Story {timed['runtime_s']:.2f}s plus {timed['credits_s']:.0f}s credits, "
+    print(f"lean: timed. Story {timed['runtime_s']:.2f}s with no end card, "
           f"{len(timed['scenes'])} scenes, {len(timed['shots'])} shots, {len(timed['captions'])} cues, {len(sfx)} sounds.")
     for s in timed["scenes"]:
         print(f"    {s['id']:<5} {s['start_s']:6.2f} to {s['start_s'] + s['duration_s']:6.2f}  {str(s.get('vo', ''))[:56]}")
@@ -1248,114 +1385,292 @@ def frames_of(board: dict) -> int:
     return math.ceil(end * 30 - 1e-6) + credits
 
 
+def voice_spans(words: list[dict], join_s: float = 0.35) -> list[list[float]]:
+    """The voice's phrases on the film's clock: words closer than join_s merge into one span."""
+    spans: list[list[float]] = []
+    for w in words:
+        a, b = float(w["start"]), float(w["end"])
+        if spans and a - spans[-1][1] <= join_s:
+            spans[-1][1] = max(spans[-1][1], b)
+        else:
+            spans.append([a, b])
+    return [[round(a, 3), round(b, 3)] for a, b in spans]
+
+
+def _mixlib():
+    sys.path.insert(0, str(REPO / "scripts"))
+    import mix as mixlib  # scripts/mix.py, the mixer and the film's linear master
+    return mixlib
+
+
+def film_meter(rate: int):
+    """ffmpeg's ebur128, the meter video_gate.py reads, on a candidate master."""
+    mixlib = _mixlib()
+
+    def measure(x):
+        with tempfile.TemporaryDirectory(prefix="lean_meter_") as td:
+            path = Path(td) / "m.wav"
+            mixlib.write_wav(path, x, rate)
+            return loudness(path)
+    return measure
+
+
+def library_bed(board: dict, track: str):
+    """The rotation track prepared, verified against its registry row and read at the voice's rate."""
+    run([PY, "scripts/prepare_music.py", "--track", track, "--out", OUT / "music_bed.wav",
+         "--manifest", OUT / "music_bed.json"], quiet=True)
+    sys.path.insert(0, str(REPO / "scripts"))
+    from prepare_music import verify
+    probs = verify(OUT / "music_bed.json", str(track), OUT / "music_bed.wav")
+    if probs:
+        raise Problem("the prepared bed does not match its registry row: " + "; ".join(probs))
+    bed, rate = _mixlib().read_wav(OUT / "music_bed.wav")
+    return bed, rate
+
+
+def lyria_beat(board: dict, cut: float, rate: int):
+    """One fresh Lyria beat for the film as samples at the voice's rate, with its record.
+
+    The beat is made once per edition and kept as out/dispatch/lyria_beat.* with its record in
+    music_lyria.json, so a re-cut of the same film keeps the same beat and no other film reuses it.
+    Raises when no beat can be made."""
+    date = str(board.get("date") or "")
+    record_path = OUT / "music_lyria.json"
+    sys.path.insert(0, str(REPO / "scripts"))
+    import facebook_music
+    record = read(record_path) if record_path.is_file() else {}
+    beat = Path(str(record.get("file") or ""))
+    if not (record.get("date") == date and beat.is_file() and sha(beat) == record.get("beat_sha256")):
+        text = " ".join(str(board.get(k) or "") for k in ("title", "topic", "beat"))
+        record = facebook_music.make_beat(text, f"film:{date}", cut, OUT / "lyria_beat.mp3",
+                                          under_voice=True, platform="linkedin")
+        record["date"] = date
+        beat = Path(record["file"])
+    with tempfile.TemporaryDirectory(prefix="lean_lyria_") as td:
+        fitted, mono = Path(td) / "bed.wav", Path(td) / "mono.wav"
+        facebook_music.fit_bed(beat, cut, fitted)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(fitted), "-ac", "1", "-ar", str(rate),
+                        "-c:a", "pcm_s16le", str(mono)], check=True, capture_output=True)
+        bed, _ = _mixlib().read_wav(mono)
+    return bed, record
+
+
 def mix(board: dict) -> None:
+    """The film's sound and the Pinterest copy's, mastered to the playbook (A1 to A4).
+
+    mix.py places the voice and the sound effects (unmastered, with stems). master_film lays the
+    bed, ducked 90 ms ahead of each line and set 13.5 dB under the voice, then one linear master
+    takes both to -14 LUFS with the true peak under -1 dBTP."""
     cut = frames_of(board) / 30
     # mix.py loads any storyboard.json beside its output and holds a current-dated one to the
     # retired lane's whole contract. The daily mix is written to its own directory, where there
     # is no board to find, and copied back.
     audio = OUT / "audio"
     audio.mkdir(exist_ok=True)
+    for stale in ("mix.wav", "mix.json", "mix_vo.wav", "mix_pinterest.wav", "stem_voice.wav", "stem_music.wav",
+                  "stem_voice_pinterest.wav"):
+        (OUT / stale).unlink(missing_ok=True)
     cmd = [PY, "scripts/mix.py", "--vo", OUT / "vo.wav", "--sfx", OUT / "sfx_events.json", "--vo-at",
-           str(lead_s()), "--out", audio / "mix.wav", "--cut", f"{cut:.4f}"]
+           str(lead_s()), "--out", audio / "mix.wav", "--cut", f"{cut:.4f}", "--stems", "--no-master"]
     track = (board.get("music") or {}).get("track")
     if track and lyria_turn(board.get("date")) and lyria_mix(board, cmd, audio, cut):
         return
     (OUT / "music_lyria.json").unlink(missing_ok=True)
+    run(cmd)
+    bed, music = None, {"source": "none", "track": "none"}
     if track:
         try:
-            run([PY, "scripts/prepare_music.py", "--track", track, "--out", OUT / "music_bed.wav",
-                 "--manifest", OUT / "music_bed.json"], quiet=True)
-            gap = (board.get("music") or {}).get("gap_db")
-            if gap is None:
-                rows = read(REPO / "config" / "music" / "sources.json")
-                rows = rows.get("tracks", rows) if isinstance(rows, dict) else rows
-                found = [r for r in (rows.values() if isinstance(rows, dict) else rows)
-                         if isinstance(r, dict) and r.get("id") == track]
-                gap = (found[0].get("mix_gap_db") if found else None) or 20
-            cmd += ["--bed", OUT / "music_bed.wav", "--bed-track", track, "--bed-manifest",
-                    OUT / "music_bed.json", "--bed-gap-db", str(gap)]
+            bed, r2 = library_bed(board, track)
+            if r2 != _mixlib().read_wav(audio / "mix.wav")[1]:
+                raise Problem(f"the prepared bed is {r2} Hz, not the voice's rate")
+            music = {"source": "library", "track": track}
         except Problem as exc:
             # Music is never the reason a film does not ship. Without a bed the credit comes off too.
             print(f"lean: the bed {track!r} could not be prepared, so this cut has no music.\n{str(exc)[:300]}")
             (OUT / "music_bed.wav").unlink(missing_ok=True)
-    try:
-        run(cmd)
-    except Problem:
-        if "--bed" not in [str(c) for c in cmd]:
-            raise
-        print("lean: the mix refused the bed, so this cut has no music.")
-        (OUT / "music_bed.wav").unlink(missing_ok=True)
-        run(cmd[:[str(c) for c in cmd].index("--bed")])
-    for name in ("mix.wav", "mix.json", "mix_vo.wav"):
-        if (audio / name).is_file():
-            shutil.copyfile(audio / name, OUT / name)
-    pinterest_mix(cmd, audio)
-
-
-LYRIA_FILM_GAP_DB = 19.0   # where the film's MacLeod beds sit under the voice (sources.json, 19 to 22)
+            bed = None
+    master_film(audio, bed, music)
 
 
 def lyria_mix(board: dict, cmd: list, audio: Path, cut: float) -> bool:
     """The film's mix on a Lyria day: the voice and sound effects with no library bed, then one
-    fresh Lyria beat laid under them. Returns False, having changed nothing that matters, when no
-    beat can be made, and the rotation track plays with its credit as on any other day.
-
-    The beat is made once per edition and kept as out/dispatch/lyria_beat.* with its record in
-    music_lyria.json, so a re-cut of the same film keeps the same beat and no other film reuses it."""
-    date = str(board.get("date") or "")
+    fresh Lyria beat laid under them and mastered like any bed. Returns False, having changed
+    nothing that matters, when no beat can be made, and the rotation track plays with its credit
+    as on any other day."""
     record_path = OUT / "music_lyria.json"
     try:
         run(cmd)
-        for name in ("mix.wav", "mix.json", "mix_vo.wav"):
-            if (audio / name).is_file():
-                shutil.copyfile(audio / name, OUT / name)
-        shutil.copyfile(audio / "mix.wav", OUT / "mix_pinterest.wav")   # Pinterest stays silent
-        sys.path.insert(0, str(REPO / "scripts"))
-        import facebook_music
-        record = read(record_path) if record_path.is_file() else {}
-        beat = Path(str(record.get("file") or ""))
-        if not (record.get("date") == date and beat.is_file() and sha(beat) == record.get("beat_sha256")):
-            text = " ".join(str(board.get(k) or "") for k in ("title", "topic", "beat"))
-            record = facebook_music.make_beat(text, f"film:{date}", cut, OUT / "lyria_beat.mp3",
-                                              under_voice=True, platform="linkedin")
-            record["date"] = date
-            beat = Path(record["file"])
-        record["mix"] = facebook_music.lay_under(OUT / "mix_pinterest.wav", beat, cut, audio / "mix_lyria.wav",
-                                                 gap_db=LYRIA_FILM_GAP_DB)
-        shutil.copyfile(audio / "mix_lyria.wav", OUT / "mix.wav")
+        rate = _mixlib().read_wav(audio / "mix.wav")[1]
+        bed, record = lyria_beat(board, cut, rate)
+        master_film(audio, bed, {"source": "lyria", "track": f"lyria:{record.get('lane')}",
+                                 "lane": record.get("lane")})
+        record["mix"] = {"mode": "under voice", "master": "linear",
+                         **{k: read(OUT / "mix.json")["music_bus"].get(k)
+                            for k in ("voice_over_music_db", "bed_gain_db", "duck_db")},
+                         "lufs": read(OUT / "mix.json")["master"]["lufs"]}
         write(record_path, record)
         (OUT / "music_bed.wav").unlink(missing_ok=True)   # no library bed, so its credit comes off
         print(f"lean: a Lyria day. A fresh {record['lane']} beat plays under the voice, with no credit.")
         return True
-    except (Problem, RuntimeError, OSError, ValueError, subprocess.SubprocessError) as exc:
+    except (Problem, RuntimeError, OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
         record_path.unlink(missing_ok=True)
         print(f"lean: no Lyria beat could be made, so the rotation track plays.\n{str(exc)[:300]}")
         return False
 
 
-def pinterest_mix(cmd: list, audio: Path) -> None:
-    """The Pinterest cut's audio: the same voice and sound effects, with no music bed.
+def master_floor_short(v, m, rate: int, spans: list, floor_db: float):
+    """A gain curve (1 where fine) for the music bus that lifts every 3 s speech stretch of the
+    mastered stems to floor_db, measured as video_gate.py measures it; None when none is short."""
+    import numpy as np
+    win = int(0.1 * rate)
+    k = min(len(v), len(m)) // win
+    if k < 30:
+        return None
+    def lv(x):
+        return 20 * np.log10(np.sqrt(np.mean(np.square(x[:k * win].reshape(k, win)), axis=1)) + 1e-9)
+    vdb, mdb = lv(v), lv(m)
+    inside = np.zeros(k, dtype=bool)
+    for a, b in spans:
+        inside[max(0, int(a / 0.1)):min(k, int(np.ceil(b / 0.1)))] = True
+    heard = (vdb > -40) & inside
+    cut = np.zeros(k)
+    for i in range(0, k, 5):
+        sl = slice(i, min(k, i + 30))
+        if heard[sl].sum() >= 10:
+            local = float(np.median((vdb[sl] - mdb[sl])[heard[sl]]))
+            if local < floor_db:
+                cut[sl] = np.minimum(cut[sl], local - floor_db)
+    if cut.min() >= 0:
+        return None
+    cut = np.minimum(cut, np.convolve(cut, np.ones(9) / 9, mode="same"))
+    n = min(len(v), len(m))
+    return 10 ** (np.interp(np.arange(n), np.arange(k) * win + win / 2, cut) / 20)
+
+
+def master_tail_lift(v, m, rate: int, spans: list, want_db: float = 7.0):
+    """A gain curve for the bed: 1 up to the last word, then rising over 0.25 s to the lift that puts
+    the music on the hold (more than 0.4 s from any voice span) want_db over its median while the voice
+    speaks, measured as video_gate.py measures it; None when the hold already sits there or is too short."""
+    import numpy as np
+    win = int(0.1 * rate)
+    k = min(len(v), len(m)) // win
+    if k < 30 or not spans:
+        return None
+    def lv(x):
+        return 20 * np.log10(np.sqrt(np.mean(np.square(x[:k * win].reshape(k, win)), axis=1)) + 1e-9)
+    vdb, mdb = lv(v), lv(m)
+    t = np.arange(k) * 0.1
+    inside = np.zeros(k, dtype=bool)
+    near = np.zeros(k, dtype=bool)
+    for a, b in spans:
+        inside |= (t >= a) & (t < b)
+        near |= (t >= a - 0.4) & (t < b + 0.4)
+    talk = (vdb > -40) & inside
+    hold = ~near & (t > 0.3)
+    if talk.sum() < 5 or hold.sum() < 3:
+        return None
+    depth = float(np.median(mdb[hold]) - np.median(mdb[talk]))
+    if depth >= want_db:
+        return None
+    lift_db = min(9.0, want_db - depth + 0.3)
+    end = max(b for _, b in spans)
+    n = min(len(v), len(m))
+    ts = np.arange(n) / rate
+    ramp = np.clip((ts - (end + 0.1)) / 0.25, 0.0, 1.0)
+    return 10 ** (lift_db * ramp / 20)
+
+
+def master_film(audio: Path, bed, music: dict) -> dict:
+    """Lay the bed (or none) under mix.py's voice and sound effects and master the film.
+
+    The stems are written at the master's own gain, so voice plus music is the mix sample for
+    sample and the gate can prove the voice sits over the music."""
+    import numpy as np
+    mixlib = _mixlib()
+    if (audio / "mix_stem_voice.wav").is_file() and (audio / "mix_stem_under.wav").is_file():
+        voice, rate = mixlib.read_wav(audio / "mix_stem_voice.wav")
+        under, _ = mixlib.read_wav(audio / "mix_stem_under.wav")
+    else:                                  # a mix.py with no stems: the whole mix counts as the voice
+        voice, rate = mixlib.read_wav(audio / "mix.wav")
+        under = voice * 0.0
+    words = read(OUT / "words.json")["words"] if (OUT / "words.json").is_file() else []
+    meter = film_meter(rate)
+    spans = voice_spans(words)
+    bus, bus_report = mixlib.music_bus(voice, bed, under, rate, spans)
+    v, m, master = mixlib.master_parts(voice, bus, rate, measure=meter)
+    if bed is not None:
+        # The limiter takes more off the voice's peaks than off the steady bed, so a 3 s stretch can
+        # sit lower after the master than music_bus measured. Measure the mastered stems the way
+        # video_gate.py does and ride the bed down where a stretch falls under the floor, then master again.
+        for _ in range(3):
+            short = master_floor_short(v, m, rate, spans, mixlib.VOICE_FLOOR_DB)
+            if short is None:
+                break
+            u = np.pad(under[:len(bus)], (0, max(0, len(bus) - len(under))))
+            g = np.pad(short, (0, max(0, len(bus) - len(short))), constant_values=1.0)[:len(bus)]
+            bus = (bus - u) * g + u
+            v, m, master = mixlib.master_parts(voice, bus, rate, measure=meter)
+            bus_report["post_master_ride"] = round(float(20 * np.log10(short.min() + 1e-9)), 2)
+        # The bed comes up on the hold after the last word. A take with few pauses leaves only that hold
+        # between lines, and a track's own ending decays there, so the bed is lifted on the hold until it
+        # sits DUCK_LIFT_DB over its level under the voice (at most 9 dB), measured as video_gate.py does.
+        for _ in range(3):
+            lift = master_tail_lift(v, m, rate, spans)
+            if lift is None:
+                break
+            u = np.pad(under[:len(bus)], (0, max(0, len(bus) - len(under))))
+            g = np.pad(lift, (0, max(0, len(bus) - len(lift))), constant_values=lift[-1])[:len(bus)]
+            bus = (bus - u) * g + u
+            v, m, master = mixlib.master_parts(voice, bus, rate, measure=meter)
+            bus_report["tail_lift_db"] = round(float(20 * np.log10(g.max())), 2)
+    mixlib.write_wav(OUT / "mix.wav", v + m, rate)
+    mixlib.write_wav(OUT / "stem_voice.wav", v, rate)
+    mixlib.write_wav(OUT / "stem_music.wav", m, rate)
+    report = read(audio / "mix.json") if (audio / "mix.json").is_file() else {}
+    report.update(lufs_target=master["lufs_target"], lufs_achieved=master["lufs"], limiter=True,
+                  lufs_shortfall_db=round(max(0.0, master["lufs_target"] - master["lufs"]), 2),
+                  master=master, music_bus=bus_report, music=music, master_file=str(OUT / "mix.wav"),
+                  master_sha256=sha(OUT / "mix.wav"),
+                  stems={"voice": str(OUT / "stem_voice.wav"), "music": str(OUT / "stem_music.wav")},
+                  mix_notes=["A linear master (one gain and one limiter curve) applied to the voice and the "
+                             "music alike, so the stems sum to the mix. Sample count unchanged."])
+    if music.get("source") == "library":
+        track = music["track"]
+        report.update(bed=True, bed_track_id=track, bed_file=str(OUT / "music_bed.wav"),
+                      bed_file_sha256=sha(OUT / "music_bed.wav"), bed_preparation_manifest=str(OUT / "music_bed.json"))
+        report["tracks"] = [t for t in report.get("tracks", []) if t.get("role") != "bed"] + [
+            {"id": track, "role": "bed", "time_stretch": 1.0, "gain_db": bus_report.get("bed_gain_db"),
+             "voice_over_music_db": bus_report.get("voice_over_music_db")}]
+    else:
+        report.update(bed=music.get("source") == "lyria", bed_track_id=None)
+    if (audio / "mix_vo.wav").is_file():
+        shutil.copyfile(audio / "mix_vo.wav", OUT / "mix_vo.wav")
+    report["pinterest"] = pinterest_mix(voice, under, rate, meter)
+    write(OUT / "mix.json", report)
+    print(f"lean: mastered to {master['lufs']} LUFS, true peak {master['true_peak_dbtp']} dBTP, the voice "
+          f"{bus_report.get('voice_over_music_db')} dB over the music ({music.get('source')}).")
+    return report
+
+
+def pinterest_mix(voice, under, rate: int, meter) -> dict | None:
+    """The Pinterest cut's audio: the same voice and sound effects, with no music bed, mastered
+    to the same -14 LUFS.
 
     Owner, December 3rd, 2026: a Texas AI Docket video pinned to Pinterest was muted for its Kevin
     MacLeod track. Pinterest mutes music it does not see permission for and does not read credits.
     The owner limited the fix to Pinterest and chose no music there. Every other platform keeps the
-    film's MacLeod bed and its credit. A failure here never stops the film: Pinterest is then
+    film's bed and its credit. A failure here never stops the film: Pinterest is then
     reported BLOCKED."""
-    out = audio / "mix_pinterest.wav"
-    for stale in (out, OUT / "mix_pinterest.wav"):
-        stale.unlink(missing_ok=True)
-    args = [str(c) for c in cmd]
+    mixlib = _mixlib()
     try:
-        if "--bed" in args:
-            args = args[:args.index("--bed")]
-            args[args.index("--out") + 1] = str(out)
-            run(args, quiet=True)
-        else:
-            shutil.copyfile(audio / "mix.wav", out)
-        shutil.copyfile(out, OUT / "mix_pinterest.wav")
-    except (Problem, OSError) as exc:
+        pv, pu, pmaster = mixlib.master_parts(voice, under, rate, measure=meter)
+        mixlib.write_wav(OUT / "mix_pinterest.wav", pv + pu, rate)
+        mixlib.write_wav(OUT / "stem_voice_pinterest.wav", pv, rate)
+        return {"master": pmaster, "music": "none", "stems": {"voice": str(OUT / "stem_voice_pinterest.wav")}}
+    except (ValueError, Problem, OSError) as exc:
         print(f"lean: the Pinterest mix without music failed, so Pinterest gets no film today.\n{str(exc)[:300]}")
         (OUT / "mix_pinterest.wav").unlink(missing_ok=True)
+        return None
 
 
 def render(board_file: Path, output: Path, draft: bool) -> None:
@@ -1379,10 +1694,133 @@ def render(board_file: Path, output: Path, draft: bool) -> None:
     print(f"lean: {output.relative_to(REPO) if output.is_relative_to(REPO) else output} in {clock.time() - started:.0f}s")
 
 
+# ------------------------------------------------------------------ the room and the gate
+#
+# Every final cut is planned scene by scene against its voice line and argued by the director,
+# critic and moderator room (docs/video/ROOM.md, scripts/director_room.py) before it renders, and
+# watched and heard by scripts/video_gate.py before it ships (owner, December 9th, 2026:
+# "characters sliding on screen that are completely irrelevant to the words being said").
+
+def _director_room():
+    sys.path.insert(0, str(REPO / "scripts"))
+    import director_room
+    return director_room
+
+
+def _video_gate():
+    sys.path.insert(0, str(REPO / "scripts"))
+    import video_gate
+    return video_gate
+
+
+def plan_path(date: str) -> Path:
+    return run_dir(date) / "scene_plan.json"
+
+
+def room_cleared(date: str, board: dict, words: list[dict]) -> tuple[Path, str, list[dict]]:
+    """The moderator's sealed plan for this narration, held to the voice's word times.
+    Returns its path, its SHA-256 and the beats the cut must move on."""
+    room = _director_room()
+    path = plan_path(date)
+    try:
+        digest = room.require(path)
+    except SystemExit as exc:
+        raise Problem(f"{exc}. Plan the film scene by scene and run the room first "
+                      f"(docs/video/ROOM.md): runs/{date}/scene_plan.json, sealed by "
+                      "`director_room.py approve`. A draft cut (--draft) needs no plan.") from None
+    plan = read(path)
+    said = " ".join(str(ln.get("text", "")) for ln in room.lines_of(plan))
+    if room.norm(said) != room.norm(script_of(board)):
+        raise Problem("the approved plan's lines are not the board's narration word for word. The narration "
+                      "changed after the room sealed the plan. Plan the new lines and run the room again.")
+    timed = room.timing(plan, words)
+    if not timed["ok"]:
+        raise Problem("the voice does not say the plan's words where the plan acts on them:\n  "
+                      + "\n  ".join(timed["problems"][:12]))
+    return path, digest, timed["beats"]
+
+
+def take_transcript() -> str:
+    """What the recognizer heard in the take when the captions were aligned, for the gate's
+    fallback when this machine has no transcriber of its own."""
+    raw = OUT / "align" / "acoustic-asr.json"
+    if not raw.is_file():
+        return ""
+    try:
+        segs = read(raw).get("transcription", [])
+    except (ValueError, AttributeError):
+        return ""
+    return " ".join(str(x.get("text", "")).strip() for x in segs
+                    if not re.fullmatch(r"\[[A-Z0-9_ -]+\]", str(x.get("text", "")).strip(), flags=re.I)).strip()
+
+
+def render_manifest(video: Path, kind: str, board: dict, plan: Path, plan_sha: str, beats: list[dict]) -> dict:
+    """<video>.render.json, what video_gate.py reads: the script, where the voice speaks, the stems
+    the mix was built from, the planned sounds, the plan and its beats, and every caption's box."""
+    words = read(OUT / "words.json")["words"]
+    report = read(OUT / "mix.json") if (OUT / "mix.json").is_file() else {}
+    sfx = read(OUT / "sfx_events.json") if (OUT / "sfx_events.json").is_file() else []
+    if kind == "pinterest":
+        stems = {"voice": str(OUT / "stem_voice_pinterest.wav")}
+        music = "none"
+    else:
+        stems = {"voice": str(OUT / "stem_voice.wav"), "music": str(OUT / "stem_music.wav")}
+        music = str((report.get("music") or {}).get("track") or "none")
+    manifest = {"lane": "film", "kind": kind, "script": script_of(board), "voice_spans": voice_spans(words),
+                "stems": stems, "music": music,
+                "sfx_cues": [round(float(e["at_s"]), 3) for e in sfx if isinstance(e, dict) and "at_s" in e],
+                "plan": str(plan), "plan_sha256": plan_sha, "beats": beats,
+                "captions": caption_boxes(board.get("captions") or [], caption_voice(board)), "text": label_boxes(board),
+                "take": {"voice_sha256": sha(Path(stems["voice"])), "transcript": take_transcript()},
+                "video_sha256": sha(video), "rendered_at": now()}
+    write(video.with_name(video.name + ".render.json"), manifest)
+    return manifest
+
+
+def label_boxes(board: dict) -> list[dict]:
+    """Every on-screen label a shot on the board names, with its box and its time on
+    screen, so the gate holds the picture's own words to the safe area and sizes (playbook T4, T5)."""
+    out = []
+    for shot in board.get("shots") or []:
+        end = float(shot["start_s"]) + float(shot["duration_s"])
+        for lab in shot.get("labels") or []:
+            out.append({"text": str(lab["text"]), "x": float(lab["x"]), "y": float(lab["y"]), "w": float(lab["w"]),
+                        "h": float(lab["h"]), "px": float(lab["px"]), "start": float(lab["at"]),
+                        "end": float(lab.get("until", end)), "shot": shot.get("id")})
+    return out
+
+
+def gate_env() -> None:
+    """The gate listens with the aligner's own pinned whisper model when this machine holds it."""
+    try:
+        sys.path.insert(0, str(REPO / "scripts"))
+        import vo_align
+        model = vo_align.alignment_model()
+        if model.is_file():
+            os.environ.setdefault("DISPATCH_WHISPER_MODEL", str(model))
+    except (OSError, ValueError, KeyError, ImportError):
+        pass
+
+
+def gate(video: Path, kind: str = "main") -> dict:
+    gate_env()
+    vg = _video_gate()
+    res = vg.check(video, kind=kind)
+    vg.write_report(video, res)
+    return res
+
+
+def gate_lines(name: str, res: dict) -> list[str]:
+    return [f"video gate refused {name}: [{rule}] {why}" for rule, why in res.get("problems", [])]
+
+
 def cmd_cut(a) -> int:
     marker()
     cmd_time(a)
     board = read(OUT / "storyboard.json")
+    room = None
+    if not a.draft:
+        room = room_cleared(board.get("date") or marker()["date"], board, read(OUT / "words.json")["words"])
     mix(board)
     if not (OUT / "music_bed.wav").is_file() and (board.get("music") or {}).get("track"):
         # the bed fell out, so its credit must not stay on the card
@@ -1397,6 +1835,18 @@ def cmd_cut(a) -> int:
         run(["ffmpeg", "-v", "error", "-y", "-ss", f"{at:.2f}", "-i", output, "-frames:v", "1", OUT / "poster.png"], quiet=True)
         write(OUT / "film.json", {"film_sha256": sha(output), "board_sha256": sha(OUT / "storyboard.json"),
                                   "rendered_at": now()})
+        board = read(OUT / "storyboard.json")
+        render_manifest(output, "main", board, *room)
+        pin = OUT / "film-pinterest.mp4"
+        pin.unlink(missing_ok=True)
+        if (OUT / "mix_pinterest.wav").is_file():
+            # the film's own 1080 picture over the voice and sound effects with no music
+            run(["ffmpeg", "-v", "error", "-y", "-i", output, "-i", OUT / "mix_pinterest.wav", "-map", "0:v:0",
+                 "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
+                 "-movflags", "+faststart", pin], quiet=True)
+            render_manifest(pin, "pinterest", board, *room)
+        print("lean: NEXT: `python3 scripts/video_gate.py frames out/dispatch/film.mp4 --out out/dispatch/watch`, "
+              "then the film-judge watches both cuts and writes their .review.json, then `lean.py check`.")
     else:
         print("lean: THE ROUGH CUT EXISTS. From here the only question is how good the film gets.")
     return 0
@@ -1647,6 +2097,17 @@ def cmd_check(a) -> int:
         facts = {}
     else:
         hard, soft, facts = film_problems(date)
+        if (OUT / "film.mp4").is_file():
+            res = gate(OUT / "film.mp4")
+            facts["gate"] = {"ok": res["ok"], "facts": res.get("facts", {})}
+            hard += gate_lines("film.mp4", res)
+            pin = OUT / "film-pinterest.mp4"
+            if pin.is_file():
+                res = gate(pin, "pinterest")
+                facts["gate_pinterest"] = {"ok": res["ok"]}
+                hard += gate_lines("film-pinterest.mp4", res)
+            else:
+                soft.append("there is no Pinterest cut (the mix without music failed). Report Pinterest BLOCKED.")
     write(OUT / ("check-plan.json" if a.plan else "check-board.json" if a.board else "check.json"),
           {"date": date, "checked_at": now(), "hard": hard, "soft": soft, "facts": facts,
            "film_sha256": sha(OUT / "film.mp4") if not (a.board or a.plan) and (OUT / "film.mp4").is_file() else None})
@@ -1831,6 +2292,15 @@ def cmd_deliver(a) -> int:
     hard, soft, facts = film_problems(date)
     if hard:
         raise Problem("the film has mechanical faults. Fix them, then deliver:\n  " + "\n  ".join(hard))
+    refused = gate_lines("film.mp4", gate(OUT / "film.mp4"))
+    if (OUT / "film-pinterest.mp4").is_file():
+        refused += gate_lines("film-pinterest.mp4", gate(OUT / "film-pinterest.mp4", "pinterest"))
+    if refused:
+        for line in refused:
+            print(f"  FIX   {line}")
+        raise Problem("the video gate refused the cut, so nothing ships. Each line above names the playbook "
+                      "rule and why. The reports are out/dispatch/film.mp4.gate.json and "
+                      "film-pinterest.mp4.gate.json.")
     card_path = OUT / "report_card.json"
     card = read(card_path) if card_path.is_file() else None
     film = OUT / "film.mp4"
@@ -1863,6 +2333,13 @@ def cmd_deliver(a) -> int:
     board = read(OUT / "storyboard.json")
     board["run_id"] = date
     lyria = read(OUT / "music_lyria.json") if (OUT / "music_lyria.json").is_file() else None
+    # No end card (playbook L1), so the caption carries the library track's attribution. It is added
+    # when missing and never dropped. A Lyria beat or a film with no bed credits nothing.
+    credit = music_credit(board) if (OUT / "music_bed.wav").is_file() and not lyria else ""
+    caption = post.read_text(encoding="utf-8").rstrip()
+    if credit and credit.strip().splitlines()[-1] not in caption:
+        post.write_text(caption + "\n\n" + credit.strip() + "\n", encoding="utf-8")
+        print("lean: the music credit was missing from post.txt, so it was added at the end.")
     if lyria and isinstance(board.get("music"), dict):
         # the rotation track waited unplayed, so the rotation never counts it as this film's
         board["music"] = {**board["music"], "played": "lyria", "lyria_lane": lyria.get("lane")}
@@ -1876,6 +2353,9 @@ def cmd_deliver(a) -> int:
     for stale in ("dispatch-720.mp4", "poster-540.jpg", "dispatch-pinterest.mp4", "dispatch-pinterest.mp4.music.json",
                   "dispatch-facebook.mp4", "dispatch-facebook.mp4.music.json"):
         (dest / stale).unlink(missing_ok=True)
+        for side in (".render.json", ".review.json", ".gate.json"):
+            (dest / (stale + side)).unlink(missing_ok=True)
+    ship_evidence(film, dest / "dispatch.mp4", dest, "dispatch")
     sys.path.insert(0, str(REPO / "scripts"))
     import publish_feed
     publish_feed.renditions(dest)
@@ -1909,21 +2389,45 @@ def cmd_deliver(a) -> int:
     return 0
 
 
+def ship_evidence(src: Path, dst: Path, dest: Path, stem: str) -> None:
+    """Copy a cut's render manifest, judge's review and gate report beside its shipped file, with the
+    manifest's stems copied too (as <stem>.voice.wav and <stem>.music.wav) and its paths pointed at
+    the copies, so the gate can run again on runs/<date>/ at publish time."""
+    m = src.with_name(src.name + ".render.json")
+    if not m.is_file():
+        return
+    manifest = read(m)
+    stems = {}
+    for role, path in (manifest.get("stems") or {}).items():
+        if path and Path(path).is_file():
+            copy = dest / f"{stem}.{role}.wav"
+            shutil.copyfile(path, copy)
+            stems[role] = str(copy)
+    manifest["stems"] = stems
+    if manifest.get("plan") and Path(manifest["plan"]).is_file():
+        planned = dest / "scene_plan.json"
+        if Path(manifest["plan"]).resolve() != planned.resolve():
+            shutil.copyfile(manifest["plan"], planned)
+        manifest["plan"] = str(planned)
+    write(dst.with_name(dst.name + ".render.json"), manifest)
+    for side in (".review.json", ".gate.json"):
+        if src.with_name(src.name + side).is_file():
+            shutil.copyfile(src.with_name(src.name + side), dst.with_name(dst.name + side))
+
+
 def pinterest_cut(dest: Path) -> str | None:
-    """runs/<date>/dispatch-pinterest.mp4, the only file Pinterest gets: the phone rendition's
-    picture (the master's when there is none), untouched, over the mix with no music bed, and a
+    """runs/<date>/dispatch-pinterest.mp4, the only file Pinterest gets: the film's own 1080 picture
+    over the mix with no music bed (made by `lean.py cut`, gated and reviewed like the film), and a
     sidecar recording its SHA-256 and that it carries no music. The Upload-Post helper refuses a
     Pinterest video without that sidecar. Returns the cut's SHA-256, or None when there is none."""
-    audio = OUT / "mix_pinterest.wav"
-    picture = dest / "dispatch-720.mp4" if (dest / "dispatch-720.mp4").is_file() else dest / "dispatch.mp4"
+    made = OUT / "film-pinterest.mp4"
     out = dest / "dispatch-pinterest.mp4"
-    if not audio.is_file():
-        print("lean: no mix without music, so no Pinterest cut. Report Pinterest BLOCKED.")
+    if not made.is_file():
+        print("lean: no cut without music, so no Pinterest cut. Report Pinterest BLOCKED.")
         return None
     try:
-        run(["ffmpeg", "-v", "error", "-y", "-i", picture, "-i", audio, "-map", "0:v:0", "-map", "1:a:0",
-             "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-shortest",
-             "-movflags", "+faststart", out], quiet=True)
+        shutil.copyfile(made, out)
+        ship_evidence(made, out, dest, "dispatch-pinterest")
         seconds = lambda f: float(subprocess.run(
             ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
             capture_output=True, text=True).stdout.strip() or 0)
@@ -1944,7 +2448,7 @@ def facebook_cut(dest: Path, board: dict, date: str) -> dict | None:
 
     Owner, December 6th, 2026: Facebook gets music again. The morning's copyright claims were
     occasional and voice only was an overreaction, so the Facebook copy is the released master itself,
-    byte for byte, with its music and end card, plus a sidecar naming what it plays (`library` with
+    byte for byte, with its music (and no end card, playbook L1), plus a sidecar naming what it plays (`library` with
     the track, `lyria` with the lane, or `none`) that the Upload-Post helper checks. A failure here
     never stops the film: Facebook is then reported BLOCKED."""
     out = dest / "dispatch-facebook.mp4"
@@ -1967,6 +2471,8 @@ def facebook_cut(dest: Path, board: dict, date: str) -> dict | None:
         print(f"lean: the Facebook copy failed, so Facebook gets no film today.\n{str(exc)[:300]}")
         return None
     music = made["music"]
+    if made["sha256"] == sha(master):     # the same bytes, so the same manifest, review and gate report
+        ship_evidence(master, out, dest, "dispatch")
     print(f"  {out.name}  {out.stat().st_size / 1e6:.1f} MB, the master with its music ({music['source']}"
           + (f", {music.get('track') or music.get('lane')}" if music.get("track") or music.get("lane") else "") + ")")
     return {"sha256": made["sha256"], "source": music["source"], "track": music.get("track"),

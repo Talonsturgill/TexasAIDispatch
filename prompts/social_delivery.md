@@ -87,11 +87,13 @@ and YouTube. Facebook receives the complete released film as its Facebook copy
 `runs/<date>/dispatch-facebook.mp4`, with `facebook_media_type=VIDEO` and `video_state=PUBLISHED`,
 never the truncating REELS placement. Owner, December 6th, 2026: Facebook gets music again (the
 morning's copyright claims were occasional, and voice only was an overreaction). `lean.py deliver`
-writes the Facebook copy as the master itself, byte for byte with its music and end card, plus a
+writes the Facebook copy as the master itself, byte for byte with its music, plus a
 `.music.json` naming what it plays (`library` with the track, `lyria` with the lane, or `none`).
 Never post `dispatch.mp4` or `dispatch-720.mp4` to Facebook and never write the sidecar by hand: the
-helper refuses both. **Credit the music in any caption or YouTube description only when `lean.json`
-`music.credit` is non-empty, with exactly those words.** On a Lyria day (`music.source` `lyria`,
+helper refuses both. **The film has no end card (docs/video/PLAYBOOK.md L1), so the post is where the
+music is credited. When `lean.json` `music.credit` is non-empty, every caption and YouTube description
+for the master or the Facebook copy carries it, with exactly those words; add it when it is missing
+and never drop it.** The Pinterest cut plays no music and carries no credit. On a Lyria day (`music.source` `lyria`,
 about one film in three, owner: "it's approved. I don't want to use it for every single post") the
 film plays a fresh beat made for it alone and nothing credits music; the helper refuses a Kevin
 MacLeod credit on a Facebook video that plays no library track. If `lean.json` has no `facebook`,
@@ -106,7 +108,7 @@ December 3rd, 2026, said that line makes the publication read as an automation. 
 strips any such line before a post goes out, so writing one only wastes the caption's last line.
 
 The caption's last line, before any hashtags, is the film's question for the comments, when its storyboard
-has `ask` (look v3, from December 3rd, 2026): the same words the end card shows, on their own line,
+has `ask` (look v3, from December 3rd, 2026): the board's `ask` word for word, on their own line,
 on every feed caption that carries a body (Instagram, TikTok, Facebook, LinkedIn and the YouTube
 description). It is never the opening line and never the YouTube title. The owner asked on December
 2nd, 2026 for films people want to comment on, and that day's analytics showed the two Texas posts
@@ -485,6 +487,13 @@ best Central-time window, so write for the reader who sees it then.
 - **Discord** (dropped by the owner December 2nd, 2026, so it stays unconnected and SKIPPED), at most 2,000 (aim for 300 to 900). A community update: the hook line, a few short
   lines of the facts and what happens next, and a short brand sign-off. Optional
   `discord_alt_text` (at most 1,024, one per attachment, separated by `|`).
+
+**The video gate.** Every video post runs `scripts/video_gate.py` on the exact file first
+(`upload_post_rest.py` does it for each video item; `python3 scripts/video_gate.py check
+runs/<date>/dispatch.mp4`, with `--kind pinterest` for the Pinterest cut, shows the same report). It
+needs the cut's `.render.json` and the judge's `.review.json` beside the file, as `lean.py deliver`
+copies them. A refused file is held, never posted: report that platform BLOCKED with the rule ids
+and reasons the gate printed. Never write or edit a review or a manifest by hand.
 
 **Media.** Upload the released film as a native video, never a link to it. Never trim, speed up,
 crop or re-cut it, and never make a new encode for these platforms.

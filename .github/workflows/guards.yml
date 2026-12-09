@@ -315,6 +315,16 @@ jobs:
           python3 scripts/paint.py --self-test
           bash scripts/run_with_env.sh python3 scripts/lean_facebook_test.py
 
+      - name: The film room before render and the video gate before post
+        run: |
+          # Owner, December 9th, 2026: "characters sliding on screen that are completely irrelevant
+          # to the words being said" and "make sure it's good". A final cut needs the moderator's
+          # sealed scene plan (scripts/director_room.py), rig actors move on spoken words only, and
+          # scripts/video_gate.py watches and listens to the cut, synthesized here with ffmpeg and
+          # mastered by scripts/mix.py, before any platform gets it.
+          python3 scripts/director_room.py playbook
+          bash scripts/run_with_env.sh python3 scripts/film_room_test.py
+
       - name: The id the routine renders is an id the engine registers
         run: |
           # Phase 5 has always run `npx remotion render Dispatch` and Root.tsx registered no such

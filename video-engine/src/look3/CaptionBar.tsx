@@ -1,6 +1,5 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
-import {SAFE_BOTTOM, SAFE_RIGHT} from '../lib/safearea';
 import {DEFAULT_ART, useArtV3, type ArtV3} from './art';
 import {voiceFor} from './fonts';
 import {measureFace, wrapFace} from './Plate';
@@ -12,14 +11,23 @@ import type {Cue, Word} from '../look/Captions';
  *
  * A solid ink bar, the way a documentary subtitles: the film's own ink at 92 percent, a small radius,
  * never a pill. The cue is set in the film's body face in its paper colour, two lines at most, and the
- * word being spoken gets an accent underline. No stroke outline, no glow, no bounce. Same safe area as
- * WordCaptions (left 70, clear of the feed's button rail on the right, bottom edge 24 px above the
- * feed's caption reserve), and the same forced-alignment word clock: no simulated timing.
+ * word being spoken gets an accent underline. No stroke outline, no glow, no bounce. The same
+ * forced-alignment word clock as WordCaptions: no simulated timing.
+ *
+ * THE BOX (December 9th, 2026, docs/video/PLAYBOOK.md T2, T4, T5). All text sits inside x 120 to 900
+ * and y 240 to 1248 on the 1080x1920 frame, with the captions' bottom edge at or above y 1240 (the
+ * Reels and TikTok overlays claim the bottom 35%), set 60 to 72 px in two lines at most.
+ * scripts/lean.py `caption_boxes` mirrors these numbers for the render manifest and
+ * scripts/video_gate.py refuses a cut whose boxes leave them, so change them together.
  */
-const LEFT = 70;
-const WIDTH = SAFE_RIGHT - LEFT;
-const PAD_X = 28, PAD_Y = 14;
-const SIZES = [58, 54, 50, 46, 42];
+export const CAPTION_LEFT = 120;
+export const CAPTION_RIGHT = 900;
+/** the bar's bottom edge, 6 px above the 1240 line so the two-frame settle never crosses it */
+export const CAPTION_BOTTOM = 1234;
+const LEFT = CAPTION_LEFT;
+const WIDTH = CAPTION_RIGHT - CAPTION_LEFT;
+const PAD_X = 24, PAD_Y = 12;
+const SIZES = [64, 62, 60];
 
 const tokenize = (s: string) => s.split(/\s+/).filter(Boolean);
 const bare = (s: string) => s.toLowerCase().replace(/[^a-z0-9%$]/g, '');
@@ -90,7 +98,7 @@ export const CaptionBarFace: React.FC<{cue: Cue; words: Word[]; art: ArtV3; t: n
   const since = (t - cue.start) * fps;
   const rise = Math.max(0, 1 - since / 2) * 6;
   const h = lines.length * lead + PAD_Y * 2;
-  const top = SAFE_BOTTOM - 24 - h;
+  const top = CAPTION_BOTTOM - h;
   let n = -1;
   return (
     <div aria-label="Narration captions" style={{position: 'absolute', left: LEFT, width: WIDTH, top: top + rise, height: h,

@@ -36,6 +36,8 @@ SHA = rest.file_hash(MEDIA)
 # takes only a copy with no music, still refuses this file.
 Path(str(MEDIA) + '.music.json').write_text(json.dumps({'video_sha256': SHA, 'source': 'lyria'}))
 SECOND_SHA = rest.file_hash(SECOND)
+REAL_VIDEO_CLEARED = rest.video_cleared
+rest.video_cleared = lambda path, platform: None  # the gate's own replays live in film_room_test.py
 
 
 def manifest(platform='facebook', kind='video', placement='feed', repo='TexasAIDispatch'):
@@ -46,6 +48,24 @@ def manifest(platform='facebook', kind='video', placement='feed', repo='TexasAID
             'media': [{'path': str(MEDIA), 'sha256': SHA}],
             'title': 'Released daily edition',
             'options': {'facebook_page_id': '2003130316607965' if alaska else '113073681274871'} if platform == 'facebook' else {}}
+
+
+class VideoGateWiringTests(unittest.TestCase):
+    def test_every_automated_video_passes_the_gate(self):
+        seen = []
+        rest.video_cleared = lambda path, platform: seen.append(platform)
+        try:
+            rest.build(manifest('instagram', 'video'))
+        finally:
+            rest.video_cleared = lambda path, platform: None
+        self.assertEqual(seen, ['instagram'])
+
+    def test_a_cut_nobody_watched_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            fake = Path(d) / 'cut.mp4'
+            fake.write_bytes(b'not a video')
+            with self.assertRaisesRegex(ValueError, 'video gate refused'):
+                REAL_VIDEO_CLEARED(fake, 'instagram')
 
 
 class FacebookMusicTests(unittest.TestCase):
