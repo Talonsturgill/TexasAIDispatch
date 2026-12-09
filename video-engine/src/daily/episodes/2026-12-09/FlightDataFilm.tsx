@@ -400,15 +400,16 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     }
     case 'leader-record': {
       const up = ease(clamp01((t - 0.2) / Math.max(1, L * 0.6)));
-      const y = lerp(1000, 720, up);
+      const y = lerp(930, 810, up);
       const zoom = lerp(1, 1.12, ease(clamp01(t / Math.max(1, L))));
       return svg(
+        <g>
         <g transform={`translate(540 900) scale(${zoom}) translate(-540 -900)`}>
           <rect x={-20} y={-20} width={1120} height={1960} fill={mix(p.sky, p.paper, 0.2)} />
-          <rect x={-20} y={1100} width={1120} height={900} fill={mix(p.ground, p.paper, 0.2)} />
-          {Array.from({length: 14}).map((_, i) => <path key={i} d={`M-20 ${1140 + i * 46} L1100 ${1130 + i * 46 + (i % 3) * 4}`} stroke={rgba(p.ink, 0.12)} strokeWidth={3} />)}
+          <rect x={-20} y={1000} width={1120} height={1000} fill={mix(p.ground, p.paper, 0.2)} />
+          {Array.from({length: 14}).map((_, i) => <path key={i} d={`M-20 ${1090 + i * 46} L1100 ${1080 + i * 46 + (i % 3) * 4}`} stroke={rgba(p.ink, 0.12)} strokeWidth={3} />)}
           {[90, 990].map((x, i) => (
-            <g key={i} transform={`translate(${x} 1100)`}>
+            <g key={i} transform={`translate(${x} 1000)`}>
               <path d="M0 0 L0 -170" stroke={mix(p.paper, p.shade, 0.3)} strokeWidth={8} />
               {[0, 1, 2].map((k) => {
                 const a = t * 1.4 + i + (k * Math.PI * 2) / 3;
@@ -416,13 +417,14 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               })}
             </g>
           ))}
-          <ellipse cx={540 + 160 * up} cy={1110} rx={lerp(170, 60, up)} ry={12} fill={rgba(p.ink, lerp(0.2, 0.05, up))} />
+          <ellipse cx={540 + 160 * up} cy={1000} rx={lerp(170, 60, up)} ry={12} fill={rgba(p.ink, lerp(0.2, 0.05, up))} />
           <Heli P={P} x={540} y={y} s={4} fill={mix(p.shade, p.paper, 0.2)} spin={t * 22} air={up > 0.05} />
           {/* the record, at its honest share, laid on the ground the aircraft lifts from */}
-          <g transform="translate(160 1150)">
+          <g transform="translate(160 1030)">
             {Array.from({length: 19}).map((_, i) => [1, 4, 7, 9, 12, 15, 17].includes(i)
               ? <rect key={i} x={i * 40} y={0} width={34} height={44} fill={p.accent} stroke={p.ink} strokeWidth={3} />
               : <rect key={i} x={i * 40} y={0} width={34} height={44} fill={p.paper} stroke={p.accent2} strokeWidth={3} strokeDasharray="6 4" />)}
+          </g>
           </g>
           <g opacity={ease(clamp01((t - 0.2) / 0.4))}>
             <Txt P={P} x={1010} y={480} size={40} anchor="end" spacing={3}>THE PROJECT LEADER</Txt>
