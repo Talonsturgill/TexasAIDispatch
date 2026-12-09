@@ -1473,6 +1473,20 @@ def film_problems(date: str) -> tuple[list[str], list[str], dict]:
         soft += stillness_notes(film, float(board.get("runtime_s") or 0) or None)
     except Exception as exc:   # a note, never a blocker: a decode hiccup must not stop delivery
         soft.append(f"the stillness check could not run ({exc})")
+    # The sound and motion check (owner, December 9th, 2026): the film is watched and listened to as
+    # the helper will before it posts. A failure is a blocker with its work orders, so the run remakes
+    # the film rather than finding out at the upload. The verdict is cached beside the film by SHA256.
+    try:
+        import sound_motion_check
+        verdict = sound_motion_check.cached(film, OUT / "words.json" if (OUT / "words.json").is_file() else None)
+        facts["sound_motion"] = {"passed": verdict["passed"], "sound": verdict["sound"],
+                                 "motion": {k: v for k, v in verdict["motion"].items() if k != "dead_shots"}}
+        for problem, order in zip(verdict["problems"], verdict["work_orders"]):
+            hard.append(f"sound and motion check: {problem}. Work order: {order}")
+        for order in verdict["work_orders"][len(verdict["problems"]):]:
+            hard.append(f"sound and motion check work order: {order}")
+    except Exception as exc:   # an unreadable film is never posted, so it is never delivered either
+        hard.append(f"the sound and motion check could not read the film ({str(exc)[:200]}). Run `lean.py cut` again.")
     return hard, soft, facts
 
 

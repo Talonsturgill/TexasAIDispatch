@@ -23,6 +23,7 @@ import post_windows
 import caption_gate
 import story_guard
 import pacing
+import sound_motion_check
 from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
 
 BASE = 'https://api.upload-post.com/api'
@@ -389,6 +390,27 @@ def video_seconds(path):
         raise ValueError('video duration could not be probed') from None
     require(seconds == seconds and 0 < seconds < float('inf'), 'video duration could not be probed')
     return seconds
+
+
+def sound_motion_verdict(path):
+    """The sound and motion check's verdict on these exact bytes (cached beside the file by SHA256)."""
+    try:
+        return sound_motion_check.cached(Path(path))
+    except (RuntimeError, OSError, ValueError) as error:
+        raise ValueError('sound and motion check could not read the video, so it is not posted: ' + str(error)[:200]) from None
+
+
+def sound_and_motion(media):
+    """Owner, December 9th, 2026: every Texas video is watched and listened to before it posts. Music in
+    from the first frame and under the voice with no clash, a clear voice, and real motion inside the
+    picture, not stills or pictures pushed and slid. A failing video goes back to its run to be remade
+    from the work orders, never posted. On a post the owner asked for directly it is noted instead."""
+    for item in media:
+        verdict = sound_motion_verdict(item['path'])
+        orders = verdict.get('work_orders') or []
+        rule(verdict.get('passed') is True,
+             'sound and motion check failed on ' + Path(item['path']).name + ': ' + '; '.join(verdict.get('problems') or ['no verdict'])
+             + ('. Remake it: ' + '; '.join(orders) if orders else ''))
 
 
 def public_copy_problems(label, text, limit):
@@ -837,6 +859,8 @@ def _build(manifest):
         path = Path(item['path'])
         require(path.is_file(), 'media file missing')
         require(file_hash(path) == item['sha256'], 'local media hash mismatch')
+    if kind == 'video' and user == 'default':
+        sound_and_motion(media)
     require(isinstance(manifest['title'], str) and manifest['title'].strip(), 'title/caption required')
     options = dict(manifest.get('options', {}))
     allowed = NEW_OPTIONS[platform] | {'first_comment'} if platform in NEW_PLATFORMS else OPTIONS[kind]

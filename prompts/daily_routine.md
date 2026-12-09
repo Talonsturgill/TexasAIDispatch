@@ -615,6 +615,13 @@ a run renders a frame. Never call the renderer by hand.
    takes minutes to fix. Fix, `L cut`, `L check`. Its notes include every stretch where the picture
    barely moves (`scripts/motion_check.py`). Treat each as the weakest shot in the film: give its
    subject an action, then cut again.
+   `L check` also runs the sound and motion check (`scripts/sound_motion_check.py`, owner,
+   December 9th, 2026), the same one the publish helper runs before every Texas video posts. It
+   watches and listens to the rendered film: music in from the first frame and ducked under the
+   voice with no clash, a clear voice, and motion INSIDE the picture (mouths, blinks, arms, props
+   acting), not pictures pushed, panned, zoomed or slid. A failure is a blocker that comes back as
+   work orders naming the seconds to rebuild. Rebuild those shots or re-mix, `L cut`, `L check`
+   again. A film that fails it is remade the same day, never posted.
 3. `L frames` writes contact sheets and stills to `out/dispatch/review/`. LOOK at them yourself
    first, with the showstopper test. Anything you can see is wrong, fix before paying for a panel.
    What is on screen always matches the sentence being spoken, figures included.
