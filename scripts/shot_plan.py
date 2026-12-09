@@ -366,7 +366,9 @@ def stage_shots(plan: dict, words: list[dict], scenes: list[dict], story_end: fl
             i = _word_index(words, ref, lo, hi)
             return round(float(words[i]["start"]) + offset, 3)
 
-        scene = next((sc for sc in scenes if sc["start_s"] - 1e-6 <= t0 < sc["start_s"] + sc["duration_s"]), scenes[-1])
+        # a cut lands LEAD_S before its word, so the shot belongs to the scene of that word, not the one before
+        tw = t0 + LEAD_S + 1e-3
+        scene = next((sc for sc in scenes if sc["start_s"] - 1e-6 <= tw < sc["start_s"] + sc["duration_s"]), scenes[-1])
         if s.get("episode_view"):
             out.append({"id": s["id"], "scene_id": scene["id"], "framing": "detail", "view": s["episode_view"],
                         "cast": [], "purpose": s.get("purpose", ""), "line": ln.get("line"), "transition": "cut",

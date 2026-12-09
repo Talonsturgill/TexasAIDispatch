@@ -48,6 +48,8 @@ import {DipPinFilm} from './episodes/2026-12-04/DipPinFilm';
 import {EmptyCabFilm} from './episodes/2026-12-06/EmptyCabFilm';
 import {RackCountFilm} from './episodes/2026-12-07/RackCountFilm';
 import {ErScribeFilm} from './episodes/2026-12-08/ErScribeFilm';
+import {OneToolFilm} from './episodes/2026-12-09/OneToolFilm';
+import {FlightDataFilm} from './episodes/2026-12-09/FlightDataFilm';
 import {KeepingTrapFilm} from './episodes/2026-12-03/KeepingTrapFilm';
 import {LeakReviewFilm} from '../modern/episodes/2026-10-21/LeakReviewFilm';
 
@@ -139,4 +141,6 @@ export const dailyEpisodes: Record<string, React.FC<FilmRenderProps>> = {
   'empty-cab-1206': EmptyCabFilm,
   'rack-count-1207': RackCountFilm,
   'er-scribe-1208': ErScribeFilm,
+  'one-tool-1209': OneToolFilm,
+  'flight-data-1209': FlightDataFilm,
 };
