@@ -375,13 +375,13 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               })}
             </g>
           ))}
-          {[[300, 0], [560, 0.35], [820, 0.7]].map(([x, d], i) => {
-            const up = ease(clamp01((t - 0.3 - d) / Math.max(0.8, L * 0.55)));
-            const y = lerp(1080, 640 + i * 40, up);
+          {[[200, 0], [380, 0.12], [560, 0.24], [740, 0.36], [900, 0.48]].map(([x, d], i) => {
+            const up = ease(clamp01((t - d) / Math.max(0.6, L * 0.3)));
+            const y = lerp(1080, 600 + (i % 2) * 90 + i * 20, up);
             return (
               <g key={i}>
                 <ellipse cx={x + 10} cy={1112} rx={lerp(90, 30, up)} ry={10} fill={rgba(p.ink, lerp(0.22, 0.06, up))} />
-                <Heli P={P} x={x} y={y} s={2.4} fill={p.accent} spin={t * 24 + i} />
+                <Heli P={P} x={x} y={y} s={1.8} fill={p.accent} spin={t * 24 + i} />
               </g>
             );
           })}
