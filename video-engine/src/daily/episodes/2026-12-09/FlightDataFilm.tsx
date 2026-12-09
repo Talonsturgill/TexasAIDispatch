@@ -294,7 +294,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           <Grid P={P} />
           <Head P={P} title="ONE ENGINE" t={t} />
           {/* a turboshaft seen three quarters: the intake face as a fan disc, the casing, the exhaust */}
-          <g transform="translate(560 720)">
+          <g transform="translate(500 760) scale(1.15)">
             <ellipse cx={20} cy={124} rx={330} ry={16} fill={rgba(p.ink, 0.2)} />
             <path d="M-120 112 L-140 124 M160 104 L180 124" stroke={p.ink} strokeWidth={8} />
             <path d="M-200 -120 L 230 -96 C 290 -90, 330 -60, 330 -30 L 330 30 C 330 60, 290 90, 230 96 L -200 120 Z" fill={mix(p.shade, p.paper, 0.4)} stroke={p.ink} strokeWidth={5} />
@@ -309,9 +309,9 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
             <circle cx={-200} cy={0} r={18} fill={p.ink} />
             <path d="M330 -24 L 380 -40 L 380 40 L 330 24 Z" fill={mix(p.shade, p.ink, 0.45)} stroke={p.ink} strokeWidth={4} />
           </g>
-          <rect x={120} y={940} width={840} height={64} fill={mix(p.paper, p.shade, 0.12)} stroke={p.ink} strokeWidth={4} />
-          <rect x={120} y={940} width={840 * (1 - 0.68 * drain)} height={64} fill={p.accent} />
-          <Txt P={P} x={120} y={1040} size={30} anchor="start" spacing={2}>LIFE LEFT</Txt>
+          <rect x={120} y={990} width={840} height={64} fill={mix(p.paper, p.shade, 0.12)} stroke={p.ink} strokeWidth={4} />
+          <rect x={120} y={990} width={840 * (1 - 0.68 * drain)} height={64} fill={p.accent} />
+          <Txt P={P} x={120} y={1090} size={30} anchor="start" spacing={2}>LIFE LEFT</Txt>
           {card > 0 && (
             <g transform={`translate(${lerp(1200, 640, ease(card))} 1120) rotate(-2)`}>
               <rect x={-300} y={-50} width={600} height={100} fill={p.paper} stroke={p.accent} strokeWidth={6} />
