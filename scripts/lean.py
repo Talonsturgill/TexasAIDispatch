@@ -1146,8 +1146,13 @@ def cut_whooshes(board: dict, shots: list[dict], sfx: list[dict]) -> list[dict]:
         return []
     if not (REPO / WHOOSH_WAV).is_file():
         return []
+    stage = stage_on(board)
     out = []
     for k, shot in enumerate(shots[1:], start=1):
+        # a stage film never whips (its camera is its own): a cut on the action is silent, and only a
+        # wipe, someone passing close across the lens, carries the air of that pass
+        if stage and str((shot.get("stage") or {}).get("transition_in") or "") != "wipe":
+            continue
         cut = float(shot["start_s"])
         if any(cut - WHOOSH_CLEAR_S <= float(x["at_s"]) < cut - 0.03 for x in sfx):
             continue
@@ -2393,6 +2398,12 @@ def cmd_selftest(a) -> int:
        and not stage_on({"date": stage_from, "stage": False}))
     import shot_plan
     ok("the shot plan holds (voice first, a purpose on every shot, cues on their words)", shot_plan.selftest() == 0)
+    whoosh_shots = [{"start_s": 0.0, "stage": {}}, {"start_s": 3.0, "stage": {"transition_in": "cut"}},
+                    {"start_s": 6.0, "stage": {"transition_in": "wipe"}}]
+    whooshes = cut_whooshes({"date": stage_from, "look": "v3"}, whoosh_shots, [])
+    ok("a stage film's cuts on the action are silent; only its wipe carries a whoosh",
+       not (REPO / WHOOSH_WAV).is_file() or [w["at_s"] for w in whooshes] == [round(6.0 - WHOOSH_LEAD_S, 3)],
+       str(whooshes))
     print("\nlean selftest: " + ("clean" if not fails else f"{fails} failure(s)"))
     import music_rotation
     ok("the shared music rotation holds", music_rotation.self_test() == 0)
