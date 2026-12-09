@@ -41,8 +41,8 @@ later run, a message that says "partial". While it exits 1, do the next thing it
 test: if the owner read it, would their next words be "so where is the video?" If yes, delete it
 and build the film. None of these is a reason to stop: out of time, context, budget or turns, the
 remaining work is large, the panel scored low, a check keeps failing, CI is red, an older edition
-is unfinished, a tool printed a refusal. And a low score is never a reason to ship: a film under the
-bar goes back through the editing loop (Phase 6) until it clears it.
+is unfinished, a tool printed a refusal. The editing loop (Phase 6) has five rounds to clear the bar
+and the film ships at the end of them. There is no sixth round.
 
 **Scope the film down, never the delivery.** When the run is tight, spend this ladder in order.
 Each rung is a normal run.
@@ -162,10 +162,10 @@ sourced labels and a closing question for the comments (`board.ask`).
 ## THE CLOCK
 
 The routine fires at 05:00 UTC, the first minutes of the edition's day (the edition carries the UTC
-date it fired on). The editing loop has no round cap, so the day itself is the only limit: a film
-has about nineteen hours to clear the bar, and `lean.py status` prints the hours left. A first pass
-takes four to five and a half hours, which leaves room for many more rounds the same day. Never
-skip a day and never carry an edition into the next one. Checkpoints, measured from wake:
+date it fired on). The editing loop has five review rounds (`panel.round_cap` in
+`config/lean_routine.json`, enforced by `lean.py`), and the film ships at the latest after the
+fifth. A first pass takes four to five and a half hours. Never skip a day and never carry an
+edition into the next one. Checkpoints, measured from wake:
 
 | by | this exists |
 |---|---|
@@ -175,12 +175,12 @@ skip a day and never carry an edition into the next one. Checkpoints, measured f
 | 2:10 | the voice is recorded and the board is timed |
 | 3:20 | `out/dispatch/roughcut.mp4`, the WHOLE film, every view drawn at least crudely |
 | 4:30 | the final cut has had two improvement passes and is graded |
-| 5:15 | merged, posted, drafted, if it cleared the bar; otherwise the loop goes on |
+| 5:15 | merged, posted, drafted (by round five at the latest) |
 
 **Use the time.** The first daily run delivered in 76 minutes with a panel median two points under
 the bar, and the judges named the same two faults in every round. Being early with a weak film is
-the same mistake as being late. A cut under the bar at any hour gets another real pass, never a
-delivery.
+the same mistake as being late. A cut under the bar before round five gets another real pass that
+fixes every open work order.
 
 Behind a checkpoint means spend the scope ladder, not skip the checkpoint. Cap the fan-out: at most
 three researchers, one validator, four pitchers, one art director, one board critic, one voice director, three scorers
@@ -801,9 +801,11 @@ a run renders a frame. Never call the renderer by hand.
    command binds the scores to the exact cut they graded. Never write or edit
    `out/dispatch/report_card.json` yourself. If a round was not recorded when it was graded, it is
    gone. Do not reconstruct it.
-6. THE EDITING LOOP (owner, December 9th, 2026: "If something fails, it just needs to get improved
-   until it passes."). The panel answers REVISE or SHIP. There is no round cap.
-   - **REVISE**: the film does not publish. Fix every work order it printed. For each one, look at
+6. THE EDITING LOOP, FIVE ROUNDS (owner, December 9th, 2026: "It should only have five review
+   rounds. It is required to get the video out in five review rounds ... there's no option for
+   failure."). The panel answers REVISE or SHIP and names the round, "round N of 5".
+   - **REVISE**: fix EVERY work order it printed, never just the top two, because there are at most
+     five rounds to clear the bar. For each one, look at
      new stills of that shot, confirm the defect is gone, and record it with
      `L fixed --order <id> --how "<the shot, what changed, how>"`. Then `L cut`, `L check`,
      `L frames` and grade the new cut. The panel refuses to grade while a work order is open.
@@ -812,10 +814,11 @@ a run renders a frame. Never call the renderer by hand.
      rounds, `L panel` says so: rebuild the weakest scenes from the board with new staging, acting
      and camera rather than polishing them.
    - A new cut is a new file, so `film-judge` watches it and writes its review again before the panel.
-   - A hard fail is a work order too. It never ships, whatever the score.
-   - **SHIP** only at the bar in `config/dispatch_rubric.yaml`, with no hard fail. `L deliver`
-     refuses any cut that did not clear it and any open work order. The bar is never moved and a
-     round is never rewritten. Repeat until it passes, the same day.
+   - A hard fail is a work order too. Before round five it goes back through the loop. In round
+     five it is fixed on that cut, recorded with `L fixed`, and the cut ships.
+   - **SHIP** at the bar in `config/dispatch_rubric.yaml`, or at round five, whichever comes first.
+     `L panel` refuses a sixth round and `L deliver` takes the round five cut. Nothing holds, skips
+     or fails the film after that. The bar is never moved and a round is never rewritten.
 
 ## PHASE 7: DELIVER
 
