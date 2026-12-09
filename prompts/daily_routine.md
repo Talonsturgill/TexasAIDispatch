@@ -294,8 +294,10 @@ from the library ... We have coding capabilities. You can code video."* And: *"I
 be like movable."* The Texas library (`scripts/library.py`, `config/library.json`) is ten recurring
 Texans, each as a sheet, five full-body poses and five faces, and sixteen Texas places, each a painted
 backdrop and a foreground layer, all painted once in a feature-animation style. People and layers are
-transparent cutouts. The film moves them in code (`look3/Rig.tsx`): camera moves, parallax, spring
-entrances, breathing, sway, contact shadows, pose and face swaps, the warm light sweep.
+transparent cutouts. From December 10th the film ACTS them in code on the stage (THE STAGE, below):
+rigged puppets that talk, blink, look, nod and gesture on the words, on painted sets shot with a real
+lens. The old slide rig (`look3/Rig.tsx`: whole pictures sliding in and swapping pose on a timer) is
+removed, and a shot that names `rig` is refused.
 
 **NO VIDEO GENERATION, EVER.** No step of this routine calls a video model. Fresh per-film
 paintings are off (`config/paint.json` enabled false), so `L paint` does nothing.
@@ -307,8 +309,8 @@ mechanism, ask, variety). What the library changes:
 - **The story is a small human story** told by the library's cast. Cast a library person in each
   human role ("the ER doctor" is `dr-reyes`) and keep the casting all film. Pick the places that
   fit the county's world. People in the news are role characters, never a real likeness.
-- **Faces carry the cut.** At least half the rig shots hold a face or a person's pose, and the face
-  changes with the beat (`then`: `dr-reyes--face-neutral` to `dr-reyes--face-worried`).
+- **Faces carry the cut.** At least half the shots hold a person, and the face acts with the words
+  (a close-up that speaks the line, an `expr:worried` cue on the word that worries her).
 - **Cut every two or three seconds**: at least eighteen shots. The same backdrop with another
   framing, actor or pose is a new shot.
 - **Everything that is not a person or a place is drawn in code**: icons, maps, county shapes, the
@@ -320,6 +322,40 @@ mechanism, ask, variety). What the library changes:
   backdrop recolored or recropped, a closer framing on a face, a coded map, icon, document or type
   card. Quality comes from the camera, lighting, staging, timing and typography. Never put
   `library_add` on the board; the image model refuses film runs in code.
+
+## THE STAGE: VOICE FIRST, THEN A PICTURE THAT ACTS (from December 10th, 2026)
+
+The owner, December 9th, 2026: *"reverse the order that we're making our videos in."* *"You're
+literally making a fucking slideshow... Our moat is the coding ability. It's the taste."* *"I just
+want it made correctly from the get go."* And: *"Multiple looks. Multiple views... camera tilt, pan,
+moving around."* `docs/engine.md` is the design and the study behind it. Read it once.
+
+From `look.stage_from` in `config/lean_routine.json` (2026-12-10) every film is made in this order:
+
+1. **The board carries the story, not the shots.** Scenes, narration, claims, beats, art, music, as
+   before, and NO `shots` (`L check --board` refuses them on a stage board).
+2. **The voice is locked** (`L voice`). It stops there and tells you to plan.
+3. **The shot plan, line by line, against the words actually spoken** (PHASE 4b): `L plan`, fill
+   `out/dispatch/shot_plan.json`, `L check --plan`.
+4. **`L time`** puts the plan's shots on the clock as stage shots, every cue on its word.
+5. The cut, the check (its sound and motion check is THE ACTING CHECK), the editing loop (Phase 6) and delivery.
+
+The stage (`video-engine/src/stage/`): every library person is a rigged puppet cut from their own
+paintings (face mesh and joints in `landmarks.json`): head turns and nods, eyes that look, blinks,
+breathing, arms that gesture with anticipation and follow-through, a mouth driven by the voice's
+syllables and loudness, expressions borrowed from their own face paintings. Every library place is a
+set with depth, shot through a lens that can push, pull, dolly, truck, pan, tilt, crane, arc and rack
+focus, with real parallax. Props act on words: a phone that rings, a monitor cart that types or rings
+out a call, a stretcher that rolls, a chart that fills, a map that draws its route. Looks: wide, two,
+medium, close, insert, ots, reverse. Joins: cut (on the action), wipe (behind someone passing the
+lens), focus (rack out and in), dip (a jump in time).
+
+**THE ACTING CHECK** is the motion half of the sound and motion check (`scripts/sound_motion_check.py`,
+inside `L check`, and again before anything posts). It measures the cut: change inside characters and
+objects that no rigid move explains (a mouth, a blink, an arm, typed text), against whole pictures
+sliding, panning or zooming. A film that fails it gets work orders naming its dead stretches by time.
+**A refused film is rebuilt the same day, never skipped:** give those shots a speaker, a gesture or look
+on a word, or a prop that acts, `L time`, `L cut`, `L check`.
 
 ## PHASE 3: THE WRITERS ROOM AND THE BOARD
 
@@ -437,9 +473,7 @@ ONLY copy of the script (`L script` writes `vo_script.txt` from it).
           {"id": "s1-pin", "at_phrase": "a company located", "duration_s": 1.0, "sound": "field_marker",
            "label": "Built in Austin",
            "draw": {"subject": "a map pin", "action": "drops on Austin and a line runs to the pad"}}]}],
-     "shots": [
-       {"id": "s1-a", "scene_id": "s1", "framing": "wide", "view": "pad-wide", "cast": ["pilot-okonkwo"]},
-       {"id": "s1-b", "scene_id": "s1", "framing": "close", "view": "drone-close", "at_phrase": "a company located"}]}
+     "shots": "(a board before stage_from only. A stage board has no shots: they are planned after the voice, PHASE 4b)"}
 
 The rules of the board. `L check --board` enforces every one of them.
 
@@ -451,7 +485,8 @@ The rules of the board. `L check --board` enforces every one of them.
   scene's narration, or `at`, a fraction of the scene) and a `duration_s`. The first beat of the
   film starts at 0. At least half the beats carry a `label` of thirty characters or fewer: the
   number, name or date just spoken. The film draws it as a boxed chip for you.
-- **Shots.** One camera position each (`view`, a name you choose) with a `framing` of wide, medium,
+- **Shots** (a board before stage_from only; a stage film plans them in PHASE 4b, where the same
+  floors hold). One camera position each (`view`, a name you choose) with a `framing` of wide, medium,
   close, detail, overhead or split. At least fourteen shots and seven distinct views. A view appears
   at most twice. More than half the shots name who is in them in `cast`. On a v3 board each person
   is a NEW role id for this story (`pilot-okonkwo`, `inspector-garza`); at most one cast id may
@@ -475,17 +510,9 @@ The rules of the board. `L check --board` enforces every one of them.
 - **Tone.** `tone` is one of `wonder`, `explainer`, `win`, `watch`, `people`. It picks the film's
   colour grade and is rotated (Phase 1). It is how the story should leave a viewer, never a
   judgment of the people in it.
-- **Rig shots.** A shot that shows a person or a place carries `rig`, with library ids only:
-  `{"bg": "er-hallway--bg", "fg": "er-hallway--fg", "actors": [{"piece": "dr-reyes--walk", "x": 0.35,
-  "enter": "left"}, {"piece": "nurse-okafor--face-worried", "x": 0.72, "then":
-  "nurse-okafor--face-surprised", "then_at": 0.6}]}`. `x` is where the actor stands across the frame
-  (0 to 1), `y` where the feet are (default 0.9; faces sit on the bottom edge), `height` the share of
-  the frame tall (poses about 0.6, faces about 0.56), `flip` mirrors, `enter` is left, right, rise,
-  fade or none, `delay_s` staggers entrances, `then` swaps to another pose or face of the same person
-  at `then_at` of the shot. `fg` is optional and sits nearest the lens. Use `framing` for the camera
-  move. Set `"overlay": true` to draw the episode (labels, props, a chart, a map) over the rig.
-  Diagrams, documents and the mechanism stay drawn in code in `wall_views`. `L check --board`
-  refuses an id the library does not hold.
+- **No rig shots.** The slide rig is retired; a shot with `rig` is refused. People and places are
+  acted on the stage, planned after the voice (PHASE 4b). Diagrams, documents and the mechanism stay
+  drawn in code in `wall_views`, placed in the plan as coded shots (`episode_view`).
 - **No new pieces.** A board never carries `library_add`; a gap is covered in code (see THE
   LIBRARY LOOK).
 - **Music** is optional. `bash scripts/run_with_env.sh python3 scripts/music.py --list --date <date>`
@@ -508,15 +535,64 @@ because a thin film is free to fix here and costs an hour to fix after it is dra
 1. Run `L script`, then spawn one `general-purpose` agent with `model: sonnet`, told to read
    `prompts/daily/vo_director.md` and follow it. It writes `out/dispatch/vo_direction.json`. Skip
    this when the run is behind. The voice works without it.
-2. `L voice`. It makes the Gemini take, soundchecks it word for word, force-aligns the captions and
-   times the board. It retries by itself. If it says a take stumbles on a line, rewrite that line in
-   the board and run it again.
+2. `L voice`. It makes the Gemini take, soundchecks it word for word and force-aligns the captions.
+   On a stage board it stops there: the voice is locked and the picture is planned next (PHASE 4b).
+   On an older board it also times the board. It retries by itself. If it says a take stumbles on a
+   line, rewrite that line in the board and run it again.
 
 From here the film's clock is real. `out/dispatch/storyboard.json` is the timed board, with
 `start_s` and `duration_s` on every scene and shot and `at_s` on every beat. **Never time-stretch
 audio and never hand-edit a caption time.** If the read runs long, cut whole facts and run
 `L voice` again. Adding, moving or relabelling a beat or a shot needs no new voice: edit
 `board.json` and run `L time`.
+
+## PHASE 4b: THE SHOT PLAN (a stage film)
+
+`L plan` writes `out/dispatch/shot_plan.json`: one row per voice line (each caption cue) with its exact
+words and measured times, and an empty `shots` list beside it. It stamps the voice it was made from;
+a plan made before the voice, or for another voice, is refused (`L plan --again` after a new voice
+keeps the shots of every line that did not change). Two columns: the words, and what the screen does
+while they are said. Fill each line's `shots`:
+
+    {"id": "s5-a", "on": "answers",
+     "purpose": "her own language is the point, so we watch her say it, turned to the doctor",
+     "look": "close", "place": "er-hallway", "subject": "teacher-banks",
+     "camera": {"move": "push-in", "land_on": "language"}, "transition_in": "cut",
+     "cast": [{"char": "teacher-banks", "pose": "present", "mark": [-0.95, 4.6], "faces": "right",
+               "speaks": true, "cues": [{"on": "own", "do": "gesture", "hold": 0.9}, {"on": "language", "do": "nod"}]},
+              {"char": "dr-reyes", "pose": "stand", "mark": [0.0, 4.9], "faces": "left"}],
+     "props": [{"kind": "monitor", "at": [-0.5, -1.55, 4.3], "lines": ["ES: ...", "EN: ..."],
+                "cues": [{"on": "writes", "do": "type:1"}]}]}
+
+- `on` is the word the cut lands just before (a line's first shot may leave it out). Every cue, every
+  `land_on` and every `speaks` phrase names words of the voice (`"her#2"` for the second "her").
+- **`purpose` on every shot**: what this shot shows that the words need. Not the words again. A shot
+  without one is refused, and a shot you can't write one for is cut.
+- **Something acts in every frame**, on a word: a person speaks (`speaks`: true for the line's words
+  in the shot, or a phrase), gestures (`gesture`, `point`, `raise`, `open`, `shrug`), nods or shakes,
+  looks (`look:<char>`, `look:monitor`, `look:down`), changes face (`expr:worried`, `expr:smile`,
+  `expr:surprised`, `expr:talking`), walks (`walk_to`), or a prop acts (`ring`, `answer`, `type:N`,
+  `roll`). A close or medium whose subject does nothing is refused. People appear when the line calls
+  for them to act, not to fill the frame.
+- **Cover the scene.** Set the room wide once, then go closer: medium, close, an insert on the thing,
+  a reverse or an over-the-shoulder for the other side. At least three kinds of look in a film, the
+  shot and view floors of `config/lean_routine.json` (`shots_min`, `views_min`), and a new look
+  inside a scene before a new place.
+- **Screen direction holds.** In one place an actor keeps their side and facing from shot to shot.
+  To cross the line, cut through a `reverse`, or set `crosses_line` with the reason.
+- **The camera moves with a reason**: `push-in` that lands on the key word, `truck` to follow,
+  `dolly-in` into a reveal, `pan-to` toward what the voice names, `rack` from one face to another,
+  `hold` when the acting is the point. `python3 scripts/library.py --list` shows the cast and places;
+  `video-engine/src/stage/places.json` holds the sets.
+- **Joins come out of the action**: `cut` on a gesture, `wipe` behind someone crossing the lens,
+  `focus` to rack out and in, `dip` for a jump in time. Never a whip over an empty frame.
+- The mechanism, a document or a diagram is a coded shot: `{"id": ..., "on": ..., "purpose": ...,
+  "episode_view": "<a wall view>"}`, drawn by the day's episode. At most a third of the shots.
+
+Then `L check --plan` (exit 1 is the list of fixes). Spawn the board critic once more, told to read
+`prompts/daily/board_critic.md` and answer item 13 on the plan only, and make its top three fixes.
+Then `L time`, then `L still --at ...` on the close
+and wide shots and look at them: a face that is cut off, a person in the air, a prop that floats.
 
 ## PHASE 5: THE PICTURE
 
@@ -528,12 +604,12 @@ in look v3: the art direction and why, fresh people, a lead with no face, the th
 sourced plates and props placed in hands. Imitate its idiom, not its story. Skim `knowledge/craft/MODERN_FILM.md` for craft only. Its commands are the old
 lane's and are not run.
 
-**The library is the picture** for people and places. The episode draws the `wall_views` (the
-mechanism, documents, maps, any diagram) and the `overlay` shots, in code. Spend the time on the
-rig choices (who, which pose and face, where they stand, when the face changes) and on the stills
-(`L still`), not on redrawing people in code. Look at every rig shot in `L frames`: an actor cut off
-by the frame, standing in the air, too small to read, or the same person twice in one frame gets
-its `rig` fixed and `L time` again.
+**The stage is the picture** for people and places. The episode draws only the `wall_views` (the
+mechanism, documents, maps, any diagram), placed in the plan as coded shots. Spend the time on the
+plan (who acts on which word, which look, which move) and on the stills (`L still`), not on
+redrawing people in code. Look at every stage shot in `L frames`: an actor cut off by the frame,
+standing in the air, too small to read, or a face that does nothing while its line is said gets its
+plan fixed and `L time` again.
 
 **Author the episode.** Create `video-engine/src/daily/episodes/<date>/<Name>Film.tsx` exporting
 one component of type `FilmRenderProps`, and add its import and one line to

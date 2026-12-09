@@ -33,7 +33,7 @@ The owner, December 8th, 2026: "I wanted you to create the library and then use 
 from the library" and "You can code video. That's what the whole purpose is of this whole media
 publication." The December 8th run animated every painting with a paid video model and spent its
 credit before the voice, so no film shipped. No video model is called from this repository: the
-film moves its pictures in code (look3/Painted.tsx, look3/Rig.tsx).
+film moves its pictures in code (look3/Painted.tsx, video-engine/src/stage).
 
 QUALITY, NOT COST
 

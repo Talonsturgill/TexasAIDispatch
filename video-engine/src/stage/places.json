@@ -1,0 +1,266 @@
+{
+ "_why": "Each painted backdrop as a room the camera can move through (Horry, Anjyo and Arai, 'Tour into the picture', SIGGRAPH 1997). vp is the vanishing point in fractions of the painting; it is also where the horizon and the painter's eye height sit. An interior has a back wall (back: left, top, right, bottom in fractions) with floor, ceiling and side walls running from its edges to the frame. An exterior has ground from the horizon down and everything above it on a far plane. eye_m is how high the painter's eye stood, so people are the right size on the floor. ambient is the room's light, measured from the painting by scripts/rig_landmarks.py --places. Values read off a 10 percent grid over each painting, December 9th, 2026.",
+ "places": {
+  "capitol-chamber": {
+   "kind": "interior",
+   "vp": [
+    0.47,
+    0.47
+   ],
+   "back": [
+    0.14,
+    0.27,
+    0.84,
+    0.56
+   ],
+   "eye_m": 1.6
+  },
+  "capitol-exterior": {
+   "kind": "exterior",
+   "vp": [
+    0.5,
+    0.47
+   ],
+   "far_m": 140,
+   "eye_m": 1.6
+  },
+  "classroom": {
+   "kind": "interior",
+   "vp": [
+    0.58,
+    0.45
+   ],
+   "back": [
+    0.34,
+    0.18,
+    0.86,
+    0.53
+   ],
+   "eye_m": 1.55
+  },
+  "commissioners-court": {
+   "kind": "interior",
+   "vp": [
+    0.55,
+    0.45
+   ],
+   "back": [
+    0.3,
+    0.14,
+    0.86,
+    0.52
+   ],
+   "eye_m": 1.55
+  },
+  "datacenter-aisle": {
+   "kind": "interior",
+   "vp": [
+    0.47,
+    0.46
+   ],
+   "back": [
+    0.39,
+    0.3,
+    0.57,
+    0.56
+   ],
+   "eye_m": 1.6
+  },
+  "datacenter-exterior": {
+   "kind": "exterior",
+   "vp": [
+    0.5,
+    0.3
+   ],
+   "far_m": 400,
+   "eye_m": 6.0
+  },
+  "er-hallway": {
+   "kind": "interior",
+   "vp": [
+    0.775,
+    0.5
+   ],
+   "back": [
+    0.62,
+    0.43,
+    0.89,
+    0.565
+   ],
+   "eye_m": 1.55
+  },
+  "exam-room": {
+   "kind": "interior",
+   "vp": [
+    0.5,
+    0.45
+   ],
+   "back": [
+    0.06,
+    0.16,
+    0.96,
+    0.6
+   ],
+   "eye_m": 1.5
+  },
+  "hill-country-road": {
+   "kind": "exterior",
+   "vp": [
+    0.62,
+    0.42
+   ],
+   "far_m": 300,
+   "eye_m": 1.6
+  },
+  "houston-night": {
+   "kind": "exterior",
+   "vp": [
+    0.5,
+    0.44
+   ],
+   "far_m": 900,
+   "eye_m": 9.0
+  },
+  "kitchen-table": {
+   "kind": "interior",
+   "vp": [
+    0.5,
+    0.47
+   ],
+   "back": [
+    0.1,
+    0.1,
+    0.95,
+    0.56
+   ],
+   "eye_m": 1.5
+  },
+  "main-street": {
+   "kind": "exterior",
+   "vp": [
+    0.75,
+    0.5
+   ],
+   "far_m": 220,
+   "eye_m": 1.6
+  },
+  "ranch": {
+   "kind": "exterior",
+   "vp": [
+    0.5,
+    0.42
+   ],
+   "far_m": 500,
+   "eye_m": 1.6
+  },
+  "refinery-coast": {
+   "kind": "exterior",
+   "vp": [
+    0.5,
+    0.44
+   ],
+   "far_m": 600,
+   "eye_m": 4.0
+  },
+  "taqueria": {
+   "kind": "interior",
+   "vp": [
+    0.5,
+    0.44
+   ],
+   "back": [
+    0.02,
+    0.14,
+    0.98,
+    0.6
+   ],
+   "eye_m": 1.55
+  },
+  "wind-farm": {
+   "kind": "exterior",
+   "vp": [
+    0.5,
+    0.43
+   ],
+   "far_m": 800,
+   "eye_m": 1.6
+  }
+ },
+ "ambient": {
+  "capitol-chamber": [
+   97,
+   77,
+   71
+  ],
+  "capitol-exterior": [
+   81,
+   61,
+   58
+  ],
+  "classroom": [
+   112,
+   82,
+   66
+  ],
+  "commissioners-court": [
+   123,
+   82,
+   57
+  ],
+  "datacenter-aisle": [
+   62,
+   78,
+   101
+  ],
+  "datacenter-exterior": [
+   110,
+   68,
+   68
+  ],
+  "er-hallway": [
+   84,
+   65,
+   65
+  ],
+  "exam-room": [
+   92,
+   70,
+   62
+  ],
+  "hill-country-road": [
+   144,
+   107,
+   85
+  ],
+  "houston-night": [
+   87,
+   63,
+   67
+  ],
+  "kitchen-table": [
+   66,
+   42,
+   31
+  ],
+  "main-street": [
+   141,
+   98,
+   77
+  ],
+  "ranch": [
+   161,
+   106,
+   98
+  ],
+  "refinery-coast": [
+   85,
+   55,
+   60
+  ],
+  "wind-farm": [
+   127,
+   66,
+   53
+  ]
+ }
+}

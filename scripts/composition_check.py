@@ -47,6 +47,7 @@ ROOT_TSX = REPO / "video-engine" / "src" / "Root.tsx"
 # "it is a review surface" is what an orphan says about itself.
 BY_HAND = {
     "Daily": "the daily lane's film. scripts/lean.py renders it on every run (cut, still, selftest --render), from Python rather than from a prompt line",
+    "StageLab": "review surface for the stage (video-engine/src/stage): one or more stage shots with no film around them, rendered by hand with --props to look at a rig, a look or a camera move (docs/engine.md)",
     "Proof": "the engine proof scene, rendered when the stack changes",
     "CastSheet": "review surface for the cast rig",
     "FaunaSheet": "review surface for the bestiary",

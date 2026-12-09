@@ -3,7 +3,7 @@
 > **December 8th, 2026, superseded by the library.** The owner: "I wanted you to create the library
 > and then use code to make videos from the library." Fresh per-film paintings are off and no video
 > model is ever called. The cast and places are painted once by `scripts/library.py` and moved in code
-> by `video-engine/src/look3/Rig.tsx`. What follows is kept for the house style the library paints in.
+> as rigged puppets by `video-engine/src/stage/` (docs/engine.md). What follows is kept for the house style the library paints in.
 
 
 ## Why

@@ -30,6 +30,14 @@ You are judging stills and the script, so judge what they can show.
   A new subject at the same angle and size is still the same frame.
 - Is the subject caught acting, mid wind-up, mid leap, landing, reacting, or standing in a neutral
   pose waiting for the next line? A sheet of people standing still is a slideshow however well drawn.
+- On a stage film (`shots[].stage` in the storyboard, `docs/engine.md`): do the people ACT on the
+  words (the speaker's mouth on the line, a gesture or a nod on the stressed word, eyes on what the
+  sentence names), or do whole pictures slide, pan and zoom while nothing inside them moves? Is the
+  scene covered (wide to set it, then closer, an insert on the thing, the other side), with screen
+  direction kept across cuts? A face that is cut off, a limb that tears, a person in the air, or a
+  prop that floats is a defect. `out/dispatch/check.json` holds `facts.sound_motion.motion`:
+  `acting_share` (frames where something inside the picture acts) under 0.5, or `acting_shot_share`
+  (shot time in shots that act) under 0.7, is a slideshow, and its dead stretches are work orders.
 - Is the subject big in the frame, or a small thing on an empty plain?
 - Is the biggest number made into something you can see, or only printed?
 - Is there one object that changes from the first scene to the last, and one image you would remember?
