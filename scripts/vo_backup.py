@@ -77,6 +77,7 @@ def run(script: str, out: Path, n: int = 1) -> int:
             takes.append(t)
             print(f"  {tid}  {t['duration_s']:.1f}s  {t['lufs']:.1f} LUFS  "
                   f"spread {t['pitch_variance_semitones']:.2f} st  (backup {s['name']})")
+            print(f"  {tid} heard: {t['transcript']}")
         except Exception as exc:   # noqa: BLE001
             print(f"  {tid}: backup voice failed: {exc}", file=sys.stderr)
     (out / "takes.json").write_text(json.dumps(takes, indent=2), encoding="utf-8")
