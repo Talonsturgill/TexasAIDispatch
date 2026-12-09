@@ -790,6 +790,98 @@ def lead_s() -> float:
 VOICE_PARK = 75
 
 
+def local_transcript(wav: Path) -> str:
+    """A verbatim transcript of a voice take made on this machine, with no paid call.
+
+    The recognizer is the aligner's own pinned whisper model. It hears a long take as one
+    stream and can drop or swap a word at a phrase seam, so the take is cut at its pauses and
+    each phrase is heard alone with the room tone around it."""
+    import tempfile
+    import wave as wavemod
+    sys.path.insert(0, str(REPO / "scripts"))
+    import numpy as np
+    import vo_align
+    model = vo_align.alignment_model()
+    exe = shutil.which("whisper-cli") or str(Path.home() / ".cache" / "texas-ai-dispatch" / "bin" / "whisper-cli")
+    if not model.is_file() or not Path(exe).is_file():
+        raise Problem("the local recognizer is not provisioned (whisper-cli and its model). Run "
+                      "scripts/cloud_bootstrap.py --install, or pay for a new take.")
+    x, rate = vo_align.read_wav(wav)
+    runs = vo_align.speech_runs(x, rate)
+    chunks: list[list[float]] = []
+    for a0, b0 in runs:
+        if chunks and a0 - chunks[-1][1] < 0.45:
+            chunks[-1][1] = b0
+        else:
+            chunks.append([a0, b0])
+    pieces = []
+    with tempfile.TemporaryDirectory() as td:
+        for i, (a0, b0) in enumerate(chunks):
+            lo, hi = max(0, int((a0 - 0.30) * rate)), min(len(x), int((b0 + 0.30) * rate))
+            seg = x[lo:hi]
+            k = rate // 16000
+            if rate % 16000 or k < 1:
+                raise Problem(f"the saved take is {rate} Hz and must be a multiple of 16000")
+            seg = seg[: len(seg) // k * k].reshape(-1, k).mean(axis=1)
+            pad = np.zeros(int(0.6 * 16000))
+            seg = np.concatenate([pad, seg, pad])
+            path = Path(td) / f"c{i:02d}.wav"
+            with wavemod.open(str(path), "wb") as w:
+                w.setnchannels(1)
+                w.setsampwidth(2)
+                w.setframerate(16000)
+                w.writeframes((np.clip(seg, -1, 1) * 32767).astype("<i2").tobytes())
+            proc = subprocess.run([exe, "-m", str(model), "-f", str(path), "-l", "en", "-nt", "-np", "-bs", "5"],
+                                  capture_output=True, text=True)
+            if proc.returncode != 0:
+                raise Problem(f"whisper-cli failed on phrase {i}: {(proc.stderr or proc.stdout)[-400:]}")
+            text = " ".join(line.strip() for line in proc.stdout.splitlines() if line.strip())
+            pieces.append(re.sub(r"\s+", " ", text).strip())
+    return " ".join(p for p in pieces if p)
+
+
+def lock_saved_take(a, board: dict) -> int:
+    """`voice --take PATH`: lock a voice that was already paid for, with no call to Gemini.
+
+    Owner, December 9th, 2026: "Reuse any paid Gemini output already saved before paying for new
+    output." A take restored from the paid-assets branch goes through the same grade as a fresh
+    one: measured here, heard by the local recognizer, and held to the script by the verbatim
+    soundcheck. If it does not say the script, it is refused and nothing is locked."""
+    sys.path.insert(0, str(REPO / "scripts"))
+    import vo_synth_gemini as synth
+    src = Path(a.take).expanduser().resolve()
+    if not src.is_file():
+        raise Problem(f"--take {src} does not exist")
+    takes = OUT / "takes" / "saved1"
+    takes.mkdir(parents=True, exist_ok=True)
+    wav = takes / "take1.wav"
+    shutil.copyfile(src, wav)
+    import vo_align
+    x, rate = vo_align.read_wav(wav)
+    print(f"lean: locking the saved take {src.name} ({len(x) / rate:.2f} s). No Gemini call.")
+    transcript = local_transcript(wav)
+    print("lean: heard: " + transcript)
+    entry = {"id": "take1", "model": "saved paid take", "voice": "saved", "wav": str(wav),
+             **synth.measure(x, rate), "transcript": transcript, "source": str(src)}
+    write(takes / "takes.json", [entry])
+    script = (OUT / "vo_script.txt").read_text(encoding="utf-8")
+    est = len(script.split()) / 2.3 + 8
+    proc = run([PY, "scripts/vo_soundcheck.py", "--takes", takes / "takes.json", "--script",
+                OUT / "vo_script.txt", "--cut", f"{est:.1f}"], check=False)
+    if proc.returncode != 0 or not re.search(r"chose (take\d+)", proc.stdout):
+        raise Problem("the saved take does not pass the verbatim soundcheck against today's script, so it "
+                      "is not locked. Fix the board's narration to what the take says, or pay for a new take.")
+    shutil.copyfile(wav, OUT / "vo.wav")
+    align()
+    if stage_on(board):
+        (OUT / "shot_plan.json").unlink(missing_ok=True)
+        print("lean: THE VOICE IS LOCKED (saved paid take). Now the picture, line by line: run `lean.py plan`, "
+              "fill out/dispatch/shot_plan.json, then `lean.py check --plan` and `lean.py time`.")
+        return 0
+    return cmd_time(a)
+
+
+
 def cmd_voice(a) -> int:
     date = marker()["date"]
     board = load_board()
@@ -797,6 +889,8 @@ def cmd_voice(a) -> int:
     if hard:
         raise Problem("fix the board before paying for a voice:\n  " + "\n  ".join(hard))
     cmd_script(a)
+    if getattr(a, "take", None):
+        return lock_saved_take(a, board)
     backup = bool(getattr(a, "backup", False))
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key and not backup:
@@ -2989,7 +3083,8 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("init"); p.add_argument("--date", required=True); p.set_defaults(fn=cmd_init)
     sub.add_parser("script").set_defaults(fn=cmd_script)
-    p = sub.add_parser("voice"); p.add_argument("--takes", type=int, default=1); p.add_argument("--backup", action="store_true"); p.set_defaults(fn=cmd_voice)
+    p = sub.add_parser("voice"); p.add_argument("--takes", type=int, default=1); p.add_argument("--backup", action="store_true")
+    p.add_argument("--take", help="lock a paid take already on disk instead of paying for a new one"); p.set_defaults(fn=cmd_voice)
     sub.add_parser("time").set_defaults(fn=cmd_time)
     p = sub.add_parser("paint"); p.add_argument("--plan", action="store_true"); p.add_argument("--proof", action="store_true")
     p.set_defaults(fn=cmd_paint)
