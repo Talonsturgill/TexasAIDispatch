@@ -28,6 +28,10 @@ A SHOT in the plan:
               {"char": "dr-reyes", "pose": "stand", "mark": [0.0, 4.9], "faces": "left"}],
      "props": [{"kind": "monitor", "at": [-0.5, -1.55, 4.3], "lines": ["..."], "cues": [{"on": "writes", "do": "type:1"}]}]}
 
+A shot may instead be a CODED DRAWING the day's episode draws (the mechanism, a document, a map
+diagram): {"id": "s4-m", "on": "sorts", "purpose": "...", "episode_view": "mechanism-sort"}. At most a
+third of the shots, and the view goes in the board's `wall_views`.
+
 WHAT IS REFUSED (each with its fix): a plan made before the voice, or for another voice; a shot with
 no purpose (or one that only repeats the words); a look, place, move, pose or cue word that does not
 exist; a shot where nothing inside the frame acts (no one speaks, gestures, looks, walks, and no prop
@@ -174,12 +178,19 @@ def problems(plan: dict | None, out: Path, words: list[dict], limits: dict | Non
             out_p.append(f"{tag}: a missing or repeated id")
         ids.add(sid)
         purpose = " ".join(str(s.get("purpose") or "").split())
+        coded = bool(s.get("episode_view"))
         if not purpose:
             out_p.append(f"{tag}: no purpose. Say what this shot shows that the words need, or cut the shot")
         elif len(purpose.split()) < 4:
             out_p.append(f"{tag}: purpose {purpose!r} is too thin. Say what the picture shows and why")
         elif norm(purpose.replace(" ", "")) == norm(str(ln.get("text", "")).replace(" ", "")):
             out_p.append(f"{tag}: the purpose repeats the words. Say what the picture adds")
+        if coded:
+            # a coded drawing (the mechanism, a document, a diagram) the day's episode draws in a wall view
+            if not purpose:
+                out_p.append(f"{tag}: no purpose. Say what this shot shows that the words need, or cut the shot")
+            prev = None
+            continue
         look = s.get("look")
         if look not in LOOKS:
             out_p.append(f"{tag}: look {look!r} is not one of {', '.join(LOOKS)}")
@@ -259,10 +270,14 @@ def problems(plan: dict | None, out: Path, words: list[dict], limits: dict | Non
                 out_p.append(f"{tag}: {' and '.join(shared_c)} swap sides from the shot before. Keep their marks, "
                              "or cut through a reverse")
         prev = s
+    coded = [s for _, s in shots if s.get("episode_view")]
+    if shots and len(coded) * 3 > len(shots):
+        out_p.append(f"{len(coded)} of {len(shots)} shots are coded drawings (episode_view). At most a third: the film is "
+                     "people acting on the stage, with the mechanism and documents drawn in code between them")
     if limits and shots:
         if len(shots) < int(limits.get("shots_min", 0)):
             out_p.append(f"{len(shots)} shots; this film needs at least {limits['shots_min']}")
-        views = {(s.get("place"), s.get("look"), s.get("subject")) for _, s in shots}
+        views = {(s.get("place"), s.get("look"), s.get("subject"), s.get("episode_view")) for _, s in shots}
         if len(views) < int(limits.get("views_min", 0)):
             out_p.append(f"{len(views)} distinct looks (place, look, subject); this film needs at least {limits['views_min']}")
         looks = {s.get("look") for _, s in shots}
@@ -351,6 +366,12 @@ def stage_shots(plan: dict, words: list[dict], scenes: list[dict], story_end: fl
             i = _word_index(words, ref, lo, hi)
             return round(float(words[i]["start"]) + offset, 3)
 
+        scene = next((sc for sc in scenes if sc["start_s"] - 1e-6 <= t0 < sc["start_s"] + sc["duration_s"]), scenes[-1])
+        if s.get("episode_view"):
+            out.append({"id": s["id"], "scene_id": scene["id"], "framing": "detail", "view": s["episode_view"],
+                        "cast": [], "purpose": s.get("purpose", ""), "line": ln.get("line"), "transition": "cut",
+                        "start_s": round(t0, 3), "duration_s": round(t1 - t0, 3)})
+            continue
         cast = []
         for c in s.get("cast") or []:
             p = {k: v for k, v in c.items() if k not in ("cues", "speaks")}
@@ -379,7 +400,6 @@ def stage_shots(plan: dict, words: list[dict], scenes: list[dict], story_end: fl
         for key in ("subject", "over", "mirror"):
             if s.get(key) is not None:
                 spec[key] = s[key]
-        scene = next((sc for sc in scenes if sc["start_s"] - 1e-6 <= t0 < sc["start_s"] + sc["duration_s"]), scenes[-1])
         out.append({"id": s["id"], "scene_id": scene["id"], "framing": FRAMING.get(s["look"], "medium"),
                     "view": f"{s['place']}:{s['look']}:{s.get('subject', '')}",
                     "cast": [c.get("char") for c in s.get("cast") or []], "purpose": s.get("purpose", ""),

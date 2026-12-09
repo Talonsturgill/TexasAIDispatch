@@ -15,7 +15,11 @@ Run it through the environment wrapper, from the repository root:
     init --date YYYY-MM-DD     start today's edition. Arms the run, clears nothing it did not make.
     script                     write vo_script.txt from the board's scene narration
     check --board              the board's mechanical faults, before any voice is paid for
-    voice [--takes N]          Gemini TTS, soundcheck, forced alignment, then `time`
+    voice [--takes N]          Gemini TTS, soundcheck, forced alignment, then `time` (a stage film: then `plan`)
+    plan [--again]             AFTER the voice: out/dispatch/shot_plan.json, one row per voice line, for
+                               the director to fill with stage shots (scripts/shot_plan.py)
+    check --plan               the shot plan's faults: a shot with no purpose, a plan older than the
+                               voice, a frame where nothing acts, a jumped line
     time                       put scenes, shots, events, sounds and captions on the measured clock
     still --at 1.5,7,12        render stills from the timed board, half size, to look at
     cut [--draft]              time, mix, render and mux. --draft is the fast rough cut
@@ -229,6 +233,26 @@ def look_v2(board: dict) -> bool:
 
 def look_v3(board: dict) -> bool:
     return look_name(board) == "v3"
+
+
+def stage_on(board: dict) -> bool:
+    """The stage (video-engine/src/stage, December 9th, 2026): rigged puppets on painted sets, planned
+    shot by shot against the locked voice. On for every board dated on or after look.stage_from, or one
+    that says `"stage": true`."""
+    if board.get("stage") is not None:
+        return bool(board.get("stage"))
+    return str(board.get("date") or "") >= str(cfg()["look"].get("stage_from", "9999"))
+
+
+def load_plan() -> dict | None:
+    path = OUT / "shot_plan.json"
+    return read(path) if path.is_file() else None
+
+
+def plan_check(board: dict | None = None) -> list[str]:
+    import shot_plan
+    words = read(OUT / "words.json")["words"] if (OUT / "words.json").is_file() else []
+    return shot_plan.problems(load_plan(), OUT, words, cfg()["film"])
 
 
 def painted_today(date: str) -> bool:
@@ -543,30 +567,12 @@ def _library():
     return library
 
 
-def rig_problems(rig) -> list[str]:
-    """What a shot's `rig` names that the library does not hold (library.py --list shows what it does)."""
-    if not isinstance(rig, dict):
-        return ["rig must be an object with bg, fg and actors"]
+def stage_library_problems() -> list[str]:
+    """The stage draws the painted library (scripts/library.py): it must be on disk before a frame is drawn."""
     lib = _library()
-    c = lib.cfg()
-    if not lib.catalog_path(c).is_file():
-        return ["rig used but the library is not here. Run `library.py --fetch` first"]
-    if any(isinstance(v, dict) and v.get("file") for v in (rig.get("bg"), rig.get("fg"))):
-        return []                                   # already resolved
-    _, probs = lib.resolve_rig(rig, lib.load_catalog(c))
-    return probs
-
-
-def resolve_rig(rig: dict) -> dict:
-    if any(isinstance(v, dict) and v.get("file") for v in (rig.get("bg"), rig.get("fg"))) or \
-            any(isinstance(a, dict) and a.get("file") for a in rig.get("actors") or []):
-        return rig
-    lib = _library()
-    c = lib.cfg()
-    out, probs = lib.resolve_rig(rig, lib.load_catalog(c))
-    if probs or out is None:
-        raise Problem("a shot's rig names pieces the library does not hold: " + "; ".join(probs))
-    return out
+    if not lib.catalog_path(lib.cfg()).is_file():
+        return ["the stage draws the painted library and it is not here. Run `library.py --fetch` first"]
+    return []
 
 
 def board_problems(board: dict, date: str) -> tuple[list[str], list[str]]:
@@ -620,6 +626,11 @@ def board_problems(board: dict, date: str) -> tuple[list[str], list[str]]:
                 hard.append(f"{sid}: claim {cid} is not in claims.json")
             elif claim and not (str(claim.get("url") or "").startswith("http") and str(claim.get("quote") or "").strip()):
                 hard.append(f"claim {cid} needs a fetched url and the verbatim quote it rests on")
+    if stage_on(board):
+        hard += stage_library_problems()
+    if stage_on(board) and board.get("shots"):
+        hard.append("a stage film's shots are planned AFTER the voice, line by line, in out/dispatch/shot_plan.json "
+                    "(`lean.py plan`). Take `shots` off the board")
     shot_ids = set()
     for shot in board.get("shots") or []:
         if shot.get("scene_id") not in ids:
@@ -632,12 +643,14 @@ def board_problems(board: dict, date: str) -> tuple[list[str], list[str]]:
         if not str(shot.get("view") or "").strip():
             hard.append(f"shot {shot.get('id')}: view is missing")
         if shot.get("rig") is not None:
-            hard += [f"shot {shot.get('id')}: {p}" for p in rig_problems(shot.get("rig"))]
+            hard.append(f"shot {shot.get('id')}: the slide rig (look3/Rig.tsx) is retired. Whole pictures sliding in and "
+                        "swapping pose on a timer is a slideshow. Plan the shot on the stage after the voice "
+                        "(`lean.py plan`, scripts/shot_plan.py)")
     words = len(script_of(board).split())
     lo, hi = limits["words_min"], limits["words_max"]
     if words and not lo <= words <= hi:
         hard.append(f"the narration is {words} words; the band is {lo} to {hi}. Add story or cut it, never pad")
-    hard += plan_problems(board, limits, words)
+    hard += plan_problems(board, limits, words, shots=not stage_on(board))
     hard += tone_problems(board, date)
     if look_v3(board):
         hard += art_problems(board) + variety_problems(board, date)
@@ -661,7 +674,7 @@ def board_problems(board: dict, date: str) -> tuple[list[str], list[str]]:
     return hard, soft
 
 
-def plan_problems(board: dict, limits: dict, words: int) -> list[str]:
+def plan_problems(board: dict, limits: dict, words: int, shots: bool = True) -> list[str]:
     """The film on paper, held to the density the sibling Alaska films actually have.
 
     Every fault here is found before a voice is paid for or a frame is drawn, which is the cheapest
@@ -717,6 +730,8 @@ def plan_problems(board: dict, limits: dict, words: int) -> list[str]:
     for s in board.get("scenes") or []:
         if not s.get("visual_events"):
             out.append(f"{s.get('id')}: a scene with no beat is a held slide")
+    if not shots:            # a stage film's shots are held to these floors in its shot plan (shot_plan.py)
+        return out
     shots = board.get("shots") or []
     shots_min = limits["shots_min"]
     if painted:
@@ -797,7 +812,44 @@ def cmd_voice(a) -> int:
                       "an API outage: wait ten minutes inside one command and retry before calling it a blocker.")
     shutil.copyfile(chosen, OUT / "vo.wav")
     align()
+    if stage_on(board):
+        (OUT / "shot_plan.json").unlink(missing_ok=True)   # a plan belongs to one voice
+        print("lean: THE VOICE IS LOCKED. Now the picture, line by line: run `lean.py plan`, fill "
+              "out/dispatch/shot_plan.json, then `lean.py check --plan` and `lean.py time`.")
+        return 0
     return cmd_time(a)
+
+
+def cmd_plan(a) -> int:
+    """After the voice: one row per voice line, its exact words and times, shots to fill."""
+    marker()
+    import shot_plan
+    path = OUT / "shot_plan.json"
+    for name in ("words.json", "captions.json"):
+        if not (OUT / name).is_file():
+            raise Problem(f"out/dispatch/{name} is missing. The voice comes first: run `lean.py voice`.")
+    words = read(OUT / "words.json")["words"]
+    cues = read(OUT / "captions.json")["cues"]
+    try:
+        fresh = shot_plan.scaffold(OUT, words, cues)
+    except shot_plan.PlanProblem as exc:
+        raise Problem(str(exc))
+    if path.is_file() and not a.again:
+        old = read(path)
+        if (old.get("voice") or {}).get("vo_sha256") == fresh["voice"]["vo_sha256"]:
+            print("lean: out/dispatch/shot_plan.json is already planned on this voice. Fill its shots, or "
+                  "`lean.py plan --again` to start over (the shots are kept where their line is unchanged).")
+            return 0
+    if path.is_file():
+        kept = {ln.get("text"): ln.get("shots") or [] for ln in (read(path).get("lines") or [])}
+        for ln in fresh["lines"]:
+            ln["shots"] = kept.get(ln["text"], [])
+    write(path, fresh)
+    print(f"lean: wrote out/dispatch/shot_plan.json, {len(fresh['lines'])} voice lines. For each line write the shots "
+          "that show what its words need: a purpose, a look, a place, who acts on which word, what the camera does.")
+    for ln in fresh["lines"]:
+        print(f"    {ln['line']:<5} {ln['start_s']:6.2f} to {ln['end_s']:6.2f}  {ln['text']}")
+    return 0
 
 
 def vo_seconds() -> float:
@@ -1035,6 +1087,21 @@ def timed_board(board: dict, words: list[dict], cues: list[dict]) -> tuple[dict,
                                "event_id": (events[0]["id"] if events and events[0].get("id") else ""),
                                **x, "start_s": round(start + s0, 3), "duration_s": round(s1 - s0, 3)})
         scenes.append(scene)
+    if stage_on(board):
+        # the shots come from the plan made against this voice (scripts/shot_plan.py), every cue on its word
+        import shot_plan
+        plan = load_plan()
+        found = shot_plan.problems(plan, OUT, words, cfg()["film"]) if plan else ["there is no shot plan"]
+        if found:
+            raise Problem("the shot plan is not ready (`lean.py check --plan`):\n  " + "\n  ".join(found))
+        try:
+            flat_shots = shot_plan.stage_shots(plan, words, scenes, story_end)
+        except shot_plan.PlanProblem as exc:
+            raise Problem(str(exc))
+        env = shot_plan.envelope(OUT / "vo.wav", lead_s())
+        out["stage_env"] = env
+        out["stage_accents"] = shot_plan.accents(words, env)
+        out["motion"] = "off"        # no whip, hit or opening drive over a stage film: its camera is its own
     sfx += cut_whooshes(board, flat_shots, sfx)
     out["scenes"] = scenes
     out["shots"] = flat_shots
@@ -1047,11 +1114,8 @@ def timed_board(board: dict, words: list[dict], cues: list[dict]) -> tuple[dict,
     out["look"] = look_name(board)
     # the painted look (look3/Painted.tsx) draws a shot's `plate` in place of the code drawing
     out["paint"] = any(str(x.get("plate") or "") for x in flat_shots)
-    # the library rig (scripts/library.py, look3/Rig.tsx): piece ids become files and sizes
-    for x in flat_shots:
-        if isinstance(x.get("rig"), dict):
-            x["rig"] = resolve_rig(x["rig"])
-    out["rig"] = any(isinstance(x.get("rig"), dict) for x in flat_shots)
+    # the stage (video-engine/src/stage): rigged puppets on painted sets
+    out["stage"] = any(isinstance(x.get("stage"), dict) for x in flat_shots)
     # look v2 lights each word as it is said (src/look/Captions.tsx), from the forced alignment's own times
     out["words"] = [{"word": str(w.get("word", "")), "start": round(float(w["start"]), 3), "end": round(float(w["end"]), 3)}
                     for w in words if float(w["start"]) < story_end]
@@ -1284,7 +1348,7 @@ def render(board_file: Path, output: Path, draft: bool) -> None:
     run(["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", OUT / "mix.wav", "-map", "0:v:0", "-map", "1:a:0",
          "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", output], quiet=True)
     silent.unlink(missing_ok=True)
-    print(f"lean: {output.relative_to(REPO)} in {clock.time() - started:.0f}s")
+    print(f"lean: {output.relative_to(REPO) if output.is_relative_to(REPO) else output} in {clock.time() - started:.0f}s")
 
 
 def cmd_cut(a) -> int:
@@ -1468,6 +1532,19 @@ def film_problems(date: str) -> tuple[list[str], list[str], dict]:
     hard += source_problems()
     hard += beat_problems(board)
     soft += pacing_notes(board)
+    if stage_on(load_board()):
+        hard += plan_check()
+    # THE ACTING CHECK (scripts/stage_motion.py, December 9th, 2026): motion inside the characters and
+    # objects, not whole pictures moving. A film that is mostly slides, pans and zooms is a work order:
+    # rebuild the named shots on the stage the same day and cut again. Never skipped.
+    try:
+        import stage_motion
+        acting = stage_motion.check_film(film, board)
+        facts["acting_share"] = acting["acting_share"]
+        hard += acting["work_order"]
+        soft += acting["notes"]
+    except Exception as exc:
+        soft.append(f"the acting check could not run ({exc})")
     # the stillness check (scripts/motion_check.py): where the picture itself stops moving
     try:
         from motion_check import notes as stillness_notes
@@ -1545,14 +1622,16 @@ def pacing_notes(board: dict) -> list[str]:
 
 def cmd_check(a) -> int:
     date = marker()["date"]
-    if a.board:
+    if a.plan:
+        hard, soft, facts = plan_check(), [], {}
+    elif a.board:
         hard, soft = board_problems(load_board(), date)
         facts = {}
     else:
         hard, soft, facts = film_problems(date)
-    write(OUT / ("check-board.json" if a.board else "check.json"),
+    write(OUT / ("check-plan.json" if a.plan else "check-board.json" if a.board else "check.json"),
           {"date": date, "checked_at": now(), "hard": hard, "soft": soft, "facts": facts,
-           "film_sha256": sha(OUT / "film.mp4") if not a.board and (OUT / "film.mp4").is_file() else None})
+           "film_sha256": sha(OUT / "film.mp4") if not (a.board or a.plan) and (OUT / "film.mp4").is_file() else None})
     for p in hard:
         print(f"  FIX   {p}")
     for p in soft:
@@ -2318,6 +2397,14 @@ def cmd_selftest(a) -> int:
             proc = subprocess.run(cmd, cwd=ENGINE, capture_output=True, text=True)
             ok(f"the Daily composition renders the {name} board", proc.returncode == 0 and target.is_file()
                and target.stat().st_size > 20000, (proc.stdout + proc.stderr)[-600:])
+    stage_from = cfg()["look"].get("stage_from", "9999")
+    ok("the stage is on from its date, and a board can say so itself",
+       stage_on({"date": stage_from}) and not stage_on({"date": "2026-12-08"}) and stage_on({"date": "2026-12-08", "stage": True})
+       and not stage_on({"date": stage_from, "stage": False}))
+    import shot_plan
+    import stage_motion
+    ok("the shot plan holds (voice first, a purpose on every shot, cues on their words)", shot_plan.selftest() == 0)
+    ok("the acting check holds (slides refused, acting passes)", stage_motion.selftest() == 0)
     print("\nlean selftest: " + ("clean" if not fails else f"{fails} failure(s)"))
     import music_rotation
     ok("the shared music rotation holds", music_rotation.self_test() == 0)
@@ -2342,7 +2429,9 @@ def main() -> int:
     p = sub.add_parser("still"); p.add_argument("--at", required=True); p.add_argument("--scale", default="0.5"); p.set_defaults(fn=cmd_still)
     p = sub.add_parser("cut"); p.add_argument("--draft", action="store_true"); p.set_defaults(fn=cmd_cut)
     sub.add_parser("frames").set_defaults(fn=cmd_frames)
-    p = sub.add_parser("check"); p.add_argument("--board", action="store_true"); p.set_defaults(fn=cmd_check)
+    p = sub.add_parser("check"); p.add_argument("--board", action="store_true"); p.add_argument("--plan", action="store_true")
+    p.set_defaults(fn=cmd_check)
+    p = sub.add_parser("plan"); p.add_argument("--again", action="store_true"); p.set_defaults(fn=cmd_plan)
     p = sub.add_parser("panel"); p.add_argument("--scores", required=True)
     p.add_argument("--hard-fail", action="append"); p.add_argument("--defect", action="append")
     p.add_argument("--defects", help="several defects separated by | or new lines"); p.set_defaults(fn=cmd_panel)

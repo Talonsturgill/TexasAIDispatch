@@ -107,7 +107,7 @@ export const lookFrame = (look: Look, at: [number, number, number], faces: 'left
   const fh = opts.faceH_m ?? 0.26;
   switch (look) {
     case 'close':
-      return {at, size_m: fh, fill: 0.27, u: 0.5 + side * 0.07, v: 0.37, f: 2.1, aperture: 0.62, mirror: opts.mirror};
+      return {at, size_m: fh, fill: 0.27, u: 0.5 + side * 0.07, v: 0.34, f: 2.1, aperture: 0.62, mirror: opts.mirror};
     case 'ots':
       return {at, size_m: fh, fill: 0.22, u: 0.5 + side * 0.12, v: 0.36, f: 2.0, aperture: 0.7, mirror: opts.mirror};
     case 'medium':

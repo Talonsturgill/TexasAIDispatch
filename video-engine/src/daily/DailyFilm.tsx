@@ -399,7 +399,8 @@ const DailyFilmV3: React.FC<DispatchProps> = (props) => {
                   </ShelfLight>
                 </div>
               ) : staged ? (
-                <StageFilm shots={stageShots} time_s={time} words={(board.words ?? []) as never} />
+                <StageFilm shots={stageShots} time_s={time} words={(board.words ?? []) as never}
+                  env={(board as {stage_env?: number[]}).stage_env} accents={(board as {stage_accents?: number[]}).stage_accents} />
               ) : paintedPlate(shot) ? (
                 // THE PAINTED LOOK (scripts/paint.py, look3/Painted.tsx): the shot's painting stands in for
                 // the region and the code drawing. A shot marked `overlay` still draws the episode over it.

@@ -23,10 +23,13 @@ export const stageShotAt = (shots: StageSpec[], t: number): number => {
   return k;
 };
 
-export const StageFilm: React.FC<{shots: StageSpec[]; time_s: number; words: Word[]}> = ({shots, time_s, words}) => {
-  if (!shots.length) return null;
+export const StageFilm: React.FC<{shots: StageSpec[]; time_s: number; words: Word[]; env?: number[]; accents?: number[]}> = (
+  {shots, time_s, words, env, accents}) => {
   const k = stageShotAt(shots, time_s);
-  const shot = shots[k];
+  // the voice's loudness and its stressed words are the film's, carried once on the board
+  const shot = React.useMemo((): StageSpec | undefined => shots[k] && {...shots[k], env: shots[k].env ?? env,
+    env_t0: shots[k].env ? shots[k].env_t0 : 0, accents: shots[k].accents ?? accents}, [shots[k], env, accents]);
+  if (!shot) return null;
   // the transition that touches this moment: the next shot's, if we are just before its cut,
   // or this one's, if we are just after
   const next = shots[k + 1];

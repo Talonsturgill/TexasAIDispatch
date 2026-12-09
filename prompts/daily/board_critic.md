@@ -32,6 +32,13 @@ ids:
     `runs/*/storyboard.json`. Name anything today's board repeats: the lead, a person, the plate,
     the type, the light, the colour, the shape of the opening.
 
+13. THE SHOT PLAN (a stage film, once `out/dispatch/shot_plan.json` exists; `docs/engine.md`). Read
+    it beside the words. Name every shot whose `purpose` only repeats its line, every frame where a
+    person stands and does nothing while their line is said, every cue that lands off the word it
+    belongs to, every place where the coverage never goes closer than wide, and every cut that
+    jumps the line (an actor changing side or facing in one place). Name the moments the camera
+    moves with no reason, and the joins that could be cut on an action instead.
+
 Return:
 
     VERDICT: ship or revise

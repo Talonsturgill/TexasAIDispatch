@@ -584,6 +584,13 @@ jobs:
           # 9th, 2026): a Ken Burns slideshow, a still, cut-out layers sliding, a clashing bed, a
           # late bed and a bed that drops out must all go red, and acting parts must pass.
           python3 scripts/sound_motion_check.py --selftest
+          # The stage (December 9th, 2026): the acting check refuses a film of sliding pictures and
+          # passes one whose people act; the shot plan refuses a shot with no purpose or a plan made
+          # before the voice; the committed rig landmarks hold together (no holes, no bad pieces).
+          python3 scripts/stage_motion.py --selftest
+          python3 scripts/shot_plan.py --selftest
+          python3 scripts/rig_landmarks.py --self-test
+          python3 scripts/rig_landmarks.py --check
           # Registry sources may be MP3 while the mixer accepts only measured PCM WAV. The
           # explicit preparation step converts the real enabled asset and binds both hashes;
           # swapping either side must make later package verification red.

@@ -239,7 +239,8 @@ const drawMonitor = (p: PropSpec, t: number): PropFrame => {
   const c = canvasFor(`monitor:${p.id ?? ''}`, W, H);
   const ctx = c.getContext('2d')!;
   ctx.clearRect(0, 0, W, H);
-  const on = cueT(p, 'light') ?? cueT(p, 'type') ?? 0;
+  // a workstation's screen is on, unless the plan switches it on with a `light` cue
+  const on = cueT(p, 'light') ?? -1e3;
   const lit = sstep(on - 0.3, on + 0.1, t);
   const metal = (x0: number, x1: number) => {
     const g = ctx.createLinearGradient(x0, 0, x1, 0);
