@@ -42,20 +42,64 @@ async def _speak(text: str, voice: str, rate: str, pitch: str, path: Path) -> No
     await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(path))
 
 
+# Measured December 9th, 2026, on the first backup take: whisper.cpp read a 66.5 second take as
+# one stream and silently dropped a sentence at each 30 second window seam ("drops the noise. It
+# knows when the medic gives the report. She answers ..." went missing), scoring an exact
+# Microsoft read 0.831. So the take is cut at its own pauses into pieces shorter than one window,
+# and each piece is transcribed alone. Nothing is guessed: a piece that is still silent on a word
+# fails the soundcheck exactly as before.
+CHUNK_S = 24.0
+
+
+def pauses(wav: Path) -> tuple[list[float], float]:
+    """Midpoints of the take's silences, and its length."""
+    proc = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(wav), "-af",
+                           "silencedetect=noise=-35dB:d=0.2", "-f", "null", "-"],
+                          capture_output=True, text=True, timeout=120)
+    mids, start = [], None
+    for line in proc.stderr.splitlines():
+        if "silence_start:" in line:
+            start = float(line.split("silence_start:")[1].split()[0])
+        elif "silence_end:" in line and start is not None:
+            end = float(line.split("silence_end:")[1].split()[0])
+            mids.append((start + end) / 2)
+            start = None
+    probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                            "default=nw=1:nk=1", str(wav)], capture_output=True, text=True, timeout=60)
+    return mids, float(probe.stdout.strip() or 0)
+
+
+def cuts(mids: list[float], total: float, limit: float = CHUNK_S) -> list[float]:
+    """Cut points at pauses so no piece runs past `limit`; a pause-free stretch is cut at the limit."""
+    out, last = [], 0.0
+    while total - last > limit:
+        inside = [m for m in mids if last + 2.0 < m <= last + limit]
+        nxt = inside[-1] if inside else last + limit
+        out.append(nxt)
+        last = nxt
+    return out
+
+
 def whisper_text(wav: Path) -> str:
-    """Verbatim transcript from the pinned aligner model."""
+    """Verbatim transcript from the pinned aligner model, one window-sized piece at a time."""
     model = Path(os.environ.get("DISPATCH_WHISPER_MODEL", ""))
     if not shutil.which("whisper-cli") or not model.is_file():
         raise RuntimeError("whisper-cli and DISPATCH_WHISPER_MODEL are needed for the backup soundcheck")
+    mids, total = pauses(wav)
+    edges = [0.0, *cuts(mids, total), total]
+    words = []
     with tempfile.TemporaryDirectory() as tmp:
-        low = Path(tmp) / "a16k.wav"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-ar", "16000", "-ac", "1",
-                        "-c:a", "pcm_s16le", str(low)], check=True, timeout=120)
-        base = Path(tmp) / "t"
-        subprocess.run(["whisper-cli", "-m", str(model), "-f", str(low), "-l", "en", "-otxt",
-                        "-of", str(base), "-nt", "-np", "-t", "4"], check=True, timeout=600,
-                       capture_output=True)
-        return " ".join(base.with_suffix(".txt").read_text(encoding="utf-8").split())
+        for n, (a, b) in enumerate(zip(edges, edges[1:])):
+            low = Path(tmp) / f"a{n}.wav"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i",
+                            str(wav), "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", str(low)],
+                           check=True, timeout=120)
+            base = Path(tmp) / f"t{n}"
+            subprocess.run(["whisper-cli", "-m", str(model), "-f", str(low), "-l", "en", "-otxt",
+                            "-of", str(base), "-nt", "-np", "-mc", "0", "-t", "4"], check=True,
+                           timeout=600, capture_output=True)
+            words.append(" ".join(base.with_suffix(".txt").read_text(encoding="utf-8").split()))
+    return " ".join(w for w in words if w)
 
 
 def run(script: str, out: Path, n: int = 1) -> int:
