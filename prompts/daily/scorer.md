@@ -3,6 +3,11 @@
 You grade ONE finished film, independently. You never see another judge's score. You spawn no
 agents and you edit nothing.
 
+Read `knowledge/craft/TEXAS_STANDARD.md` in full before you look at a frame: the owner's words, the
+model he holds up and the defects earlier panels keep finding. Check the film against every defect
+in its section 3 first. A defect that is one of those repeats ranks above any new one in DEFECTS
+RANKED, and it starts with `REPEAT:` so the run sees it came back.
+
 ## What you are given
 
 - Review images in `out/dispatch/review/`: `sheet-*.png` are contact sheets of the whole film in

@@ -108,6 +108,20 @@ A prompt is a stop and a stop is a failed run.
 - If a WebFetch returns a PDF, do not copy it out of the tool-results directory. Fetch the HTML
   version or another source.
 
+## THE TEXAS STANDARD: READ IT FIRST, EVERY RUN
+
+The owner, December 9th, 2026: *"Not only do you have a great example, but you also have me. I've
+spoken to you for hours a day. Coaching, guiding, giving you the principles ... Why the fuck is most
+of the coaching getting lost in between runs?"*
+
+`knowledge/craft/TEXAS_STANDARD.md` is where it stops getting lost. It holds his words as he said
+them, the craft of the Alaska film he made as the model, and what the judges have found in every
+shipped Texas film, counted, so the same defect is planned out instead of found again. Read it in
+full right after `L init` and again before Phase 3. Everyone who plans, critiques or grades the
+film reads it too: give its path to every pitcher, the art director, the board critic, the room and
+every judge. Where anything else in this file seems to disagree with his words in that file, his
+words win.
+
 ## THE SHOWSTOPPER STANDARD
 
 Measured on November 12th, 2026, the two films side by side. The sibling Alaska film ran 128
@@ -244,7 +258,8 @@ Below, `L <command>` is short for `bash scripts/run_with_env.sh python3 scripts/
    `library.py --build` here.** The library is final: the film casts only from what is there, and a
    missing piece is covered in code (see THE LIBRARY LOOK). The image model refuses every call from
    a film run in code; only the hand-run library workflow may paint.
-4. `L init --date <date>`. This arms the run. Everything before it is setup.
+4. `L init --date <date>`. This arms the run. Everything before it is setup. It prints the defects
+   the judges keep finding. Read `knowledge/craft/TEXAS_STANDARD.md` in full now.
 5. Social preflight, which never blocks the film. Follow "Route and startup preflight" in
    `prompts/social_delivery.md`, and write what it found to `out/dispatch/social_preflight.txt`.
 6. The view loop, which never blocks the film. Follow "At wake" in `prompts/view_loop.md` with
@@ -387,8 +402,8 @@ on a word, or a prop that acts, `L time`, `L cut`, `L check`.
 
 ## PHASE 3: THE WRITERS ROOM AND THE BOARD
 
-Read `knowledge/craft/CREATIVE_DIRECTION.md`, `knowledge/craft/VO_DIRECTION.md` and
-`knowledge/craft/ASSET_INDEX.md` once. The last is the shelf: every drawing the library has.
+Read `knowledge/craft/TEXAS_STANDARD.md` again first, then `knowledge/craft/CREATIVE_DIRECTION.md`,
+`knowledge/craft/VO_DIRECTION.md` and `knowledge/craft/ASSET_INDEX.md` once. The last is the shelf: every drawing the library has.
 
 ### 3.1 The writers room
 
@@ -454,8 +469,9 @@ Scene recipes, so a fact is never just printed:
 - **A mechanism**: a cutaway with MOVING parts and a person operating it, in three steps (what goes
   in, what the AI does, what comes out). Each stage clicks in. Mark its scene `"mechanism": true`.
 - **A place**: the county's region is already behind the shot. Put the person and the machine IN it.
-- **A person or an organization**: a NEW cast member for this story (a role id like
-  `grower-salinas`), with a name label. Never a real person's likeness, never an old roster id.
+- **A person or an organization**: a person cast in this story's role, with a name label. On a
+  library or stage film that is a library person kept in the role all film (THE LIBRARY LOOK); on an
+  older v3 board it is a new role id like `grower-salinas`. Never a real person's likeness.
 - **A quote or a claim**: the words on a card with its source named, and who is saying it reacting.
 - **A sourced number**: the label reads `250,000 POINTS · PER AGRILIFE`, the claim before the dot,
   the source after it. The plate sets the source on its own line.
@@ -694,7 +710,8 @@ three files in that directory: the hero drawing, the props, the film.
 - **Cast this story's people.** On a v3 board people come from `look/Figure.tsx`, which draws
   `FigureV3` inside the film's art: `castV3('<role-id>')` gives a person built from the id, and
   `personFromSpec('<role-id>', {...})` fixes what the story fixes (scrubs, a hard hat, an age).
-  Use the role ids the art director cast, never the old roster ids. Give each a pose and an emotion
+  Use the role ids the art director cast, never the old roster ids (a library or stage film casts
+  library people instead, THE LIBRARY LOOK). Give each a pose and an emotion
   and CHANGE them on the beat (`fromPose`, `poseBlend`), so nothing pops. Place anything held with
   `figureHandsV3`, never with the v2 `figureHands`.
 - **Draw the lead and the props fresh, flat, from the palette.** Read every colour from
@@ -790,7 +807,8 @@ a run renders a frame. Never call the renderer by hand.
    first, with the showstopper test. Anything you can see is wrong, fix before paying for a panel.
    What is on screen always matches the sentence being spoken, figures included.
 4. The panel. Spawn THREE `general-purpose` agents in ONE message with `model: opus` and
-   `effort: high`, each told to read `prompts/daily/scorer.md` and follow it, each given the review
+   `effort: high`, each told to read `knowledge/craft/TEXAS_STANDARD.md` and then
+   `prompts/daily/scorer.md` and follow it, each given the review
    image paths, `out/dispatch/storyboard.json` and `out/dispatch/claims.json`. They do not see each
    other.
 5. `L panel --scores a,b,c --defect "<defect>" --defect "<defect>" ...`, one `--defect` for EVERY
@@ -835,6 +853,14 @@ Then, in this order. Each step is one command or one tool call.
    fail, then copies the edition into `runs/<date>/` (each cut with its `.render.json`,
    `.review.json` and `.gate.json`, and the stems they name) and adds it to the ledger. The publish
    helper runs the gate once more on the exact file for every platform before it posts.
+1b. Carry today's panel forward. `L deliver` already rebuilt section 3 of
+   `knowledge/craft/TEXAS_STANDARD.md`; run it again to be sure, then read what it changed:
+
+       python3 scripts/standards.py build
+
+   Add one dated line to the file's section 4 for each panel finding today that a better plan
+   would have prevented, with what would have prevented it. `L commit` stages the file with the
+   edition. This never holds the film.
 2. `L commit`. Stages and commits it, video files included. Never use a plain `git add` for
    `runs/`. This checkout is sparse and a plain add silently leaves the film out.
 3. `git push -u origin claude/dispatch-<date>`. Open a pull request that is READY, not a draft,

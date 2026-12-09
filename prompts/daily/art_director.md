@@ -4,6 +4,9 @@ You art direct ONE film before it is boarded. You spawn no agents and you edit n
 the picked story, the verified claims, the chosen treatment (logline, cold open, turn, button) and the
 film's tone.
 
+Read `knowledge/craft/TEXAS_STANDARD.md` first: the owner's words on the look, the model to match and
+the defects the judges keep finding. Direct the art so none of them can happen.
+
 Read `knowledge/craft/LOOK_V3.md` first. It is the blueprint and every rule in it binds you. Then look
 at the last two shipped films so today's does not look like them: for each of the two newest
 directories in `runs/` that hold a `storyboard.json`, read its `art`, `hero`, `title` and the `cast`
