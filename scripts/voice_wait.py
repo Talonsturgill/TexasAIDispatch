@@ -174,11 +174,17 @@ def cmd_probe() -> int:
     if not key:
         print("REFUSED no-key")
         return 0
-    url = ("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:"
-           f"generateContent?key={key}")
-    body = json.dumps({"contents": [{"parts": [{"text": "Reply with the single word ok."}]}],
-                       "generationConfig": {"maxOutputTokens": 2}}).encode()
-    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent"
+    payload = {"contents": [{"parts": [{"text": "Reply with the single word ok."}]}],
+               "generationConfig": {"maxOutputTokens": 2}}
+    # The repository's spend guard sees every Gemini request, this text-only probe included. The gate
+    # runs a raw copy from /tmp before checkout; the probe runs from the checkout, where it imports.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import paid_outputs
+    paid_outputs.refuse_request(url, payload)
+    paid_outputs.may_spend("gemini-2.5-flash-lite")
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(),
+                                 headers={"Content-Type": "application/json", "x-goog-api-key": key})
     try:
         urllib.request.urlopen(req, timeout=60).read()
         print("CREDITS-OK")
