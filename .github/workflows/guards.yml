@@ -295,6 +295,9 @@ jobs:
           # direction written inline CAN be read aloud, and a narrator who says the word
           # "excited" has ended the film. Duration failures say TRIM THE SCRIPT, never stretch.
           python3 scripts/vo_soundcheck.py --self-test
+      - name: Voice wait self-test (a refused voice parks and the later firings pick it up)
+        run: |
+          python3 scripts/voice_wait.py selftest
 
       - name: Texas library self-test (painted once, keyed to cutouts, saved as it lands, no video model)
         run: |

@@ -56,7 +56,8 @@ Never on the ladder: the fact-check, looking at real frames before shipping, the
 captions, or the film itself.
 
 **What actually halts a run: a HARD BLOCKER, and only these.** `GEMINI_API_KEY` is missing. The
-Gemini API fails every call after three attempts ten minutes apart. The renderer will not start
+Gemini API fails every call after three attempts ten minutes apart, for a reason other than credits
+or rate (a credit or rate refusal of the voice is never a blocker: the run parks, PHASE 4). The renderer will not start
 after `scripts/cloud_bootstrap.py --install` was rerun. GitHub refuses the push. That is the whole
 list. Then write `out/dispatch/hard_blocker.json` with the tool, the exact error and what you
 tried, put the same three facts in a Gmail draft, and end. Quality, time, difficulty and a
@@ -196,6 +197,30 @@ product. Researchers and the voice director run on `model: sonnet`.
 ---
 
 ## PHASE 0: WAKE
+
+**A parked voice (owner, December 8th, 2026: a film blocked by Gemini credits goes out once they are
+back, and the same day with the backup voice if they never come back).** The routine fires at 05,
+09, 13 and 17 UTC. Its trigger runs `scripts/voice_wait.py gate` first and only reaches this file
+on MAIN (the day's production run, below) or RESUME / RESUME-FINAL (a film parked earlier today
+because Gemini refused its voice). On RESUME or RESUME-FINAL, do only this, in order:
+
+1. Step 1 below (the checkout and git identity). Then
+   `bash scripts/run_with_env.sh python3 scripts/voice_wait.py probe`. On REFUSED and RESUME,
+   run `python3 scripts/voice_wait.py release` and end the run with one line: still waiting on
+   Gemini, next try at the next firing. Nothing else is read or built, so a refused retry costs
+   almost nothing.
+2. `python3 scripts/voice_wait.py claim`, then `python3 scripts/voice_wait.py restore`. The
+   parked run is now in out/dispatch/ with its story, claims, board and direction. Never pick a
+   new story and never redo PHASES 1 to 3.
+3. Steps 3 and 3b below. Skip `L init` (the restored run is already armed) and steps 5 and 6.
+4. PHASE 4 from `L voice`. If it refuses again (exit 75) on RESUME, run
+   `python3 scripts/voice_wait.py release` and end. On RESUME-FINAL, a refused voice is recorded
+   with the backup voice: run `python3 scripts/voice_wait.py backup`, again while it prints
+   RUNNING, until DONE (the backup take is then locked in out/dispatch/). A probe that already
+   said REFUSED on RESUME-FINAL goes straight to `backup` after step 3.
+5. Once the voice is locked, `python3 scripts/voice_wait.py clear`, then carry on from PHASE 4b to
+   the end exactly as any other day. The editing loop, the bar, the checks and the publishing are
+   unchanged. Say in the run report which voice the film carries.
 
 All Dispatch commands run from the `TexasAIDispatch` checkout through the environment wrapper.
 Below, `L <command>` is short for `bash scripts/run_with_env.sh python3 scripts/lean.py <command>`.
@@ -539,6 +564,12 @@ because a thin film is free to fix here and costs an hour to fix after it is dra
    On a stage board it stops there: the voice is locked and the picture is planned next (PHASE 4b).
    On an older board it also times the board. It retries by itself. If it says a take stumbles on a
    line, rewrite that line in the board and run it again.
+3. **Gemini refused the voice (exit 75, HTTP 402 credits or 429 rate).** On a 429, wait ten minutes
+   inside one command and run `L voice` once more. Then, if it still exits 75, run
+   `python3 scripts/voice_wait.py park` and end the run with one line: the film is written and
+   parked, and the routine's 09, 13 and 17 UTC firings finish it once Gemini answers, with the
+   backup voice at 17 UTC if it never does. Never paint, render or publish a parked film, and never
+   write a hard blocker for it.
 
 From here the film's clock is real. `out/dispatch/storyboard.json` is the timed board, with
 `start_s` and `duration_s` on every scene and shot and `at_s` on every beat. **Never time-stretch

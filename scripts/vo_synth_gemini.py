@@ -488,7 +488,13 @@ class StopSpending(CallBudgetExhausted):
     every retry would be another paid attempt, so the run stops spending at once."""
 
 
+# The last HTTP refusal Gemini sent. lean.py reads it to tell a credit or rate refusal (402, 429),
+# which the day's later tries and the backup voice answer, from a script the soundcheck refused.
+LAST_REFUSAL: int | None = None
+
+
 def call_api(url: str, payload: dict, key: str, timeout: int = 180) -> dict:
+    global LAST_REFUSAL
     import requests
     try:
         paid_outputs.may_spend(url)
@@ -496,6 +502,8 @@ def call_api(url: str, payload: dict, key: str, timeout: int = 180) -> dict:
         raise StopSpending(str(exc)) from exc
     r = requests.post(f"{url}?key={key}", json=payload, timeout=timeout,
                       headers={"Content-Type": "application/json"})
+    if r.status_code >= 400:
+        LAST_REFUSAL = r.status_code
     if r.status_code in (402, 403):
         raise StopSpending(f"HTTP {r.status_code}, no retry: {r.text[:300]}")
     if r.status_code >= 400:
