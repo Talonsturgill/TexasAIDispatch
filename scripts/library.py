@@ -593,12 +593,16 @@ def resolve_rig(rig: dict, cat: dict) -> tuple[dict | None, list[str]]:
         got = piece(a.get("piece"), ("pose", "face"))
         if not got:
             continue
-        actor = {**got, **{k: a[k] for k in ("x", "y", "height", "flip", "enter", "delay_s") if k in a}}
+        # Timing comes from the voice, never from the shot's length (owner, December 9th, 2026:
+        # "characters sliding on screen that are completely irrelevant to the words being said").
+        # lean.py time turns enter_at_phrase and then_at_phrase into enter_s and then_s.
+        keep = ("x", "y", "height", "flip", "entrance", "enter", "enter_at_phrase", "enter_s",
+                "then_at_phrase", "then_s")
+        actor = {**got, **{k: a[k] for k in keep if k in a}}
         if a.get("then"):
             nxt = piece(a["then"], ("pose", "face"))
             if nxt:
                 actor["then"] = nxt
-                actor["then_at"] = float(a.get("then_at", 0.55))
         out["actors"].append(actor)
     if not out.get("bg") and not out["actors"]:
         probs.append("a rig needs a backdrop or at least one actor")

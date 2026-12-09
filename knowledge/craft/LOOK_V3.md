@@ -50,8 +50,8 @@ So look v3 changes how a film looks and what it says, and keeps the hooks.
 ## The art direction comes first
 
 Before the board's scenes are written, the film gets `board.art`. It is one decision for the whole
-film, and the frame chrome (grade, plates, captions, hook, end card), every person, the shared kit and
-the outdoor regions are drawn from it by the engine. Choose it from the story, never from habit.
+film, and the frame chrome (grade, plates, captions, hook), every person, the shared kit and
+the outdoor regions are drawn from it by the engine. The film has no end card (docs/video/PLAYBOOK.md L1). Choose it from the story, never from habit.
 
     "art": {
       "world": "a dryland cotton field on the South Texas coast at first light in June",
@@ -119,7 +119,7 @@ be either recent film's lead. `L check --board` names any repeat.
    (top left, y 250 to 400) and the caption bar at the bottom (`lib/safearea.ts`).
 10. **End on the ask.** `board.ask` is one specific question a Texan can answer from their own life
     in the comments, at most fourteen words ("Would you move your harvest date because a model said
-    so?"). The end card shows it under "TELL US IN THE COMMENTS", the last narrated line may say it,
+    so?"). There is no end card (docs/video/PLAYBOOK.md L1), so the last narrated line may say it
     and the social captions end on it. Never "what do you think".
 
 ## Smarter, not just prettier
@@ -150,7 +150,7 @@ type voice and holds about three seconds; the first label plate waits until it l
 - `ArtV3Provider` wraps the whole film, so `useArtV3()` returns the board's art anywhere.
 - `GradeStageV3`: a restrained grade from the palette and the light, and the film's texture.
 - `PlateV3` (labels), `TypeHookV3` (the hook), `CaptionBarV3` (captions in a bar of ink, the spoken
-  word marked in the accent), `CreditsCardV3` (the end card, with the ask).
+  word marked in the accent), `CreditsCardV3` (the old end card, no longer drawn: a lean board is timed with `credits_s` 0, playbook L1).
 - `RegionStageV3` (`look3/RegionV3.tsx`): the ten regions drawn flat in the film's palette and
   light behind every exterior shot. Each region keeps its true earth and what stands in it.
 - `look/Figure.tsx` renders `FigureV3` inside the v3 context: adult proportions, a face built from

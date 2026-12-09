@@ -104,12 +104,15 @@ def write_wav(path: Path, x: np.ndarray, rate: int) -> None:
         w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
 
 
-def duck_envelope(vo: np.ndarray, rate: int) -> np.ndarray:
+def duck_envelope(vo: np.ndarray, rate: int, depth_db: float | None = None, lead_s: float = 0.0) -> np.ndarray:
     """A gain curve for everything under the voice, measured FROM the voice.
 
     Driven by the waveform rather than by the cue list on purpose: a line that runs
     longer than its cue still ducks for exactly as long as it is actually speaking.
+    `depth_db` defaults to DUCK_DB. `lead_s` starts the duck that much before the voice,
+    so the music is already down when the first consonant lands (playbook A4).
     """
+    depth_db = DUCK_DB if depth_db is None else float(depth_db)
     win = max(1, int(0.01 * rate))
     n = len(vo) // win
     if n < 2:
@@ -124,9 +127,169 @@ def duck_envelope(vo: np.ndarray, rate: int) -> np.ndarray:
     for i, s in enumerate(speaking):
         g = s + (g - s) * (a if s > g else r)
         smooth[i] = g
-    duck = 10 ** (DUCK_DB / 20)
+    duck = 10 ** (depth_db / 20)
     gain = 1.0 + smooth * (duck - 1.0)
+    shift = int(round(lead_s * rate / win))
+    if shift > 0:
+        gain = np.concatenate([gain[shift:], np.full(shift, gain[-1])])
     return np.interp(np.arange(len(vo)), np.arange(n) * win + win / 2, gain)
+
+
+# ------------------------------------------------------------------ the film's master
+#
+# The playbook's sound rules (docs/video/PLAYBOOK.md, A1 to A4): -14 LUFS integrated with the
+# true peak at or under -1 dBTP, music audible from frame 0, the voice 12 to 15 dB over the
+# ducked music, the duck landing about 90 ms ahead of the voice. The master here is LINEAR: one
+# gain and one limiter envelope applied to the voice and the music alike, so the voice stem plus
+# the music stem is the master sample for sample and video_gate.py can measure the mix from them.
+
+MUSIC_DUCK_DB = -10.0          # the bed under speech, against itself between lines
+MUSIC_DUCK_LEAD_S = 0.09       # [A4] the duck lands ahead of the voice
+VOICE_OVER_MUSIC_DB = 13.5     # [A3] the middle of 12 to 15
+VOICE_FLOOR_DB = 10.5          # [A3] no 3 s stretch under 9, with room for the encoder
+MUSIC_FADE_IN_S = 5 / 30       # [A2] in from frame 0, faded over at most six frames
+MASTER_LUFS = -14.0            # [A1]
+MASTER_PEAK_DBTP = -1.5        # [A1] -1 dBTP, with half a dB for the AAC encoder
+
+
+def frame_levels(x: np.ndarray, rate: int, win: float = 0.1) -> np.ndarray:
+    n = max(1, int(rate * win))
+    k = len(x) // n
+    if k == 0:
+        return np.array([-120.0])
+    r = np.sqrt(np.mean(np.square(x[:k * n].reshape(k, n)), axis=1))
+    return 20 * np.log10(r + 1e-9)
+
+
+def speaking_frames(voice: np.ndarray, rate: int, spans: list | None = None, win: float = 0.1) -> np.ndarray:
+    vdb = frame_levels(voice, rate, win)
+    loud = vdb > float(np.percentile(vdb, 95)) - 30.0
+    if spans:
+        m = np.zeros(len(vdb), dtype=bool)
+        for a, b in spans:
+            m[max(0, int(a / win)):min(len(vdb), int(np.ceil(b / win)))] = True
+        loud &= m
+    return loud
+
+
+def music_bus(voice: np.ndarray, bed: np.ndarray | None, under: np.ndarray, rate: int,
+              spans: list | None = None) -> tuple[np.ndarray, dict]:
+    """The bed ducked under the voice and set 13.5 dB below it, plus the sound effects bus.
+
+    The bed's level is found by measuring, not by a registry gap: the median of the voice over
+    the music, frame by frame while the voice speaks, is brought to VOICE_OVER_MUSIC_DB, then any
+    3 s stretch under VOICE_FLOOR_DB is ridden down. Returns the music stem and what it did."""
+    n = len(voice)
+    under = np.pad(under[:n], (0, max(0, n - len(under))))
+    if bed is None or not len(bed):
+        return under, {"bed": False}
+    lead = np.where(np.abs(bed) > 10 ** (-45 / 20))[0]
+    bed = bed[int(lead[0]):] if len(lead) else bed            # frame 0 is music, never a silent intro
+    bed = np.tile(bed, int(np.ceil(n / max(1, len(bed)))))[:n]
+    fade = max(1, int(MUSIC_FADE_IN_S * rate))
+    bed = bed.copy()
+    bed[:fade] *= np.arange(fade) / fade
+    env = duck_envelope(voice, rate, MUSIC_DUCK_DB, MUSIC_DUCK_LEAD_S)[:n]
+    ducked = bed * env
+    talk = speaking_frames(voice, rate, spans)
+    win = int(0.1 * rate)
+    gain_db = 0.0
+    for _ in range(4):
+        music = ducked * 10 ** (gain_db / 20) + under
+        vdb, mdb = frame_levels(voice, rate), frame_levels(music, rate)
+        k = min(len(vdb), len(mdb), len(talk))
+        if talk[:k].sum() < 5:
+            break
+        margin = float(np.median((vdb[:k] - mdb[:k])[talk[:k]]))
+        if abs(margin - VOICE_OVER_MUSIC_DB) < 0.1:
+            break
+        gain_db += margin - VOICE_OVER_MUSIC_DB
+    # ride the loud passages of the bed down so no 3 s stretch buries the voice
+    music = ducked * 10 ** (gain_db / 20) + under
+    vdb, mdb = frame_levels(voice, rate), frame_levels(music, rate)
+    k = min(len(vdb), len(mdb), len(talk))
+    ride = np.zeros(k)
+    for i in range(0, k, 5):
+        sl = slice(i, min(k, i + 30))
+        if talk[sl].sum() >= 10:
+            local = float(np.median((vdb[sl] - mdb[sl])[talk[sl]]))
+            if local < VOICE_FLOOR_DB:
+                ride[sl] = np.minimum(ride[sl], local - VOICE_FLOOR_DB)
+    if ride.min() < 0:
+        kernel = np.ones(9) / 9
+        ride = np.minimum(ride, np.convolve(ride, kernel, mode="same"))
+        curve = np.interp(np.arange(n), np.arange(k) * win + win / 2, ride)
+        music = ducked * 10 ** ((gain_db + curve) / 20) + under
+    vdb, mdb = frame_levels(voice, rate), frame_levels(music, rate)
+    k = min(len(vdb), len(mdb), len(talk))
+    margin = float(np.median((vdb[:k] - mdb[:k])[talk[:k]])) if talk[:k].sum() >= 5 else None
+    return music, {"bed": True, "bed_gain_db": round(gain_db, 2), "duck_db": MUSIC_DUCK_DB,
+                   "duck_lead_s": MUSIC_DUCK_LEAD_S, "fade_in_s": round(MUSIC_FADE_IN_S, 3),
+                   "ridden_db": round(float(ride.min()), 2),
+                   "voice_over_music_db": round(margin, 2) if margin is not None else None}
+
+
+def limiter_gain(x: np.ndarray, rate: int, ceiling_db: float, release_s: float = 0.08) -> np.ndarray:
+    """A look-ahead peak limiter's gain curve. The curve is never above what each sample needs,
+    rises back over `release_s`, and is applied to the stems as well as the mix."""
+    ceiling = 10 ** (ceiling_db / 20)
+    blk = max(1, int(0.001 * rate))
+    k = int(np.ceil(len(x) / blk))
+    pad = np.pad(np.abs(x), (0, k * blk - len(x)))
+    need = np.minimum(1.0, ceiling / np.maximum(pad.reshape(k, blk).max(axis=1), 1e-9))
+    look = 5
+    padded = np.pad(need, (look, look), constant_values=1.0)
+    m = np.min(np.lib.stride_tricks.sliding_window_view(padded, 2 * look + 1), axis=1)
+    sm = np.convolve(np.pad(m, (look // 2, look // 2), mode="edge"), np.ones(look) / look, mode="valid")[:k]
+    sm = np.minimum(sm, m)
+    rel = 1 - np.exp(-1.0 / max(1.0, release_s * 1000))
+    out = np.empty(k)
+    g = 1.0
+    for i in range(k):
+        g = min(sm[i], g + (1 - g) * rel)
+        out[i] = g
+    return np.interp(np.arange(len(x)), np.arange(k) * blk + blk / 2, out)
+
+
+def master_parts(voice: np.ndarray, music: np.ndarray, rate: int, measure=None,
+                 target_lufs: float = MASTER_LUFS, peak_dbtp: float = MASTER_PEAK_DBTP
+                 ) -> tuple[np.ndarray, np.ndarray, dict]:
+    """One gain to target_lufs, then a limiter envelope to peak_dbtp, applied to both parts.
+
+    `measure(x)` returns (integrated LUFS, true peak dBTP) of a candidate master. The default
+    uses this file's own meter and the sample peak. lean.py passes ffmpeg's ebur128, the meter
+    the video gate reads."""
+    if measure is None:
+        def measure(x):
+            return integrated_lufs(x, rate), 20 * np.log10(float(np.max(np.abs(x))) + 1e-12)
+    n = min(len(voice), len(music))
+    voice, music = voice[:n], music[:n]
+    mixed = voice + music
+    lufs0 = integrated_lufs(mixed, rate)
+    if lufs0 < -90:
+        raise ValueError("the mix is digital silence")
+    gain_db = target_lufs - lufs0
+    ceiling = peak_dbtp - 0.5
+    best = None
+    for _ in range(10):
+        g = 10 ** (gain_db / 20)
+        lim = limiter_gain(mixed * g, rate, ceiling)
+        lufs, peak = measure(mixed * g * lim)
+        ok_peak, miss = peak <= peak_dbtp, abs(lufs - target_lufs)
+        rank = (not ok_peak, round(miss, 1))
+        if best is None or rank < best[0]:
+            best = (rank, g, lim, lufs, peak, gain_db, ceiling)
+        if not ok_peak:
+            ceiling -= (peak - peak_dbtp) + 0.1
+        elif miss > 0.3:
+            gain_db += target_lufs - lufs
+        else:
+            break
+    _, g, lim, lufs, peak, gain_db, ceiling = best
+    return voice * g * lim, music * g * lim, {
+        "lufs_target": target_lufs, "true_peak_max_dbtp": peak_dbtp, "gain_db": round(gain_db, 2),
+        "limiter_ceiling_db": round(ceiling, 2), "limited_db": round(float(20 * np.log10(lim.min() + 1e-12)), 2),
+        "lufs": round(float(lufs), 2), "true_peak_dbtp": round(float(peak), 2), "linear": True}
 
 
 def place(bus: np.ndarray, clip: np.ndarray, at_s: float, rate: int, gain: float) -> None:
@@ -196,7 +359,7 @@ def direct_events(board: dict, events: list[dict], rate: int) -> tuple[list[dict
 def mix(vo: np.ndarray, rate: int, sfx: list[dict], cut_s: float,
         bed: np.ndarray | None = None, target_lufs: float = TARGET_LUFS,
         bed_gap_db: float | None = None, bed_track_id: str | None = None,
-        sound_cues: list[dict] | None = None
+        sound_cues: list[dict] | None = None, parts: dict | None = None
         ) -> tuple[np.ndarray, dict, list[str]]:
     problems: list[str] = []
     notes: list[str] = []
@@ -258,7 +421,8 @@ def mix(vo: np.ndarray, rate: int, sfx: list[dict], cut_s: float,
     if bed is not None:
         reps = int(np.ceil(n / max(1, len(bed))))
         under += np.tile(bed, reps)[:n] * bed_gain
-    master += under * env[:n] * background_direction(n, rate, sound_cues or [])
+    under_bus = under * env[:n] * background_direction(n, rate, sound_cues or [])
+    master += under_bus
 
     peak = float(np.max(np.abs(master))) if len(master) else 0.0
     if peak > 1.0:
@@ -276,6 +440,11 @@ def mix(vo: np.ndarray, rate: int, sfx: list[dict], cut_s: float,
     ceiling = (1.0 / peak_now) if peak_now > 0 else 1.0
     gain = min(want, ceiling)
     normalised = master * gain
+    if parts is not None:                 # the two buses at the same gain, summing to `normalised`
+        voice_bus = np.zeros(n)
+        voice_bus[: len(vo)] = vo
+        parts["voice"] = voice_bus * gain
+        parts["under"] = under_bus * gain
     achieved = measured + 20 * np.log10(gain) if gain > 0 else measured
     shortfall = target_lufs - achieved
     if shortfall > 0.05:
@@ -547,6 +716,12 @@ def main() -> int:
         "somebody starts talking, and a read placed at sample zero leaves the opening shot "
         "nowhere to live: the board's silent hook had 0.30s before the first word, so the "
         "hook was a third of a second long. This is PLACEMENT, not a stretch."))
+    ap.add_argument("--stems", action="store_true", help=(
+        "also write <out>_stem_voice.wav and <out>_stem_under.wav, the placed voice and the "
+        "ducked sound effects bus at the mix's own gain, which sum to the unmastered mix"))
+    ap.add_argument("--no-master", action="store_true", help=(
+        "leave the linear mix unmastered. lean.py lays the bed and masters the film itself "
+        "(master_parts), so the stems still sum to what is heard"))
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
@@ -627,22 +802,32 @@ def main() -> int:
     if a.vo_at > 0:
         vo = np.concatenate([np.zeros(int(round(a.vo_at * rate))), vo])
 
+    parts: dict = {}
     out, report, problems = mix(vo, rate, events, a.cut, bed,
                                 bed_gap_db=a.bed_gap_db, bed_track_id=a.bed_track,
-                                sound_cues=sound_cues)
+                                sound_cues=sound_cues, parts=parts if a.stems else None)
     if problems:
         print("mix: refused\n", file=sys.stderr)
         for x in problems:
             print(f"  - {x}", file=sys.stderr)
         return 1
     write_wav(Path(a.out), out, rate)
-    from master_audio import master
-    mastering = master(Path(a.out))
-    report["mastering"] = mastering
-    report["limiter"] = mastering["limiter"]
-    report["lufs_achieved"] = mastering["after"]["integrated_lufs"]
-    report["lufs_shortfall_db"] = max(0.0, report["lufs_target"] - report["lufs_achieved"])
-    report["mix_notes"] = ["Explicit dynamic mastering applied after the unclipped mix. Sample count unchanged."]
+    if a.stems:
+        for name in ("voice", "under"):
+            path = Path(a.out).with_name(Path(a.out).stem + f"_stem_{name}.wav")
+            write_wav(path, parts[name], rate)
+            report[f"stem_{name}"] = str(path)
+    if a.no_master:
+        report["mastering"] = None
+        report["mix_notes"] = ["Left unmastered for the caller's linear master. Sample count unchanged."]
+    else:
+        from master_audio import master
+        mastering = master(Path(a.out))
+        report["mastering"] = mastering
+        report["limiter"] = mastering["limiter"]
+        report["lufs_achieved"] = mastering["after"]["integrated_lufs"]
+        report["lufs_shortfall_db"] = max(0.0, report["lufs_target"] - report["lufs_achieved"])
+        report["mix_notes"] = ["Explicit dynamic mastering applied after the unclipped mix. Sample count unchanged."]
     report["master_file"] = str(a.out)
     report["master_sha256"] = file_sha256(Path(a.out))
     if board and creative.required(board):

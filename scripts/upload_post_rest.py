@@ -163,6 +163,35 @@ def rule(condition, message):
     notes.append(message)
 
 
+def video_cleared(path, platform):
+    """Watch and listen to the cut before it posts (owner, December 9th, 2026: "make sure it's good").
+    scripts/video_gate.py measures the sound and the picture, requires the director's room plan the
+    cut was rendered from and the judge's review of this exact file, and writes its report beside the
+    video. A manifest written in another checkout names its stems and plan by a path that is not here,
+    so a missing one is looked for beside the video by its file name."""
+    import video_gate
+    path = Path(path)
+    try:
+        import vo_align
+        model = vo_align.alignment_model()
+        if model.is_file():
+            os.environ.setdefault('DISPATCH_WHISPER_MODEL', str(model))
+    except (ImportError, OSError, ValueError, KeyError):
+        pass
+    manifest = video_gate.manifest_for(path)
+    if isinstance(manifest, dict):
+        here = lambda p: p if not p or Path(p).is_file() else str(path.parent / Path(p).name)
+        manifest['stems'] = {k: here(v) for k, v in (manifest.get('stems') or {}).items()}
+        if manifest.get('plan'):
+            manifest['plan'] = here(manifest['plan'])
+    res = video_gate.check(path, kind=video_gate.kind_for(platform), manifest=manifest)
+    video_gate.write_report(path, res)
+    if not res['ok']:
+        raise ValueError('video gate refused ' + path.name + ': '
+                         + '; '.join(f'[{k}] {w}' for k, w in res['problems'][:6]))
+    return res
+
+
 def soft(fn, *args, fallback=None):
     """Run a content-rule check; on the owner's own post a refusal becomes a note and `fallback`."""
     try:
@@ -861,6 +890,8 @@ def _build(manifest):
         require(file_hash(path) == item['sha256'], 'local media hash mismatch')
     if kind == 'video' and user == 'default':
         sound_and_motion(media)
+        for item in media:
+            soft(video_cleared, Path(item['path']), platform)
     require(isinstance(manifest['title'], str) and manifest['title'].strip(), 'title/caption required')
     options = dict(manifest.get('options', {}))
     allowed = NEW_OPTIONS[platform] | {'first_comment'} if platform in NEW_PLATFORMS else OPTIONS[kind]

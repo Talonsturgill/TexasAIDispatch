@@ -85,7 +85,11 @@ class FilmMusic(unittest.TestCase):
         again = json.loads((self.out / "music_lyria.json").read_text())
         self.assertEqual(first["beat_sha256"], again["beat_sha256"])   # a re-cut keeps its own beat
         self.assertIn(first["lane"], facebook_music.PLATFORM_LANES["linkedin"])
-        self.assertEqual(first["mix"]["gap_db"], lean.LYRIA_FILM_GAP_DB)
+        self.assertAlmostEqual(first["mix"]["lufs"], -14.0, delta=0.5)            # playbook A1
+        mix = json.loads((self.out / "mix.json").read_text())
+        self.assertLessEqual(mix["master"]["true_peak_dbtp"], -1.0)
+        self.assertEqual(mix["music"]["source"], "lyria")
+        self.assertTrue((self.out / "stem_voice.wav").is_file() and (self.out / "stem_music.wav").is_file())
         self.assertFalse((self.out / "music_bed.wav").exists())        # so cmd_cut takes the credit off
         self.assertNotEqual(lean.sha(self.out / "mix.wav"), lean.sha(self.out / "mix_pinterest.wav"))
         board = dict(self.board, credits="SOURCES\nCity of Spring")
