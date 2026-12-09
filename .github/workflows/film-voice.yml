@@ -14,6 +14,10 @@ on:
       ref:
         description: Branch holding the armed out/dispatch/ run
         required: true
+      backup:
+        description: Record the backup Microsoft voice (Gemini refused the whole day, scripts/voice_wait.py)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -39,6 +43,7 @@ jobs:
           sudo apt-get -o Acquire::Retries=2 update -qq
           sudo apt-get install -y -qq --no-install-recommends ffmpeg cmake build-essential pkg-config
           pip install --quiet -r requirements.txt
+          pip install --quiet edge-tts==7.4.2   # the backup voice only (scripts/vo_backup.py)
       - name: Build the pinned aligner and fetch its model
         run: |
           python3 - <<'EOF'
@@ -70,11 +75,13 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          test -n "$GEMINI_API_KEY" || { echo "::error::The GEMINI_API_KEY repository secret is not set"; exit 1; }
+          if [ "${{ inputs.backup }}" = "true" ]; then flag=--backup; else flag=""
+            test -n "$GEMINI_API_KEY" || { echo "::error::The GEMINI_API_KEY repository secret is not set"; exit 1; }
+          fi
           git config --global user.name "Talon Sturgill"
           git config --global user.email "Talon.sturgill@gmail.com"
           set +e
-          python3 scripts/lean.py voice 2>&1 | tee voice.txt
+          python3 scripts/lean.py voice $flag 2>&1 | tee voice.txt
           code=${PIPESTATUS[0]}
           { echo '## Film voice'; echo '```'; tail -40 voice.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           cp voice.txt out/dispatch/voice_log.txt

@@ -770,6 +770,10 @@ def lead_s() -> float:
     return float(cfg()["film"]["voice_lead_s"])
 
 
+# lean.py voice exits with this when Gemini refused for credits or rate: the run parks, never blocks.
+VOICE_PARK = 75
+
+
 def cmd_voice(a) -> int:
     date = marker()["date"]
     board = load_board()
@@ -777,8 +781,9 @@ def cmd_voice(a) -> int:
     if hard:
         raise Problem("fix the board before paying for a voice:\n  " + "\n  ".join(hard))
     cmd_script(a)
+    backup = bool(getattr(a, "backup", False))
     key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key:
+    if not key and not backup:
         raise Problem("GEMINI_API_KEY is not set in this environment. That is a HARD BLOCKER: "
                       "say so plainly in the run report. No silent film ships.")
     sys.path.insert(0, str(REPO / "scripts"))
@@ -790,12 +795,20 @@ def cmd_voice(a) -> int:
     script = (OUT / "vo_script.txt").read_text(encoding="utf-8")
     plan = read(OUT / "vo_direction.json") if (OUT / "vo_direction.json").is_file() else {}
     chosen = None
+    synth.LAST_REFUSAL = None
     for attempt in range(1, int(cfg()["voice"]["max_attempts"]) + 1):
-        takes = OUT / "takes" / f"try{attempt}"
+        takes = OUT / "takes" / f"{'backup' if backup else 'try'}{attempt}"
         takes.mkdir(parents=True, exist_ok=True)
-        print(f"lean: voice attempt {attempt} ({voice})")
-        code = synth.run(script, plan, takes, a.takes, voice, key, OUT / "lean_voice_state.json", evidence_dir=None)
+        if backup:
+            import vo_backup
+            print(f"lean: BACKUP voice attempt {attempt} (Gemini refused the whole day)")
+            code = vo_backup.run(script, takes, a.takes)
+        else:
+            print(f"lean: voice attempt {attempt} ({voice})")
+            code = synth.run(script, plan, takes, a.takes, voice, key, OUT / "lean_voice_state.json", evidence_dir=None)
         if code != 0:
+            if not backup and synth.LAST_REFUSAL == 402:
+                break                       # depleted credits: another call is refused the same way
             continue
         est = len(script.split()) / 2.3 + 8      # generous: the soundcheck refuses a take that overruns it
         proc = run([PY, "scripts/vo_soundcheck.py", "--takes", takes / "takes.json", "--script",
@@ -805,6 +818,16 @@ def cmd_voice(a) -> int:
             chosen = takes / f"{found.group(1)}.wav"
             break
         print("lean: the soundcheck refused that take (wrong words, or a tag read aloud). Trying again.")
+    if not chosen and not backup and synth.LAST_REFUSAL in (402, 429):
+        # Owner, December 8th, 2026: a film blocked by credits goes out once they are back, and the
+        # same day with the backup voice if they never come back. Waiting costs nothing: the run
+        # parks and the routine's later firings try again (scripts/voice_wait.py).
+        print(f"\nlean voice: GEMINI REFUSED THE VOICE (HTTP {synth.LAST_REFUSAL}, "
+              f"{'prepaid credits are depleted' if synth.LAST_REFUSAL == 402 else 'rate limited'}). "
+              "This is not a blocker. Run `python3 scripts/voice_wait.py park`, then end the run "
+              "with a one-line report. The routine's later firings retry the voice and, at the "
+              "day's last try, record the backup voice, then finish this same film.", file=sys.stderr)
+        return VOICE_PARK
     if not chosen:
         raise Problem("no take passed the verbatim soundcheck. Read the soundcheck output above, "
                       "rewrite the line it stumbles on in board.json (spell out the hard token), and "
@@ -2421,7 +2444,7 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("init"); p.add_argument("--date", required=True); p.set_defaults(fn=cmd_init)
     sub.add_parser("script").set_defaults(fn=cmd_script)
-    p = sub.add_parser("voice"); p.add_argument("--takes", type=int, default=1); p.set_defaults(fn=cmd_voice)
+    p = sub.add_parser("voice"); p.add_argument("--takes", type=int, default=1); p.add_argument("--backup", action="store_true"); p.set_defaults(fn=cmd_voice)
     sub.add_parser("time").set_defaults(fn=cmd_time)
     p = sub.add_parser("paint"); p.add_argument("--plan", action="store_true"); p.add_argument("--proof", action="store_true")
     p.set_defaults(fn=cmd_paint)

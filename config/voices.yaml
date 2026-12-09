@@ -69,3 +69,12 @@ pronunciation:
   Iraan: IRA-ann
   Blanco: BLANK-oh
   Bandera: ban-DAIR-uh
+
+# THE BACKUP VOICE (owner, December 8th, 2026: a film blocked by Gemini credits still goes out the
+# same day). Read only by scripts/vo_backup.py, and only after Gemini refused the day's last try
+# (scripts/voice_wait.py). A Microsoft neural voice: free, no key, recorded on GitHub's runner by
+# .github/workflows/film-voice.yml. Chosen for the same register as the primary: low, dry, unhurried.
+backup:
+  name: en-US-ChristopherNeural
+  rate: "-4%"
+  pitch: "+0Hz"
