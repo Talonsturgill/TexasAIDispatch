@@ -6,7 +6,7 @@ import {Txt, clamp01, ease, hash01, lerp, mix, pop, rgba, svg, usePaint, type Pa
  * flight-data-1209 (December 9th, 2026): "The missing hours". In Lubbock, a Texas Tech team with more than 18
  * students built neural networks for the Army that restored 37% of missing and corrupted flight data and predicted
  * maintenance. The stage acts the people (student-nguyen as the student, engineer-patel as the researcher) on the
- * wind-farm, classroom and datacenter-aisle sets. This file draws only the coded shots: the readiness grid, the
+ * wind-farm and datacenter-aisle sets. This file draws only the coded shots: the readiness grid, the
  * flight record strip, the phase meter, the engine life bar and the handoff.
  * Colour jobs: accent teal is what the network restores, accent2 scarlet is what is missing or failing. Everything
  * else is blueprint paper and ink. No machine has a face. Content sits between y 440 and 1180.
@@ -27,6 +27,20 @@ const Heli: React.FC<{P: Paint; x: number; y: number; s: number; fill: string; s
       <path d="M-6 -24 L -6 -30" stroke={p.ink} strokeWidth={4} />
       <path d={`M${-6 - 46 * Math.cos(spin)} -31 L ${-6 + 46 * Math.cos(spin)} -31`} stroke={p.ink} strokeWidth={4} strokeLinecap="round" />
       <path d="M-28 16 L 20 16 M-20 6 L -22 16 M10 6 L 12 16" stroke={p.ink} strokeWidth={3} fill="none" />
+    </g>
+  );
+};
+
+/** A fixed-wing transport in side view, flat, for the Air Force share of the fleet. */
+const Plane: React.FC<{P: Paint; x: number; y: number; s: number; fill: string}> = ({P, x, y, s, fill}) => {
+  const {p} = P;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <ellipse cx={0} cy={30} rx={48} ry={6} fill={rgba(p.ink, 0.18)} />
+      <path d="M-50 -4 C -50 -14, 40 -16, 52 -6 L 54 4 C 30 8, -40 8, -50 4 Z" fill={fill} stroke={p.ink} strokeWidth={3} />
+      <path d="M-44 -6 L -56 -26 L -42 -26 L -30 -6 Z" fill={fill} stroke={p.ink} strokeWidth={3} />
+      <path d="M-6 0 L 14 0 L -6 22 L -18 22 Z" fill={mix(fill, p.ink, 0.25)} stroke={p.ink} strokeWidth={3} />
+      <path d="M36 -10 L 46 -10 L 46 -4 L 36 -4 Z" fill={mix(p.sky, p.paper, 0.4)} stroke={p.ink} strokeWidth={2} />
     </g>
   );
 };
@@ -52,10 +66,11 @@ const COLS = 5;
 /** which cells of the record are missing (scarlet), fixed by hash; 16 of them */
 const HOLES = (() => {
   const out: number[] = [];
-  for (let i = 0; i < ROWS * COLS && out.length < 16; i++) if (hash01(i * 7 + 11) < 0.3) out.push(i);
+  for (let i = 0; i < ROWS * COLS && out.length < 19; i++) if (hash01(i * 7 + 11) < 0.34) out.push(i);
   return out;
 })();
-const FILLED = HOLES.filter((_, k) => k % 8 === 1 || k % 8 === 4 || k % 8 === 6);   // 6 of 16, 37.5%
+/** 7 of the 19 holes are restored: 36.8 percent, the 37 the release reports */
+const FILLED = [1, 4, 7, 9, 12, 15, 17].map((k) => HOLES[k]).filter((v) => v !== undefined);
 
 export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
   const P = usePaint();
@@ -72,16 +87,20 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
       return svg(
         <g>
           <Grid P={P} />
-          <Head P={P} title="READINESS GOALS · FY 2024" t={t} />
+          <Head P={P} title="ARMY AND AIR FORCE FLEETS" t={t} />
           {Array.from({length: n}).map((_, i) => {
             const k = order.indexOf(i);
-            const turn = keep.has(i) ? 0 : clamp01((t - 0.3 - k * ((L - 1.2) / n)) / 0.25);
+            const turn = keep.has(i) ? 0 : clamp01((t - 0.2 - k * ((L - 1.4) / n)) / 0.2);
             const col = i % 5;
             const row = Math.floor(i / 5);
             const fill = mix(p.accent, p.accent2, ease(turn));
-            return <Heli key={i} P={P} x={150 + col * 190} y={560 + row * 92 + 3 * Math.sin(t * 2 + i)} s={1.25} fill={fill} spin={t * 18 + i} />;
+            const fill2 = turn >= 1 ? p.accent2 : turn <= 0 ? p.accent : fill;
+            const y = 560 + row * 92 + 3 * Math.sin(t * 2 + i);
+            return i % 3 === 2
+              ? <Plane key={i} P={P} x={150 + col * 190} y={y} s={1.2} fill={fill2} />
+              : <Heli key={i} P={P} x={150 + col * 190} y={y} s={1.25} fill={fill2} spin={t * 18 + i} />;
           })}
-          <g opacity={ease(clamp01((t - L + 0.9) / 0.3))}>
+          <g opacity={ease(clamp01((t - L + 1.1) / 0.25))}>
             <rect x={300} y={1050} width={480} height={74} fill={p.ink} />
             <Txt P={P} x={540} y={1102} size={44} fill={p.paper} spacing={4}>25 OF 27 MISSED</Txt>
           </g>
@@ -90,14 +109,15 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     }
     // ------------------------------------------------------------------ d1 and d3: the flight record strip
     case 'record-fill': {
-      const filling = shot.id === 'd3';
+      const hook = shot.id === 'a1';
+      const filling = shot.id === 'd3' || hook;
       const scroll = filling ? 0 : lerp(240, 0, ease(clamp01(t / Math.max(0.8, L * 0.7))));
-      const per = filling ? Math.max(0.18, (L - 0.9) / FILLED.length) : 1;
+      const per = hook ? 0.07 : filling ? Math.max(0.18, (L - 0.9) / FILLED.length) : 1;
       const labels = ['ALT', 'RPM', 'TEMP', 'FUEL', 'VIB'];
       return svg(
         <g>
           <Grid P={P} />
-          <Head P={P} title={filling ? 'THE NETWORK FILLS THE HOLES' : 'FLIGHT RECORD · WHAT GOES IN'} t={t} />
+          {!hook && <Head P={P} title={filling ? 'THE NETWORK FILLS THE HOLES' : 'FLIGHT RECORD · WHAT GOES IN'} t={t} />}
           {labels.map((l, c) => <Txt key={l} P={P} x={230 + c * 160} y={560} size={28} spacing={2}>{l}</Txt>)}
           <g transform={`translate(0 ${scroll})`}>
             <rect x={130} y={585} width={820} height={ROWS * 46 + 20} fill={mix(p.paper, '#ffffff', 0.5)} stroke={p.ink} strokeWidth={4} />
@@ -108,7 +128,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               const y = 600 + r * 46;
               const hole = HOLES.includes(i);
               const fk = FILLED.indexOf(i);
-              const fu = filling && fk >= 0 ? clamp01((t - 0.3 - fk * per) / 0.3) : 0;
+              const fu = filling && fk >= 0 ? clamp01((t - (hook ? 0.15 : 0.3) - fk * per) / (hook ? 0.15 : 0.3)) : 0;
               const w = 70 + 50 * hash01(i * 5 + 2);
               if (!hole) return <rect key={i} x={x} y={y} width={w} height={20} fill={rgba(p.ink, 0.55)} />;
               const blink = filling ? 1 : 0.55 + 0.45 * Math.abs(Math.sin(t * 5 + i));
@@ -125,7 +145,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               );
             })}
           </g>
-          {filling && (
+          {filling && !hook && (
             <g opacity={ease(clamp01((t - 0.3 - FILLED.length * per) / 0.3))}>
               <rect x={290} y={1130} width={500} height={70} fill={p.accent} />
               <Txt P={P} x={540} y={1178} size={42} fill={p.paper} spacing={4}>37% RESTORED</Txt>
@@ -143,8 +163,18 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
       return svg(
         <g>
           <Grid P={P} />
-          <Head P={P} title="HOURS FLOWN TOWARD THE PHASE" t={t} />
-          <Heli P={P} x={lerp(x0 + 40, x1 - 60, u)} y={700} s={2.2} fill={p.shade} spin={t * 20} />
+          <Head P={P} title="THE SAME RECORD, LOOKING AHEAD" t={t} />
+          {/* the restored record, now whole, runs under the hours and carries the flags */}
+          <g>
+            {Array.from({length: 24}).map((_, i) => (
+              <rect key={i} x={x0 + i * 35} y={560} width={30} height={60} fill={i < 24 * u ? p.accent : mix(p.paper, p.shade, 0.18)} stroke={p.ink} strokeWidth={2} />
+            ))}
+            {[0.38, 0.62].map((q, k) => {
+              const fu = clamp01((t - 0.6 - k * 0.5) / 0.3);
+              return fu > 0 ? <path key={k} d={`M${lerp(x0, x1, q)} 556 L${lerp(x0, x1, q)} ${556 - 70 * ease(fu)} L${lerp(x0, x1, q) + 40} ${556 - 58 * ease(fu)} L${lerp(x0, x1, q)} ${556 - 46 * ease(fu)}`} fill={p.accent2} stroke={p.ink} strokeWidth={3} /> : null;
+            })}
+          </g>
+          <Heli P={P} x={lerp(x0 + 40, x1 - 60, u)} y={740} s={2.2} fill={p.shade} spin={t * 20} />
           <rect x={x0} y={860} width={x1 - x0} height={60} fill={mix(p.paper, p.shade, 0.15)} stroke={p.ink} strokeWidth={4} />
           <rect x={x0} y={860} width={(x1 - x0) * u} height={60} fill={mix(p.shade, p.ink, 0.2)} />
           <path d={`M${x1} 830 L${x1} 950`} stroke={p.ink} strokeWidth={6} />
@@ -166,26 +196,31 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     case 'engine-life': {
       const drain = ease(clamp01((t - 0.2) / Math.max(1, L * 0.6)));
       const card = clamp01((t - L * 0.65) / 0.4);
-      const fan = t * 14;
+      const fan = t * 3;
       return svg(
         <g>
           <Grid P={P} />
-          <Head P={P} title="ENGINE · LIFE LEFT" t={t} />
-          {/* a turbine engine in side section: casing, a spinning fan face drawn as blades */}
-          <g transform="translate(540 700)">
-            <ellipse cx={4} cy={150} rx={330} ry={20} fill={rgba(p.ink, 0.16)} />
-            <path d="M-320 -90 L 250 -70 L 320 -30 L 320 30 L 250 70 L -320 90 Z" fill={mix(p.shade, p.paper, 0.35)} stroke={p.ink} strokeWidth={5} />
-            {Array.from({length: 9}).map((_, i) => {
-              const a = fan + (i * Math.PI * 2) / 9;
-              return <path key={i} d={`M-300 0 L ${-300 + 0} ${80 * Math.sin(a)}`} stroke={p.ink} strokeWidth={8} opacity={0.35 + 0.65 * Math.abs(Math.cos(a))} />;
+          <Head P={P} title="ONE ENGINE" t={t} />
+          {/* a turboshaft seen three quarters: the intake face as a fan disc, the casing, the exhaust */}
+          <g transform="translate(560 720)">
+            <ellipse cx={20} cy={170} rx={360} ry={22} fill={rgba(p.ink, 0.16)} />
+            <path d="M-200 -120 L 230 -96 C 290 -90, 330 -60, 330 -30 L 330 30 C 330 60, 290 90, 230 96 L -200 120 Z" fill={mix(p.shade, p.paper, 0.4)} stroke={p.ink} strokeWidth={5} />
+            {[-120, -40, 40, 120, 190].map((x, i) => <path key={i} d={`M${x} ${-112 + i * 3} L${x} ${112 - i * 3}`} stroke={rgba(p.ink, 0.4)} strokeWidth={4} />)}
+            <rect x={-60} y={-150} width={90} height={34} rx={6} fill={mix(p.shade, p.ink, 0.2)} stroke={p.ink} strokeWidth={3} />
+            <path d="M120 -96 L 150 -150 L 190 -150" fill="none" stroke={p.ink} strokeWidth={6} />
+            <ellipse cx={-200} cy={0} rx={70} ry={122} fill={mix(p.shade, p.ink, 0.35)} stroke={p.ink} strokeWidth={5} />
+            {Array.from({length: 14}).map((_, i) => {
+              const a = fan + (i * Math.PI * 2) / 14;
+              return <path key={i} d={`M-200 0 L ${-200 + 60 * Math.cos(a)} ${108 * Math.sin(a)}`} stroke={mix(p.paper, p.shade, 0.3)} strokeWidth={9} strokeLinecap="round" />;
             })}
-            {Array.from({length: 6}).map((_, i) => <path key={`r${i}`} d={`M${-200 + i * 80} -80 L${-200 + i * 80} 80`} stroke={rgba(p.ink, 0.35)} strokeWidth={4} />)}
+            <circle cx={-200} cy={0} r={18} fill={p.ink} />
+            <path d="M330 -24 L 380 -40 L 380 40 L 330 24 Z" fill={mix(p.shade, p.ink, 0.45)} stroke={p.ink} strokeWidth={4} />
           </g>
-          <rect x={120} y={900} width={840} height={64} fill={mix(p.paper, p.shade, 0.12)} stroke={p.ink} strokeWidth={4} />
-          <rect x={120} y={900} width={840 * (1 - 0.68 * drain)} height={64} fill={drain > 0.85 ? p.accent2 : p.accent} />
-          <Txt P={P} x={120} y={1000} size={30} anchor="start" spacing={2}>HOURS FLOWN</Txt>
+          <rect x={120} y={940} width={840} height={64} fill={mix(p.paper, p.shade, 0.12)} stroke={p.ink} strokeWidth={4} />
+          <rect x={120} y={940} width={840 * (1 - 0.68 * drain)} height={64} fill={p.accent} />
+          <Txt P={P} x={120} y={1040} size={30} anchor="start" spacing={2}>LIFE LEFT</Txt>
           {card > 0 && (
-            <g transform={`translate(${lerp(1200, 640, ease(card))} 1080) rotate(-2)`}>
+            <g transform={`translate(${lerp(1200, 640, ease(card))} 1120) rotate(-2)`}>
               <rect x={-300} y={-50} width={600} height={100} fill={p.paper} stroke={p.accent} strokeWidth={6} />
               <Txt P={P} x={0} y={14} size={36} fill={p.accent} spacing={3}>MAINTENANCE RECOMMENDED</Txt>
             </g>
@@ -197,31 +232,74 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     case 'handoff': {
       const slide = ease(clamp01((t - 0.9) / Math.max(0.6, L - 1.2)));
       const stamp = clamp01((t - 0.35) / 0.35);
-      const door = clamp01((t - 1.0) / 0.8);
+      const door = ease(clamp01((t - 0.9) / 1.0));
+      const gap = 150 * door;
       return svg(
         <g>
           <Grid P={P} />
           <Head P={P} title="FSUI AND PSV" t={t} />
-          {/* the hangar door, ribbed, opening a crack */}
-          <rect x={720} y={560} width={300} height={560} fill={mix(p.shade, p.ink, 0.25)} stroke={p.ink} strokeWidth={5} />
-          {Array.from({length: 9}).map((_, i) => <path key={i} d={`M720 ${600 + i * 60} L1020 ${600 + i * 60}`} stroke={rgba(p.paper, 0.18)} strokeWidth={4} />)}
-          <rect x={720} y={560} width={300 * (1 - 0.35 * door)} height={560} fill={mix(p.shade, p.ink, 0.35)} stroke={p.ink} strokeWidth={5} />
-          <Txt P={P} x={870} y={1160} size={30} spacing={3}>U.S. ARMY</Txt>
-          {/* the case */}
-          <g transform={`translate(${lerp(330, 760, slide)} 860)`}>
+          {/* an Army hangar: arched roof, two ribbed doors that part, a helicopter nose inside, one rust drip */}
+          <g>
+            <path d="M600 600 Q 820 470 1060 600 L1060 1130 L600 1130 Z" fill={mix(p.shade, p.paper, 0.25)} stroke={p.ink} strokeWidth={5} />
+            <rect x={640} y={650} width={380} height={480} fill={mix(p.ink, p.shade, 0.3)} />
+            <g transform="translate(830 1010)"><Heli P={P} x={0} y={0} s={2.4} fill={mix(p.shade, p.paper, 0.2)} spin={0.6} /></g>
+            {[0, 1].map((k) => {
+              const x = k === 0 ? 640 - gap : 830 + gap;
+              return (
+                <g key={k}>
+                  <rect x={x} y={650} width={190} height={480} fill={mix(p.shade, p.ink, 0.12)} stroke={p.ink} strokeWidth={4} />
+                  {Array.from({length: 7}).map((_, i) => <path key={i} d={`M${x + 14 + i * 26} 660 L${x + 14 + i * 26} 1120`} stroke={rgba(p.ink, 0.25)} strokeWidth={3} />)}
+                </g>
+              );
+            })}
+            <path d="M700 700 q 4 40 -2 90" stroke={rgba('#8a4a24', 0.55)} strokeWidth={6} fill="none" />
+            <rect x={690} y={560} width={280} height={56} fill={p.ink} />
+            <Txt P={P} x={830} y={600} size={32} fill={p.paper} spacing={4}>U.S. ARMY</Txt>
+          </g>
+          {/* the case, carrying the record strip, now whole */}
+          <g transform={`translate(${lerp(300, 700, slide)} 900) scale(${lerp(1, 0.7, slide)})`}>
             <ellipse cx={0} cy={150} rx={240} ry={16} fill={rgba(p.ink, 0.2)} />
             <rect x={-220} y={-130} width={440} height={270} rx={14} fill={mix(p.ground, p.ink, 0.2)} stroke={p.ink} strokeWidth={6} />
             <rect x={-60} y={-160} width={120} height={36} rx={10} fill="none" stroke={p.ink} strokeWidth={8} />
-            <rect x={-180} y={-90} width={170} height={60} fill={p.paper} stroke={p.ink} strokeWidth={3} />
-            <Txt P={P} x={-95} y={-48} size={32} spacing={2}>FSUI</Txt>
-            <rect x={10} y={-90} width={170} height={60} fill={p.paper} stroke={p.ink} strokeWidth={3} />
-            <Txt P={P} x={95} y={-48} size={32} spacing={2}>PSV</Txt>
+            <rect x={-180} y={-100} width={170} height={56} fill={p.paper} stroke={p.ink} strokeWidth={3} />
+            <Txt P={P} x={-95} y={-60} size={32} spacing={2}>FSUI</Txt>
+            <rect x={10} y={-100} width={170} height={56} fill={p.paper} stroke={p.ink} strokeWidth={3} />
+            <Txt P={P} x={95} y={-60} size={32} spacing={2}>PSV</Txt>
+            {Array.from({length: 10}).map((_, i) => <rect key={i} x={-180 + i * 36} y={-24} width={30} height={30} fill={p.accent} stroke={p.ink} strokeWidth={2} />)}
             {stamp > 0 && (
-              <g transform={`translate(0 70) rotate(-6) scale(${lerp(1.6, 1, ease(stamp))})`} opacity={ease(stamp)}>
+              <g transform={`translate(0 76) rotate(-6) scale(${lerp(1.6, 1, ease(stamp))})`} opacity={ease(stamp)}>
                 <rect x={-200} y={-40} width={400} height={80} fill={p.paper} stroke={p.accent} strokeWidth={8} />
                 <Txt P={P} x={0} y={14} size={34} fill={p.accent} spacing={3}>PROVIDED</Txt>
               </g>
             )}
+          </g>
+        </g>,
+      );
+    }
+    // ------------------------------------------------------------------ i1: the project leader, a pilot once
+    case 'leader': {
+      const fly = ease(clamp01(t / Math.max(1, L)));
+      const W = 1080;
+      return svg(
+        <g>
+          <rect x={-20} y={-20} width={1120} height={1960} fill={mix(p.sky, p.paper, 0.2)} />
+          <rect x={-20} y={1040} width={1120} height={900} fill={mix(p.ground, p.paper, 0.15)} />
+          {Array.from({length: 14}).map((_, i) => <path key={i} d={`M-20 ${1080 + i * 46} L1100 ${1070 + i * 46 + (i % 3) * 4}`} stroke={rgba(p.ink, 0.12)} strokeWidth={3} />)}
+          {[120, 330, 560, 860].map((x, i) => (
+            <g key={i} transform={`translate(${x} 1040)`}>
+              <path d="M0 0 L0 -190" stroke={mix(p.paper, p.shade, 0.3)} strokeWidth={8} />
+              {[0, 1, 2].map((k) => {
+                const a = t * 1.4 + i + (k * Math.PI * 2) / 3;
+                return <path key={k} d={`M0 -190 L${70 * Math.cos(a)} ${-190 + 70 * Math.sin(a)}`} stroke={mix(p.paper, p.shade, 0.3)} strokeWidth={5} />;
+              })}
+            </g>
+          ))}
+          <g transform={`translate(${lerp(-120, W + 60, fly)} ${700 - 40 * Math.sin(fly * Math.PI)}) rotate(-4)`}>
+            <Heli P={P} x={0} y={0} s={3.2} fill={mix(p.shade, p.ink, 0.15)} spin={t * 22} />
+          </g>
+          <g opacity={ease(clamp01((t - 0.3) / 0.4))}>
+            <Txt P={P} x={70} y={480} size={40} anchor="start" spacing={3}>THE PROJECT LEADER</Txt>
+            <Txt P={P} x={70} y={530} size={30} anchor="start" spacing={2} fill={p.shade}>FLEW FOR THE VIETNAMESE AIR FORCE</Txt>
           </g>
         </g>,
       );
