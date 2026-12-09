@@ -167,14 +167,14 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           {/* the restored record, now whole, runs under the hours and carries the flags */}
           <g>
             {Array.from({length: 24}).map((_, i) => (
-              <rect key={i} x={x0 + i * 35} y={560} width={30} height={60} fill={i < 24 * u ? p.accent : mix(p.paper, p.shade, 0.18)} stroke={p.ink} strokeWidth={2} />
+              <rect key={i} x={x0 + i * 35} y={600} width={30} height={60} fill={i < 24 * u ? p.accent : mix(p.paper, p.shade, 0.18)} stroke={p.ink} strokeWidth={2} />
             ))}
             {[0.38, 0.62].map((q, k) => {
               const fu = clamp01((t - 0.6 - k * 0.5) / 0.3);
-              return fu > 0 ? <path key={k} d={`M${lerp(x0, x1, q)} 556 L${lerp(x0, x1, q)} ${556 - 70 * ease(fu)} L${lerp(x0, x1, q) + 40} ${556 - 58 * ease(fu)} L${lerp(x0, x1, q)} ${556 - 46 * ease(fu)}`} fill={p.accent2} stroke={p.ink} strokeWidth={3} /> : null;
+              return fu > 0 ? <path key={k} d={`M${lerp(x0, x1, q)} 596 L${lerp(x0, x1, q)} ${596 - 60 * ease(fu)} L${lerp(x0, x1, q) + 36} ${596 - 50 * ease(fu)} L${lerp(x0, x1, q)} ${596 - 40 * ease(fu)}`} fill={p.accent2} stroke={p.ink} strokeWidth={3} /> : null;
             })}
           </g>
-          <Heli P={P} x={lerp(x0 + 40, x1 - 60, u)} y={740} s={2.2} fill={p.shade} spin={t * 20} />
+          <Heli P={P} x={lerp(x0 + 40, x1 - 60, u)} y={770} s={2.2} fill={p.shade} spin={t * 20} />
           <rect x={x0} y={860} width={x1 - x0} height={60} fill={mix(p.paper, p.shade, 0.15)} stroke={p.ink} strokeWidth={4} />
           <rect x={x0} y={860} width={(x1 - x0) * u} height={60} fill={mix(p.shade, p.ink, 0.2)} />
           <path d={`M${x1} 830 L${x1} 950`} stroke={p.ink} strokeWidth={6} />
@@ -294,7 +294,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               })}
             </g>
           ))}
-          <g transform={`translate(${lerp(-120, W + 60, fly)} ${700 - 40 * Math.sin(fly * Math.PI)}) rotate(-4)`}>
+          <g transform={`translate(${lerp(260, W - 220, fly)} ${760 - 40 * Math.sin(fly * Math.PI)}) rotate(-4)`}>
             <Heli P={P} x={0} y={0} s={3.2} fill={mix(p.shade, p.ink, 0.15)} spin={t * 22} />
           </g>
           <g opacity={ease(clamp01((t - 0.3) / 0.4))}>
