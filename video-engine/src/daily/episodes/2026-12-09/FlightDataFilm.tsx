@@ -15,11 +15,11 @@ import {Txt, clamp01, ease, hash01, lerp, mix, pop, rgba, svg, usePaint, type Pa
 const len = (shot: unknown) => Math.max(0.8, Number((shot as {duration_s?: number}).duration_s) || 2.5);
 
 /** A helicopter in plan view from the side, flat: body, tail boom, rotor line, skids. */
-const Heli: React.FC<{P: Paint; x: number; y: number; s: number; fill: string; spin: number}> = ({P, x, y, s, fill, spin}) => {
+const Heli: React.FC<{P: Paint; x: number; y: number; s: number; fill: string; spin: number; air?: boolean}> = ({P, x, y, s, fill, spin, air}) => {
   const {p} = P;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <ellipse cx={0} cy={19} rx={44} ry={5} fill={rgba(p.ink, 0.2)} />
+      {!air && <ellipse cx={0} cy={19} rx={44} ry={5} fill={rgba(p.ink, 0.2)} />}
       <path d="M-34 -6 C -34 -24, 10 -26, 22 -10 L 26 4 L -30 6 Z" fill={fill} stroke={p.ink} strokeWidth={3} />
       <path d="M20 -6 L 62 -10 L 64 -2 L 22 2 Z" fill={fill} stroke={p.ink} strokeWidth={3} />
       <path d="M58 -18 L 64 -2" stroke={p.ink} strokeWidth={4} />
@@ -401,8 +401,9 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     case 'leader-record': {
       const up = ease(clamp01((t - 0.2) / Math.max(1, L * 0.6)));
       const y = lerp(1000, 720, up);
+      const zoom = lerp(1, 1.12, ease(clamp01(t / Math.max(1, L))));
       return svg(
-        <g>
+        <g transform={`translate(540 900) scale(${zoom}) translate(-540 -900)`}>
           <rect x={-20} y={-20} width={1120} height={1960} fill={mix(p.sky, p.paper, 0.2)} />
           <rect x={-20} y={1100} width={1120} height={900} fill={mix(p.ground, p.paper, 0.2)} />
           {Array.from({length: 14}).map((_, i) => <path key={i} d={`M-20 ${1140 + i * 46} L1100 ${1130 + i * 46 + (i % 3) * 4}`} stroke={rgba(p.ink, 0.12)} strokeWidth={3} />)}
@@ -416,7 +417,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
             </g>
           ))}
           <ellipse cx={540 + 160 * up} cy={1110} rx={lerp(170, 60, up)} ry={12} fill={rgba(p.ink, lerp(0.2, 0.05, up))} />
-          <Heli P={P} x={540} y={y} s={4} fill={mix(p.shade, p.paper, 0.2)} spin={t * 22} />
+          <Heli P={P} x={540} y={y} s={4} fill={mix(p.shade, p.paper, 0.2)} spin={t * 22} air={up > 0.05} />
           {/* the record, at its honest share, laid on the ground the aircraft lifts from */}
           <g transform="translate(160 1150)">
             {Array.from({length: 19}).map((_, i) => [1, 4, 7, 9, 12, 15, 17].includes(i)
