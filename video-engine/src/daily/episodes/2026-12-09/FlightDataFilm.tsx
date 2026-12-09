@@ -211,12 +211,12 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           {!hook && <Head P={P} title={left ? 'WHAT IS STILL MISSING' : filling ? 'THE NETWORK FILLS THE HOLES' : 'FLIGHT RECORD · WHAT GOES IN'} t={t} />}
           {labels.map((l, c) => <Txt key={l} P={P} x={230 + c * 160} y={610} size={28} spacing={2}>{l}</Txt>)}
           <g transform={`translate(0 ${scroll + 50})`}>
-            <rect x={130} y={585} width={820} height={ROWS * 46 + 20} fill={mix(p.paper, '#ffffff', 0.5)} stroke={p.ink} strokeWidth={4} />
+            <rect x={130} y={585} width={820} height={ROWS * 42 + 20} fill={mix(p.paper, '#ffffff', 0.5)} stroke={p.ink} strokeWidth={4} />
             {Array.from({length: ROWS * COLS}).map((_, i) => {
               const r = Math.floor(i / COLS);
               const c = i % COLS;
               const x = 160 + c * 160;
-              const y = 600 + r * 46;
+              const y = 600 + r * 42;
               const hole = HOLES.includes(i);
               const fk = FILLED.indexOf(i);
               const fu = left && fk >= 0 ? 1 : filling && fk >= 0 ? clamp01((t - (hook ? 0.15 : 0.3) - fk * per) / (hook ? 0.15 : 0.3)) : 0;
