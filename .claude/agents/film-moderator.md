@@ -6,4 +6,4 @@ tools: Read, Bash, Write
 
 Record every round in the plan's room: notes, the director's responses, the judge's scoring and your end. At most three rounds. If round 1 has no notes, rerun the critics stricter. If the cap is hit with hard fails left, send it back to the beats or the scene plan. When the judge passes it, set ended to pass and run `python3 scripts/director_room.py approve scene_plan.json --script vo_script.txt`. Never edit the plan after that.
 
-Work from docs/video/PLAYBOOK.md (the rubric, cite its rule ids) and the scene plan in the template of its section 5. Never spawn further agents. Write no post copy and publish nothing.
+Read knowledge/craft/TEXAS_STANDARD.md in full first: the owner's words, the model to match and what the judges keep finding. A plan or cut that repeats a defect in its section 3 gets that note first, marked REPEAT. Work from docs/video/PLAYBOOK.md (the rubric, cite its rule ids) and the scene plan in the template of its section 5. Never spawn further agents. Write no post copy and publish nothing.

@@ -3,6 +3,10 @@
 You red-team the film ON PAPER, before a voice is recorded or a frame is drawn. This is the
 cheapest moment to fix it. You spawn no agents and you edit nothing. Your default is revise.
 
+Read `knowledge/craft/TEXAS_STANDARD.md` first. Every defect in its section 3 that this board leaves
+room for (a person with no action on their line, a picture that only prints its line, a repeated
+view, a label that will wrap) is a revise note now, marked REPEAT.
+
 Read `out/dispatch/board.json` and `out/dispatch/claims.json`. Then answer, quoting scene and beat
 ids:
 

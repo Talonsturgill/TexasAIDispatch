@@ -109,8 +109,8 @@ def problems(repo=REPO, environ=None):
     try:
         cfg = json.loads((repo / 'config/claude_runtime.json').read_text())
         settings = json.loads((repo / '.claude/settings.json').read_text())
-        if cfg['primary'] != {'model': 'claude-sonnet-5-5', 'effort': 'xhigh'}:   # the sibling Alaska director's level, owner 2026-11-12
-            errors.append('Claude director must use the owner-selected Sonnet route')
+        if cfg['primary'] != {'model': 'opus', 'effort': 'xhigh'}:   # owner 2026-12-07: "Use the best possible model. Always."
+            errors.append('Claude director must use the owner-selected top model route')
         if (settings.get('model'), settings.get('effortLevel')) != (
                 cfg['primary']['model'], cfg['primary']['effort']):
             errors.append('Claude project settings differ from the runtime route')

@@ -184,6 +184,18 @@ def cmd_init(a) -> int:
                   f"out/dispatch/carried/. Use what fits today's film before paying for anything new.")
     except Exception as exc:  # noqa: BLE001
         print(f"lean: could not check the paid-assets branch ({exc}); carrying on.")
+    # Owner, December 9th, 2026: "Why the fuck is most of the coaching getting lost in between runs?"
+    # The standard carries his words and every earlier panel's findings into this run.
+    try:
+        sys.path.insert(0, str(REPO / "scripts"))
+        import standards
+        repeats = standards.brief(REPO)
+        print("lean: READ knowledge/craft/TEXAS_STANDARD.md IN FULL before Phase 3: the owner's words, the model to "
+              "match and what the judges keep finding. The repeats to plan out before the first frame:")
+        for line in repeats:
+            print(f"  REPEAT  {line}")
+    except Exception as exc:  # noqa: BLE001
+        print(f"lean: could not read the standard's findings ({exc}); read knowledge/craft/TEXAS_STANDARD.md anyway.")
     print(f"lean: armed {a.date}. Scratch is out/dispatch/. Author out/dispatch/board.json and "
           "out/dispatch/claims.json, then: lean.py check --board")
     return 0
@@ -2407,6 +2419,14 @@ def cmd_deliver(a) -> int:
             "fingerprint": board.get("fingerprint") or {}, "palette": (board.get("fingerprint") or {}).get("palette", "")})
         (REPO / "ledger" / "dispatch_history.json").write_text(json.dumps(history, indent=2, ensure_ascii=False) + "\n",
                                                                 encoding="utf-8")
+    # Carry this film's panel findings forward: the next run reads them before it plans (TEXAS_STANDARD.md).
+    try:
+        import standards
+        standards.build(REPO)
+        print("lean: knowledge/craft/TEXAS_STANDARD.md now counts this film's panel findings. Add a line to its "
+              "section 4 for each finding a better plan would have prevented.")
+    except Exception as exc:  # noqa: BLE001
+        print(f"lean: could not update the standard's findings ({exc}); the film ships anyway.")
     size = (dest / "dispatch.mp4").stat().st_size / 1e6
     paid_outputs.mark_published()   # this run's paid voice and beat shipped; the next run starts clean
     print(f"lean: runs/{date}/ holds the edition ({size:.1f} MB). NEXT: lean.py email, commit, push, open a READY "
@@ -2687,7 +2707,8 @@ def cmd_commit(a) -> int:
     git = lambda *args: subprocess.run(["git", *args], cwd=REPO, capture_output=True, text=True)
     git("config", "user.name", "Talon Sturgill")
     git("config", "user.email", "Talon.sturgill@gmail.com")
-    paths = [f"runs/{date}", "ledger/dispatch_history.json", "video-engine/src/daily", "video-engine/public"]
+    paths = [f"runs/{date}", "ledger/dispatch_history.json", "video-engine/src/daily", "video-engine/public",
+             "knowledge/craft/TEXAS_STANDARD.md"]
     added = git("add", "--sparse", "--", *paths)
     if added.returncode != 0:
         raise Problem("git add failed: " + added.stderr.strip()[-400:])
@@ -2776,6 +2797,15 @@ def cmd_selftest(a) -> int:
         print(f"  {'ok  ' if cond else 'FAIL'}  {label}{'' if cond else '  ' + str(extra)}")
         fails += 0 if cond else 1
 
+    try:
+        sys.path.insert(0, str(REPO / "scripts"))
+        import standards
+        block = standards.render(REPO)
+        ok("the standard's findings rebuild from the shipped panel records",
+           block.startswith(standards.START) and block.endswith(standards.END) and "### 1." in block)
+        ok("the standard is in place with its findings block", standards.main(["", "check"]) == 0)
+    except Exception as exc:  # noqa: BLE001
+        ok("the standard's findings rebuild from the shipped panel records", False, exc)
     board = {"date": "2026-11-12", "title": "T", "episode": "daily-sample", "credits": "X", "scenes": [
         {"id": "s1", "county": "Taylor", "region": "rolling_plains", "vo": "One two three four.",
          "vo_claims": ["c1"], "visual_events": [{"id": "e1", "at_phrase": "three", "duration_s": 9}],
