@@ -130,8 +130,8 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     }
     // ------------------------------------------------------------------ f1: a weak part flagged on the aircraft, then the repair on the calendar
     case 'weak-part': {
-      const scan = clamp01((t - 0.1) / Math.max(0.5, L * 0.3));
-      const flag = clamp01((t - 0.2 - L * 0.3) / 0.25);
+      const scan = clamp01(t / 0.45);
+      const flag = clamp01((t - 0.45) / 0.2);
       const sched = clamp01((t - L * 0.7) / 0.3);
       const parts = [[-120, -40], [40, -150], [210, -20], [330, -60]];
       return svg(
