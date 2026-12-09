@@ -35,8 +35,9 @@ You are judging stills and the script, so judge what they can show.
   sentence names), or do whole pictures slide, pan and zoom while nothing inside them moves? Is the
   scene covered (wide to set it, then closer, an insert on the thing, the other side), with screen
   direction kept across cuts? A face that is cut off, a limb that tears, a person in the air, or a
-  prop that floats is a defect. `out/dispatch/check.json` holds `facts.acting_share` (the share of
-  moving frames where something inside the frame acts); under 0.55 is a slideshow.
+  prop that floats is a defect. `out/dispatch/check.json` holds `facts.sound_motion.motion`:
+  `acting_share` (frames where something inside the picture acts) under 0.5, or `acting_shot_share`
+  (shot time in shots that act) under 0.7, is a slideshow, and its dead stretches are work orders.
 - Is the subject big in the frame, or a small thing on an empty plain?
 - Is the biggest number made into something you can see, or only printed?
 - Is there one object that changes from the first scene to the last, and one image you would remember?
