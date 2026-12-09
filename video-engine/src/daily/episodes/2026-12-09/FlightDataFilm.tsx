@@ -179,7 +179,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           <Head P={P} title="ARMY AND AIR FORCE FLEETS" t={t} />
           {Array.from({length: n}).map((_, i) => {
             const k = order.indexOf(i);
-            const turn = keep.has(i) ? 0 : clamp01((t - 0.2 - k * ((L - 1.4) / n)) / 0.2);
+            const turn = keep.has(i) ? 0 : clamp01((t - 0.15 - k * (Math.min(2.2, L - 1.4) / n)) / 0.15);
             const col = i % 5;
             const row = Math.floor(i / 5);
             const fill = mix(p.accent, p.accent2, ease(turn));
@@ -189,7 +189,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               ? <Plane key={i} P={P} x={150 + col * 190} y={y} s={1.2} fill={fill2} />
               : <Heli key={i} P={P} x={150 + col * 190} y={y} s={1.25} fill={fill2} spin={t * 18 + i} />;
           })}
-          <g opacity={ease(clamp01((t - L + 1.1) / 0.25))}>
+          <g opacity={ease(clamp01((t - 2.5) / 0.25))}>
             <rect x={300} y={1085} width={480} height={74} fill={p.ink} />
             <Txt P={P} x={540} y={1137} size={44} fill={p.paper} spacing={4}>25 OF 27 MISSED</Txt>
           </g>
@@ -256,7 +256,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
             ))}
             {[0.38, 0.62].map((q, k) => {
               const fu = clamp01((t - 0.6 - k * 0.5) / 0.3);
-              return fu > 0 ? <path key={k} d={`M${lerp(x0, x1, q)} 596 L${lerp(x0, x1, q)} ${596 - 60 * ease(fu)} L${lerp(x0, x1, q) + 36} ${596 - 50 * ease(fu)} L${lerp(x0, x1, q)} ${596 - 40 * ease(fu)}`} fill={p.accent2} stroke={p.ink} strokeWidth={3} /> : null;
+              return fu > 0 ? <path key={k} d={`M${lerp(x0, x1, q)} 596 L${lerp(x0, x1, q)} ${596 - 60 * ease(fu)} L${lerp(x0, x1, q) + 36} ${596 - 50 * ease(fu)} L${lerp(x0, x1, q)} ${596 - 40 * ease(fu)}`} fill={p.accent} stroke={p.ink} strokeWidth={3} /> : null;
             })}
           </g>
           <Heli P={P} x={lerp(x0 + 40, x1 - 60, u)} y={770} s={2.2} fill={p.shade} spin={t * 20} />
@@ -387,6 +387,37 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               </g>
             );
           })}
+        </g>,
+      );
+    }
+    case 'leader-record': {
+      const up = ease(clamp01((t - 0.2) / Math.max(1, L * 0.6)));
+      const y = lerp(1000, 720, up);
+      return svg(
+        <g>
+          <rect x={-20} y={-20} width={1120} height={1960} fill={mix(p.sky, p.paper, 0.2)} />
+          <rect x={-20} y={1100} width={1120} height={900} fill={mix(p.ground, p.paper, 0.2)} />
+          {Array.from({length: 14}).map((_, i) => <path key={i} d={`M-20 ${1140 + i * 46} L1100 ${1130 + i * 46 + (i % 3) * 4}`} stroke={rgba(p.ink, 0.12)} strokeWidth={3} />)}
+          {[90, 990].map((x, i) => (
+            <g key={i} transform={`translate(${x} 1100)`}>
+              <path d="M0 0 L0 -170" stroke={mix(p.paper, p.shade, 0.3)} strokeWidth={8} />
+              {[0, 1, 2].map((k) => {
+                const a = t * 1.4 + i + (k * Math.PI * 2) / 3;
+                return <path key={k} d={`M0 -170 L${60 * Math.cos(a)} ${-170 + 60 * Math.sin(a)}`} stroke={mix(p.paper, p.shade, 0.3)} strokeWidth={5} />;
+              })}
+            </g>
+          ))}
+          <ellipse cx={540 + 160 * up} cy={1110} rx={lerp(170, 60, up)} ry={12} fill={rgba(p.ink, lerp(0.2, 0.05, up))} />
+          <Heli P={P} x={540} y={y} s={4} fill={mix(p.shade, p.paper, 0.2)} spin={t * 22} />
+          {/* the record, whole, carried under the aircraft it came from */}
+          <path d={`M520 ${y + 70} L520 ${y + 150}`} stroke={p.ink} strokeWidth={4} />
+          <g transform={`translate(160 ${y + 150})`}>
+            {Array.from({length: 12}).map((_, i) => <rect key={i} x={i * 62} y={0} width={54} height={54} fill={p.accent} stroke={p.ink} strokeWidth={3} />)}
+          </g>
+          <g opacity={ease(clamp01((t - 0.2) / 0.4))}>
+            <Txt P={P} x={1010} y={480} size={40} anchor="end" spacing={3}>THE PROJECT LEADER</Txt>
+            <Txt P={P} x={1010} y={530} size={28} anchor="end" spacing={2} fill={p.shade}>A FORMER VIETNAMESE AIR FORCE PILOT</Txt>
+          </g>
         </g>,
       );
     }
