@@ -268,7 +268,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               <path d="M0 -90 L70 -72 L0 -54 Z" fill={p.accent} stroke={p.ink} strokeWidth={3} />
             </g>
           )}
-          <g opacity={ease(clamp01((t - 0.9) / 0.3))}>
+          <g opacity={ease(clamp01((t - 0.35) / 0.2))}>
             <rect x={x0} y={1050} width={560} height={70} fill={p.accent} />
             <Txt P={P} x={x0 + 280} y={1098} size={38} fill={p.paper} spacing={3}>REPAIR PREDICTED</Txt>
           </g>
