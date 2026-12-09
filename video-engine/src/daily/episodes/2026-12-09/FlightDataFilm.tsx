@@ -151,10 +151,11 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
                 </g>
               ) : null;
             })}
-            <path d={`M${-200 + 560 * scan} -260 L${-200 + 560 * scan} 160`} stroke={rgba(p.accent, 0.5)} strokeWidth={6} />
+            {scan < 1 && <path d={`M${-200 + 560 * scan} -260 L${-200 + 560 * scan} 160`} stroke={rgba(p.accent, 0.5)} strokeWidth={6} />}
           </g>
           {flag > 0 && (
             <g opacity={ease(flag)} transform="translate(680 1060)">
+              <path d="M0 -40 L0 -230" stroke={p.accent2} strokeWidth={4} />
               <rect x={-200} y={-40} width={400} height={74} fill={p.accent2} />
               <Txt P={P} x={0} y={12} size={34} fill={p.paper} spacing={3}>WEAK PART</Txt>
             </g>
