@@ -338,7 +338,7 @@ From `look.stage_from` in `config/lean_routine.json` (2026-12-10) every film is 
 3. **The shot plan, line by line, against the words actually spoken** (PHASE 4b): `L plan`, fill
    `out/dispatch/shot_plan.json`, `L check --plan`.
 4. **`L time`** puts the plan's shots on the clock as stage shots, every cue on its word.
-5. The cut, the check (which now includes THE ACTING CHECK), the panel and delivery as before.
+5. The cut, the check (its sound and motion check is THE ACTING CHECK), the editing loop (Phase 6) and delivery.
 
 The stage (`video-engine/src/stage/`): every library person is a rigged puppet cut from their own
 paintings (face mesh and joints in `landmarks.json`): head turns and nods, eyes that look, blinks,
