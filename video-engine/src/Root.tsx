@@ -17,6 +17,7 @@ import {DailyFilm, dailyMetadata} from './daily/DailyFilm';
 import {DEFAULT_DAILY} from './daily/defaultBoard';
 import {RegionName} from './lib/lighting';
 import {withFonts} from './lib/fonts';
+import {DEFAULT_STAGE_LAB, StageLab, stageLabMetadata} from './stage/StageLab';
 
 const REGIONS: RegionName[] = ['high_plains', 'rolling_plains', 'cross_timbers', 'blackland',
   'post_oak', 'piney_woods', 'gulf', 'south_texas', 'hill_country', 'trans_pecos'];
@@ -40,6 +41,9 @@ export const RemotionRoot: React.FC = () => (
         renders with no props at all. */}
     <Composition id="Daily" component={withFonts(DailyFilm)} fps={30} width={1080} height={1920}
       defaultProps={DEFAULT_DAILY} calculateMetadata={dailyMetadata} durationInFrames={450} />
+    {/* THE STAGE LAB (December 9th, 2026): stage shots alone, for looking at a rig, a look or a move. */}
+    <Composition id="StageLab" component={withFonts(StageLab)} fps={30} width={1080} height={1920}
+      defaultProps={DEFAULT_STAGE_LAB} calculateMetadata={stageLabMetadata} durationInFrames={60} />
     <Composition id="Proof" component={withFonts(ProofScene)} durationInFrames={150}
       fps={30} width={1080} height={1920} />
     <Composition id="CastSheet" component={withFonts(CastSheet)} durationInFrames={30}
