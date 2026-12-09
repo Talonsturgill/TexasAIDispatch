@@ -88,17 +88,19 @@ made before the voice, or for another voice (hashes of vo.wav and words.json), i
 
 `look3/Rig.tsx` (whole pictures sliding in and swapping pose at a fixed fraction of the shot) is removed.
 
-## 4. The backstop: `scripts/stage_motion.py`
+## 4. The backstop: `scripts/sound_motion_check.py`
 
-The build side makes the film act; this only proves it did. On the cut (270 x 480 grey, 10 fps,
-captions and title masked), each 30 px cell finds its own best rigid shift from the frame before. A
-pan, zoom, parallax layer or sliding cutout cancels out. What is left, beyond what a half-pixel misfit
-could leave on the cell's edges, is change no rigid move explains: a mouth, a blink, an arm, typed text.
-A frame pair acts when a cell stands 1.5 grey levels over the frame's median. Over the story, at least
-55 percent of the moving frame pairs must act, and no more than a quarter of the story may sit in shots
-that act under 30 percent. Measured December 9th: the December 8th film (slide rig) acts in 32 percent
-and is refused with 13 work-order lines naming its shots; the rigged sample acts in about 80 percent.
-`lean.py check` prints the work order as FIX lines; the run rebuilds those shots the same day.
+The build side makes the film act; the sound and motion check (owner, December 9th, 2026) only proves
+it did, in `lean.py check` and again before any Texas post. On the cut (270 x 480 grey, 10 fps, caption
+and chip rows masked) it measures each 32 px block's shift by phase correlation, fits the camera, and
+explains every pixel by the best of a few rigid moves (the camera, its own, its neighbours', none). A
+pan, zoom, parallax layer or sliding cutout is explained; a mouth, a blink, an arm or typed text is not.
+A frame acts when over 3 percent of a block's pixels stay unexplained by more than 14 grey levels in at
+least two blocks. The film passes with at least half its frames acting and 70 percent of its shot time
+in acting shots. Measured December 9th: the December 8th film (slide rig) acts in 64 percent of frames
+but only 51 percent of shot time, and fails with work orders naming eleven dead stretches; the rigged
+sample acts in 67 percent of frames and all of its shot time. Its work orders are FIX lines in
+`lean.py check`; the run rebuilds those shots the same day.
 
 ## 5. What is not settled
 

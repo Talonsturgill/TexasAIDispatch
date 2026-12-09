@@ -1534,17 +1534,6 @@ def film_problems(date: str) -> tuple[list[str], list[str], dict]:
     soft += pacing_notes(board)
     if stage_on(load_board()):
         hard += plan_check()
-    # THE ACTING CHECK (scripts/stage_motion.py, December 9th, 2026): motion inside the characters and
-    # objects, not whole pictures moving. A film that is mostly slides, pans and zooms is a work order:
-    # rebuild the named shots on the stage the same day and cut again. Never skipped.
-    try:
-        import stage_motion
-        acting = stage_motion.check_film(film, board)
-        facts["acting_share"] = acting["acting_share"]
-        hard += acting["work_order"]
-        soft += acting["notes"]
-    except Exception as exc:
-        soft.append(f"the acting check could not run ({exc})")
     # the stillness check (scripts/motion_check.py): where the picture itself stops moving
     try:
         from motion_check import notes as stillness_notes
@@ -1552,7 +1541,8 @@ def film_problems(date: str) -> tuple[list[str], list[str], dict]:
     except Exception as exc:   # a note, never a blocker: a decode hiccup must not stop delivery
         soft.append(f"the stillness check could not run ({exc})")
     # The sound and motion check (owner, December 9th, 2026): the film is watched and listened to as
-    # the helper will before it posts. A failure is a blocker with its work orders, so the run remakes
+    # the helper will before it posts. It is also the acting check: a film of whole pictures sliding,
+    # panning or zooming fails it, and its work orders name the dead stretches to rebuild on the stage. A failure is a blocker with its work orders, so the run remakes
     # the film rather than finding out at the upload. The verdict is cached beside the film by SHA256.
     try:
         import sound_motion_check
@@ -2402,9 +2392,7 @@ def cmd_selftest(a) -> int:
        stage_on({"date": stage_from}) and not stage_on({"date": "2026-12-08"}) and stage_on({"date": "2026-12-08", "stage": True})
        and not stage_on({"date": stage_from, "stage": False}))
     import shot_plan
-    import stage_motion
     ok("the shot plan holds (voice first, a purpose on every shot, cues on their words)", shot_plan.selftest() == 0)
-    ok("the acting check holds (slides refused, acting passes)", stage_motion.selftest() == 0)
     print("\nlean selftest: " + ("clean" if not fails else f"{fails} failure(s)"))
     import music_rotation
     ok("the shared music rotation holds", music_rotation.self_test() == 0)

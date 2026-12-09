@@ -350,11 +350,12 @@ out a call, a stretcher that rolls, a chart that fills, a map that draws its rou
 medium, close, insert, ots, reverse. Joins: cut (on the action), wipe (behind someone passing the
 lens), focus (rack out and in), dip (a jump in time).
 
-**THE ACTING CHECK** (`scripts/stage_motion.py`, inside `L check`). It measures the cut: change
-inside characters and objects that no rigid move explains (a mouth, a blink, an arm, typed text),
-against whole pictures sliding, panning or zooming. A film whose moving frames mostly don't act is a
-work order that names its shots. **A refused film is rebuilt the same day, never skipped:** give the
-named shots a speaker, a gesture or look on a word, or a prop that acts, `L time`, `L cut`, `L check`.
+**THE ACTING CHECK** is the motion half of the sound and motion check (`scripts/sound_motion_check.py`,
+inside `L check`, and again before anything posts). It measures the cut: change inside characters and
+objects that no rigid move explains (a mouth, a blink, an arm, typed text), against whole pictures
+sliding, panning or zooming. A film that fails it gets work orders naming its dead stretches by time.
+**A refused film is rebuilt the same day, never skipped:** give those shots a speaker, a gesture or look
+on a word, or a prop that acts, `L time`, `L cut`, `L check`.
 
 ## PHASE 3: THE WRITERS ROOM AND THE BOARD
 
