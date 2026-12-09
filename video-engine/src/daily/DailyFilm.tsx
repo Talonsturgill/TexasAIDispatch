@@ -25,7 +25,8 @@ import {HOOK_V3_HOLD, TypeHookV3} from '../look3/TypeHook';
 import {CaptionBarV3} from '../look3/CaptionBar';
 import {CreditsCardV3} from '../look3/Credits';
 import {PaintedShot, paintedPlate, type PaintedShotSpec} from '../look3/Painted';
-import {RigShot, shotRig} from '../look3/Rig';
+import {StageFilm} from '../stage/StageFilm';
+import type {StageSpec} from '../stage/StageShot';
 
 /**
  * THE DAILY FILM (November 12th, 2026). The composition the daily routine renders.
@@ -353,10 +354,16 @@ const DailyFilmV3: React.FC<DispatchProps> = (props) => {
   const shot = started.length ? started[started.length - 1] : shots[0];
   const scene = scenes.find((s) => s.id === shot.scene_id) ??
     scenes.find((s) => time >= s.start_s && time < s.start_s + s.duration_s) ?? scenes[0];
-  const cam = v2Camera(shot, shots, time);
+  // THE STAGE (video-engine/src/stage, December 9th, 2026): a shot that carries `stage` is acted by
+  // rigged puppets on a painted set, shot by its own lens. Its camera, its cuts and its moves are the
+  // stage's, so the film's flat slide, hit, whip and opening drive stay off it.
+  const staged = (shot as {stage?: StageSpec}).stage;
+  const stageShots = shots.map((s) => (s as {stage?: StageSpec}).stage).filter((s): s is StageSpec => !!s);
+  const cam0 = v2Camera(shot, shots, time);
+  const cam = staged ? {...cam0, x: 0, y: 0, scale: 1, rot: 0, blur: 0} : cam0;
   const wall = (board.wall_views ?? []).includes(shot.view);
-  const studio = studioOn(board);
-  const beats = studio ? beatGrid(board) : [];
+  const studio = studioOn(board) && !staged;
+  const beats = studioOn(board) ? beatGrid(board) : [];
   // the hits still land, at half strength: the frame answers a beat without shaking the reader off it
   const hits = studio ? hitsFor(board).map((h) => ({...h, strength: h.strength * HIT_V3})) : [];
   const hit = studio ? hitCamera(time, fps, hits) : {scale: 0, x: 0, y: 0, rot: 0, glow: 0};
@@ -391,16 +398,8 @@ const DailyFilmV3: React.FC<DispatchProps> = (props) => {
                       shot_s={time - shot.start_s} variant="a" />
                   </ShelfLight>
                 </div>
-              ) : shotRig(shot) ? (
-                // THE LIBRARY RIG (scripts/library.py, look3/Rig.tsx): painted cutouts from the Texas library
-                // moved in code over a library backdrop. A shot marked `overlay` still draws the episode over it.
-                <>
-                  <RigShot shot={shot as unknown as PaintedShotSpec} shot_s={time - shot.start_s} time_s={time} art={art} />
-                  {(shot as {overlay?: boolean}).overlay && (
-                    <Episode board={board} scene={scene} shot={shot} time_s={time}
-                      shot_s={time - shot.start_s} variant="a" />
-                  )}
-                </>
+              ) : staged ? (
+                <StageFilm shots={stageShots} time_s={time} words={(board.words ?? []) as never} />
               ) : paintedPlate(shot) ? (
                 // THE PAINTED LOOK (scripts/paint.py, look3/Painted.tsx): the shot's painting stands in for
                 // the region and the code drawing. A shot marked `overlay` still draws the episode over it.

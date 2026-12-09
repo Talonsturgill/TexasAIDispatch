@@ -260,7 +260,7 @@ export const buildRig = (id: string): Rig => {
   for (let k = 0; k < fn; k++) {
     const p = FP(k);
     rim[k] = sstep(0, 0.09 * faceW, distToOval(p));
-    mouthMask[k] = (1 - sstep(0.85, 1.35, jawR(p))) * belowNose(p);
+    mouthMask[k] = (1 - sstep(0.5, 0.95, jawR(p))) * belowNose(p);   // the lips and teeth, not the cheeks: a borrowed cheek brings its own shadow
   }
 
   // the picture's grid
@@ -687,7 +687,9 @@ export const drawPuppet = (rig: Rig, c: Controls, place: Placement, tex: (src: s
     let any = false;
     for (let k = 0; k < fd.n; k++) { alpha[k] = alphaOf(k); if (alpha[k] > 0.003) any = true; }
     if (!any) return;
-    const tint: [number, number, number] = [look.tint[0] * gain[0], look.tint[1] * gain[1], look.tint[2] * gain[2]];
+    // the per-vertex grade already carries the painting-to-painting light; the flat gain is the fallback
+    const g3 = color ? [1, 1, 1] : gain;
+    const tint: [number, number, number] = [look.tint[0] * g3[0], look.tint[1] * g3[1], look.tint[2] * g3[2]];
     calls.push({tex: t, pos: fpos, uv: uvs, alpha, kind: fd.kind, index: live(index), tint, color, wrap: [0, 0, 0, 0],
       blur: look.blur, opacity: look.opacity, gaze0: gaze(eu), gaze1: gaze(eu)});
   };

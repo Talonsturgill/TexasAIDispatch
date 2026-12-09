@@ -1,7 +1,8 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Word} from './perform';
-import {type StageSpec, StageShot} from './StageShot';
+import {type StageSpec} from './StageShot';
+import {StageFilm} from './StageFilm';
 
 /**
  * THE STAGE LAB (December 9th, 2026). One or more stage shots with nothing around them: no captions, no
@@ -14,9 +15,7 @@ export const StageLab: React.FC<StageLabProps> = ({shots, words, t0, debug}) => 
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = (t0 ?? shots[0]?.t0 ?? 0) + frame / fps;
-  const shot = [...shots].reverse().find((s) => t >= s.t0 - 1e-6) ?? shots[0];
-  if (!shot) return null;
-  return <div style={{position: 'absolute', inset: 0, background: '#000'}}><StageShot spec={shot} time_s={t} words={words} /></div>;
+  return <StageFilm shots={shots} time_s={t} words={words} />;
 };
 
 export const stageLabMetadata = ({props}: {props: Record<string, unknown>}) => {

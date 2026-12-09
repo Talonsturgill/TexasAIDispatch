@@ -127,7 +127,7 @@ export const stageFrame = (spec: StageSpec, t: number, words: Word[]): {calls: D
       if (holder) at = [holder.mark[0], pl.floorY + scaleOf(holder.perf.char).eyeUp * 0.72, holder.mark[1]];
     }
     // fill the frame's height unless the width would spill: a portrait frame is narrow
-    size = Math.max(fo.size_m[1], fo.size_m[0] * 0.95);
+    size = Math.max(fo.size_m[1], fo.size_m[0] * 1.38);
   } else if (subjIdx >= 0) {
     at = eyesOf(pl, spec.cast[subjIdx].char, marks[subjIdx]);
     facing = placed[subjIdx].faces;
