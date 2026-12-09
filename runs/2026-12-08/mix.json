@@ -1,0 +1,89 @@
+{
+  "duration_s": 78.0,
+  "cut_s": 78.0,
+  "peak_dbfs_premaster": -2.76,
+  "lufs_premaster": -22.21,
+  "lufs_target": -16.0,
+  "lufs_achieved": -16.22,
+  "lufs_shortfall_db": 0.21999999999999886,
+  "crest_factor_db": 19.45,
+  "limiter": true,
+  "mix_notes": [
+    "Explicit dynamic mastering applied after the unclipped mix. Sample count unchanged."
+  ],
+  "master_gain_db": 2.76,
+  "time_stretch": 1.0,
+  "tracks": [
+    {
+      "id": "vo",
+      "time_stretch": 1.0
+    },
+    {
+      "id": "sfx",
+      "time_stretch": 1.0,
+      "events": 43
+    },
+    {
+      "id": "immersed",
+      "role": "bed",
+      "time_stretch": 1.0,
+      "gap_below_voice_db": 19.0,
+      "source_lufs": -27.69,
+      "gain_db": -13.32
+    }
+  ],
+  "bed": true,
+  "bed_track_id": "immersed",
+  "bed_gap_below_voice_db": 19.0,
+  "bed_source_lufs": -27.69,
+  "bed_gain_db": -13.32,
+  "sfx_events": 43,
+  "mastering": {
+    "method": "FFmpeg loudnorm dynamic gain control",
+    "before": {
+      "integrated_lufs": -19.5,
+      "true_peak_dbtp": 0.02
+    },
+    "after": {
+      "integrated_lufs": -16.22,
+      "true_peak_dbtp": -1.99
+    },
+    "filter": "acompressor=threshold=0.1259:ratio=3:attack=10:release=160:knee=2.828:makeup=1,loudnorm=I=-16.0:TP=-2.0:LRA=11:linear=false:print_format=json:measured_I=-24.54:measured_TP=-6.17:measured_LRA=4.60:measured_thresh=-36.09:offset=0.97",
+    "measurement": {
+      "input_i": "-24.54",
+      "input_tp": "-6.17",
+      "input_lra": "4.60",
+      "input_thresh": "-36.09",
+      "output_i": "-16.18",
+      "output_tp": "-2.00",
+      "output_lra": "3.90",
+      "output_thresh": "-27.51",
+      "normalization_type": "dynamic",
+      "target_offset": "0.18"
+    },
+    "attempts": [
+      {
+        "requested_lufs": -16.0,
+        "measured": {
+          "integrated_lufs": -16.22,
+          "true_peak_dbtp": -1.99
+        },
+        "filter": "acompressor=threshold=0.1259:ratio=3:attack=10:release=160:knee=2.828:makeup=1,loudnorm=I=-16.0:TP=-2.0:LRA=11:linear=false:print_format=json:measured_I=-24.54:measured_TP=-6.17:measured_LRA=4.60:measured_thresh=-36.09:offset=0.97"
+      }
+    ],
+    "correction": null,
+    "samples": 3744000,
+    "sample_rate": 48000,
+    "time_stretch": 1.0,
+    "limiter": true
+  },
+  "master_file": "/home/claude/texasaidispatch/out/dispatch/audio/mix.wav",
+  "master_sha256": "532ea99d6d189f6d7751b8d8e848ecd66749f7435aeea0ae1a8943fdf80aafec",
+  "bed_file": "/home/claude/texasaidispatch/out/dispatch/music_bed.wav",
+  "bed_file_sha256": "2d902a0d0df71c6c812ac109a7e8c6013ecc8d58ada747de3212258825aa9252",
+  "bed_source_sha256": "870fa4f642816b2207cf74e48c36cbbbd147df99be24f08f29aa26ac0597a44b",
+  "bed_preparation_manifest": "/home/claude/texasaidispatch/out/dispatch/music_bed.json",
+  "bed_preparation_sha256": "b2b5ea9feb049837795bc5a1023d3f535093cabb4fc7886be914cd876c710de5",
+  "voice_stem": "/home/claude/texasaidispatch/out/dispatch/audio/mix_vo.wav",
+  "voice_stem_samples": 3744000
+}
