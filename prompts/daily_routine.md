@@ -199,10 +199,12 @@ product. Researchers and the voice director run on `model: sonnet`.
 ## PHASE 0: WAKE
 
 **A parked voice (owner, December 8th, 2026: a film blocked by Gemini credits goes out once they are
-back, and the same day with the backup voice if they never come back).** The routine fires at 05,
-09, 13 and 17 UTC. Its trigger runs `scripts/voice_wait.py gate` first and only reaches this file
-on MAIN (the day's production run, below) or RESUME / RESUME-FINAL (a film parked earlier today
-because Gemini refused its voice). On RESUME or RESUME-FINAL, do only this, in order:
+back, and the same day with the backup voice if they never come back).** Before anything else in
+this file, after step 1's checkout, run `python3 scripts/voice_wait.py gate`. It prints one word.
+MAIN: this is the day's production run; carry on with step 1 below as written. NONE or BUSY: no
+film is waiting on a voice; end the run now with one line and spend nothing. RESUME or
+RESUME-FINAL: a film was parked earlier today because Gemini refused its voice. Do only this, in
+order:
 
 1. Step 1 below (the checkout and git identity). Then
    `bash scripts/run_with_env.sh python3 scripts/voice_wait.py probe`. On REFUSED and RESUME,
@@ -566,10 +568,15 @@ because a thin film is free to fix here and costs an hour to fix after it is dra
    line, rewrite that line in the board and run it again.
 3. **Gemini refused the voice (exit 75, HTTP 402 credits or 429 rate).** On a 429, wait ten minutes
    inside one command and run `L voice` once more. Then, if it still exits 75, run
-   `python3 scripts/voice_wait.py park` and end the run with one line: the film is written and
-   parked, and the routine's 09, 13 and 17 UTC firings finish it once Gemini answers, with the
-   backup voice at 17 UTC if it never does. Never paint, render or publish a parked film, and never
-   write a hard blocker for it.
+   `python3 scripts/voice_wait.py park`, then `python3 scripts/voice_wait.py firings`.
+   YES: end the run with one line: the film is written and parked, and the routine's 09, 13 and
+   17 UTC firings finish it once Gemini answers, with the backup voice at 17 UTC if it never does.
+   Never paint, render or publish a parked film, and never write a hard blocker for it.
+   NO: the routine has no later firing today, so the film takes the backup voice now. Run
+   `python3 scripts/voice_wait.py backup`, again while it prints RUNNING, until DONE (the backup
+   take is then locked in out/dispatch/), then `python3 scripts/voice_wait.py clear`, and carry on
+   from PHASE 4b exactly as any other day. Say in the run report that the film carries the backup
+   voice because Gemini refused.
 
 From here the film's clock is real. `out/dispatch/storyboard.json` is the timed board, with
 `start_s` and `duration_s` on every scene and shot and `at_s` on every beat. **Never time-stretch

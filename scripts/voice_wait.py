@@ -249,7 +249,15 @@ def self_test() -> int:
     return 1 if fails else 0
 
 
-COMMANDS = {"gate": cmd_gate, "park": cmd_park, "probe": cmd_probe, "claim": cmd_claim,
+def cmd_firings() -> int:
+    """YES when the routine's schedule carries the 09, 13 and 17 UTC firings that finish a parked
+    film; NO while it fires once a day, so the daily run must record the backup voice at once."""
+    cfg = json.loads((Path(__file__).resolve().parent.parent / "config" / "voice_retry.json").read_text())
+    print("YES" if cfg.get("later_firings") is True else "NO")
+    return 0
+
+
+COMMANDS = {"gate": cmd_gate, "firings": cmd_firings, "park": cmd_park, "probe": cmd_probe, "claim": cmd_claim,
             "restore": cmd_restore, "release": cmd_release, "backup": cmd_backup,
             "clear": cmd_clear, "selftest": self_test}
 

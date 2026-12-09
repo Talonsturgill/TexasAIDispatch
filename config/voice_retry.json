@@ -1,0 +1,5 @@
+{
+  "schema": "voice_retry/1",
+  "later_firings": false,
+  "why": "The Texas Videos routine fires once a day at 05:04 UTC until its schedule also carries 09:04, 13:04 and 17:04 UTC. Until then a film whose Gemini voice is refused has no later firing to finish it, so the daily run records the backup voice at once and ships the same day (owner, December 7th, 2026: 'We don't skip days... ever'). Set true only after reading the routine's schedule and seeing those firings."
+}
