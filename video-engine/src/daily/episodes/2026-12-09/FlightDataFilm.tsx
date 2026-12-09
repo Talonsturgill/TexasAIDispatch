@@ -130,8 +130,8 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     }
     // ------------------------------------------------------------------ f1: a weak part flagged on the aircraft, then the repair on the calendar
     case 'weak-part': {
-      const scan = clamp01((t - 0.2) / Math.max(0.8, L * 0.45));
-      const flag = clamp01((t - 0.2 - L * 0.45) / 0.3);
+      const scan = clamp01((t - 0.1) / Math.max(0.5, L * 0.3));
+      const flag = clamp01((t - 0.2 - L * 0.3) / 0.25);
       const sched = clamp01((t - L * 0.7) / 0.3);
       const parts = [[-120, -40], [40, -150], [210, -20], [330, -60]];
       return svg(
@@ -375,6 +375,10 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               })}
             </g>
           ))}
+          {/* the record, whole now, laid across the plains under the fleet */}
+          <g transform="translate(90 1140)">
+            {Array.from({length: 12}).map((_, i) => <rect key={i} x={i * 76} y={0} width={66} height={66} fill={p.accent} stroke={p.ink} strokeWidth={3} opacity={ease(clamp01((t - i * 0.05) / 0.2))} />)}
+          </g>
           {[[200, 0], [380, 0.12], [560, 0.24], [740, 0.36], [900, 0.48]].map(([x, d], i) => {
             const up = ease(clamp01((t - d) / Math.max(0.6, L * 0.3)));
             const y = lerp(1080, 600 + (i % 2) * 90 + i * 20, up);
