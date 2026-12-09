@@ -286,7 +286,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     }
     // ------------------------------------------------------------------ g1: engine life left, a bar
     case 'engine-life': {
-      const drain = ease(clamp01((t - 0.2) / Math.max(1, L * 0.6)));
+      const drain = ease(clamp01(t / Math.max(1, L * 0.5)));
       const card = clamp01((t - L * 0.65) / 0.4);
       const fan = t * 3;
       return svg(
@@ -418,6 +418,11 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
             </g>
           ))}
           <ellipse cx={540 + 160 * up} cy={1000} rx={lerp(170, 60, up)} ry={12} fill={rgba(p.ink, lerp(0.2, 0.05, up))} />
+          {up > 0.02 && [0, 1, 2, 3].map((k) => {
+            const ph = (t * 1.6 + k / 4) % 1;
+            return <ellipse key={`d${k}`} cx={540 + (k % 2 ? 1 : -1) * (60 + 220 * ph)} cy={995 - 20 * ph} rx={40 + 50 * ph} ry={10 + 8 * ph} fill={rgba(p.ground, 0.5 * (1 - ph))} />;
+          })}
+          <ellipse cx={516} cy={y - 124} rx={190} ry={14} fill={rgba(p.ink, 0.12)} />
           <Heli P={P} x={540} y={y} s={4} fill={mix(p.shade, p.paper, 0.2)} spin={t * 22} air={up > 0.05} />
           {/* the record, at its honest share, laid on the ground the aircraft lifts from */}
           <g transform="translate(160 1030)">
