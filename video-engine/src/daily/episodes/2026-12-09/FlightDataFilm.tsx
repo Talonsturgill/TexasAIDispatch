@@ -19,7 +19,7 @@ const Heli: React.FC<{P: Paint; x: number; y: number; s: number; fill: string; s
   const {p} = P;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <ellipse cx={4} cy={30} rx={46} ry={6} fill={rgba(p.ink, 0.18)} />
+      <ellipse cx={0} cy={19} rx={44} ry={5} fill={rgba(p.ink, 0.2)} />
       <path d="M-34 -6 C -34 -24, 10 -26, 22 -10 L 26 4 L -30 6 Z" fill={fill} stroke={p.ink} strokeWidth={3} />
       <path d="M20 -6 L 62 -10 L 64 -2 L 22 2 Z" fill={fill} stroke={p.ink} strokeWidth={3} />
       <path d="M58 -18 L 64 -2" stroke={p.ink} strokeWidth={4} />
@@ -222,9 +222,15 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               const fu = left && fk >= 0 ? 1 : filling && fk >= 0 ? clamp01((t - (hook ? 0.15 : 0.3) - fk * per) / (hook ? 0.15 : 0.3)) : 0;
               const w = 70 + 50 * hash01(i * 5 + 2);
               if (!hole) return <rect key={i} x={x} y={y} width={w} height={20} fill={rgba(p.ink, 0.55)} />;
+              const arrows = filling && !hook && !left && fk >= 0 && fu > 0 && fu < 1 ? (
+                <g opacity={Math.sin(fu * Math.PI)}>
+                  {c > 0 && <path d={`M${x - 30} ${y + 10} L${x - 4} ${y + 10} M${x - 12} ${y + 3} L${x - 4} ${y + 10} L${x - 12} ${y + 17}`} stroke={p.accent} strokeWidth={4} fill="none" />}
+                  {c < COLS - 1 && <path d={`M${x + 160} ${y + 10} L${x + 136} ${y + 10} M${x + 144} ${y + 3} L${x + 136} ${y + 10} L${x + 144} ${y + 17}`} stroke={p.accent} strokeWidth={4} fill="none" />}
+                </g>) : null;
               const blink = filling && !left ? 1 : 0.55 + 0.45 * Math.abs(Math.sin(t * 5 + i));
               return (
                 <g key={i}>
+                  {arrows}
                   {fu < 1 && (
                     <g opacity={blink * (1 - fu)}>
                       <rect x={x} y={y} width={130} height={20} fill="none" stroke={p.accent2} strokeWidth={3} strokeDasharray="8 6" />
@@ -288,7 +294,8 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           <Head P={P} title="ONE ENGINE" t={t} />
           {/* a turboshaft seen three quarters: the intake face as a fan disc, the casing, the exhaust */}
           <g transform="translate(560 720)">
-            <ellipse cx={20} cy={170} rx={360} ry={22} fill={rgba(p.ink, 0.16)} />
+            <ellipse cx={20} cy={124} rx={330} ry={16} fill={rgba(p.ink, 0.2)} />
+            <path d="M-120 112 L-140 124 M160 104 L180 124" stroke={p.ink} strokeWidth={8} />
             <path d="M-200 -120 L 230 -96 C 290 -90, 330 -60, 330 -30 L 330 30 C 330 60, 290 90, 230 96 L -200 120 Z" fill={mix(p.shade, p.paper, 0.4)} stroke={p.ink} strokeWidth={5} />
             {[-120, -40, 40, 120, 190].map((x, i) => <path key={i} d={`M${x} ${-112 + i * 3} L${x} ${112 - i * 3}`} stroke={rgba(p.ink, 0.4)} strokeWidth={4} />)}
             <rect x={-60} y={-150} width={90} height={34} rx={6} fill={mix(p.shade, p.ink, 0.2)} stroke={p.ink} strokeWidth={3} />
@@ -409,10 +416,9 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           ))}
           <ellipse cx={540 + 160 * up} cy={1110} rx={lerp(170, 60, up)} ry={12} fill={rgba(p.ink, lerp(0.2, 0.05, up))} />
           <Heli P={P} x={540} y={y} s={4} fill={mix(p.shade, p.paper, 0.2)} spin={t * 22} />
-          {/* the record, whole, carried under the aircraft it came from */}
-          <path d={`M520 ${y + 70} L520 ${y + 150}`} stroke={p.ink} strokeWidth={4} />
+          {/* the record, at its honest share, laid on the ground the aircraft lifts from */}
           <ellipse cx={540 + 160 * up} cy={1130} rx={lerp(380, 200, up)} ry={10} fill={rgba(p.ink, lerp(0.14, 0.04, up))} />
-          <g transform={`translate(160 ${y + 150})`}>
+          <g transform="translate(160 1150)">
             {Array.from({length: 19}).map((_, i) => [1, 4, 7, 9, 12, 15, 17].includes(i)
               ? <rect key={i} x={i * 40} y={0} width={34} height={44} fill={p.accent} stroke={p.ink} strokeWidth={3} />
               : <rect key={i} x={i * 40} y={0} width={34} height={44} fill={p.paper} stroke={p.accent2} strokeWidth={3} strokeDasharray="6 4" />)}
