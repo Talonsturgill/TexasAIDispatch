@@ -107,8 +107,8 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           {Array.from({length: 9}).map((_, i) => <path key={i} d={`M${-20 + i * 140} 400 L${-20 + i * 140} 1180`} stroke={rgba(p.ink, 0.08)} strokeWidth={4} />)}
           <rect x={-20} y={1100} width={1120} height={900} fill={mix(p.ground, p.paper, 0.35)} />
           <path d="M-20 1100 L1100 1100" stroke={rgba(p.ink, 0.3)} strokeWidth={4} />
-          <Heli P={P} x={700} y={1060} s={3.6} fill={mix(p.shade, p.paper, 0.15)} spin={0.4} />
-          <g transform="translate(720 1075) rotate(-6)">
+          <Heli P={P} x={720} y={1110} s={3.2} fill={mix(p.shade, p.paper, 0.15)} spin={0.4} />
+          <g transform="translate(740 1125) rotate(-6)">
             <rect x={-70} y={-30} width={140} height={60} fill={p.accent2} stroke={p.ink} strokeWidth={3} />
             <Txt P={P} x={0} y={12} size={28} fill={p.paper} spacing={2}>GAPS</Txt>
           </g>
@@ -197,16 +197,18 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
       );
     }
     // ------------------------------------------------------------------ d1 and d3: the flight record strip
-    case 'record-fill': {
+    case 'record-fill':
+    case 'record-left': {
       const hook = shot.id === 'a1';
-      const filling = shot.id === 'd3' || hook;
+      const left = shot.view === 'record-left';
+      const filling = shot.id === 'd3' || hook || left;
       const scroll = filling ? 0 : lerp(240, 0, ease(clamp01(t / Math.max(0.8, L * 0.7))));
-      const per = hook ? 0.07 : filling ? 0.12 : 1;
+      const per = hook ? 0.07 : left ? 0 : filling ? 0.12 : 1;
       const labels = ['ALT', 'RPM', 'TEMP', 'FUEL', 'VIB'];
       return svg(
         <g>
           <Grid P={P} />
-          {!hook && <Head P={P} title={filling ? 'THE NETWORK FILLS THE HOLES' : 'FLIGHT RECORD · WHAT GOES IN'} t={t} />}
+          {!hook && <Head P={P} title={left ? 'WHAT IS STILL MISSING' : filling ? 'THE NETWORK FILLS THE HOLES' : 'FLIGHT RECORD · WHAT GOES IN'} t={t} />}
           {labels.map((l, c) => <Txt key={l} P={P} x={230 + c * 160} y={610} size={28} spacing={2}>{l}</Txt>)}
           <g transform={`translate(0 ${scroll + 50})`}>
             <rect x={130} y={585} width={820} height={ROWS * 46 + 20} fill={mix(p.paper, '#ffffff', 0.5)} stroke={p.ink} strokeWidth={4} />
@@ -217,10 +219,10 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               const y = 600 + r * 46;
               const hole = HOLES.includes(i);
               const fk = FILLED.indexOf(i);
-              const fu = filling && fk >= 0 ? clamp01((t - (hook ? 0.15 : 0.3) - fk * per) / (hook ? 0.15 : 0.3)) : 0;
+              const fu = left && fk >= 0 ? 1 : filling && fk >= 0 ? clamp01((t - (hook ? 0.15 : 0.3) - fk * per) / (hook ? 0.15 : 0.3)) : 0;
               const w = 70 + 50 * hash01(i * 5 + 2);
               if (!hole) return <rect key={i} x={x} y={y} width={w} height={20} fill={rgba(p.ink, 0.55)} />;
-              const blink = filling ? 1 : 0.55 + 0.45 * Math.abs(Math.sin(t * 5 + i));
+              const blink = filling && !left ? 1 : 0.55 + 0.45 * Math.abs(Math.sin(t * 5 + i));
               return (
                 <g key={i}>
                   {fu < 1 && (
@@ -375,16 +377,12 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               })}
             </g>
           ))}
-          {/* the record, whole now, laid across the plains under the fleet */}
-          <g transform="translate(90 1140)">
-            {Array.from({length: 12}).map((_, i) => <rect key={i} x={i * 76} y={0} width={66} height={66} fill={p.accent} stroke={p.ink} strokeWidth={3} opacity={ease(clamp01((t - i * 0.05) / 0.2))} />)}
-          </g>
           {[[200, 0], [380, 0.12], [560, 0.24], [740, 0.36], [900, 0.48]].map(([x, d], i) => {
             const up = ease(clamp01((t - d) / Math.max(0.6, L * 0.3)));
             const y = lerp(1080, 600 + (i % 2) * 90 + i * 20, up);
             return (
               <g key={i}>
-                <ellipse cx={x + 10} cy={1112} rx={lerp(90, 30, up)} ry={10} fill={rgba(p.ink, lerp(0.22, 0.06, up))} />
+                <ellipse cx={x + 10 + 120 * up} cy={1112} rx={lerp(90, 30, up)} ry={10} fill={rgba(p.ink, lerp(0.22, 0.06, up))} />
                 <Heli P={P} x={x} y={y} s={1.8} fill={p.accent} spin={t * 24 + i} />
               </g>
             );
