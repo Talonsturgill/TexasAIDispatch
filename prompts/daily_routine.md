@@ -192,7 +192,8 @@ retired lane and expect its ledgers. Do not spawn them.
 **Models and effort for the people who judge and invent.** Spawn the four pitchers, the art
 director, the board critic and the three scorers with `model: opus` and `effort: high`. The owner asks for this here,
 explicitly, because taste is where the smaller tier was measured to fall short on the sibling
-product. Researchers and the voice director run on `model: sonnet`.
+product. Researchers, the voice director and `film-director` run on `model: opus` with `effort: medium`
+(owner, December 9th, 2026: "Move those to Opus" and "I want those on medium effort").
 
 ---
 
@@ -262,7 +263,7 @@ center siting are the Docket's.
    buying an AI tool can point to a person at work with that tool, and a bill is policy, which is
    the Docket's. Give the output to every researcher below. A story the Docket told in the last two
    weeks is not retold. An empty list is the usual answer and never blocks the film.
-2. Spawn up to three `general-purpose` agents in ONE message with `model: sonnet`, each told to
+2. Spawn up to three `general-purpose` agents in ONE message with `model: opus` and `effort: medium`, each told to
    read `prompts/daily/researcher.md` and follow it, each on a different beat from APPLICATIONS.md,
    each asked for stories from the last ten days.
 3. Pick the story with the most FILMABLE action AND a person in it: somebody at work doing a
@@ -561,7 +562,7 @@ because a thin film is free to fix here and costs an hour to fix after it is dra
 
 ## PHASE 4: THE VOICE
 
-1. Run `L script`, then spawn one `general-purpose` agent with `model: sonnet`, told to read
+1. Run `L script`, then spawn one `general-purpose` agent with `model: opus` and `effort: medium`, told to read
    `prompts/daily/vo_director.md` and follow it. It writes `out/dispatch/vo_direction.json`. Skip
    this when the run is behind. The voice works without it.
 2. `L voice`. It makes the Gemini take, soundchecks it word for word and force-aligns the captions.
