@@ -318,18 +318,18 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
       const slide = ease(clamp01((t - 0.9) / Math.max(0.6, L - 1.2)));
       const stamp = clamp01((t - 0.35) / 0.35);
       const door = ease(clamp01((t - 0.9) / 1.0));
-      const gap = 150 * door;
+      const gap = 90 * door;
       return svg(
         <g>
           <Grid P={P} />
           <Head P={P} title="FSUI AND PSV" t={t} />
           {/* an Army hangar: arched roof, two ribbed doors that part, a helicopter nose inside, one rust drip */}
           <g>
-            <path d="M600 600 Q 820 470 1060 600 L1060 1130 L600 1130 Z" fill={mix(p.shade, p.paper, 0.25)} stroke={p.ink} strokeWidth={5} />
-            <rect x={640} y={650} width={380} height={480} fill={mix(p.ink, p.shade, 0.3)} />
-            <g transform="translate(830 1010)"><Heli P={P} x={0} y={0} s={2.4} fill={mix(p.shade, p.paper, 0.2)} spin={0.6} /></g>
+            <path d="M530 600 Q 750 470 990 600 L990 1130 L530 1130 Z" fill={mix(p.shade, p.paper, 0.25)} stroke={p.ink} strokeWidth={5} />
+            <rect x={570} y={650} width={380} height={480} fill={mix(p.ink, p.shade, 0.3)} />
+            <g transform="translate(760 1010)"><Heli P={P} x={0} y={0} s={2.4} fill={mix(p.shade, p.paper, 0.2)} spin={0.6} /></g>
             {[0, 1].map((k) => {
-              const x = k === 0 ? 640 - gap : 830 + gap;
+              const x = k === 0 ? 570 - gap : 760 + gap;
               return (
                 <g key={k}>
                   <rect x={x} y={650} width={190} height={480} fill={mix(p.shade, p.ink, 0.12)} stroke={p.ink} strokeWidth={4} />
@@ -337,12 +337,12 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
                 </g>
               );
             })}
-            <path d="M700 700 q 4 40 -2 90" stroke={rgba('#8a4a24', 0.55)} strokeWidth={6} fill="none" />
-            <rect x={690} y={560} width={280} height={56} fill={p.ink} />
-            <Txt P={P} x={830} y={600} size={32} fill={p.paper} spacing={4}>U.S. ARMY</Txt>
+            <path d="M630 700 q 4 40 -2 90" stroke={rgba('#8a4a24', 0.55)} strokeWidth={6} fill="none" />
+            <rect x={620} y={560} width={280} height={56} fill={p.ink} />
+            <Txt P={P} x={760} y={600} size={32} fill={p.paper} spacing={4}>U.S. ARMY</Txt>
           </g>
           {/* the case, carrying the record strip, now whole */}
-          <g transform={`translate(${lerp(300, 700, slide)} 900) scale(${lerp(1, 0.7, slide)})`}>
+          <g transform={`translate(${lerp(280, 640, slide)} 900) scale(${lerp(1, 0.7, slide)})`}>
             <ellipse cx={0} cy={150} rx={240} ry={16} fill={rgba(p.ink, 0.2)} />
             <rect x={-220} y={-130} width={440} height={270} rx={14} fill={mix(p.ground, p.ink, 0.2)} stroke={p.ink} strokeWidth={6} />
             <rect x={-60} y={-160} width={120} height={36} rx={10} fill="none" stroke={p.ink} strokeWidth={8} />
@@ -411,12 +411,16 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           <Heli P={P} x={540} y={y} s={4} fill={mix(p.shade, p.paper, 0.2)} spin={t * 22} />
           {/* the record, whole, carried under the aircraft it came from */}
           <path d={`M520 ${y + 70} L520 ${y + 150}`} stroke={p.ink} strokeWidth={4} />
+          <ellipse cx={540 + 160 * up} cy={1130} rx={lerp(380, 200, up)} ry={10} fill={rgba(p.ink, lerp(0.14, 0.04, up))} />
           <g transform={`translate(160 ${y + 150})`}>
-            {Array.from({length: 12}).map((_, i) => <rect key={i} x={i * 62} y={0} width={54} height={54} fill={p.accent} stroke={p.ink} strokeWidth={3} />)}
+            {Array.from({length: 19}).map((_, i) => [1, 4, 7, 9, 12, 15, 17].includes(i)
+              ? <rect key={i} x={i * 40} y={0} width={34} height={44} fill={p.accent} stroke={p.ink} strokeWidth={3} />
+              : <rect key={i} x={i * 40} y={0} width={34} height={44} fill={p.paper} stroke={p.accent2} strokeWidth={3} strokeDasharray="6 4" />)}
           </g>
           <g opacity={ease(clamp01((t - 0.2) / 0.4))}>
             <Txt P={P} x={1010} y={480} size={40} anchor="end" spacing={3}>THE PROJECT LEADER</Txt>
-            <Txt P={P} x={1010} y={530} size={28} anchor="end" spacing={2} fill={p.shade}>A FORMER VIETNAMESE AIR FORCE PILOT</Txt>
+            <Txt P={P} x={1010} y={530} size={28} anchor="end" spacing={2} fill={p.shade}>PRINCIPAL INVESTIGATOR</Txt>
+            <Txt P={P} x={1010} y={572} size={28} anchor="end" spacing={2} fill={p.shade}>A FORMER VIETNAMESE AIR FORCE PILOT</Txt>
           </g>
         </g>,
       );
