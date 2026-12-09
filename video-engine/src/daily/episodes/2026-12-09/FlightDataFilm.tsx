@@ -418,7 +418,6 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           <ellipse cx={540 + 160 * up} cy={1110} rx={lerp(170, 60, up)} ry={12} fill={rgba(p.ink, lerp(0.2, 0.05, up))} />
           <Heli P={P} x={540} y={y} s={4} fill={mix(p.shade, p.paper, 0.2)} spin={t * 22} />
           {/* the record, at its honest share, laid on the ground the aircraft lifts from */}
-          <ellipse cx={540 + 160 * up} cy={1130} rx={lerp(380, 200, up)} ry={10} fill={rgba(p.ink, lerp(0.14, 0.04, up))} />
           <g transform="translate(160 1150)">
             {Array.from({length: 19}).map((_, i) => [1, 4, 7, 9, 12, 15, 17].includes(i)
               ? <rect key={i} x={i * 40} y={0} width={34} height={44} fill={p.accent} stroke={p.ink} strokeWidth={3} />
