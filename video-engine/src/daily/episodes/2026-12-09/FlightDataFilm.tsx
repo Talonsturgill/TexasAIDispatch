@@ -107,14 +107,13 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           {Array.from({length: 9}).map((_, i) => <path key={i} d={`M${-20 + i * 140} 400 L${-20 + i * 140} 1180`} stroke={rgba(p.ink, 0.08)} strokeWidth={4} />)}
           <rect x={-20} y={1100} width={1120} height={900} fill={mix(p.ground, p.paper, 0.35)} />
           <path d="M-20 1100 L1100 1100" stroke={rgba(p.ink, 0.3)} strokeWidth={4} />
-          <Heli P={P} x={620} y={1010} s={5.2} fill={mix(p.shade, p.paper, 0.15)} spin={0.4} />
-          <g transform="translate(560 900) rotate(-6)">
+          <Heli P={P} x={700} y={1060} s={3.6} fill={mix(p.shade, p.paper, 0.15)} spin={0.4} />
+          <g transform="translate(720 1075) rotate(-6)">
             <rect x={-70} y={-30} width={140} height={60} fill={p.accent2} stroke={p.ink} strokeWidth={3} />
             <Txt P={P} x={0} y={12} size={28} fill={p.paper} spacing={2}>GAPS</Txt>
           </g>
-          <Figure P={P} x={170} y={1160} s={1.6} suit={mix(p.shade, p.ground, 0.4)} skin="#8d5a3b" cap arm={-0.5} tablet />
-          {/* the tablet's record, blown up beside him: holes snapping teal */}
-          <g transform="translate(60 450)">
+          {/* the aircraft's flight record, close up in front of it: holes snapping teal */}
+          <g transform="translate(110 460) scale(2)">
             <rect x={0} y={0} width={420} height={rows * 36 + 24} fill={p.paper} stroke={p.ink} strokeWidth={4} />
             {Array.from({length: rows * 4}).map((_, i) => {
               const r = Math.floor(i / 4), c = i % 4;
@@ -378,7 +377,10 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
             </g>
           ))}
           <Heli P={P} x={640} y={1060} s={4.2} fill={mix(p.shade, p.ink, 0.1)} spin={0.5} />
-          <Figure P={P} x={lerp(180, 300, walk)} y={1170} s={1.7} suit={mix(p.shade, p.ground, 0.25)} skin="#c99a72" arm={0.9} />
+          {/* the record, whole now, beside the aircraft it came from */}
+          <g transform={`translate(110 ${lerp(760, 700, walk)})`}>
+            {Array.from({length: 12}).map((_, i) => <rect key={i} x={i * 70} y={0} width={60} height={60} fill={p.accent} stroke={p.ink} strokeWidth={3} />)}
+          </g>
           <g opacity={ease(clamp01((t - 0.3) / 0.4))}>
             <Txt P={P} x={1010} y={480} size={40} anchor="end" spacing={3}>THE PROJECT LEADER</Txt>
             <Txt P={P} x={1010} y={530} size={30} anchor="end" spacing={2} fill={p.shade}>A PILOT ONCE, VIETNAMESE AIR FORCE</Txt>
