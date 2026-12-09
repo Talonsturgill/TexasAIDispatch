@@ -190,8 +190,8 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               : <Heli key={i} P={P} x={150 + col * 190} y={y} s={1.25} fill={fill2} spin={t * 18 + i} />;
           })}
           <g opacity={ease(clamp01((t - L + 1.1) / 0.25))}>
-            <rect x={300} y={1050} width={480} height={74} fill={p.ink} />
-            <Txt P={P} x={540} y={1102} size={44} fill={p.paper} spacing={4}>25 OF 27 MISSED</Txt>
+            <rect x={300} y={1085} width={480} height={74} fill={p.ink} />
+            <Txt P={P} x={540} y={1137} size={44} fill={p.paper} spacing={4}>25 OF 27 MISSED</Txt>
           </g>
         </g>,
       );
@@ -360,15 +360,14 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
       );
     }
     // ------------------------------------------------------------------ i1: the project leader, a pilot once
-    case 'leader': {
-      const walk = ease(clamp01(t / Math.max(1, L * 0.8)));
+    case 'liftoff': {
       return svg(
         <g>
           <rect x={-20} y={-20} width={1120} height={1960} fill={mix(p.sky, p.paper, 0.2)} />
-          <rect x={-20} y={1040} width={1120} height={900} fill={mix(p.ground, p.paper, 0.15)} />
-          {Array.from({length: 14}).map((_, i) => <path key={i} d={`M-20 ${1080 + i * 46} L1100 ${1070 + i * 46 + (i % 3) * 4}`} stroke={rgba(p.ink, 0.12)} strokeWidth={3} />)}
-          {[120, 330, 900].map((x, i) => (
-            <g key={i} transform={`translate(${x} 1040)`}>
+          <rect x={-20} y={1100} width={1120} height={900} fill={mix(p.ground, p.paper, 0.15)} />
+          {Array.from({length: 14}).map((_, i) => <path key={i} d={`M-20 ${1140 + i * 46} L1100 ${1130 + i * 46 + (i % 3) * 4}`} stroke={rgba(p.ink, 0.12)} strokeWidth={3} />)}
+          {[100, 980].map((x, i) => (
+            <g key={i} transform={`translate(${x} 1100)`}>
               <path d="M0 0 L0 -190" stroke={mix(p.paper, p.shade, 0.3)} strokeWidth={8} />
               {[0, 1, 2].map((k) => {
                 const a = t * 1.4 + i + (k * Math.PI * 2) / 3;
@@ -376,15 +375,16 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               })}
             </g>
           ))}
-          <Heli P={P} x={640} y={1060} s={4.2} fill={mix(p.shade, p.ink, 0.1)} spin={0.5} />
-          {/* the record, whole now, beside the aircraft it came from */}
-          <g transform={`translate(110 ${lerp(760, 700, walk)})`}>
-            {Array.from({length: 12}).map((_, i) => <rect key={i} x={i * 70} y={0} width={60} height={60} fill={p.accent} stroke={p.ink} strokeWidth={3} />)}
-          </g>
-          <g opacity={ease(clamp01((t - 0.3) / 0.4))}>
-            <Txt P={P} x={1010} y={480} size={40} anchor="end" spacing={3}>THE PROJECT LEADER</Txt>
-            <Txt P={P} x={1010} y={530} size={30} anchor="end" spacing={2} fill={p.shade}>A PILOT ONCE, VIETNAMESE AIR FORCE</Txt>
-          </g>
+          {[[300, 0], [560, 0.35], [820, 0.7]].map(([x, d], i) => {
+            const up = ease(clamp01((t - 0.3 - d) / Math.max(0.8, L * 0.55)));
+            const y = lerp(1080, 640 + i * 40, up);
+            return (
+              <g key={i}>
+                <ellipse cx={x + 10} cy={1112} rx={lerp(90, 30, up)} ry={10} fill={rgba(p.ink, lerp(0.22, 0.06, up))} />
+                <Heli P={P} x={x} y={y} s={2.4} fill={p.accent} spin={t * 24 + i} />
+              </g>
+            );
+          })}
         </g>,
       );
     }
