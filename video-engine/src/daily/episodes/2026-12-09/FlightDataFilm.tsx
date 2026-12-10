@@ -85,7 +85,7 @@ const MissingKey: React.FC<{P: Paint; y: number; opacity?: number}> = ({P, y, op
   <g opacity={opacity}>
     <rect x={120} y={y - 30} width={130} height={20} fill="none" stroke={P.p.accent2} strokeWidth={3} strokeDasharray="8 6" />
     <path d={`M128 ${y - 26} l14 12 m0 -12 l-14 12 M160 ${y - 26} l14 12 m0 -12 l-14 12`} stroke={P.p.accent2} strokeWidth={3} />
-    <Txt P={P} x={280} y={y} size={48} anchor="start" spacing={2} fill={P.p.accent2}>MISSING</Txt>
+    <Txt P={P} x={280} y={y} size={48} anchor="start" spacing={2} fill={P.p.accent2}>MISSING OR CORRUPTED</Txt>
   </g>
 );
 
@@ -100,6 +100,19 @@ const Craft: React.FC<{P: Paint; x: number; y: number; s?: number; fill: string;
     </g>
   );
 };
+
+/**
+ * One aircraft as a tile on a status board: a rounded tag with a blank tail-number bar. No wings, rotor or tail, so the
+ * picture claims no aircraft type. GAO's 27 are Army and Air Force aircraft of several kinds (c9, c23, c24), which the
+ * board's plate names (room round 2, fact note 3).
+ */
+const Tile: React.FC<{P: Paint; x: number; y: number; s?: number; fill: string; draw?: number}> = ({P, x, y, s = 1, fill, draw = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-48} y={-20} width={96} height={40} rx={10} fill={fill} fillOpacity={draw >= 1 ? 1 : 0} stroke={P.p.ink} strokeWidth={3}
+      pathLength={1} strokeDasharray="1" strokeDashoffset={1 - draw} />
+    {draw >= 1 && <path d="M-30 0 L 30 0" stroke={rgba(P.p.ink, 0.45)} strokeWidth={5} strokeLinecap="round" />}
+  </g>
+);
 
 const ROWS = 10;
 const COLS = 5;
@@ -194,13 +207,13 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
   const L = len(shot);
 
   const handoffView = (t: number, L: number) => {
-      const slide = ease(clamp01(t / 0.9));
+      const slide = clamp01(t / 0.3);
       const stamp = clamp01((t - 0.75) / 0.35);
       return svg(
         <g>
           <Grid P={P} />
           {/* the case, carrying the two tools */}
-          <g transform={`translate(${lerp(250, 510, slide)} 760)`}>
+          <g opacity={ease(slide)} transform={`translate(510 760) scale(${0.85 + 0.15 * pop(slide)})`}>
             <ellipse cx={0} cy={150} rx={240} ry={16} fill={rgba(p.ink, 0.2)} />
             <rect x={-220} y={-130} width={440} height={270} rx={14} fill={mix(p.ground, p.ink, 0.2)} stroke={p.ink} strokeWidth={6} />
             <rect x={-60} y={-160} width={120} height={36} rx={10} fill="none" stroke={p.ink} strokeWidth={8} />
@@ -234,21 +247,22 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
       return svg(
         <g>
           <Grid P={P} />
-          <Txt P={P} x={120} y={560} size={96} anchor="start" spacing={3} fill={p.accent2}>{`${turned} OF 27`}</Txt>
+          {/* right aligned: the plate's leader ends near x 246, y 540, and struck a left-set count (room round 2) */}
+          <Txt P={P} x={900} y={560} size={96} anchor="end" spacing={3} fill={p.accent2}>{`${turned} OF 27`}</Txt>
           {Array.from({length: n}).map((_, i) => {
             const col = i % 6;
             const row = Math.floor(i / 6);
             const drawn = decel(clamp01((t - i * 0.012) / 0.25));
             const u = clamp01((t - turnAt(i)) / 0.15);
             const tone = kept.includes(i) ? mix(p.shade, p.paper, 0.2) : p.accent2;
-            return <Craft key={i} P={P} x={190 + col * 140} y={640 + row * 62} s={1.0} draw={drawn}
+            return <Tile key={i} P={P} x={190 + col * 140} y={640 + row * 62} s={1.0} draw={drawn}
               fill={u > 0 ? mix(p.paper, tone, ease(u)) : 'none'} />;
           })}
           <g>
-            <Craft P={P} x={175} y={955} s={0.8} fill={p.accent2} />
-            <Txt P={P} x={240} y={972} size={48} anchor="start" spacing={2}>MISSED GOAL</Txt>
-            <Craft P={P} x={175} y={1012} s={0.8} fill={mix(p.shade, p.paper, 0.2)} />
-            <Txt P={P} x={240} y={1029} size={48} anchor="start" spacing={2}>MET GOAL</Txt>
+            <Tile P={P} x={175} y={955} s={0.8} fill={p.accent2} />
+            <Txt P={P} x={240} y={972} size={48} anchor="start" spacing={2}>MISSED FY 2024 GOAL</Txt>
+            <Tile P={P} x={175} y={1012} s={0.8} fill={mix(p.shade, p.paper, 0.2)} />
+            <Txt P={P} x={240} y={1029} size={48} anchor="start" spacing={2}>MET FY 2024 GOAL</Txt>
           </g>
         </g>,
       );
@@ -258,6 +272,8 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
       return svg(
         <g>
           <Grid P={P} />
+          {/* the hook's 37 is Texas Tech's own test result, sourced from frame 0 (room round 2, fact note 2, m12) */}
+          <Txt P={P} x={120} y={556} size={40} anchor="start" spacing={2}>PER TEXAS TECH</Txt>
           <g transform={STRIP_T}>{stripRecord(P, t, {scroll: 0, pulse: true})}</g>
           <MissingKey P={P} y={STRIP_BOTTOM + 52} />
         </g>,
@@ -266,7 +282,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     // ------------------------------------------------------------------ the mechanism: goes in, the network lights, 37 of 100 come out
     case 'record-mechanism': {
       const toGrid = decel(clamp01((t - 4.9) / 0.4));
-      const scroll = lerp(240, 0, decel(clamp01(t / 1.8)));
+      const scroll = lerp(24, 0, decel(clamp01(t / 0.5)));
       const g = hundred(P, t, {start: 4.9, per: 0.012, y0: 670, pitch: 32});
       const net = decel(clamp01((t - 2.8) / 0.4)) * (1 - toGrid);
       const layers = [4, 5, 4];
@@ -307,7 +323,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     // ------------------------------------------------------------------ the turn: 63 of 100 not restored in testing
     case 'record-left': {
       const g = hundred(P, t, {start: 0, per: 0, all: true, pulse: true, y0: 670, pitch: 32, blueOpacity: 0.35});
-      const k = Math.round(63 * decel(clamp01((t - 0.15) / (1.28 - 0.15))));
+      const k = Math.round(63 * ease(clamp01((t - 0.12) / (1.28 - 0.12))));
       return svg(
         <g>
           <Grid P={P} />
@@ -320,29 +336,29 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     }
     // ------------------------------------------------------------------ e2: the 480-hour phase, predicted
     case 'phase-meter': {
+      // No aircraft drawn: the source names no aircraft type for these predictions (room round 2, fact note 5).
       const u = decel(clamp01((t - 0.2) / (1.425 - 0.2)));
-      const x0 = 120, x1 = 900;
-      const drop = decel(clamp01((t - 0.12) / 0.25));
-      const pred = decel(clamp01((t - 2.495) / 0.25));
+      const x0 = 150, x1 = 870;
+      const drop = clamp01((t - 0.12) / 0.25);
+      const pred = clamp01((t - 2.495) / 0.25);
       return svg(
         <g>
           <Grid P={P} />
-          <Heli P={P} x={260} y={640} s={2.2} fill={p.shade} spin={t * 20} />
-          <Txt P={P} x={x1} y={735} size={90} anchor="end" spacing={2}>480</Txt>
-          <rect x={x0} y={760} width={x1 - x0} height={60} fill={mix(p.paper, p.shade, 0.15)} stroke={p.ink} strokeWidth={4} />
-          <rect x={x0} y={760} width={(x1 - x0) * u} height={60} fill={mix(p.shade, p.ink, 0.2)} />
-          {[0.25, 0.5, 0.75, 1].map((f) => <path key={f} d={`M${x0 + (x1 - x0) * f} 740 L${x0 + (x1 - x0) * f} 780`} stroke={p.ink} strokeWidth={4} />)}
-          <Txt P={P} x={x1} y={880} size={48} anchor="end" spacing={2}>HOUR PHASE</Txt>
+          {/* one label, above the bar, so UNPLANNED below never reads as part of it (room round 2) */}
+          <Txt P={P} x={x1} y={615} size={72} anchor="end" spacing={2}>480-HOUR PHASE</Txt>
+          <rect x={x0} y={640} width={x1 - x0} height={60} fill={mix(p.paper, p.shade, 0.15)} stroke={p.ink} strokeWidth={4} />
+          <rect x={x0} y={640} width={(x1 - x0) * u} height={60} fill={mix(p.shade, p.ink, 0.2)} />
+          {[0.25, 0.5, 0.75, 1].map((f) => <path key={f} d={`M${x0 + (x1 - x0) * f} 620 L${x0 + (x1 - x0) * f} 660`} stroke={p.ink} strokeWidth={4} />)}
           {drop > 0 && (
-            <g opacity={drop} transform={`translate(0 ${lerp(-40, 0, drop)})`}>
-              <rect x={260} y={850} width={320} height={60} fill={p.accent2} />
-              <Txt P={P} x={420} y={897} size={48} fill={p.paper} spacing={2}>UNPLANNED</Txt>
+            <g opacity={ease(drop)} transform={`scale(${0.8 + 0.2 * pop(drop)})`} style={{transformOrigin: '310px 780px'}}>
+              <rect x={150} y={750} width={320} height={60} fill={p.accent2} />
+              <Txt P={P} x={310} y={797} size={48} fill={p.paper} spacing={2}>UNPLANNED</Txt>
             </g>
           )}
           {pred > 0 && (
-            <g opacity={pred} transform={`translate(${lerp(60, 0, pred)} 0)`}>
-              <rect x={560} y={930} width={340} height={60} fill={p.accent} />
-              <Txt P={P} x={730} y={977} size={48} fill={p.paper} spacing={2}>PREDICTED</Txt>
+            <g opacity={ease(pred)} transform={`rotate(-3 700 870) scale(${0.8 + 0.2 * pop(pred)})`} style={{transformOrigin: '700px 870px'}}>
+              <rect x={530} y={840} width={340} height={60} fill={p.accent} />
+              <Txt P={P} x={700} y={887} size={48} fill={p.paper} spacing={2}>PREDICTED</Txt>
             </g>
           )}
         </g>,
@@ -352,7 +368,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     case 'engine-life': {
       if (t >= 2.7) return handoffView(t - 2.7, Math.max(1, L - 2.7));
       const drain = ease(clamp01(t / 1.4));
-      const card = decel(clamp01((t - 1.45) / 0.4));
+      const card = clamp01((t - 1.45) / 0.3);
       const fan = t * 3;
       return svg(
         <g>
@@ -372,14 +388,14 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               const a = fan + (i * Math.PI) / 3;
               return <path key={`f${i}`} d={`M-215 0 L ${-215 + 26 * Math.cos(a)} ${46 * Math.sin(a)}`} stroke={rgba(p.ink, 0.5)} strokeWidth={6} strokeLinecap="round" />;
             })}
-            <path d="M180 -30 L 250 -30 C 280 -30, 290 -50, 290 -80 L 290 -130 L 250 -130 L 250 -84 C 250 -70, 244 -66, 232 -66 L 180 -66 Z"
+            <path d="M180 -30 L 250 -30 C 280 -30, 290 -50, 290 -76 L 290 -100 L 250 -100 L 250 -80 C 250 -70, 244 -66, 232 -66 L 180 -66 Z"
               fill={mix(p.shade, p.ink, 0.4)} stroke={p.ink} strokeWidth={4} />
           </g>
           <Txt P={P} x={120} y={808} size={48} anchor="start" spacing={2}>LIFE LEFT</Txt>
           <rect x={120} y={820} width={780} height={56} fill={mix(p.paper, p.shade, 0.12)} stroke={p.ink} strokeWidth={4} />
           <rect x={120} y={820} width={780 * (1 - 0.68 * drain)} height={56} fill={p.accent} />
           {card > 0 && (
-            <g transform={`translate(${lerp(1200, 510, card)} 950) rotate(-2)`}>
+            <g opacity={ease(card)} transform={`translate(510 950) rotate(-2) scale(${0.8 + 0.2 * pop(card)})`}>
               <rect x={-370} y={-48} width={740} height={96} fill={p.paper} stroke={p.accent} strokeWidth={6} />
               <Txt P={P} x={0} y={16} size={48} fill={p.accent} spacing={1}>MAINTENANCE RECOMMENDED</Txt>
             </g>
@@ -402,7 +418,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
         <g>
           <Grid P={P} />
           <g transform={STRIP_T}>{stripRecord(P, t, {scroll: 0, fill: {start: -10, per: 0, dur: 0.01}, pulse: true, glow})}</g>
-          <Txt P={P} x={510} y={STRIP_BOTTOM + 52} size={48} anchor="middle" spacing={1}>IN TESTING, PER TEXAS TECH</Txt>
+          <Txt P={P} x={540} y={STRIP_BOTTOM + 50} size={40} anchor="middle" spacing={1}>IN TESTING, PER TEXAS TECH</Txt>
           {lift < 1 && (
             <g opacity={1 - lift} transform={`translate(0 ${-60 * lift})`}>
               <rect x={120} y={330} width={780} height={230} fill={p.paper} stroke={p.ink} strokeWidth={4} />
