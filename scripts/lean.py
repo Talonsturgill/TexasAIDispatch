@@ -1150,14 +1150,18 @@ def fit_cues(cues: list[dict], words: list[dict], voice: str) -> list[dict]:
                 parts.append((t, a, b))
                 continue
             def score(i):
-                # halves that fit first, then the lower reading speed (T2, 20 characters a second),
-                # then a break after a comma, then the more even halves
+                # halves that fit first, then halves that each stay up half a second (T2, a lone
+                # "it," held 0.15 s and padded over the next cue on December 9th), then a break that
+                # keeps a number with its noun and an article or "of" with what follows (T3, "25 of"
+                # / "27 aircraft"), then the lower reading speed (T2, 20 characters a second), then a
+                # break after a comma, then the more even halves
                 cut_s = float(sp[i]["start"])
                 a_txt, b_txt = " ".join(t[:i]), " ".join(t[i:])
                 fits = (len(caption_layout(a_txt, voice)[0]) <= 2) + (len(caption_layout(b_txt, voice)[0]) <= 2)
+                short = (cut_s - 0.04 - a < CUE_MIN_S) + (b - cut_s < CUE_MIN_S)
                 cps = max(len(a_txt) / max(0.3, cut_s - 0.04 - a), len(b_txt) / max(0.3, b - cut_s))
-                return (-fits, round(cps, 1), 0 if re.search(r"[,;:]$", t[i - 1]) else 1,
-                        abs(len(a_txt) - len(b_txt)))
+                return (-fits, short, 1 if splits_unit(t[i - 1], t[i]) else 0, round(cps, 1),
+                        0 if re.search(r"[,;:]$", t[i - 1]) else 1, abs(len(a_txt) - len(b_txt)))
             k = min(range(1, len(t)), key=score)
             cut = float(sp[k]["start"])
             stack = [(t[:k], sp[:k], a, round(cut - 0.04, 3)), (t[k:], sp[k:], round(cut, 3), b)] + stack
@@ -1165,7 +1169,24 @@ def fit_cues(cues: list[dict], words: list[dict], voice: str) -> list[dict]:
             out.append({**c, "text": " ".join(t), "start": round(a, 3), "end": round(max(b, a + 0.3), 3)})
     for i, c in enumerate(out):
         c["id"] = f"c{i + 1}"
+        # the 0.3 s floor above may never reach into the next cue: two cues on screen at once
+        if i + 1 < len(out) and c["end"] > out[i + 1]["start"] - 0.04:
+            c["end"] = round(max(c["start"] + 0.05, out[i + 1]["start"] - 0.04), 3)
     return out
+
+
+CUE_MIN_S = 0.5          # playbook T2: no caption shorter than half a second
+_HOLD_NEXT = {"a", "an", "the", "of", "to", "for", "and", "or", "with", "by", "in", "on", "at", "from"}
+
+
+def splits_unit(left: str, right: str) -> bool:
+    """A line break here would split a number from its noun or an article from what it names (T3)."""
+    lw, rw = norm(left), norm(right)
+    if not lw or not rw or re.search(r"[.!?,;:]$", left):
+        return False
+    number = bool(re.fullmatch(r"\d[\d,.]*%?", left.strip()))
+    quantity = lw in {"dozens", "hundreds", "thousands", "millions", "billions", "trillions"} and rw == "of"
+    return lw in _HOLD_NEXT or lw == "than" or number or quantity
 
 
 def caption_boxes(captions: list[dict], voice: str) -> list[dict]:
