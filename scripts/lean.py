@@ -1169,13 +1169,19 @@ def fit_cues(cues: list[dict], words: list[dict], voice: str) -> list[dict]:
             out.append({**c, "text": " ".join(t), "start": round(a, 3), "end": round(max(b, a + 0.3), 3)})
     for i, c in enumerate(out):
         c["id"] = f"c{i + 1}"
-        # the 0.3 s floor above may never reach into the next cue: two cues on screen at once
-        if i + 1 < len(out) and c["end"] > out[i + 1]["start"] - 0.04:
-            c["end"] = round(max(c["start"] + 0.05, out[i + 1]["start"] - 0.04), 3)
+        if i + 1 < len(out):
+            nxt = out[i + 1]["start"]
+            # the 0.3 s floor above may never reach into the next cue: two cues on screen at once.
+            # A gap shorter than a breath is held over by the cue before it: the bar draws a cue only
+            # while start <= t < end, so a 0.04 s seam blanked the caption for a frame at every split
+            # (December 9th edition, room round 2, T1). Starts stay on the aligned words.
+            if c["end"] > nxt or nxt - c["end"] < CUE_BRIDGE_S:
+                c["end"] = round(max(c["start"] + 0.05, nxt), 3)
     return out
 
 
 CUE_MIN_S = 0.5          # playbook T2: no caption shorter than half a second
+CUE_BRIDGE_S = 0.4       # a silence shorter than this keeps the last caption up: no blank frame between cues
 _HOLD_NEXT = {"a", "an", "the", "of", "to", "for", "and", "or", "with", "by", "in", "on", "at", "from"}
 
 
