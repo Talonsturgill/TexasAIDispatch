@@ -415,7 +415,7 @@ class CombinedReviewTests(unittest.TestCase):
                 plan = runtime.plan('storyboard-critic', packet, 'combined_fourth', 'Review both code treatments and both complete films.')
                 self.assertTrue(plan['dispatch_ready'])
                 self.assertEqual('dispatch-visual-critic', plan['agent_args']['subagent_type'])
-                self.assertEqual(('claude-opus-5-5', 'high'), tuple(plan['assignment'][key] for key in ('model', 'effort')))
+                self.assertEqual(('claude-opus-5-5', 'medium'), tuple(plan['assignment'][key] for key in ('model', 'effort')))
                 with self.assertRaisesRegex(ValueError, 'Read-only code worker'):
                     runtime.plan('storyboard-critic', packet, 'combined_fourth', 'Review both code and films.', resume_agent='old-code-worker')
 

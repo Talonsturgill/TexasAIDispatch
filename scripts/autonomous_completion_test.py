@@ -597,7 +597,7 @@ class HandbackCapacityTest(unittest.TestCase):
         now = datetime.now(timezone.utc)
         receipt = {"schema": "dispatch_same_worker_handback/1", "run_id": state["run_id"],
                    "role": "phone", "agent_id": "af52fff8c26648fb3", "model": "claude-opus-5-5",
-                   "effort": "high", "status": "running", "verdict": None, "provider_unavailable": False,
+                   "effort": "medium", "status": "running", "verdict": None, "provider_unavailable": False,
                    "action": "TaskStop_then_SendMessage_same_id", "reservation_event_index": index,
                    "reservation": state["events"][index],
                    "reservation_sha256": capacity.sha(capacity.canonical(state["events"][index])),
@@ -649,7 +649,7 @@ class HandbackCapacityTest(unittest.TestCase):
     def test_active_native_receipt_cannot_claim_approval_provider_failure_or_other_work(self):
         path = self.make_handback(); original = json.loads(path.read_text())
         for change in ({"provider_unavailable": True}, {"verdict": "pass"}, {"status": "stopped"},
-                       {"model": "claude-sonnet-5-5"}, {"effort": "medium"}, {"role": "code"},
+                       {"model": "claude-sonnet-5-5"}, {"effort": "high"}, {"role": "code"},
                        {"reservation_sha256": "0" * 64}, {"reservation_event_index": 0}):
             plan = copy.deepcopy(original); proof = plan["handback_evidence"]
             receipt = json.loads(proof["receipt_json"]); receipt.update(change)

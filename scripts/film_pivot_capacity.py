@@ -90,7 +90,7 @@ def eligible(state, plan, report):
                 or receipt.get('schema') != 'dispatch_pivot_recovery/1'
                 or receipt.get('run_id') != state['run_id'] or receipt.get('role') != 'recurrence-pivot'
                 or receipt.get('status') != 'completed' or receipt.get('provider_unavailable') is not False
-                or receipt.get('model') != 'claude-opus-5-5' or receipt.get('effort') != 'high'
+                or receipt.get('model') != 'claude-opus-5-5' or receipt.get('effort') != 'medium'
                 or receipt.get('action') != 'SendMessage_same_id'
                 or not re.fullmatch(r'[A-Za-z0-9_-]{8,100}', receipt.get('agent_id', ''))
                 or report.get('verdict') != 'revise' or report.get('film_sha256')

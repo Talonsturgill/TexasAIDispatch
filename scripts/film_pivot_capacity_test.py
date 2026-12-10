@@ -76,7 +76,7 @@ class FilmPivotCapacityTests(unittest.TestCase):
         self.report = self.write('pivot-report.json', report)
         receipt = {'schema': 'dispatch_pivot_recovery/1', 'run_id': state['run_id'],
                    'role': 'recurrence-pivot', 'status': 'completed', 'provider_unavailable': False,
-                   'model': 'claude-opus-5-5', 'effort': 'high', 'action': 'SendMessage_same_id',
+                   'model': 'claude-opus-5-5', 'effort': 'medium', 'action': 'SendMessage_same_id',
                    'agent_id': 'agent_pivot_123', 'source_grant_event_index': source_index,
                    'source_grant_sha256': f.sha(f.canonical(source)), 'reservation_event_index': index,
                    'reservation_sha256': f.sha(f.canonical(state['events'][index])),
@@ -153,7 +153,7 @@ class FilmPivotCapacityTests(unittest.TestCase):
                     self.assertEqual(before[key], after[key])
 
     def test_invalid_receipt_role_scope_model_source_and_identity_refused(self):
-        for key, value in [('model', 'claude-haiku-5-5'), ('effort', 'medium'), ('status', 'running'),
+        for key, value in [('model', 'claude-haiku-5-5'), ('effort', 'high'), ('status', 'running'),
                            ('role', 'phone'), ('provider_unavailable', True), ('agent_id', 'other_agent_123'),
                            ('source_grant_sha256', 'bad'), ('reservation_sha256', 'bad')]:
             plan = copy.deepcopy(self.plan); receipt = json.loads(plan[f.FIELD]['receipt_json']); receipt[key] = value

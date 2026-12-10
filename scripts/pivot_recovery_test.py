@@ -53,7 +53,7 @@ class PivotRecoveryTest(unittest.TestCase):
             'source_basis': 'The current renderer arm dimensions and retained source-bound physical card push show an unreachable contact point.'})
         receipt = {'schema': 'dispatch_pivot_recovery/1', 'run_id': state['run_id'],
                    'role': 'recurrence-pivot', 'status': 'completed', 'provider_unavailable': False,
-                   'model': 'claude-opus-5-5', 'effort': 'high', 'action': 'SendMessage_same_id',
+                   'model': 'claude-opus-5-5', 'effort': 'medium', 'action': 'SendMessage_same_id',
                    'agent_id': 'opus_actor_123', 'reviewer_identity': 'independent Opus High recurrence critic',
                    'report_sha256': modern.digest(self.pivot_report),
                    'reported_rejection': json.loads(self.pivot_report.read_text())['visible_difference'],

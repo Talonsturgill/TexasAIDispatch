@@ -58,9 +58,9 @@ class Admission(unittest.TestCase):
     def test_review_and_correction_are_admitted_on_their_roles(self):
         review = self.admit('storyboard-critic', 'code-only-review', REVIEW)
         self.assertEqual((review['model'], review['effort'], review['spawn_model'], review['mode']),
-                         ('claude-haiku-5-5', 'high', 'haiku', 'read-only'))
+                         ('claude-opus-5-5', 'medium', 'opus', 'read-only'))
         fix = self.admit('scene-builder', 'mechanical-correction', CORRECTION)
-        self.assertEqual((fix['model'], fix['effort'], fix['mode']), ('claude-haiku-5-5', 'high', 'edit'))
+        self.assertEqual((fix['model'], fix['effort'], fix['mode']), ('claude-opus-5-5', 'medium', 'edit'))
 
     def test_effective_date_boundary(self):
         previous = '2026-10-13'
@@ -201,8 +201,8 @@ class PlanWiring(unittest.TestCase):
             overlay = runtime.plan(role, path, 'task_one', 'Check the named gate test.', task)
             self.assertNotIn('model', default['agent_args']); self.assertNotIn('effort', default['agent_args'])
             self.assertNotIn('mechanical', default)
-            self.assertEqual((overlay['agent_args']['model'], overlay['agent_args']['effort']), ('haiku', 'high'))
-            self.assertEqual(overlay['mechanical']['model'], 'claude-haiku-5-5')
+            self.assertEqual((overlay['agent_args']['model'], overlay['agent_args']['effort']), ('opus', 'medium'))
+            self.assertEqual(overlay['mechanical']['model'], 'claude-opus-5-5')
             # The role, its leaf brief, its packet and its reservation are exactly the unchanged ones.
             self.assertEqual(overlay['assignment'], default['assignment'])
             self.assertEqual(overlay['assignment']['model'], 'claude-opus-5-5')

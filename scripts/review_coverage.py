@@ -7,7 +7,7 @@ import re
 REASON = 'mandatory-review-coverage'
 ADOPTION = 'autonomous_completion_coverage_adopted'
 POLICY = Path(__file__).resolve().parents[1] / 'config/autonomous_completion_coverage_v1.json'
-POLICY_SHA256 = '7939c89e72eb0f65df3a11032e3f8c7b0bdcbd4dc4c2379c63680e46ee998d7b'
+POLICY_SHA256 = '950ebbd8a8821233198eddb4485831e329ee90c588fe51ee3de56bd54104d276'
 
 
 def digest(path):
@@ -68,7 +68,7 @@ def eligible(state, plan, report):
                 or receipt.get('schema') != 'dispatch_review_coverage/1'
                 or receipt.get('run_id') != state['run_id'] or receipt.get('role') != 'code'
                 or receipt.get('status') != 'completed' or receipt.get('provider_unavailable') is not False
-                or receipt.get('model') != 'claude-opus-5-5' or receipt.get('effort') != 'high'
+                or receipt.get('model') != 'claude-opus-5-5' or receipt.get('effort') != 'medium'
                 or receipt.get('action') != 'SendMessage_same_id'
                 or not re.fullmatch(r'[A-Za-z0-9_-]{8,100}', receipt.get('agent_id', ''))
                 or receipt.get('report_sha256') != plan['failure_evidence_sha256']

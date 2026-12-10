@@ -186,7 +186,7 @@ class VisualEvidence(unittest.TestCase):
         self.assertEqual(visual.install(visual.REPO, self.workspace), result)
         critic = self.workspace / '.claude/agents/dispatch-visual-critic.md'
         body = critic.read_text()
-        self.assertIn('model: claude-opus-5-5\neffort: high', body)
+        self.assertIn('model: claude-opus-5-5\neffort: medium', body)
         self.assertIn('matcher: Read|Write', body); self.assertIn('PostToolUse:', body)
         critic.write_text(body + 'foreign edit\n')
         with self.assertRaisesRegex(ValueError, 'preserve the foreign'):

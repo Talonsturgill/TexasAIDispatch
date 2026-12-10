@@ -84,7 +84,7 @@ def eligible(state, plan, report):
                 or receipt.get('schema') != 'dispatch_narration_pivot_recovery/1'
                 or receipt.get('run_id') != state['run_id'] or receipt.get('role') != 'recurrence-pivot'
                 or receipt.get('status') != 'completed' or receipt.get('provider_unavailable') is not False
-                or receipt.get('model') != 'claude-opus-5-5' or receipt.get('effort') != 'high'
+                or receipt.get('model') != 'claude-opus-5-5' or receipt.get('effort') != 'medium'
                 or not re.fullmatch(r'[A-Za-z0-9_-]{8,100}', receipt.get('agent_id', ''))
                 or type(index) is not int or not 0 <= index < len(state['events'])
                 or report.get('verdict') != 'revise' or report.get('film_sha256')
@@ -226,7 +226,7 @@ def verification_problems(state, row, index):
                 or type(gi) is not int or type(ri) is not int or not 0 <= gi < ri < index
                 or receipt.get('schema') != 'dispatch_precharged_narration_review/1'
                 or receipt.get('run_id') != state['run_id']
-                or receipt.get('model') != 'claude-opus-5-5' or receipt.get('effort') != 'high'
+                or receipt.get('model') != 'claude-opus-5-5' or receipt.get('effort') != 'medium'
                 or receipt.get('provider_unavailable') is not False
                 or not re.fullmatch(r'[A-Za-z0-9_-]{8,100}', receipt.get('agent_id', ''))):
             return ['narration review lacks exact post-grant independent provenance']

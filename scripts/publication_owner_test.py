@@ -214,7 +214,7 @@ class PublicationOwnership(Base):
             owner.write(state_path, state)
             admitted = runtime.plan(role, packet, 'builder', 'Correct the bound current scene.')
             self.assertTrue(admitted['dispatch_ready'])
-            self.assertEqual(('claude-opus-5-5', 'high'),
+            self.assertEqual(('claude-opus-5-5', 'medium'),
                 tuple(admitted['assignment'][key] for key in ('model', 'effort')))
             import native_task_wait
             with patch.object(native_task_wait, 'EFFECTIVE_DATE', RUN[:10]):

@@ -52,7 +52,7 @@ class ModernCodeRecoveryTest(unittest.TestCase):
         self.asset = self.write('video-engine/src/modern/ChartHero.tsx', 'export const ChartHero = () => null;\n', text=True)
         ref = lambda p: {'path': str(p), 'sha256': modern.digest(p)}
         packet = {'role': 'storyboard-critic', 'date': '2026-10-09',
-                  'agent_assignment': {'model': 'claude-opus-5-5', 'effort': 'high'},
+                  'agent_assignment': {'model': 'claude-opus-5-5', 'effort': 'medium'},
                   'board': ref(self.boards[2]), 'treatments': [ref(x) for x in self.boards[:2]],
                   'claims': ref(self.claims), 'asset_inputs': [ref(self.asset)]}
         self.packet = self.write('packet.json', packet)

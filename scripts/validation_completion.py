@@ -113,7 +113,7 @@ def eligible(state, plan, report):
                 or receipt['schema'] != 'dispatch_source_pivot_review/1'
                 or receipt.get('role') != 'source-pivot' or receipt.get('status') != 'completed'
                 or receipt.get('provider_unavailable') is not False
-                or receipt['model'] != 'claude-opus-5-5' or receipt['effort'] != 'high'
+                or receipt['model'] != 'claude-opus-5-5' or receipt['effort'] != 'medium'
                 or receipt['reviewer_identity'] != report['reviewer_identity']
                 or receipt['reviewer_identity'] == plan['director_identity']
                 or not receipt['agent_id'] or type(index) is not int or index < 0
@@ -229,7 +229,7 @@ def source_validation_problems(state, root):
                 or receipt.get('provider_unavailable') is not False
                 or event.get('kind') != 'reserved' or event.get('resources') != {'validator_agents': 1}
                 or hashlib.sha256(canonical(event).encode()).hexdigest() != receipt['reservation_sha256']
-                or receipt.get('model') != 'claude-opus-5-5' or receipt.get('effort') != 'high'
+                or receipt.get('model') != 'claude-opus-5-5' or receipt.get('effort') != 'medium'
                 or not receipt.get('agent_id') or receipt['run_id'] != state['run_id']
                 or receipt['report_sha256'] != digest(report_file)
                 or receipt['script_sha256'] != script_hash or not authorized

@@ -185,7 +185,7 @@ read config/source_validation_completion_v1.json. The source-pivot report suppli
 source_pivot.requires_validation, script_before_sha256, proposed_script_sha256, source_basis
 and the verified claim_ids. Retain its full report and the actual dispatch receipt. The receipt
 uses schema dispatch_source_pivot_review/1, run_id, role source-pivot, status completed,
-provider_unavailable false, model claude-opus-5-5, effort high, actual agent_id and
+provider_unavailable false, model claude-opus-5-5, effort medium, actual agent_id and
 reviewer_identity, reservation_event_index, reservation_sha256, started_at, completed_at and
 report_sha256. Hash reserved events with Python json.dumps(event, sort_keys=True).
 

@@ -54,7 +54,7 @@ class PromptRepairTests(unittest.TestCase):
         self.error.write_text("API Error: Opus 5.5's safeguards flagged this message [reasoning_extraction].")
         self.receipt = {'schema': 'dispatch_review_prompt_failure/1', 'run_id': state['run_id'],
             'role': 'phone', 'status': 'refused', 'verdict': None, 'category': 'reasoning_extraction',
-            'provider_unavailable': False, 'model': 'claude-opus-5-5', 'effort': 'high',
+            'provider_unavailable': False, 'model': 'claude-opus-5-5', 'effort': 'medium',
             'actor': 'actual_phone_actor_123', 'director_identity': 'separate Sonnet director',
             'observed_at': datetime.now(timezone.utc).isoformat(), 'error': self.error.read_text(),
             'error_evidence': {'path': str(self.error), 'sha256': repair.digest(self.error)},

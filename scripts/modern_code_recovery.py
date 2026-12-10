@@ -45,7 +45,7 @@ def eligible(state, plan, report, *, preparing=False):
                 or packet.get('role') != 'storyboard-critic'
                 or packet.get('date') != str(state['run_id'])[:10]
                 or packet['agent_assignment']['model'] != 'claude-opus-5-5'
-                or packet['agent_assignment']['effort'] != 'high'
+                or packet['agent_assignment']['effort'] != 'medium'
                 or len(packet['treatments']) != 2 or len(board_rows) != 3
                 or len(inputs) != len(rows)):
             return False
