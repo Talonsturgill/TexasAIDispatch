@@ -51,8 +51,8 @@ const Heli: React.FC<{P: Paint; x: number; y: number; s: number; fill: string; s
 
 const Head: React.FC<{P: Paint; title: string; t: number; now?: boolean}> = ({P, title, t, now}) => (
   <g opacity={now ? 1 : ease(clamp01(t / 0.3))}>
-    <Txt P={P} x={900} y={480} size={48} anchor="end" spacing={2}>{title}</Txt>
-    <path d={`M900 504 L${lerp(900, 300, ease(clamp01(t / 0.5)))} 504`} stroke={P.p.ink} strokeWidth={4} />
+    <Txt P={P} x={870} y={480} size={48} anchor="end" spacing={2}>{title}</Txt>
+    <path d={`M870 504 L${lerp(870, 300, ease(clamp01(t / 0.5)))} 504`} stroke={P.p.ink} strokeWidth={4} />
   </g>
 );
 
@@ -100,9 +100,9 @@ const STRIP_BOTTOM = STRIP_Y + 1075 * 0.85;
 const MissingKey: React.FC<{P: Paint; y: number; opacity?: number}> = ({P, y, opacity = 1}) => (
   <g opacity={opacity}>
     {/* a compact key, so its words end inside x 900 even under the film's drift (panel round 1) */}
-    <rect x={120} y={y - 30} width={70} height={20} fill="none" stroke={P.p.accent2} strokeWidth={3} strokeDasharray="8 6" />
-    <path d={`M128 ${y - 26} l14 12 m0 -12 l-14 12 M160 ${y - 26} l14 12 m0 -12 l-14 12`} stroke={P.p.accent2} strokeWidth={3} />
-    <Txt P={P} x={210} y={y} size={48} anchor="start" spacing={1} fill={P.p.accent2}>MISSING OR CORRUPTED</Txt>
+    <rect x={150} y={y - 30} width={70} height={20} fill="none" stroke={P.p.accent2} strokeWidth={3} strokeDasharray="8 6" />
+    <path d={`M158 ${y - 26} l14 12 m0 -12 l-14 12 M190 ${y - 26} l14 12 m0 -12 l-14 12`} stroke={P.p.accent2} strokeWidth={3} />
+    <Txt P={P} x={240} y={y} size={48} anchor="start" spacing={1} fill={P.p.accent2}>MISSING OR CORRUPTED</Txt>
   </g>
 );
 
@@ -195,7 +195,7 @@ const hundred = (P: Paint, t: number, o: {start: number; per: number; all?: bool
   const cells = Array.from({length: 100}).map((_, i) => {
     const col = i % 10;
     const row = Math.floor(i / 10);
-    const x = 140 + col * 76;
+    const x = 170 + col * 72;   // inside x 150 to 880 under the drift (cut judge, T4)
     const y = (o.y0 ?? 672) + row * (o.pitch ?? 36);
     const blue = BLUE100.has(i);
     const k = blue ? FILL_ORDER.indexOf(i) : -1;
@@ -206,11 +206,11 @@ const hundred = (P: Paint, t: number, o: {start: number; per: number; all?: bool
       <g key={i}>
         {fu < 1 && (
           <g opacity={blink}>
-            <rect x={x} y={y} width={64} height={ch} fill="none" stroke={p.accent2} strokeWidth={3} strokeDasharray="8 6" />
-            <path d={`M${x + 22} ${y + 7} l20 14 m0 -14 l-20 14`} stroke={p.accent2} strokeWidth={2.5} />
+            <rect x={x} y={y} width={60} height={ch} fill="none" stroke={p.accent2} strokeWidth={3} strokeDasharray="8 6" />
+            <path d={`M${x + 20} ${y + 7} l20 14 m0 -14 l-20 14`} stroke={p.accent2} strokeWidth={2.5} />
           </g>
         )}
-        {fu > 0 && <rect x={x} y={y} width={64} height={ch} fill={p.accent} opacity={o.blueOpacity ?? 1} stroke={p.ink} strokeWidth={2} transform={`scale(${0.7 + 0.3 * pop(fu)})`} style={{transformOrigin: `${x + 32}px ${y + ch / 2}px`}} />}
+        {fu > 0 && <rect x={x} y={y} width={60} height={ch} fill={p.accent} opacity={o.blueOpacity ?? 1} stroke={p.ink} strokeWidth={2} transform={`scale(${0.7 + 0.3 * pop(fu)})`} style={{transformOrigin: `${x + 30}px ${y + ch / 2}px`}} />}
       </g>
     );
   });
@@ -246,8 +246,8 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               </g>
             )}
           </g>
-          <Txt P={P} x={160} y={950} size={48} anchor="start" spacing={2}>FSUI, PLANNING TOOL</Txt>
-          <Txt P={P} x={160} y={1000} size={48} anchor="start" spacing={2}>PSV, ENGINE TOOL</Txt>
+          <Txt P={P} x={165} y={950} size={48} anchor="start" spacing={2}>FSUI, PLANNING TOOL</Txt>
+          <Txt P={P} x={165} y={1000} size={48} anchor="start" spacing={2}>PSV, ENGINE TOOL</Txt>
         </g>,
       );
   };
@@ -267,7 +267,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           <Grid P={P} />
           {/* right aligned: the plate's leader ends near x 246, y 540, and struck a left-set count (room round 2) */}
           {/* the count arrives whole on the spoken "25" (shot t 3.70), never rolling through unspoken numbers (room round 2) */}
-          {t >= AT.readiness25 && <Txt P={P} x={900} y={560} size={96} anchor="end" spacing={3} fill={p.accent2}>25 OF 27</Txt>}
+          {t >= AT.readiness25 && <Txt P={P} x={860} y={560} size={96} anchor="end" spacing={3} fill={p.accent2}>25 OF 27</Txt>}
           {Array.from({length: n}).map((_, i) => {
             const col = i % 6;
             const row = Math.floor(i / 6);
@@ -276,14 +276,14 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
             const tone = kept.includes(i) ? mix(p.shade, p.paper, 0.2) : p.accent2;
             // after the 27 lands, the 25 that missed breathe slowly, so the tail is never a frozen frame (room round 3, note 26)
             const breathe = !kept.includes(i) && t > AT.readiness27 + 0.3 ? 0.08 * (1 - Math.cos(2 * Math.PI * (t - AT.readiness27 - 0.3) / 1.4)) : 0;
-            return <Tile key={i} P={P} x={190 + col * 140} y={640 + row * 62} s={1.0 + breathe} draw={drawn}
+            return <Tile key={i} P={P} x={253 + col * 115} y={640 + row * 62} s={0.85 + breathe} draw={drawn}
               fill={u > 0 ? mix(p.paper, tone, ease(u)) : 'none'} />;
           })}
           <g>
-            <Tile P={P} x={175} y={955} s={0.8} fill={p.accent2} />
-            <Txt P={P} x={240} y={972} size={48} anchor="start" spacing={2}>MISSED FY 2024 GOAL</Txt>
-            <Tile P={P} x={175} y={1012} s={0.8} fill={mix(p.shade, p.paper, 0.2)} />
-            <Txt P={P} x={240} y={1029} size={48} anchor="start" spacing={2}>MET FY 2024 GOAL</Txt>
+            <Tile P={P} x={205} y={955} s={0.7} fill={p.accent2} />
+            <Txt P={P} x={260} y={972} size={48} anchor="start" spacing={2}>MISSED FY 2024 GOAL</Txt>
+            <Tile P={P} x={205} y={1012} s={0.7} fill={mix(p.shade, p.paper, 0.2)} />
+            <Txt P={P} x={260} y={1029} size={48} anchor="start" spacing={2}>MET FY 2024 GOAL</Txt>
           </g>
         </g>,
       );
@@ -297,7 +297,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           <g transform={STRIP_T}>{stripRecord(P, t, {scroll: 0, pulse: true})}</g>
           <MissingKey P={P} y={STRIP_BOTTOM + 40} />
           {/* clear of the hook band, which covered it at 0 to 1 s (panel round 1, hard fail), and above the caption box at y 1054 */}
-          <Txt P={P} x={120} y={STRIP_BOTTOM + 86} size={48} anchor="start" spacing={1}>FLIGHT DATA · TEXAS TECH</Txt>
+          <Txt P={P} x={150} y={STRIP_BOTTOM + 86} size={48} anchor="start" spacing={1}>FLIGHT DATA · TEXAS TECH</Txt>
         </g>,
       );
     }
@@ -336,8 +336,8 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           {t >= AT.mechGrid && <Head P={P} key="c" title="MISSING AND CORRUPTED" t={t - AT.mechGrid} />}
           <g opacity={toGrid}>
             {g.cells}
-            <Txt P={P} x={900} y={546} size={48} anchor="end" spacing={2}>IN TESTING</Txt>
-            <Txt P={P} x={120} y={640} size={90} anchor="start" spacing={2} fill={p.accent}>{`${g.n}%`}</Txt>
+            <Txt P={P} x={870} y={546} size={48} anchor="end" spacing={2}>IN TESTING</Txt>
+            <Txt P={P} x={160} y={640} size={90} anchor="start" spacing={2} fill={p.accent}>{`${g.n}%`}</Txt>
           </g>
         </g>,
       );
@@ -350,9 +350,9 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
         <g>
           <Grid P={P} />
           {g.cells}
-          <Txt P={P} x={900} y={480} size={48} anchor="end" spacing={2}>IN TESTING</Txt>
+          <Txt P={P} x={870} y={480} size={48} anchor="end" spacing={2}>IN TESTING</Txt>
           {/* words, not a derived numeral: no quote holds 63 or 100 (panel round 1, hard fail) */}
-          {t >= AT.leftLand && <Txt P={P} x={900} y={620} size={72} anchor="end" spacing={2} fill={p.accent2}>MOST NOT RESTORED</Txt>}
+          {t >= AT.leftLand && <Txt P={P} x={870} y={620} size={64} anchor="end" spacing={2} fill={p.accent2}>MOST NOT RESTORED</Txt>}
         </g>,
       );
     }
@@ -414,13 +414,13 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
             <path d="M180 -30 L 250 -30 C 280 -30, 290 -50, 290 -76 L 290 -100 L 250 -100 L 250 -80 C 250 -70, 244 -66, 232 -66 L 180 -66 Z"
               fill={mix(p.shade, p.ink, 0.4)} stroke={p.ink} strokeWidth={4} />
           </g>
-          <Txt P={P} x={120} y={808} size={48} anchor="start" spacing={2}>LIFE LEFT</Txt>
-          <rect x={120} y={820} width={780} height={56} fill={mix(p.paper, p.shade, 0.12)} stroke={p.ink} strokeWidth={4} />
-          <rect x={120} y={820} width={780 * (1 - 0.68 * drain)} height={56} fill={p.accent} />
+          <Txt P={P} x={155} y={808} size={48} anchor="start" spacing={2}>LIFE LEFT</Txt>
+          <rect x={155} y={820} width={710} height={56} fill={mix(p.paper, p.shade, 0.12)} stroke={p.ink} strokeWidth={4} />
+          <rect x={155} y={820} width={710 * (1 - 0.68 * drain)} height={56} fill={p.accent} />
           {card > 0 && (
             <g opacity={ease(card)} transform={`translate(510 950) rotate(-2) scale(${0.8 + 0.2 * pop(card)})`}>
-              <rect x={-370} y={-48} width={740} height={96} fill={p.paper} stroke={p.accent} strokeWidth={6} />
-              <Txt P={P} x={0} y={16} size={48} fill={p.accent} spacing={1}>MAINTENANCE RECOMMENDED</Txt>
+              <rect x={-350} y={-48} width={700} height={96} fill={p.paper} stroke={p.accent} strokeWidth={6} />
+              <Txt P={P} x={0} y={16} size={48} fill={p.accent} spacing={0}>MAINTENANCE RECOMMENDED</Txt>
             </g>
           )}
         </g>,
@@ -442,12 +442,12 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
         <g>
           <Grid P={P} />
           <g transform={STRIP_T}>{stripRecord(P, t, {scroll: 0, fill: {start: -10, per: 0, dur: 0.01}, pulse: true, glow})}</g>
-          <Txt P={P} x={540} y={STRIP_BOTTOM + 50} size={40} anchor="middle" spacing={1}>IN TESTING, PER TEXAS TECH</Txt>
+          <Txt P={P} x={520} y={STRIP_BOTTOM + 52} size={48} anchor="middle" spacing={1}>IN TESTING · TEXAS TECH</Txt>
           {/* the board's ask types on the final strip as the card lifts (panel round 1) */}
           {t >= AT.leaderLift && (() => {
             // the board's ask takes the card's place above the strip as the card lifts on "interest", clear of the
             // caption box and held 2.3 s to the last frame (panel round 2: the ask under the caption read for under 1 s)
-            const k = ease(clamp01((t - AT.leaderLift - 0.2) / 0.25));
+            const k = ease(clamp01((t - AT.leaderLift - 0.42) / 0.25));   // only once the card has gone (panel round 3)
             const lines = ['WOULD YOU TRUST DATA', 'A MODEL HELPED FILL IN?'];
             return (
               <g opacity={k}>
@@ -460,10 +460,10 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               its leader (which ends near x 250), room round 2 */}
           {lift < 1 && (
             <g opacity={1 - lift} transform={`translate(0 ${-16 * lift})`}>
-              <rect x={280} y={426} width={620} height={132} fill={p.paper} stroke={p.ink} strokeWidth={4} />
+              <rect x={280} y={426} width={590} height={132} fill={p.paper} stroke={p.ink} strokeWidth={4} />
               <Txt P={P} x={310} y={496} size={64} anchor="start" spacing={3}>{name.slice(0, nameN)}</Txt>
-              <Txt P={P} x={310} y={542} size={34} anchor="start" spacing={2}>{title.slice(0, titleN)}</Txt>
-              {outline > 0 && <Craft P={P} x={830} y={466} s={0.8} fill="none" draw={outline} />}
+              <Txt P={P} x={310} y={544} size={40} anchor="start" spacing={1}>{title.slice(0, titleN)}</Txt>
+              {outline > 0 && <Craft P={P} x={810} y={466} s={0.8} fill="none" draw={outline} />}
             </g>
           )}
         </g>,
