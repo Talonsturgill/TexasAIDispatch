@@ -31,6 +31,11 @@ for n in $POSTS; do
       python3 scripts/velocity/velocity.py reel "$d"/scene-??.png --plates-dir "$d" --copy "$d/copy.json" \
         --track-json "$d/track.json" --out "$d/reel.mp4" --pinterest-out "$d/reel_pinterest.mp4" \
         --plan "$d/scene_plan.json" "${fixarg[@]}" > "$d/reel.json"
+      if ! python3 -c "import json,sys; v=json.load(open('$d/reel.json'))['voice']; print('voice:', v.get('used'), v.get('reason', '')); sys.exit(0 if v.get('used') else 1)"; then
+        echo "voice dropped on build $round; building again (the takes are kept, only the soundcheck reruns)"
+        [ "$round" -lt 4 ] || { echo "voice still dropped after 4 builds"; exit 4; }
+        continue
+      fi
       if python3 scripts/video_fix.py check "$d/reel.mp4" --facts "$d/reel.json" --out "$d/fix.json"; then
         echo "video_fix passed on build $round"; break
       fi
