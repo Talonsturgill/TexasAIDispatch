@@ -28,6 +28,9 @@ const LEFT = CAPTION_LEFT;
 const WIDTH = CAPTION_RIGHT - CAPTION_LEFT;
 const PAD_X = 24, PAD_Y = 12;
 const SIZES = [64, 62, 60];
+/** the highest the bar's top edge ever reaches (two lines at the largest size): the stage frames the
+ * acting (faces, hands, a held prop) above it (stage/coverage.ts ACT_BOTTOM_PX) */
+export const CAPTION_TOP_MIN = CAPTION_BOTTOM - (2 * Math.round(SIZES[0] * 1.22) + PAD_Y * 2);
 
 const tokenize = (s: string) => s.split(/\s+/).filter(Boolean);
 const bare = (s: string) => s.toLowerCase().replace(/[^a-z0-9%$]/g, '');

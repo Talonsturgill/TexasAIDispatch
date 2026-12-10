@@ -34,6 +34,9 @@ export type Performer = {
   env?: number[]; env_t0?: number;
   /** extra accents (film seconds) for nods: the stressed words */
   accents?: number[];
+  /** holds a prop in the hand on this side of the screen for the shot: that arm carries it in front of
+   * the body (forearm up, the prop at chest height) instead of hanging, and every hand action is that arm's */
+  holding?: 'left' | 'right';
 };
 
 const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
@@ -250,6 +253,19 @@ export const perform = (p: Performer, words: Word[], t: number, fps = 30): Contr
       lean += 1.5 * k;
     } else if (what === 'raise' || what === 'hold-up' || what === 'show') {
       add(armNear, 18, 70, k);
+    } else if (what === 'hand-over' || what === 'give' || what === 'hand' || what === 'pass' || what === 'take') {
+      // the arm reaches out toward the other person, the body leaning into it
+      add(armNear, 42, 30, k);
+      lean += 2.5 * k;
+      yaw += 4 * k * Math.sign(p.rest_look || 1);
+    } else if (what === 'tap') {
+      // the hand comes up to the screen or the page and taps it: small quick beats of the forearm
+      add(armNear, 14, 50, k);
+      if (k > 0.6) {
+        const ph = (t - q.t) / 0.3;
+        if (ph >= 0 && ph < hold / 0.3) add(armNear, 0, -9 * Math.max(0, Math.sin(Math.PI * (ph % 1))), 1);
+      }
+      pitch += 3 * k;
     } else if (what === 'open' || what === 'welcome') {
       add(armNear, 26, 52, k);
       add(armFar, 22, 46, k);
@@ -275,8 +291,10 @@ export const perform = (p: Performer, words: Word[], t: number, fps = 30): Contr
       lean += 2 * Math.min(1, k);
     }
   }
-  // the near arm is the one on the side the performer faces (on screen)
-  const facesRight = (p.rest_look || 1) > 0;
+  // a held prop is carried in front of the body for the whole shot: the forearm up, never hanging
+  if (p.holding) { armNear[0] = Math.max(armNear[0], 8); armNear[1] = Math.max(armNear[1], 44); }
+  // the near arm is the one on the side the performer faces (on screen), or the one that holds the prop
+  const facesRight = p.holding ? p.holding === 'right' : (p.rest_look || 1) > 0;
   const screenRight = facesRight ? armNear : armFar, screenLeft = facesRight ? armFar : armNear;
   // the puppet's own left and right: mirrored if the puppet is flipped
   c.armR = p.flip ? screenLeft : screenRight;

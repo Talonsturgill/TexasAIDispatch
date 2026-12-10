@@ -7,7 +7,7 @@ import {clamp01, hash01, mix, readableOn, rgba, settle} from './paint';
 
 /**
  * THE V3 PLATE. Replaces ChipV2 on a v3 board. Same inputs, same labels, same band (top left, from
- * y 262), but each film letters its labels on its own surface, chosen in `board.art.plate`: a spray
+ * x 120 and y 262, inside the safe area), but each film letters its labels on its own surface, chosen in `board.art.plate`: a spray
  * stencil, a ruled ledger strip, a manila tag, an enamel sign, a thermal receipt, a blueprint
  * callout, an index card or a strip of masking tape. The colours are the film's palette.
  *
@@ -21,7 +21,13 @@ import {clamp01, hash01, mix, readableOn, rgba, settle} from './paint';
 type LabelledEvent = {at_s: number; label?: string};
 type SceneLike = {start_s: number; visual_events?: unknown[]};
 
-export const PLATE_X = 56, PLATE_Y = 262, PLATE_MAX_W = 780;
+/** the band: inside the T4 safe area, x 120 to 900 (it stood at x 56 until December 10th, 2026) */
+export const PLATE_X = 120, PLATE_Y = 262, PLATE_MAX_W = 780;
+/** Where a surface stands in the band and how wide it may grow: a tag hangs 40 px in, for its string. */
+export const plateFrame = (style: PlateStyle) => {
+  const hang = style === 'tag' ? 40 : 0;
+  return {x: PLATE_X + hang, y: PLATE_Y, maxW: PLATE_MAX_W - hang};
+};
 /** frames the entrance takes */
 export const PLATE_IN_FRAMES = 8;
 
@@ -69,14 +75,76 @@ export const wrapFace = (s: string, maxW: number, size: number, scale: number, t
   return lines.length ? lines : [''];
 };
 
-/** Fit the claim in two lines, stepping the size down before it would ever need a third. */
+// --------------------------------------------------------------------------- the size floor
+/**
+ * THE FLOOR (December 10th, 2026, docs/video/PLAYBOOK.md T4, T5). Every word a plate sets is 48 px or
+ * more on the 1080 frame, a figure that leads the claim ("37%", "25 OF 27") is set on its own line at
+ * 96 px, and the plate stands inside x 120 to 900. The 12-09 judge measured 40 px titles and a 23 px
+ * source line: the old ladder ran 32 to 50 px and the source was set at 0.58 of the claim. A long label
+ * now wraps to more lines at the floor (four at most) and never shrinks under it.
+ */
+export const PLATE_MIN_PX = 48;
+/** a figure that leads the claim: the key number, 90 px or more (T5) */
+export const PLATE_FIGURE_PX = 96;
+const FIGURE = /^(\$?\d[\d,.]*\s?(?:%|[KMB]\b)?(?:\s+(?:OF|IN|OUT OF)\s+\$?\d[\d,.]*%?)?)(?=\s|$)/i;
+
+/** Where each surface sets its text: its inset from the plate's own edges (padding and border), px. */
+export const PLATE_INSET: Record<PlateStyle, {top: number; right: number; bottom: number; left: number}> = {
+  stencil: {top: 21, right: 33, bottom: 23, left: 33},
+  ledger: {top: 15, right: 30, bottom: 17, left: 56},
+  tag: {top: 17, right: 46, bottom: 17, left: 92},
+  sign: {top: 23, right: 45, bottom: 25, left: 45},
+  receipt: {top: 14, right: 30, bottom: 26, left: 30},
+  blueprint: {top: 17, right: 33, bottom: 19, left: 33},
+  index: {top: 14, right: 30, bottom: 16, left: 30},
+  tape: {top: 14, right: 44, bottom: 15, left: 44},
+};
+
+const SIZES: Record<PlateStyle, number[]> = {
+  stencil: [64, 56, 48], sign: [64, 56, 48], index: [60, 54, 48],
+  ledger: [58, 52, 48], tag: [58, 52, 48], receipt: [58, 52, 48], blueprint: [58, 52, 48], tape: [58, 52, 48],
+};
+
+/** Fit the claim in two lines, stepping the size down to the floor; at the floor it wraps (four lines at most). */
 const fitLines = (s: string, maxW: number, sizes: number[], scale: number, tracking: number, mono: boolean) => {
+  if (!s.trim()) return {lines: [] as string[], size: sizes[0]};
   for (const size of sizes) {
     const lines = wrapFace(s, maxW, size, scale, tracking, true, mono);
     if (lines.length <= 2) return {lines, size};
   }
-  const size = sizes[sizes.length - 1];
-  return {lines: wrapFace(s, maxW, size, scale, tracking, true, mono).slice(0, 3), size};
+  return {lines: wrapFace(s, maxW, PLATE_MIN_PX, scale, tracking, true, mono).slice(0, 4), size: PLATE_MIN_PX};
+};
+
+export type PlateLayout = {
+  figure?: string; figureSize: number; figureLead: number;
+  lines: string[]; size: number; lead: number;
+  srcLines: string[]; srcSize: number; srcLead: number; srcGap: number;
+  /** the text block's own size, and the plate's, px */
+  textW: number; textH: number; inset: {top: number; right: number; bottom: number; left: number};
+};
+
+/** One plate's lines and sizes. PlateFace draws this and the render manifest measures it (lib: textBoxes). */
+export const plateLayout = (style: PlateStyle, main: string, source: string | undefined, maxW = PLATE_MAX_W): PlateLayout => {
+  const face = PLATE_FACE[style];
+  const claim = face.uppercase ? main.toUpperCase() : main;
+  const src = source ? (face.uppercase ? source.toUpperCase() : source) : undefined;
+  const inset = PLATE_INSET[style];
+  const inner = maxW - inset.left - inset.right;
+  const m = FIGURE.exec(claim.trim());
+  const fig = m && m[1].trim().length <= 12 ? m[1].trim() : undefined;
+  const rest = fig ? claim.trim().slice(m![1].length).trim() : claim;
+  const {lines, size} = fitLines(rest, inner, SIZES[style], face.widthScale, face.tracking, face.mono);
+  const srcSize = PLATE_MIN_PX;
+  const srcLines = src ? wrapFace(src, inner, srcSize, face.widthScale, face.tracking * 0.6, style !== 'receipt', face.mono).slice(0, 2) : [];
+  const lead = Math.round(size * 1.18);
+  const figureSize = PLATE_FIGURE_PX, figureLead = Math.round(PLATE_FIGURE_PX * 1.08);
+  const srcLead = Math.round(srcSize * 1.22);
+  const srcGap = srcLines.length ? (style === 'receipt' ? 18 : 6) : 0;
+  const w = (l: string, px: number, bold = true, tr = face.tracking) => measureFace(l, px, face.widthScale, tr, bold, face.mono);
+  const textW = Math.min(inner, Math.max(0, ...(fig ? [w(fig, figureSize)] : []), ...lines.map((l) => w(l, size)),
+    ...srcLines.map((l) => w(l, srcSize, style !== 'receipt', face.tracking * 0.6) + (style !== 'receipt' && style !== 'sign' ? 28 : 0))));
+  const textH = (fig ? figureLead : 0) + lines.length * lead + srcGap + srcLines.length * srcLead;
+  return {figure: fig, figureSize, figureLead, lines, size, lead, srcLines, srcSize, srcLead, srcGap, textW, textH, inset};
 };
 
 // --------------------------------------------------------------------------- the face
@@ -88,16 +156,8 @@ type FaceProps = {style: PlateStyle; main: string; source?: string; palette: Pal
  */
 export const PlateFace: React.FC<FaceProps> = ({style, main, source, palette: pal, p = 1, maxW = PLATE_MAX_W}) => {
   const face = PLATE_FACE[style];
-  const claim = face.uppercase ? main.toUpperCase() : main;
-  const src = source ? (face.uppercase ? source.toUpperCase() : source) : undefined;
-  const big = style === 'stencil' || style === 'sign' ? [50, 44, 38] : style === 'index' ? [44, 40, 36] : [40, 36, 32];
-  const padX = style === 'tag' ? 92 : style === 'tape' ? 44 : 30;
-  const inner = maxW - padX * 2;
-  const {lines, size} = fitLines(claim, inner, big, face.widthScale, face.tracking, face.mono);
-  const srcSize = Math.round(size * 0.58);
-  const srcLines = src ? wrapFace(src, inner, srcSize, face.widthScale, face.tracking * 0.6, style !== 'receipt', face.mono).slice(0, 2) : [];
-  const lead = Math.round(size * 1.18);
-  const srcLead = Math.round(srcSize * 1.3);
+  const L = plateLayout(style, main, source, maxW);
+  const {lines, size, lead, srcLines, srcSize, srcLead, inset} = L;
   const u = settle(p);
   const fade = clamp01(p * 2.2);
 
@@ -116,8 +176,16 @@ export const PlateFace: React.FC<FaceProps> = ({style, main, source, palette: pa
     case 'tape': bg = mix('#e8d9ae', paper, 0.3); fg = ink; srcFg = mix(ink, '#e8d9ae', 0.3); break;
   }
 
+  const lineStyle = (px: number, lh: number): React.CSSProperties => ({fontFamily: face.family, fontWeight: face.weight,
+    fontSize: px, lineHeight: `${lh}px`, letterSpacing: face.tracking, color: fg, whiteSpace: 'pre',
+    ...(style === 'stencil' ? {
+      WebkitMaskImage: 'linear-gradient(180deg, #000 0 47%, transparent 47% 55%, #000 55% 100%)',
+      maskImage: 'linear-gradient(180deg, #000 0 47%, transparent 47% 55%, #000 55% 100%)',
+      textShadow: `0 0 2px ${rgba(ink, 0.45)}, 1px 0 3px ${rgba(ink, 0.18)}`,
+    } : {})});
   const text = (
     <div style={{position: 'relative'}}>
+      {L.figure && <div style={lineStyle(L.figureSize, L.figureLead)}>{L.figure}</div>}
       {lines.map((l, i) => (
         <div key={i} style={{fontFamily: face.family, fontWeight: face.weight, fontSize: size, lineHeight: `${lead}px`,
           letterSpacing: face.tracking, color: fg, whiteSpace: 'pre',
@@ -137,7 +205,7 @@ export const PlateFace: React.FC<FaceProps> = ({style, main, source, palette: pa
           )}
           <div>
             {srcLines.map((l, i) => (
-              <div key={i} style={{fontFamily: face.family, fontWeight: style === 'receipt' ? 400 : 700, fontSize: srcSize,
+              <div key={i} style={{fontFamily: face.family, fontWeight: style === 'receipt' ? 400 : 600, fontSize: srcSize,
                 lineHeight: `${srcLead}px`, letterSpacing: face.tracking * 0.6, color: srcFg, whiteSpace: 'pre'}}>{l}</div>
             ))}
           </div>
@@ -146,7 +214,7 @@ export const PlateFace: React.FC<FaceProps> = ({style, main, source, palette: pa
     </div>
   );
 
-  const h = lines.length * lead + (srcLines.length ? srcLines.length * srcLead + (style === 'receipt' ? 18 : 6) : 0);
+  const h = L.textH;
 
   switch (style) {
     case 'stencil': {
@@ -154,7 +222,7 @@ export const PlateFace: React.FC<FaceProps> = ({style, main, source, palette: pa
       return (
         <div style={{position: 'relative', display: 'inline-block', opacity: fade, transformOrigin: '0 50%',
           transform: `translateX(${(1 - u) * -48}px)`}}>
-          <div style={{position: 'relative', padding: `18px ${padX}px 20px`, backgroundColor: bg, borderRadius: 3,
+          <div style={{position: 'relative', padding: `${inset.top - 3}px ${inset.right - 3}px ${inset.bottom - 3}px ${inset.left - 3}px`, backgroundColor: bg, borderRadius: 3,
             border: `3px solid ${mix(ink, bg, 0.25)}`, boxShadow: `6px 7px 0 ${shadow}`,
             backgroundImage: `repeating-linear-gradient(180deg, ${rgba(ink, 0)} 0 ${Math.max(40, lead) - 2}px, ${rgba(ink, 0.12)} ${Math.max(40, lead) - 2}px ${Math.max(40, lead)}px)`}}>
             {[[10, 10], [-10, 10], [10, -10], [-10, -10]].map(([x, y], i) => (
@@ -171,12 +239,12 @@ export const PlateFace: React.FC<FaceProps> = ({style, main, source, palette: pa
       return (
         <div style={{position: 'relative', display: 'inline-block', opacity: fade, transformOrigin: '0 50%',
           transform: `translateX(${(1 - u) * -48}px)`}}>
-          <div style={{position: 'relative', padding: `12px ${padX}px 14px ${padX + 26}px`, backgroundColor: bg,
+          <div style={{position: 'relative', padding: `${inset.top - 3}px ${inset.right}px ${inset.bottom - 3}px ${inset.left}px`, backgroundColor: bg,
             borderTop: `3px solid ${ink}`, borderBottom: `3px solid ${ink}`, boxShadow: `6px 7px 0 ${shadow}`,
             backgroundImage: `repeating-linear-gradient(180deg, ${rgba(rule ?? ink, 0)} 0 ${lead - 2}px, ${rule} ${lead - 2}px ${lead}px)`,
             backgroundPosition: '0 12px'}}>
-            <div style={{position: 'absolute', left: padX - 4, top: 0, bottom: 0, width: 2, background: pal.accent}} />
-            <div style={{position: 'absolute', left: padX + 2, top: 0, bottom: 0, width: 2, background: pal.accent}} />
+            <div style={{position: 'absolute', left: inset.left - 30, top: 0, bottom: 0, width: 2, background: pal.accent}} />
+            <div style={{position: 'absolute', left: inset.left - 24, top: 0, bottom: 0, width: 2, background: pal.accent}} />
             {text}
           </div>
         </div>
@@ -193,7 +261,7 @@ export const PlateFace: React.FC<FaceProps> = ({style, main, source, palette: pa
               strokeWidth={3} strokeLinecap="round" />
           </svg>
           <div style={{filter: `drop-shadow(5px 6px 0 ${shadow})`}}>
-            <div style={{position: 'relative', padding: `17px ${padX - 46}px 17px ${padX}px`, background: bg,
+            <div style={{position: 'relative', padding: `${inset.top}px ${inset.right}px ${inset.bottom}px ${inset.left}px`, background: bg,
               clipPath: `polygon(30px 0, 100% 0, 100% 100%, 30px 100%, 0 calc(100% - 30px), 0 30px)`}}>
               <div style={{position: 'absolute', left: 36, top: H / 2 - 15, width: 30, height: 30, borderRadius: 15,
                 background: mix(pal.accent, '#c9a25d', 0.4), boxShadow: `inset 0 0 0 3px ${mix(ink, bg, 0.4)}`}} />
@@ -211,7 +279,7 @@ export const PlateFace: React.FC<FaceProps> = ({style, main, source, palette: pa
       return (
         <div style={{position: 'relative', display: 'inline-block', opacity: fade,
           transform: `translateY(${(1 - u) * -26}px)`}}>
-          <div style={{position: 'relative', padding: `16px ${padX + 6}px 18px`, background: bg, borderRadius: 16,
+          <div style={{position: 'relative', padding: `${inset.top - 7}px ${inset.right - 9}px ${inset.bottom - 7}px ${inset.left - 9}px`, background: bg, borderRadius: 16,
             border: `3px solid ${ink}`, boxShadow: `inset 0 0 0 5px ${bg}, inset 0 0 0 9px ${fg}, 6px 7px 0 ${shadow}`}}>
             <div style={{padding: '4px 6px'}}>{text}</div>
           </div>
@@ -232,7 +300,7 @@ export const PlateFace: React.FC<FaceProps> = ({style, main, source, palette: pa
         <div style={{position: 'relative', display: 'inline-block', opacity: fade, transformOrigin: '50% 0',
           transform: `scaleY(${0.2 + 0.8 * u}) rotate(-0.6deg)`}}>
           <div style={{filter: `drop-shadow(4px 5px 0 ${rgba(pal.shade, 0.4)})`}}>
-            <div style={{padding: `14px ${padX}px 26px`, background: bg,
+            <div style={{padding: `${inset.top}px ${inset.right}px ${inset.bottom}px ${inset.left}px`, background: bg,
               clipPath: `polygon(0 0, 100% 0, ${tear})`}}>
               {text}
             </div>
@@ -250,7 +318,7 @@ export const PlateFace: React.FC<FaceProps> = ({style, main, source, palette: pa
               strokeDashoffset={260 * (1 - clamp01((p - 0.4) / 0.6))} />
             {p > 0.95 && <circle cx={150} cy={150} r={7} fill="none" stroke={fg} strokeWidth={3} />}
           </svg>
-          <div style={{position: 'relative', padding: `14px ${padX}px 16px`, backgroundColor: bg, border: `2.5px solid ${fg}`,
+          <div style={{position: 'relative', padding: `${inset.top - 3}px ${inset.right - 3}px ${inset.bottom - 3}px ${inset.left - 3}px`, backgroundColor: bg, border: `3px solid ${fg}`,
             boxShadow: `6px 7px 0 ${shadow}`, clipPath: `inset(-12px ${reveal}% -12px -12px)`,
             backgroundImage: `repeating-linear-gradient(0deg, ${rgba(fg, 0.12)} 0 1px, transparent 1px 24px), repeating-linear-gradient(90deg, ${rgba(fg, 0.12)} 0 1px, transparent 1px 24px)`}}>
             {text}
@@ -262,7 +330,7 @@ export const PlateFace: React.FC<FaceProps> = ({style, main, source, palette: pa
       return (
         <div style={{position: 'relative', display: 'inline-block', opacity: fade, transformOrigin: '0 0',
           transform: `translateX(${(1 - u) * -40}px) rotate(${-0.8 + (1 - u) * -2}deg)`}}>
-          <div style={{position: 'relative', padding: `14px ${padX}px 16px`, backgroundColor: bg, borderRadius: 2,
+          <div style={{position: 'relative', padding: `${inset.top}px ${inset.right}px ${inset.bottom}px ${inset.left}px`, backgroundColor: bg, borderRadius: 2,
             boxShadow: `6px 7px 0 ${shadow}`,
             backgroundImage: `linear-gradient(180deg, transparent 0 ${lead + 12}px, ${rule} ${lead + 12}px ${lead + 15}px, transparent ${lead + 15}px), repeating-linear-gradient(180deg, transparent 0 ${srcLead - 2}px, ${rgba(mix(pal.accent2, '#7aa0c8', 0.5), 0.3)} ${srcLead - 2}px ${srcLead}px)`,
             backgroundPosition: `0 0, 0 ${lead + 18}px`, backgroundRepeat: 'no-repeat, repeat'}}>
@@ -281,7 +349,7 @@ export const PlateFace: React.FC<FaceProps> = ({style, main, source, palette: pa
         <div style={{position: 'relative', display: 'inline-block', opacity: fade, transformOrigin: '0 50%',
           transform: `rotate(-1.4deg) scaleX(${0.3 + 0.7 * u})`}}>
           <div style={{filter: `drop-shadow(3px 4px 0 ${rgba(pal.shade, 0.35)})`}}>
-            <div style={{padding: `14px ${padX}px 15px`, backgroundColor: rgba(bg, 0.94),
+            <div style={{padding: `${inset.top}px ${inset.right}px ${inset.bottom}px ${inset.left}px`, backgroundColor: rgba(bg, 0.94),
               backgroundImage: `repeating-linear-gradient(90deg, ${rgba(ink, 0)} 0 5px, ${rgba(ink, 0.035)} 5px 6px)`,
               clipPath: `polygon(${[...left, ...right].join(', ')})`}}>
               {text}
@@ -314,9 +382,9 @@ export const PlateV3: React.FC<{scene: SceneLike; time: number; fps: number; bea
   const {main, source} = splitSource(String(event.label));
   const p = clamp01(((time - land) * fps) / PLATE_IN_FRAMES);
   return (
-    <div aria-label="Label" style={{position: 'absolute', left: PLATE_X + (a.plate === 'tag' ? 40 : 0), top: PLATE_Y,
-      maxWidth: PLATE_MAX_W}}>
-      <PlateFace style={a.plate} main={main} source={source} palette={a.palette} p={p} />
+    <div aria-label="Label" style={{position: 'absolute', left: plateFrame(a.plate).x, top: PLATE_Y,
+      maxWidth: plateFrame(a.plate).maxW}}>
+      <PlateFace style={a.plate} main={main} source={source} palette={a.palette} p={p} maxW={plateFrame(a.plate).maxW} />
     </div>
   );
 };
