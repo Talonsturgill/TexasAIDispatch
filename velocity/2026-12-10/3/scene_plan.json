@@ -1,872 +1,706 @@
 {
-  "film_id": "velocity-2026-12-10-3",
-  "proposition": "SpaceX's $24 billion gas-fired AI plant got its tax break from a Starbase commission where two of three members work for SpaceX, 22 days after Cameron County refused to even hold a hearing.",
-  "payoff_frame": "Two neighbours outside Starbase city hall at night, one with an orange SpaceX badge and one without, turn to each other under the posted agreement.",
-  "hook_question": "Who gets to say yes to SpaceX's tax break?",
-  "hook_answered_at_s": 26.91,
-  "protagonist": {
-    "cast_id": "starbase-commission",
-    "named_in_line": "s1-l1",
-    "objective": "Approve the abatement and development agreement for the SpaceX power plant.",
-    "obstacle": "Cameron County refused to hear the same request, and two of Starbase's three commissioners work for SpaceX."
+ "film_id": "velocity-2026-12-10-3",
+ "proposition": "Starbase's commission, two of whose three members work for SpaceX, approved a tax break for SpaceX's $24 billion AI campus 22 days after Cameron County voted 3 to 2 against even hearing a separate county break.",
+ "payoff_frame": "Outside Starbase city hall a worker with a badge raises a hand while the neighbour without one turns to look, and the camera pushes into the posted agreement.",
+ "hook_question": "Who said yes to SpaceX's tax break?",
+ "hook_answered_at_s": 9.13,
+ "protagonist": {
+  "cast_id": "starbase-commission",
+  "named_in_line": "s2-l1",
+  "objective": "Approve the tax abatement and development agreements for SpaceX's AI campus.",
+  "obstacle": "Two of its three members work for SpaceX, and the county next door would not even hear its own request."
+ },
+ "cast": {
+  "starbase-commission": {
+   "named_as": "Starbase"
   },
-  "cast": {
-    "starbase-commission": {
-      "named_as": "Starbase"
-    },
-    "mayor": {
-      "named_as": "The mayor"
-    },
-    "commissioner-left": {
-      "named_as": "three commissioners"
-    },
-    "commissioner-right": {
-      "named_as": "three commissioners"
-    },
-    "county-court": {
-      "named_as": "Cameron County"
-    },
-    "worker": {
-      "named_as": "Cameron County residents"
-    },
-    "resident": {
-      "named_as": "residents"
-    },
-    "neighbour-badge": {
-      "named_as": "SpaceX workers"
-    },
-    "neighbour": {
-      "named_as": "Cameron County residents"
-    }
+  "commissioner-l": {
+   "named_as": "three commissioners"
   },
-  "beats": [
+  "commissioner-c": {
+   "named_as": "three commissioners"
+  },
+  "commissioner-r": {
+   "named_as": "three commissioners"
+  },
+  "county-judge": {
+   "named_as": "Cameron County"
+  },
+  "county-member": {
+   "named_as": "Cameron County"
+  },
+  "city-clerk": {
+   "named_as": "Starbase"
+  },
+  "worker": {
+   "named_as": "SpaceX workers"
+  },
+  "neighbour": {
+   "named_as": "SpaceX workers"
+  }
+ },
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "A tax break for SpaceX's $24 billion AI campus is on the table, and someone approved it.",
+   "link_to_next": "THEREFORE",
+   "lines": [
     {
-      "beat_id": "b1",
-      "summary": "Starbase approves SpaceX's tax break for a $24 billion AI power plant.",
-      "link_to_next": "THEREFORE",
-      "lines": [
+     "line_id": "s1-l1",
+     "text": "Tax break for SpaceX's $24 billion AI campus. Who said yes?",
+     "start_s": 0.0,
+     "end_s": 5.71,
+     "accent_word": "billion",
+     "accent_word_s": 2.65,
+     "claim_ids": [
+      "c1",
+      "c2"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1-a",
+       "start_s": 0.0,
+       "duration_s": 4.25,
+       "framing": "medium on a document",
+       "what_the_viewer_sees": "The agreement lies on a desk with its site plan across the top: rows of spinning turbines, a gas line, an orange power line running into a computer hall. The tag $24B lands over it and the hall's server racks light up.",
+       "what_it_adds_beyond_the_words": "Turbines feeding a computer hall show what the money builds, gas power for computing, and the empty approval box at the bottom waits to be filled.",
+       "action": {
+        "who": "the $24B tag",
+        "verb": "lands on the site plan",
+        "peak_s": 2.65,
+        "peak_word": "billion"
+       },
+       "characters": [],
+       "props_and_labels": [
         {
-          "line_id": "s1-l1",
-          "text": "Who gets to say yes to SpaceX? Starbase approved its tax break for a $24 billion AI power plant.",
-          "start_s": 0.0,
-          "end_s": 7.82,
-          "accent_word": "approved",
-          "accent_word_s": 3.26,
-          "claim_ids": [
-            "c1",
-            "c2"
-          ],
-          "shots": [
-            {
-              "shot_id": "s1-a",
-              "start_s": 0.0,
-              "duration_s": 2.91,
-              "framing": "wide",
-              "what_the_viewer_sees": "Three commissioners at a dais under a night window onto the flat and the launch tower. The mayor's gavel is already rising.",
-              "what_it_adds_beyond_the_words": "Boca Chica at night through glass, the lit launch tower right outside the council room, a gavel lifting before anyone answers.",
-              "action": {
-                "who": "mayor",
-                "verb": "raises the gavel",
-                "peak_s": 2.26,
-                "peak_word": "SpaceX"
-              },
-              "characters": [
-                {
-                  "cast_id": "mayor",
-                  "acts_on_words": "say yes",
-                  "verb": "raises the gavel",
-                  "objective": "Bring the agreement to a vote tonight.",
-                  "obstacle": "The county already refused it.",
-                  "entrance": "E1",
-                  "reacts_to": "the question of who gets to say yes"
-                },
-                {
-                  "cast_id": "commissioner-left",
-                  "acts_on_words": "say yes",
-                  "verb": "flips pages of the agreement",
-                  "objective": "Finish reading before the vote.",
-                  "obstacle": "The packet is thick.",
-                  "entrance": "E1",
-                  "reacts_to": "the gavel lifting"
-                }
-              ],
-              "props_and_labels": [],
-              "camera": {
-                "move": "locked off",
-                "motivated_by": "The whole dais has to read as one body that decides."
-              },
-              "carry_into_next_cut": "The gavel keeps rising across the cut point into the strike.",
-              "transition": "no cut, action continues",
-              "sound": [
-                {
-                  "type": "sfx",
-                  "what": "room tone with a soft wind against glass",
-                  "at_s": 0.0,
-                  "why": "Places the room beside the open flat at night."
-                }
-              ],
-              "caption_chunk": "Who gets to say yes?"
-            },
-            {
-              "shot_id": "s1-b",
-              "start_s": 2.91,
-              "duration_s": 5.66,
-              "framing": "wide",
-              "what_the_viewer_sees": "The gavel comes down and an orange stamp lands on the agreement. The right commissioner speaks into the microphone and the left keeps turning pages.",
-              "what_it_adds_beyond_the_words": "The decision is a single strike, quick and routine, while the sourced chip names the initial phases at twenty four billion dollars.",
-              "action": {
-                "who": "mayor",
-                "verb": "strikes the gavel",
-                "peak_s": 3.26,
-                "peak_word": "approved"
-              },
-              "characters": [
-                {
-                  "cast_id": "mayor",
-                  "acts_on_words": "approved",
-                  "verb": "strikes the gavel",
-                  "objective": "Close the vote.",
-                  "obstacle": "Nobody outside the room can stop it.",
-                  "entrance": "E1",
-                  "reacts_to": "the vote on the tax break"
-                },
-                {
-                  "cast_id": "commissioner-right",
-                  "acts_on_words": "tax break",
-                  "verb": "talks into the microphone",
-                  "objective": "Read the motion into the record.",
-                  "obstacle": "The room is nearly empty.",
-                  "entrance": "E1",
-                  "reacts_to": "the gavel strike"
-                },
-                {
-                  "cast_id": "commissioner-left",
-                  "acts_on_words": "tax break",
-                  "verb": "flips pages of the agreement",
-                  "objective": "Finish reading before the vote.",
-                  "obstacle": "The packet is thick.",
-                  "entrance": "E1",
-                  "reacts_to": "the gavel strike"
-                }
-              ],
-              "props_and_labels": [
-                {
-                  "id": "chip-24b",
-                  "carries_words": "$24 billion",
-                  "text_on_screen": "$24B INITIAL PHASES \u00b7 PER CITY NOTICE"
-                },
-                {
-                  "id": "stamp",
-                  "carries_words": "approved",
-                  "text_on_screen": ""
-                }
-              ],
-              "camera": {
-                "move": "locked off",
-                "motivated_by": "The strike is the event, the camera holds still so it lands."
-              },
-              "carry_into_next_cut": "Hard cut, topic turn, from the stamp to what the stamp pays for.",
-              "transition": "hard cut",
-              "sound": [
-                {
-                  "type": "sfx",
-                  "what": "gavel strike",
-                  "at_s": 3.26,
-                  "why": "The vote lands on the word approved."
-                }
-              ],
-              "caption_chunk": "Starbase approved it"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "beat_id": "b2",
-      "summary": "So a gas turbine plant feeding a supercomputer gets built on 444 acres.",
-      "link_to_next": "BUT",
-      "lines": [
-        {
-          "line_id": "s2-l1",
-          "text": "Gas turbines feeding a supercomputer on 444 acres. The state air permit allows up to 35 turbines.",
-          "start_s": 8.57,
-          "end_s": 16.39,
-          "accent_word": "supercomputer",
-          "accent_word_s": 10.12,
-          "claim_ids": [
-            "c2",
-            "c3",
-            "c12"
-          ],
-          "shots": [
-            {
-              "shot_id": "s2-a",
-              "start_s": 8.57,
-              "duration_s": 4.31,
-              "framing": "cutaway",
-              "what_the_viewer_sees": "A cutaway under the flat. Gas pulses down a pipe into a teal turbine housing, three rotors spin and an orange cable carries power into a hall of server racks whose lights fill in.",
-              "what_it_adds_beyond_the_words": "How the plant works as a chain, fuel in, rotors turning, electricity out into racks of computers on the same site.",
-              "action": {
-                "who": "turbines",
-                "verb": "spin and feed power",
-                "peak_s": 10.12,
-                "peak_word": "supercomputer"
-              },
-              "characters": [],
-              "props_and_labels": [],
-              "camera": {
-                "move": "slow push in",
-                "motivated_by": "Following the power from the turbines into the racks."
-              },
-              "carry_into_next_cut": "The power cable pulse carries upward into the field of enclosures.",
-              "transition": "no cut, action continues",
-              "sound": [
-                {
-                  "type": "sfx",
-                  "what": "low turbine hum",
-                  "at_s": 8.57,
-                  "why": "The machine is the subject here."
-                }
-              ],
-              "caption_chunk": "Gas turbines feed a supercomputer"
-            },
-            {
-              "shot_id": "s2-b",
-              "start_s": 12.88,
-              "duration_s": 4.26,
-              "framing": "wide",
-              "what_the_viewer_sees": "Above ground, rows of turbine enclosures across the salt flat light up orange one after another while a plume rises from the stack and a panel counts to 750 MW.",
-              "what_it_adds_beyond_the_words": "Scale on the ground, thirty five enclosures covering the flat and seven hundred fifty megawatts counted on the housing panel.",
-              "action": {
-                "who": "turbine enclosures",
-                "verb": "light up in a wave",
-                "peak_s": 13.93,
-                "peak_word": "permit"
-              },
-              "characters": [],
-              "props_and_labels": [
-                {
-                  "id": "chip-35",
-                  "carries_words": "35 turbines",
-                  "text_on_screen": "UP TO 35 GAS TURBINES \u00b7 PER NEWSWEEK"
-                },
-                {
-                  "id": "mw-panel",
-                  "carries_words": "air permit",
-                  "text_on_screen": "750 MW"
-                }
-              ],
-              "camera": {
-                "move": "locked off",
-                "motivated_by": "The count of lit enclosures has to be readable."
-              },
-              "carry_into_next_cut": "Hard cut, topic turn, from what is built to who refused to hear it.",
-              "transition": "hard cut",
-              "sound": [
-                {
-                  "type": "sfx",
-                  "what": "rising electrical whine",
-                  "at_s": 13.93,
-                  "why": "Marks each enclosure switching on."
-                }
-              ],
-              "caption_chunk": "Up to 35 turbines"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "beat_id": "b3",
-      "summary": "But the county had refused even to hold a hearing on its own break.",
-      "link_to_next": "THEREFORE",
-      "lines": [
-        {
-          "line_id": "s3-l1",
-          "text": "Cameron County would not even hold a hearing. On November 17 the county vote was 3 to 2 against.",
-          "start_s": 17.14,
-          "end_s": 24.25,
-          "accent_word": "hearing",
-          "accent_word_s": 19.74,
-          "claim_ids": [
-            "c9"
-          ],
-          "shots": [
-            {
-              "shot_id": "s3-a",
-              "start_s": 17.14,
-              "duration_s": 3.25,
-              "framing": "wide",
-              "what_the_viewer_sees": "Five county commissioners in a wood paneled courtroom with a Texas flag waving and a clock ticking. A folder lands on the bench stamped NO HEARING.",
-              "what_it_adds_beyond_the_words": "A different room and a bigger body, five members, refusing even to schedule the step a county abatement needs.",
-              "action": {
-                "who": "county commissioners",
-                "verb": "stamp the folder",
-                "peak_s": 19.74,
-                "peak_word": "hearing"
-              },
-              "characters": [
-                {
-                  "cast_id": "county-court",
-                  "acts_on_words": "Cameron County",
-                  "verb": "stamps the folder shut",
-                  "objective": "Keep county taxes in place.",
-                  "obstacle": "SpaceX asked for a full ten year break.",
-                  "entrance": "E1"
-                }
-              ],
-              "props_and_labels": [
-                {
-                  "id": "folder",
-                  "carries_words": "hold a hearing",
-                  "text_on_screen": "NO HEARING"
-                }
-              ],
-              "camera": {
-                "move": "locked off",
-                "motivated_by": "A formal room shown flat and frontal like a public record."
-              },
-              "carry_into_next_cut": "The folder's stamp holds while the vote board starts to roll.",
-              "transition": "no cut, action continues",
-              "sound": [
-                {
-                  "type": "sfx",
-                  "what": "rubber stamp thump",
-                  "at_s": 19.74,
-                  "why": "The refusal is a physical act."
-                }
-              ],
-              "caption_chunk": "No hearing"
-            },
-            {
-              "shot_id": "s3-b",
-              "start_s": 20.39,
-              "duration_s": 4.62,
-              "framing": "wide",
-              "what_the_viewer_sees": "The vote board above the bench rolls its counters to YES 2 and NO 3 while the flag keeps waving.",
-              "what_it_adds_beyond_the_words": "The split is close, two members wanted the hearing, the board makes the margin physical.",
-              "action": {
-                "who": "vote board",
-                "verb": "rolls its counters",
-                "peak_s": 22.15,
-                "peak_word": "vote"
-              },
-              "characters": [
-                {
-                  "cast_id": "county-court",
-                  "acts_on_words": "3 to 2 against",
-                  "verb": "votes no",
-                  "objective": "Keep county taxes in place.",
-                  "obstacle": "Two members disagree.",
-                  "entrance": "E1"
-                }
-              ],
-              "props_and_labels": [
-                {
-                  "id": "vote-board",
-                  "carries_words": "3 to 2",
-                  "text_on_screen": "YES 2 NO 3"
-                },
-                {
-                  "id": "chip-32",
-                  "carries_words": "3 to 2 against",
-                  "text_on_screen": "3-2 AGAINST A HEARING \u00b7 PER NEWSWEEK"
-                }
-              ],
-              "camera": {
-                "move": "locked off",
-                "motivated_by": "The counters must be readable at a glance."
-              },
-              "carry_into_next_cut": "Hard cut, topic turn, back to the Starbase dais.",
-              "transition": "hard cut",
-              "sound": [
-                {
-                  "type": "sfx",
-                  "what": "counter clicks",
-                  "at_s": 22.15,
-                  "why": "Each digit turning is a vote."
-                }
-              ],
-              "caption_chunk": "3 to 2 against"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "beat_id": "b4",
-      "summary": "So the yes came from a city whose commission is mostly SpaceX staff.",
-      "link_to_next": "BUT",
-      "lines": [
-        {
-          "line_id": "s4-l1",
-          "text": "Two of Starbase's three commissioners work for SpaceX. The mayor is a SpaceX vice president.",
-          "start_s": 25.0,
-          "end_s": 30.72,
-          "accent_word": "work",
-          "accent_word_s": 26.91,
-          "claim_ids": [
-            "c10",
-            "c11"
-          ],
-          "shots": [
-            {
-              "shot_id": "s4-a",
-              "start_s": 25.0,
-              "duration_s": 3.26,
-              "framing": "close",
-              "what_the_viewer_sees": "Close on the three Starbase commissioners against the chamber's back wall, a framed print of the tower above them. Orange lanyards on two of them swing their ID cards around to face us. The third has none and looks across at them.",
-              "what_it_adds_beyond_the_words": "Which seats belong to the company, two orange employee cards out of three, the decision seen as a badge count.",
-              "action": {
-                "who": "ID cards",
-                "verb": "swing around to face",
-                "peak_s": 26.91,
-                "peak_word": "work"
-              },
-              "characters": [
-                {
-                  "cast_id": "commissioner-left",
-                  "acts_on_words": "three commissioners",
-                  "verb": "looks across at the cards",
-                  "objective": "Weigh the deal on its terms.",
-                  "obstacle": "Outvoted by colleagues with badges.",
-                  "entrance": "E1"
-                },
-                {
-                  "cast_id": "mayor",
-                  "acts_on_words": "work for SpaceX",
-                  "verb": "turns the badge forward",
-                  "objective": "Pass the agreement.",
-                  "obstacle": "The conflict is visible.",
-                  "entrance": "E1"
-                }
-              ],
-              "props_and_labels": [
-                {
-                  "id": "badges",
-                  "carries_words": "work for SpaceX",
-                  "text_on_screen": ""
-                },
-                {
-                  "id": "chip-2of3",
-                  "carries_words": "work for SpaceX",
-                  "text_on_screen": "2 OF 3 WORK FOR SPACEX \u00b7 PER NEWSWEEK"
-                }
-              ],
-              "camera": {
-                "move": "locked off",
-                "motivated_by": "Moved in close from the opening wide so the badges read at a glance."
-              },
-              "carry_into_next_cut": "The mayor's lean carries into the next beat.",
-              "transition": "no cut, action continues",
-              "sound": [
-                {
-                  "type": "sfx",
-                  "what": "lanyard clip rattle",
-                  "at_s": 26.91,
-                  "why": "Draws the ear to the badges."
-                }
-              ],
-              "caption_chunk": "2 of 3 work for SpaceX"
-            },
-            {
-              "shot_id": "s4-b",
-              "start_s": 28.26,
-              "duration_s": 3.2,
-              "framing": "close",
-              "what_the_viewer_sees": "The mayor in the centre leans forward and speaks, one hand opening off the desk, while the badge settles on the jacket.",
-              "what_it_adds_beyond_the_words": "The chair of the vote holds a senior company title, the same person who struck the gavel earlier.",
-              "action": {
-                "who": "mayor",
-                "verb": "leans in and speaks",
-                "peak_s": 28.61,
-                "peak_word": "mayor"
-              },
-              "characters": [
-                {
-                  "cast_id": "mayor",
-                  "acts_on_words": "The mayor",
-                  "verb": "leans in and speaks",
-                  "objective": "Pass the agreement.",
-                  "obstacle": "The conflict is visible.",
-                  "entrance": "E1"
-                }
-              ],
-              "props_and_labels": [],
-              "camera": {
-                "move": "locked off",
-                "motivated_by": "Holding on the speaker so the title lands."
-              },
-              "carry_into_next_cut": "Hard cut, topic turn, out of the chamber onto the flat.",
-              "transition": "hard cut",
-              "sound": [
-                {
-                  "type": "sfx",
-                  "what": "microphone tap",
-                  "at_s": 28.61,
-                  "why": "The mayor takes the floor."
-                }
-              ],
-              "caption_chunk": "The mayor is a SpaceX VP"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "beat_id": "b5",
-      "summary": "But SpaceX does put up money, jobs, roads and guaranteed payments, and county and school taxes stay.",
-      "link_to_next": "THEREFORE",
-      "lines": [
-        {
-          "line_id": "s5-l1",
-          "text": "At least $5 billion and 100 full-time jobs. Cameron County residents get hiring preference, and SpaceX pays for the roads.",
-          "start_s": 31.47,
-          "end_s": 39.99,
-          "accent_word": "jobs",
-          "accent_word_s": 35.13,
-          "claim_ids": [
-            "c4",
-            "c5"
-          ],
-          "shots": [
-            {
-              "shot_id": "s5-a",
-              "start_s": 31.47,
-              "duration_s": 4.31,
-              "framing": "wide",
-              "what_the_viewer_sees": "On the flat at night a worker in an orange jacket and hard hat swings a sledge onto a survey stake while one hundred orange hard hats fill a grid beside them.",
-              "what_it_adds_beyond_the_words": "One hundred positions counted as hats against eight thousand acres of empty flat and a single person doing the work.",
-              "action": {
-                "who": "hard hats",
-                "verb": "fill the grid one by one",
-                "peak_s": 35.13,
-                "peak_word": "jobs"
-              },
-              "characters": [
-                {
-                  "cast_id": "worker",
-                  "acts_on_words": "100 full-time jobs",
-                  "verb": "swings the sledge",
-                  "objective": "Drive the stake for the new road.",
-                  "obstacle": "Hard salt ground.",
-                  "entrance": "E1",
-                  "reacts_to": "the promise of jobs"
-                }
-              ],
-              "props_and_labels": [
-                {
-                  "id": "hats",
-                  "carries_words": "100 full-time jobs",
-                  "text_on_screen": ""
-                },
-                {
-                  "id": "chip-5b",
-                  "carries_words": "$5 billion",
-                  "text_on_screen": "$5B, 100 JOBS BY 2030 \u00b7 PER KRGV"
-                }
-              ],
-              "camera": {
-                "move": "locked off",
-                "motivated_by": "The grid of hats needs to be counted."
-              },
-              "carry_into_next_cut": "The sledge keeps swinging across the line break.",
-              "transition": "no cut, action continues",
-              "sound": [
-                {
-                  "type": "sfx",
-                  "what": "pops as each hat lands",
-                  "at_s": 35.13,
-                  "why": "Each job counted out loud."
-                }
-              ],
-              "caption_chunk": "$5 billion, 100 jobs"
-            },
-            {
-              "shot_id": "s5-b",
-              "start_s": 35.78,
-              "duration_s": 4.96,
-              "framing": "wide",
-              "what_the_viewer_sees": "The worker lands the hardest blow, the stake sinks and its flag snaps, and a white centre stripe paints itself down the new road.",
-              "what_it_adds_beyond_the_words": "What SpaceX funds is the public infrastructure itself, a road cut and striped across the flat to its own site.",
-              "action": {
-                "who": "worker",
-                "verb": "drives the stake",
-                "peak_s": 39.64,
-                "peak_word": "roads"
-              },
-              "characters": [
-                {
-                  "cast_id": "worker",
-                  "acts_on_words": "Cameron County residents",
-                  "verb": "drives the stake",
-                  "objective": "Drive the stake for the new road.",
-                  "obstacle": "Hard salt ground.",
-                  "entrance": "E1"
-                }
-              ],
-              "props_and_labels": [],
-              "camera": {
-                "move": "locked off",
-                "motivated_by": "The road drawing itself is the motion to follow."
-              },
-              "carry_into_next_cut": "Hard cut, topic turn, from the road to a kitchen table.",
-              "transition": "hard cut",
-              "sound": [
-                {
-                  "type": "sfx",
-                  "what": "sledge on steel",
-                  "at_s": 39.64,
-                  "why": "The blow lands on roads."
-                }
-              ],
-              "caption_chunk": "SpaceX pays for the roads"
-            }
-          ]
+         "id": "kicker-1",
+         "carries_words": "Tax break for SpaceX's $24 billion AI campus",
+         "text_on_screen": "TAX BREAK / Tax break for SpaceX's $24 billion AI campus"
         },
         {
-          "line_id": "s6-l1",
-          "text": "Over $556 million to the city by 2051. City property tax there may drop to zero, but county and school taxes stay.",
-          "start_s": 40.74,
-          "end_s": 51.36,
-          "accent_word": "million",
-          "accent_word_s": 43.34,
-          "claim_ids": [
-            "c6",
-            "c7"
-          ],
-          "shots": [
-            {
-              "shot_id": "s6-a",
-              "start_s": 40.74,
-              "duration_s": 5.71,
-              "framing": "medium",
-              "what_the_viewer_sees": "A resident at a kitchen table at night, the tower light blinking in the window. Twenty six payment vouchers drop one by one into a pile beside a tax bill.",
-              "what_it_adds_beyond_the_words": "The money arrives in twenty six scheduled installments through 2051, counted as a stack on a household table.",
-              "action": {
-                "who": "vouchers",
-                "verb": "drop into a pile",
-                "peak_s": 43.34,
-                "peak_word": "million"
-              },
-              "characters": [
-                {
-                  "cast_id": "resident",
-                  "acts_on_words": "the city",
-                  "verb": "watches the vouchers stack",
-                  "objective": "Know what the deal means at home.",
-                  "obstacle": "The bill has three lines.",
-                  "entrance": "E1",
-                  "reacts_to": "the payments to the city"
-                }
-              ],
-              "props_and_labels": [
-                {
-                  "id": "vouchers",
-                  "carries_words": "$556 million",
-                  "text_on_screen": ""
-                },
-                {
-                  "id": "chip-556",
-                  "carries_words": "$556 million",
-                  "text_on_screen": "OVER $556M IN 26 PAYMENTS \u00b7 PER KRGV"
-                }
-              ],
-              "camera": {
-                "move": "locked off",
-                "motivated_by": "A still table lets the pile grow readably."
-              },
-              "carry_into_next_cut": "The pile settles as the eye moves to the bill.",
-              "transition": "no cut, action continues",
-              "sound": [
-                {
-                  "type": "sfx",
-                  "what": "paper drops",
-                  "at_s": 43.34,
-                  "why": "Each payment is counted."
-                }
-              ],
-              "caption_chunk": "Over $556 million"
-            },
-            {
-              "shot_id": "s6-b",
-              "start_s": 46.45,
-              "duration_s": 2.81,
-              "framing": "close",
-              "what_the_viewer_sees": "An orange line strikes through the CITY row on the tax bill.",
-              "what_it_adds_beyond_the_words": "Only one of three lines on a resident's bill goes away, the rows labelled by taxing body.",
-              "action": {
-                "who": "tax bill",
-                "verb": "gets struck through",
-                "peak_s": 46.8,
-                "peak_word": "property"
-              },
-              "characters": [
-                {
-                  "cast_id": "resident",
-                  "acts_on_words": "City property tax",
-                  "verb": "leans toward the bill",
-                  "objective": "Know what the deal means at home.",
-                  "obstacle": "The bill has three lines.",
-                  "entrance": "E1"
-                }
-              ],
-              "props_and_labels": [
-                {
-                  "id": "bill-city",
-                  "carries_words": "City property tax",
-                  "text_on_screen": "CITY"
-                }
-              ],
-              "camera": {
-                "move": "locked off",
-                "motivated_by": "The strike on one row is the point."
-              },
-              "carry_into_next_cut": "The eye drops down the bill to the rows that remain.",
-              "transition": "no cut, action continues",
-              "sound": [
-                {
-                  "type": "sfx",
-                  "what": "pen scratch",
-                  "at_s": 46.8,
-                  "why": "The line is crossed out."
-                }
-              ],
-              "caption_chunk": "City tax may drop to zero"
-            },
-            {
-              "shot_id": "s6-c",
-              "start_s": 49.26,
-              "duration_s": 2.86,
-              "framing": "close",
-              "what_the_viewer_sees": "The COUNTY and SCHOOL rows pulse and stay put on the bill.",
-              "what_it_adds_beyond_the_words": "The bigger shares on the bill, the county and the school district, remain owed in full.",
-              "action": {
-                "who": "tax bill",
-                "verb": "pulses its remaining rows",
-                "peak_s": 51.01,
-                "peak_word": "stay"
-              },
-              "characters": [
-                {
-                  "cast_id": "resident",
-                  "acts_on_words": "school taxes",
-                  "verb": "sets the mug down",
-                  "objective": "Know what the deal means at home.",
-                  "obstacle": "The bill has three lines.",
-                  "entrance": "E1"
-                }
-              ],
-              "props_and_labels": [
-                {
-                  "id": "bill-rest",
-                  "carries_words": "county and school taxes",
-                  "text_on_screen": "COUNTY SCHOOL"
-                }
-              ],
-              "camera": {
-                "move": "locked off",
-                "motivated_by": "Holding so the remaining rows read."
-              },
-              "carry_into_next_cut": "Hard cut, topic turn, out to the street for the question.",
-              "transition": "hard cut",
-              "sound": [],
-              "caption_chunk": "County and school taxes stay"
-            }
-          ]
+         "id": "tag-24b",
+         "carries_words": "$24 billion",
+         "text_on_screen": "$24B · PER CITY NOTICE"
         }
-      ]
-    },
-    {
-      "beat_id": "b6",
-      "summary": "So who should get to vote on a company's tax break.",
-      "link_to_next": "",
-      "lines": [
+       ],
+       "camera": {
+        "move": "slow pull back from the opening push",
+        "motivated_by": "The engine's opening pull settles the page so the plan reads before the tag lands."
+       },
+       "carry_into_next_cut": "The empty approval box is the next shot's target.",
+       "transition": "hard cut",
+       "sound": [
         {
-          "line_id": "s7-l1",
-          "text": "Should SpaceX workers vote on SpaceX's tax break?",
-          "start_s": 52.11,
-          "end_s": 55.07,
-          "accent_word": "vote",
-          "accent_word_s": 53.31,
-          "claim_ids": [
-            "c10"
-          ],
-          "shots": [
-            {
-              "shot_id": "s7-a",
-              "start_s": 52.11,
-              "duration_s": 4.47,
-              "framing": "medium",
-              "what_the_viewer_sees": "Outside Starbase city hall at night, two neighbours stand on the sidewalk either side of the public notice board where the agreement is posted, its corner lifting in the wind. One wears an orange SpaceX work badge, one does not. On vote they turn to each other and the badge wearer opens a hand toward the notice.",
-              "what_it_adds_beyond_the_words": "The decision leaves the chamber for the street, where people with and without the badge live with it, and the question is handed to the viewer.",
-              "action": {
-                "who": "neighbours",
-                "verb": "turn to each other",
-                "peak_s": 53.31,
-                "peak_word": "vote"
-              },
-              "characters": [
-                {
-                  "cast_id": "neighbour-badge",
-                  "acts_on_words": "SpaceX workers",
-                  "verb": "gestures toward the notice",
-                  "objective": "Make sense of the deal as a neighbour.",
-                  "obstacle": "Works for the company that asked.",
-                  "entrance": "E1"
-                },
-                {
-                  "cast_id": "neighbour",
-                  "acts_on_words": "SpaceX's tax break",
-                  "verb": "turns to listen",
-                  "objective": "Know who decided for the town.",
-                  "obstacle": "No say past the posted notice.",
-                  "entrance": "E1"
-                }
-              ],
-              "props_and_labels": [
-                {
-                  "id": "notice",
-                  "carries_words": "tax break",
-                  "text_on_screen": ""
-                },
-                {
-                  "id": "badge",
-                  "carries_words": "SpaceX workers",
-                  "text_on_screen": ""
-                }
-              ],
-              "camera": {
-                "move": "locked off",
-                "motivated_by": "A still frame on two faces so the question sits with the viewer."
-              },
-              "carry_into_next_cut": "Ends on the two neighbours facing each other under the posted notice.",
-              "transition": "end card",
-              "sound": [
-                {
-                  "type": "sfx",
-                  "what": "wind and a flapping sheet of paper",
-                  "at_s": 52.11,
-                  "why": "The street outside, a new place for the question."
-                }
-              ],
-              "caption_chunk": "Should they vote on it?"
-            }
-          ]
+         "type": "sfx",
+         "what": "paper settling on a desk",
+         "at_s": 0.0,
+         "why": "Puts the viewer at a desk with the document in hand."
+        },
+        {
+         "type": "sfx",
+         "what": "soft electric hum rising",
+         "at_s": 3.8,
+         "why": "The computer hall powering on lands with campus."
         }
-      ]
+       ],
+       "caption_chunk": "Tax break for SpaceX's $24 billion AI campus"
+      },
+      {
+       "shot_id": "s1-b",
+       "start_s": 4.25,
+       "duration_s": 1.46,
+       "framing": "close on the approval box",
+       "what_the_viewer_sees": "Close on the approval box. A hand with a rubber stamp hovers, rises and slams down. An orange check fills the box.",
+       "what_it_adds_beyond_the_words": "The decision is a single physical stamp, quick and final, and the hand has no face yet, which makes the next question land.",
+       "action": {
+        "who": "the stamp hand",
+        "verb": "slams the stamp",
+        "peak_s": 5.15,
+        "peak_word": "yes"
+       },
+       "characters": [
+        {
+         "cast_id": "starbase-commission",
+         "acts_on_words": "said yes",
+         "verb": "slams the stamp",
+         "objective": "Approve the agreement.",
+         "obstacle": "The viewer does not yet know whose hand it is.",
+         "entrance": "E3"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "check-mark",
+         "carries_words": "yes",
+         "text_on_screen": ""
+        }
+       ],
+       "camera": {
+        "move": "push in on the box",
+        "motivated_by": "The box is where the yes goes, so the camera goes there."
+       },
+       "carry_into_next_cut": "Hard cut from the faceless hand to the faces of the people who run the city.",
+       "transition": "hard cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "rubber stamp thump",
+         "at_s": 5.15,
+         "why": "The approval lands on the word yes."
+        }
+       ],
+       "caption_chunk": "Who said yes?"
+      }
+     ]
     }
-  ],
-  "music": {
-    "track_id": "cool_hard_facts",
-    "bpm": null,
-    "in_at_frame": 0,
-    "ending": "The track's own ending lands on the last frame of the question.",
-    "edits_on_downbeats": true
+   ]
   },
-  "ending": {
-    "last_line_id": "s7-l1",
-    "loops_to_frame_0": "No loop. The last frame is a new place, the street outside city hall, and holds on the question."
+  {
+   "beat_id": "b2",
+   "summary": "Starbase's commission said yes, and two of its three commissioners work for SpaceX.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "s2-l1",
+     "text": "Who runs Starbase? Two of its three commissioners work for SpaceX.",
+     "start_s": 5.71,
+     "end_s": 10.46,
+     "accent_word": "work",
+     "accent_word_s": 9.13,
+     "claim_ids": [
+      "c10"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2-a",
+       "start_s": 5.71,
+       "duration_s": 4.75,
+       "framing": "medium wide on three people at a dais",
+       "what_the_viewer_sees": "Three commissioners at the dais look up from their agendas. The camera pushes toward the two on the right, who each lift a work badge beside their face. The third turns to look at them.",
+       "what_it_adds_beyond_the_words": "Work badges held up at the dais make the conflict physical, and the third member turning to look shows who is outnumbered.",
+       "action": {
+        "who": "two commissioners",
+        "verb": "lift their work badges",
+        "peak_s": 9.13,
+        "peak_word": "work"
+       },
+       "characters": [
+        {
+         "cast_id": "starbase-commission",
+         "acts_on_words": "Starbase",
+         "verb": "look up from the agenda",
+         "objective": "Run the city's business.",
+         "obstacle": "Their own employer is on the agenda.",
+         "entrance": "E1"
+        },
+        {
+         "cast_id": "commissioner-c",
+         "acts_on_words": "work for SpaceX",
+         "verb": "lifts a work badge",
+         "objective": "Show where they work.",
+         "obstacle": "The badge sits beside the vote.",
+         "entrance": "E1",
+         "reacts_to": "the question who runs Starbase"
+        },
+        {
+         "cast_id": "commissioner-r",
+         "acts_on_words": "work for SpaceX",
+         "verb": "lifts a work badge",
+         "objective": "Show where they work.",
+         "obstacle": "The badge sits beside the vote.",
+         "entrance": "E1",
+         "reacts_to": "the question who runs Starbase"
+        },
+        {
+         "cast_id": "commissioner-l",
+         "acts_on_words": "three commissioners",
+         "verb": "turns to the badges",
+         "objective": "Weigh the other two.",
+         "obstacle": "Outnumbered two to one.",
+         "entrance": "E1",
+         "reacts_to": "the two badges going up"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "kicker-2",
+         "carries_words": "Who runs Starbase",
+         "text_on_screen": "STARBASE / Who runs Starbase?"
+        },
+        {
+         "id": "badges",
+         "carries_words": "work for SpaceX",
+         "text_on_screen": ""
+        }
+       ],
+       "camera": {
+        "move": "push in and right",
+        "motivated_by": "The push moves the viewer toward the two who work for SpaceX as Two is said."
+       },
+       "carry_into_next_cut": "The badges hold as the cut goes to the county's bench.",
+       "transition": "hard cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "chairs creaking, papers lowered",
+         "at_s": 6.71,
+         "why": "Gives the dais a room sound as they look up."
+        },
+        {
+         "type": "sfx",
+         "what": "two soft clicks of badge reels",
+         "at_s": 9.13,
+         "why": "The badges land on the word work."
+        }
+       ],
+       "caption_chunk": "Two of its three commissioners work for SpaceX"
+      }
+     ]
+    }
+   ]
   },
-  "length_s": 56.58
+  {
+   "beat_id": "b3",
+   "summary": "But SpaceX had asked Cameron County for its own separate break, and the county would not even hold a hearing.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "s3-l1",
+     "text": "SpaceX asked Cameron County too. It voted 3 to 2 against even a hearing.",
+     "start_s": 10.46,
+     "end_s": 16.37,
+     "accent_word": "against",
+     "accent_word_s": 14.65,
+     "claim_ids": [
+      "c9"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3-a",
+       "start_s": 10.46,
+       "duration_s": 2.1,
+       "framing": "insert on a bench top",
+       "what_the_viewer_sees": "A hand with an orange cuff pushes a request folder across the county's bench under the CAMERON COUNTY plaque.",
+       "what_it_adds_beyond_the_words": "A separate folder on a separate bench shows this was its own request to a different government.",
+       "action": {
+        "who": "the requesting hand",
+        "verb": "pushes the folder across the bench",
+        "peak_s": 11.96,
+        "peak_word": "County"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "kicker-3",
+         "carries_words": "SpaceX asked Cameron County too",
+         "text_on_screen": "CAMERON COUNTY / SpaceX asked Cameron County too"
+        },
+        {
+         "id": "plaque",
+         "carries_words": "Cameron County",
+         "text_on_screen": "CAMERON COUNTY"
+        }
+       ],
+       "camera": {
+        "move": "locked off",
+        "motivated_by": "The folder's move is the only motion so it reads at once."
+       },
+       "carry_into_next_cut": "The folder is on the bench in the next shot too.",
+       "transition": "hard cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "folder sliding on wood",
+         "at_s": 10.86,
+         "why": "The request is pushed across as the line starts."
+        }
+       ],
+       "caption_chunk": "SpaceX asked Cameron County too"
+      },
+      {
+       "shot_id": "s3-b",
+       "start_s": 12.56,
+       "duration_s": 3.81,
+       "framing": "wide on the bench and vote board",
+       "what_the_viewer_sees": "The presiding judge raises a gavel. The vote board flips to 3, then 2, and AGAINST lights in orange. The member on the right shakes their head and the gavel comes down.",
+       "what_it_adds_beyond_the_words": "A split-flap board counting the tally makes the margin readable, and the gavel coming down on hearing closes the door.",
+       "action": {
+        "who": "the vote board",
+        "verb": "flips to AGAINST",
+        "peak_s": 14.65,
+        "peak_word": "against"
+       },
+       "characters": [
+        {
+         "cast_id": "county-judge",
+         "acts_on_words": "voted",
+         "verb": "raises and strikes the gavel",
+         "objective": "Close the item.",
+         "obstacle": "The court is split.",
+         "entrance": "E1",
+         "reacts_to": "the request on the bench"
+        },
+        {
+         "cast_id": "county-member",
+         "acts_on_words": "against",
+         "verb": "shakes their head",
+         "objective": "Refuse even a hearing.",
+         "obstacle": "Two colleagues wanted one.",
+         "entrance": "E1",
+         "reacts_to": "the board lighting AGAINST"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "tally",
+         "carries_words": "3 to 2",
+         "text_on_screen": "3–2"
+        },
+        {
+         "id": "against",
+         "carries_words": "against",
+         "text_on_screen": "AGAINST"
+        }
+       ],
+       "camera": {
+        "move": "locked off",
+        "motivated_by": "The board is the event so the frame holds still while it counts."
+       },
+       "carry_into_next_cut": "The gavel strike cuts straight to the site at night.",
+       "transition": "hard cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "split-flap clatter",
+         "at_s": 13.49,
+         "why": "Each digit lands on its number."
+        },
+        {
+         "type": "sfx",
+         "what": "gavel strike",
+         "at_s": 15.8,
+         "why": "The refusal lands on hearing."
+        }
+       ],
+       "caption_chunk": "It voted 3 to 2 against even a hearing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b4",
+   "summary": "In return SpaceX promises at least $5 billion and 100 full-time jobs.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "s4-l1",
+     "text": "In return SpaceX promises. At least $5 billion and 100 full-time jobs.",
+     "start_s": 16.37,
+     "end_s": 22.66,
+     "accent_word": "billion",
+     "accent_word_s": 19.4,
+     "claim_ids": [
+      "c4"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4-a",
+       "start_s": 16.37,
+       "duration_s": 1.9,
+       "framing": "wide on the empty site at night",
+       "what_the_viewer_sees": "A tower crane over the empty salt flat swings a steel beam up off the ground and into the light by the Gulf.",
+       "what_it_adds_beyond_the_words": "The empty flat with survey flags shows the campus is still a promise, and the rising beam is the first piece of it.",
+       "action": {
+        "who": "the crane",
+        "verb": "lifts the first beam",
+        "peak_s": 17.87,
+        "peak_word": "promises"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "kicker-4",
+         "carries_words": "In return SpaceX promises",
+         "text_on_screen": "IN RETURN / In return SpaceX promises"
+        }
+       ],
+       "camera": {
+        "move": "slow push in",
+        "motivated_by": "The push follows the beam rising toward the jib."
+       },
+       "carry_into_next_cut": "The beam is still swinging as the cut lands on the frame it joins.",
+       "transition": "hard cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "crane winch whine",
+         "at_s": 16.67,
+         "why": "The lift starts with the line."
+        },
+        {
+         "type": "sfx",
+         "what": "wind across the flat",
+         "at_s": 16.37,
+         "why": "Places the site on open coast at night."
+        }
+       ],
+       "caption_chunk": "In return SpaceX promises"
+      },
+      {
+       "shot_id": "s4-b",
+       "start_s": 18.27,
+       "duration_s": 4.39,
+       "framing": "low wide on a steel frame",
+       "what_the_viewer_sees": "A steel frame stands against the night. A second beam is lowered into the last gap and sparks fly at the joint. $5B lands, then 100, and a grid of orange hard hats fills one by one.",
+       "what_it_adds_beyond_the_words": "The frame going up turns the investment into steel, and one hard hat per job counts the hundred out.",
+       "action": {
+        "who": "the $5B tag",
+        "verb": "lands over the steel",
+        "peak_s": 19.4,
+        "peak_word": "billion"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "tag-5b",
+         "carries_words": "$5 billion",
+         "text_on_screen": "$5B · PER KRGV"
+        },
+        {
+         "id": "jobs-100",
+         "carries_words": "100 full-time jobs",
+         "text_on_screen": "100"
+        }
+       ],
+       "camera": {
+        "move": "slow drift right",
+        "motivated_by": "The drift keeps the steel alive while the numbers land over it."
+       },
+       "carry_into_next_cut": "The last hat lands and the cut goes indoors to city hall.",
+       "transition": "hard cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "beam seating with a clank",
+         "at_s": 19.02,
+         "why": "The beam lands on five."
+        },
+        {
+         "type": "sfx",
+         "what": "welding crackle",
+         "at_s": 19.17,
+         "why": "Sparks at the joint after the beam seats."
+        }
+       ],
+       "caption_chunk": "At least $5 billion and 100 full-time jobs"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b5",
+   "summary": "Starbase gets over $556 million in 26 scheduled payments through 2051.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "s5-l1",
+     "text": "Starbase's side of the deal. Over $556 million in 26 payments through 2051.",
+     "start_s": 22.66,
+     "end_s": 31.67,
+     "accent_word": "million",
+     "accent_word_s": 26.85,
+     "claim_ids": [
+      "c6"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5-a",
+       "start_s": 22.66,
+       "duration_s": 2.1,
+       "framing": "medium on a clerk behind a counter",
+       "what_the_viewer_sees": "A city clerk behind the counter at Starbase city hall raises the signed agreement, the orange check visible, while the launch tower blinks in the window.",
+       "what_it_adds_beyond_the_words": "The launch tower in the window keeps SpaceX in the room, and the clerk holding the signed page shows the city's copy of the agreement.",
+       "action": {
+        "who": "the clerk",
+        "verb": "raises the signed agreement",
+        "peak_s": 24.54,
+        "peak_word": "deal"
+       },
+       "characters": [
+        {
+         "cast_id": "city-clerk",
+         "acts_on_words": "Starbase's side",
+         "verb": "raises the signed agreement",
+         "objective": "File the city's copy.",
+         "obstacle": "The deal runs for decades.",
+         "entrance": "E1",
+         "reacts_to": "the signed agreement"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "kicker-5",
+         "carries_words": "Starbase's side of the deal",
+         "text_on_screen": "STARBASE'S SIDE / Starbase's side of the deal"
+        }
+       ],
+       "camera": {
+        "move": "slow push in",
+        "motivated_by": "The push moves toward the page as it comes up."
+       },
+       "carry_into_next_cut": "The page leaves frame and the cut goes to the tray where the payments land.",
+       "transition": "hard cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "paper lifted from a counter",
+         "at_s": 23.96,
+         "why": "The page rises before deal."
+        }
+       ],
+       "caption_chunk": "Starbase's side of the deal"
+      },
+      {
+       "shot_id": "s5-b",
+       "start_s": 24.76,
+       "duration_s": 6.91,
+       "framing": "close on a payments tray",
+       "what_the_viewer_sees": "Payment vouchers drop one by one into a tray on the counter until there are 26. OVER $556M lands beside the stack, and a binder clip snaps onto it.",
+       "what_it_adds_beyond_the_words": "Twenty six separate vouchers stacking up show the money arrives over many years rather than all at once.",
+       "action": {
+        "who": "the $556M tag",
+        "verb": "lands beside the growing stack",
+        "peak_s": 26.85,
+        "peak_word": "million"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "tag-556m",
+         "carries_words": "$556 million",
+         "text_on_screen": "OVER $556M · PER KRGV"
+        },
+        {
+         "id": "vouchers",
+         "carries_words": "26 payments",
+         "text_on_screen": ""
+        }
+       ],
+       "camera": {
+        "move": "slow drift",
+        "motivated_by": "The drift keeps the frame alive through the long count."
+       },
+       "carry_into_next_cut": "The clipped stack cuts to the street outside city hall.",
+       "transition": "hard cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "paper ticks, one per voucher",
+         "at_s": 24.93,
+         "why": "Each payment lands with its own sound."
+        },
+        {
+         "type": "sfx",
+         "what": "binder clip snap",
+         "at_s": 29.54,
+         "why": "The stack is closed on 2051."
+        }
+       ],
+       "caption_chunk": "Over $556 million in 26 payments through 2051"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b6",
+   "summary": "The question for the viewer: should SpaceX workers vote on SpaceX's tax break?",
+   "link_to_next": "",
+   "lines": [
+    {
+     "line_id": "s6-l1",
+     "text": "Should SpaceX workers vote on SpaceX's tax break?",
+     "start_s": 31.67,
+     "end_s": 35.35,
+     "accent_word": "vote",
+     "accent_word_s": 33.17,
+     "claim_ids": [
+      "c10"
+     ],
+     "shots": [
+      {
+       "shot_id": "s6-a",
+       "start_s": 31.67,
+       "duration_s": 3.68,
+       "framing": "medium wide on two neighbours, pushing to the posted page",
+       "what_the_viewer_sees": "Outside city hall at night a worker lifts a work badge, then raises a hand. The neighbour beside them turns to look. The camera pushes into the agreement posted on the notice board until it fills the frame where the film began.",
+       "what_it_adds_beyond_the_words": "One neighbour has a badge and one does not, so the question is about who gets a say, and the push back to the page closes the loop.",
+       "action": {
+        "who": "the worker",
+        "verb": "raises a hand",
+        "peak_s": 33.17,
+        "peak_word": "vote"
+       },
+       "characters": [
+        {
+         "cast_id": "worker",
+         "acts_on_words": "SpaceX workers",
+         "verb": "lifts a badge and raises a hand",
+         "objective": "Take part in the vote.",
+         "obstacle": "Their employer is the one asking.",
+         "entrance": "E1"
+        },
+        {
+         "cast_id": "neighbour",
+         "acts_on_words": "vote",
+         "verb": "turns to the raised hand",
+         "objective": "Weigh the worker's say.",
+         "obstacle": "Has no badge.",
+         "entrance": "E1",
+         "reacts_to": "the raised hand"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "kicker-6",
+         "carries_words": "Should SpaceX workers vote on SpaceX's tax break",
+         "text_on_screen": "SPACEX WORKERS / Should SpaceX workers vote on SpaceX's tax break?"
+        }
+       ],
+       "camera": {
+        "move": "push in to the posted agreement",
+        "motivated_by": "The question is about this agreement, so the camera ends on it."
+       },
+       "carry_into_next_cut": "The posted page lands in frame 0's framing, so the loop restarts on the same page.",
+       "transition": "match cut on loop",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "street hum and a far launch pad generator",
+         "at_s": 31.67,
+         "why": "Places the question on the city's own street."
+        }
+       ],
+       "caption_chunk": "Should SpaceX workers vote on SpaceX's tax break?"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "cool_hard_facts",
+  "bpm": null,
+  "in_at_frame": 0,
+  "ending": "The track's own ending lands on the last frame of the question.",
+  "edits_on_downbeats": true
+ },
+ "ending": {
+  "last_line_id": "s6-l1",
+  "loops_to_frame_0": "Yes. The last push lands the posted agreement exactly where frame 0 shows it, a match cut on the same page; no fade to black."
+ },
+ "length_s": 35.35,
+ "timing_note": "All times are estimates at 2.6 words a second from each line's start, before the voice is re-recorded. Re-key PEAK times in each scene's script and every start_s, peak_s and accent_word_s here against words.json after recording."
 }

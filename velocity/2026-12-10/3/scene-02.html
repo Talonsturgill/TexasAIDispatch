@@ -208,230 +208,173 @@ function rig(seconds, build, frame) {
 
 </script>
 <script>
-var KICK = "WHAT GETS BUILT", HOOK = "Gas turbines feeding a supercomputer on 444 acres";
+var KICK = "STARBASE", HOOK = "Who runs Starbase?";
 
-/* The Starbase commission chamber at 7 p.m., a window onto the Boca Chica flat behind the dais. */
-function chamber(svg, o) {
-  o = o || {};
-  var g = el("g", {}, svg);
-  el("rect", {x: 0, y: 0, width: 1080, height: 1350, fill: P.night}, g);
-  // outside, through the window: night sky, the salt flat, the Gulf, survey stakes, the tower
-  var win = el("g", {}, g);
-  el("rect", {x: 30, y: 226, width: 1020, height: 440, fill: P.night}, win);
-  for (var i = 0; i < 26; i++) {
-    var sx = 50 + hash(i + 3) * 980, sy = 330 + hash(i + 40) * 170;
-    el("rect", {x: sx.toFixed(1), y: sy.toFixed(1), width: 3, height: 3, fill: P.wallShade}, win);
-  }
-  el("path", {d: "M30 548 L1050 548 L1050 666 L30 666 Z", fill: P.salt, stroke: P.ink, "stroke-width": LW}, win);
-  el("path", {d: "M600 548 L1050 548 L1050 574 C930 570 760 566 600 562 Z", fill: P.teal, stroke: P.ink, "stroke-width": 2.4}, win);
-  el("path", {d: "M30 600 C300 590 600 604 1050 596 L1050 666 L30 666 Z", fill: P.saltShade}, win);
-  for (var k = 0; k < 7; k++) {   // survey stakes marking the site
-    var x = 280 + k * 46, y = 586 + (k % 2) * 10;
-    el("path", {d: "M" + x + " " + y + " L" + x + " " + (y - 34), stroke: P.ink, "stroke-width": 3}, win);
-    el("path", {d: "M" + x + " " + (y - 34) + " l16 5 l-16 5 Z", fill: P.wall, stroke: P.ink, "stroke-width": 1.6}, win);
-  }
-  // the launch tower, lattice in ink
-  var tw = el("g", {}, win);
-  el("path", {d: "M840 548 L846 316 L884 316 L890 548 Z", fill: P.nightShade, stroke: P.ink, "stroke-width": LW}, tw);
-  var d = "";
-  for (var yy = 330; yy < 540; yy += 26) d += "M842 " + yy + " L888 " + (yy + 26) + " M888 " + yy + " L842 " + (yy + 26) + " ";
-  el("path", {d: d, stroke: P.mud, "stroke-width": 2, fill: "none"}, tw);
-  var towerLight = el("circle", {cx: 865, cy: 306, r: 9, fill: P.wall, stroke: P.ink, "stroke-width": 2}, tw);
-  // windsock on its pole at the site edge
-  el("path", {d: "M150 600 L150 330", stroke: P.ink, "stroke-width": 5}, win);
-  var sock = el("path", {d: "", fill: P.wall, stroke: P.ink, "stroke-width": 2.6, "stroke-linejoin": "round"}, win);
-  var stripes = el("path", {d: "", fill: P.saltShade, stroke: P.ink, "stroke-width": 1.6}, win);
-  // window frame and mullions
-  el("path", {d: "M30 226 h1020 v440 h-1020 Z M366 226 v440 M714 226 v440", fill: "none", stroke: P.wallShade, "stroke-width": 14}, g);
-  el("path", {d: "M30 226 h1020 v440 h-1020 Z M366 226 v440 M714 226 v440", fill: "none", stroke: P.ink, "stroke-width": 2}, g);
-  // the wall under the window and the sill
-  el("rect", {x: 0, y: 666, width: 1080, height: 330, fill: P.wall}, g);
-  el("rect", {x: 0, y: 666, width: 1080, height: 16, fill: P.wallShade, stroke: P.ink, "stroke-width": 2}, g);
-  el("rect", {x: 0, y: 0, width: 30, height: 866, fill: P.wall}, g);
-  el("rect", {x: 1050, y: 0, width: 30, height: 866, fill: P.wall}, g);
-  el("rect", {x: 0, y: 0, width: 1080, height: 226, fill: P.night}, g);
-  // chair backs
-  [230, 540, 860].forEach(function (cx) {
-    el("rect", {x: cx - 112, y: 742, width: 224, height: 260, rx: 22, fill: P.tealShade, stroke: P.ink, "stroke-width": LW}, g);
-  });
-  return {g: g, sock: sock, stripes: stripes, towerLight: towerLight};
+/* ---- round 1 helpers ---- */
+/* Two-bone reach for a person's arm. dx, dy: target from the shoulder in the person's own units.
+ * bend +1 or -1 picks the elbow side. Returns [upper, fore] in pose() degrees. */
+function ik(dx, dy, bend) {
+  var L1 = 96, L2 = 98, d = Math.sqrt(dx * dx + dy * dy);
+  var dc = Math.max(Math.abs(L1 - L2) + 1, Math.min(L1 + L2 - 1, d));
+  var base = Math.atan2(-dx, dy);
+  var a = Math.acos((L1 * L1 + dc * dc - L2 * L2) / (2 * L1 * dc));
+  var tu = base + bend * a;
+  var ex = -L1 * Math.sin(tu), ey = L1 * Math.cos(tu);
+  var tf = Math.atan2(-(dx - ex), dy - ey);
+  return [tu * 180 / Math.PI, (tf - tu) * 180 / Math.PI];
 }
-function sockAt(set, t) {
-  var x0 = 152, y0 = 338, n = 10, len = 150, top = [], bot = [];
-  for (var i = 0; i <= n; i++) {
-    var u = i / n, x = x0 + u * len, r = 20 - 9 * u;
-    var y = y0 + 16 * u * u + 12 * u * Math.sin(2 * Math.PI * (t / 0.9 - u * 1.4));
-    top.push([x, y - r]); bot.push([x, y + r]);
-  }
-  var d = "M" + top.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" L") +
-    " L" + bot.reverse().map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" L") + " Z";
-  attr(set.sock, "d", d);
-  bot.reverse();
-  var s = "";
-  [3, 7].forEach(function (i) {
-    s += "M" + top[i][0].toFixed(1) + " " + top[i][1].toFixed(1) + " L" + top[i + 1][0].toFixed(1) + " " + top[i + 1][1].toFixed(1) +
-      " L" + bot[i + 1][0].toFixed(1) + " " + bot[i + 1][1].toFixed(1) + " L" + bot[i][0].toFixed(1) + " " + bot[i][1].toFixed(1) + " Z ";
-  });
-  attr(set.stripes, "d", s);
-  var on = 0.5 + 0.5 * Math.sin(2 * Math.PI * t / 1.6);
-  attr(set.towerLight, "fill", on > 0.5 ? P.wall : P.nightShade);
+function lerp(a, b, u) { return a + (b - a) * u; }
+/* The in-scene camera: scene point (fx, fy) lands at (sx, sy), scaled k. */
+function setView(g, v) {
+  attr(g, "transform", "translate(" + v.sx.toFixed(2) + " " + v.sy.toFixed(2) + ") scale(" + v.k.toFixed(4) +
+    ") translate(" + (-v.fx).toFixed(2) + " " + (-v.fy).toFixed(2) + ")");
 }
-/* The dais: a light wood top the hands rest on, a dark front, blank nameplates. */
-function dais(svg) {
-  var g = el("g", {}, svg);
-  el("path", {d: "M0 990 L1080 990 L1080 1090 L0 1090 Z", fill: P.salt, stroke: P.ink, "stroke-width": LW}, g);
+function mixView(a, b, u) {
+  var k = Math.exp(lerp(Math.log(a.k), Math.log(b.k), u));
+  return {k: k, fx: lerp(a.fx, b.fx, u), fy: lerp(a.fy, b.fy, u), sx: lerp(a.sx, b.sx, u), sy: lerp(a.sy, b.sy, u)};
+}
+/* A label row: parts [{s, size, w, fill}] with widths measured in Archivo 800 at 64% (build_r1.py).
+ * Box top at y, 100 px tall, baseline at y + 78. Hidden until stampIn() lands it on its word. */
+function label(parent, x, y, parts) {
+  var g = el("g", {class: "lbl", opacity: 0}, parent);
+  var total = 36;
+  parts.forEach(function (p) { total += p.w; });
+  el("rect", {x: x, y: y, width: total.toFixed(1), height: 100, fill: P.nightShade, stroke: P.wall, "stroke-width": 3}, g);
+  var cx = x + 18;
+  parts.forEach(function (p) {
+    txt(g, cx.toFixed(1), y + 78, p.s, {"font-family": "Archivo", "font-weight": 800, "font-stretch": "64%",
+      "font-size": p.size, fill: p.fill || P.wall});
+    cx += p.w;
+  });
+  g._cx = x + total / 2; g._cy = y + 50;
   return g;
 }
-function daisFront(svg) {
-  var g = el("g", {}, svg);
-  el("rect", {x: 0, y: 1090, width: 1080, height: 260, fill: P.mud, stroke: P.ink, "stroke-width": LW}, g);
-  el("path", {d: "M0 1104 H1080 M180 1104 V1350 M540 1104 V1350 M900 1104 V1350", stroke: P.mudShade, "stroke-width": 6}, g);
-  [230, 540, 860].forEach(function (cx) {
-    el("rect", {x: cx - 90, y: 1128, width: 180, height: 52, fill: P.wall, stroke: P.ink, "stroke-width": 2.6}, g);
-    el("rect", {x: cx - 62, y: 1148, width: 124, height: 10, fill: P.wallShade}, g);
-  });
+/* Lands a label on its word: up from 1.12x with a small overshoot, opacity in 3 frames before it. */
+function stampIn(g, t, at) {
+  var a = at - 0.1;
+  if (t < a) { attr(g, "opacity", 0); return; }
+  var k = 1 + 0.12 * (1 - Ease.back(seg(t, a, at + 0.14)));
+  attr(g, "opacity", Math.min(1, (t - a) / 0.1).toFixed(3));
+  attr(g, "transform", "translate(" + (g._cx * (1 - k)).toFixed(2) + " " + (g._cy * (1 - k)).toFixed(2) + ") scale(" + k.toFixed(4) + ")");
+}
+/* A work badge card held in a hand group, the right way up when the forearm points up. */
+function heldCard(hand) {
+  var g = el("g", {transform: "rotate(180 0 52)"}, hand);
+  el("rect", {x: -30, y: 12, width: 60, height: 80, rx: 6, fill: P.wall, stroke: P.ink, "stroke-width": 2.6}, g);
+  el("rect", {x: -21, y: 22, width: 24, height: 28, fill: P.wallShade, stroke: P.ink, "stroke-width": 2}, g);
+  el("circle", {cx: -9, cy: 32, r: 6, fill: P.mud}, g);
+  el("path", {d: "M-18 50 C-15 41 -3 41 0 50 Z", fill: P.mud}, g);
+  el("rect", {x: 8, y: 26, width: 13, height: 5, fill: P.ink}, g);
+  el("rect", {x: 8, y: 36, width: 10, height: 5, fill: P.ink}, g);
+  el("rect", {x: -21, y: 60, width: 42, height: 12, fill: P.orange}, g);
+  el("rect", {x: -21, y: 78, width: 28, height: 5, fill: P.ink}, g);
+  // the fist closes over the bottom of the card
+  el("path", {d: "M-15 -6 C-17 10 -13 22 0 24 C13 22 17 10 15 -6 Z", fill: "none"}, hand);
   return g;
 }
-var PEOPLE = {
+/* The agreement page, in its own coordinates (x 120 to 940, y 112 to 1512). The site plan across the
+ * top: 35 turbines (the permit's count), the power line, the computer hall. The empty approval box
+ * at x 450 to 630, y 772 to 858. */
+function agreement(parent) {
+  var g = el("g", {}, parent);
+  el("rect", {x: 136, y: 128, width: 820, height: 1400, fill: P.ink, opacity: 0.35}, g);
+  el("rect", {x: 120, y: 112, width: 820, height: 1400, fill: P.wall, stroke: P.ink, "stroke-width": LW}, g);
+  el("rect", {x: 160, y: 140, width: 300, height: 14, fill: P.wallShade}, g);
+  el("rect", {x: 760, y: 140, width: 140, height: 14, fill: P.wallShade}, g);
+  el("rect", {x: 150, y: 176, width: 760, height: 134, fill: P.salt, stroke: P.ink, "stroke-width": 2.6}, g);
+  var gas = el("path", {d: "M150 300 H600", stroke: P.teal, "stroke-width": 8, "stroke-dasharray": "18 12"}, g);
+  var rotors = [];
+  for (var r = 0; r < 5; r++) for (var c = 0; c < 7; c++) {
+    var x = 186 + c * 56 + (r % 2) * 18, y = 196 + r * 22;
+    el("circle", {cx: x, cy: y, r: 10, fill: P.teal, stroke: P.ink, "stroke-width": 1.8}, g);
+    var rot = el("path", {d: "M0 -8 L2.5 0 L0 8 L-2.5 0 Z M-8 0 L0 -2.5 L8 0 L0 2.5 Z", fill: P.wall}, g);
+    rotors.push({n: rot, x: x, y: y, k: 1 + hash(r * 7 + c) * 0.5});
+  }
+  var power = el("path", {d: "M590 244 H706", stroke: P.orange, "stroke-width": 8, "stroke-dasharray": "14 10"}, g);
+  el("rect", {x: 708, y: 188, width: 192, height: 112, fill: P.night, stroke: P.ink, "stroke-width": 2.6}, g);
+  var leds = [];
+  for (var k = 0; k < 4; k++) {
+    var rx = 718 + k * 46;
+    el("rect", {x: rx, y: 196, width: 38, height: 96, fill: P.nightShade, stroke: P.ink, "stroke-width": 1.6}, g);
+    for (var row = 0; row < 7; row++) for (var col = 0; col < 2; col++)
+      leds.push(el("rect", {x: rx + 5 + col * 16, y: 202 + row * 13, width: 12, height: 7, fill: P.tealShade}, g));
+  }
+  for (var i = 0; i < 13; i++) el("rect", {x: 160, y: 346 + i * 30, width: 700 - (i % 4) * 60, height: 10, fill: P.wallShade}, g);
+  el("path", {d: "M170 858 H400 M680 858 H900", stroke: P.ink, "stroke-width": 3}, g);
+  el("rect", {x: 450, y: 772, width: 180, height: 86, fill: "none", stroke: P.ink, "stroke-width": 3, "stroke-dasharray": "10 7"}, g);
+  var mark = el("g", {opacity: 0}, g);
+  el("rect", {x: 456, y: 778, width: 168, height: 74, fill: "none", stroke: P.orange, "stroke-width": 7}, mark);
+  el("path", {d: "M500 815 L528 840 L584 790", fill: "none", stroke: P.orange, "stroke-width": 11,
+    "stroke-linecap": "round", "stroke-linejoin": "round"}, mark);
+  for (var j = 0; j < 12; j++) el("rect", {x: 160, y: 900 + j * 30, width: 680 - (j % 3) * 80, height: 10, fill: P.wallShade}, g);
+  return {g: g, rotors: rotors, leds: leds, mark: mark, gas: gas, power: power};
+}
+function runPlan(A, t, lit) {
+  A.rotors.forEach(function (r) { tr(r.n, r.x, r.y, (t * 260 * r.k) % 360); });
+  attr(A.gas, "stroke-dashoffset", (-t * 60).toFixed(1));
+  attr(A.power, "stroke-dashoffset", (-t * 90).toFixed(1));
+  A.leds.forEach(function (l, i) {
+    var on = (i / A.leds.length) < lit && hash(i * 7 + Math.floor(t * 8)) > 0.3;
+    attr(l, "fill", on ? P.wall : P.tealShade);
+  });
+}
+var LOOKS = {
   L: {skin: "#C68B67", skinShade: "#A8714F", hair: "#2B1E17", style: "bun", jacket: P.teal, jacketShade: P.tealShade, shirt: P.wall},
-  C: {skin: "#E2B497", skinShade: "#C4967A", hair: "#6B5B4A", style: "short", glasses: true, jacket: P.night, jacketShade: P.nightShade,
-      shirt: P.wall, tie: P.mudShade},
+  C: {skin: "#E2B497", skinShade: "#C4967A", hair: "#6B5B4A", style: "short", glasses: true, jacket: P.night, jacketShade: P.nightShade, shirt: P.wall, tie: P.mudShade},
   R: {skin: "#8D5A3F", skinShade: "#734630", hair: "#1A1412", style: "bald", beard: true, jacket: P.mud, jacketShade: P.mudShade, shirt: P.salt}
 };
-/* Forward kinematics on a person's right arm: where the gavel head is, in scene pixels. */
-function fkRight(p, aU, aF, aH, reach) {
-  function rot(a, v) { var r = a * Math.PI / 180; return [v[0] * Math.cos(r) - v[1] * Math.sin(r), v[0] * Math.sin(r) + v[1] * Math.cos(r)]; }
-  var e = rot(aU, [0, 96]), h = rot(aU + aF, [0, 98]), g = rot(aU + aF + aH, [0, reach]);
-  var lx = 80 + e[0] + h[0] + g[0], ly = 14 + e[1] + h[1] + g[1];
-  return [p.x + p.s * lx, p.y + p.s * ly];
-}
-/* The gavel arm from the strike (0) to straight up (1), kept clear of the next chair. */
-function gavelArm(r) {
-  return [45 - 215 * r, -100 + 90 * r - 40 * Math.sin(Math.PI * r), -45 + 65 * r];
-}
-function gavelIn(p) {
-  var g = el("g", {}, p.R.hand);
-  el("rect", {x: -5, y: 4, width: 10, height: 78, rx: 4, fill: P.mudShade, stroke: P.ink, "stroke-width": 2.4}, g);
-  el("rect", {x: -28, y: 74, width: 56, height: 28, rx: 6, fill: P.mud, stroke: P.ink, "stroke-width": LW}, g);
-  el("rect", {x: -20, y: 74, width: 6, height: 28, fill: P.mudShade}, g);
-  return g;
-}
 
 
-var PEAK = {supercomputer: 1.55, permit: 5.36};
+var PEAK = {starbase: 1.11, two: 1.5, work: 3.42, spacex: 4.19};
+var SC = 1.35, EYE = 252, NECK = EYE + 97 * SC;
+var V0 = {k: 1, fx: 540, fy: 252, sx: 540, sy: 252};
+var V1 = {k: 1.2, fx: 690, fy: 252, sx: 560, sy: 252};   // the push toward the two who work for SpaceX
 var S = {};
 function build() {
   var svg = document.getElementById("art");
   el("rect", {x: 0, y: 0, width: 1080, height: 1350, fill: P.night}, svg);
-  // the flat at dusk with 35 turbine enclosures in a row, 7 by 5, lighting on "permit"
-  el("path", {d: "M0 470 L1080 470 L1080 720 L0 720 Z", fill: P.salt, stroke: P.ink, "stroke-width": LW}, svg);
-  el("path", {d: "M0 470 L1080 470 L1080 486 L0 490 Z", fill: P.teal}, svg);
-  S.units = [];
-  for (var r = 0; r < 5; r++) for (var c = 0; c < 7; c++) {
-    var x = 64 + c * 140 + (r % 2) * 22, y = 512 + r * 42, w = 96;
-    var g = el("g", {}, svg);
-    el("rect", {x: x, y: y, width: w, height: 18, fill: P.saltShade, stroke: P.ink, "stroke-width": 2}, g);
-    el("rect", {x: x + w - 18, y: y - 16, width: 10, height: 18, fill: P.mud, stroke: P.ink, "stroke-width": 1.6}, g);
-    var lamp = el("rect", {x: x + 8, y: y + 5, width: w - 34, height: 7, fill: P.mudShade}, g);
-    S.units.push(lamp);
-  }
-  // the cutaway, printed across the bottom: gas in, the turbine, the computer out
-  el("rect", {x: 0, y: 720, width: 1080, height: 630, fill: P.wall}, svg);
-  el("path", {d: "M0 1190 H1080", stroke: P.ink, "stroke-width": LW}, svg);
-  el("rect", {x: 0, y: 1190, width: 1080, height: 160, fill: P.saltShade}, svg);
-  // 1. gas pipe from the ground
-  el("path", {d: "M40 1190 L40 940 C40 900 70 880 110 880 L300 880", fill: "none", stroke: P.ink, "stroke-width": 56, "stroke-linejoin": "round"}, svg);
-  el("path", {d: "M40 1190 L40 940 C40 900 70 880 110 880 L300 880", fill: "none", stroke: P.wallShade, "stroke-width": 46, "stroke-linejoin": "round"}, svg);
-  S.gas = [];
-  var pts = [[40, 1150], [40, 1090], [40, 1030], [40, 970], [74, 902], [140, 880], [200, 880], [260, 880]];
-  pts.forEach(function (p) { S.gas.push(el("circle", {cx: p[0], cy: p[1], r: 14, fill: P.teal, stroke: P.ink, "stroke-width": 2})); svg.appendChild(S.gas[S.gas.length - 1]); });
-  // 2. the turbine housing, cut open to show the rotors
-  el("rect", {x: 300, y: 800, width: 340, height: 240, rx: 14, fill: P.teal, stroke: P.ink, "stroke-width": LW}, svg);
-  el("rect", {x: 326, y: 826, width: 288, height: 188, rx: 8, fill: P.tealShade, stroke: P.ink, "stroke-width": 2.6}, svg);
-  S.puffs = [];
-  for (var q = 0; q < 8; q++) S.puffs.push(el("circle", {cx: 580, cy: 730, r: 10, fill: P.wallShade, stroke: P.ink, "stroke-width": 2}, svg));
-  el("path", {d: "M560 800 L560 740 L600 740 L600 800", fill: P.mud, stroke: P.ink, "stroke-width": LW}, svg);
-  S.rotors = [];
-  [[388, 920, 66], [470, 920, 58], [548, 920, 50]].forEach(function (q, i) {
-    var g = el("g", {}, svg);
-    el("circle", {cx: 0, cy: 0, r: q[2], fill: P.night, stroke: P.ink, "stroke-width": 2.6}, g);
-    var d = "";
-    for (var b = 0; b < 9; b++) {
-      var a = b * 2 * Math.PI / 9, a2 = a + 0.3;
-      d += "M0 0 L" + (Math.cos(a) * (q[2] - 4)).toFixed(1) + " " + (Math.sin(a) * (q[2] - 4)).toFixed(1) +
-           " L" + (Math.cos(a2) * (q[2] - 4)).toFixed(1) + " " + (Math.sin(a2) * (q[2] - 4)).toFixed(1) + " Z ";
-    }
-    el("path", {d: d, fill: P.salt, stroke: P.ink, "stroke-width": 1.8}, g);
-    el("circle", {cx: 0, cy: 0, r: 10, fill: P.mud, stroke: P.ink, "stroke-width": 2}, g);
-    S.rotors.push({g: g, x: q[0], y: q[1], k: 1 + i * 0.25});
+  S.cam = el("g", {}, svg);
+  var c = S.cam;
+  el("rect", {x: -400, y: 0, width: 1880, height: 1350, fill: P.wall}, c);
+  el("rect", {x: -400, y: 132, width: 1880, height: 16, fill: P.wallShade, stroke: P.ink, "stroke-width": 2}, c);
+  el("rect", {x: -400, y: 148, width: 1880, height: 1200, fill: P.wallShade}, c);
+  for (var v = -2; v < 10; v++) el("path", {d: "M" + (70 + v * 160) + " 148 V1350", stroke: P.wall, "stroke-width": 4}, c);
+  [250, 540, 830].forEach(function (x) {
+    el("rect", {x: x - 128, y: 210, width: 256, height: 700, rx: 28, fill: P.tealShade, stroke: P.ink, "stroke-width": LW}, c);
   });
-  // 3. the power line to the computer hall, in the accent, pulsing segment by segment
-  S.cable = [];
-  for (var k = 0; k < 6; k++) {
-    S.cable.push(el("rect", {x: 642 + k * 10, y: 904, width: 8, height: 32, fill: P.mudShade, stroke: P.ink, "stroke-width": 1.6}, svg));
-  }
-  // the computer hall: racks of machines, their lights working, fans on the roof
-  el("rect", {x: 710, y: 760, width: 340, height: 430, fill: P.night, stroke: P.ink, "stroke-width": LW}, svg);
-  S.leds = [];
-  for (var rk = 0; rk < 4; rk++) {
-    var rx = 728 + rk * 80;
-    el("rect", {x: rx, y: 800, width: 66, height: 372, fill: P.nightShade, stroke: P.ink, "stroke-width": 2.4}, svg);
-    for (var row = 0; row < 14; row++) for (var col = 0; col < 3; col++) {
-      S.leds.push(el("rect", {x: rx + 8 + col * 18, y: 812 + row * 26, width: 14, height: 10, fill: P.tealShade}, svg));
-    }
-  }
-  S.fans = [];
-  [800, 960].forEach(function (fx) {
-    el("rect", {x: fx - 52, y: 724, width: 104, height: 36, fill: P.wallShade, stroke: P.ink, "stroke-width": 2.4}, svg);
-    var g = el("g", {}, svg);
-    el("path", {d: "M-40 0 L40 0 M0 -12 L0 12", stroke: P.ink, "stroke-width": 7, "stroke-linecap": "round"}, g);
-    S.fans.push({g: g, x: fx, y: 742});
-  });
-  // the reading on the housing: output in megawatts
-  el("rect", {x: 318, y: 742, width: 220, height: 50, rx: 6, fill: P.ink, stroke: P.ink, "stroke-width": 2}, svg);
-  el("path", {d: "M428 792 L428 800", stroke: P.ink, "stroke-width": 6}, svg);
-  S.mw = txt(svg, 520, 782, "0 MW", {"font-family": "JetBrains Mono", "font-weight": 700, "font-size": 40, fill: P.orange, "text-anchor": "end"});
-  chip(svg, "UP TO 35 GAS TURBINES", "NEWSWEEK", 150, 226);
+  S.L = person(c, 250, NECK, SC, Object.assign({cut: 330}, LOOKS.L));
+  S.C = person(c, 540, NECK, SC, Object.assign({cut: 330}, LOOKS.C));
+  S.R = person(c, 830, NECK, SC, Object.assign({cut: 330}, LOOKS.R));
+  // the work badges, held in the left hand
+  S.cards = [S.C, S.R].map(function (p) { return {p: p, card: heldCard(p.L.hand)}; });
+  // the desk, below the feed's buttons line
+  el("rect", {x: -400, y: 640, width: 1880, height: 60, fill: P.salt, stroke: P.ink, "stroke-width": LW}, c);
+  el("rect", {x: -400, y: 700, width: 1880, height: 700, fill: P.mud, stroke: P.ink, "stroke-width": LW}, c);
   words(KICK, HOOK);
 }
+function arms(p, t, u, seed) {
+  // u 0: the left hand on the desk, the card face down; u 1: the card held up beside the face
+  // the elbow drops out to the side and the forearm stands up, the badge beside the face
+  var aim = [26, 154];
+  var rU = lerp(20, aim[0], u), rF = lerp(-74, aim[1], u);
+  var rH = lerp(0, -4, u);
+  return {lU: rU, lF: rF, lH: rH};
+}
 function frame(t) {
-  // the machine is already turning at frame 0 and runs at full speed by "supercomputer"
-  S.rotors.forEach(function (r) {
-    var ang = 360 * r.k * (0.26 * t + 0.1 * Ease.out(seg(t, 0, PEAK.supercomputer)));   // eased up, then steady
-    tr(r.g, r.x, r.y, ang % 360);
+  var push = Ease.io(seg(t, PEAK.two, PEAK.two + 1.0));
+  setView(S.cam, mixView(V0, V1, push));
+  // all three look up from the agenda on "Starbase"
+  var up = Ease.out(seg(t, PEAK.starbase - 0.45, PEAK.starbase));
+  // the two lift their badges on "work"
+  var lift = Ease.back(seg(t, PEAK.work - 0.42, PEAK.work + 0.06));
+  var look = Ease.io(seg(t, PEAK.work - 0.1, PEAK.work + 0.3));
+  pose(S.L, t, {seed: 2, headY: 12 * (1 - up), headR: 9 * look, headX: 7 * look, mouth: 0.1,
+    lU: 20, lF: -74, rU: -20, rF: 74 + 3 * wave(t, 2.4)});
+  [S.C, S.R].forEach(function (p, i) {
+    var a = arms(p, t, lift, i);
+    pose(p, t, {seed: 3 + i, headY: 12 * (1 - up) - 3 * lift, headR: (i ? -3 : 2) * lift, mouth: 0.1,
+      lU: a.lU, lF: a.lF, lH: a.lH, rU: -20, rF: 74 + 3 * wave(t, 2.1, i * 0.4)});
   });
-  S.fans.forEach(function (f, i) { tr(f.g, f.x, f.y, 0, Math.cos(2 * Math.PI * (t * 1.6 + i * 0.3)), 1); });
-  // gas moves in as pulses that swell and shrink along the pipe
-  S.gas.forEach(function (c, i) {
-    var p = 0.5 + 0.5 * Math.sin(2 * Math.PI * (t * 1.4 - i * 0.16));
-    attr(c, "r", (7 + 12 * p).toFixed(2));
-    attr(c, "fill", p > 0.55 ? P.teal : P.wallShade);
-  });
-  // power along the cable, segment after segment
-  S.cable.forEach(function (c, i) {
-    var p = (t * 3 - i * 0.18) % 1;
-    attr(c, "fill", p < 0.45 ? P.orange : P.mudShade);
-  });
-  // the computer lights: dark before the power arrives, all working by "supercomputer"
-  var lit = Ease.out(seg(t, 0.2, PEAK.supercomputer));
-  S.leds.forEach(function (l, i) {
-    var on = (i / S.leds.length) < lit && hash(i * 7 + Math.floor(t * 9)) > 0.38;
-    attr(l, "fill", on ? P.wall : P.tealShade);
-  });
-  // 35 enclosures light in a wave on "permit"
-  S.units.forEach(function (u, i) {
-    var a = PEAK.permit - 0.9 + i * 0.026;
-    attr(u, "fill", t >= a ? (hash(i + Math.floor(t * 4)) > 0.15 ? P.orange : P.orangeShade) : P.mudShade);
-  });
-  S.puffs.forEach(function (c, i) {
-    var u = ((t / 2.4) + i / 8) % 1;
-    attr(c, "cy", (728 - 400 * u).toFixed(1));
-    attr(c, "cx", (580 + 60 * u + 14 * Math.sin(2 * Math.PI * (u * 2 + i * 0.2))).toFixed(1));
-    attr(c, "r", (12 + 46 * u).toFixed(1));
-    attr(c, "opacity", u > 0.85 ? 0 : 1);
-  });
-  var mw = Math.round(750 * Ease.io(seg(t, 0.1, PEAK.permit + 0.1)));
-  S.mw.textContent = mw + " MW";
 }
 rig(12, build, frame);
 

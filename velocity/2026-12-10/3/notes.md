@@ -1,33 +1,23 @@
-# velocity-2026-12-10-3 notes
+# velocity-2026-12-10-3 notes (round 1 director pass)
 
-**Take.** SpaceX's $24 billion gas-fired AI power plant got its tax break from a Starbase commission where two of three members work for SpaceX, 22 days after Cameron County refused to even hold the hearing.
+**Take.** Starbase's city commission, two of whose three members work for SpaceX, approved a city tax break for SpaceX's $24 billion AI campus. Twenty-two days earlier Cameron County voted 3 to 2 against even hearing a separate county break.
 
-**Format.** A coded, voiced video. Seven SVG scenes (1080x1350, 12 s rigs) plus hero.html. Chamber, then the mechanism cutaway (gas in, turbines, power out to racks), then the county refusal, the badges in close-up against the chamber's back wall, what SpaceX promises, what Starbase gets, and the question on the street outside city hall (two neighbours, one with a SpaceX badge, at the posted notice). No loop back to frame 0. Sourced chips are on scenes 1 to 6. No map. No Musk likeness. No logo. Brownsville is not in any headline.
+**Format.** Six SVG scenes (1080x1350, 12 s rigs, window.txMotion kept). Each scene is a new fact. hero.html is untouched. About 35.3 s, estimated.
+1. The agreement with its site plan (35 turbines, gas line, power line into a computer hall). $24B · PER CITY NOTICE lands on "billion". Cut to a close as a stamp slams into the approval box on "yes".
+2. Three commissioners at the dais. The camera pushes right on "Two" and two of them lift work badges on "work". The third turns to look.
+3. Insert. A request folder is pushed across the county bench under a CAMERON COUNTY plaque. Wide. The vote board flips 3, then 2, then AGAINST. The gavel comes down on "hearing".
+4. A crane lifts a beam over the empty flat on "promises". Low wide on a steel frame, a beam seats on "$5" with sparks. $5B lands, then 100, and 100 hard hats fill in.
+5. A city clerk raises the signed agreement on "deal". Close on a tray as 26 vouchers stack, the 26th on "26". OVER $556M lands on "million". A clip snaps on "2051".
+6. Outside city hall a worker lifts a badge on "workers" and raises a hand on "vote". The neighbour turns to look. The camera pushes into the posted agreement and lands it where frame 0 shows it, so the loop restarts on the same page.
 
-**Fair point against (carried in copy).** At least $5B and 100 jobs. SpaceX pays for roads and utilities. Over $556M is guaranteed through 2051. County and school taxes stay.
+**Layout (T4/T5).** All words and acting sit in the scene strip y 190 to 310, x 180 to 850. That maps to reel y about 905 to 1035, inside 240 to 1248 and above the caption band. Labels are 50 px, numbers 84 px, the plaque 50 px and the board digits 100 px. Bodies and sets run under the band. Kickers are the opening words of each headline, so the engine's text never shows a payoff early (P4). Every headline is a setup or a question. The payoffs are in the bodies and land in the picture on the word.
 
-**Claims cut.**
-- Landfill: unconfirmed, and the X post refused the fetch.
-- Starbase vote count: no source gives it.
-- Fuel cell permit: only one source.
-- City abatement length and percent: only one source. The 10-year 100% figure was the county request.
-- About 500 residents: one source, from 2025.
+**Facts settled this round.** No copy says Starbase gave the same break the county turned down. The county vote is now "a separate county break". No copy says the SpaceX-employee commissioners voted. LinkedIn says no record lists the roll call or any recusal. The mayor is one of the two SpaceX employees, not a third. "$24 billion AI campus" replaces "AI power plant", and the long posts say first phases. The zero-tax intent is in LinkedIn and YouTube only, as a non-binding resolution. It is cut from the voice and the pictures, along with the old tax bill. "Guarantees" is gone from Facebook. Unsourced LinkedIn lines are cut. c11 and c13 moved to claims.json's cut list. c12's credit is fixed.
 
-**Date fix.** The brief said Tuesday. Every source says Wednesday, December 9. The copy says Wednesday.
+**Timing is estimated.** Every PEAK in the scene scripts (seconds from slide start) and every start_s, peak_s, accent_word_s and hook_answered_at_s in scene_plan.json is an estimate at 2.6 words a second, from /home/claude/work/d3/est.py. Re-key them against words.json once the voice is re-recorded. Slide starts are estimated at 0, 5.71, 10.46, 16.37, 22.66 and 31.67. Edit the PEAK lines in `_src/build_r1.py` and run `python3 _src/build_r1.py`. `_src/build.py` is the old seven-scene source, kept for reference. Do not run it, because it would overwrite the new scenes.
 
-**vo_script deviation.** deck_reel/reel_voice voices headline plus the first sentence of the body. So each vo_script line is the real spoken line: headline, a period, then the body. Scene 7 is only the question, because its body equals its headline. scene_plan lines match that, so `director_room check --plan-only` passes against the real voice.
+**Needs a render.** scene-01..06.png, the -plate.png and the -plate.mp4 files are stale. They are from the old cut. scene-07 and its files are deleted. Frames were checked only with a librsvg preview. librsvg ignores font-stretch, so label text overlaps in the preview. The label boxes are measured for Archivo at 64% width and fit in a browser. Thumbnail differences between scenes in the preview are all above 12, against a floor of 6.
 
-**Fill after alignment.**
-- Every `start_s`, `end_s`, `duration_s`, `accent_word_s`, `peak_s`, `at_s` and `hook_answered_at_s` in scene_plan.json. These are estimates at 2.85 words per second. Total about 56.6 s.
-- `music.bpm` is null.
-- The `PEAK` values at the top of each scene script in `_src/build.py` are seconds from scene start, keyed to the same words.
-- Then `python3 _src/build.py` and `python3 _src/plan.py`. plan.py reads `_src/timing_est.json`, so drop the real word times there in the same shape.
+**Outside this folder.** The site page https://texasaidocket.com/item/tx-2026-0246/ still says the vote is pending (fact checker note 3). Update it before publishing.
 
-**Uncertain.**
-- Commission makeup is from November reporting (Newsweek, Tribune).
-- The mayor's quote is from KRGV only, so it is used only as attributed.
-- The seven-day dedupe could not run because the Upload-Post host is blocked here. check-copy is clean apart from that story check.
-- Some object lettering sits in the lower plate, outside the T4 zone, and may sit under the caption band: MW panel, vote board, NO HEARING, bill rows.
-- No browser was available, so frames were checked with a rough rasterizer only. Give the scenes a real render look.
-
-**Redraw after the first real render.** Scene 7 is a new picture (street, two neighbours, the posted notice), with no AYE or NAY and no vote tally. Scene 4 is a close-up on the badges against the back wall, so it no longer repeats scene 1. Hands that slid under papers in scenes 1, 3 and 6 now rest on top. Scene 5's free arm hangs naturally. Scene 6's window moved below the chip. LinkedIn copy no longer says three commissioners voted.
+Originals of every file changed this round are in `_src/r0_backup/`.

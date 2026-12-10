@@ -208,188 +208,164 @@ function rig(seconds, build, frame) {
 
 </script>
 <script>
-var KICK = "STARBASE, WEDNESDAY NIGHT", HOOK = "Who gets to say yes to SpaceX?";
+var KICK = "TAX BREAK", HOOK = "Tax break for SpaceX's $24 billion AI campus";
 
-/* The Starbase commission chamber at 7 p.m., a window onto the Boca Chica flat behind the dais. */
-function chamber(svg, o) {
-  o = o || {};
-  var g = el("g", {}, svg);
-  el("rect", {x: 0, y: 0, width: 1080, height: 1350, fill: P.night}, g);
-  // outside, through the window: night sky, the salt flat, the Gulf, survey stakes, the tower
-  var win = el("g", {}, g);
-  el("rect", {x: 30, y: 226, width: 1020, height: 440, fill: P.night}, win);
-  for (var i = 0; i < 26; i++) {
-    var sx = 50 + hash(i + 3) * 980, sy = 330 + hash(i + 40) * 170;
-    el("rect", {x: sx.toFixed(1), y: sy.toFixed(1), width: 3, height: 3, fill: P.wallShade}, win);
-  }
-  el("path", {d: "M30 548 L1050 548 L1050 666 L30 666 Z", fill: P.salt, stroke: P.ink, "stroke-width": LW}, win);
-  el("path", {d: "M600 548 L1050 548 L1050 574 C930 570 760 566 600 562 Z", fill: P.teal, stroke: P.ink, "stroke-width": 2.4}, win);
-  el("path", {d: "M30 600 C300 590 600 604 1050 596 L1050 666 L30 666 Z", fill: P.saltShade}, win);
-  for (var k = 0; k < 7; k++) {   // survey stakes marking the site
-    var x = 280 + k * 46, y = 586 + (k % 2) * 10;
-    el("path", {d: "M" + x + " " + y + " L" + x + " " + (y - 34), stroke: P.ink, "stroke-width": 3}, win);
-    el("path", {d: "M" + x + " " + (y - 34) + " l16 5 l-16 5 Z", fill: P.wall, stroke: P.ink, "stroke-width": 1.6}, win);
-  }
-  // the launch tower, lattice in ink
-  var tw = el("g", {}, win);
-  el("path", {d: "M840 548 L846 316 L884 316 L890 548 Z", fill: P.nightShade, stroke: P.ink, "stroke-width": LW}, tw);
-  var d = "";
-  for (var yy = 330; yy < 540; yy += 26) d += "M842 " + yy + " L888 " + (yy + 26) + " M888 " + yy + " L842 " + (yy + 26) + " ";
-  el("path", {d: d, stroke: P.mud, "stroke-width": 2, fill: "none"}, tw);
-  var towerLight = el("circle", {cx: 865, cy: 306, r: 9, fill: P.wall, stroke: P.ink, "stroke-width": 2}, tw);
-  // windsock on its pole at the site edge
-  el("path", {d: "M150 600 L150 330", stroke: P.ink, "stroke-width": 5}, win);
-  var sock = el("path", {d: "", fill: P.wall, stroke: P.ink, "stroke-width": 2.6, "stroke-linejoin": "round"}, win);
-  var stripes = el("path", {d: "", fill: P.saltShade, stroke: P.ink, "stroke-width": 1.6}, win);
-  // window frame and mullions
-  el("path", {d: "M30 226 h1020 v440 h-1020 Z M366 226 v440 M714 226 v440", fill: "none", stroke: P.wallShade, "stroke-width": 14}, g);
-  el("path", {d: "M30 226 h1020 v440 h-1020 Z M366 226 v440 M714 226 v440", fill: "none", stroke: P.ink, "stroke-width": 2}, g);
-  // the wall under the window and the sill
-  el("rect", {x: 0, y: 666, width: 1080, height: 330, fill: P.wall}, g);
-  el("rect", {x: 0, y: 666, width: 1080, height: 16, fill: P.wallShade, stroke: P.ink, "stroke-width": 2}, g);
-  el("rect", {x: 0, y: 0, width: 30, height: 866, fill: P.wall}, g);
-  el("rect", {x: 1050, y: 0, width: 30, height: 866, fill: P.wall}, g);
-  el("rect", {x: 0, y: 0, width: 1080, height: 226, fill: P.night}, g);
-  // chair backs
-  [230, 540, 860].forEach(function (cx) {
-    el("rect", {x: cx - 112, y: 742, width: 224, height: 260, rx: 22, fill: P.tealShade, stroke: P.ink, "stroke-width": LW}, g);
-  });
-  return {g: g, sock: sock, stripes: stripes, towerLight: towerLight};
+/* ---- round 1 helpers ---- */
+/* Two-bone reach for a person's arm. dx, dy: target from the shoulder in the person's own units.
+ * bend +1 or -1 picks the elbow side. Returns [upper, fore] in pose() degrees. */
+function ik(dx, dy, bend) {
+  var L1 = 96, L2 = 98, d = Math.sqrt(dx * dx + dy * dy);
+  var dc = Math.max(Math.abs(L1 - L2) + 1, Math.min(L1 + L2 - 1, d));
+  var base = Math.atan2(-dx, dy);
+  var a = Math.acos((L1 * L1 + dc * dc - L2 * L2) / (2 * L1 * dc));
+  var tu = base + bend * a;
+  var ex = -L1 * Math.sin(tu), ey = L1 * Math.cos(tu);
+  var tf = Math.atan2(-(dx - ex), dy - ey);
+  return [tu * 180 / Math.PI, (tf - tu) * 180 / Math.PI];
 }
-function sockAt(set, t) {
-  var x0 = 152, y0 = 338, n = 10, len = 150, top = [], bot = [];
-  for (var i = 0; i <= n; i++) {
-    var u = i / n, x = x0 + u * len, r = 20 - 9 * u;
-    var y = y0 + 16 * u * u + 12 * u * Math.sin(2 * Math.PI * (t / 0.9 - u * 1.4));
-    top.push([x, y - r]); bot.push([x, y + r]);
-  }
-  var d = "M" + top.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" L") +
-    " L" + bot.reverse().map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" L") + " Z";
-  attr(set.sock, "d", d);
-  bot.reverse();
-  var s = "";
-  [3, 7].forEach(function (i) {
-    s += "M" + top[i][0].toFixed(1) + " " + top[i][1].toFixed(1) + " L" + top[i + 1][0].toFixed(1) + " " + top[i + 1][1].toFixed(1) +
-      " L" + bot[i + 1][0].toFixed(1) + " " + bot[i + 1][1].toFixed(1) + " L" + bot[i][0].toFixed(1) + " " + bot[i][1].toFixed(1) + " Z ";
-  });
-  attr(set.stripes, "d", s);
-  var on = 0.5 + 0.5 * Math.sin(2 * Math.PI * t / 1.6);
-  attr(set.towerLight, "fill", on > 0.5 ? P.wall : P.nightShade);
+function lerp(a, b, u) { return a + (b - a) * u; }
+/* The in-scene camera: scene point (fx, fy) lands at (sx, sy), scaled k. */
+function setView(g, v) {
+  attr(g, "transform", "translate(" + v.sx.toFixed(2) + " " + v.sy.toFixed(2) + ") scale(" + v.k.toFixed(4) +
+    ") translate(" + (-v.fx).toFixed(2) + " " + (-v.fy).toFixed(2) + ")");
 }
-/* The dais: a light wood top the hands rest on, a dark front, blank nameplates. */
-function dais(svg) {
-  var g = el("g", {}, svg);
-  el("path", {d: "M0 990 L1080 990 L1080 1090 L0 1090 Z", fill: P.salt, stroke: P.ink, "stroke-width": LW}, g);
+function mixView(a, b, u) {
+  var k = Math.exp(lerp(Math.log(a.k), Math.log(b.k), u));
+  return {k: k, fx: lerp(a.fx, b.fx, u), fy: lerp(a.fy, b.fy, u), sx: lerp(a.sx, b.sx, u), sy: lerp(a.sy, b.sy, u)};
+}
+/* A label row: parts [{s, size, w, fill}] with widths measured in Archivo 800 at 64% (build_r1.py).
+ * Box top at y, 100 px tall, baseline at y + 78. Hidden until stampIn() lands it on its word. */
+function label(parent, x, y, parts) {
+  var g = el("g", {class: "lbl", opacity: 0}, parent);
+  var total = 36;
+  parts.forEach(function (p) { total += p.w; });
+  el("rect", {x: x, y: y, width: total.toFixed(1), height: 100, fill: P.nightShade, stroke: P.wall, "stroke-width": 3}, g);
+  var cx = x + 18;
+  parts.forEach(function (p) {
+    txt(g, cx.toFixed(1), y + 78, p.s, {"font-family": "Archivo", "font-weight": 800, "font-stretch": "64%",
+      "font-size": p.size, fill: p.fill || P.wall});
+    cx += p.w;
+  });
+  g._cx = x + total / 2; g._cy = y + 50;
   return g;
 }
-function daisFront(svg) {
-  var g = el("g", {}, svg);
-  el("rect", {x: 0, y: 1090, width: 1080, height: 260, fill: P.mud, stroke: P.ink, "stroke-width": LW}, g);
-  el("path", {d: "M0 1104 H1080 M180 1104 V1350 M540 1104 V1350 M900 1104 V1350", stroke: P.mudShade, "stroke-width": 6}, g);
-  [230, 540, 860].forEach(function (cx) {
-    el("rect", {x: cx - 90, y: 1128, width: 180, height: 52, fill: P.wall, stroke: P.ink, "stroke-width": 2.6}, g);
-    el("rect", {x: cx - 62, y: 1148, width: 124, height: 10, fill: P.wallShade}, g);
-  });
+/* Lands a label on its word: up from 1.12x with a small overshoot, opacity in 3 frames before it. */
+function stampIn(g, t, at) {
+  var a = at - 0.1;
+  if (t < a) { attr(g, "opacity", 0); return; }
+  var k = 1 + 0.12 * (1 - Ease.back(seg(t, a, at + 0.14)));
+  attr(g, "opacity", Math.min(1, (t - a) / 0.1).toFixed(3));
+  attr(g, "transform", "translate(" + (g._cx * (1 - k)).toFixed(2) + " " + (g._cy * (1 - k)).toFixed(2) + ") scale(" + k.toFixed(4) + ")");
+}
+/* A work badge card held in a hand group, the right way up when the forearm points up. */
+function heldCard(hand) {
+  var g = el("g", {transform: "rotate(180 0 52)"}, hand);
+  el("rect", {x: -30, y: 12, width: 60, height: 80, rx: 6, fill: P.wall, stroke: P.ink, "stroke-width": 2.6}, g);
+  el("rect", {x: -21, y: 22, width: 24, height: 28, fill: P.wallShade, stroke: P.ink, "stroke-width": 2}, g);
+  el("circle", {cx: -9, cy: 32, r: 6, fill: P.mud}, g);
+  el("path", {d: "M-18 50 C-15 41 -3 41 0 50 Z", fill: P.mud}, g);
+  el("rect", {x: 8, y: 26, width: 13, height: 5, fill: P.ink}, g);
+  el("rect", {x: 8, y: 36, width: 10, height: 5, fill: P.ink}, g);
+  el("rect", {x: -21, y: 60, width: 42, height: 12, fill: P.orange}, g);
+  el("rect", {x: -21, y: 78, width: 28, height: 5, fill: P.ink}, g);
+  // the fist closes over the bottom of the card
+  el("path", {d: "M-15 -6 C-17 10 -13 22 0 24 C13 22 17 10 15 -6 Z", fill: "none"}, hand);
   return g;
 }
-var PEOPLE = {
+/* The agreement page, in its own coordinates (x 120 to 940, y 112 to 1512). The site plan across the
+ * top: 35 turbines (the permit's count), the power line, the computer hall. The empty approval box
+ * at x 450 to 630, y 772 to 858. */
+function agreement(parent) {
+  var g = el("g", {}, parent);
+  el("rect", {x: 136, y: 128, width: 820, height: 1400, fill: P.ink, opacity: 0.35}, g);
+  el("rect", {x: 120, y: 112, width: 820, height: 1400, fill: P.wall, stroke: P.ink, "stroke-width": LW}, g);
+  el("rect", {x: 160, y: 140, width: 300, height: 14, fill: P.wallShade}, g);
+  el("rect", {x: 760, y: 140, width: 140, height: 14, fill: P.wallShade}, g);
+  el("rect", {x: 150, y: 176, width: 760, height: 134, fill: P.salt, stroke: P.ink, "stroke-width": 2.6}, g);
+  var gas = el("path", {d: "M150 300 H600", stroke: P.teal, "stroke-width": 8, "stroke-dasharray": "18 12"}, g);
+  var rotors = [];
+  for (var r = 0; r < 5; r++) for (var c = 0; c < 7; c++) {
+    var x = 186 + c * 56 + (r % 2) * 18, y = 196 + r * 22;
+    el("circle", {cx: x, cy: y, r: 10, fill: P.teal, stroke: P.ink, "stroke-width": 1.8}, g);
+    var rot = el("path", {d: "M0 -8 L2.5 0 L0 8 L-2.5 0 Z M-8 0 L0 -2.5 L8 0 L0 2.5 Z", fill: P.wall}, g);
+    rotors.push({n: rot, x: x, y: y, k: 1 + hash(r * 7 + c) * 0.5});
+  }
+  var power = el("path", {d: "M590 244 H706", stroke: P.orange, "stroke-width": 8, "stroke-dasharray": "14 10"}, g);
+  el("rect", {x: 708, y: 188, width: 192, height: 112, fill: P.night, stroke: P.ink, "stroke-width": 2.6}, g);
+  var leds = [];
+  for (var k = 0; k < 4; k++) {
+    var rx = 718 + k * 46;
+    el("rect", {x: rx, y: 196, width: 38, height: 96, fill: P.nightShade, stroke: P.ink, "stroke-width": 1.6}, g);
+    for (var row = 0; row < 7; row++) for (var col = 0; col < 2; col++)
+      leds.push(el("rect", {x: rx + 5 + col * 16, y: 202 + row * 13, width: 12, height: 7, fill: P.tealShade}, g));
+  }
+  for (var i = 0; i < 13; i++) el("rect", {x: 160, y: 346 + i * 30, width: 700 - (i % 4) * 60, height: 10, fill: P.wallShade}, g);
+  el("path", {d: "M170 858 H400 M680 858 H900", stroke: P.ink, "stroke-width": 3}, g);
+  el("rect", {x: 450, y: 772, width: 180, height: 86, fill: "none", stroke: P.ink, "stroke-width": 3, "stroke-dasharray": "10 7"}, g);
+  var mark = el("g", {opacity: 0}, g);
+  el("rect", {x: 456, y: 778, width: 168, height: 74, fill: "none", stroke: P.orange, "stroke-width": 7}, mark);
+  el("path", {d: "M500 815 L528 840 L584 790", fill: "none", stroke: P.orange, "stroke-width": 11,
+    "stroke-linecap": "round", "stroke-linejoin": "round"}, mark);
+  for (var j = 0; j < 12; j++) el("rect", {x: 160, y: 900 + j * 30, width: 680 - (j % 3) * 80, height: 10, fill: P.wallShade}, g);
+  return {g: g, rotors: rotors, leds: leds, mark: mark, gas: gas, power: power};
+}
+function runPlan(A, t, lit) {
+  A.rotors.forEach(function (r) { tr(r.n, r.x, r.y, (t * 260 * r.k) % 360); });
+  attr(A.gas, "stroke-dashoffset", (-t * 60).toFixed(1));
+  attr(A.power, "stroke-dashoffset", (-t * 90).toFixed(1));
+  A.leds.forEach(function (l, i) {
+    var on = (i / A.leds.length) < lit && hash(i * 7 + Math.floor(t * 8)) > 0.3;
+    attr(l, "fill", on ? P.wall : P.tealShade);
+  });
+}
+var LOOKS = {
   L: {skin: "#C68B67", skinShade: "#A8714F", hair: "#2B1E17", style: "bun", jacket: P.teal, jacketShade: P.tealShade, shirt: P.wall},
-  C: {skin: "#E2B497", skinShade: "#C4967A", hair: "#6B5B4A", style: "short", glasses: true, jacket: P.night, jacketShade: P.nightShade,
-      shirt: P.wall, tie: P.mudShade},
+  C: {skin: "#E2B497", skinShade: "#C4967A", hair: "#6B5B4A", style: "short", glasses: true, jacket: P.night, jacketShade: P.nightShade, shirt: P.wall, tie: P.mudShade},
   R: {skin: "#8D5A3F", skinShade: "#734630", hair: "#1A1412", style: "bald", beard: true, jacket: P.mud, jacketShade: P.mudShade, shirt: P.salt}
 };
-/* Forward kinematics on a person's right arm: where the gavel head is, in scene pixels. */
-function fkRight(p, aU, aF, aH, reach) {
-  function rot(a, v) { var r = a * Math.PI / 180; return [v[0] * Math.cos(r) - v[1] * Math.sin(r), v[0] * Math.sin(r) + v[1] * Math.cos(r)]; }
-  var e = rot(aU, [0, 96]), h = rot(aU + aF, [0, 98]), g = rot(aU + aF + aH, [0, reach]);
-  var lx = 80 + e[0] + h[0] + g[0], ly = 14 + e[1] + h[1] + g[1];
-  return [p.x + p.s * lx, p.y + p.s * ly];
-}
-/* The gavel arm from the strike (0) to straight up (1), kept clear of the next chair. */
-function gavelArm(r) {
-  return [45 - 215 * r, -100 + 90 * r - 40 * Math.sin(Math.PI * r), -45 + 65 * r];
-}
-function gavelIn(p) {
-  var g = el("g", {}, p.R.hand);
-  el("rect", {x: -5, y: 4, width: 10, height: 78, rx: 4, fill: P.mudShade, stroke: P.ink, "stroke-width": 2.4}, g);
-  el("rect", {x: -28, y: 74, width: 56, height: 28, rx: 6, fill: P.mud, stroke: P.ink, "stroke-width": LW}, g);
-  el("rect", {x: -20, y: 74, width: 6, height: 28, fill: P.mudShade}, g);
-  return g;
-}
 
 
-var PEAK = {strike: 3.26, billion: 6.41};
+var PEAK = {billion: 2.65, campus: 4.0, yes: 5.15};
+var CUT = 4.25;                                   // s1-b starts on "Who"
+var VA = {k: 1, fx: 540, fy: 250, sx: 540, sy: 250};
+var VB = {k: 1.4, fx: 540, fy: 815, sx: 540, sy: 252};   // the approval box fills the stage
 var S = {};
 function build() {
   var svg = document.getElementById("art");
-  S.set = chamber(svg);
-  dais(svg);
-  // everything on the desk first, so every hand rests on top of the papers
-  // the sound block where the strike lands, placed by the arm's own reach
-  var hit = fkRight({x: 540, y: 880, s: 1.15}, 45, -100, -45, 88);
-  S.block = el("g", {}, svg);
-  el("ellipse", {cx: hit[0], cy: hit[1] + 30, rx: 50, ry: 9, fill: P.saltShade}, S.block);
-  el("rect", {x: hit[0] - 40, y: hit[1] + 8, width: 80, height: 22, rx: 6, fill: P.mud, stroke: P.ink, "stroke-width": LW}, S.block);
-  // the agreement in front of the chair: a thick stack, the top sheet takes the stamp
-  S.doc = el("g", {}, svg);
-  el("ellipse", {cx: 540, cy: 1062, rx: 120, ry: 12, fill: P.saltShade}, S.doc);
-  el("path", {d: "M440 1012 L640 1012 L660 1058 L420 1058 Z", fill: P.wallShade, stroke: P.ink, "stroke-width": LW, "stroke-linejoin": "round"}, S.doc);
-  el("path", {d: "M444 1004 L636 1004 L654 1048 L426 1048 Z", fill: P.wall, stroke: P.ink, "stroke-width": LW, "stroke-linejoin": "round"}, S.doc);
-  for (var i = 0; i < 4; i++) el("path", {d: "M" + (458 - i * 2) + " " + (1014 + i * 8) + " H" + (560 + i * 2), stroke: P.wallShade, "stroke-width": 4}, S.doc);
-  S.stamp = el("g", {opacity: 0}, S.doc);
-  el("path", {d: "M560 1010 L640 1010 L650 1040 L566 1040 Z", fill: "none", stroke: P.orange, "stroke-width": 5}, S.stamp);
-  el("path", {d: "M578 1018 L632 1018 M580 1030 L628 1030", stroke: P.orange, "stroke-width": 5}, S.stamp);
-  // the left commissioner's copy, its pages turning
-  S.copy = el("g", {}, svg);
-  el("ellipse", {cx: 250, cy: 1060, rx: 104, ry: 10, fill: P.saltShade}, S.copy);
-  el("path", {d: "M160 1010 L340 1010 L352 1052 L148 1052 Z", fill: P.wall, stroke: P.ink, "stroke-width": LW, "stroke-linejoin": "round"}, S.copy);
-  el("path", {d: "M250 1010 L250 1052", stroke: P.ink, "stroke-width": 2}, S.copy);
-  S.page = el("path", {d: "", fill: P.wall, stroke: P.ink, "stroke-width": 2.6, "stroke-linejoin": "round"}, S.copy);
-  S.pageLine = el("path", {d: "", stroke: P.wallShade, "stroke-width": 4}, S.copy);
-  S.L = person(svg, 230, 880, 1.15, Object.assign({cut: 96}, PEOPLE.L));
-  S.C = person(svg, 540, 880, 1.15, Object.assign({cut: 96, badge: P.mudShade, badgeDrop: 30}, PEOPLE.C));
-  S.R = person(svg, 860, 880, 1.15, Object.assign({cut: 96, badge: P.mudShade, badgeDrop: 30}, PEOPLE.R));
-  gavelIn(S.C);
-  // the right commissioner's microphone on his right, clear of his badge; his right hand holds its stem
-  S.mic = el("g", {}, svg);
-  el("rect", {x: 910, y: 1056, width: 48, height: 14, rx: 4, fill: P.nightShade, stroke: P.ink, "stroke-width": 2.4}, S.mic);
-  el("path", {d: "M934 1058 C930 1010 918 976 904 950", stroke: P.ink, "stroke-width": 5, fill: "none"}, S.mic);
-  el("rect", {x: 886, y: 914, width: 28, height: 34, rx: 12, fill: P.nightShade, stroke: P.ink, "stroke-width": 2.6, transform: "rotate(-20 900 931)"}, S.mic);
-  S.micLight = el("rect", {x: 942, y: 1060, width: 10, height: 6, fill: P.wall}, S.mic);
-  daisFront(svg);
-  chip(svg, "$24B INITIAL PHASES", "CITY NOTICE", 150, 226);
+  el("rect", {x: 0, y: 0, width: 1080, height: 1350, fill: P.mud}, svg);
+  S.cam = el("g", {}, svg);
+  for (var i = 0; i < 9; i++) el("path", {d: "M-200 " + (60 + i * 170) + " C300 " + (40 + i * 170) + " 700 " + (90 + i * 170) + " 1300 " + (70 + i * 170),
+    stroke: P.mudShade, "stroke-width": 6, fill: "none"}, S.cam);
+  S.A = agreement(S.cam);
+  S.tag = label(S.cam, 190, 188, [{s: "$24B", size: 84, w: 145.9}, {s: " · PER CITY NOTICE", size: 50, w: 330.9, fill: P.salt}]);
+  // the hand with the rubber stamp, screen-fixed, seen only in the close
+  S.hand = el("g", {visibility: "hidden"}, svg);
+  el("path", {d: "M560 150 C600 60 700 -20 820 -80 L960 -10 C840 40 700 110 640 190 Z", fill: P.teal, stroke: P.ink, "stroke-width": LW, "stroke-linejoin": "round"}, S.hand);
+  el("path", {d: "M600 168 C640 120 700 76 760 44", stroke: P.tealShade, "stroke-width": 10, fill: "none"}, S.hand);
+  el("rect", {x: 418, y: 196, width: 244, height: 76, rx: 8, fill: P.mud, stroke: P.ink, "stroke-width": LW}, S.hand);
+  el("rect", {x: 412, y: 268, width: 256, height: 34, rx: 4, fill: P.ink}, S.hand);
+  el("rect", {x: 524, y: 120, width: 32, height: 80, fill: P.mudShade, stroke: P.ink, "stroke-width": 2.6}, S.hand);
+  el("ellipse", {cx: 540, cy: 112, rx: 48, ry: 30, fill: P.mud, stroke: P.ink, "stroke-width": LW}, S.hand);
+  el("path", {d: "M500 132 C498 96 520 78 548 80 C584 82 600 110 596 140 C590 170 520 176 504 156 Z", fill: "#C68B67", stroke: P.ink, "stroke-width": LW, "stroke-linejoin": "round"}, S.hand);
+  el("path", {d: "M512 120 C530 116 556 118 586 124 M510 140 C530 136 556 138 584 142", stroke: P.ink, "stroke-width": 2.2, fill: "none"}, S.hand);
   words(KICK, HOOK);
 }
-function pageAt(t) {
-  var period = 1.25, u = Ease.io(seg(t % period, 0.1, 0.85));
-  var x0 = 250, w = 92, lift = 46 * Math.sin(Math.PI * u), xr = x0 + w * Math.cos(Math.PI * u);
-  var d = "M" + x0 + " 1012 L" + x0 + " 1050 L" + (xr + (xr > x0 ? 10 : -10)).toFixed(1) + " " + (1050 - lift).toFixed(1) +
-          " L" + xr.toFixed(1) + " " + (1012 - lift).toFixed(1) + " Z";
-  attr(S.page, "d", d);
-  attr(S.pageLine, "d", "M" + (x0 + (xr - x0) * 0.2).toFixed(1) + " " + (1024 - lift * 0.5).toFixed(1) + " L" + (x0 + (xr - x0) * 0.8).toFixed(1) + " " + (1024 - lift).toFixed(1));
-  return u;
-}
 function frame(t) {
-  sockAt(S.set, t);
-  var u = pageAt(t);
-  // centre: the gavel rises from frame 0, swings down on "approved", bounces, rests, then lifts a little
-  var up = Ease.out(seg(t, 0, PEAK.strike - 0.45));
-  var down = Ease.inn(seg(t, PEAK.strike - 0.32, PEAK.strike));
-  var bounce = Ease.bump(t, PEAK.strike, PEAK.strike + 0.28) * 0.12;
-  var rest = Ease.io(seg(t, PEAK.strike + 2.6, PEAK.strike + 3.6)) * 0.25 * (0.6 + 0.4 * wave(t, 2.2));
-  var raise = Math.max(0, Math.min(1, (0.82 + 0.18 * up) * (1 - down) + bounce + rest));
-  var A = gavelArm(raise);
-  pose(S.C, t, {seed: 1, rU: A[0], rF: A[1], rH: A[2], lU: 18, lF: -78, mouth: talk(t, PEAK.strike + 0.4, PEAK.strike + 2.2, 1),
-    headR: -4 * Ease.bump(t, PEAK.strike - 0.6, PEAK.strike + 0.6), badgeR: 5 * wave(t, 1.9)});
-  attr(S.stamp, "opacity", t >= PEAK.strike ? 1 : 0);
-  // left: reads, the right hand riding the turning page from the right leaf to the left, always on the desk
-  pose(S.L, t, {seed: 2, lU: 16, lF: -80, rU: -45 + 17 * u, rF: 100 - 2 * u - 6 * Math.sin(Math.PI * u), headR: 3, headY: 4,
-    mouth: 0.1});
-  // right: speaks into the microphone, his right hand on its stem, his left resting on the desk
-  var g = wave(t, 1.7, 0.2);
-  pose(S.R, t, {seed: 3, lU: -12, lF: -48 + 3 * wave(t, 2.6), rU: -45 - 2 * g, rF: 100 + 3 * g, rH: -10, headR: 6, headX: 4,
-    mouth: talk(t, 0.0, PEAK.strike - 0.5, 3) + talk(t, PEAK.billion - 0.4, 12, 5) * 0.8, badgeR: 6 * wave(t, 2.3, 0.4)});
-  attr(S.micLight, "fill", (t < PEAK.strike - 0.5 || t > PEAK.billion - 0.4) ? P.orange : P.wallShade);
+  var close = t >= CUT;
+  setView(S.cam, close ? VB : VA);
+  attr(S.hand, "visibility", close ? "visible" : "hidden");
+  runPlan(S.A, t, Ease.out(seg(t, PEAK.campus - 0.55, PEAK.campus)));
+  stampIn(S.tag, t, PEAK.billion);
+  // the stamp: already coming down at the cut, a short lift for the swing, the slam on "yes", then up off the page
+  var hover = -150 + 8 * wave(t, 1.3);
+  var rise = -60 * Ease.out(seg(t, PEAK.yes - 0.42, PEAK.yes - 0.14));
+  var slam = (150 + 60) * Ease.inn(seg(t, PEAK.yes - 0.14, PEAK.yes));
+  var settle = Ease.bump(t, PEAK.yes, PEAK.yes + 0.16) * -10;
+  var lift = -170 * Ease.out(seg(t, PEAK.yes + 0.2, PEAK.yes + 0.75));
+  var enter = -60 * (1 - Ease.out(seg(t, CUT, CUT + 0.35)));
+  var dy = t < PEAK.yes ? hover + rise + slam + enter : settle + lift + 6 * wave(t, 1.7) * seg(t, PEAK.yes + 0.75, PEAK.yes + 1.2);
+  tr(S.hand, 0, dy, 0);
+  attr(S.A.mark, "opacity", t >= PEAK.yes ? 1 : 0);
 }
 rig(12, build, frame);
 
