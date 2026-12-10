@@ -1,41 +1,43 @@
 {
  "video": "out/velocity/2026-12-10/2/reel.mp4",
- "video_sha256": "3b1cf5910a9296bb42abc3983eba65a2d2a97acaad2dd187b17d714b901235d0",
+ "video_sha256": "337e76fd136a1a9230e1fd03200da7003651401690bba0bbc8c53b67da292243",
  "passed": true,
  "check_version": 1,
  "sound": {
-  "duration_s": 24.0,
+  "duration_s": 40.7,
   "music_expected": true,
   "speech_from": "words.json",
-  "opening_db": -23.0,
-  "first_sound_s": 0.04,
-  "speech_s": 23.8,
-  "speech_share": 0.992,
-  "pauses": 0,
-  "voice_to_music_db": 17.3,
+  "opening_db": -27.5,
+  "first_sound_s": 0.0,
+  "speech_s": 39.6,
+  "speech_share": 0.973,
+  "pauses": 1,
+  "voice_to_music_db": 18.2,
   "clash_share": 0.0,
-  "voice_db": -14.9,
-  "clipped_share": 1e-05,
+  "voice_db": -19.2,
+  "clipped_share": 2e-05,
+  "music_stem": "out/velocity/2026-12-10/2/reel.music.wav",
+  "music_first_sound_s": 0.01,
   "music_file": "out/velocity/2026-12-10/2/reel.beat.mp3",
   "ending_match": 1.0,
-  "ending_from_file_s": 62.23,
-  "ending_until_file_s": 64.23,
-  "file_hit_s": 62.76,
-  "file_end_s": 64.23,
+  "ending_from_file_s": 36.86,
+  "ending_until_file_s": 38.86,
+  "file_hit_s": 37.26,
+  "file_end_s": 39.5,
   "ending_gain_drop_db": 0.0,
   "ending_stem": "out/velocity/2026-12-10/2/reel.bed.wav"
  },
  "motion": {
-  "seconds_checked": 23.9,
-  "cuts": 1,
-  "transition_s": 1.4,
-  "acting_share": 0.929,
-  "slide_share": 0.067,
-  "still_share": 0.004,
+  "seconds_checked": 40.5,
+  "cuts": 5,
+  "transition_s": 1.7,
+  "acting_share": 0.885,
+  "slide_share": 0.063,
+  "still_share": 0.052,
   "acting_shot_share": 1.0,
   "dead_shots": []
  },
- "timeline": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA~AAAA~~AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA|~~AAAAsAAsAAssssAAAAAAAsAAAAsAAAAsA.As~~~AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA~~AAAAAAAAAAAAAAAAAAAAAAAAAAAAsAsAssA~~~AAAAAAAAAAAAAAAAA~AAAAAAAAAAAAAAAAAsAAAAA",
+ "timeline": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA~AAAAAAAAAAAAAAAAA~~~AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAA|sAAAAAAAAAAAAAAAAAAAs.||~~AAAAAAsssAsAsAAAAAAAAAAsAAAAAAAAAAAsAAA.AAsAAAA.AA.ssAs..sAA...AA~~~AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA~AsAAAAAAAAAsA~~~AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsAAAsA|AsAAAAA..A.AA..sAAAsAAAA......A~~~AAAAAAAAAAAAAAAAAA~AAAAAAAAAAAAAAAAAAAAAAAAAsAAA|AAAAAAsAAAAAA",
  "problems": [],
  "work_orders": [],
  "mix": {
@@ -43,11 +45,11 @@
   "between_db": -4.0,
   "fade_in": 0.15,
   "beat_file": "out/velocity/2026-12-10/2/reel.beat.mp3",
-  "beat_sha256": "d46dbcaa68a2b19b57c1439674fc91839d3b7cff089b3ac9be557572b85a0413",
+  "beat_sha256": "6b32a2eba2fc38267b53ea0222244fad35d999d170d08dfa2b796f58a939f42c",
   "beat": {
    "lane": "pop_dance",
    "model": "lyria-3.5",
-   "prompt": "An upbeat modern pop and dance instrumental, 118 BPM, bright and confident. Punchy kick, crisp claps on two and four, a bouncy synth bass line, shimmering plucked synths and warm chords, polished radio-ready production that makes people move. Instrumental only: no vocals, no vocal chops, no lyrics, no spoken words. About 25 seconds long. It starts on the groove within the first second with no slow intro, holds steady energy all the way through and ends on a clear final hit on the downbeat that rings out, never a fade out."
+   "prompt": "An upbeat modern pop and dance instrumental, 118 BPM, bright and confident. Punchy kick, crisp claps on two and four, a bouncy synth bass line, shimmering plucked synths and warm chords, polished radio-ready production that makes people move. Instrumental only: no vocals, no vocal chops, no lyrics, no spoken words. About 41 seconds long. It starts on the groove within the first second with no slow intro, holds steady energy all the way through and ends on a clear final hit on the downbeat that rings out, never a fade out. It sits under a spoken voiceover, so keep the midrange open and avoid a busy lead melody that would compete with speech."
   }
  },
  "sound_orders": [],
@@ -56,6 +58,12 @@
   {
    "at": "2026-12-10T20:29:39+00:00",
    "video_sha256": "3b1cf5910a9296bb42abc3983eba65a2d2a97acaad2dd187b17d714b901235d0",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "at": "2026-12-10T21:08:44+00:00",
+   "video_sha256": "337e76fd136a1a9230e1fd03200da7003651401690bba0bbc8c53b67da292243",
    "passed": true,
    "problems": []
   }
