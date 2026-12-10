@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- velocity-2026-12-10-1 scene 6 of 6. The College Station ISD boardroom on December 10. 167 pops on "167"; the 125 seats fill on "125"; the -->
+<!-- velocity-2026-12-10-1 scene 6 of 6. The College Station ISD boardroom on December 10 (round 2, t = 0 at 35.90 s in the reel). 167 lands on "167" -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -20,6 +20,7 @@
 <div class="kick" id="kick">DECEMBER 10 HEARINGS</div>
 <h1 class="hook" id="hook">167 unofficial sign-ups. 125 seats.</h1>
 <script>
+
 // Shared drawing kit for velocity-2026-12-10-1 (College Station ISD and the TSMC school tax limit).
 // Flat printed look: one fill per shape, ink line, no gradients. Every motion is eased or sinusoidal.
 const C = {ink:'#1E1B18', cream:'#F1E8D4', straw:'#CDA85C', oak:'#59683A', dusk:'#36506F', wood:'#8B5B36', accent:'#D2462A'};
@@ -148,30 +149,102 @@ function fitHook() {
   while (h.offsetHeight > 160 && size > 56) { size -= 2; h.style.fontSize = size + 'px'; }
 }
 
-// ---- camera and labels (round 1 rework). The camera group moves the world; text stays inside x 160 to 860.
-// place world point (fx, fy) at frame point (sx, sy) at scale s
+// ---- camera (round 2). The camera group moves the world; camSet keeps the current framing so a word
+// tag's leader can find the thing it names on screen.
+let CAMC = {fx: 540, fy: 675, sx: 540, sy: 675, s: 1, w: 0};
 function camAt(fx, fy, sx, sy, s) { return {fx, fy, sx, sy, s}; }
 function camMix(a, b, k) { const m = (u, v) => u + (v - u) * k; return {fx: m(a.fx, b.fx), fy: m(a.fy, b.fy), sx: m(a.sx, b.sx), sy: m(a.sy, b.sy), s: m(a.s, b.s)}; }
+// a dive toward one world point: the scale changes geometrically, so the move reads as a steady push
+function camDive(a, b, k) { const c = camMix(a, b, k); c.s = a.s * Math.pow(b.s / a.s, k); return c; }
 function camSet(c, wob) {
   const w = wob || 0;
+  CAMC = {fx: c.fx, fy: c.fy, sx: c.sx, sy: c.sy, s: c.s, w: w};
   attr('cam', 'transform', 'translate(' + (c.sx - c.fx * c.s + w).toFixed(2) + ' ' + (c.sy - c.fy * c.s + 0.6 * w).toFixed(2) + ') scale(' + c.s.toFixed(4) + ')');
 }
-// a sourced label: claim over "· PER SOURCE", cream card, red flag-tape edge. Pops about its left edge.
-function labelSVG(id, x, y, claim, src) {
-  const w = Math.max(claim.length * 25, (src.length + 2) * 29.5) + 52;
-  return '<g id="' + id + '"><rect x="' + x + '" y="' + y + '" width="' + w.toFixed(0) + '" height="122" fill="' + C.cream + '" ' + ST + '/>' +
-    '<rect x="' + x + '" y="' + y + '" width="16" height="122" fill="' + C.accent + '" ' + ST3 + '/>' +
-    '<text x="' + (x + 32) + '" y="' + (y + 56) + '" font-family="Archivo" font-weight="900" font-stretch="72%" font-size="54" fill="' + C.ink + '">' + claim + '</text>' +
-    '<text x="' + (x + 32) + '" y="' + (y + 106) + '" font-family="JetBrains Mono" font-weight="500" font-size="48" fill="' + C.ink + '">· ' + src + '</text></g>';
-}
+function scr(x, y) { const c = CAMC; return [c.sx - c.fx * c.s + c.w + x * c.s, c.sy - c.fy * c.s + 0.6 * c.w + y * c.s]; }
 function popAt(id, k, ox, oy) {
   const s = Math.max(0, k);
   attr(id, 'transform', 'translate(' + ox + ' ' + oy + ') scale(' + s.toFixed(4) + ') translate(' + (-ox) + ' ' + (-oy) + ')');
   attr(id, 'opacity', s > 0.02 ? 1 : 0);
 }
-// the proposed plant, drawn the same way everywhere it shows: dashed cream outline, flat dusk fill.
-// The outline rises (scale about its base, y 705) inside id-b; the lettering stays upright at the base.
-function fabSVG(id, rise, noText) {
+// an eased pop whose overshoot lands on `peak` seconds (E.back tops out at 0.611 of its run)
+function popK(t, peak, d) { return E.back((t - (peak - 0.611 * d)) / d); }
+
+// ---- words in the Reel (round 2, playbook T4 and T5). The Reel lays this 1080x1350 picture under its own
+// headline band from Reel y 700 at scale 1.0 to 1.07 and sets captions in a band whose top sits near Reel
+// y 1036. So every word in the picture lives in one strip, picture y 224 to 336 (Reel y about 924 to
+// 1036, above the caption band and inside y 240 to 1248), x 160 to 860 (inside Reel x 120 to 900 at
+// 1.07), at 48 px or more. Tags sit in screen space, outside the camera, so no camera move can carry a word
+// out of the strip, and a leader ties each tag to the thing it names. In the carousel still (words shown)
+// the strip drops 84 px to clear the slide's own headline.
+let PLATE = false;
+const STRIP_TOP = 224, STRIP_H = 112, WORD_L = 160, WORD_R = 860;
+function stripY() { return PLATE ? 0 : 84; }
+function setMode(opts) {
+  const hk = $('hook');
+  PLATE = !!(opts && opts.words === false) || !!(hk && getComputedStyle(hk).visibility === 'hidden');
+  attr('words', 'transform', 'translate(0 ' + stripY() + ')');
+}
+// lines: [{text, size, y (baseline from the card top), mono, st (Archivo width %), w (weight), fill}]
+function tagSVG(id, cx, lines, o) {
+  o = o || {};
+  const h = o.h || 100, y0 = STRIP_TOP + (STRIP_H - h) / 2;
+  let s = '<g id="' + id + '" class="wtag" data-cx="' + cx + '" data-y0="' + y0 + '" data-h="' + h + '"' + (o.edge ? ' data-edge="1"' : '') + ' opacity="0">';
+  s += '<rect class="wr" x="' + (cx - 100) + '" y="' + y0 + '" width="200" height="' + h + '" fill="' + (o.bg || C.cream) + '" ' + ST + '/>';
+  if (o.edge) s += '<rect class="we" x="' + (cx - 100) + '" y="' + y0 + '" width="16" height="' + h + '" fill="' + C.accent + '" ' + ST3 + '/>';
+  for (const L of lines) {
+    const fam = L.mono ? 'JetBrains Mono' : 'Archivo', st = L.st || 70;
+    s += '<text text-anchor="middle" x="' + cx + '" y="' + (y0 + L.y) + '" font-family="' + fam + '" font-weight="' + (L.w || (L.mono ? 700 : 900)) + '"' +
+         (L.mono ? '' : ' font-stretch="' + st + '%" style="font-stretch:' + st + '%"') + ' font-size="' + L.size + '" fill="' + (L.fill || C.ink) + '">' + L.text + '</text>';
+  }
+  return s + '</g>';
+}
+// a one-line word tag
+function wordTag(id, cx, text, size, o) {
+  o = o || {};
+  const h = Math.round(size * 1.1 + 30);
+  return tagSVG(id, cx, [{text, size, y: Math.round(h / 2 + size * (o.mono ? 0.36 : 0.37)), mono: o.mono, st: o.st, fill: o.fill}], {h, bg: o.bg});
+}
+// a sourced label: claim over "· PER SOURCE", cream card, red flag-tape edge, two lines filling the strip
+function labelSVG(id, cx, claim, src, size) {
+  return tagSVG(id, cx, [{text: claim, size: size || 50, y: 52, st: 66}, {text: '· ' + src, size: 48, y: 101, mono: true, w: 500}], {h: 112, edge: true});
+}
+// size every card to its measured letters and keep it inside x 160 to 860
+function fitWords() {
+  document.querySelectorAll('.wtag').forEach(g => {
+    const texts = Array.from(g.querySelectorAll('text'));
+    const edge = g.getAttribute('data-edge') ? 16 : 0;
+    const w = Math.max.apply(null, texts.map(e => e.getComputedTextLength())) + 48 + edge;
+    let cx = +g.getAttribute('data-cx');
+    cx = Math.min(Math.max(cx, WORD_L + w / 2), WORD_R - w / 2);
+    const x0 = cx - w / 2;
+    g.querySelector('.wr').setAttribute('x', x0.toFixed(1)); g.querySelector('.wr').setAttribute('width', w.toFixed(1));
+    const e = g.querySelector('.we'); if (e) e.setAttribute('x', x0.toFixed(1));
+    texts.forEach(t => t.setAttribute('x', (cx + edge / 2).toFixed(1)));
+    g.setAttribute('data-fx', cx.toFixed(1));
+  });
+}
+// show a tag: k is its pop (0 hidden, 1 settled), a its opacity, dx a sideways ride inside the strip
+function tagShow(id, k, a, dx) {
+  const g = $(id); if (!g) return;
+  const cx = +g.getAttribute('data-fx') + (dx || 0), cy = +g.getAttribute('data-y0') + +g.getAttribute('data-h') / 2, s = Math.max(0, k);
+  g.setAttribute('transform', 'translate(' + (dx || 0).toFixed(2) + ' 0) translate(' + cx.toFixed(2) + ' ' + cy + ') scale(' + s.toFixed(4) + ') translate(' + (-cx).toFixed(2) + ' ' + (-cy) + ')');
+  g.setAttribute('opacity', s > 0.02 ? clamp(a === undefined ? 1 : a).toFixed(3) : 0);
+}
+// a leader from the bottom of a tag to a world point (wx, wy), drawn in screen space
+function leadSVG(id) { return '<g id="' + id + '" opacity="0"><path id="' + id + '-p" fill="none" ' + ST3 + '/><circle id="' + id + '-c" r="7" fill="' + C.ink + '"/></g>'; }
+function lead(id, tagId, wx, wy, a, dx) {
+  const g = $(tagId); if (!g) return;
+  const x0 = +g.getAttribute('data-fx') + (dx || 0), y0 = +g.getAttribute('data-y0') + +g.getAttribute('data-h') + stripY();
+  const p = scr(wx, wy);
+  attr(id + '-p', 'd', 'M' + x0.toFixed(1) + ',' + y0.toFixed(1) + ' L' + p[0].toFixed(1) + ',' + p[1].toFixed(1));
+  attr(id + '-c', 'cx', p[0].toFixed(1)); attr(id + '-c', 'cy', p[1].toFixed(1));
+  attr(id, 'opacity', clamp(a).toFixed(3));
+}
+
+// the proposed plant, drawn the same way everywhere it shows: dashed cream outline, flat dusk fill, no
+// lettering (the words live in the strip). The outline rises (scale about its base, y 705) inside id-b.
+function fabSVG(id, rise) {
   const d = 'fill="' + C.dusk + '" stroke="' + C.cream + '" stroke-width="6" stroke-dasharray="20 12" stroke-linejoin="round"';
   const r = rise === undefined ? 1 : rise;
   return '<g id="' + id + '"><g id="' + id + '-b" transform="translate(0 705) scale(1 ' + r + ') translate(0 -705)">' +
@@ -179,94 +252,103 @@ function fabSVG(id, rise, noText) {
     '<rect class="fd" x="480" y="455" width="400" height="250" ' + d + '/>' +
     '<rect class="fd" x="560" y="395" width="240" height="60" ' + d + '/>' +
     '<rect class="fd" x="900" y="375" width="34" height="330" ' + d + '/>' +
-    '<rect class="fd" x="950" y="425" width="34" height="280" ' + d + '/></g>' + (noText ? '</g>' :
-    '<text x="680" y="690" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="75%" font-size="72" fill="' + C.cream + '">TSMC</text></g>');
+    '<rect class="fd" x="950" y="425" width="34" height="280" ' + d + '/></g></g>';
 }
-// the dusk pasture near Wellborn that opens the film (scene 1) and closes it (scene 6's window).
-// p prefixes every id; gm and gf are grass() objects made with ids unique to the scene.
+// the dusk pasture near Wellborn that opens the film (scene 1) and closes it (scene 6's window). The
+// WELLBORN road sign stands to the right, out of the opening frame, so only the push on "Wellborn" finds
+// it. p prefixes every id; gm and gf are grass() objects made with ids unique to the scene.
 function pastureSVG(p, rise, gm, gf, noText) {
-  let s = '<rect x="-300" y="-300" width="1680" height="1010" fill="' + C.dusk + '"/>';
-  s += '<rect x="-300" y="600" width="1680" height="110" fill="' + C.cream + '"/>';
-  s += fabSVG(p + 'fab', rise, noText);
-  for (let i = 0; i < 16; i++) {
+  let s = '<rect x="-300" y="-600" width="2400" height="1310" fill="' + C.dusk + '"/>';
+  s += '<rect x="-300" y="600" width="2400" height="110" fill="' + C.cream + '"/>';
+  s += fabSVG(p + 'fab', rise);
+  for (let i = 0; i < 26; i++) {
     const x = -120 + i * 84 + H(i) * 50, r = 30 + H(i + 9) * 28;
     if (x > 400 && x < 960) continue;   // the cleared site in front of the plant
     s += '<ellipse id="' + p + 'oak' + i + '" cx="' + x.toFixed(0) + '" cy="' + (704 - r * 0.55).toFixed(0) + '" rx="' + r.toFixed(0) + '" ry="' + (r * 0.78).toFixed(0) + '" fill="' + C.oak + '" ' + ST3 + '/>';
   }
-  s += '<rect x="-300" y="700" width="1680" height="760" fill="' + C.straw + '"/>';
+  s += '<rect x="-300" y="700" width="2400" height="1500" fill="' + C.straw + '"/>';
   s += gm.svg;
-  s += '<g id="' + p + 'rs"><rect x="733" y="770" width="14" height="230" fill="' + C.ink + '"/>' +
-       '<rect x="640" y="700" width="200" height="84" fill="' + C.oak + '" ' + ST + '/>' +
-       (noText ? '' : '<text x="740" y="760" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" font-size="52" fill="' + C.cream + '">WELLBORN</text>') + '</g>';
-  s += '<path d="M-300,866 Q270,882 540,866 Q810,850 1380,868" fill="none" ' + ST3 + '/>';
-  s += '<path d="M-300,926 Q270,942 540,926 Q810,910 1380,928" fill="none" ' + ST3 + '/>';
+  s += '<g id="' + p + 'rs"><rect x="1273" y="770" width="14" height="230" fill="' + C.ink + '"/>' +
+       '<rect x="1180" y="700" width="200" height="84" fill="' + C.oak + '" ' + ST + '/>' +
+       (noText ? '' : '<text id="' + p + 'rst" x="1280" y="760" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" style="font-stretch:70%" font-size="52" fill="' + C.cream + '" opacity="0">WELLBORN</text>') + '</g>';
+  s += '<path d="M-300,866 Q270,882 540,866 Q810,850 1380,868 Q1700,880 2100,866" fill="none" ' + ST3 + '/>';
+  s += '<path d="M-300,926 Q270,942 540,926 Q810,910 1380,928 Q1700,940 2100,926" fill="none" ' + ST3 + '/>';
   for (let k = 0; k < 10; k++) {
     s += '<rect x="' + (80 + k * 100) + '" y="812" width="18" height="172" fill="' + C.wood + '" ' + ST3 + '/>';
     s += '<path id="' + p + 'fl' + k + '" fill="' + C.accent + '" ' + ST3 + '/>';
   }
+  for (let k = 0; k < 6; k++) s += '<rect x="' + (1080 + k * 100) + '" y="812" width="18" height="172" fill="' + C.wood + '" ' + ST3 + '/>';
   return s;   // the caller adds its foreground grass gf.svg after its own props
 }
 function pastureMove(p, t, gm, gf) {
   gf.move(t, 24); gm.move(t + 0.7, 8);
-  for (let i = 0; i < 16; i++) { const x = -120 + i * 84 + H(i) * 50; if (x > 400 && x < 960) continue; rot(p + 'oak' + i, 1.5 * Math.sin(t * 1.1 + i), x, 704); }
+  for (let i = 0; i < 26; i++) { const x = -120 + i * 84 + H(i) * 50; if (x > 400 && x < 960) continue; rot(p + 'oak' + i, 1.5 * Math.sin(t * 1.1 + i), x, 704); }
   dashCrawl(t);
 }
 function dashCrawl(t) { document.querySelectorAll('.fd').forEach(e => e.setAttribute('stroke-dashoffset', (10 * Math.sin(t * 1.3)).toFixed(2))); }
 
 </script>
 <script>
-// The College Station ISD boardroom on December 10. 167 pops on "167"; the 125 seats fill on "125"; the
-// 42 sign-ups past the seats bunch at the door on "seats". On the question the camera pushes into the
-// window behind, to the same dusk pasture and dashed plant the film opened on, so the loop closes.
-const GF6 = grass('wgf', 170, -60, 1140, 1060, 1400, 100, 190, [C.oak, C.wood, C.ink, C.oak], 11);
-const GM6 = grass('wgm', 130, -60, 1140, 712, 840, 22, 50, [C.oak, C.wood], 51);
-const WK = 280 / 1080;
+// The College Station ISD boardroom on December 10 (round 2, t = 0 at 35.90 s in the reel). 167 lands on "167"
+// (0.14), the sourced UNOFFICIAL label on "unofficial" (1.26); the 42 sign-ups past the seats file to the door
+// and bunch there on "sign-ups" (2.51); 125 SEATS lands on "125" (3.90) and the seats fill row by row on "seats"
+// (5.19). In the pause before the question the camera dives through the window and lands on "What" (6.34) on
+// scene 1's opening view, the dusk pasture and the dashed plant at the same framing, and holds there while the
+// question is asked: the payoff hold, 2.8 s to the cut, so the replay starts on a matched image.
+const GF6 = grass('wgf', 260, -60, 1900, 1060, 1400, 100, 190, [C.oak, C.wood, C.ink, C.oak], 11);
+const GM6 = grass('wgm', 200, -60, 1900, 712, 840, 22, 50, [C.oak, C.wood], 51);
+const WK = 280 / 1080, WX = 400, WY = 236, WH = 324;
 function build() {
   let s = '<g id="cam">';
-  s += '<rect x="-300" y="-300" width="1680" height="1800" fill="' + C.cream + '"/>';
-  // the window on the back wall: scene 1's opening view at 280/1080 scale
-  s += '<defs><clipPath id="wclip"><rect x="590" y="250" width="280" height="306"/></clipPath></defs>';
-  s += '<g clip-path="url(#wclip)"><g transform="translate(590 250) scale(' + WK.toFixed(5) + ')">' + pastureSVG('w', 0.42, GM6, GF6, true) + GF6.svg + '</g></g>';
-  s += '<rect x="590" y="250" width="280" height="306" fill="none" stroke="' + C.ink + '" stroke-width="4"/>';
-  // the label and the count
-  s += labelSVG('lab6', 175, 562, '57 + 110 SIGN-UPS', 'PER WTAW, UNOFFICIAL');
-  s += '<text id="n167" x="300" y="806" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="128" fill="' + C.accent + '">167</text>';
-  // the boardroom's 125 seats
-  s += '<rect x="440" y="700" width="420" height="300" fill="' + C.cream + '" ' + ST + '/>';
-  s += '<rect x="436" y="900" width="10" height="90" fill="' + C.cream + '"/>';
+  s += '<rect x="-300" y="-300" width="1680" height="2000" fill="' + C.cream + '"/>';
+  s += '<rect x="-300" y="770" width="1680" height="900" fill="' + C.wood + '" ' + ST + '/>';
+  // the window on the back wall: scene 1's opening view, pasture y 244 to 1494 at 280/1080 scale
+  s += '<defs><clipPath id="wclip"><rect x="' + WX + '" y="' + WY + '" width="280" height="' + WH + '"/></clipPath></defs>';
+  s += '<g clip-path="url(#wclip)"><g transform="translate(' + WX + ' ' + (WY - 244 * WK).toFixed(3) + ') scale(' + WK.toFixed(5) + ')">' + pastureSVG('w', 0.42, GM6, GF6, true) + GF6.svg + '</g></g>';
+  s += '<rect x="' + WX + '" y="' + WY + '" width="280" height="' + WH + '" fill="none" stroke="' + C.ink + '" stroke-width="4"/>';
+  // the boardroom's 125 seats and the door at their left
+  s += '<rect x="330" y="568" width="420" height="202" fill="' + C.cream + '" ' + ST + '/>';
+  s += '<rect x="300" y="600" width="30" height="170" fill="' + C.ink + '"/>';
   for (let i = 0; i < 125; i++) {
     const c = i % 13, r = Math.floor(i / 13);
-    s += '<rect x="' + (456 + c * 30) + '" y="' + (732 + r * 28) + '" width="20" height="14" fill="' + C.wood + '"/>' +
-         '<circle id="sh' + i + '" cx="' + (466 + c * 30) + '" cy="' + (726 + r * 28) + '" r="10" fill="' + SKIN[i % 3] + '" ' + ST3 + '/>';
+    s += '<rect x="' + (346 + c * 30) + '" y="' + (588 + r * 18) + '" width="20" height="9" fill="' + C.wood + '"/>' +
+         '<circle id="sh' + i + '" cx="' + (356 + c * 30) + '" cy="' + (584 + r * 18) + '" r="7" fill="' + SKIN[i % 3] + '" ' + ST3 + '/>';
   }
-  s += '<text x="650" y="1086" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="96" fill="' + C.ink + '">125<tspan font-family="Archivo" font-weight="900" font-stretch="75%" font-size="60"> SEATS</tspan></text>';
-  // the 42 past the seats
-  for (let i = 0; i < 42; i++) s += '<g id="qq' + i + '"><circle r="13" cy="-30" fill="' + C.accent + '" ' + ST3 + '/><path d="M-14,0 Q-14,-18 0,-18 Q14,-18 14,0Z" fill="' + C.accent + '" ' + ST3 + '/></g>';
+  // the 42 sign-ups past the seats
+  for (let i = 0; i < 42; i++) s += '<g id="qq' + i + '"><circle r="12" cy="-28" fill="' + C.accent + '" ' + ST3 + '/><path d="M-13,0 Q-13,-17 0,-17 Q13,-17 13,0Z" fill="' + C.accent + '" ' + ST3 + '/></g>';
   s += '</g>';
+  s += '<g id="leads">' + leadSVG('ld167') + leadSVG('ld125') + '</g>';
+  s += '<g id="words">' + wordTag('tg167', 270, '167', 110, {mono: true, fill: C.accent}) + labelSVG('lab6', 640, 'UNOFFICIAL', 'PER WTAW') +
+       tagSVG('tg125', 660, [{text: '125<tspan font-family="Archivo" font-weight="900" font-stretch="75%" style="font-stretch:75%" font-size="60"> SEATS</tspan>', size: 100, y: 88, mono: true}], {h: 112}) + '</g>';
   return s;
 }
+const P6 = [WX + 540 * WK, WY + (800 - 244) * WK];
+const W0 = camAt(P6[0], P6[1], P6[0], P6[1], 1.0), W1 = camAt(P6[0], P6[1], 540, 600, 1.08 / WK);
 function frame(t) {
   pastureMove('w', t, GM6, GF6);
-  // 167 pops on "167" (about 0.5 s); it reads 167 in every frame
-  popAt('n167', 0.75 + 0.25 * E.back((t - 0.15) / 0.4), 300, 770);
-  // the seats fill row by row on "125" (rows land 2.6 to 3.1 s)
+  // the count, the label and the seats tag, each on its word; all leave before the dive
+  const out = 1 - seg(t, 5.45, 5.6);
+  const k167 = popK(t, 0.14, 0.36), kl = popK(t, 1.26, 0.4), k125 = popK(t, 3.90, 0.36), al = 1 - seg(t, 3.55, 3.75);
+  tagShow('tg167', k167, out); tagShow('lab6', kl, al); tagShow('tg125', k125, out);
+  // the 42 file in from the left and bunch at the door on "sign-ups" (2.51 s)
+  for (let i = 0; i < 42; i++) {
+    const c = i % 6, r = Math.floor(i / 6);
+    const tx = 150 + c * 26 + (r % 2) * 13, ty = 650 + r * 18;
+    const p = E.io((t - (1.45 + (41 - i) * 0.012)) / 0.9);
+    const sx = -180 - c * 30, sy = ty + 30;
+    attr('qq' + i, 'transform', 'translate(' + (sx + (tx - sx) * p).toFixed(1) + ' ' + (sy + (ty - sy) * p + 2 * Math.sin(t * 3 + i)).toFixed(1) + ')');
+  }
+  // the seats fill row by row; the last row lands on "seats" (5.19 s)
   for (let i = 0; i < 125; i++) {
-    const r = Math.floor(i / 13), on = Math.max(0, E.back((t - 2.55 - r * 0.05) / 0.3));
-    attr('sh' + i, 'transform', 'translate(0 ' + (-40 * (1 - Math.min(1, on)) + 1.5 * Math.sin(t * 2 + i * 0.7) * Math.min(1, on)).toFixed(2) + ')');
+    const r = Math.floor(i / 13), on = Math.max(0, popK(t, 4.74 + r * 0.05, 0.3));
+    attr('sh' + i, 'transform', 'translate(0 ' + (-30 * (1 - Math.min(1, on)) + 1.2 * Math.sin(t * 2 + i * 0.7) * Math.min(1, on)).toFixed(2) + ')');
     attr('sh' + i, 'opacity', on > 0.05 ? 1 : 0);
   }
-  // the 42 file toward the door and bunch there on "seats" (about 4.4 s)
-  for (let i = 0; i < 42; i++) {
-    const c = i % 7, r = Math.floor(i / 7);
-    const tx = 190 + c * 36, ty = 880 + r * 38;
-    const p = E.io((t - 3.3 - (41 - i) * 0.018) / 0.9);
-    const sx = -160 - c * 30, sy = ty + 40;
-    attr('qq' + i, 'transform', 'translate(' + (sx + (tx - sx) * p).toFixed(1) + ' ' + (sy + (ty - sy) * p + 2.5 * Math.sin(t * 3 + i)).toFixed(1) + ')');
-  }
-  // on the question the camera pushes into the window on "first" (about 7.7 s), ending on scene 1's view at scale 1
-  const W0 = camAt(540, 840, 540, 840, 1.0), W1 = camAt(590 + 540 * WK, 250 + 800 * WK, 540, 800, 1 / WK);
-  const k = seg(t, 7.3, 8.3);
-  camSet(camMix(W0, W1, k), 2 * Math.sin(t * 0.9) * (1 - k));
+  // in the pause before the question the camera dives through the window and lands on "What" (6.34 s)
+  const k = E.io((t - 5.6) / 0.74);
+  camSet(camDive(W0, W1, k), 2 * Math.sin(t * 0.9) * (1 - k));
+  lead('ld167', 'tg167', 215, 640, clamp(k167) * out);
+  lead('ld125', 'tg125', 540, 568, clamp(k125) * out);
 }
 const SECONDS = 11;
 
@@ -276,10 +358,12 @@ window.renderReady = (async () => {
   await document.fonts.ready;
   $('art').innerHTML = build();
   fitHook();
+  fitWords();
+  setMode();
   frame(0);
   return true;
 })();
-window.txMotion = { seconds: 11, frame: async (t, opts) => { await window.renderReady; frame(t); } };
+window.txMotion = { seconds: 11, frame: async (t, opts) => { await window.renderReady; setMode(opts); frame(t); } };
 </script>
 </body>
 </html>
