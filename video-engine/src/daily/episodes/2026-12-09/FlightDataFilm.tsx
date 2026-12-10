@@ -14,6 +14,22 @@ import {Txt, clamp01, ease, hash01, lerp, mix, pop, rgba, usePaint, type Paint} 
  * The 100 cell grids stand for 100 missing or corrupted data points: 37 are restored in testing, 63 are not.
  */
 
+/**
+ * Every beat time below is shot-relative and lands on a spoken word of the locked take. They are written by
+ * the run lead's retimer from out/dispatch/words.json and the storyboard's shot starts, never typed by hand,
+ * so a new take moves every landing with it (room round 2, the corrected take).
+ */
+// AT-BEGIN
+const AT = {
+  readinessTurnEnd: 3.67, readiness25: 3.7, readiness27: 4.62,
+  mechNet: 2.8, mechGrid: 4.9,
+  phaseFill: 1.425, phasePred: 2.495,
+  engineCard: 1.45, engineHand: 2.7, engineStamp: 0.75,
+  leftLand: 1.28,
+  leaderOutline: 2.64, leaderGlow: 4.38, leaderLift: 5.21,
+};
+// AT-END
+
 const len = (shot: unknown) => Math.max(0.8, Number((shot as {duration_s?: number}).duration_s) || 2.5);
 
 /** A helicopter in plan view from the side, flat: body, tail boom, rotor line, skids. */
@@ -208,7 +224,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
 
   const handoffView = (t: number, L: number) => {
       const slide = clamp01(t / 0.3);
-      const stamp = clamp01((t - 0.75) / 0.35);
+      const stamp = clamp01((t - AT.engineStamp) / 0.35);
       return svg(
         <g>
           <Grid P={P} />
@@ -241,15 +257,15 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
       const order = Array.from({length: n}, (_, i) => i).sort((a, b) => hash01(a * 3 + 1) - hash01(b * 3 + 1));
       const kept = [order[5], order[19]];
       const missed = order.filter((i) => !kept.includes(i));          // in turn order
-      const step = (3.67 - 0.27) / (missed.length - 1);
-      const turnAt = (i: number) => (kept.includes(i) ? 4.62 : 0.27 + missed.indexOf(i) * step);
+      const step = (AT.readinessTurnEnd - 0.27) / (missed.length - 1);
+      const turnAt = (i: number) => (kept.includes(i) ? AT.readiness27 : 0.27 + missed.indexOf(i) * step);
       const turned = missed.filter((i) => t >= turnAt(i) + 0.15).length;
       return svg(
         <g>
           <Grid P={P} />
           {/* right aligned: the plate's leader ends near x 246, y 540, and struck a left-set count (room round 2) */}
           {/* the count arrives whole on the spoken "25" (shot t 3.70), never rolling through unspoken numbers (room round 2) */}
-          {t >= 3.7 && <Txt P={P} x={900} y={560} size={96} anchor="end" spacing={3} fill={p.accent2}>25 OF 27</Txt>}
+          {t >= AT.readiness25 && <Txt P={P} x={900} y={560} size={96} anchor="end" spacing={3} fill={p.accent2}>25 OF 27</Txt>}
           {Array.from({length: n}).map((_, i) => {
             const col = i % 6;
             const row = Math.floor(i / 6);
@@ -282,19 +298,19 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     }
     // ------------------------------------------------------------------ the mechanism: goes in, the network lights, 37 of 100 come out
     case 'record-mechanism': {
-      const toGrid = decel(clamp01((t - 4.9) / 0.4));
+      const toGrid = decel(clamp01((t - AT.mechGrid) / 0.4));
       const scroll = lerp(24, 0, decel(clamp01(t / 0.5)));
-      const g = hundred(P, t, {start: 4.9, per: 0.012, y0: 670, pitch: 32});
-      const net = decel(clamp01((t - 2.8) / 0.4)) * (1 - toGrid);
+      const g = hundred(P, t, {start: AT.mechGrid, per: 0.012, y0: 670, pitch: 32});
+      const net = decel(clamp01((t - AT.mechNet) / 0.4)) * (1 - toGrid);
       const layers = [4, 5, 4];
       const nx = [260, 540, 820];
-      const dim = 1 - 0.88 * decel(clamp01((t - 2.8) / 0.4));
+      const dim = 1 - 0.88 * decel(clamp01((t - AT.mechNet) / 0.4));
       return svg(
         <g>
           <Grid P={P} />
           <g opacity={(1 - toGrid) * dim}>
             <g transform={`translate(0 ${scroll})`}>
-              <g transform={STRIP_T}>{stripRecord(P, t, {scroll: 0, pulse: t < 2.8})}</g>
+              <g transform={STRIP_T}>{stripRecord(P, t, {scroll: 0, pulse: t < AT.mechNet})}</g>
               <MissingKey P={P} y={STRIP_BOTTOM + 52} />
             </g>
           </g>
@@ -312,7 +328,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               }))}
             </g>
           )}
-          {t >= 4.9 && <Head P={P} key="c" title="MISSING AND CORRUPTED" t={t - 4.9} />}
+          {t >= AT.mechGrid && <Head P={P} key="c" title="MISSING AND CORRUPTED" t={t - AT.mechGrid} />}
           <g opacity={toGrid}>
             {g.cells}
             <Txt P={P} x={900} y={546} size={48} anchor="end" spacing={2}>IN TESTING</Txt>
@@ -324,7 +340,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     // ------------------------------------------------------------------ the turn: 63 of 100 not restored in testing
     case 'record-left': {
       const g = hundred(P, t, {start: 0, per: 0, all: true, pulse: true, y0: 670, pitch: 32, blueOpacity: 0.35});
-      const k = Math.round(63 * ease(clamp01((t - 0.12) / (1.28 - 0.12))));
+      const k = Math.round(63 * ease(clamp01((t - 0.12) / (AT.leftLand - 0.12))));
       return svg(
         <g>
           <Grid P={P} />
@@ -338,10 +354,10 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     // ------------------------------------------------------------------ e2: the 480-hour phase, predicted
     case 'phase-meter': {
       // No aircraft drawn: the source names no aircraft type for these predictions (room round 2, fact note 5).
-      const u = decel(clamp01((t - 0.2) / (1.425 - 0.2)));
+      const u = decel(clamp01((t - 0.2) / (AT.phaseFill - 0.2)));
       const x0 = 150, x1 = 870;
       const drop = clamp01((t - 0.12) / 0.25);
-      const pred = clamp01((t - 2.495) / 0.25);
+      const pred = clamp01((t - AT.phasePred) / 0.25);
       return svg(
         <g>
           <Grid P={P} />
@@ -367,9 +383,9 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     }
     // ------------------------------------------------------------------ g1: one engine's life left, then the two tools provided
     case 'engine-life': {
-      if (t >= 2.7) return handoffView(t - 2.7, Math.max(1, L - 2.7));
+      if (t >= AT.engineHand) return handoffView(t - AT.engineHand, Math.max(1, L - AT.engineHand));
       const drain = ease(clamp01(t / 1.4));
-      const card = clamp01((t - 1.45) / 0.3);
+      const card = clamp01((t - AT.engineCard) / 0.3);
       const fan = t * 3;
       return svg(
         <g>
@@ -406,15 +422,15 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     }
     // ------------------------------------------------------------------ the payoff: the leader, faceless, then the opening strip alone
     case 'leader-record': {
-      const lift = accel(clamp01((t - 5.21) / 0.4));   // the card stays through "saving lives" (room round 2)
+      const lift = accel(clamp01((t - AT.leaderLift) / 0.4));   // the card stays through "saving lives" (room round 2)
       const name = 'DY LE';
       const title = 'PRINCIPAL INVESTIGATOR';
       // the name types as the voice says "The project leader": the card is never an empty box (room round 1, P3)
       const typed = Math.max(0, (t - 0.12) * 24);
       const nameN = Math.min(name.length, Math.floor(typed));
       const titleN = Math.min(title.length, Math.max(0, Math.floor(typed - name.length - 2)));
-      const outline = decel(clamp01((t - 2.64) / 0.6));
-      const glow = Math.sin(Math.PI * clamp01((t - 4.38) / 0.6));
+      const outline = decel(clamp01((t - AT.leaderOutline) / 0.6));
+      const glow = Math.sin(Math.PI * clamp01((t - AT.leaderGlow) / 0.6));
       return svg(
         <g>
           <Grid P={P} />
