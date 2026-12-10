@@ -472,7 +472,7 @@ best Central-time window, so write for the reader who sees it then.
   place, the topic) in the first 40 characters, because Pinterest often shows only those. Pinterest
   is a search engine where a pin earns its reach over weeks, so write the pin as an explainer that is
   still true next month ("How ERCOT uses AI to forecast Texas power demand"), never as breaking news.
-  Required `pinterest_description` at most 800, aim for 200 to 350: two or three plain sentences
+  Required `pinterest_description` at most 500 (Upload-Post refuses more, and the helper shortens a longer one by whole sentences), aim for 200 to 350: two or three plain sentences
   carrying at most five phrases a Texan would type into search, what the pin explains and why it
   matters. No hashtags. Set `pinterest_alt_text` (at most 500). Set `pinterest_link` to this
   edition's own page on https://texasaidocket.com/ (the same page as the Threads reply) where one

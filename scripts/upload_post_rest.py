@@ -326,7 +326,7 @@ def x_contract(platform, placement, kind, media, title, options, segment=0):
 #   API), video up to 300 s and 1 GB (Meta). One topic tag of 1 to 50 characters, alt text 1,000.
 # - Bluesky: 300 graphemes (counted here as code points, never fewer than graphemes), 4 images
 #   (Upload-Post publishes the first 4 and drops the rest), video up to 10 min and 300 MB.
-# - Pinterest: board required (read from the pinterest-boards route), title 100, description 800,
+# - Pinterest: board required (read from the pinterest-boards route), title 100, description 500,
 #   alt text 500 (Pinterest API v5 PinCreate), 1 image or a 2 to 5 image carousel, video 4 s to
 #   15 min and 2 GB (Pinterest spec). The pin links to the edition's own page on the brand site
 #   (tuned December 2nd, 2026, below), the home page when there is none.
@@ -365,7 +365,9 @@ NEW_OPTIONS = {
     'discord': {'discord_alt_text'},
 }
 # Public text options and their character limits. Every one obeys the copy rules.
-NEW_TEXT_OPTIONS = {'threads_alt_text': 1000, 'bluesky_alt_text': 2000, 'pinterest_description': 800,
+# The Pinterest description cap is Upload-Post's own (maxLength=500), kept in one place in the gate.
+NEW_TEXT_OPTIONS = {'threads_alt_text': 1000, 'bluesky_alt_text': 2000,
+                    'pinterest_description': caption_gate.BODY_LIMIT['pinterest'],
                     'pinterest_alt_text': 500, 'discord_alt_text': 1024}
 NEW_IMAGE_SUFFIXES = {'.jpg', '.jpeg', '.png'}
 NEW_VIDEO_SUFFIXES = {'.mp4', '.mov'}
@@ -894,6 +896,18 @@ def _build(manifest):
             soft(video_cleared, Path(item['path']), platform)
     require(isinstance(manifest['title'], str) and manifest['title'].strip(), 'title/caption required')
     options = dict(manifest.get('options', {}))
+    raw_options = dict(options)
+    if platform == 'pinterest' and isinstance(options.get('pinterest_description'), str):
+        # Upload-Post refuses a Pinterest description over 500 characters, after every other platform
+        # of the story has gone (velocity post 3, December 9th, 2026). A long one is shortened here,
+        # whole sentences at a time and never a caveat, before any check or send.
+        limit = caption_gate.BODY_LIMIT['pinterest']
+        before = options['pinterest_description']
+        after = caption_gate.fit(before, limit, caption_gate.FIT_PROTECT['pinterest'])
+        if after != before.strip():
+            print('shortened the Pinterest description from ' + str(len(before.strip())) + ' to ' +
+                  str(len(after)) + ' characters (Pinterest takes ' + str(limit) + ')', file=sys.stderr)
+            options['pinterest_description'] = raw_options['pinterest_description'] = after
     allowed = NEW_OPTIONS[platform] | {'first_comment'} if platform in NEW_PLATFORMS else OPTIONS[kind]
     require(options.keys() <= allowed, 'unsupported REST option')
     require(all(isinstance(v, (str, bool, int)) for v in options.values()), 'options must be scalar values')
@@ -924,7 +938,7 @@ def _build(manifest):
         options.pop('first_comment', None)
 
     x_contract(platform, placement, kind, media, manifest['title'], options, manifest['segment_index'])
-    new_platform_contract(platform, placement, kind, media, manifest['title'], options, manifest.get('options', {}))
+    new_platform_contract(platform, placement, kind, media, manifest['title'], options, raw_options)
 
     def fixed(key, value):
         require(key not in options or options[key] == value, 'conflicting placement/account option: ' + key)
