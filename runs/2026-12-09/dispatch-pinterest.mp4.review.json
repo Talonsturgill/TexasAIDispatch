@@ -1,0 +1,387 @@
+{
+ "video_sha256": "2aef4a0ac0c13e53e5cf93dca05f523949b1a90fbb7d5b6e07cc3d1222dc61cf",
+ "plan_sha256": "cf0dee667c0f44c9832281e91554cc8be3d84df6ab76a59000de9f3a69bb43cf",
+ "score": 41,
+ "hard_fails": [
+  "C4: a pose swap off its accent word, unchanged since the round-5 cut. The s4-b nod is still cued on 'it.' (storyboard.json s4-b cue t 26.07, the sealed plan's pose_swaps at_word 'it'), an unstressed sentence-final pronoun 0.91 s after '37', the line's accent (t026.06, t026.47). The s3-b nod renders on 'faculty' (storyboard cue 15.97 s) while the sealed plan and the render manifest still list it on 'and' at 16.41 s. The new s3-a 'open' sits on '18' (14.14 s), the line's accent, so it adds no C4 problem",
+  "P4: an on-screen element that no plan field names and no spoken word carries, unchanged. The ask WOULD YOU TRUST DATA / A MODEL HELPED FILL IN? fades in from about 53.7 s, after the card lifts, and holds to the last frame (t053.86, t054.30, sheet-03 at 54.82 s). The sealed plan's s9-a props_and_labels hold only card-name, card-title, outline-aircraft, label-strip, plate-s9-pin and record-strip-final, and the voice never asks the question. The new 25 OF 27 MISSED FY 2024 GOALS plate is also missing from the sealed plan (s2-b lists plate-s2-grid and chip-count, the plate exists only as board.json event s2-count), but the spoken 'missed readiness goals for 25 of 27' carries it, so it is scored as a plan deviation and not as this fail",
+  "T4: text outside x 120 to 900 and y 240 to 1248, measured on the frames, unchanged. FLIGHT DATA · TEXAS TECH starts near x 105 at 0.93 s with the MISSING OR CORRUPTED swatch from x 99 (t000.93). The hook band text starts near x 72 to 75 with cap tops near y 234 (t000.93, frame-01 at 1.99 s). The ask's second line ends near x 910 to 915 (t053.86, t054.30). Frozen-engine plate text starts near x 88 to 90 on every plate, now including the new 25 OF 27 MISSED FY 2024 GOALS · GAO TESTIMONY plate (t011.60, t012.16) and the s2-b plate before it (frame-03 at 9.93 s). Caption boxes span x 120 to 900 and end at y 1240",
+  "T5: text under 48 px, unchanged. PRINCIPAL INVESTIGATOR is set at 40 px (FlightDataFilm.tsx line 465, the file untouched since f62515874), about 36 px cap height on screen (frame-14 at 53.60 s, t050.39). The monitor inserts' typed lines render near 26 px cap height, about 36 px type (t034.17, t036.56, t047.97), with their headers smaller still. Frozen-engine plates set claim text near 41 px type with source lines near 24 px, the new 25 OF 27 plate included (t011.60). The key number 18 appears only in plate text and the 64 px caption (t014.54), under T5's 90 px for key numbers",
+  "L1: the last line isn't the payoff, unchanged. The hook question ('What happened to the rest of the missing flight data?') is answered when MOST NOT RESTORED lands on 'wasn't' at 43.83 s (t044.23), and the voice runs 10.9 s past it through upkeep spending and the leader's 'saving lives', which beat b4 itself calls the stakes (t046.91, t053.86). The closing 1.9 s then carry an on-screen question to the viewer (t053.86, t054.30), a call to respond that signals the end. There is no outro card, follow line or fade"
+ ],
+ "verdict": "hold",
+ "frames_seen": [
+  "out/dispatch/watch-pinterest/sheet.jpg",
+  "out/dispatch/watch-pinterest/t000.93.jpg",
+  "out/dispatch/watch-pinterest/t001.74.jpg",
+  "out/dispatch/watch-pinterest/t003.28.jpg",
+  "out/dispatch/watch-pinterest/t005.21.jpg",
+  "out/dispatch/watch-pinterest/t005.26.jpg",
+  "out/dispatch/watch-pinterest/t006.83.jpg",
+  "out/dispatch/watch-pinterest/t008.69.jpg",
+  "out/dispatch/watch-pinterest/t011.60.jpg",
+  "out/dispatch/watch-pinterest/t012.16.jpg",
+  "out/dispatch/watch-pinterest/t014.54.jpg",
+  "out/dispatch/watch-pinterest/t015.64.jpg",
+  "out/dispatch/watch-pinterest/t016.37.jpg",
+  "out/dispatch/watch-pinterest/t016.81.jpg",
+  "out/dispatch/watch-pinterest/t018.91.jpg",
+  "out/dispatch/watch-pinterest/t019.11.jpg",
+  "out/dispatch/watch-pinterest/t022.59.jpg",
+  "out/dispatch/watch-pinterest/t025.56.jpg",
+  "out/dispatch/watch-pinterest/t026.06.jpg",
+  "out/dispatch/watch-pinterest/t026.47.jpg",
+  "out/dispatch/watch-pinterest/t027.68.jpg",
+  "out/dispatch/watch-pinterest/t028.03.jpg",
+  "out/dispatch/watch-pinterest/t029.54.jpg",
+  "out/dispatch/watch-pinterest/t030.44.jpg",
+  "out/dispatch/watch-pinterest/t033.01.jpg",
+  "out/dispatch/watch-pinterest/t033.26.jpg",
+  "out/dispatch/watch-pinterest/t034.17.jpg",
+  "out/dispatch/watch-pinterest/t036.49.jpg",
+  "out/dispatch/watch-pinterest/t036.56.jpg",
+  "out/dispatch/watch-pinterest/t037.59.jpg",
+  "out/dispatch/watch-pinterest/t039.96.jpg",
+  "out/dispatch/watch-pinterest/t041.53.jpg",
+  "out/dispatch/watch-pinterest/t043.44.jpg",
+  "out/dispatch/watch-pinterest/t044.23.jpg",
+  "out/dispatch/watch-pinterest/t045.44.jpg",
+  "out/dispatch/watch-pinterest/t046.91.jpg",
+  "out/dispatch/watch-pinterest/t047.30.jpg",
+  "out/dispatch/watch-pinterest/t047.97.jpg",
+  "out/dispatch/watch-pinterest/t048.35.jpg",
+  "out/dispatch/watch-pinterest/t050.39.jpg",
+  "out/dispatch/watch-pinterest/t053.86.jpg",
+  "out/dispatch/watch-pinterest/t054.30.jpg",
+  "out/dispatch/review/sheet-01.png",
+  "out/dispatch/review/sheet-02.png",
+  "out/dispatch/review/sheet-03.png",
+  "out/dispatch/review/frame-01.png",
+  "out/dispatch/review/frame-02.png",
+  "out/dispatch/review/frame-03.png",
+  "out/dispatch/review/frame-04.png",
+  "out/dispatch/review/frame-05.png",
+  "out/dispatch/review/frame-06.png",
+  "out/dispatch/review/frame-07.png",
+  "out/dispatch/review/frame-08.png",
+  "out/dispatch/review/frame-09.png",
+  "out/dispatch/review/frame-10.png",
+  "out/dispatch/review/frame-11.png",
+  "out/dispatch/review/frame-12.png",
+  "out/dispatch/review/frame-13.png",
+  "out/dispatch/review/frame-14.png"
+ ],
+ "items": {
+  "characters_act_the_words": {
+   "yes": false,
+   "evidence": "No. The student's new act moves but doesn't read. video_gate's per-beat check now finds motion at s3-a on '18' (14.14 s), but in the frames her reaching arm sits behind the caption box both before the cue and after it, and only her other hand lifts a little off the hip (frame-04 at 13.90 s, t014.54, sheet-01 at 14.67 s). The sound and motion check lists 13.5 to 15.5 s as 'a moving picture with nothing acting in it', and the plan has her turning to a roster that isn't in the shot. Other acts still miss. The s4-b nod is on 'it' (the C4 hard fail, t026.06, t026.47). In s5-c his 'explain' hand rises behind the caption box (t033.26), a span the same check scores at 0.12. s5-a's 'shows it' aims at a screen that isn't there (t027.68). s8-a is cued serious from 'Agencies' (45.95 s) yet wears an open-mouthed smile and open hand (t046.91, t047.30). What reads is the s3-b turn and offered hand (t015.64, t016.37), s5-a's open hand (t028.03) and s7-b's chin-hand (t045.44)."
+  },
+  "no_slideshow_feel": {
+   "yes": false,
+   "evidence": "No. The coded inserts act inside the frame. Tiles fill to 25 OF 27 (t008.69 to t011.60), the strip becomes the network and the grid (t022.59 to t025.56), the phase bar fills (sheet-02 at 30.11 s), the life bar drains (t037.59, t039.96) and the PROVIDED stamp lands (t041.53). The edit still reads as cards in places. All 20 transitions are hard cuts, one type on every cut against detector 6's 60%. s1-c to s2-a at 5.87 s is a jump cut on the same man, side and pose (t005.26 to t006.83). s5-d to s6-a at 35.78 s cuts between two inserts of the same monitor where typed lines are the only change (t034.17, t036.49, detector 10). No scene change leads or carries its sound (detector 7). Text stacks twice (detector 13). At 11.2 s the new plate repeats the 25 OF 27 chip and the MISSED FY 2024 legend beside a 38-character caption (t011.60, t012.16). In the last 1.9 s the plate, the ask, IN TESTING · TEXAS TECH and the caption share the screen (t054.30)."
+  },
+  "frames_look_right": {
+   "yes": true,
+   "evidence": "Yes. All 41 watch-pinterest frames, byte for byte the same as watch/, (t000.93 to t054.30), the 36 sheet tiles and the 14 review frames are full 9:16 pictures, and none is black, blank or letterboxed. The new plate at 11.2 s sits cleanly above the chip and tiles without overlap (t011.60, t012.16). Known limits show and are named as limits. Plate pointer lines end on empty wall or a lamp (t014.54, t033.26), the caption box covers the bottom of each monitor screen (t016.81, t034.17, t036.56, t047.97), the s3-c screen is still blank just after its cut (t016.81), and the caption box hides the s3-a and s5-c gestures (t014.54, t033.26). Text outside the safe area is scored under T4."
+  },
+  "look_not_flat": {
+   "yes": false,
+   "evidence": "No, unchanged. The classroom shots have real depth, with foreground desks, focus falloff and warm window light (t001.74, t015.64, t027.68). But 7 of the 21 shots, 30.4 of the 55.6 s (s1-b, s2-b, s4-a, s5-b, s6-b, s7-a and s9-a), sit on one flat graph-paper layer with vector icons and a vignette (t000.93, t011.60, t025.56, t030.44, t039.96, t044.23, t054.30), with no parallax layers where M6 asks for three behind every backdrop. The new plate adds a second text layer to s2-b, not depth."
+  },
+  "humans_not_deformed": {
+   "yes": true,
+   "evidence": "Yes. Two characters, both sound. engineer-patel stands full length on planted feet in the wide (t001.74, t003.28), his fingers and thumbs wrap the tablet correctly (t005.26, t026.47), his open hand shows a thumb and four fingers in a natural splay (t027.68, t046.91), and the hand under his chin reads correctly (t045.44). student-nguyen's face and hair read cleanly in her new open gesture, and her visible hand at the hip has clean fingers (t014.54, frame-04 at 13.90 s). In the s3-b two-shot both stand on planted feet with clean hands and faces (t015.64, t016.37)."
+  },
+  "reels_readable_pace": {
+   "yes": false,
+   "evidence": "No. The captions measure inside T2. c23 reads at 20.0 characters a second (40 characters, 40.16 to 42.16 s), every chunk lasts at least 0.94 s on at most two lines at 60 to 64 px, and the voice runs 159.8 words a minute. Key figures hold long enough, 25 OF 27 from 11.2 s to the cut at 13.34 s (t011.60, t012.16) and MOST NOT RESTORED from 43.83 s (t044.23). The new plate adds 45 characters on screen for those same 2.1 s beside the 38-character caption, about 21 characters a second of plate text alone. The closing ask still fails it. Its 43 characters fade in from about 53.7 s and hold about 1.9 s to the last frame (t053.86, t054.30), while the 'is saving lives.' caption and the CHIEF INTEREST SAVING LIVES plate land in the same second. Plate source lines can't be read on a phone at any speed (T5)."
+  },
+  "illustrated_not_template": {
+   "yes": true,
+   "evidence": "Yes. The pictures that carry the story were drawn for it, not filled into a slot. They are the punched flight record strip that opens and closes the film (t000.93, t054.30), the 27-tile readiness pictogram (t011.60), the 100-cell grid that inks 37 blue and later rings the rest scarlet (t025.56, t044.23), the 480-hour phase bar (t030.44), the engine with its draining life bar (t039.96) and the FSUI and PSV case with its stamp (t041.53). The reused parts are the frozen engine's plate and hook-band templates, the new 25 OF 27 plate among them, the same rolling monitor in four inserts (t034.17, t036.49) and the library cast in one classroom."
+  }
+ },
+ "summary": "film-pinterest.mp4 (sha256 2aef4a0a) is film.mp4's picture with no music. All 41 watch-pinterest frames and the contact sheet match watch/ byte for byte (cmp), so it scores the same 41 of 100 under PLAYBOOK.md section 8 with the same five hard fails (C4, P4, T4, T5 and L1) and holds. Its music checks (the music half of H2, plus A2, A3's music margin and A9) are not counted because the owner's December 3rd rule keeps Pinterest voice-only, and downbeats_and_real_ending earns nothing either way. Measured on this file, it reads -14.2 LUFS and -1.7 dBTP, its mix rebuilds from the voice and effects stem to 26.9 dB, and the voice clears everything else in it by 24.0 dB in its lowest 3 s window. The bed carve doesn't reach this copy. The new 25 OF 27 plate and the student's open gesture are in its picture, with the same findings as the main cut. The plate is sourced to c9 but repeats the chip and adds a third signal on '25', and the student's reaching arm sits behind the caption box. The s4-b nod is on 'it', the ask is in no plan field, text runs past x 120 to 900, PRINCIPAL INVESTIGATOR and the insert lines stay under 48 px, and the voice runs 10.9 s past the payoff. The sealed plan's approval ruling is 'cap', not 'approve'. A frame grab outside video_gate was refused by the capture hook. No judge from another model family was available in this session. The two cuts were compared in both orders with the same answer, since only the music differs. The review/ sheets and frames listed were sampled from film.mp4 by lean.py frames and show the same picture.",
+ "rubric": {
+  "bar_source": "PLAYBOOK.md section 8, read, not restated",
+  "hard": {
+   "H1": {
+    "yes": true,
+    "evidence": "Clear on the plan and the samples. The s1-b record-hook view draws the finished strip, the MISSING OR CORRUPTED key and FLIGHT DATA · TEXAS TECH under the typing hook band, and the first samples show that image (sheet-01 at 0.77 s, t000.93). Frame 0 itself wasn't grabbed, because the capture hook refused a frame grab outside video_gate in this session."
+   },
+   "H2": {
+    "yes": true,
+    "evidence": "The first word 'A' starts at 0.22 s (words.json, gate first_word_s 0.22). The music half isn't counted on the Pinterest copy, which is voice-only by the owner's December 3rd rule, and the render manifest records music 'none'."
+   },
+   "H3": {
+    "yes": true,
+    "evidence": "By 3.0 s the voice says 'A team from Texas Tech in Lubbock built AI', and the picture carries the 37% band over the gapped strip, then the researcher in the wide (sheet-01 at 0.77 and 2.32 s, t001.74)."
+   },
+   "S2": {
+    "yes": true,
+    "evidence": "link_to_next reads BUT, BUT, BUT, LOOP in the sealed plan. No AND THEN link exists, so two in a row can't."
+   },
+   "P1": {
+    "yes": true,
+    "evidence": "The 9 lines carry the 145 voice words in order, and the 21 rendered shots tile 0 to 55.6 s with no gap (storyboard.json). The final mix transcribes at script accuracy 1.0 (check.json)."
+   },
+   "P2": {
+    "yes": true,
+    "evidence": "Clear on the plan and the cut's motion. Every action.peak_s sits on its peak_word, and video_gate's per-beat motion check, run on this file, finds motion at all 37 manifest beats, including s3-a at 14.14 s, which failed on the round-5 cut. Acts that move but read faintly are scored under characters_act_the_words."
+   },
+   "P4": {
+    "yes": false,
+    "evidence": "FAIL. The ask WOULD YOU TRUST DATA / A MODEL HELPED FILL IN? is on screen from about 53.7 s to the last frame (t053.86, t054.30). No plan field names it and no spoken word carries it. The new 25 OF 27 plate is carried by the spoken words but is absent from the sealed plan."
+   },
+   "P7": {
+    "yes": true,
+    "evidence": "Clear, not with ease. Muted, the captions, plates and coded inserts say what changed and for whom. The new plate now dates and sources the miss, 25 OF 27 MISSED FY 2024 GOALS · GAO TESTIMONY (t011.60), beside 37% restored in testing (t025.56), PROVIDED TO THE ARMY (t041.53) and MOST NOT RESTORED (t044.23)."
+   },
+   "C1": {
+    "yes": true,
+    "evidence": "Clear on the plan. Each of the 12 character entries fills acts_on_words, a physical verb, objective, obstacle and entrance (scene_plan.json, sha256 of the canonical plan cf0dee66)."
+   },
+   "C2": {
+    "yes": true,
+    "evidence": "Clear on the plan. engineer-patel is the subject or reacts to it in each stage shot, and student-nguyen appears only in the students sentence (t014.54, t015.64). Weak reads are scored under characters_act_the_words."
+   },
+   "C4": {
+    "yes": false,
+    "evidence": "FAIL. The s4-b nod is cued on 'it.' at 26.07 s (storyboard.json, sealed plan), 0.91 s after the accent '37'. The s3-b nod renders on 'faculty' (15.97 s) while the plan and manifest say 'and' at 16.41 s."
+   },
+   "M1": {
+    "yes": true,
+    "evidence": "Clear on the episode code, which is unchanged since f62515874 and moves nothing linearly. The new plate and the student's open cue run through the frozen stage library and board, which weren't audited, and the constant film drift is the linear motion M1 allows."
+   },
+   "A1": {
+    "yes": true,
+    "evidence": "Clear, measured on the encoded file. video_gate's ebur128 pass on film-pinterest.mp4 reads -14.2 LUFS integrated and -1.7 dBTP true peak, and mix.json pinterest agrees at -14.2 and -1.6."
+   },
+   "A2": {
+    "yes": true,
+    "evidence": "Not counted on the Pinterest copy, which is voice-only by the owner's December 3rd rule. The render manifest records music 'none' and a voice stem only, and the gate raises no pinterest_no_music problem."
+   },
+   "A3": {
+    "yes": true,
+    "evidence": "Not counted as a music margin on the Pinterest copy, which is voice-only. Measured on this file, the voice clears everything else in the mix by 24.0 dB in its lowest 3 s window, and the mix rebuilds from stem_voice_pinterest.wav to 26.9 dB."
+   },
+   "A5": {
+    "yes": true,
+    "evidence": "Clear. 16 effects of 1.0 s each, at least 2.17 s apart (sfx_events.json), so the voice and one effect at most, with no music."
+   },
+   "A7": {
+    "yes": true,
+    "evidence": "Clear on timing. The 16 effects sit on their event times (render manifest sfx_cues), and the new decision_stop at 11.2 s lands with the 25 OF 27 chip and plate (t011.60). Three 'what' notes still describe pictures that are gone (a roster at 13.46 s, a turn to the monitor at 32.21 s, typed agency lines at 46.9 s), though each lands on a plate that arrives then."
+   },
+   "A9": {
+    "yes": true,
+    "evidence": "Not counted on the Pinterest copy, which is voice-only by the owner's December 3rd rule. The copy carries no music bed, so there is no faded music section to judge."
+   },
+   "T1": {
+    "yes": true,
+    "evidence": "Clear. 31 chunks carry the 145 words verbatim with words.json and the script, from 0.22 to 54.68 s, the first on the first word."
+   },
+   "T2": {
+    "yes": true,
+    "evidence": "Clear. The fastest chunk, c23 'Both tools have been handed to the Army.', reads at 20.0 characters a second over 40.16 to 42.16 s. Every chunk lasts at least 0.94 s on at most two lines at 60 to 64 px."
+   },
+   "T4": {
+    "yes": false,
+    "evidence": "FAIL. See hard_fails. FLIGHT DATA · TEXAS TECH from x 105, the hook band from x 72 to 75 with tops near y 234, the ask to x 910 to 915, and plate text from x 88, the new 25 OF 27 plate included."
+   },
+   "T5": {
+    "yes": false,
+    "evidence": "FAIL. See hard_fails. PRINCIPAL INVESTIGATOR at 40 px, insert lines near 36 px type, plates near 41 px with about 24 px source lines, and 18 only in plate text and the caption."
+   },
+   "L1": {
+    "yes": false,
+    "evidence": "FAIL. The payoff lands at 43.83 s and the voice runs 10.9 s past it, then the film closes on an on-screen question to the viewer (t054.30)."
+   },
+   "detector1": {
+    "yes": true,
+    "evidence": "Clear. Each shot names its words and its picture lands with them, the new plate on the spoken '25' at 11.2 s (t011.60) and the s5-d insert typing CAN SCHEDULE REPAIRS EARLY on 'schedule' (sheet-02 at 34.75 s)."
+   },
+   "detector2": {
+    "yes": true,
+    "evidence": "Clear. Each character has a cue on a spoken word and nobody only enters, slides or idles. The sound and motion check lists s3-a, s3-b, s5-c and s8-a as moving pictures with little acting (13.5 to 15.5, 15.6 to 16.7, 31.8 to 33.4 and 45.9 to 47.8 s), which is scored under characters_act_the_words."
+   },
+   "detector4": {
+    "yes": true,
+    "evidence": "Clear, now measured on this file. video_gate's freezedetect finds no frozen stretch, its 2 fps difference count has a still share of 0.0 with a mean of 21.41, and the sound and motion check reads a still share of 0.016. Cutting's own index wasn't computed."
+   },
+   "detector9": {
+    "yes": true,
+    "evidence": "Clear. No beat link reads AND THEN."
+   },
+   "fact_flags": {
+    "yes": true,
+    "evidence": "Clear. The new plate text 25 OF 27 MISSED FY 2024 GOALS · GAO TESTIMONY matches c9 ('did not meet their mission capable rate goals for fiscal year 2024 for 25 of the 27 aircraft', GAO-26-108888). MOST NOT RESTORED matches c12 and the voice, 37% matches c4, and IN TESTING · TEXAS TECH keeps the source limit (t054.30)."
+   }
+  },
+  "scored": {
+   "hook_test": {
+    "points": 8,
+    "yes": false,
+    "earned": 0,
+    "evidence": "No. Frames 0 to 3 s (sheet-01 at 0.77 and 2.32 s, t000.93, t001.74) and the first 3 s of script, unchanged. Q1 yes (a Texas Tech team's tools restored 37% of missing, corrupted flight data in testing). Q3 yes (what about the rest). Q4 yes (the typing 37% over the gapped strip). Q2 no. Nothing by 3 s names who gains or loses. 'Army' comes at 3.97 s, and no aircraft, crew or safety picture appears."
+   },
+   "concrete_noun_in_hook": {
+    "points": 3,
+    "yes": true,
+    "earned": 3,
+    "evidence": "Yes. Texas Tech, Lubbock, Army aircraft maintenance, and the band's missing, corrupted data."
+   },
+   "answered_at_named_second": {
+    "points": 3,
+    "yes": true,
+    "earned": 3,
+    "evidence": "Yes. hook_answered_at_s 43.83 is 'wasn't', where MOST NOT RESTORED lands (t043.44 without it, t044.23 with it)."
+   },
+   "first_visual_change_by_1.5s": {
+    "points": 3,
+    "yes": true,
+    "earned": 3,
+    "evidence": "Yes. The cut from the strip to the researcher's wide is at 0.97 s (t000.93, t001.74)."
+   },
+   "nothing_off_hook_first_3s": {
+    "points": 3,
+    "yes": true,
+    "earned": 3,
+    "evidence": "Yes. The strip, key, source line, 37% band and the researcher in his classroom all serve the hook. The FSUI plate waits until 4.38 s."
+   },
+   "every_link_but_therefore": {
+    "points": 5,
+    "yes": false,
+    "earned": 0,
+    "evidence": "No. The beats are unchanged. Only b2 to b3 is a real BUT. b1 to b2 runs into a list of what the tools did, and b3 to b4 is a concession ('The stakes the page names are large anyway')."
+   },
+   "stake_line": {
+    "points": 3,
+    "yes": true,
+    "earned": 3,
+    "evidence": "Yes. 25 of 27 aircraft missed readiness goals (s2-l1), now also on the plate (t011.60), and saving lives (s9-l1)."
+   },
+   "one_new_fact_per_sentence": {
+    "points": 3,
+    "yes": false,
+    "earned": 0,
+    "evidence": "No. 'The need is real.' carries no fact, s3-l1 packs three, and s7-l1 restates the remainder of the 37%."
+   },
+   "three_metaphors": {
+    "points": 4,
+    "yes": true,
+    "earned": 4,
+    "evidence": "Yes. key_idea_metaphors lists the strip, the 100-cell grid and the logbook, with a written reason for the pick and for dropping the logbook."
+   },
+   "every_shot_adds": {
+    "points": 6,
+    "yes": false,
+    "earned": 0,
+    "evidence": "No. s5-a shows an open hand to empty desks under 'The same models predicted' with no plate or screen (t027.68), s2-a repeats s1-c's close medium (t006.83), s8-a's plate restates 'billions' (t046.91), and s5-d types the voice's own words (t034.17). The new s2-b plate restates the voice ('25 OF 27 MISSED') over a 96 px chip that already reads 25 OF 27 (t011.60)."
+   },
+   "no_line_over_3s_without_change": {
+    "points": 4,
+    "yes": true,
+    "earned": 4,
+    "evidence": "Yes. Every long shot changes inside 3 s. The tiles fill and the plate swaps on '25', the strip turns into the network and the grid, the bar drains to the card, the case and the stamp, and s9-a types the card, lifts it and lands the plate."
+   },
+   "one_signal_per_key_word": {
+    "points": 3,
+    "yes": false,
+    "earned": 0,
+    "evidence": "No, and the new plate adds a case. '25' now gets the 96 px 25 OF 27 chip, the plate swap and the decision_stop hit at 11.2 s together (t011.60, sfx_events.json). 'handed' gets the stamp, the plate and a hit (t041.53), 'wasn't' gets MOST NOT RESTORED and a hit (t044.23), and 'saving' gets the plate and a hit as the ask fades in (t053.86, t054.30)."
+   },
+   "adjacent_pairs_mean": {
+    "points": 4,
+    "yes": false,
+    "earned": 0,
+    "evidence": "No. s1-c to s2-a is the same man at nearly the same size and angle (t005.26, t006.83). s5-d to s6-a is the same monitor framing twice (t034.17, t036.49). s2-b to s3-a (25 OF 27 missed, then a student) implies a cause the source doesn't give."
+   },
+   "sound_off_with_ease": {
+    "points": 3,
+    "yes": false,
+    "earned": 0,
+    "evidence": "No. The new plate helps s2-b, which now dates and sources the miss (t011.60), but the stage shots still rest on the captions. s5-a has no plate or screen (t027.68), s5-c hides its gesture under the caption box (t033.26), s3-a's open arm reaches behind the caption box (t014.54), and s8-a smiles under a plate that restates the words (t046.91)."
+   },
+   "verb_objective_obstacle_cohere": {
+    "points": 5,
+    "yes": false,
+    "earned": 0,
+    "evidence": "No. The plan entries are unchanged and keep production notes as obstacles (s3-a 'One student stands in for more than 18', s8-a 'The page puts no figure on the billions'). s3-a, s5-a and s5-c name a roster or monitor the shot no longer shows, and the cut now plays an open gesture in s3-a where the plan's verb is 'turns to the roster on the monitor' (pose_swaps 'look:left')."
+   },
+   "entrances_fit": {
+    "points": 3,
+    "yes": true,
+    "earned": 3,
+    "evidence": "Yes. Every appearance is E1, mid-action, with no slide-in and no re-entry. The student carries across the s3-a to s3-b cut on the same side (t014.54, t015.64)."
+   },
+   "recurring_character_only_its_job": {
+    "points": 3,
+    "yes": false,
+    "earned": 0,
+    "evidence": "No. The card's job is to read the record, show the monitor and react to what the tools did. He nods to the student on 'faculty' (t016.37), takes the 'present' pose, which the card says means showing the monitor's line, three times with no monitor in frame (t027.68, t033.26, t046.91), and smiles under agencies' upkeep spending (t046.91)."
+   },
+   "moving_holds_one_focal_motion": {
+    "points": 4,
+    "yes": false,
+    "earned": 0,
+    "evidence": "No, on C11. In s3-a the new 'open' and the pull-out landing share 14.14 s (storyboard cues and land_s), as the camera landings share a word with pose swaps in s2-a (6.43 s) and s5-a (27.63 s). s7-b fires the shake and the serious face on one word (45.04 s), and at 11.2 s the chip and the new plate enter on the same frame."
+   },
+   "lengths_vary_named_payoff_hold": {
+    "points": 4,
+    "yes": true,
+    "earned": 4,
+    "evidence": "Yes. Shots run 0.97 to 6.46 s, every 10 s window's longest shot is at least twice its shortest, and s9-a is the named payoff hold (6.46 s)."
+   },
+   "half_of_cuts_carry": {
+    "points": 4,
+    "yes": true,
+    "earned": 4,
+    "evidence": "Yes. Of 20 cuts, 7 are named topic turns. Of the other 13, 8 carry the same person (s1-a to s1-c, s1-c to s2-a, s3-a to s3-b, s4-b to s5-a), a cause into a reaction (s4-a to s4-b, s7-a to s7-b), the record into the hands that hold it (s1-b to s1-a) or the engine tool into one engine (s6-a to s6-b)."
+   },
+   "ambient_only_at_most_1_in_4": {
+    "points": 4,
+    "yes": true,
+    "earned": 4,
+    "evidence": "Yes. No shot is drift alone. The sound and motion check flags 4 of 21 shots as moving pictures with little acting (s3-a, s3-b, s5-c, s8-a), under one in four, and each still carries a cue on a word."
+   },
+   "j_or_l_cuts": {
+    "points": 3,
+    "yes": false,
+    "earned": 0,
+    "evidence": "No. No split edit is designed. Cuts land about 0.12 s before their words, and each scene's effect starts at or after its cut."
+   },
+   "effects_4_to_8_with_reasons": {
+    "points": 4,
+    "yes": false,
+    "earned": 0,
+    "evidence": "No. 16 effects in 55.6 s, the new 11.2 s hit included, is about 13 per 45 s against 4 to 8. Each has a reason, and they sit at least 2.17 s apart."
+   },
+   "downbeats_and_real_ending": {
+    "points": 3,
+    "yes": false,
+    "earned": 0,
+    "evidence": "No. Not counted on the Pinterest copy, which is voice-only by the owner's December 3rd rule, and the plan's edits_on_downbeats is false. Not earned."
+   },
+   "pace_and_pause": {
+    "points": 3,
+    "yes": false,
+    "earned": 0,
+    "evidence": "No. 145 words over 0.22 to 54.68 s is 159.8 words a minute, under 160, and the pause before s9-l1 is 0.26 s."
+   },
+   "loops_to_frame_0": {
+    "points": 3,
+    "yes": true,
+    "earned": 3,
+    "evidence": "Yes. The last frame holds the frame-0 strip in the same place, part blue now (sheet-03 at 54.82 s against t000.93). The text around it differs."
+   },
+   "length_within_L3": {
+    "points": 2,
+    "yes": false,
+    "earned": 0,
+    "evidence": "No. 55.6 s, against the 20 to 35 s default."
+   }
+  },
+  "total": 41
+ }
+}
