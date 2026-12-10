@@ -83,7 +83,7 @@ class SourceCompletionTest(unittest.TestCase):
                                    'source_basis': 'The same verified primary claim supports these shorter source-backed sentences.'}}
         self.report = self.root / 'independent.json'; self.report.write_text(json.dumps(report))
         receipt = {'schema': 'dispatch_source_pivot_review/1', 'run_id': state['run_id'], 'role': 'source-pivot',
-                   'status': 'completed', 'provider_unavailable': False, 'model': 'claude-opus-5-5', 'effort': 'high',
+                   'status': 'completed', 'provider_unavailable': False, 'model': 'claude-opus-5-5', 'effort': 'medium',
                    'agent_id': 'offline-critic', 'reviewer_identity': report['reviewer_identity'],
                    'reservation_event_index': index, 'reservation_sha256': hashlib.sha256(source.canonical(state['events'][index]).encode()).hexdigest(),
                    'started_at': stamp, 'completed_at': stamp, 'report_sha256': source.digest(self.report)}
@@ -137,7 +137,7 @@ class SourceCompletionTest(unittest.TestCase):
                   'script_sha256': source.digest(self.script), 'claims_sha256': source.digest(self.claims), 'verified_claim_ids': ['c1']}
         (self.root / 'validation.json').write_text(json.dumps(report))
         receipt = {'schema': 'dispatch_precharged_source_validation/1', 'run_id': state['run_id'], 'role': 'validator',
-                   'status': 'completed', 'provider_unavailable': False, 'model': 'claude-opus-5-5', 'effort': 'high',
+                   'status': 'completed', 'provider_unavailable': False, 'model': 'claude-opus-5-5', 'effort': 'medium',
                    'agent_id': 'offline-validator', 'reviewer_identity': report['reviewer_identity'],
                    'reservation_event_index': index, 'reservation_sha256': hashlib.sha256(source.canonical(event).encode()).hexdigest(),
                    'report_sha256': source.digest(self.root / 'validation.json'), 'script_sha256': source.digest(self.script),

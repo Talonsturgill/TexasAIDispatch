@@ -2,7 +2,7 @@
 name: dispatch-visual-scorer
 description: Independent Sonnet scorer with durable public image annotations and read-only production inputs. Never spawns agents.
 tools: Read, Write
-model: claude-sonnet-5-5
+model: claude-opus-5-5
 effort: medium
 hooks:
   PreToolUse:

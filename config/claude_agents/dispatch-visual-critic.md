@@ -3,7 +3,7 @@ name: dispatch-visual-critic
 description: Exact-film Opus critic with durable public image annotations and read-only production inputs. Never spawns agents.
 tools: Read, Write
 model: claude-opus-5-5
-effort: high
+effort: medium
 hooks:
   PreToolUse:
     - matcher: Read|Write

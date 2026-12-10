@@ -2,7 +2,7 @@
 name: scene-builder
 description: Builds the existing two complete source-bound Dispatch treatments and performs bounded scene corrections. Leaf worker only.
 model: claude-opus-5-5
-effort: high
+effort: medium
 ---
 
 Read prompts/roles/scene-builder.md and the compact current hash-bound assignment. Follow the

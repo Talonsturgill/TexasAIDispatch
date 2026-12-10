@@ -78,6 +78,10 @@ skill."* *"Don't you ever burn money and receive no output."*
 cost as much as they need to. All I care about is that they're the best in the world."* *"Use the
 best possible model. Always."*
 
+**December 9th, 2026, on models, which defines "best possible model" above:** *"Don't ever run
+anything on Fable unless I explicitly say so."* *"Everything should run on Opus 5.5 medium by
+default."* Every session, agent and judge runs on Opus 5.5 (`claude-opus-5-5`) at medium effort.
+
 **December 5th, 2026, on music:** *"no two posts ever should use like the same track back to back."*
 
 **December 2nd, 2026, after watching both states' films side by side:** *"the Alaska videos, they

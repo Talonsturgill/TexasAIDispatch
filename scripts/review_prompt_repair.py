@@ -106,7 +106,7 @@ def eligible(state, plan, receipt):
                 or receipt.get('status') != 'refused' or receipt.get('verdict') is not None
                 or receipt.get('category') != 'reasoning_extraction'
                 or receipt.get('provider_unavailable') is not False
-                or receipt.get('model') != 'claude-opus-5-5' or receipt.get('effort') != 'high'
+                or receipt.get('model') != 'claude-opus-5-5' or receipt.get('effort') != 'medium'
                 or not re.fullmatch(r'[A-Za-z0-9_-]{8,100}', receipt.get('actor', ''))
                 or type(index) is not int or not 0 <= index < len(state['events'])
                 or len(receipt.get('error', '')) > 8192
@@ -190,7 +190,7 @@ def record_failure(state_path, error_path, actor, original_path, output):
     director = board['story_contract']['director_identity']
     receipt = {'schema': 'dispatch_review_prompt_failure/1', 'run_id': state['run_id'],
         'role': 'phone', 'status': 'refused', 'verdict': None, 'category': 'reasoning_extraction',
-        'provider_unavailable': False, 'model': 'claude-opus-5-5', 'effort': 'high',
+        'provider_unavailable': False, 'model': 'claude-opus-5-5', 'effort': 'medium',
         'actor': actor, 'director_identity': director, 'observed_at': datetime.now(timezone.utc).isoformat(),
         'error': error, 'error_evidence': {'path': str(Path(error_path).resolve()), 'sha256': digest(error_path)},
         'reservation_event_index': index, 'reservation_sha256': sha(canonical(charge)),

@@ -42,8 +42,8 @@ class RuntimeTests(unittest.TestCase):
         packet.write_text(json.dumps(runtime.input_packet('researcher', '2026-10-09', [source])))
         result = runtime.plan('researcher', packet, 'researcher', 'Research the assigned sourced physical action.')
         self.assertEqual('researcher', result['agent_args']['subagent_type'])
-        self.assertEqual('claude-haiku-5-5', result['assignment']['model'])
-        self.assertEqual('high', result['assignment']['effort'])
+        self.assertEqual('claude-opus-5-5', result['assignment']['model'])
+        self.assertEqual('medium', result['assignment']['effort'])
         self.assertNotIn('run_in_background', result['agent_args'])
         self.assertNotIn('spawn_args', result)
         self.assertLessEqual(len(result['agent_args']['prompt']), 1800)
@@ -118,7 +118,7 @@ class RuntimeTests(unittest.TestCase):
         with patch('provider_availability.research_receipt', side_effect=lambda *args: runtime.bound(receipt)):
             data = runtime.input_packet('researcher', '2026-10-16', [source])
             packet = self.root/'packet.json'; packet.write_text(json.dumps(data))
-            self.assertEqual(runtime.plan('researcher', packet, 'researcher', 'Research the sourced action.')['assignment']['model'], 'claude-haiku-5-5')
+            self.assertEqual(runtime.plan('researcher', packet, 'researcher', 'Research the sourced action.')['assignment']['model'], 'claude-opus-5-5')
             data['provider_availability']['sha256'] = '0'*64; packet.write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, 'availability receipt'):
                 runtime.plan('researcher', packet, 'researcher', 'Research the sourced action.')
@@ -179,7 +179,7 @@ class RuntimeTests(unittest.TestCase):
         self.assertTrue(planned['agent_args']['run_in_background'])
         self.assertEqual(data['agent_assignment'], planned['assignment'])
         self.assertEqual('claude-opus-5-5', planned['assignment']['model'])
-        self.assertEqual('high', planned['assignment']['effort'])
+        self.assertEqual('medium', planned['assignment']['effort'])
 
     def test_future_code_plan_requires_fresh_bindings_before_returning_json_only_arguments(self):
         import critic_gate
@@ -195,7 +195,7 @@ class RuntimeTests(unittest.TestCase):
             result = runtime.plan('storyboard-critic', packet, 'code_review', 'Review both callable treatments at code scope.')
             self.assertIn('complete gate-ready JSON', result['agent_args']['prompt'])
             self.assertNotIn('or consolidated defect list', result['agent_args']['prompt'])
-            self.assertEqual(('claude-opus-5-5', 'high'), tuple(result['assignment'][k] for k in ('model', 'effort')))
+            self.assertEqual(('claude-opus-5-5', 'medium'), tuple(result['assignment'][k] for k in ('model', 'effort')))
             source.write_text('export const Film = 2;')
             with self.assertRaisesRegex(ValueError, 'bindings are missing or stale'):
                 runtime.plan('storyboard-critic', packet, 'code_review', 'Review both callable treatments at code scope.')
@@ -311,8 +311,8 @@ class RuntimeTests(unittest.TestCase):
         packet = self.future_source_packet()
         result = runtime.plan('researcher', packet, 'researcher', 'Research the sourced action.',
                               subject='MD Anderson SPACER T cells cut a mucin barrier')
-        self.assertEqual(result['assignment']['model'], 'claude-haiku-5-5')
-        self.assertEqual(result['assignment']['effort'], 'high')
+        self.assertEqual(result['assignment']['model'], 'claude-opus-5-5')
+        self.assertEqual(result['assignment']['effort'], 'medium')
         self.assertIs(result['agent_args']['run_in_background'], True)
         self.assertLessEqual(len(result['agent_args']['prompt']), 1800)
         self.assertIn('mucin barrier', result['agent_args']['prompt'])
@@ -339,7 +339,7 @@ class RuntimeTests(unittest.TestCase):
                     result = runtime.plan(role, packet, role, 'Review the exact final film independently.')
                 self.assertIs(result['agent_args']['run_in_background'], True)
                 self.assertEqual('dispatch-visual-scorer', result['agent_args']['subagent_type'])
-                self.assertEqual(('claude-sonnet-5-5', 'medium', 'scorer_calls'),
+                self.assertEqual(('claude-opus-5-5', 'medium', 'scorer_calls'),
                     tuple(result['assignment'][field] for field in ('model', 'effort', 'resource')))
 
     def test_phone_scope_cannot_launch_from_midpoint_only_packet(self):
@@ -362,7 +362,7 @@ class RuntimeTests(unittest.TestCase):
                 runtime.plan(role, packet, 'picture', 'Independently review the exact final film.')
             runtime.image_reading(data); packet.write_text(json.dumps(data))
             result = runtime.plan(role, packet, 'picture', 'Independently review the exact final film.')
-            self.assertEqual(result['assignment']['model'], 'claude-sonnet-5-5')
+            self.assertEqual(result['assignment']['model'], 'claude-opus-5-5')
             data['image_read_policy']['parallel_image_reads'] = True; packet.write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, 'sequential delivery'):
                 runtime.plan(role, packet, 'picture', 'Independently review the exact final film.')
@@ -428,7 +428,7 @@ class RuntimeTests(unittest.TestCase):
                 runtime.plan('picture', packet, 'picture', 'Review the exact final film.')
             runtime.image_reading(data); packet.write_text(json.dumps(data))
             result = runtime.plan('picture', packet, 'picture', 'Review the exact final film.')
-            self.assertEqual('claude-sonnet-5-5', result['assignment']['model'])
+            self.assertEqual('claude-opus-5-5', result['assignment']['model'])
 
     def planned_boards(self, edition='2026-10-09'):
         requests = []
@@ -459,7 +459,7 @@ class RuntimeTests(unittest.TestCase):
         result = runtime.plan('scene-builder', packet, 'initial_builder', 'Build both complete source-bound treatments.')
         self.assertEqual('scene-builder', result['agent_args']['subagent_type'])
         self.assertEqual('claude-opus-5-5', result['assignment']['model'])
-        self.assertEqual('high', result['assignment']['effort'])
+        self.assertEqual('medium', result['assignment']['effort'])
 
     def test_future_initial_builder_gets_literal_clause_examples_without_new_packet_fields(self):
         import modern_film
@@ -477,7 +477,7 @@ class RuntimeTests(unittest.TestCase):
             self.assertEqual(set(result), set(prior))
             self.assertEqual(data, json.loads(packet.read_text()))
             self.assertEqual('claude-opus-5-5', result['assignment']['model'])
-            self.assertEqual('high', result['assignment']['effort'])
+            self.assertEqual('medium', result['assignment']['effort'])
             self.assertEqual(prior['reservation'], result['reservation'])
             self.assertLessEqual(len(message), 1800)
             self.assertEqual('AI alerts' in message, edition == '2026-10-22')

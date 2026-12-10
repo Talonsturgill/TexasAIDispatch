@@ -46,7 +46,7 @@ class ReviewCoverageTest(unittest.TestCase):
         self.claims = self.make('claims.json', {'claims': [{'id': 'c1'}]})
         bound = lambda p: {'path': str(p), 'sha256': coverage.digest(p)}
         packet = {'role': 'storyboard-critic', 'date': '2026-10-09',
-            'agent_assignment': {'model': 'claude-opus-5-5', 'effort': 'high'},
+            'agent_assignment': {'model': 'claude-opus-5-5', 'effort': 'medium'},
             'board': bound(boards[2]), 'claims': bound(self.claims),
             'treatments': [bound(x) for x in boards[:2]], 'asset_inputs': [bound(self.renderer)],
             'craft_readings': [bound(self.guide)]}
@@ -55,7 +55,7 @@ class ReviewCoverageTest(unittest.TestCase):
         index = len(self.before['events']) - 1
         self.receipt = self.make('receipt.json', {'schema': 'dispatch_review_coverage/1',
             'run_id': self.before['run_id'], 'agent_id': 'original_worker_18', 'role': 'code',
-            'status': 'completed', 'provider_unavailable': False, 'model': 'claude-opus-5-5', 'effort': 'high',
+            'status': 'completed', 'provider_unavailable': False, 'model': 'claude-opus-5-5', 'effort': 'medium',
             'action': 'SendMessage_same_id', 'director_identity': 'Sonnet director',
             'reviewer_identity': 'independent Opus code critic',
             'reported_limits': 'Not read in full: mandatory-guide.md.',

@@ -34,8 +34,9 @@ def mechanical_route_problems(cfg):
     route = cfg.get('mechanical_route')
     if not isinstance(route, dict):
         return ['mechanical_route must be a declaration']
-    if (route.get('model'), route.get('effort'), route.get('spawn_model')) != ('claude-haiku-5-5', 'high', 'haiku'):
-        errors.append('mechanical route must use the proven Haiku high assignment')
+    # Owner, December 9th, 2026: "Everything should run on Opus 5.5 medium by default."
+    if (route.get('model'), route.get('effort'), route.get('spawn_model')) != ('claude-opus-5-5', 'medium', 'opus'):
+        errors.append('mechanical route must use the owner default Opus 5.5 medium assignment')
     tasks = route.get('tasks')
     if not isinstance(tasks, dict) or {k: (v.get('role'), v.get('mode')) for k, v in tasks.items()} != MECHANICAL_TASKS:
         errors.append('mechanical route admits only code-only-review on the storyboard critic and '
@@ -109,8 +110,13 @@ def problems(repo=REPO, environ=None):
     try:
         cfg = json.loads((repo / 'config/claude_runtime.json').read_text())
         settings = json.loads((repo / '.claude/settings.json').read_text())
-        if cfg['primary'] != {'model': 'opus', 'effort': 'xhigh'}:   # owner 2026-12-07: "Use the best possible model. Always."
-            errors.append('Claude director must use the owner-selected top model route')
+        # Owner, December 9th, 2026: "Everything should run on Opus 5.5 medium by default." and
+        # "Don't ever run anything on Fable unless I explicitly say so."
+        if cfg['primary'] != {'model': 'claude-opus-5-5', 'effort': 'medium'}:
+            errors.append('Claude director must use the owner default route, claude-opus-5-5 at medium effort')
+        for role, row in cfg['roles'].items():
+            if (row.get('model'), row.get('effort')) != ('claude-opus-5-5', 'medium'):
+                errors.append('Claude role ' + role + ' must run on the owner default claude-opus-5-5 at medium effort')
         if (settings.get('model'), settings.get('effortLevel')) != (
                 cfg['primary']['model'], cfg['primary']['effort']):
             errors.append('Claude project settings differ from the runtime route')
@@ -254,25 +260,24 @@ class ContractTests(unittest.TestCase):
         self.assertTrue(problems(self.repo, {'CLAUDE_CODE_EFFORT_LEVEL': 'max'}))
 
     def test_root_effort_must_match_the_director(self):
-        self.assertEqual([], problems(self.repo, {'CLAUDE_EFFORT': 'xhigh'}))
+        self.assertEqual([], problems(self.repo, {'CLAUDE_EFFORT': 'medium'}))
         self.assertTrue(problems(self.repo, {'CLAUDE_EFFORT': 'high'}))
 
     def test_effective_report_names_every_role_and_flags_a_wrong_leaf(self):
-        report = effective_report(self.repo, {'CLAUDE_EFFORT': 'xhigh'})
+        report = effective_report(self.repo, {'CLAUDE_EFFORT': 'medium'})
         self.assertEqual(
-            {'researcher': ('claude-haiku-5-5', 'high'), 'vo-director': ('claude-haiku-5-5', 'high'),
-             'validator': ('claude-opus-5-5', 'high'), 'scene-builder': ('claude-opus-5-5', 'high'),
-             'storyboard-critic': ('claude-opus-5-5', 'high'), 'picture': ('claude-sonnet-5-5', 'medium'),
-             'story': ('claude-sonnet-5-5', 'medium'), 'sound': ('claude-sonnet-5-5', 'medium')},
+            {role: ('claude-opus-5-5', 'medium') for role in
+             ('researcher', 'vo-director', 'validator', 'scene-builder', 'storyboard-critic',
+              'picture', 'story', 'sound')},
             {role: (row['model'], row['effort']) for role, row in report['leaves'].items()})
         self.assertEqual([], report['problems'])
         p = self.repo / '.claude/agents/validator.md'
-        p.write_text(p.read_text().replace('effort: high', 'effort: low'))
+        p.write_text(p.read_text().replace('effort: medium', 'effort: low'))
         self.assertTrue(effective_report(self.repo, {})['problems'])
 
     def test_wrong_worker_model(self):
         p = self.repo / '.claude/agents/researcher.md'
-        p.write_text(p.read_text().replace('claude-haiku-5-5', 'claude-opus-5-5'))
+        p.write_text(p.read_text().replace('claude-opus-5-5', 'claude-fable-5-2'))
         self.assertTrue(problems(self.repo, {}))
 
     def test_wrong_director_effort(self):
@@ -328,8 +333,8 @@ class ContractTests(unittest.TestCase):
     def test_mechanical_route_stays_inside_its_proven_scope(self):
         self.assertEqual([], problems(self.repo, {}))
         cases = {
-            'a different model': lambda d: d['mechanical_route'].update(model='claude-opus-5-5'),
-            'a lower effort': lambda d: d['mechanical_route'].update(effort='medium'),
+            'a different model': lambda d: d['mechanical_route'].update(model='claude-fable-5-2'),
+            'a different effort': lambda d: d['mechanical_route'].update(effort='high'),
             'a final scorer': lambda d: d['mechanical_route']['tasks'].update({'code-only-review': {'role': 'picture'}}),
             'the validator': lambda d: d['mechanical_route']['tasks'].update({'mechanical-correction': {'role': 'validator'}}),
             'a review that may edit': lambda d: d['mechanical_route']['tasks']['code-only-review'].update(mode='edit'),
@@ -377,5 +382,5 @@ if __name__ == '__main__':
         result = unittest.TextTestRunner(verbosity=1).run(suite)
         raise SystemExit(not result.wasSuccessful())
     errors = problems()
-    print('\n'.join(errors) if errors else 'Claude Sonnet director and explicit leaf routes verified.')
+    print('\n'.join(errors) if errors else 'Claude Opus 5.5 medium director and explicit leaf routes verified.')
     raise SystemExit(bool(errors))

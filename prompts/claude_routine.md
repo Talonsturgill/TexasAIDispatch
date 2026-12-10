@@ -607,7 +607,8 @@ frontmatter. Fail on a mismatch; never set a global effort override.
 
 ## Claude-native worker routing
 
-The director is `claude-sonnet-5-5` at medium effort. Read the exact role map from
+The director is `claude-opus-5-5` at medium effort, and so is every leaf (owner, December 9th, 2026:
+"Everything should run on Opus 5.5 medium by default."). Read the exact role map from
 `config/claude_runtime.json`; do not use Codex `spawn_args` in Claude's Agent tool. Use the existing
 role roster, adding only the named `scene-builder` leaf definition for the existing builder task.
 From the October 20 source rollout, plan once to inspect the assignment, reserve a fresh owned call,

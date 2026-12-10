@@ -80,7 +80,7 @@ class NarrationRecoveryTest(unittest.TestCase):
                     'disclosure': ref(self.write('out/dispatch/incident.md', 'Actual uncharged substantive continuation; never a precharge.', text=True))}
         receipt = {'schema': 'dispatch_narration_pivot_recovery/1', 'run_id': state['run_id'],
                    'director_identity': 'Sonnet director', 'role': 'recurrence-pivot', 'status': 'completed',
-                   'model': 'claude-opus-5-5', 'effort': 'high', 'provider_unavailable': False,
+                   'model': 'claude-opus-5-5', 'effort': 'medium', 'provider_unavailable': False,
                    'agent_id': 'actual_voice_actor_123', 'reviewer_identity': 'Independent Opus High voice critic',
                    'reservation_event_index': reserved, 'reservation_note': note,
                    'reservation_sha256': capacity.sha(capacity.canonical(state['events'][reserved])),
@@ -107,7 +107,7 @@ class NarrationRecoveryTest(unittest.TestCase):
         receipt = {'schema': 'dispatch_precharged_narration_review/1', 'run_id': state['run_id'],
             'grant_event_index': gi, 'grant_sha256': capacity.sha(capacity.canonical(state['events'][gi])),
             'reservation_event_index': ri, 'reservation_sha256': capacity.sha(capacity.canonical(state['events'][ri])),
-            'model': 'claude-opus-5-5', 'effort': 'high', 'provider_unavailable': False,
+            'model': 'claude-opus-5-5', 'effort': 'medium', 'provider_unavailable': False,
             'agent_id': 'actual_voice_actor_123', 'reviewer_identity': report['reviewer_identity'],
             'direction_sha256': voice.digest(self.direction), 'report_sha256': voice.digest(passed),
             'mechanism_id': 'complete-close', 'started_at': state['events'][ri]['at'], 'completed_at': controller.now()}

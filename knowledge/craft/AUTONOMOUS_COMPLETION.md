@@ -129,7 +129,7 @@ funds completion of that same assignment on unchanged production inputs. It is a
 adoption and capacity event; the original policy, envelope and every charge remain intact.
 
 Create a receipt with schema dispatch_review_coverage/1, the actual run_id and agent_id, role
-code, status completed, model claude-opus-5-5, effort high, provider_unavailable false and action
+code, status completed, model claude-opus-5-5, effort medium, provider_unavailable false and action
 SendMessage_same_id. Include director_identity, the original reviewer's exact reviewer_identity,
 report_sha256, reservation_event_index and reservation_sha256 (canonical JSON of that original
 reserved event), reported_limits copied verbatim from the independent handback, and missing_inputs
@@ -214,7 +214,7 @@ Preserve the original full rejection, its actual reserved event, the complete or
 all referenced failed findings, audio, acoustic ASR and direction baselines. A director summary
 is never the original handback. Build a dispatch_narration_pivot_recovery/1 receipt with actual
 run_id, director_identity, role recurrence-pivot, status completed, provider_unavailable false,
-model claude-opus-5-5, effort high, actual agent_id and reviewer_identity. Bind report_sha256,
+model claude-opus-5-5, effort medium, actual agent_id and reviewer_identity. Bind report_sha256,
 reservation_event_index, reservation_sha256 and the exact reservation_note. retained_inputs
 lists path/sha256/kind references (failure, audio, asr, baseline and packet), including every
 failure hash named by the reviewer. Use canonical JSON for event hashes.
@@ -291,7 +291,7 @@ charge. It funds exact remaining deficits for the next pivot, code review and bo
 plus the complete native, audiovisual, scoring and shipment path. It never approves a pivot.
 
 Write a supported-host receipt with schema dispatch_pivot_recovery/1, actual run_id, role
-recurrence-pivot, status completed, provider_unavailable false, model claude-opus-5-5, effort high,
+recurrence-pivot, status completed, provider_unavailable false, model claude-opus-5-5, effort medium,
 action SendMessage_same_id and the actual agent_id. Record the source_grant_event_index and
 source_grant_sha256 of the original mandatory-modern-code grant, reservation_event_index and
 reservation_sha256 of the failed pivot's actual reserved event. Hash events with

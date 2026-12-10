@@ -203,11 +203,12 @@ Authoring the film is yours. Every agent this routine spawns is the built-in `ge
 with a brief from `prompts/daily/`. The agent types defined under `.claude/agents/` belong to the
 retired lane and expect its ledgers. Do not spawn them.
 
-**Models and effort for the people who judge and invent.** Spawn the four pitchers, the art
-director, the board critic and the three scorers with `model: opus` and `effort: high`. The owner asks for this here,
-explicitly, because taste is where the smaller tier was measured to fall short on the sibling
-product. Researchers, the voice director and `film-director` run on `model: opus` with `effort: medium`
-(owner, December 9th, 2026: "Move those to Opus" and "I want those on medium effort").
+**Models and effort.** Every agent this routine spawns, the pitchers, the art director, the board
+critic, the scorers, the researchers, the voice director and `film-director` included, runs with
+`model: opus` (Opus 5.5, `claude-opus-5-5`) and `effort: medium`. Owner, December 9th, 2026:
+"Everything should run on Opus 5.5 medium by default." and "Don't ever run anything on Fable
+unless I explicitly say so." Never spawn on Fable, Sonnet or Haiku, and never raise the effort,
+unless the owner names that model or effort himself.
 
 ---
 
@@ -807,7 +808,7 @@ a run renders a frame. Never call the renderer by hand.
    first, with the showstopper test. Anything you can see is wrong, fix before paying for a panel.
    What is on screen always matches the sentence being spoken, figures included.
 4. The panel. Spawn THREE `general-purpose` agents in ONE message with `model: opus` and
-   `effort: high`, each told to read `knowledge/craft/TEXAS_STANDARD.md` and then
+   `effort: medium`, each told to read `knowledge/craft/TEXAS_STANDARD.md` and then
    `prompts/daily/scorer.md` and follow it, each given the review
    image paths, `out/dispatch/storyboard.json` and `out/dispatch/claims.json`. They do not see each
    other.
