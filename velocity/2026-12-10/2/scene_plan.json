@@ -3,7 +3,7 @@
  "proposition": "Texas lost about half of the $10 million of state money it put into Bitcoin, an AI encryption warning pushed the price down again this month, and a bill would let your city make the same bet.",
  "payoff_frame": "A Texan holds a stack marked YOUR CITY high and looks straight at you, then the film loops to the state's stack in two hands under the $10 MILLION tag.",
  "hook_question": "How did Texas lose half of the $10 million it put into Bitcoin?",
- "hook_answered_at_s": 30.53,
+ "hook_answered_at_s": 31.61,
  "protagonist": {
   "cast_id": "ai-model",
   "named_in_line": "s3-l1",
@@ -59,10 +59,10 @@
     {
      "line_id": "s1-l1",
      "text": "Texas lost half its $10 million. How?",
-     "start_s": 0.15,
-     "end_s": 3.48,
+     "start_s": 0.21,
+     "end_s": 4.0,
      "accent_word": "half",
-     "accent_word_s": 0.92,
+     "accent_word_s": 0.83,
      "claim_ids": [
       "c1",
       "c14"
@@ -71,14 +71,14 @@
       {
        "shot_id": "s1-a",
        "start_s": 0.0,
-       "duration_s": 3.78,
+       "duration_s": 3.95,
        "framing": "medium wide, two hands on the banded stack, tag above",
-       "what_the_viewer_sees": "Two hands grip a banded stack of state bills under a $10 MILLION tag, loose bills already fluttering off the top; a red cut runs across the middle and the top half breaks loose and drops out of frame, leaving a dashed red outline of the full stack.",
-       "what_it_adds_beyond_the_words": "How big the loss is, drawn as an empty red outline where the upper half of the bills stood, and whose money it was through the STATE OF TEXAS band and the hands that cannot hold it together.",
+       "what_the_viewer_sees": "Two hands grip a banded stack of state bills under a $10 MILLION tag, loose bills already fluttering off the top; a red cut runs across the middle and the top half breaks loose and drops out of frame, leaving a dashed red outline of the full stack. The tag jolts once on '$10 million', and on 'How?' the empty outline flashes and the hands open, empty. Nothing else stands in the frame.",
+       "what_it_adds_beyond_the_words": "How big the loss is, drawn as an empty red outline where the upper half of the bills stood, and whose money it was through the state's hands that cannot hold it together.",
        "action": {
         "who": "money-stack",
         "verb": "breaks in half and drops away",
-        "peak_s": 0.92,
+        "peak_s": 0.83,
         "peak_word": "half"
        },
        "characters": [
@@ -97,7 +97,8 @@
         {
          "id": "tag-10m",
          "carries_words": "$10 million",
-         "text_on_screen": "$10 MILLION"
+         "text_on_screen": "$10 MILLION",
+         "note": "r3: 80 px, moved up so its words sit in the strip above the caption band from frame 0 (T4)"
         },
         {
          "id": "ghost-outline",
@@ -112,7 +113,14 @@
         {
          "id": "band-state",
          "carries_words": "Texas",
-         "text_on_screen": "STATE OF TEXAS"
+         "text_on_screen": "",
+         "note": "r3: the band is plain; 'Texas' is set by the kicker in the safe area (T4, T5)"
+        },
+        {
+         "id": "kicker",
+         "carries_words": "Texas",
+         "text_on_screen": "TEXAS",
+         "note": "drawn by the engine from copy.json for the whole scene; its words are the headline's first words, spoken within 1 s of the scene start"
         }
        ],
        "camera": {
@@ -125,7 +133,7 @@
         {
          "type": "sfx",
          "what": "paper tear and a thud",
-         "at_s": 0.92,
+         "at_s": 0.83,
          "why": "The stack breaking in half is the loss."
         }
        ],
@@ -137,10 +145,10 @@
     {
      "line_id": "s1-l2",
      "text": "State money went into Bitcoin.",
-     "start_s": 3.78,
-     "end_s": 5.7,
+     "start_s": 4.0,
+     "end_s": 6.0,
      "accent_word": "Bitcoin",
-     "accent_word_s": 5.32,
+     "accent_word_s": 5.52,
      "claim_ids": [
       "c1",
       "c2"
@@ -148,15 +156,15 @@
      "shots": [
       {
        "shot_id": "s1-b",
-       "start_s": 3.78,
-       "duration_s": 2.67,
-       "framing": "insert, the half stack and a brass coin press",
-       "what_the_viewer_sees": "Bills slide off the half stack into the slot of a brass coin press; the ram lifts, strikes, and a brass coin struck with the Bitcoin sign pops out and rolls toward camera.",
+       "start_s": 3.95,
+       "duration_s": 1.82,
+       "framing": "insert, the half stack and a brass coin press, the tag still in the strip above",
+       "what_the_viewer_sees": "The cut brings in a brass coin press beside the half stack. Bills slide off the half stack into its slot; the ram lifts, strikes, and a brass coin marked with the Bitcoin sign pops out and rolls toward camera. The $10 MILLION tag stays whole in the strip above.",
        "what_it_adds_beyond_the_words": "That the state traded paper dollars for coins, shown as bills going into a press and a single coin coming out, the object the rest of the film follows.",
        "action": {
         "who": "coin-press",
         "verb": "strikes a coin",
-        "peak_s": 5.32,
+        "peak_s": 5.52,
         "peak_word": "Bitcoin"
        },
        "characters": [
@@ -174,7 +182,8 @@
         {
          "id": "coin",
          "carries_words": "Bitcoin",
-         "text_on_screen": "B"
+         "text_on_screen": "",
+         "note": "the Bitcoin sign is drawn as strokes, not lettering"
         },
         {
          "id": "press",
@@ -185,15 +194,10 @@
          "id": "bills",
          "carries_words": "money",
          "text_on_screen": ""
-        },
-        {
-         "id": "kicker",
-         "carries_words": "State money",
-         "text_on_screen": "STATE MONEY"
         }
        ],
        "camera": {
-        "move": "hard cut to a closer framing",
+        "move": "hard cut to a closer framing (k 1.1), shifted toward the press",
         "motivated_by": "Moving in to follow the bills into the press."
        },
        "carry_into_next_cut": "Cross-fade on a matched shape, the round coin into the round stamp handle at the counter.",
@@ -202,7 +206,7 @@
         {
          "type": "sfx",
          "what": "press strike",
-         "at_s": 5.32,
+         "at_s": 5.52,
          "why": "The strike is the money becoming a coin."
         }
        ],
@@ -220,25 +224,25 @@
     {
      "line_id": "s2-l1",
      "text": "First buy, $91,336 a coin",
-     "start_s": 6.1,
-     "end_s": 9.95,
+     "start_s": 6.0,
+     "end_s": 11.0,
      "accent_word": "coin",
-     "accent_word_s": 9.56,
+     "accent_word_s": 10.16,
      "claim_ids": [
       "c2"
      ],
      "shots": [
       {
        "shot_id": "s2-a",
-       "start_s": 5.95,
-       "duration_s": 4.3,
-       "framing": "medium wide, clerk behind a brass counter, price board left",
-       "what_the_viewer_sees": "A clerk in a green eyeshade watches a split-flap board settle on $91,336 one digit per number word, carries an inked stamp to a FIRST BUY ticket, lifts it and slams PAID onto it.",
-       "what_it_adds_beyond_the_words": "Who made the buy and how it was recorded, a state clerk at a counter with a board and an inked stamp, and that the figure came from the Comptroller's office.",
+       "start_s": 5.77,
+       "duration_s": 5.13,
+       "framing": "medium wide, clerk behind a brass counter, the price board on the wall beside the clerk's eyeline",
+       "what_the_viewer_sees": "A clerk in a green eyeshade watches a split-flap board on the wall settle on $91,336 one digit per number word, carries an inked stamp to a ticket on the counter, lifts it and slams a red check mark onto it. The dollar sign flips in last, on 'dollars'.",
+       "what_it_adds_beyond_the_words": "Who made the buy and how it was recorded, a state clerk at a counter with a price board and an inked stamp, so the purchase reads as an official act at a set price.",
        "action": {
         "who": "comptroller-clerk",
         "verb": "stamps",
-        "peak_s": 9.56,
+        "peak_s": 10.16,
         "peak_word": "coin"
        },
        "characters": [
@@ -253,7 +257,8 @@
          "pose_swaps": [
           {
            "at_word": "coin",
-           "pose": "stamp lands, nod"
+           "pose": "stamp lands, nod",
+           "at_s": 10.16
           }
          ]
         }
@@ -262,22 +267,20 @@
         {
          "id": "board",
          "carries_words": "$91,336",
-         "text_on_screen": "$91,336"
-        },
-        {
-         "id": "board-head",
-         "carries_words": "a coin",
-         "text_on_screen": "FIRST BUY · A COIN"
-        },
-        {
-         "id": "label-c2",
-         "carries_words": "$91,336",
-         "text_on_screen": "· COMPTROLLER'S OFFICE"
+         "text_on_screen": "$91,336",
+         "note": "r3: 96 px digits in the strip, reel y about 925 to 1010 (T4, T5)"
         },
         {
          "id": "ticket",
          "carries_words": "First buy",
-         "text_on_screen": "FIRST BUY / PAID"
+         "text_on_screen": "",
+         "note": "r3: ruled lines and a red check stamp, no lettering (T5)"
+        },
+        {
+         "id": "kicker",
+         "carries_words": "First buy",
+         "text_on_screen": "FIRST BUY",
+         "note": "drawn by the engine from copy.json for the whole scene; its words are the headline's first words, spoken within 1 s of the scene start"
         }
        ],
        "camera": {
@@ -289,14 +292,8 @@
        "sound": [
         {
          "type": "sfx",
-         "what": "split-flap clatter",
-         "at_s": 6.87,
-         "why": "The digits settling are the price."
-        },
-        {
-         "type": "sfx",
          "what": "rubber stamp thunk",
-         "at_s": 9.56,
+         "at_s": 10.16,
          "why": "The stamp landing is the purchase."
         }
        ],
@@ -307,25 +304,25 @@
     {
      "line_id": "s2-l2",
      "text": "That was November 2025.",
-     "start_s": 10.25,
-     "end_s": 12.17,
+     "start_s": 11.0,
+     "end_s": 13.0,
      "accent_word": "November",
-     "accent_word_s": 11.02,
+     "accent_word_s": 11.52,
      "claim_ids": [
       "c2"
      ],
      "shots": [
       {
        "shot_id": "s2-b",
-       "start_s": 10.25,
-       "duration_s": 2.67,
+       "start_s": 10.9,
+       "duration_s": 2.28,
        "framing": "insert, the wall calendar",
-       "what_the_viewer_sees": "The clerk's hand rips the OCT 2025 page off a wall calendar and NOV 2025 shows under it.",
+       "what_the_viewer_sees": "The clerk's hand rips the OCT 2025 page off a wall calendar and NOV 2025 shows under it, large in the strip. The torn page falls out of the insert, and on '2025' the clerk's hand rings NOV 2025 in red, then drops away.",
        "what_it_adds_beyond_the_words": "When the buy happened, set as a page torn off the office calendar, so the year gap to the December crash that follows reads in the picture.",
        "action": {
         "who": "comptroller-clerk",
         "verb": "tears the page",
-        "peak_s": 11.02,
+        "peak_s": 11.52,
         "peak_word": "November"
        },
        "characters": [
@@ -346,25 +343,18 @@
          "text_on_screen": "NOV 2025"
         },
         {
-         "id": "kicker",
-         "carries_words": "November 2025",
-         "text_on_screen": "NOVEMBER 2025"
+         "id": "ring",
+         "carries_words": "2025",
+         "text_on_screen": ""
         }
        ],
        "camera": {
-        "move": "hard cut to an insert",
+        "move": "hard cut to an insert (k 1.7) that sets NOV 2025 in the strip",
         "motivated_by": "Showing the date the voice names."
        },
        "carry_into_next_cut": "Cross-fade, topic turn: a year jumps to December.",
        "transition": "cross-fade",
-       "sound": [
-        {
-         "type": "sfx",
-         "what": "paper rip",
-         "at_s": 11.02,
-         "why": "The month changing is the date."
-        }
-       ],
+       "sound": [],
        "caption_chunk": "That was November 2025."
       }
      ]
@@ -379,25 +369,25 @@
     {
      "line_id": "s3-l1",
      "text": "NSA says AI found weak spots in encryption",
-     "start_s": 12.57,
-     "end_s": 15.95,
+     "start_s": 13.0,
+     "end_s": 17.0,
      "accent_word": "weak",
-     "accent_word_s": 14.3,
+     "accent_word_s": 14.82,
      "claim_ids": [
       "c6"
      ],
      "shots": [
       {
        "shot_id": "s3-a",
-       "start_s": 12.42,
-       "duration_s": 3.83,
+       "start_s": 13.18,
+       "duration_s": 3.75,
        "framing": "medium, padlock in the centre, AI machine probes",
-       "what_the_viewer_sees": "A padlock with four tiles of code across its body; a faceless AI machine's probe hops from tile to tile and lands on one that turns red, a crack runs down the lock and the lock jolts; a sourced label stamps in above.",
+       "what_the_viewer_sees": "A padlock with four tiles of code marks across its body; a faceless AI machine on the left reaches its probe from tile to tile and lands on one that turns red, and a crack runs down the lock as it jolts; the sourced label stamps into the strip above. Only this one machine stands in the frame; the right of the lock is open wall.",
        "what_it_adds_beyond_the_words": "What 'weak spots in encryption' looks like, one tile of the lock's math giving way under a machine's probe, with the claim tied to the NSA through AP on screen.",
        "action": {
         "who": "ai-model",
         "verb": "probes and finds",
-        "peak_s": 14.3,
+        "peak_s": 14.82,
         "peak_word": "weak"
        },
        "characters": [
@@ -415,7 +405,8 @@
         {
          "id": "tiles",
          "carries_words": "encryption",
-         "text_on_screen": "7F C4 19 E0"
+         "text_on_screen": "",
+         "note": "r3: each tile carries a drawn block code, no lettering (T5)"
         },
         {
          "id": "crack",
@@ -430,20 +421,26 @@
         {
          "id": "housing",
          "carries_words": "AI",
-         "text_on_screen": "AI MODEL"
+         "text_on_screen": ""
+        },
+        {
+         "id": "kicker",
+         "carries_words": "NSA",
+         "text_on_screen": "NSA",
+         "note": "drawn by the engine from copy.json for the whole scene; its words are the headline's first words, spoken within 1 s of the scene start"
         }
        ],
        "camera": {
         "move": "locked off; the reel's own slow push",
         "motivated_by": "Holding still so the red tile is the one change."
        },
-       "carry_into_next_cut": "Hard cut, pull back on the same lock to reveal the second machine.",
+       "carry_into_next_cut": "Hard cut, pull back on the same lock to reveal the second machine on the right.",
        "transition": "hard cut",
        "sound": [
         {
          "type": "sfx",
          "what": "metal click",
-         "at_s": 14.3,
+         "at_s": 14.82,
          "why": "The tile giving way is the weak spot."
         }
        ],
@@ -454,25 +451,25 @@
     {
      "line_id": "s3-l2",
      "text": "OpenAI and Anthropic made the models.",
-     "start_s": 16.25,
-     "end_s": 18.75,
+     "start_s": 17.0,
+     "end_s": 20.0,
      "accent_word": "Anthropic",
-     "accent_word_s": 17.1,
+     "accent_word_s": 17.86,
      "claim_ids": [
       "c6"
      ],
      "shots": [
       {
        "shot_id": "s3-b",
-       "start_s": 16.25,
-       "duration_s": 3.25,
+       "start_s": 16.93,
+       "duration_s": 3.12,
        "framing": "wide, the lock between two machines, nameplates below",
-       "what_the_viewer_sees": "The frame pulls back: two AI machines stand either side of the lock; the left one's nameplate OPENAI lights as it taps its tile, then the right one's ANTHROPIC lights as its probe finds a second red tile.",
+       "what_the_viewer_sees": "The frame pulls back: a second AI machine stands on the right of the lock. On 'OpenAI' a nameplate OPENAI stamps into the strip on the left and the left machine taps its red tile; the right machine's probe reaches in, tests tile four once, lifts, and on 'Anthropic' drives onto it as it turns red and the ANTHROPIC plate stamps in on the right. On 'models' both lenses flash red together.",
        "what_it_adds_beyond_the_words": "That two separate companies' models found the flaws, each machine with its own plate and its own red tile, so the finding is not one lab's.",
        "action": {
         "who": "ai-model-b",
         "verb": "taps a second tile",
-        "peak_s": 17.1,
+        "peak_s": 17.86,
         "peak_word": "Anthropic"
        },
        "characters": [
@@ -488,7 +485,7 @@
         {
          "cast_id": "ai-model-b",
          "acts_on_words": "Anthropic",
-         "verb": "drives its probe onto a second tile",
+         "verb": "reaches in, tests the tile, lifts and drives its probe onto it",
          "pose_card_meaning": "working",
          "entrance": "E1",
          "objective": "Find its own weak spot.",
@@ -499,22 +496,19 @@
         {
          "id": "plate-openai",
          "carries_words": "OpenAI",
-         "text_on_screen": "OPENAI"
+         "text_on_screen": "OPENAI",
+         "note": "r3: 56 px in the strip, stamped in on its own word (T4, T5, P4)"
         },
         {
          "id": "plate-anthropic",
          "carries_words": "Anthropic",
-         "text_on_screen": "ANTHROPIC"
+         "text_on_screen": "ANTHROPIC",
+         "note": "r3: 56 px in the strip, stamped in on its own word (T4, T5, P4)"
         },
         {
          "id": "machines",
          "carries_words": "models",
          "text_on_screen": ""
-        },
-        {
-         "id": "kicker",
-         "carries_words": "OpenAI and Anthropic",
-         "text_on_screen": "OPENAI AND ANTHROPIC"
         }
        ],
        "camera": {
@@ -523,14 +517,7 @@
        },
        "carry_into_next_cut": "Cross-fade on cause: the red tiles lead to the red SELL keys.",
        "transition": "cross-fade",
-       "sound": [
-        {
-         "type": "sfx",
-         "what": "second click",
-         "at_s": 17.1,
-         "why": "The second tile gives way."
-        }
-       ],
+       "sound": [],
        "caption_chunk": "OpenAI and Anthropic made the models."
       }
      ]
@@ -545,10 +532,10 @@
     {
      "line_id": "s4-l1",
      "text": "Traders sold and Bitcoin fell another 8.1%",
-     "start_s": 19.15,
-     "end_s": 23.0,
+     "start_s": 20.0,
+     "end_s": 25.0,
      "accent_word": "fell",
-     "accent_word_s": 20.69,
+     "accent_word_s": 22.17,
      "claim_ids": [
       "c5",
       "c7"
@@ -556,15 +543,15 @@
      "shots": [
       {
        "shot_id": "s4-a",
-       "start_s": 19.0,
-       "duration_s": 4.3,
+       "start_s": 20.05,
+       "duration_s": 4.85,
        "framing": "medium wide, three traders behind a desk, ticker on the desk front",
-       "what_the_viewer_sees": "Three traders slam red SELL keys one after another; on the desk-front ticker a line that was already sliding steps down in red, and every face swaps to alarm and holds it.",
+       "what_the_viewer_sees": "Three traders slam red sell keys one after another; on the desk-front ticker a line that was already sliding steps down in red, and every face swaps to alarm and holds it. On '8.1%' the sourced label 8.1% DROP · ASSOCIATED PRESS stamps into the strip.",
        "what_it_adds_beyond_the_words": "That people did the selling and that the price was already sliding before this drop, the gentle downslope before the red step.",
        "action": {
         "who": "traders",
         "verb": "slam SELL and recoil",
-        "peak_s": 20.69,
+        "peak_s": 22.17,
         "peak_word": "fell"
        },
        "characters": [
@@ -579,7 +566,8 @@
          "pose_swaps": [
           {
            "at_word": "fell",
-           "pose": "alarm"
+           "pose": "alarm",
+           "at_s": 22.17
           }
          ]
         }
@@ -588,12 +576,24 @@
         {
          "id": "sell-keys",
          "carries_words": "sold",
-         "text_on_screen": "SELL"
+         "text_on_screen": "",
+         "note": "r3: plain red keys, the 20 px SELL lettering is cut (T5)"
         },
         {
          "id": "ticker-step",
          "carries_words": "fell another",
          "text_on_screen": ""
+        },
+        {
+         "id": "label-c5",
+         "carries_words": "8.1%",
+         "text_on_screen": "8.1% DROP · ASSOCIATED PRESS"
+        },
+        {
+         "id": "kicker",
+         "carries_words": "Traders",
+         "text_on_screen": "TRADERS",
+         "note": "drawn by the engine from copy.json for the whole scene; its words are the headline's first words, spoken within 1 s of the scene start"
         }
        ],
        "camera": {
@@ -605,14 +605,8 @@
        "sound": [
         {
          "type": "sfx",
-         "what": "key slams",
-         "at_s": 19.53,
-         "why": "The slam is the sale."
-        },
-        {
-         "type": "sfx",
          "what": "low drop tone",
-         "at_s": 20.69,
+         "at_s": 22.17,
          "why": "The tone is the price falling."
         }
        ],
@@ -623,25 +617,25 @@
     {
      "line_id": "s4-l2",
      "text": "That was December 4.",
-     "start_s": 23.3,
-     "end_s": 24.83,
+     "start_s": 25.0,
+     "end_s": 26.0,
      "accent_word": "December",
-     "accent_word_s": 24.07,
+     "accent_word_s": 25.33,
      "claim_ids": [
       "c5"
      ],
      "shots": [
       {
        "shot_id": "s4-b",
-       "start_s": 23.3,
-       "duration_s": 2.28,
+       "start_s": 24.9,
+       "duration_s": 1.35,
        "framing": "insert, the ticker",
-       "what_the_viewer_sees": "Close on the ticker as the red step scrolls left; a red date pin drops onto the step; the sourced label sits above.",
-       "what_it_adds_beyond_the_words": "Which day the drop belongs to, pinned on the line itself, and that AP is the source of the 8.1 percent figure.",
+       "what_the_viewer_sees": "Close on the ticker as the red step scrolls left; on 'December' a red date pin drops onto the step and the label in the strip gains its date, reading 8.1% DROP, DECEMBER 4 · ASSOCIATED PRESS.",
+       "what_it_adds_beyond_the_words": "Which step on the line the date belongs to, pinned on the drop itself, and that the Associated Press dates the 8.1 percent fall.",
        "action": {
         "who": "date-pin",
         "verb": "drops onto the step",
-        "peak_s": 24.07,
+        "peak_s": 25.33,
         "peak_word": "December"
        },
        "characters": [],
@@ -654,12 +648,8 @@
         {
          "id": "label-c5",
          "carries_words": "December 4",
-         "text_on_screen": "8.1% DROP, DECEMBER 4 · ASSOCIATED PRESS"
-        },
-        {
-         "id": "kicker",
-         "carries_words": "December 4",
-         "text_on_screen": "DECEMBER 4"
+         "text_on_screen": "8.1% DROP, DECEMBER 4 · ASSOCIATED PRESS",
+         "note": "r3: the date is added to the label on 'December' (25.33), not shown before it is spoken (P4)"
         }
        ],
        "camera": {
@@ -668,14 +658,7 @@
        },
        "carry_into_next_cut": "Cross-fade on a matched shape, the falling red line into the falling red needle.",
        "transition": "cross-fade",
-       "sound": [
-        {
-         "type": "sfx",
-         "what": "pin tap",
-         "at_s": 24.07,
-         "why": "The pin marks the day."
-        }
-       ],
+       "sound": [],
        "caption_chunk": "That was December 4."
       }
      ]
@@ -690,25 +673,25 @@
     {
      "line_id": "s5-l1",
      "text": "By December 8 a coin was $47,804",
-     "start_s": 25.23,
-     "end_s": 29.85,
+     "start_s": 26.21,
+     "end_s": 31.0,
      "accent_word": "$47,804",
-     "accent_word_s": 27.54,
+     "accent_word_s": 28.72,
      "claim_ids": [
       "c4"
      ],
      "shots": [
       {
        "shot_id": "s5-a",
-       "start_s": 25.08,
-       "duration_s": 5.07,
-       "framing": "medium, a brass counter-scale dial",
-       "what_the_viewer_sees": "A brass dial's red needle sweeps down from the first-buy mark, a red arc trailing behind it, and lands on $47,804; the readout stays blank until it lands, then shows only $47,804.",
-       "what_it_adds_beyond_the_words": "How far the coin fell, as the length of the red arc on a scale from zero to 100K, with the coin itself at the hub turning as it goes.",
+       "start_s": 26.25,
+       "duration_s": 4.65,
+       "framing": "medium, a brass counter scale, its readout on top in the strip",
+       "what_the_viewer_sees": "A brass dial's red needle sweeps down from the first-buy mark, a red arc trailing behind it, and lands; the readout on top of the scale stays blank until it lands, then shows only $47,804.",
+       "what_it_adds_beyond_the_words": "How far the coin fell, as the length of the red arc sweeping back from the first-buy mark, with the coin itself at the hub turning as it goes.",
        "action": {
         "who": "dial-needle",
         "verb": "sweeps down and lands",
-        "peak_s": 27.54,
+        "peak_s": 28.72,
         "peak_word": "$47,804"
        },
        "characters": [],
@@ -721,12 +704,20 @@
         {
          "id": "readout",
          "carries_words": "$47,804",
-         "text_on_screen": "$47,804"
+         "text_on_screen": "$47,804",
+         "note": "r3: 80 px on top of the scale, in the strip (T4, T5)"
         },
         {
          "id": "hub-coin",
          "carries_words": "a coin",
-         "text_on_screen": "B"
+         "text_on_screen": "",
+         "note": "the Bitcoin sign is drawn as strokes, not lettering"
+        },
+        {
+         "id": "kicker",
+         "carries_words": "December 8",
+         "text_on_screen": "DECEMBER 8",
+         "note": "drawn by the engine from copy.json for the whole scene; its words are the headline's first words, spoken within 1 s of the scene start"
         }
        ],
        "camera": {
@@ -739,7 +730,7 @@
         {
          "type": "sfx",
          "what": "needle settle",
-         "at_s": 27.54,
+         "at_s": 28.72,
          "why": "The needle landing is the price."
         }
        ],
@@ -750,25 +741,25 @@
     {
      "line_id": "s5-l2",
      "text": "About half the first price.",
-     "start_s": 30.15,
-     "end_s": 32.07,
+     "start_s": 31.0,
+     "end_s": 34.0,
      "accent_word": "half",
-     "accent_word_s": 30.53,
+     "accent_word_s": 31.61,
      "claim_ids": [
       "c4"
      ],
      "shots": [
       {
        "shot_id": "s5-b",
-       "start_s": 30.15,
-       "duration_s": 2.67,
+       "start_s": 30.9,
+       "duration_s": 3.16,
        "framing": "insert, readout and two bars on the dial face",
-       "what_the_viewer_sees": "Close on the dial face: a full brass bar for the first price, and under it a red bar that fills to 52 percent; the sourced label stamps in above.",
+       "what_the_viewer_sees": "Close on the dial face: a full brass bar for the first price, and under it a red bar that fills to 52 percent on 'half'. On 'first' the first-buy bar pops, the first-buy mark on the dial turns red and the lost arc thickens; the sourced label stamps into the strip on 'price'.",
        "what_it_adds_beyond_the_words": "The exact share, 52 percent, as two bars side by side, and that the Texas Tribune is the source, so 'about half' is checkable at a glance.",
        "action": {
         "who": "bar-now",
         "verb": "fills to half",
-        "peak_s": 30.53,
+        "peak_s": 31.61,
         "peak_word": "half"
        },
        "characters": [],
@@ -781,17 +772,13 @@
         {
          "id": "mark",
          "carries_words": "first price",
-         "text_on_screen": "FIRST BUY"
+         "text_on_screen": "",
+         "note": "r3: the 30 px FIRST BUY lettering is cut; the mark is the tick the needle left (T5)"
         },
         {
          "id": "label-c4",
-         "carries_words": "the first price",
+         "carries_words": "first price",
          "text_on_screen": "52% OF THE FIRST PRICE · TEXAS TRIBUNE"
-        },
-        {
-         "id": "kicker",
-         "carries_words": "About half",
-         "text_on_screen": "ABOUT HALF"
         }
        ],
        "camera": {
@@ -804,7 +791,7 @@
         {
          "type": "sfx",
          "what": "soft hit",
-         "at_s": 30.53,
+         "at_s": 31.61,
          "why": "The bar stopping at half is the answer."
         }
        ],
@@ -822,25 +809,25 @@
     {
      "line_id": "s6-l1",
      "text": "A bill would let your city buy in",
-     "start_s": 32.47,
-     "end_s": 35.55,
+     "start_s": 34.0,
+     "end_s": 37.0,
      "accent_word": "city",
-     "accent_word_s": 34.39,
+     "accent_word_s": 35.78,
      "claim_ids": [
       "c9"
      ],
      "shots": [
       {
        "shot_id": "s6-a",
-       "start_s": 32.32,
-       "duration_s": 3.53,
+       "start_s": 34.06,
+       "duration_s": 2.09,
        "framing": "medium wide, a Texan at a table",
-       "what_the_viewer_sees": "A Texan slides an HB 815 page across the table with one hand and lifts a small banded stack marked YOUR CITY high with the other, eyes following it up.",
+       "what_the_viewer_sees": "A Texan slides a bill page across the table with one hand while an HB 815 tag stamps into the strip on 'bill', and lifts a banded stack high with the other, eyes following it up; once it is up its band reads YOUR CITY.",
        "what_it_adds_beyond_the_words": "Whose money the bill reaches, a local stack held up by an ordinary taxpayer, with the bill's number and its cap on the page.",
        "action": {
         "who": "texan",
         "verb": "lifts the stack",
-        "peak_s": 34.39,
+        "peak_s": 35.78,
         "peak_word": "city"
        },
        "characters": [
@@ -858,22 +845,20 @@
         {
          "id": "stack-city",
          "carries_words": "your city",
-         "text_on_screen": "YOUR CITY"
+         "text_on_screen": "YOUR CITY",
+         "note": "r3: 48 px band, its words show only once the stack is up in the strip (T4, T5)"
         },
         {
          "id": "page-hb815",
          "carries_words": "A bill",
-         "text_on_screen": "HB 815"
-        },
-        {
-         "id": "page-cap",
-         "carries_words": "buy in",
-         "text_on_screen": "UP TO $10M EACH"
+         "text_on_screen": "HB 815",
+         "note": "r3: HB 815 at 64 px as a tag in the strip, stamped on 'bill'; the page on the table has no lettering (T4)"
         },
         {
          "id": "kicker",
          "carries_words": "Your city",
-         "text_on_screen": "YOUR CITY"
+         "text_on_screen": "YOUR CITY",
+         "note": "drawn by the engine for the whole scene; 'your city' is spoken at 35.33"
         }
        ],
        "camera": {
@@ -882,14 +867,7 @@
        },
        "carry_into_next_cut": "Hard cut into the face; the eyes carry across.",
        "transition": "hard cut on action",
-       "sound": [
-        {
-         "type": "sfx",
-         "what": "paper slide",
-         "at_s": 32.85,
-         "why": "The page arriving is the bill."
-        }
-       ],
+       "sound": [],
        "caption_chunk": "A bill would let your city buy in"
       }
      ]
@@ -897,25 +875,25 @@
     {
      "line_id": "s6-l2",
      "text": "Would you let it put $10 million in Bitcoin?",
-     "start_s": 35.85,
-     "end_s": 39.69,
+     "start_s": 37.0,
+     "end_s": 40.0,
      "accent_word": "you",
-     "accent_word_s": 36.23,
+     "accent_word_s": 37.35,
      "claim_ids": [
       "c9"
      ],
      "shots": [
       {
        "shot_id": "s6-b",
-       "start_s": 35.85,
-       "duration_s": 3.99,
-       "framing": "close-up, the Texan's face",
-       "what_the_viewer_sees": "Close on the Texan's face: the eyes swing from the raised stack to straight at camera, brows lift, mouth sets, and the look holds with a breath and a blink.",
+       "start_s": 36.15,
+       "duration_s": 2.99,
+       "framing": "close-up, the Texan's face right of centre, the raised YOUR CITY stack in the strip at left",
+       "what_the_viewer_sees": "Close on the Texan's face under the raised YOUR CITY stack: the eyes hold on the stack, then on 'you' swing straight to camera, brows lift, mouth sets, and the look holds with a breath and a blink. On '$10 million' the stack jumps up once, held toward the viewer.",
        "what_it_adds_beyond_the_words": "That the question lands on a person and on the viewer, the direct look turning the cap on the page into a choice for whoever is watching.",
        "action": {
         "who": "texan",
         "verb": "looks straight at you",
-        "peak_s": 36.23,
+        "peak_s": 37.35,
         "peak_word": "you"
        },
        "characters": [
@@ -930,7 +908,8 @@
          "pose_swaps": [
           {
            "at_word": "you",
-           "pose": "eyes to camera"
+           "pose": "eyes to camera",
+           "at_s": 37.35
           }
          ]
         }
@@ -940,29 +919,35 @@
          "id": "look",
          "carries_words": "you",
          "text_on_screen": ""
+        },
+        {
+         "id": "stack-city",
+         "carries_words": "$10 million",
+         "text_on_screen": "YOUR CITY",
+         "note": "held up from s6-a, jumps once on '$10 million' (38.14); 65 px in the strip"
         }
        ],
        "camera": {
-        "move": "hard cut to a close-up",
+        "move": "hard cut to a close-up on 'buy' (36.15), held still to the loop",
         "motivated_by": "Following the turn of the sentence to the face."
        },
        "carry_into_next_cut": "Hard cut on the last word to the loop shot.",
        "transition": "hard cut",
        "sound": [],
        "caption_chunk": "Would you let it put $10 million in Bitcoin?",
-       "removed_and_why": "The named payoff hold (R3) is this look, about 3.5 s."
+       "removed_and_why": "The named payoff hold (R3) is this look, 2.99 s (36.15 to 39.14), the longest shot after s1-a and s2-a; the cut moved from 36.91 to 'buy' so the look holds."
       },
       {
        "shot_id": "s6-c",
-       "start_s": 39.84,
-       "duration_s": 1.1,
+       "start_s": 39.14,
+       "duration_s": 1.55,
        "framing": "medium wide, the stack in two hands, tag above",
-       "what_the_viewer_sees": "The same framing as frame 0: two hands hold a banded stack under a $10 MILLION tag inside a dashed red outline, its band now reading YOUR CITY.",
+       "what_the_viewer_sees": "The same framing as frame 0: two hands hold a banded stack under the $10 MILLION tag inside a dashed red outline, with the kicker above now reading YOUR CITY where frame 0 read TEXAS. The cut lands as 'Bitcoin' starts and the two hands clamp the stack on the word, as the first frame's hands do.",
        "what_it_adds_beyond_the_words": "That the city would be making the same bet the state made, the opening picture repeated with the band changed from the state to the city.",
        "action": {
         "who": "texan",
         "verb": "grips the city stack",
-        "peak_s": 39.84,
+        "peak_s": 39.24,
         "peak_word": "Bitcoin"
        },
        "characters": [
@@ -985,7 +970,8 @@
         {
          "id": "band-city",
          "carries_words": "it",
-         "text_on_screen": "YOUR CITY"
+         "text_on_screen": "",
+         "note": "r3: plain band as in frame 0; YOUR CITY is the scene's kicker above, so the loop swaps TEXAS for YOUR CITY in the kicker (T4)"
         }
        ],
        "camera": {
@@ -1006,13 +992,13 @@
   "track_id": "lyria beat made for this reel at render (track.json lyria true)",
   "bpm": 118,
   "in_at_frame": 0,
-  "ending": "The beat's own last bar lands under the loop shot; no outro card and no fade (the fade to black is an engine fault being fixed).",
+  "ending": "Engine: the beat's own last bar must land under the loop shot with no gain fade (judge r2 A9, handled in the engine). The plan asks for a beat cut or made to about 40.7 s so its true ending sits in the last 2 s.",
   "edits_on_downbeats": true
  },
  "ending": {
   "last_line_id": "s6-l2",
   "loops_to_frame_0": "The last shot is frame 0's framing, two hands on a banded stack under the $10 MILLION tag, so the end runs straight back into the state's stack breaking in half."
  },
- "length_s": 40.94,
- "timing_note": "Every start_s, end_s, accent_word_s, peak_s, at_s, shot start_s and duration_s, hook_answered_at_s and length_s is an estimate at 2.6 spoken words a second with a 0.15 s lead, a 0.3 s gap between headline and body, holds of line plus 0.9 s and 0.5 s cross-fades. Refill from words.json after the new voice is aligned, and move each scene's constants marked 'refill from words.json' if a word lands more than 0.3 s away."
+ "length_s": 40.69,
+ "timing_note": "Round 2: every line, accent, peak, pose swap and sound time is the whisper word time of this voice (words.json, seconds from the start of the reel). Shot starts are the animatic's scene starts (0.0, 5.77, 13.18, 20.05, 26.25, 34.06) plus each rig's in-scene cut; each scene's rig constants are the same words in scene-local seconds. Refill if the final voice changes. Round 3: s6 in-scene cut moved to 'buy' (36.15) for the payoff hold; every other time unchanged."
 }

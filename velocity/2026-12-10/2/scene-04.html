@@ -55,7 +55,7 @@ svg text{font-family:'JetBrains Mono';font-weight:700}
 <g id="hd2"><circle r="26" fill="#B07A66" stroke="#1F1D24" stroke-width="4"/></g>
 </g>
 <rect x="-400" y="866" width="1900" height="40" fill="#B98A3C" stroke="#1F1D24" stroke-width="4"/>
-<rect x="170" y="846" width="120" height="18" fill="#1F1D24"/><g id="key0"><rect x="294" y="838" width="76" height="28" rx="5" fill="#D63A25" stroke="#1F1D24" stroke-width="3"/><text x="332" y="860" font-size="20" text-anchor="middle" fill="#EFE6D2">SELL</text></g><rect x="460" y="846" width="120" height="18" fill="#1F1D24"/><g id="key1"><rect x="584" y="838" width="76" height="28" rx="5" fill="#D63A25" stroke="#1F1D24" stroke-width="3"/><text x="622" y="860" font-size="20" text-anchor="middle" fill="#EFE6D2">SELL</text></g><rect x="750" y="846" width="120" height="18" fill="#1F1D24"/><g id="key2"><rect x="874" y="838" width="76" height="28" rx="5" fill="#D63A25" stroke="#1F1D24" stroke-width="3"/><text x="912" y="860" font-size="20" text-anchor="middle" fill="#EFE6D2">SELL</text></g>
+<rect x="170" y="846" width="120" height="18" fill="#1F1D24"/><g id="key0"><rect x="294" y="838" width="76" height="28" rx="5" fill="#D63A25" stroke="#1F1D24" stroke-width="3"/></g><rect x="460" y="846" width="120" height="18" fill="#1F1D24"/><g id="key1"><rect x="584" y="838" width="76" height="28" rx="5" fill="#D63A25" stroke="#1F1D24" stroke-width="3"/></g><rect x="750" y="846" width="120" height="18" fill="#1F1D24"/><g id="key2"><rect x="874" y="838" width="76" height="28" rx="5" fill="#D63A25" stroke="#1F1D24" stroke-width="3"/></g>
 <rect x="-400" y="906" width="1900" height="600" fill="#1F1D24"/>
 <rect x="110" y="920" width="860" height="190" fill="#2B2932" stroke="#B98A3C" stroke-width="6"/>
 <g clip-path="url(#tick)">
@@ -65,9 +65,9 @@ svg text{font-family:'JetBrains Mono';font-weight:700}
 <g id="pin" opacity="0"><line x1="0" y1="-70" x2="0" y2="0" stroke="#EFE6D2" stroke-width="5"/><circle cy="-76" r="14" fill="#D63A25" stroke="#EFE6D2" stroke-width="4"/></g>
 </g>
 </g>
-<g id="lab" opacity="0"><rect x="150" y="204" width="648" height="114" fill="#1F1D24"/><rect x="150" y="204" width="8" height="114" fill="#D63A25"/><text x="174" y="252" font-size="48" fill="#D63A25">8.1% DROP, DECEMBER 4</text><text x="174" y="305" font-size="48" fill="#EFE6D2">· ASSOCIATED PRESS</text></g>
+<g id="lab" opacity="0"><rect x="150" y="204" width="648" height="114" fill="#1F1D24"/><rect x="150" y="204" width="8" height="114" fill="#D63A25"/><text id="labDate" x="174" y="252" font-size="48" fill="#D63A25">8.1% DROP</text><text x="174" y="305" font-size="48" fill="#EFE6D2">· ASSOCIATED PRESS</text></g>
 </svg>
-<div class="kick">December 4</div>
+<div class="kick">Traders</div>
 <div class="hook">Traders sold and Bitcoin fell another <b>8.1%</b></div>
 <script>
 
@@ -93,10 +93,11 @@ const elbow=(sx,sy,hx,hy,l1,l2,bend)=>{const dx=hx-sx,dy=hy-sy;let d=Math.hypot(
   const a=(l1*l1-l2*l2+d*d)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-a*a));const mx=sx+a*dx/d,my=sy+a*dy/d;
   return [mx+bend*h*(-dy)/d,my+bend*h*dx/d];};
 
-const SOLD = 0.53;   // estimate, refill from words.json
-const FELL = 1.69;   // estimate, refill from words.json
-const CUT = 4.30;   // estimate, refill from words.json
-const DEC = 5.07;   // estimate, refill from words.json
+const SOLD = 0.62;   // scene-local s, from words.json (round 2)
+const FELL = 2.12;   // scene-local s, from words.json (round 2)
+const CUT = 4.85;   // scene-local s, from words.json (round 2)
+const DEC = 5.28;   // scene-local s, from words.json (round 2)
+const PCT = 3.41;   // scene-local s, '8.1%' from words.json (round 2)
 const SHOTS = [{t:-1, k:1, cx:540, cy:600, X:540, Y:600},
                {t:CUT, k:1.55, cx:560, cy:1010, X:540, Y:800}];
 const CX = [250, 540, 830];
@@ -140,7 +141,12 @@ function draw(t){
   const pu = seg(t, DEC - 0.25, DEC);
   tf('pin', `translate(${xd + 12},${Yat(xd + 12, t) - 90*(1 - ei(pu))})`);
   op('pin', t > DEC - 0.25 ? 1 : 0);
-  op('lab', t > CUT + 0.12 ? 1 : 0);
+  // the sourced 8.1% label stamps into the strip on '8.1%'
+  const lu = seg(t, PCT - 0.06, PCT + 0.22);
+  op('lab', t > PCT - 0.06 ? 1 : 0);
+  tf('lab', `translate(503,261) scale(${lerp(1.05, 1, eo(lu))}) translate(-503,-261)`);   // stamps about its centre so no word crosses x 120 in the reel (T4)
+  // r3 (P4): the date joins the label when the voice says it, and the pin drops on the step below
+  tx('labDate', t >= DEC ? '8.1% DROP, DECEMBER 4' : '8.1% DROP');
 }
 
 window.txMotion = {seconds: 10, frame: async (t, opts) => { draw(t); }};
