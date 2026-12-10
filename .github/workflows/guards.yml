@@ -310,6 +310,7 @@ jobs:
         run: |
           bash scripts/run_with_env.sh python3 scripts/lean.py selftest
           bash scripts/run_with_env.sh python3 scripts/lean_feed_test.py
+          bash scripts/run_with_env.sh python3 scripts/film_post_test.py
           bash scripts/run_with_env.sh python3 scripts/facebook_music.py --self-test
           # the painted look: plan, prices, ceiling, references, fallbacks, offline (scripts/paint.py)
           python3 scripts/paint.py --self-test
