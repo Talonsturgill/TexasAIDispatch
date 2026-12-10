@@ -4,12 +4,13 @@ import {Txt, clamp01, ease, hash01, lerp, mix, pop, rgba, svg, usePaint, type Pa
 
 /**
  * flight-data-1209 (December 9th, 2026): "The missing hours". In Lubbock, a Texas Tech team with more than 18
- * students built neural networks for the Army that restored 37% of missing and corrupted flight data and predicted
- * maintenance. The stage acts the people (student-nguyen as the student, engineer-patel as the researcher) on the
- * wind-farm and datacenter-aisle sets. This file draws only the coded shots: the readiness grid, the
- * flight record strip, the phase meter, the engine life bar and the handoff.
- * Colour jobs: accent teal is what the network restores, accent2 scarlet is what is missing or failing. Everything
- * else is blueprint paper and ink. No machine has a face. Content sits between y 440 and 1180.
+ * students built neural networks for the Army that restored 37% of missing and corrupted flight data in testing and
+ * predicted maintenance. The stage acts the people (engineer-patel as the researcher, student-nguyen as the student)
+ * on the classroom set. This file draws only the coded shots: the flight record strip, the readiness fleet, the
+ * mechanism, the phase meter, the engine life meter with the handoff, what is still open and the leader card.
+ * Colour jobs: accent (blueprint blue) is what the network restores, accent2 (scarlet) is what is missing or failing.
+ * Everything else is blueprint paper and ink. No machine has a face. Content sits between y 440 and 1180.
+ * The 100 cell grids stand for 100 missing or corrupted data points: 37 are restored in testing, 63 are not.
  */
 
 const len = (shot: unknown) => Math.max(0.8, Number((shot as {duration_s?: number}).duration_s) || 2.5);
@@ -82,18 +83,146 @@ const Grid: React.FC<{P: Paint}> = ({P}) => (
   </g>
 );
 
-const ROWS = 12;
+const ROWS = 10;
 const COLS = 5;
 /** which cells of the record are missing (scarlet), fixed by hash; 16 of them */
-const HOLES = [2, 4, 8, 12, 14, 19, 21, 25, 28, 33, 36, 38, 41, 44, 47, 50, 53, 56, 59];   // 19 cells
+const HOLES = [1, 2, 4, 8, 11, 12, 14, 19, 21, 25, 28, 31, 33, 36, 38, 41, 44, 47, 49];   // 19 cells
 /** 7 of the 19 holes are restored: 36.8 percent, the 37 the release reports */
 const FILLED = [1, 4, 7, 9, 12, 15, 17].map((k) => HOLES[k]);   // 7 of 19, 36.8 percent
+
+/** The honest share: of every 100 missing or corrupted cells, 37 are restored in testing. Which ones is fixed by hash. */
+const BLUE100 = new Set(Array.from({length: 100}, (_, i) => i).sort((a, b) => hash01(a * 7 + 3) - hash01(b * 7 + 3)).slice(0, 37));
+const FILL_ORDER = [...BLUE100].sort((a, b) => hash01(a * 11 + 5) - hash01(b * 11 + 5));
+
+/** The flight record strip: rows of data, with scarlet gaps. Optional threads from the neighbours and restored holes. */
+const stripRecord = (P: Paint, t: number, o: {scroll: number; threads?: number; fill?: {start: number; per: number; dur: number}; pulse?: boolean}) => {
+  const {p} = P;
+  const labels = ['ALT', 'RPM', 'TEMP', 'FUEL', 'VIB'];
+  return (
+    <g>
+      {labels.map((l, c) => <Txt key={l} P={P} x={230 + c * 160} y={610} size={28} spacing={2}>{l}</Txt>)}
+      <g transform={`translate(0 ${o.scroll + 50})`}>
+        <rect x={130} y={585} width={820} height={ROWS * 42 + 20} fill={mix(p.paper, '#ffffff', 0.5)} stroke={p.ink} strokeWidth={4} />
+        {Array.from({length: ROWS * COLS}).map((_, i) => {
+          const r = Math.floor(i / COLS);
+          const c = i % COLS;
+          const x = 160 + c * 160;
+          const y = 600 + r * 42;
+          const hole = HOLES.includes(i);
+          const hk = HOLES.indexOf(i);
+          const fk = FILLED.indexOf(i);
+          const w = 70 + 50 * hash01(i * 5 + 2);
+          if (!hole) return <rect key={i} x={x} y={y} width={w} height={20} fill={rgba(p.ink, 0.55)} />;
+          const fu = o.fill && fk >= 0 ? clamp01((t - o.fill.start - fk * o.fill.per) / o.fill.dur) : 0;
+          const tk = o.threads ? clamp01(o.threads * 24 - hk) : 0;
+          const blink = o.pulse ? 0.55 + 0.45 * Math.abs(Math.sin(t * 5 + i)) : 1;
+          return (
+            <g key={i}>
+              {tk > 0 && fu < 1 && (
+                <g>
+                  <path d={`M${x - 34} ${y + 10} Q ${x - 14} ${y - 22} ${x + 30} ${y + 10}`} pathLength={1} strokeDasharray="1" strokeDashoffset={1 - ease(tk)} stroke={p.accent} strokeWidth={4} fill="none" />
+                  <path d={`M${x + 164} ${y + 10} Q ${x + 144} ${y - 22} ${x + 100} ${y + 10}`} pathLength={1} strokeDasharray="1" strokeDashoffset={1 - ease(tk)} stroke={p.accent} strokeWidth={4} fill="none" />
+                  <circle cx={x - 34} cy={y + 10} r={6} fill={p.accent} />
+                  <circle cx={x + 164} cy={y + 10} r={6} fill={p.accent} />
+                </g>
+              )}
+              {fu < 1 && (
+                <g opacity={blink * (1 - fu)}>
+                  <rect x={x} y={y} width={130} height={20} fill="none" stroke={p.accent2} strokeWidth={3} strokeDasharray="8 6" />
+                  <path d={`M${x + 8} ${y + 4} l14 12 m0 -12 l-14 12 M${x + 40} ${y + 4} l14 12 m0 -12 l-14 12`} stroke={p.accent2} strokeWidth={3} />
+                </g>
+              )}
+              {fu > 0 && <rect x={x} y={y} width={w * ease(fu)} height={20} fill={p.accent} transform={`scale(1 ${0.6 + 0.4 * pop(fu)})`} style={{transformOrigin: `${x}px ${y + 10}px`}} />}
+            </g>
+          );
+        })}
+      </g>
+    </g>
+  );
+};
+
+/** 100 missing or corrupted cells in a 10 by 10 grid: restored ones inked blue, the rest ringed scarlet. */
+const hundred = (P: Paint, t: number, o: {start: number; per: number; all?: boolean; pulse?: boolean}) => {
+  const {p} = P;
+  let n = 0;
+  const cells = Array.from({length: 100}).map((_, i) => {
+    const col = i % 10;
+    const row = Math.floor(i / 10);
+    const x = 140 + col * 80;
+    const y = 600 + row * 46;
+    const blue = BLUE100.has(i);
+    const k = blue ? FILL_ORDER.indexOf(i) : -1;
+    const fu = blue ? (o.all ? 1 : clamp01((t - o.start - k * o.per) / 0.16)) : 0;
+    if (fu >= 1) n += 1;
+    const blink = o.pulse ? 0.6 + 0.4 * Math.abs(Math.sin(t * 4 + i * 0.7)) : 1;
+    return (
+      <g key={i}>
+        {fu < 1 && (
+          <g opacity={blink}>
+            <rect x={x} y={y} width={68} height={32} fill="none" stroke={p.accent2} strokeWidth={3} strokeDasharray="8 6" />
+            <path d={`M${x + 22} ${y + 8} l24 16 m0 -16 l-24 16`} stroke={p.accent2} strokeWidth={2.5} />
+          </g>
+        )}
+        {fu > 0 && <rect x={x} y={y} width={68} height={32} fill={p.accent} stroke={p.ink} strokeWidth={2} transform={`scale(${0.7 + 0.3 * pop(fu)})`} style={{transformOrigin: `${x + 34}px ${y + 16}px`}} />}
+      </g>
+    );
+  });
+  return {cells, n};
+};
 
 export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
   const P = usePaint();
   const {p} = P;
   const t = shot_s;
   const L = len(shot);
+
+  const handoffView = (t: number, L: number) => {
+      const slide = ease(clamp01((t - 0.9) / Math.max(0.6, L - 1.2)));
+      const stamp = clamp01((t - 0.35) / 0.35);
+      const door = ease(clamp01((t - 0.9) / 1.0));
+      const gap = 90 * door;
+      return svg(
+        <g>
+          <Grid P={P} />
+          <Head P={P} title="BOTH TOOLS, PROVIDED TO THE ARMY" t={t} />
+          {/* an Army hangar: arched roof, two ribbed doors that part, a helicopter nose inside, one rust drip */}
+          <g>
+            <path d="M530 600 Q 750 470 990 600 L990 1130 L530 1130 Z" fill={mix(p.shade, p.paper, 0.25)} stroke={p.ink} strokeWidth={5} />
+            <rect x={570} y={650} width={380} height={480} fill={mix(p.ink, p.shade, 0.3)} />
+            <g transform="translate(760 1010)"><Heli P={P} x={0} y={0} s={2.4} fill={mix(p.shade, p.paper, 0.2)} spin={0.6} /></g>
+            {[0, 1].map((k) => {
+              const x = k === 0 ? 570 - gap : 760 + gap;
+              return (
+                <g key={k}>
+                  <rect x={x} y={650} width={190} height={480} fill={mix(p.shade, p.ink, 0.12)} stroke={p.ink} strokeWidth={4} />
+                  {Array.from({length: 7}).map((_, i) => <path key={i} d={`M${x + 14 + i * 26} 660 L${x + 14 + i * 26} 1120`} stroke={rgba(p.ink, 0.25)} strokeWidth={3} />)}
+                </g>
+              );
+            })}
+            <path d="M630 700 q 4 40 -2 90" stroke={rgba('#8a4a24', 0.55)} strokeWidth={6} fill="none" />
+            <rect x={620} y={560} width={280} height={56} fill={p.ink} />
+            <Txt P={P} x={760} y={600} size={32} fill={p.paper} spacing={4}>U.S. ARMY</Txt>
+          </g>
+          {/* the case, carrying the two tools and a record that is still part open */}
+          <g transform={`translate(${lerp(280, 640, slide)} 900) scale(${lerp(1, 0.7, slide)})`}>
+            <ellipse cx={0} cy={150} rx={240} ry={16} fill={rgba(p.ink, 0.2)} />
+            <rect x={-220} y={-130} width={440} height={270} rx={14} fill={mix(p.ground, p.ink, 0.2)} stroke={p.ink} strokeWidth={6} />
+            <rect x={-60} y={-160} width={120} height={36} rx={10} fill="none" stroke={p.ink} strokeWidth={8} />
+            <rect x={-180} y={-100} width={170} height={56} fill={p.paper} stroke={p.ink} strokeWidth={3} />
+            <Txt P={P} x={-95} y={-60} size={32} spacing={2}>FSUI</Txt>
+            <rect x={10} y={-100} width={170} height={56} fill={p.paper} stroke={p.ink} strokeWidth={3} />
+            <Txt P={P} x={95} y={-60} size={32} spacing={2}>PSV</Txt>
+            {Array.from({length: 10}).map((_, i) => ([1, 4, 6, 9].includes(i) ? <rect key={i} x={-180 + i * 36} y={-24} width={30} height={30} fill={p.accent} stroke={p.ink} strokeWidth={2} /> : <rect key={i} x={-180 + i * 36} y={-24} width={30} height={30} fill="none" stroke={p.accent2} strokeWidth={3} strokeDasharray="6 4" />))}
+            {stamp > 0 && (
+              <g transform={`translate(0 76) rotate(-6) scale(${lerp(1.6, 1, ease(stamp))})`} opacity={ease(stamp)}>
+                <rect x={-200} y={-40} width={400} height={80} fill={p.paper} stroke={p.accent} strokeWidth={8} />
+                <Txt P={P} x={0} y={14} size={34} fill={p.accent} spacing={3}>PROVIDED</Txt>
+              </g>
+            )}
+          </g>
+        </g>,
+      );
+  };
 
   switch (shot.view) {
     // ------------------------------------------------------------------ a1: the hook, a crew chief at a grounded helicopter
@@ -183,65 +312,59 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
             const turn = keep.has(i) ? 0 : clamp01((t - 0.15 - k * (Math.min(2.2, L - 1.4) / n)) / 0.15);
             const col = i % 5;
             const row = Math.floor(i / 5);
-            const fill = mix(p.accent, p.accent2, ease(turn));
-            const fill2 = turn >= 1 ? p.accent2 : turn <= 0 ? p.accent : fill;
-            const y = 560 + row * 92 + 3 * Math.sin(t * 2 + i);
+            const base = mix(p.shade, p.paper, 0.15);
+            const fill = mix(base, p.accent2, ease(turn));
+            const fill2 = turn >= 1 ? p.accent2 : turn <= 0 ? base : fill;
+            const y = 560 + row * 82 + 3 * Math.sin(t * 2 + i);
             return i % 3 === 2
               ? <Plane key={i} P={P} x={150 + col * 190} y={y} s={1.2} fill={fill2} />
               : <Heli key={i} P={P} x={150 + col * 190} y={y} s={1.25} fill={fill2} spin={t * 18 + i} />;
           })}
           <g opacity={ease(clamp01((t - 2.5) / 0.25))}>
-            <rect x={300} y={1085} width={480} height={74} fill={p.ink} />
-            <Txt P={P} x={540} y={1137} size={44} fill={p.paper} spacing={4}>25 OF 27 MISSED</Txt>
+            <rect x={300} y={1030} width={480} height={74} fill={p.ink} />
+            <Txt P={P} x={540} y={1082} size={44} fill={p.paper} spacing={4}>25 OF 27 MISSED</Txt>
           </g>
         </g>,
       );
     }
-    // ------------------------------------------------------------------ d1 and d3: the flight record strip
-    case 'record-fill':
-    case 'record-left': {
-      const hook = shot.id === 'a1';
-      const left = shot.view === 'record-left';
-      const filling = shot.id === 'd3' || hook || left;
-      const scroll = filling ? 0 : lerp(240, 0, ease(clamp01(t / Math.max(0.8, L * 0.7))));
-      const per = hook ? 0.07 : left ? 0 : filling ? 0.12 : 1;
-      const labels = ['ALT', 'RPM', 'TEMP', 'FUEL', 'VIB'];
+    // ------------------------------------------------------------------ the hook: the record with gaps, some fill in blue
+    case 'record-hook': {
       return svg(
         <g>
           <Grid P={P} />
-          {!hook && <Head P={P} title={left ? 'WHAT IS STILL MISSING' : filling ? 'THE NETWORK FILLS THE HOLES' : 'FLIGHT RECORD · WHAT GOES IN'} t={t} />}
-          {labels.map((l, c) => <Txt key={l} P={P} x={230 + c * 160} y={610} size={28} spacing={2}>{l}</Txt>)}
-          <g transform={`translate(0 ${scroll + 50})`}>
-            <rect x={130} y={585} width={820} height={ROWS * 42 + 20} fill={mix(p.paper, '#ffffff', 0.5)} stroke={p.ink} strokeWidth={4} />
-            {Array.from({length: ROWS * COLS}).map((_, i) => {
-              const r = Math.floor(i / COLS);
-              const c = i % COLS;
-              const x = 160 + c * 160;
-              const y = 600 + r * 42;
-              const hole = HOLES.includes(i);
-              const fk = FILLED.indexOf(i);
-              const fu = left && fk >= 0 ? 1 : filling && fk >= 0 ? clamp01((t - (hook ? 0.15 : 0.3) - fk * per) / (hook ? 0.15 : 0.3)) : 0;
-              const w = 70 + 50 * hash01(i * 5 + 2);
-              if (!hole) return <rect key={i} x={x} y={y} width={w} height={20} fill={rgba(p.ink, 0.55)} />;
-              const arrows = filling && !hook && !left && fk >= 0 && fu > 0 && fu < 1 ? (
-                <g opacity={Math.sin(fu * Math.PI)}>
-                  {c > 0 && <path d={`M${x - 30} ${y + 10} L${x - 4} ${y + 10} M${x - 12} ${y + 3} L${x - 4} ${y + 10} L${x - 12} ${y + 17}`} stroke={p.accent} strokeWidth={4} fill="none" />}
-                  {c < COLS - 1 && <path d={`M${x + 160} ${y + 10} L${x + 136} ${y + 10} M${x + 144} ${y + 3} L${x + 136} ${y + 10} L${x + 144} ${y + 17}`} stroke={p.accent} strokeWidth={4} fill="none" />}
-                </g>) : null;
-              const blink = filling && !left ? 1 : 0.55 + 0.45 * Math.abs(Math.sin(t * 5 + i));
-              return (
-                <g key={i}>
-                  {arrows}
-                  {fu < 1 && (
-                    <g opacity={blink * (1 - fu)}>
-                      <rect x={x} y={y} width={130} height={20} fill="none" stroke={p.accent2} strokeWidth={3} strokeDasharray="8 6" />
-                      <path d={`M${x + 8} ${y + 4} l14 12 m0 -12 l-14 12 M${x + 40} ${y + 4} l14 12 m0 -12 l-14 12`} stroke={p.accent2} strokeWidth={3} />
-                    </g>
-                  )}
-                  {fu > 0 && <rect x={x} y={y} width={w * ease(fu)} height={20} fill={p.accent} transform={`scale(1 ${0.6 + 0.4 * pop(fu)})`} style={{transformOrigin: `${x}px ${y + 10}px`}} />}
-                </g>
-              );
-            })}
+          {stripRecord(P, t, {scroll: 0, fill: {start: 0.15, per: 0.12, dur: 0.2}, pulse: true})}
+        </g>,
+      );
+    }
+    // ------------------------------------------------------------------ the mechanism: goes in, the network learns, 37 of 100 come out
+    case 'record-mechanism': {
+      const toGrid = ease(clamp01((t - 4.3) / 0.4));
+      const scroll = lerp(240, 0, ease(clamp01(t / 1.8)));
+      const g = hundred(P, t, {start: 4.6, per: 0.045});
+      return svg(
+        <g>
+          <Grid P={P} />
+          {t < 2.8 && <Head P={P} key="a" title="FLIGHT RECORD · WHAT GOES IN" t={t} />}
+          {t >= 2.8 && t < 4.5 && <Head P={P} key="b" title="THE NETWORK LEARNS THE PATTERNS" t={t - 2.8} />}
+          {t >= 4.5 && <Head P={P} key="c" title="100 MISSING OR CORRUPTED CELLS" t={t - 4.5} />}
+          <g opacity={1 - toGrid}>{stripRecord(P, t, {scroll, threads: clamp01((t - 2.9) / 1.4), pulse: t < 2.8})}</g>
+          <g opacity={toGrid}>
+            {g.cells}
+            <Txt P={P} x={140} y={1105} size={52} anchor="start" spacing={3} fill={p.accent}>{`${g.n} OF 100 RESTORED`}</Txt>
+          </g>
+        </g>,
+      );
+    }
+    // ------------------------------------------------------------------ the turn: 63 of 100 still open
+    case 'record-left': {
+      const g = hundred(P, t, {start: 0, per: 0, all: true, pulse: true});
+      return svg(
+        <g>
+          <Grid P={P} />
+          <Head P={P} title="WHAT IS STILL MISSING" t={t} />
+          {g.cells}
+          <g opacity={ease(clamp01((t - 0.3) / 0.4))}>
+            <Txt P={P} x={140} y={1105} size={52} anchor="start" spacing={3} fill={p.accent2}>63 OF 100 STILL OPEN</Txt>
           </g>
         </g>,
       );
@@ -256,11 +379,12 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
         <g>
           <Grid P={P} />
           <Head P={P} title="THE SAME RECORD, LOOKING AHEAD" t={t} />
-          {/* the restored record, now whole, runs under the hours and carries the flags */}
+          {/* the record under the hours, as restored in testing: 37 of every 100 missing cells blue, the rest still open */}
           <g>
-            {Array.from({length: 24}).map((_, i) => (
-              <rect key={i} x={x0 + i * 35} y={600} width={30} height={60} fill={i < 24 * u ? p.accent : mix(p.paper, p.shade, 0.18)} stroke={p.ink} strokeWidth={2} />
+            {Array.from({length: 100}).map((_, i) => (
+              <rect key={i} x={x0 + i * 8.4} y={600} width={6.4} height={60} fill={BLUE100.has(i) ? (i < 100 * u ? p.accent : mix(p.paper, p.shade, 0.18)) : rgba(p.accent2, 0.35)} />
             ))}
+            <rect x={x0 - 4} y={596} width={x1 - x0 + 8} height={68} fill="none" stroke={p.ink} strokeWidth={3} />
             {[0.38, 0.62].map((q, k) => {
               const fu = clamp01((t - 0.6 - k * 0.5) / 0.3);
               return fu > 0 ? <path key={k} d={`M${lerp(x0, x1, q)} 596 L${lerp(x0, x1, q)} ${596 - 60 * ease(fu)} L${lerp(x0, x1, q) + 36} ${596 - 50 * ease(fu)} L${lerp(x0, x1, q)} ${596 - 40 * ease(fu)}`} fill={p.accent} stroke={p.ink} strokeWidth={3} /> : null;
@@ -286,6 +410,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     }
     // ------------------------------------------------------------------ g1: engine life left, a bar
     case 'engine-life': {
+      if (t >= 2.7) return handoffView(t - 2.7, Math.max(1, L - 2.7));
       const drain = ease(clamp01(t / Math.max(1, L * 0.5)));
       const card = clamp01((t - L * 0.65) / 0.4);
       const fan = t * 3;
@@ -309,63 +434,15 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
             <circle cx={-200} cy={0} r={18} fill={p.ink} />
             <path d="M330 -24 L 380 -40 L 380 40 L 330 24 Z" fill={mix(p.shade, p.ink, 0.45)} stroke={p.ink} strokeWidth={4} />
           </g>
-          <rect x={120} y={990} width={840} height={64} fill={mix(p.paper, p.shade, 0.12)} stroke={p.ink} strokeWidth={4} />
-          <rect x={120} y={990} width={840 * (1 - 0.68 * drain)} height={64} fill={p.accent} />
-          <Txt P={P} x={120} y={1090} size={30} anchor="start" spacing={2}>LIFE LEFT</Txt>
+          <rect x={120} y={930} width={840} height={64} fill={mix(p.paper, p.shade, 0.12)} stroke={p.ink} strokeWidth={4} />
+          <rect x={120} y={930} width={840 * (1 - 0.68 * drain)} height={64} fill={p.accent} />
+          <Txt P={P} x={120} y={1042} size={30} anchor="start" spacing={2}>LIFE LEFT</Txt>
           {card > 0 && (
-            <g transform={`translate(${lerp(1200, 640, ease(card))} 1120) rotate(-2)`}>
+            <g transform={`translate(${lerp(1200, 640, ease(card))} 1070) rotate(-2)`}>
               <rect x={-300} y={-50} width={600} height={100} fill={p.paper} stroke={p.accent} strokeWidth={6} />
               <Txt P={P} x={0} y={14} size={36} fill={p.accent} spacing={3}>MAINTENANCE RECOMMENDED</Txt>
             </g>
           )}
-        </g>,
-      );
-    }
-    // ------------------------------------------------------------------ h1: handed to the Army
-    case 'handoff': {
-      const slide = ease(clamp01((t - 0.9) / Math.max(0.6, L - 1.2)));
-      const stamp = clamp01((t - 0.35) / 0.35);
-      const door = ease(clamp01((t - 0.9) / 1.0));
-      const gap = 90 * door;
-      return svg(
-        <g>
-          <Grid P={P} />
-          <Head P={P} title="BOTH TOOLS, HANDED OVER" t={t} />
-          {/* an Army hangar: arched roof, two ribbed doors that part, a helicopter nose inside, one rust drip */}
-          <g>
-            <path d="M530 600 Q 750 470 990 600 L990 1130 L530 1130 Z" fill={mix(p.shade, p.paper, 0.25)} stroke={p.ink} strokeWidth={5} />
-            <rect x={570} y={650} width={380} height={480} fill={mix(p.ink, p.shade, 0.3)} />
-            <g transform="translate(760 1010)"><Heli P={P} x={0} y={0} s={2.4} fill={mix(p.shade, p.paper, 0.2)} spin={0.6} /></g>
-            {[0, 1].map((k) => {
-              const x = k === 0 ? 570 - gap : 760 + gap;
-              return (
-                <g key={k}>
-                  <rect x={x} y={650} width={190} height={480} fill={mix(p.shade, p.ink, 0.12)} stroke={p.ink} strokeWidth={4} />
-                  {Array.from({length: 7}).map((_, i) => <path key={i} d={`M${x + 14 + i * 26} 660 L${x + 14 + i * 26} 1120`} stroke={rgba(p.ink, 0.25)} strokeWidth={3} />)}
-                </g>
-              );
-            })}
-            <path d="M630 700 q 4 40 -2 90" stroke={rgba('#8a4a24', 0.55)} strokeWidth={6} fill="none" />
-            <rect x={620} y={560} width={280} height={56} fill={p.ink} />
-            <Txt P={P} x={760} y={600} size={32} fill={p.paper} spacing={4}>U.S. ARMY</Txt>
-          </g>
-          {/* the case, carrying the record strip, now whole */}
-          <g transform={`translate(${lerp(280, 640, slide)} 900) scale(${lerp(1, 0.7, slide)})`}>
-            <ellipse cx={0} cy={150} rx={240} ry={16} fill={rgba(p.ink, 0.2)} />
-            <rect x={-220} y={-130} width={440} height={270} rx={14} fill={mix(p.ground, p.ink, 0.2)} stroke={p.ink} strokeWidth={6} />
-            <rect x={-60} y={-160} width={120} height={36} rx={10} fill="none" stroke={p.ink} strokeWidth={8} />
-            <rect x={-180} y={-100} width={170} height={56} fill={p.paper} stroke={p.ink} strokeWidth={3} />
-            <Txt P={P} x={-95} y={-60} size={32} spacing={2}>FSUI</Txt>
-            <rect x={10} y={-100} width={170} height={56} fill={p.paper} stroke={p.ink} strokeWidth={3} />
-            <Txt P={P} x={95} y={-60} size={32} spacing={2}>PSV</Txt>
-            {Array.from({length: 10}).map((_, i) => <rect key={i} x={-180 + i * 36} y={-24} width={30} height={30} fill={p.accent} stroke={p.ink} strokeWidth={2} />)}
-            {stamp > 0 && (
-              <g transform={`translate(0 76) rotate(-6) scale(${lerp(1.6, 1, ease(stamp))})`} opacity={ease(stamp)}>
-                <rect x={-200} y={-40} width={400} height={80} fill={p.paper} stroke={p.accent} strokeWidth={8} />
-                <Txt P={P} x={0} y={14} size={34} fill={p.accent} spacing={3}>PROVIDED</Txt>
-              </g>
-            )}
-          </g>
         </g>,
       );
     }
@@ -424,11 +501,11 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           })}
           <ellipse cx={516} cy={y - 124} rx={190} ry={14} fill={rgba(p.ink, 0.12)} />
           <Heli P={P} x={540} y={y} s={4} fill={mix(p.shade, p.paper, 0.2)} spin={t * 22} air={up > 0.05} />
-          {/* the record, at its honest share, laid on the ground the aircraft lifts from */}
-          <g transform="translate(160 1030)">
-            {Array.from({length: 19}).map((_, i) => [1, 4, 7, 9, 12, 15, 17].includes(i)
-              ? <rect key={i} x={i * 40} y={0} width={34} height={44} fill={p.accent} stroke={p.ink} strokeWidth={3} />
-              : <rect key={i} x={i * 40} y={0} width={34} height={44} fill={p.paper} stroke={p.accent2} strokeWidth={3} strokeDasharray="6 4" />)}
+          {/* the record, at its honest share (37 of every 100 missing cells restored), laid on the ground the aircraft lifts from */}
+          <g transform="translate(240 1040)">
+            {Array.from({length: 100}).map((_, i) => BLUE100.has(i)
+              ? <rect key={i} x={(i % 25) * 24} y={Math.floor(i / 25) * 24} width={20} height={20} fill={p.accent} stroke={p.ink} strokeWidth={2} />
+              : <rect key={i} x={(i % 25) * 24} y={Math.floor(i / 25) * 24} width={20} height={20} fill={p.paper} stroke={p.accent2} strokeWidth={2} strokeDasharray="5 3" />)}
           </g>
           </g>
           <g opacity={ease(clamp01((t - 0.2) / 0.4))}>
