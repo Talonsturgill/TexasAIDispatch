@@ -19,6 +19,19 @@ gate. After the normal release and email steps, publish this edition directly th
 official Upload-Post REST API using `scripts/upload_post_rest.py`. No review link, extra editorial panel or human posting step.
 Do not add a GitHub Actions publisher or change the routine's schedule.
 
+### One command posts the film (December 10th, 2026)
+
+`bash scripts/run_with_env.sh python3 scripts/lean.py post` (it runs `scripts/film_post.py`) builds
+every manifest below from the released edition and sends each through `upload_post_rest.py`'s own
+`upload`, so every rule in this file still holds: the caption gate, the video gate, the sound and
+motion check, the seven day story rule, pacing, and the durable claim that stops a second post. Per
+platform copy is read from `runs/<date>/captions/`: `facebook.txt`, `linkedin.txt`, `instagram.txt`,
+`tiktok.txt`, `youtube_title.txt`, `youtube_description.txt`, `x.txt`, `bluesky.txt`,
+`bluesky_alt.txt`, `pinterest_title.txt`, `pinterest_description.txt`, `pinterest_alt.txt` and
+`telegram.txt`, with `post.txt` (the released caption) as the fallback. Threads and Discord are
+skipped. The session that finished the film posts it. Posting is never handed to another session,
+the main chat or a connector.
+
 ### Route and startup preflight
 
 - Repository: `Talonsturgill/TexasAIDispatch`; edition identity: the existing run date/ID.

@@ -30,6 +30,8 @@ Run it through the environment wrapper, from the repository root:
     deliver                    copy the edition into runs/<date>/ and add it to the ledger
     feed --docket PATH --county C [--date YYYY-MM-DD]   add a released film to the feed
     feed-pending --docket PATH  compare released Daily films with Docket main, read-only
+    post [--date D] [--dry-run]   post the released film to every platform (scripts/film_post.py),
+                               then any released film an earlier run sealed and never posted
     email                      write runs/<date>/email.md and email.html for the Gmail draft
     commit                     stage and commit the edition, video files included
     receipt --draft-id ID      record the read-back draft. This is what ends the run
@@ -38,7 +40,8 @@ Run it through the environment wrapper, from the repository root:
     selftest [--render]
 
 WHAT IT NEVER DOES. It never reads a budget, a lease, a capture authorization or a checkpoint. It
-never resumes another date. It never sends email or posts. `check` and `deliver` can refuse only
+never resumes another date. It never sends email. It posts only through `post`, which posts the
+released (merged) film itself and never hands posting to another session or chat. `check` and `deliver` can refuse only
 for faults a run fixes in minutes: a film that does not play, narration the captions do not carry,
 a claim with no source, loudness off target, a blank picture.
 """
@@ -172,7 +175,16 @@ def cmd_init(a) -> int:
         print("lean: building the foley library")
         run([PY, "scripts/foley.py", "--build", "assets/sfx"], check=False)
     if run_dir(a.date).joinpath("dispatch.mp4").is_file():
-        print(f"lean: runs/{a.date}/dispatch.mp4 already exists. This date shipped. Do not remake it.")
+        print(f"lean: runs/{a.date}/dispatch.mp4 already exists. This date shipped. Do not remake it: run "
+              f"`lean.py post --date {a.date}` for any platform it has not reached, then the draft.")
+    try:
+        import film_post
+        stranded = [d for d in film_post.owed(a.date) if d != a.date]
+        if stranded:
+            print(f"lean: released films that were sealed and never posted: {', '.join(stranded)}. "
+                  "`lean.py post` posts them with today's film. Never remake them.")
+    except Exception as exc:  # noqa: BLE001
+        print(f"lean: could not read the social state for unposted films ({exc}); `lean.py post` checks again.")
     # Owner, December 8th, 2026: "Don't you ever burn money and receive no output." A run that paid
     # and never shipped left its outputs on the paid-assets branch; bring them here to reuse first.
     os.environ["PAID_RUN_ID"] = f"dispatch-{a.date}"
@@ -2514,13 +2526,51 @@ def grade_round(card: dict, book: dict, scores: list[float], film_hash: str, def
              "hard_fails": hard_fails, "defects": defects, "graded_at": now()}
     card["rounds"].append(entry)
     at_cap = number >= cap and not passed
-    entry["work_orders"] = [o["id"] for o in add_orders(book, number, "hard_fail", hard_fails)
+    # At the cap the BEST-SCORING cut ships (owner, December 9th, 2026: "by round five the best cut
+    # ships"): the highest median of any round that had no hard fail, or this round's cut, latest on a
+    # tie. A later fix that scored lower never replaces a better cut. `lean.py panel` puts it back.
+    best = entry
+    if at_cap:
+        best = max([r for r in card["rounds"][:-1] if not r.get("hard_fails")] + [entry],
+                   key=lambda r: (r["median"], r["round"]))
+    fails = add_orders(book, number, "hard_fail", hard_fails) if best is entry else []
+    entry["work_orders"] = [o["id"] for o in fails
                             + ([] if passed or at_cap else add_orders(book, number, "defect", defects))]
-    card.update(bar_source="config/dispatch_rubric.yaml", median=median, passed=passed,
-                shortfall=round(max(0.0, need - median), 2), round_cap=cap,
+    card.update(bar_source="config/dispatch_rubric.yaml", median=best["median"], passed=passed,
+                shortfall=round(max(0.0, need - best["median"]), 2), round_cap=cap,
                 verdict="ship" if passed or at_cap else "revise",
-                release="panel_pass" if passed else ("round_cap" if at_cap else None))
+                release="panel_pass" if passed else ("round_cap" if at_cap else None),
+                ship_round=best["round"] if passed or at_cap else None,
+                ship_sha256=best["film_sha256"] if passed or at_cap else None)
     return entry
+
+
+# Each graded cut is kept, so the cap can ship the best one, not merely the last one.
+ROUND_FILES = ("film.mp4", "film.mp4.render.json", "film.mp4.review.json", "film.mp4.gate.json", "film.json",
+               "film-pinterest.mp4", "film-pinterest.mp4.render.json", "film-pinterest.mp4.review.json",
+               "film-pinterest.mp4.gate.json", "storyboard.json", "poster.png", "mix.json", "sfx_events.json",
+               "stem_voice.wav", "stem_music.wav", "stem_voice_pinterest.wav", "mix_pinterest.wav",
+               "music_bed.wav", "music_lyria.json")
+
+
+def keep_round(number: int) -> None:
+    keep = OUT / "rounds" / f"r{number}"
+    keep.mkdir(parents=True, exist_ok=True)
+    for name in ROUND_FILES:
+        if (OUT / name).is_file():
+            shutil.copyfile(OUT / name, keep / name)
+
+
+def restore_round(number: int, film_hash: str) -> bool:
+    """Put a kept round's cut back in out/dispatch/. False when it was not kept intact."""
+    keep = OUT / "rounds" / f"r{number}"
+    if not (keep / "film.mp4").is_file() or sha(keep / "film.mp4") != film_hash:
+        return False
+    for name in ROUND_FILES:
+        (OUT / name).unlink(missing_ok=True)
+        if (keep / name).is_file():
+            shutil.copyfile(keep / name, OUT / name)
+    return True
 
 
 def cmd_panel(a) -> int:
@@ -2539,10 +2589,24 @@ def cmd_panel(a) -> int:
         defects += [d.strip() for d in re.split(r"\s*\|\s*|\n+", a.defects) if d.strip()]
     entry = grade_round(card, book, scores, sha(OUT / "film.mp4"), defects,
                         [x for x in (a.hard_fail or []) if x], bar(), round_cap())
+    keep_round(entry["round"])
+    if card.get("ship_round") and card["ship_round"] != entry["round"]:
+        if not restore_round(card["ship_round"], card["ship_sha256"]):
+            # the better cut was not kept (an older checkout), so the last cut ships: never a hold
+            print(f"lean panel: round {card['ship_round']} scored best but its cut was not kept; this cut ships.")
+            card.update(ship_round=entry["round"], ship_sha256=entry["film_sha256"], median=entry["median"],
+                        shortfall=round(max(0.0, bar() - entry["median"]), 2))
+            for o in add_orders(book, entry["round"], "hard_fail", entry["hard_fails"]):
+                entry["work_orders"].append(o["id"])
     write(path, card)
     write(OUT / "work_orders.json", book)
     r, median = entry["round"], entry["median"]
     cap = card["round_cap"]
+    if card["verdict"] == "ship" and card["release"] == "round_cap" and card.get("ship_round") != r:
+        print(f"lean panel: round {r} of {cap}, median {median}. This was the last round. Round "
+              f"{card['ship_round']} scored best (median {card['median']}), so ITS CUT SHIPS TODAY and is back in "
+              "out/dispatch/. Stop editing. Run `lean.py check` and deliver.")
+        return 0
     if card["verdict"] == "ship" and card["release"] == "round_cap":
         fixes = [o for o in book["orders"] if o["id"] in entry["work_orders"]]
         print(f"lean panel: round {r} of {cap}, median {median}. This is the last round and THIS CUT SHIPS TODAY. "
@@ -2624,6 +2688,9 @@ def cmd_deliver(a) -> int:
     film = OUT / "film.mp4"
     capped = bool(card) and card.get("verdict") == "ship" and card.get("release") == "round_cap"
     last = card["rounds"][-1] if card and card.get("rounds") else {}
+    if card and card.get("ship_round"):
+        # the cut that ships: the panel's pass, or at the cap the best-scoring round's cut
+        last = next((r for r in card["rounds"] if r["round"] == card["ship_round"]), last)
     # At the cap the graded cut ships. The only edits allowed after it fix what must be fixed on that cut:
     # the hard fails the panel named, and the blockers `lean.py check` found on it after the last round
     # (a mechanical fault, a failed sound or motion check). Without the second, a capped cut that fails
@@ -2723,7 +2790,8 @@ def cmd_deliver(a) -> int:
     size = (dest / "dispatch.mp4").stat().st_size / 1e6
     paid_outputs.mark_published()   # this run's paid voice and beat shipped; the next run starts clean
     print(f"lean: runs/{date}/ holds the edition ({size:.1f} MB). NEXT: lean.py email, commit, push, open a READY "
-          f"pull request, merge it, then the Docket feed, the Gmail draft and the social posts.")
+          f"pull request, merge it, then `lean.py post` (this session posts it, never another), the Docket feed "
+          f"and the Gmail draft.")
     return 0
 
 
@@ -2954,6 +3022,26 @@ def cmd_feed(a) -> int:
     return 0
 
 
+def cmd_post(a) -> int:
+    """Post the released film from this session, through scripts/film_post.py, then any released film
+    from the last few days that an earlier run sealed and never posted (owner's rule: every film posts,
+    and no posting is ever handed to someone else)."""
+    import film_post
+    date = a.date or marker()["date"]
+    days = [date] + ([d for d in film_post.owed(date) if d != date] if not a.date else [])
+    reports = []
+    for day in days:
+        report = film_post.post(day, a.dry_run)
+        reports.append(report)
+        print(f"lean post {day}: {report['state']}" + (f" ({report['reason']})" if report.get("reason") else ""))
+        for d in report["deliveries"]:
+            print(f"    {d['platform']:<10} {d['placement']:<6} {d['state']}"
+                  + "".join(f"  {k}={d[k]}" for k in ("reason", "skip_reason", "scheduled_local", "request_id") if d.get(k)))
+    if MARKER.is_file() and read(MARKER).get("date") == date:
+        write(OUT / "social.json", {**reports[0], "also": reports[1:]})
+    return 0 if all(r["state"] in ("POSTED", "DRY_RUN") for r in reports) else 1
+
+
 def cmd_email(a) -> int:
     date = marker()["date"]
     dest = run_dir(date)
@@ -3027,6 +3115,11 @@ def cmd_receipt(a) -> int:
     date = marker()["date"]
     if not (run_dir(date) / "lean.json").is_file():
         raise Problem("deliver first: lean.py deliver")
+    social = read(OUT / "social.json") if (OUT / "social.json").is_file() else {}
+    if social.get("date") != date or social.get("dry_run") or not social.get("state") or social.get("unreleased"):
+        raise Problem("the film has not been posted. Run `lean.py post` in this session: it posts the merged "
+                      "film to every platform, or records why it could not. Posting is never handed to "
+                      "another session or chat.")
     write(OUT / "delivered.json", {"date": date, "draft_id": a.draft_id, "pull_request": a.pr or "",
                                    "merged": bool(a.merged), "recorded_at": now()})
     print(f"lean: {date} is delivered. The run may end after the short retro.")
@@ -3039,6 +3132,8 @@ def state(date: str) -> list[tuple[str, bool]]:
             ("film", (OUT / "film.mp4").is_file()), ("panel says ship", (OUT / "report_card.json").is_file()
              and read(OUT / "report_card.json").get("verdict") == "ship"),
             ("edition in runs/", (run_dir(date) / "lean.json").is_file()),
+            ("posted by lean.py post", (OUT / "social.json").is_file()
+             and read(OUT / "social.json").get("date") == date and not read(OUT / "social.json").get("dry_run")),
             ("draft read back", (OUT / "delivered.json").is_file())]
 
 
@@ -3236,6 +3331,27 @@ def cmd_selftest(a) -> int:
             o.update(status="fixed", fix="redrew it")
     ok("the loop stops at five rounds and the fifth cut ships",
        len(card["rounds"]) == 5 and card["verdict"] == "ship" and card["release"] == "round_cap", card.get("verdict"))
+    ok("the fifth cut ships when it scored best", card.get("ship_round") == 5 and card["ship_sha256"] == "%064x" % 5)
+    best, bb = {"date": "2030-01-01", "rounds": []}, {"orders": []}
+    for n, m in enumerate([5.0, 6.2, 5.8, 5.5, 5.9], 1):
+        grade_round(best, bb, [m, m, m], "%064x" % (300 + n), [f"defect {n}"], ["typo at 3s"] if n == 3 else [], need, 5)
+        for o in open_orders(bb):
+            o.update(status="fixed", fix="redrew it")
+    ok("at the cap the best-scoring cut ships, not the last one",
+       best["ship_round"] == 2 and best["ship_sha256"] == "%064x" % 302 and best["median"] == 6.2
+       and best["verdict"] == "ship" and best["release"] == "round_cap", best)
+    try:
+        grade_round(best, bb, [9, 9, 9], "%064x" % 399, [], [], need, 5)
+        sixth = True
+    except Problem:
+        sixth = False
+    ok("no sixth round after the best cut is chosen", not sixth)
+    hf, hb2 = {"date": "2030-01-01", "rounds": []}, {"orders": []}
+    for n, m in enumerate([6.5, 5.0, 5.0, 5.0, 5.1], 1):
+        grade_round(hf, hb2, [m, m, m], "%064x" % (400 + n), [f"defect {n}"], ["typo at 3s"] if n == 1 else [], need, 5)
+        for o in open_orders(hb2):
+            o.update(status="fixed", fix="redrew it")
+    ok("a round with a hard fail is never the best cut", hf["ship_round"] == 5, hf.get("ship_round"))
     ok("every defect of rounds one to four became a work order", len([o for o in book["orders"] if o["kind"] == "defect"]) == 4)
     ok("a defect named again points at the fix that did not work",
        book["orders"][-1].get("repeat_of") and "did not work" in book["orders"][-1].get("instruction", ""))
@@ -3335,6 +3451,8 @@ def main() -> int:
     p = sub.add_parser("feed"); p.add_argument("--docket", required=True); p.add_argument("--county", required=True)
     p.add_argument("--caption"); p.add_argument("--date"); p.set_defaults(fn=cmd_feed)
     p = sub.add_parser("feed-pending"); p.add_argument("--docket", required=True); p.set_defaults(fn=cmd_feed_pending)
+    p = sub.add_parser("post"); p.add_argument("--date"); p.add_argument("--dry-run", action="store_true")
+    p.set_defaults(fn=cmd_post)
     sub.add_parser("email").set_defaults(fn=cmd_email)
     p = sub.add_parser("commit"); p.add_argument("--message"); p.set_defaults(fn=cmd_commit)
     p = sub.add_parser("receipt"); p.add_argument("--draft-id", required=True); p.add_argument("--pr")

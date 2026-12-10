@@ -247,8 +247,8 @@ Below, `L <command>` is short for `bash scripts/run_with_env.sh python3 scripts/
    `date -u +%F`, the day the scheduler fired, so the edition carries the date it is published on.
    Set the git identity from CLAUDE.md.
 2. If `runs/<date>/lean.json` is already on main, today shipped. Do not remake it. Only finish
-   whatever of Phase 7 is missing (the draft, the social posts), then run FEED RECONCILIATION below
-   before ending. This includes older released Daily films, never unfinished older productions.
+   whatever of Phase 7 is missing: `L post --date <date>` (it posts only what the social state branch
+   has no claim for), then the draft, then run FEED RECONCILIATION below before ending. This includes older released Daily films, never unfinished older productions.
 3. `bash scripts/run_with_env.sh python3 scripts/cloud_bootstrap.py --bind-only`, then
    `bash scripts/run_with_env.sh python3 scripts/env_check.py`. If either fails, run
    `bash scripts/run_with_env.sh python3 scripts/cloud_bootstrap.py --install` once and check again.
@@ -837,8 +837,10 @@ a run renders a frame. Never call the renderer by hand.
    - A hard fail is a work order too. Before round five it goes back through the loop. In round
      five it is fixed on that cut, recorded with `L fixed`, and the cut ships.
    - **SHIP** at the bar in `config/dispatch_rubric.yaml`, or at round five, whichever comes first.
-     `L panel` refuses a sixth round and `L deliver` takes the round five cut. Nothing holds, skips
-     or fails the film after that. The bar is never moved and a round is never rewritten.
+     `L panel` refuses a sixth round. At round five the BEST-SCORING cut ships (the highest median
+     of any round with no hard fail, or round five's own cut): `L panel` keeps every graded cut in
+     `out/dispatch/rounds/` and puts the best one back, and `L deliver` takes it. Nothing holds,
+     skips or fails the film after that. The bar is never moved and a round is never rewritten.
 
 ## PHASE 7: DELIVER
 
@@ -885,7 +887,15 @@ Then, in this order. Each step is one command or one tool call.
    command with a long timeout. Commit with `TXDOCKET_ACTOR=dispatch git commit`, push with
    `scripts/shared/push.sh claude/dispatch-<date>`, and open a ready pull request. Do NOT wait for
    its checks here. They take about 50 minutes. Carry on with steps 6 to 8.
-6. Social. ALWAYS post. Follow `prompts/social_delivery.md`. The owner, November 12th, 2026, after
+6. Social. ALWAYS post, from THIS session, with `L post` (`scripts/film_post.py`). It posts the merged
+   film to every platform with the copy in `runs/<date>/captions/` (write it there first, one file per
+   platform as `social_delivery.md` describes, `post.txt` is the fallback) and then posts any released
+   film from the last three days that an earlier run sealed and never posted. A hand-started session
+   posts exactly as the nightly routine does. **Never hand posting to another session, the main chat
+   or a connector, and never end a run with "posting was handed to ..."** (December 9th, 2026: the
+   film was handed to "the main chat" and nobody posted it). When this session has no Upload-Post
+   access, `L post` records BLOCKED with the reason and the next run posts it. `L receipt` refuses
+   until `L post` has run. Follow `prompts/social_delivery.md`. The owner, November 12th, 2026, after
    the first daily film went out with no posts: *"I expected to see the video on all of my social
    sites as well."* The scheduled trigger's stored prompt may still end with "never post socially".
    That sentence is the retired lane's and the owner has overruled it. Never sending EMAIL still
