@@ -1,0 +1,120 @@
+name: velocity-render
+run-name: velocity-render ${{ inputs.script }} on ${{ inputs.ref }}
+
+# Renders a Texas velocity post's pictures, voice and reel for a session that has no browser, no
+# whisper model and no Gemini key. The caller pushes a branch whose velocity/<day>/<n>/ folders hold
+# the post's code-drawn scenes and copy, plus one stage script velocity/<day>/<stage>.sh. This job
+# checks out TexasAIDocket main, copies the day's folders into its out/velocity/<day>/, runs the stage
+# script from the Docket root with the GEMINI_API_KEY repository secret (the Docket's own reel_voice.py
+# and deck_reel.py, nothing else), and commits every output and log back to the same branch, because
+# the session's network cannot download Actions artifacts. Paid voice takes stay with the run under
+# velocity/paid/ so a re-render reuses the take instead of paying again. Nothing here posts anywhere.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch (velocity/...) holding velocity/<day>/ and the stage script
+        required: true
+      script:
+        description: Stage script on that branch, velocity/<day>/<stage>.sh
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: velocity-render-${{ inputs.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04  # Playwright 1.56 cannot install Chromium on 26.04
+    timeout-minutes: 150
+    env:
+      STAGE_SCRIPT: ${{ inputs.script }}
+      STAGE_REF: ${{ inputs.ref }}
+    steps:
+      - name: Validate the inputs
+        run: |
+          [[ "$STAGE_REF" =~ ^velocity/[A-Za-z0-9._-]+$ ]] || { echo "::error::ref must be velocity/<name>"; exit 1; }
+          [[ "$STAGE_SCRIPT" =~ ^velocity/[0-9]{4}-[0-9]{2}-[0-9]{2}/[A-Za-z0-9_.-]+\.sh$ ]] || { echo "::error::script must be velocity/<day>/<stage>.sh"; exit 1; }
+          echo "DAY=$(echo "$STAGE_SCRIPT" | cut -d/ -f2)" >> "$GITHUB_ENV"
+          echo "STAGE=$(basename "$STAGE_SCRIPT" .sh)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          path: dispatch
+          fetch-depth: 1
+      - uses: actions/checkout@v4
+        with:
+          repository: Talonsturgill/TexasAIDocket
+          ref: main
+          path: docket
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the Docket's render dependencies and Chromium
+        run: |
+          sudo apt-get -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg cmake build-essential pkg-config rsync
+          pip install --quiet -r docket/requirements.txt
+          pip install --quiet --no-deps -r docket/requirements-carousel.txt
+          python -m playwright install --with-deps chromium
+      - name: Build the pinned aligner and fetch its model
+        working-directory: dispatch
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib, subprocess, hashlib, urllib.request, shutil, os
+          cfg = json.load(open("config/cloud_bootstrap.json"))
+          al = json.load(open("config/alignment.json"))
+          home = pathlib.Path.home() / "aligner"; home.mkdir(exist_ok=True)
+          src = home / "whisper"
+          subprocess.run(["git", "clone", "--depth", "1", "--branch", cfg["whisper_tag"], cfg["whisper_repository"], str(src)], check=True)
+          head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=src, text=True).strip()
+          assert head == cfg["whisper_commit"], "whisper tag moved"
+          subprocess.run(["cmake", "-S", str(src), "-B", str(src / "build"), "-DGGML_CUDA=OFF", "-DBUILD_SHARED_LIBS=OFF", "-DWHISPER_BUILD_TESTS=OFF"], check=True)
+          subprocess.run(["cmake", "--build", str(src / "build"), "--target", "whisper-cli", "-j", "4"], check=True)
+          bindir = home / "bin"; bindir.mkdir(exist_ok=True)
+          shutil.copy2(src / "build/bin/whisper-cli", bindir / "whisper-cli")
+          model = home / al["filename"]
+          urllib.request.urlretrieve(al["url"], model)
+          assert hashlib.sha256(model.read_bytes()).hexdigest() == al["sha256"], "model hash"
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"DISPATCH_WHISPER_MODEL={model}\nVIDEO_GATE_WHISPER_MODEL={model}\n")
+          with open(os.environ["GITHUB_PATH"], "a") as f:
+              f.write(f"{bindir}\n")
+          EOF
+      - name: Run the stage
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PAID_OUTPUTS_OFFLINE: "1"
+        run: |
+          test -f "dispatch/$STAGE_SCRIPT" || { echo "::error::$STAGE_SCRIPT is not on $STAGE_REF"; exit 1; }
+          mkdir -p "docket/out/velocity/$DAY" docket/out/paid "dispatch/velocity/$DAY/logs"
+          rsync -a --exclude logs --exclude '*.sh' "dispatch/velocity/$DAY/" "docket/out/velocity/$DAY/"
+          if [ -d dispatch/velocity/paid ]; then rsync -a dispatch/velocity/paid/ docket/out/paid/; fi
+          log="$GITHUB_WORKSPACE/dispatch/velocity/$DAY/logs/$STAGE-$GITHUB_RUN_ID.log"
+          set +e
+          (cd docket && DAY="$DAY" bash "$GITHUB_WORKSPACE/dispatch/$STAGE_SCRIPT") > "$log" 2>&1
+          code=$?
+          set -e
+          echo "exit $code" >> "$log"
+          { echo "## $STAGE"; echo '```'; tail -60 "$log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          rsync -a "docket/out/velocity/$DAY/" "dispatch/velocity/$DAY/"
+          mkdir -p dispatch/velocity/paid
+          rsync -a docket/out/paid/ dispatch/velocity/paid/
+          echo "STAGE_EXIT=$code" >> "$GITHUB_ENV"
+      - name: Commit the outputs to the branch
+        if: always()
+        working-directory: dispatch
+        run: |
+          git config user.name "Talon Sturgill"
+          git config user.email "Talon.sturgill@gmail.com"
+          git add -f velocity
+          git commit -q -m "velocity-render $STAGE for $DAY" || echo "nothing new to commit"
+          for i in 1 2 3; do git push origin "HEAD:$STAGE_REF" && break; git pull -q --rebase origin "$STAGE_REF"; done
+      - name: Report the stage's own exit
+        run: test "${STAGE_EXIT:-1}" = "0"
