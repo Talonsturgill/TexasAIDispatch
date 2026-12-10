@@ -350,7 +350,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           <g opacity={1 - toGrid}>{stripRecord(P, t, {scroll, threads: clamp01((t - 2.9) / 1.4), pulse: t < 2.8})}</g>
           <g opacity={toGrid}>
             {g.cells}
-            <Txt P={P} x={140} y={1105} size={52} anchor="start" spacing={3} fill={p.accent}>{`${g.n} OF 100 RESTORED`}</Txt>
+            <Txt P={P} x={140} y={566} size={46} anchor="start" spacing={3} fill={p.accent}>{`${g.n} OF 100 RESTORED`}</Txt>
           </g>
         </g>,
       );
@@ -364,7 +364,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           <Head P={P} title="WHAT IS STILL MISSING" t={t} />
           {g.cells}
           <g opacity={ease(clamp01((t - 0.3) / 0.4))}>
-            <Txt P={P} x={140} y={1105} size={52} anchor="start" spacing={3} fill={p.accent2}>63 OF 100 STILL OPEN</Txt>
+            <Txt P={P} x={140} y={566} size={46} anchor="start" spacing={3} fill={p.accent2}>63 OF 100 STILL OPEN</Txt>
           </g>
         </g>,
       );
@@ -502,10 +502,10 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           <ellipse cx={516} cy={y - 124} rx={190} ry={14} fill={rgba(p.ink, 0.12)} />
           <Heli P={P} x={540} y={y} s={4} fill={mix(p.shade, p.paper, 0.2)} spin={t * 22} air={up > 0.05} />
           {/* the record, at its honest share (37 of every 100 missing cells restored), laid on the ground the aircraft lifts from */}
-          <g transform="translate(240 1040)">
+          <g transform="translate(240 966)">
             {Array.from({length: 100}).map((_, i) => BLUE100.has(i)
-              ? <rect key={i} x={(i % 25) * 24} y={Math.floor(i / 25) * 24} width={20} height={20} fill={p.accent} stroke={p.ink} strokeWidth={2} />
-              : <rect key={i} x={(i % 25) * 24} y={Math.floor(i / 25) * 24} width={20} height={20} fill={p.paper} stroke={p.accent2} strokeWidth={2} strokeDasharray="5 3" />)}
+              ? <rect key={i} x={(i % 25) * 24} y={Math.floor(i / 25) * 20} width={20} height={16} fill={p.accent} stroke={p.ink} strokeWidth={2} />
+              : <rect key={i} x={(i % 25) * 24} y={Math.floor(i / 25) * 20} width={20} height={16} fill={p.paper} stroke={p.accent2} strokeWidth={2} strokeDasharray="5 3" />)}
           </g>
           </g>
           <g opacity={ease(clamp01((t - 0.2) / 0.4))}>
