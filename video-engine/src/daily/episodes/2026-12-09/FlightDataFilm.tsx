@@ -69,8 +69,8 @@ const Figure: React.FC<{P: Paint; x: number; y: number; s: number; suit: string;
 
 const Head: React.FC<{P: Paint; title: string; t: number}> = ({P, title, t}) => (
   <g opacity={ease(clamp01(t / 0.3))}>
-    <Txt P={P} x={1010} y={480} size={40} anchor="end" spacing={3}>{title}</Txt>
-    <path d={`M1010 504 L${lerp(1010, 300, ease(clamp01(t / 0.5)))} 504`} stroke={P.p.ink} strokeWidth={4} />
+    <Txt P={P} x={900} y={480} size={48} anchor="end" spacing={2}>{title}</Txt>
+    <path d={`M900 504 L${lerp(900, 300, ease(clamp01(t / 0.5)))} 504`} stroke={P.p.ink} strokeWidth={4} />
   </g>
 );
 
@@ -143,11 +143,12 @@ const stripRecord = (P: Paint, t: number, o: {scroll: number; threads?: number; 
 const hundred = (P: Paint, t: number, o: {start: number; per: number; all?: boolean; pulse?: boolean; y0?: number; pitch?: number}) => {
   const {p} = P;
   let n = 0;
+  const ch = 28;
   const cells = Array.from({length: 100}).map((_, i) => {
     const col = i % 10;
     const row = Math.floor(i / 10);
-    const x = 140 + col * 80;
-    const y = (o.y0 ?? 600) + row * (o.pitch ?? 44);
+    const x = 140 + col * 76;
+    const y = (o.y0 ?? 672) + row * (o.pitch ?? 36);
     const blue = BLUE100.has(i);
     const k = blue ? FILL_ORDER.indexOf(i) : -1;
     const fu = blue ? (o.all ? 1 : clamp01((t - o.start - k * o.per) / 0.16)) : 0;
@@ -157,11 +158,11 @@ const hundred = (P: Paint, t: number, o: {start: number; per: number; all?: bool
       <g key={i}>
         {fu < 1 && (
           <g opacity={blink}>
-            <rect x={x} y={y} width={68} height={32} fill="none" stroke={p.accent2} strokeWidth={3} strokeDasharray="8 6" />
-            <path d={`M${x + 22} ${y + 8} l24 16 m0 -16 l-24 16`} stroke={p.accent2} strokeWidth={2.5} />
+            <rect x={x} y={y} width={64} height={ch} fill="none" stroke={p.accent2} strokeWidth={3} strokeDasharray="8 6" />
+            <path d={`M${x + 22} ${y + 7} l20 14 m0 -14 l-20 14`} stroke={p.accent2} strokeWidth={2.5} />
           </g>
         )}
-        {fu > 0 && <rect x={x} y={y} width={68} height={32} fill={p.accent} stroke={p.ink} strokeWidth={2} transform={`scale(${0.7 + 0.3 * pop(fu)})`} style={{transformOrigin: `${x + 34}px ${y + 16}px`}} />}
+        {fu > 0 && <rect x={x} y={y} width={64} height={ch} fill={p.accent} stroke={p.ink} strokeWidth={2} transform={`scale(${0.7 + 0.3 * pop(fu)})`} style={{transformOrigin: `${x + 32}px ${y + ch / 2}px`}} />}
       </g>
     );
   });
@@ -180,20 +181,20 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
       return svg(
         <g>
           <Grid P={P} />
-          <Head P={P} title="FSUI AND PSV, PROVIDED TO THE ARMY" t={t} />
+          <Head P={P} title="PROVIDED TO THE ARMY" t={t} />
           {/* the case, carrying the two tools */}
-          <g transform={`translate(${lerp(230, 540, slide)} 900)`}>
+          <g transform={`translate(${lerp(250, 510, slide)} 900)`}>
             <ellipse cx={0} cy={150} rx={240} ry={16} fill={rgba(p.ink, 0.2)} />
             <rect x={-220} y={-130} width={440} height={270} rx={14} fill={mix(p.ground, p.ink, 0.2)} stroke={p.ink} strokeWidth={6} />
             <rect x={-60} y={-160} width={120} height={36} rx={10} fill="none" stroke={p.ink} strokeWidth={8} />
             <rect x={-180} y={-100} width={170} height={56} fill={p.paper} stroke={p.ink} strokeWidth={3} />
-            <Txt P={P} x={-95} y={-60} size={32} spacing={2}>FSUI</Txt>
+            <Txt P={P} x={-95} y={-52} size={48} spacing={2}>FSUI</Txt>
             <rect x={10} y={-100} width={170} height={56} fill={p.paper} stroke={p.ink} strokeWidth={3} />
-            <Txt P={P} x={95} y={-60} size={32} spacing={2}>PSV</Txt>
+            <Txt P={P} x={95} y={-52} size={48} spacing={2}>PSV</Txt>
             {stamp > 0 && (
               <g transform={`translate(0 76) rotate(-6) scale(${lerp(1.6, 1, ease(stamp))})`} opacity={ease(stamp)}>
                 <rect x={-200} y={-40} width={400} height={80} fill={p.paper} stroke={p.accent} strokeWidth={8} />
-                <Txt P={P} x={0} y={14} size={34} fill={p.accent} spacing={3}>PROVIDED</Txt>
+                <Txt P={P} x={0} y={16} size={48} fill={p.accent} spacing={3}>PROVIDED</Txt>
               </g>
             )}
           </g>
@@ -283,24 +284,24 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
       return svg(
         <g>
           <Grid P={P} />
-          <Head P={P} title="ARMY AND AIR FORCE AIRCRAFT" t={t} />
-          <g opacity={ease(clamp01((t - 0.2) / 0.3))}><Txt P={P} x={1010} y={530} size={28} anchor="end" spacing={2} fill={p.shade}>MISSION CAPABLE RATE GOALS, FY 2024</Txt></g>
+          <Head P={P} title="ARMY AND AIR FORCE" t={t} />
+          <g opacity={ease(clamp01((t - 0.2) / 0.3))}><Txt P={P} x={900} y={546} size={48} anchor="end" spacing={1}>MISSION CAPABLE RATE GOALS</Txt></g>
           {Array.from({length: n}).map((_, i) => {
             const k = order.indexOf(i);
-            const turn = keep.has(i) ? 0 : clamp01((t - 0.15 - k * (Math.min(2.2, L - 1.4) / n)) / 0.15);
-            const col = i % 5;
-            const row = Math.floor(i / 5);
+            const turn = keep.has(i) ? 0 : clamp01((t - 0.15 - k * (Math.min(3.5, L - 1.4) / n)) / 0.15);
+            const col = i % 6;
+            const row = Math.floor(i / 6);
             const base = mix(p.shade, p.paper, 0.15);
             const fill = mix(base, p.accent2, ease(turn));
             const fill2 = turn >= 1 ? p.accent2 : turn <= 0 ? base : fill;
-            const y = 596 + row * 77 + 3 * Math.sin(t * 2 + i);
+            const y = 660 + row * 64 + 3 * Math.sin(t * 2 + i);
             return i % 3 === 2
-              ? <Plane key={i} P={P} x={150 + col * 190} y={y} s={1.2} fill={fill2} />
-              : <Heli key={i} P={P} x={150 + col * 190} y={y} s={1.25} fill={fill2} spin={t * 18 + i} />;
+              ? <Plane key={i} P={P} x={170 + col * 130} y={y} s={0.95} fill={fill2} />
+              : <Heli key={i} P={P} x={170 + col * 130} y={y} s={1.0} fill={fill2} spin={t * 18 + i} />;
           })}
-          <g opacity={ease(clamp01((t - 2.5) / 0.25))}>
-            <rect x={300} y={1030} width={480} height={74} fill={p.ink} />
-            <Txt P={P} x={540} y={1082} size={44} fill={p.paper} spacing={4}>25 OF 27 MISSED</Txt>
+          <g opacity={ease(clamp01((t - 3.65) / 0.2))}>
+            <rect x={210} y={940} width={600} height={104} fill={p.ink} />
+            <Txt P={P} x={510} y={1024} size={96} fill={p.paper} spacing={3}>25 OF 27</Txt>
           </g>
         </g>,
       );
@@ -318,49 +319,50 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     case 'record-mechanism': {
       const toGrid = ease(clamp01((t - 4.9) / 0.4));
       const scroll = lerp(240, 0, ease(clamp01(t / 1.8)));
-      const g = hundred(P, t, {start: 5.0, per: 0.04});
+      const g = hundred(P, t, {start: 4.9, per: 0.012});
       const net = ease(clamp01((t - 2.8) / 0.4)) * (1 - toGrid);
       const layers = [4, 5, 4];
       const nx = [300, 540, 780];
       return svg(
         <g>
           <Grid P={P} />
-          {t < 2.8 && <Head P={P} key="a" title="FLIGHT DATA · WHAT GOES IN" t={t} />}
-          {t >= 2.8 && t < 4.9 && <Head P={P} key="b" title="THE NETWORK LEARNS THE PATTERNS" t={t - 2.8} />}
-          {t >= 4.9 && <Head P={P} key="c" title="PER 100 MISSING OR CORRUPTED" t={t - 4.9} />}
+          {t < 2.8 && <Head P={P} key="a" title="FLIGHT DATA GOES IN" t={t} />}
+          {t >= 2.8 && t < 4.9 && <Head P={P} key="b" title="THE NETWORK LEARNS" t={t - 2.8} />}
+          {t >= 4.9 && <Head P={P} key="c" title="MISSING OR CORRUPTED" t={t - 4.9} />}
           <g opacity={(1 - toGrid) * (1 - 0.7 * net)}>{stripRecord(P, t, {scroll, pulse: t < 2.8})}</g>
           {net > 0 && (
             <g opacity={net}>
               {layers.slice(0, -1).map((n, li) => Array.from({length: n}).flatMap((_, a) => Array.from({length: layers[li + 1]}).map((__, c) => {
-                const ya = 760 + (a - (n - 1) / 2) * 70;
-                const yc = 760 + (c - (layers[li + 1] - 1) / 2) * 70;
+                const ya = 800 + (a - (n - 1) / 2) * 70;
+                const yc = 800 + (c - (layers[li + 1] - 1) / 2) * 70;
                 return <path key={`${li}-${a}-${c}`} d={`M${nx[li]} ${ya} L${nx[li + 1]} ${yc}`} stroke={rgba(p.ink, 0.35)} strokeWidth={3} />;
               })))}
               {layers.map((n, li) => Array.from({length: n}).map((_, a) => {
-                const y = 760 + (a - (n - 1) / 2) * 70;
+                const y = 800 + (a - (n - 1) / 2) * 70;
                 const glow = 0.5 + 0.5 * Math.sin(t * 5 + li * 1.3 + a * 0.9);
                 return <circle key={`n${li}-${a}`} cx={nx[li]} cy={y} r={20} fill={mix(p.paper, p.accent, 0.25 + 0.5 * glow)} stroke={p.ink} strokeWidth={4} />;
               }))}
-              <Txt P={P} x={540} y={1010} size={36} spacing={3}>NEURAL NETWORK</Txt>
             </g>
           )}
           <g opacity={toGrid}>
             {g.cells}
-            <Txt P={P} x={140} y={566} size={34} anchor="start" spacing={2} fill={p.accent}>{`${g.n} OF 100 RESTORED IN TESTING`}</Txt>
+            <Txt P={P} x={900} y={546} size={48} anchor="end" spacing={2}>IN TESTING</Txt>
+            <Txt P={P} x={120} y={640} size={90} anchor="start" spacing={2} fill={p.accent}>{`${g.n} OF 100`}</Txt>
           </g>
         </g>,
       );
     }
-    // ------------------------------------------------------------------ the turn: 63 of 100 still open
+    // ------------------------------------------------------------------ the turn: 63 of 100 not restored in testing
     case 'record-left': {
       const g = hundred(P, t, {start: 0, per: 0, all: true, pulse: true});
       return svg(
         <g>
           <Grid P={P} />
-          <Head P={P} title="IN TESTING, PER TEXAS TECH" t={t} />
+          <Head P={P} title="NOT RESTORED IN TESTING" t={t} />
           {g.cells}
           <g opacity={ease(clamp01((t - 0.3) / 0.4))}>
-            <Txt P={P} x={140} y={566} size={46} anchor="start" spacing={3} fill={p.accent2}>63 OF 100 NOT RESTORED</Txt>
+            <Txt P={P} x={900} y={546} size={48} anchor="end" spacing={2}>PER TEXAS TECH</Txt>
+            <Txt P={P} x={120} y={640} size={90} anchor="start" spacing={2} fill={p.accent2}>63 OF 100</Txt>
           </g>
         </g>,
       );
@@ -368,19 +370,19 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     // ------------------------------------------------------------------ e2: the 480-hour phase, predicted
     case 'phase-meter': {
       const u = ease(clamp01((t - 0.2) / Math.max(0.8, L * 0.75)));
-      const x0 = 120, x1 = 960;
+      const x0 = 120, x1 = 900;
       return svg(
         <g>
           <Grid P={P} />
-          <Head P={P} title="THE SAME NETWORKS, LOOKING AHEAD" t={t} />
+          <Head P={P} title="THE SAME MODELS" t={t} />
           <Heli P={P} x={lerp(x0 + 40, x1 - 170, u)} y={690} s={2.2} fill={p.shade} spin={t * 20} />
           <rect x={x0} y={780} width={x1 - x0} height={60} fill={mix(p.paper, p.shade, 0.15)} stroke={p.ink} strokeWidth={4} />
           <rect x={x0} y={780} width={(x1 - x0) * u} height={60} fill={mix(p.shade, p.ink, 0.2)} />
           <path d={`M${x1} 750 L${x1} 870`} stroke={p.ink} strokeWidth={6} />
-          <Txt P={P} x={x1} y={912} size={34} anchor="end" spacing={2}>480-HOUR PHASE</Txt>
+          <Txt P={P} x={x1} y={930} size={48} anchor="end" spacing={2}>480-HOUR PHASE</Txt>
           <g opacity={ease(clamp01((t - 0.35) / 0.2))}>
-            <rect x={x0} y={950} width={620} height={70} fill={p.accent} />
-            <Txt P={P} x={x0 + 310} y={998} size={38} fill={p.paper} spacing={3}>MAINTENANCE PREDICTED</Txt>
+            <rect x={x0} y={960} width={660} height={76} fill={p.accent} />
+            <Txt P={P} x={x0 + 330} y={1014} size={48} fill={p.paper} spacing={2}>PREDICTED IN TESTING</Txt>
           </g>
         </g>,
       );
@@ -396,7 +398,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           <Grid P={P} />
           <Head P={P} title="ONE ENGINE" t={t} />
           {/* a turboshaft seen three quarters: the intake face as a fan disc, the casing, the exhaust */}
-          <g transform="translate(500 760) scale(1.15)">
+          <g transform="translate(500 660) scale(1.1)">
             <ellipse cx={20} cy={124} rx={330} ry={16} fill={rgba(p.ink, 0.2)} />
             <path d="M-120 118 L-140 124 M160 110 L180 124" stroke={p.ink} strokeWidth={8} />
             <path d="M-200 -120 L 230 -96 C 290 -90, 330 -60, 330 -30 L 330 30 C 330 60, 290 90, 230 96 L -200 120 Z" fill={mix(p.shade, p.paper, 0.4)} stroke={p.ink} strokeWidth={5} />
@@ -411,13 +413,13 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
             <circle cx={-200} cy={0} r={18} fill={p.ink} />
             <path d="M330 -24 L 380 -40 L 380 40 L 330 24 Z" fill={mix(p.shade, p.ink, 0.45)} stroke={p.ink} strokeWidth={4} />
           </g>
-          <rect x={120} y={930} width={840} height={64} fill={mix(p.paper, p.shade, 0.12)} stroke={p.ink} strokeWidth={4} />
-          <rect x={120} y={930} width={840 * (1 - 0.68 * drain)} height={64} fill={p.accent} />
-          <Txt P={P} x={120} y={1042} size={30} anchor="start" spacing={2}>LIFE LEFT</Txt>
+          <rect x={120} y={870} width={780} height={56} fill={mix(p.paper, p.shade, 0.12)} stroke={p.ink} strokeWidth={4} />
+          <rect x={120} y={870} width={780 * (1 - 0.68 * drain)} height={56} fill={p.accent} />
+          <Txt P={P} x={120} y={858} size={48} anchor="start" spacing={2}>LIFE LEFT</Txt>
           {card > 0 && (
-            <g transform={`translate(${lerp(1200, 640, ease(card))} 1070) rotate(-2)`}>
-              <rect x={-300} y={-50} width={600} height={100} fill={p.paper} stroke={p.accent} strokeWidth={6} />
-              <Txt P={P} x={0} y={14} size={36} fill={p.accent} spacing={3}>MAINTENANCE RECOMMENDED</Txt>
+            <g transform={`translate(${lerp(1200, 510, ease(card))} 1000) rotate(-2)`}>
+              <rect x={-370} y={-48} width={740} height={96} fill={p.paper} stroke={p.accent} strokeWidth={6} />
+              <Txt P={P} x={0} y={16} size={48} fill={p.accent} spacing={1}>MAINTENANCE RECOMMENDED</Txt>
             </g>
           )}
         </g>,
@@ -453,17 +455,22 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
       );
     }
     case 'leader-record': {
-      const g = hundred(P, t, {start: 0, per: 0, all: true, pulse: true, y0: 640, pitch: 42});
-      const zoom = lerp(1, 1.04, ease(clamp01(t / Math.max(1, L))));
+      const zoom = lerp(1, 1.05, ease(clamp01(t / Math.max(1, L))));
       return svg(
         <g>
           <Grid P={P} />
-          <g transform={`translate(540 860) scale(${zoom}) translate(-540 -860)`}>{g.cells}</g>
           <g opacity={ease(clamp01((t - 0.2) / 0.4))}>
-            <Txt P={P} x={1010} y={440} size={40} anchor="end" spacing={3}>THE PROJECT LEADER</Txt>
-            <Txt P={P} x={1010} y={490} size={28} anchor="end" spacing={2} fill={p.shade}>PRINCIPAL INVESTIGATOR</Txt>
-            <Txt P={P} x={1010} y={532} size={28} anchor="end" spacing={2} fill={p.shade}>A FORMER VIETNAMESE AIR FORCE PILOT</Txt>
-            <Txt P={P} x={1010} y={590} size={28} anchor="end" spacing={2} fill={p.accent2}>IN TESTING, PER TEXAS TECH</Txt>
+            <Txt P={P} x={900} y={480} size={48} anchor="end" spacing={2}>THE PROJECT LEADER</Txt>
+            <Txt P={P} x={900} y={538} size={48} anchor="end" spacing={2}>A FORMER VIETNAMESE</Txt>
+            <Txt P={P} x={900} y={596} size={48} anchor="end" spacing={2}>AIR FORCE PILOT</Txt>
+          </g>
+          <g transform={`translate(510 800) scale(${zoom}) translate(-510 -800)`}>
+            <g transform="translate(175 266) scale(0.62)">
+              {stripRecord(P, t, {scroll: 0, fill: {start: -10, per: 0, dur: 0.01}, pulse: true})}
+            </g>
+          </g>
+          <g opacity={ease(clamp01((t - 0.5) / 0.4))}>
+            <Txt P={P} x={510} y={1010} size={48} anchor="middle" spacing={1} fill={p.accent2}>IN TESTING, PER TEXAS TECH</Txt>
           </g>
         </g>,
       );
