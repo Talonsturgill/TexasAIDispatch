@@ -38,6 +38,24 @@ exist; a shot where nothing inside the frame acts (no one speaks, gestures, look
 acts) since that is a slide with a camera move on it; a close or medium whose subject does nothing;
 an actor who crosses the line between two shots in the same place without saying so; too few shots
 or views for the film's length.
+
+THE FIRST DRAFT RULES (December 10th, 2026). Eleven editions took 75 panel rounds, and 47 of them named a
+picture held too long or seen again (December 9th shipped classroom:insert:monitor four times). The
+panel's notes are plan rules now, satisfied before a frame is drawn, and `autofix` corrects what it can
+by itself rather than refusing:
+
+    a view at most `view_uses_max` times      a third use gets another look of the same scene (autofix)
+    PLAYBOOK R1 holds                          no shot over `hold_first_s` in the first `hold_first_window_s`,
+                                               none over `hold_s` after; a long shot is split on a word inside
+                                               it with a new look (autofix). One shot may name an
+                                               `emotional_hold` (R3, the payoff), and the last shot keeps the
+                                               story tail
+    THE HOOK                                   shot 1 is a stage shot with a cast member on screen from 0 s,
+                                               never a coded diagram under a headline
+    HANDS                                      a line whose verb is hold, pull, tap, touch, hand or sign has a
+                                               prop that acts in it (a paper, strip, tablet, clipboard or tool
+                                               in a hand, a phone, a monitor) or a hand action (hold-up, show,
+                                               point, raise), or says why not in the line's `no_hands`
 """
 from __future__ import annotations
 
@@ -63,7 +81,20 @@ MOVES = ("push-in", "push", "pull-out", "pull", "dolly-in", "dolly-out", "truck-
 TRANSITIONS = ("cut", "wipe", "focus", "dip")
 ACTS = ("gesture", "explain", "beat", "point", "raise", "hold-up", "show", "open", "welcome", "shrug", "nod",
         "shake", "lean-in", "lean", "lean-back", "turn", "react", "startle", "walk")
-PROP_KINDS = ("phone", "monitor", "stretcher", "chart", "map")
+PROP_KINDS = ("phone", "monitor", "stretcher", "chart", "map",
+              # hand-held props, held in a character's hand by the stage (video-engine/src/stage)
+              "paper", "strip", "tablet", "clipboard", "tool")
+HAND_PROPS = ("paper", "strip", "tablet", "clipboard", "tool", "phone")
+HAND_ACTS = ("hold-up", "show", "point", "raise", "answer")
+# a line whose verb needs a hand: the panel kept finding "she signs it" said over a face that does nothing
+HAND_VERB = re.compile(r"\b(hold|holds|holding|held|pull|pulls|pulled|pulling|tap|taps|tapped|tapping|touch|touches|"
+                       r"touched|touching|hand|hands|handed|handing|sign|signs|signed|signing)\b", re.I)
+# the other looks of one scene, tried in order when a view is used too often or a long shot is split
+LOOK_LADDER = {"insert": ("close", "medium", "ots", "two", "wide"), "close": ("medium", "ots", "reverse", "two", "wide"),
+               "medium": ("close", "ots", "reverse", "two", "wide"), "wide": ("medium", "close", "ots", "two"),
+               "two": ("medium", "close", "ots", "wide"), "ots": ("medium", "close", "two", "wide", "reverse"),
+               "reverse": ("medium", "close", "two", "wide", "ots")}
+NEEDS_ACTOR = ("close", "medium", "ots", "reverse")
 PROP_ACTS = ("ring", "answer", "light", "type", "roll", "fill", "draw", "show", "shake")
 LEAD_S = 0.12          # a cut lands just before its word, so the picture is there when the word is
 SPAN_GAP_S = 0.35      # a speaker's mouth closes across a pause longer than this
@@ -284,7 +315,300 @@ def problems(plan: dict | None, out: Path, words: list[dict], limits: dict | Non
         if len(shots) >= 6 and len(looks) < 3:
             out_p.append("the film uses fewer than three kinds of look. Cover a scene: wide to set it, closer for faces, "
                          "an insert for the thing, a reverse or an over-the-shoulder for the other side")
+    if shots:
+        out_p += first_draft_problems(plan, words, limits)
     return out_p
+
+
+# ------------------------------------------------------------------ the first draft rules
+
+def view_key(s: dict) -> str:
+    """The view a shot shows, as the board names it (stage_shots): a coded drawing by its view."""
+    if s.get("episode_view"):
+        return str(s["episode_view"])
+    return f"{s.get('place')}:{s.get('look')}:{s.get('subject', '') or ''}"
+
+
+def cut_times(plan: dict, words: list[dict]) -> list[tuple[float, dict, dict]]:
+    """Every shot with the time it cuts in, in film order, as stage_shots places it. A shot whose
+    word is not in the voice is left out here (problems() names it)."""
+    flat = []
+    for ln in plan.get("lines") or []:
+        lo, hi = _line_span(words, ln)
+        for k, s in enumerate(ln.get("shots") or []):
+            if s.get("on"):
+                i = _word_index(words, s["on"], lo, hi)
+                if i < 0:
+                    continue
+                at = float(words[i]["start"]) - LEAD_S
+            elif k == 0:
+                at = float(ln.get("start_s", 0.0)) - LEAD_S
+            else:
+                continue
+            flat.append((max(0.0, at), ln, s))
+    flat.sort(key=lambda x: x[0])
+    if flat:
+        flat[0] = (0.0,) + flat[0][1:]
+    return flat
+
+
+def story_end(words: list[dict], limits: dict | None) -> float:
+    tail = float((limits or {}).get("story_tail_s", 0.9))
+    return (float(words[-1]["end"]) if words else 0.0) + tail
+
+
+def hold_limit(t0: float, limits: dict | None) -> float:
+    """PLAYBOOK R1: no hold over 3 s in the first 10 s, none over 4 s after."""
+    lim = limits or {}
+    early = float(lim.get("hold_first_window_s", 10.0))
+    return float(lim.get("hold_first_s", 3.0)) if t0 < early else float(lim.get("hold_s", 4.0))
+
+
+def holds(plan: dict, words: list[dict], limits: dict | None) -> list[tuple[dict, dict, float, float, float]]:
+    """(line, shot, t0, t1, limit) for every shot held past its limit. The last shot keeps the story
+    tail on top of its limit (the payoff hold, L1), and one shot may name an `emotional_hold` (R3)."""
+    flat = cut_times(plan, words)
+    end = story_end(words, limits)
+    tail = float((limits or {}).get("story_tail_s", 0.9))
+    out = []
+    for n, (t0, ln, s) in enumerate(flat):
+        last = n + 1 == len(flat)
+        t1 = end if last else flat[n + 1][0]
+        limit = hold_limit(t0, limits) + (tail if last else 0.0)
+        if str(s.get("emotional_hold") or "").strip():
+            continue
+        if t1 - t0 > limit + 1e-6:
+            out.append((ln, s, t0, t1, limit))
+    return out
+
+
+def _acting(c: dict) -> bool:
+    return bool(c.get("speaks") or c.get("cues") or c.get("walk_to"))
+
+
+def _actor(s: dict) -> str | None:
+    """Who a closer look can be on: the subject if they act, else whoever speaks, else whoever acts."""
+    cast = s.get("cast") or []
+    by = {c.get("char"): c for c in cast}
+    if s.get("subject") in by and _acting(by[s["subject"]]):
+        return s["subject"]
+    for c in cast:
+        if c.get("speaks"):
+            return c.get("char")
+    for c in cast:
+        if _acting(c):
+            return c.get("char")
+    return None
+
+
+def other_look(s: dict, uses: dict[str, int], most: int) -> dict | None:
+    """The same scene from another look whose view is still under `most` uses, or None."""
+    look = s.get("look")
+    for alt in LOOK_LADDER.get(look, ()):
+        t = dict(s)
+        t["look"] = alt
+        if alt in NEEDS_ACTOR:
+            who = _actor(s)
+            if not who:
+                continue
+            t["subject"] = who
+            if alt == "ots" and not t.get("over"):
+                other = next((c.get("char") for c in s.get("cast") or [] if c.get("char") != who), None)
+                if other:
+                    t["over"] = other          # over that person's shoulder onto the subject
+        if uses.get(view_key(t), 0) < most:
+            return t
+    return None
+
+
+def _line_of(plan: dict, words: list[dict], i: int) -> tuple[dict, int, int] | None:
+    for ln in plan.get("lines") or []:
+        lo, hi = _line_span(words, ln)
+        if lo <= i < hi:
+            return ln, lo, hi
+    return None
+
+
+def _abs(words: list[dict], ref, ln: dict) -> int:
+    lo, hi = _line_span(words, ln)
+    return _word_index(words, str(ref), lo, hi) if ref else -1
+
+
+def _ref(words: list[dict], i: int, ln: dict) -> str | None:
+    """A reference to word i that resolves to i from line `ln`, or None when none does."""
+    lo, hi = _line_span(words, ln)
+    w = norm(words[i]["word"])
+    scope = (lo, hi) if lo <= i < hi else (0, len(words))
+    nth = sum(1 for j in range(scope[0], i + 1) if norm(words[j]["word"]) == w)
+    ref = w if nth == 1 else f"{w}#{nth}"
+    return ref if _word_index(words, ref, lo, hi) == i else None
+
+
+def split_shot(plan: dict, words: list[dict], ln: dict, s: dict, t0: float, t1: float, limit: float,
+               uses: dict[str, int], most: int) -> str | None:
+    """Split a held shot on a word inside it, the second part from another look of the same scene.
+    Each part keeps the actions on its own words, and a part left with nobody acting gets a
+    reaction on the word it cuts on. Returns what changed, or None when no word falls inside."""
+    target = t0 + min(limit, (t1 - t0) / 2) - 0.2
+
+    def cost(i: int) -> float:      # a cut lands on a word that carries meaning, not on "the"
+        return abs(float(words[i]["start"]) - LEAD_S - target) + (0.6 if len(norm(words[i]["word"])) < 4 else 0.0)
+    best = None
+    for i, w in enumerate(words):
+        at = float(w["start"]) - LEAD_S
+        if t0 + 0.8 <= at <= t1 - 0.8 and (best is None or cost(i) < cost(best)):
+            best = i
+    if best is None:
+        return None
+    home = _line_of(plan, words, best)
+    if home is None:
+        return None
+    hl = home[0]
+    on = _ref(words, best, hl)
+    if on is None:
+        return None
+    alt = other_look(s, uses, most) or dict(s)
+    second = json.loads(json.dumps(alt))
+    ids = {str(x.get("id")) for l2 in plan.get("lines") or [] for x in l2.get("shots") or []}
+    sid, n = f"{s.get('id')}-b", 2
+    while sid in ids:
+        sid, n = f"{s.get('id')}-b{n}", n + 1
+    second.update(id=sid, on=on, transition_in="cut")
+    second.pop("emotional_hold", None)
+    second["purpose"] = (" ".join(str(s.get("purpose") or "").split())
+                         + f", then a {second.get('look')} on {words[best]['word']!r} so the shot never holds").strip(", ")
+
+    def moved(refs_owner: dict, key: str, late: bool):
+        """Keep the cues on this part's own side of the split; the late part's refs resolve from its line."""
+        kept = []
+        for q in refs_owner.get(key) or []:
+            i = _abs(words, q.get("on"), ln)
+            if i < 0 or (i >= best) != late:
+                continue
+            if late:
+                ref = _ref(words, i, hl)
+                if ref is None:
+                    continue
+                q = {**q, "on": ref}
+            kept.append(q)
+        refs_owner[key] = kept
+
+    for part, late in ((s, False), (second, True)):
+        for c in part.get("cast") or []:
+            moved(c, "cues", late)
+            if isinstance(c.get("speaks"), str):
+                i = _abs(words, c["speaks"], ln)
+                if i < 0 or (i >= best) != late:
+                    c["speaks"] = False
+                elif late and _abs(words, c["speaks"], hl) != i:
+                    c["speaks"] = False
+        for pr in part.get("props") or []:
+            moved(pr, "cues", late)
+        cam = dict(part.get("camera") or {})
+        if cam.get("land_on"):
+            i = _abs(words, cam["land_on"], ln)
+            ref = _ref(words, i, hl) if (i >= 0 and late and i >= best) else None
+            if i < 0 or (i >= best) != late or (late and ref is None):
+                cam.pop("land_on")
+            elif late:
+                cam["land_on"] = ref
+            part["camera"] = cam
+    if not late_acts(second):
+        who = _actor(second) or next((c.get("char") for c in second.get("cast") or []), None)
+        if who:
+            c = next(c for c in second["cast"] if c.get("char") == who)
+            c.setdefault("cues", []).append({"on": on, "do": "react"})
+        elif second.get("props"):
+            second["props"][0].setdefault("cues", []).append({"on": on, "do": "show"})
+    shots = hl.setdefault("shots", [])
+    shots.append(second)
+    start = float(hl.get("start_s", 0.0))
+    shots.sort(key=lambda x: float(words[_abs(words, x["on"], hl)]["start"]) if x.get("on") and _abs(words, x["on"], hl) >= 0
+               else start)
+    uses[view_key(second)] = uses.get(view_key(second), 0) + 1
+    return (f"shot {s.get('id')} held {t1 - t0:.1f}s from {t0:.1f}s (limit {limit:.1f}s), so it cuts to {sid}, a "
+            f"{second.get('look')} on {words[best]['word']!r}")
+
+
+def late_acts(s: dict) -> bool:
+    return any(_acting(c) for c in s.get("cast") or []) or any(p.get("cues") for p in s.get("props") or [])
+
+
+def autofix(plan: dict | None, words: list[dict], limits: dict | None) -> tuple[dict | None, list[str]]:
+    """Correct the plan where a rule has one right answer, so the planner's draft clears the panel's
+    two most repeated notes by itself: a view seen too often gets another look of the same scene,
+    and a shot held too long is split on a word inside it. Never invents a place, a person or a word."""
+    if not plan or not words:
+        return plan, []
+    plan = json.loads(json.dumps(plan))
+    most = int((limits or {}).get("view_uses_max", 2))
+    notes: list[str] = []
+    uses: dict[str, int] = {}
+    for _, ln, s in cut_times(plan, words):
+        key = view_key(s)
+        if uses.get(key, 0) >= most and not s.get("episode_view"):
+            t = other_look(s, uses, most)
+            if t is not None:
+                notes.append(f"shot {s.get('id')}: {key} was on screen {uses[key]} times already, so it is now "
+                             f"{view_key(t)}")
+                s.clear()
+                s.update(t)
+                key = view_key(s)
+        uses[key] = uses.get(key, 0) + 1
+    stuck: set[str] = set()
+    for _ in range(40):
+        held = [h for h in holds(plan, words, limits) if not h[1].get("episode_view") and str(h[1].get("id")) not in stuck]
+        if not held:
+            break
+        ln, s, t0, t1, limit = held[0]
+        note = split_shot(plan, words, ln, s, t0, t1, limit, uses, most)
+        if note:
+            notes.append(note)
+        else:
+            stuck.add(str(s.get("id")))       # no word inside it to cut on: problems() names it for the planner
+    return plan, notes
+
+
+def first_draft_problems(plan: dict, words: list[dict], limits: dict | None) -> list[str]:
+    """The panel's repeated notes as plan rules (see the module's FIRST DRAFT RULES)."""
+    out: list[str] = []
+    flat = cut_times(plan, words)
+    if flat:
+        _, ln, first = flat[0]
+        if first.get("episode_view"):
+            out.append(f"shot {first.get('id')} opens the film on a coded drawing ({first['episode_view']}). The hook "
+                       "is a stage shot with a person from the cast on screen from the first frame, already doing "
+                       "something (PLAYBOOK H1, H3). Open on them and cut to the drawing on a later word")
+        elif not [c for c in first.get("cast") or [] if c.get("char")]:
+            out.append(f"shot {first.get('id')} opens the film with nobody in it. The hook has a person from the cast on "
+                       "screen from the first frame, already acting on the first words")
+    for ln in plan.get("lines") or []:
+        hit = HAND_VERB.search(str(ln.get("text") or ""))
+        if not hit or str(ln.get("no_hands") or "").strip():
+            continue
+        shots = ln.get("shots") or []
+        handled = any(p.get("kind") in HAND_PROPS or p.get("cues") for x in shots for p in x.get("props") or [])
+        handled = handled or any(str(q.get("do", "")).split(":")[0] in HAND_ACTS
+                                 for x in shots for c in x.get("cast") or [] for q in c.get("cues") or [])
+        if shots and not handled:
+            out.append(f"line {ln.get('line')} ({str(ln.get('text', ''))[:50]!r}) says {hit.group(0)!r} and no hand "
+                       "does it. Restage it: put the thing in a hand (a prop of kind paper, strip, tablet, clipboard or "
+                       "tool, or a phone) with a cue on the word, or a hold-up, show or point on it. If the word is not "
+                       "an action here (a hand of cards, a road sign), say so in the line's `no_hands`")
+    if limits:
+        most = int(limits.get("view_uses_max", 2))
+        uses: dict[str, int] = {}
+        for _, _, s in flat:
+            uses[view_key(s)] = uses.get(view_key(s), 0) + 1
+        again = sorted(f"{v} x{n}" for v, n in uses.items() if n > most)
+        if again:
+            out.append(f"a view is on screen at most {most} times and these are more: {', '.join(again)}. Give the "
+                       "later ones another look of the scene (a close, a reverse, an insert on the thing) or another view")
+        for ln, s, t0, t1, limit in holds(plan, words, limits):
+            out.append(f"shot {s.get('id')} holds {t1 - t0:.1f}s from {t0:.1f}s; no shot holds over {limit:.1f}s there "
+                       "(PLAYBOOK R1). Cut it on a word inside it to another look, or name it the film's one "
+                       "`emotional_hold` with the reason")
+    return out
 
 
 # ------------------------------------------------------------------ merge onto the clock
@@ -497,6 +821,60 @@ def selftest() -> int:
            any("another voice" in p for p in got) and any("older than the voice" in p for p in got), got)
         env = envelope(out / "vo.wav", 0.5)
         ok("the voice envelope is film-relative, with the lead silent", env[:15] == [0.0] * 15 and max(env) > 0.9)
+
+    # the first draft rules: the panel's repeated notes, held and corrected at plan time
+    lines_txt = ["She holds the form up to the light.", "The clinic signs it.",
+                 "Then the screen fills with every name the county keeps on file today."]
+    fw, t = [], 0.2
+    for k, ln in enumerate(lines_txt):
+        for w in ln.split():
+            fw.append({"word": w, "start": round(t, 3), "end": round(t + 0.38, 3)})
+            t += 0.5
+        t += 0.3
+    lim = {"story_tail_s": 0.9, "hold_first_window_s": 10.0, "hold_first_s": 3.0, "hold_s": 4.0, "view_uses_max": 2}
+    rows, k = [], 0
+    for i, ln in enumerate(lines_txt):
+        n = len(ln.split())
+        rows.append({"line": f"c{i + 1}", "text": ln, "start_s": fw[k]["start"], "end_s": fw[k + n - 1]["end"], "shots": []})
+        k += n
+    banks = {"char": "teacher-banks", "pose": "present", "mark": [-0.9, 4.6], "faces": "right"}
+    reyes = {"char": "dr-reyes", "pose": "stand", "mark": [0.0, 4.9], "faces": "left"}
+
+    def close(sid, on=None, **kw):
+        x = {"id": sid, "purpose": "we watch her say it to the doctor", "look": "close", "place": "er-hallway",
+             "subject": "teacher-banks", "cast": [{**banks, "speaks": True}, reyes], **kw}
+        if on:
+            x["on"] = on
+        return x
+    fp = {"schema": SCHEMA, "lines": json.loads(json.dumps(rows))}
+    fp["lines"][0]["shots"] = [close("a1"), close("a1b", on="up")]
+    fp["lines"][1]["shots"] = [close("a2", on="clinic")]
+    fp["lines"][2]["shots"] = [close("a3", on="Then")]
+    got = first_draft_problems(fp, fw, lim)
+    ok("a view on screen a third time, a shot held past R1 and a hand verb with no hand are each named",
+       any("at most 2 times" in g for g in got) and any("PLAYBOOK R1" in g for g in got)
+       and any("'holds'" in g for g in got) and any("'signs'" in g for g in got), got)
+    fixed, notes = autofix(fp, fw, lim)
+    uses = {}
+    for _, _, x in cut_times(fixed, fw):
+        uses[view_key(x)] = uses.get(view_key(x), 0) + 1
+    ok("autofix gives a third use another look of the same scene and splits the long hold on a word",
+       max(uses.values()) <= 2 and not holds(fixed, fw, lim) and len(notes) >= 2, (uses, notes))
+    left = first_draft_problems(fixed, fw, lim)
+    ok("after autofix only the hand verbs are left to restage",
+       not any("at most 2" in g or "R1" in g for g in left) and any("'holds'" in g for g in left), left)
+    split = [x for x in fixed["lines"][2]["shots"] if str(x["id"]).startswith("a3-b")]
+    ok("the split's second part acts on its own words", bool(split) and late_acts(split[0]), split)
+    fixed["lines"][0]["shots"][0]["props"] = [{"kind": "clipboard", "cues": [{"on": "holds", "do": "show"}]}]
+    fixed["lines"][1]["no_hands"] = "the clinic signs as an institution, nobody's hand in this line"
+    ok("a prop in a hand, or a reason in no_hands, settles a hand verb",
+       not any("no hand" in g for g in first_draft_problems(fixed, fw, lim)), first_draft_problems(fixed, fw, lim))
+    coded = {"schema": SCHEMA, "lines": json.loads(json.dumps(rows))}
+    coded["lines"][0]["shots"] = [{"id": "m", "purpose": "the form as a diagram, its fields drawn", "episode_view": "form"},
+                                  close("h", on="up")]
+    ok("a film that opens on a coded diagram is refused at plan time (the hook is a person acting)",
+       any("opens the film on a coded drawing" in g for g in first_draft_problems(coded, fw, None)))
+    ok("hand-held props are stage props", all(k in PROP_KINDS for k in ("paper", "strip", "tablet", "clipboard", "tool")))
     print("\nshot_plan selftest: " + ("clean" if not fails else f"{fails} failure(s)"))
     return 1 if fails else 0
 

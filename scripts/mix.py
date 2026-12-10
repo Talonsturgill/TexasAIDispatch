@@ -372,7 +372,8 @@ def direct_events(board: dict, events: list[dict], rate: int) -> tuple[list[dict
 def mix(vo: np.ndarray, rate: int, sfx: list[dict], cut_s: float,
         bed: np.ndarray | None = None, target_lufs: float = TARGET_LUFS,
         bed_gap_db: float | None = None, bed_track_id: str | None = None,
-        sound_cues: list[dict] | None = None, parts: dict | None = None
+        sound_cues: list[dict] | None = None, parts: dict | None = None,
+        sfx_duck_db: float | None = None
         ) -> tuple[np.ndarray, dict, list[str]]:
     problems: list[str] = []
     notes: list[str] = []
@@ -431,10 +432,22 @@ def mix(vo: np.ndarray, rate: int, sfx: list[dict], cut_s: float,
             continue
         place(under, np.asarray(clip, dtype=float), float(e.get("at_s") or 0), rate,
               float(e.get("gain", 1.0)))
-    if bed is not None:
-        reps = int(np.ceil(n / max(1, len(bed))))
-        under += np.tile(bed, reps)[:n] * bed_gain
-    under_bus = under * env[:n] * background_direction(n, rate, sound_cues or [])
+    if sfx_duck_db is not None:
+        # the effects ducked by their own, gentler depth (lean.py, December 10th, 2026): a film carries
+        # four to eight of them now, and each is meant to be heard under the voice, not buried by it
+        sfx_env = duck_envelope(vo, rate, sfx_duck_db)
+        if len(sfx_env) < n:
+            sfx_env = np.concatenate([sfx_env, np.ones(n - len(sfx_env))])
+        under = under * sfx_env[:n]
+        if bed is not None:
+            reps = int(np.ceil(n / max(1, len(bed))))
+            under += np.tile(bed, reps)[:n] * bed_gain * env[:n]
+        under_bus = under * background_direction(n, rate, sound_cues or [])
+    else:
+        if bed is not None:
+            reps = int(np.ceil(n / max(1, len(bed))))
+            under += np.tile(bed, reps)[:n] * bed_gain
+        under_bus = under * env[:n] * background_direction(n, rate, sound_cues or [])
     master += under_bus
 
     peak = float(np.max(np.abs(master))) if len(master) else 0.0
@@ -703,6 +716,19 @@ def self_test() -> int:
     ok("the loudness meter is imported, not reimplemented",
        "def integrated_lufs" not in body and "from vo_synth_gemini import" in body)
 
+    # The effects' own duck (December 10th, 2026): the few a film carries are heard under the voice.
+    rate_d = 48000
+    td = np.arange(rate_d * 4) / rate_d
+    vo_d = np.sin(2 * np.pi * 200 * td) * 0.3 * ((td > 1.5) & (td < 3.5))
+    hit = np.sin(2 * np.pi * 900 * np.arange(rate_d // 2) / rate_d) * 0.5
+    levels = []
+    for depth in (None, -6.0):
+        bus: dict = {}
+        mix(vo_d, rate_d, [{"_samples": hit, "at_s": 2.0, "gain": 0.3}], 4.0, parts=bus, sfx_duck_db=depth)
+        levels.append(float(np.abs(bus["under"][int(2.1 * rate_d):int(2.4 * rate_d)]).max()))
+    ok("a gentler effects duck leaves an effect under the voice louder",
+       levels[1] > levels[0] * 1.5, f"{levels}")
+
     if failures:
         print(f"\nmix self-test: {failures} FAILED", file=sys.stderr)
         return 1
@@ -735,6 +761,9 @@ def main() -> int:
     ap.add_argument("--no-master", action="store_true", help=(
         "leave the linear mix unmastered. lean.py lays the bed and masters the film itself "
         "(master_parts), so the stems still sum to what is heard"))
+    ap.add_argument("--sfx-duck-db", type=float, help=(
+        "duck the sound effects by this depth under the voice instead of DUCK_DB, so the few designed "
+        "effects a film carries are heard (lean.py passes config film.sfx_duck_db)"))
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
@@ -818,7 +847,8 @@ def main() -> int:
     parts: dict = {}
     out, report, problems = mix(vo, rate, events, a.cut, bed,
                                 bed_gap_db=a.bed_gap_db, bed_track_id=a.bed_track,
-                                sound_cues=sound_cues, parts=parts if a.stems else None)
+                                sound_cues=sound_cues, parts=parts if a.stems else None,
+                                sfx_duck_db=a.sfx_duck_db)
     if problems:
         print("mix: refused\n", file=sys.stderr)
         for x in problems:

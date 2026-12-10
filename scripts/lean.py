@@ -14,8 +14,12 @@ Run it through the environment wrapper, from the repository root:
 
     init --date YYYY-MM-DD     start today's edition. Arms the run, clears nothing it did not make.
     script                     write vo_script.txt from the board's scene narration
-    check --board              the board's mechanical faults, before any voice is paid for
-    voice [--takes N]          Gemini TTS, soundcheck, forced alignment, then `time` (a stage film: then `plan`)
+    check --board              the board's mechanical faults, before any voice is paid for, and the
+                               script's story notes (never a refusal)
+    script-pass                out/dispatch/script_brief.md: the rubric's story axis, the standard's story
+                               repeats, the word budget and the notes, for the writer and one script critic
+    voice [--takes N]          Gemini TTS, soundcheck, forced alignment, the pace measured (one retake
+                               outside the band), then `time` (a stage film: then `plan`)
     plan [--again]             AFTER the voice: out/dispatch/shot_plan.json, one row per voice line, for
                                the director to fill with stage shots (scripts/shot_plan.py)
     check --plan               the shot plan's faults: a shot with no purpose, a plan older than the
@@ -25,7 +29,9 @@ Run it through the environment wrapper, from the repository root:
     cut [--draft]              time, mix, render and mux. --draft is the fast rough cut
     frames                     contact sheets and stills from the finished film, for the panel
     check                      the film's mechanical faults. Exit 1 is a work order, never a stop
-    panel --scores a,b,c --defect "..."   record one panel round. SHIP only at the bar, else work orders
+    spend --role make|review --agent NAME --tokens N [--usd X]   record one agent's tokens (the review budget)
+    panel --scores a,b,c --defect "..."   record one panel round. SHIP at the bar, the round cap or the
+                               review budget, else work orders
     fixed --order ID --how "..."          close a work order, saying what was done about it
     deliver                    copy the edition into runs/<date>/ and add it to the ledger
     feed --docket PATH --county C [--date YYYY-MM-DD]   add a released film to the feed
@@ -262,10 +268,26 @@ def load_plan() -> dict | None:
     return read(path) if path.is_file() else None
 
 
+def steer_plan(words: list[dict]) -> dict | None:
+    """The shot plan with the corrections that have one right answer made for the planner
+    (scripts/shot_plan.py autofix): a view seen a third time gets another look of its scene, and a
+    shot held past PLAYBOOK R1 is cut on a word inside it. Written back, so every step sees one plan."""
+    import shot_plan
+    plan = load_plan()
+    if plan is None or not words:
+        return plan
+    fixed, notes = shot_plan.autofix(plan, words, cfg()["film"])
+    if notes:
+        write(OUT / "shot_plan.json", fixed)
+        print("lean: the shot plan was corrected so no view repeats and no shot holds too long:\n    "
+              + "\n    ".join(notes))
+    return fixed
+
+
 def plan_check(board: dict | None = None) -> list[str]:
     import shot_plan
     words = read(OUT / "words.json")["words"] if (OUT / "words.json").is_file() else []
-    return shot_plan.problems(load_plan(), OUT, words, cfg()["film"])
+    return shot_plan.problems(steer_plan(words), OUT, words, cfg()["film"])
 
 
 def painted_today(date: str) -> bool:
@@ -343,6 +365,9 @@ ART_LIGHTS = ("noon", "golden", "overcast", "dusk", "night", "lamplit", "dawn", 
 ART_TEXTURES = ("paper", "grain", "halftone", "none")
 ART_PALETTE = ("paper", "ink", "accent", "accent2", "shade", "sky", "ground")
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
+# a figure that counts up shows in-between values no source has and lands late (12-09: 0.9 s after its word)
+COUNT_UP = re.compile(r"\b(counts? up|counting up|ticks? up|ticking up|rolls? up to|climbs? to|spins? up|tallies up|"
+                      r"odometer|count-?up)\b", re.I)
 FACE_WORDS = re.compile(r"\b(face|faces|eyes|smil\w*|grin\w*|frown\w*|mouth|wink\w*|cute|mascot)\b", re.I)
 SOURCED = re.compile(r"\b(per|via|says|said)\b|·", re.I)
 ROSTER_SPARE = {"hand", "hands", "crowd"}
@@ -371,6 +396,62 @@ def _hue(hexcode: str) -> tuple[float, float]:
     return h * 360, s
 
 
+def _hex(rgb: tuple[float, float, float]) -> str:
+    return "#" + "".join(f"{max(0, min(255, round(c * 255))):02x}" for c in rgb)
+
+
+def legible_accent(accent: str, back: str, want: float) -> str:
+    """The accent moved in lightness only (its hue and saturation kept) until it reads at `want`:1
+    on the background, by the smaller of the two moves: darker on a light background, lighter
+    on a dark one."""
+    import colorsys
+    if contrast(accent, back) >= want:
+        return accent
+    h, l, s_ = colorsys.rgb_to_hls(*_rgb(accent))
+    found = []
+    for direction in (-1, 1):          # darker first: on light paper that is the nearer, and the asked-for, way
+        x = l
+        while 0.0 <= x <= 1.0:
+            cand = _hex(colorsys.hls_to_rgb(h, x, s_))
+            if contrast(cand, back) >= want:
+                found.append((abs(x - l), cand))
+                break
+            x += 0.01 * direction
+    return min(found)[1] if found else accent
+
+
+def steer_board(board: dict) -> list[str]:
+    """Corrections the board takes before anything is paid for, each with one right answer. The accent
+    (and accent2) must read on the paper the coded drawings, labels and chips sit on, at
+    accent_contrast_min: accents measured 1.99:1 on December 2nd, 3.33:1 on December 4th and 2.11:1
+    on December 8th against their paper, and only ink on paper was checked."""
+    notes = []
+    art = board.get("art") if isinstance(board.get("art"), dict) else {}
+    pal = art.get("palette") if isinstance(art.get("palette"), dict) else {}
+    want = float(cfg()["film"].get("accent_contrast_min", 4.5))
+    paper = str(pal.get("paper") or "")
+    if not HEX.match(paper):
+        return notes
+    for key in ("accent", "accent2"):
+        colour = str(pal.get(key) or "")
+        if not HEX.match(colour) or contrast(colour, paper) >= want:
+            continue
+        fixed = legible_accent(colour, paper, want)
+        if fixed != colour:
+            pal[key] = fixed
+            notes.append(f"art.palette.{key} {colour} read {contrast(colour, paper):.2f}:1 on the paper {paper}, so it "
+                         f"is now {fixed} ({contrast(fixed, paper):.2f}:1), the same hue")
+    return notes
+
+
+def steer_and_save(board: dict) -> dict:
+    notes = steer_board(board)
+    if notes:
+        write(board_path(), board)
+        print("lean: the board was corrected before anything is paid for:\n    " + "\n    ".join(notes))
+    return board
+
+
 def art_problems(board: dict) -> list[str]:
     """Look v3 (owner, December 2nd, 2026): every film is art directed on its own, so no two days look alike
     and nothing is glass, candy or a gadget with a face. knowledge/craft/LOOK_V3.md is the blueprint."""
@@ -390,6 +471,12 @@ def art_problems(board: dict) -> list[str]:
         if contrast(pal["ink"], pal["paper"]) < 7.0:
             out.append(f"art.palette ink {pal['ink']} on paper {pal['paper']} is {contrast(pal['ink'], pal['paper']):.1f}:1. "
                        "Labels and captions need 7:1 or more")
+        want = float(cfg()["film"].get("accent_contrast_min", 4.5))
+        for key in ("accent", "accent2"):
+            if contrast(legible_accent(pal[key], pal["paper"], want), pal["paper"]) < want:
+                out.append(f"art.palette {key} {pal[key]} on the paper {pal['paper']} is "
+                           f"{contrast(pal[key], pal['paper']):.2f}:1 and no lightness of that hue reaches {want}:1. "
+                           "Pick another accent")
         if pal["ink"].lower() in ("#000000", "#111111"):
             out.append("art.palette ink is pure black. Pick the darkest colour of this world (a navy, an umber, a green)")
         sats = [_hue(pal[k])[1] for k in ART_PALETTE]
@@ -673,6 +760,7 @@ def board_problems(board: dict, date: str) -> tuple[list[str], list[str]]:
             hard += paint.board_problems(board)
         except paint.Problem as exc:
             hard.append(str(exc))
+    soft += script_notes(board)
     if not str(board.get("credits") or "").strip():
         soft.append("board.credits is empty. Sources and illustration credit go in the post caption "
                     "(credits.txt). The film has no end card (playbook L1).")
@@ -721,11 +809,16 @@ def plan_problems(board: dict, limits: dict, words: int, shots: bool = True) -> 
         if not str(draw.get("subject") or "").strip() or not str(draw.get("action") or "").strip():
             out.append(f"{sid} beat {e.get('id')}: draw needs a subject and an action, as 'X does Y'. "
                        "'A map is shown' is not a beat")
+        # A sound is optional (PLAYBOOK A6: four to eight designed effects in 45 seconds, never one per
+        # beat). Films carried 33 to 86 effects when every beat had to land with one.
         sound = str(e.get("sound") or "").strip()
-        if not sound:
-            out.append(f"{sid} beat {e.get('id')}: no sound. Every beat lands with one")
-        elif not (REPO / (sound if "/" in sound else f"assets/sfx/{sound.removesuffix('.wav')}.wav")).is_file():
+        if sound and not (REPO / (sound if "/" in sound else f"assets/sfx/{sound.removesuffix('.wav')}.wav")).is_file():
             out.append(f"{sid} beat {e.get('id')}: sound {sound!r} is not in assets/sfx/. `ls assets/sfx` lists them")
+        action = f"{draw.get('action', '')} {e.get('label', '')}"
+        if COUNT_UP.search(action):
+            out.append(f"{sid} beat {e.get('id')}: {COUNT_UP.search(action).group(0)!r}. A figure from a claim lands at its "
+                       "quoted value on the word that says it, never counting up through numbers no source has. "
+                       "Stamp, pop or fill it on the word")
         label = str(e.get("label") or "").strip()
         if label:
             labels += 1
@@ -775,6 +868,135 @@ def cmd_script(a) -> int:
     text = script_of(board)
     (OUT / "vo_script.txt").write_text(text + "\n", encoding="utf-8")
     print(f"lean: wrote out/dispatch/vo_script.txt, {len(text.split())} words, {len(board['scenes'])} scenes")
+    return 0
+
+
+# ------------------------------------------------------------------ the script pass (before any voice is paid for)
+#
+# The voice used to be locked before any panel saw the film, so the panel's story notes (a tense that
+# drifts, a filler line, no date, no next step, the payoff buried before the numbers) came back after
+# the take was paid for and were refused twelve times on December 9th alone. They are steered here,
+# on paper, where a rewrite costs nothing. These notes never stop a run: a line that trips one is
+# rewritten once in the script pass and the run goes on to the voice.
+
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December")
+DATED = re.compile(r"\b(" + "|".join(MONTHS) + r"|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|"
+                   r"today|yesterday|tomorrow|tonight|this (week|month|morning|fall|spring|summer|winter|year)|"
+                   r"last (week|month|year)|(19|20)\d\d)\b", re.I)
+NEXT_STEP = re.compile(r"\b(next|will|starts?|begins?|deadline|vote|votes|hearing|due|launch(es)?|rolls? out|"
+                       r"expands?|goes live|plans? to|scheduled|is set to|comes up|takes effect|opens|decides?)\b", re.I)
+FIGURE_WORDS = re.compile(r"\b(hundred|thousand|million|billion|percent|dozen|twenty|thirty|forty|fifty|sixty|seventy|"
+                          r"eighty|ninety)\b", re.I)
+NUMBER = re.compile(r"(?<![\w-])\$?\d[\d,.]*(%|[a-z]+)?", re.I)
+PREVIEW = re.compile(r"^(the (catch|twist|result|problem|answer|kicker|upshot|point|stakes|big one)|so what|why|wait|"
+                     r"here'?s (why|how|the thing)|think about it|ready)\W*$", re.I)
+
+
+def has_figure(sentence: str) -> bool:
+    """A quantity, not a date or a road: '4,000', '37%', 'forty'. 'January 12th', '2027' and 'I-45' are not."""
+    for m in NUMBER.finditer(sentence):
+        tok, unit = m.group(0), (m.group(1) or "").lower()
+        if unit in ("st", "nd", "rd", "th") or re.fullmatch(r"(19|20)\d\d", tok):
+            continue
+        return True
+    return bool(FIGURE_WORDS.search(sentence))
+FILLER = re.compile(r"\b(here'?s the thing|here'?s why|here'?s how|let'?s dive|let'?s break|stay tuned|think about that|"
+                    r"let that sink in|time will tell|that'?s not all|it'?s a big deal|this is huge|buckle up|"
+                    r"you won'?t believe|make no mistake|the bottom line|at the end of the day|game[- ]changer|"
+                    r"and that matters|that matters|it matters|the stakes are high)\b", re.I)
+
+
+def sentences(text: str) -> list[str]:
+    return [x.strip() for x in re.split(r"(?<=[.?!])\s+", " ".join(text.split())) if x.strip()]
+
+
+def script_notes(board: dict) -> list[str]:
+    """The panel's story notes, as steering for the writer before the voice. Never a refusal."""
+    lines = sentences(script_of(board))
+    if not lines:
+        return []
+    out = []
+    if not any(DATED.search(x) for x in lines):
+        out.append("script: no line carries a date. One line says when this happened or happens, as "
+                   "'On December 9th, the board voted' (the rubric's story axis asks for a dated actor)")
+    if not any(NEXT_STEP.search(x) for x in lines[1:]):
+        out.append("script: no line says what happens next. One concrete next step closes the story: who does what, "
+                   "and when, from the claims")
+    numeric = [i for i, x in enumerate(lines) if has_figure(x)]
+    if numeric and numeric[-1] == len(lines) - 1:
+        out.append(f"script: the film ends on a figure ({lines[-1]!r}). The numbers set up the turn, and the turn or "
+                   "payoff comes after them as the last line")
+    for x in lines:
+        hit = FILLER.search(x)
+        if hit:
+            out.append(f"script: {x!r} is a filler line ({hit.group(0)!r}). Cut it or replace it with a fact")
+        elif PREVIEW.match(x):
+            out.append(f"script: {x!r} previews instead of telling. Every sentence carries one new fact (PLAYBOOK S4)")
+    return out
+
+
+def word_budget() -> tuple[int, int, int]:
+    """(words_min, words_max, wpm) for the film's length band read at the voice's target pace."""
+    film, voice = cfg()["film"], cfg()["voice"]
+    wpm = int(voice.get("wpm_target", 170))
+    lo = max(int(film["words_min"]), int(round(float(film["seconds_min"]) * wpm / 60)))
+    hi = min(int(film["words_max"]), int(round(float(film["seconds_max"]) * wpm / 60)))
+    return lo, max(lo, hi), wpm
+
+
+def story_repeats(path: Path | None = None) -> list[str]:
+    """TEXAS_STANDARD section 3's story findings (claims, the line never shown, the ending), read at run time."""
+    path = path or REPO / "knowledge" / "craft" / "TEXAS_STANDARD.md"
+    if not path.is_file():
+        return []
+    text = path.read_text(encoding="utf-8")
+    out = []
+    for block in re.split(r"\n(?=### )", text):
+        head = block.splitlines()[0] if block.startswith("### ") else ""
+        if head and re.search(r"claims|payoff|ending|the line|story|said", head, re.I):
+            plan = re.search(r"\*\*Plan it out:\*\*\s*(.+)", block)
+            out.append(head.removeprefix("### ").strip() + (f". {plan.group(1).strip()}" if plan else ""))
+    return out
+
+
+def script_brief(board: dict) -> str:
+    """What the writer and the one script critic are given: the rubric's story and hook axes (read from
+    the rubric, never copied), the standard's story repeats, the word budget and the current notes."""
+    import yaml
+    axes = yaml.safe_load((REPO / "config" / "dispatch_rubric.yaml").read_text(encoding="utf-8"))["rubric"]["axes"]
+    lo, hi, wpm = word_budget()
+    words = len(script_of(board).split())
+    parts = ["# THE SCRIPT PASS", "",
+             "The panel grades the film on these axes. The script is written to them before a voice is paid for.", ""]
+    for name in ("hook", "story", "voice"):
+        ax = axes.get(name) or {}
+        parts.append(f"## {name} (weight {ax.get('weight')})")
+        parts.append(" ".join(str(ax.get("asks") or "").split()))
+        parts.append("")
+    parts.append("## What the judges keep finding in the story (knowledge/craft/TEXAS_STANDARD.md section 3)")
+    parts += [f"- {x}" for x in story_repeats()] or ["- (none recorded)"]
+    parts += ["", "## The rules the script is checked against before the voice",
+              "- one line carries a date (month and day, as 'December 9th')",
+              "- one line says the concrete next step: who does what, and when",
+              "- the turn or payoff comes after the numbers, and the film ends on it, not on a figure",
+              "- no filler line: every sentence carries one new fact",
+              "- one tense for the story's events, kept from first line to last",
+              f"- the word budget: {lo} to {hi} words, the length band read at {wpm} words a minute. "
+              f"This script is {words} words",
+              "", "## Notes on this script now"]
+    parts += [f"- {x.removeprefix('script: ')}" for x in script_notes(board)] or ["- none"]
+    return "\n".join(parts) + "\n"
+
+
+def cmd_script_pass(a) -> int:
+    """Write out/dispatch/script_brief.md for the writer and the script critic, and print it. Exit 0 always."""
+    board = load_board()
+    text = script_brief(board)
+    (OUT / "script_brief.md").write_text(text, encoding="utf-8")
+    print(text)
+    print("lean: wrote out/dispatch/script_brief.md. One critic round, the rewrites into board.json, then "
+          "`lean.py check --board` and `lean.py voice`. These notes never stop the run.")
     return 0
 
 
@@ -896,7 +1118,7 @@ def lock_saved_take(a, board: dict) -> int:
 
 def cmd_voice(a) -> int:
     date = marker()["date"]
-    board = load_board()
+    board = steer_and_save(load_board())
     hard, _ = board_problems(board, date)
     if hard:
         raise Problem("fix the board before paying for a voice:\n  " + "\n  ".join(hard))
@@ -916,30 +1138,34 @@ def cmd_voice(a) -> int:
     voice = yaml.safe_load((REPO / "config" / "voices.yaml").read_text(encoding="utf-8"))["voice"]["name"]
     script = (OUT / "vo_script.txt").read_text(encoding="utf-8")
     plan = read(OUT / "vo_direction.json") if (OUT / "vo_direction.json").is_file() else {}
-    chosen = None
     synth.LAST_REFUSAL = None
-    for attempt in range(1, int(cfg()["voice"]["max_attempts"]) + 1):
-        takes = OUT / "takes" / f"{'backup' if backup else 'try'}{attempt}"
-        takes.mkdir(parents=True, exist_ok=True)
-        if backup:
-            import vo_backup
-            print(f"lean: BACKUP voice attempt {attempt} (Gemini refused the whole day)")
-            code = vo_backup.run(script, takes, a.takes)
-        else:
-            print(f"lean: voice attempt {attempt} ({voice})")
-            code = synth.run(script, plan, takes, a.takes, voice, key, OUT / "lean_voice_state.json", evidence_dir=None)
-        if code != 0:
-            if not backup and synth.LAST_REFUSAL == 402:
-                break                       # depleted credits: another call is refused the same way
-            continue
-        est = len(script.split()) / 2.3 + 8      # generous: the soundcheck refuses a take that overruns it
-        proc = run([PY, "scripts/vo_soundcheck.py", "--takes", takes / "takes.json", "--script",
-                    OUT / "vo_script.txt", "--cut", f"{est:.1f}"], check=False)
-        found = re.search(r"chose (take\d+)", proc.stdout)
-        if proc.returncode == 0 and found:
-            chosen = takes / f"{found.group(1)}.wav"
-            break
-        print("lean: the soundcheck refused that take (wrong words, or a tag read aloud). Trying again.")
+
+    def take(direction: dict, tag: str) -> Path | None:
+        for attempt in range(1, int(cfg()["voice"]["max_attempts"]) + 1):
+            takes = OUT / "takes" / f"{'backup' if backup else tag}{attempt}"
+            takes.mkdir(parents=True, exist_ok=True)
+            if backup:
+                import vo_backup
+                print(f"lean: BACKUP voice attempt {attempt} (Gemini refused the whole day)")
+                code = vo_backup.run(script, takes, a.takes)
+            else:
+                print(f"lean: voice attempt {attempt} ({voice})")
+                code = synth.run(script, direction, takes, a.takes, voice, key, OUT / "lean_voice_state.json",
+                                 evidence_dir=None)
+            if code != 0:
+                if not backup and synth.LAST_REFUSAL == 402:
+                    break                       # depleted credits: another call is refused the same way
+                continue
+            est = len(script.split()) / 2.3 + 8      # generous: the soundcheck refuses a take that overruns it
+            proc = run([PY, "scripts/vo_soundcheck.py", "--takes", takes / "takes.json", "--script",
+                        OUT / "vo_script.txt", "--cut", f"{est:.1f}"], check=False)
+            found = re.search(r"chose (take\d+)", proc.stdout)
+            if proc.returncode == 0 and found:
+                return takes / f"{found.group(1)}.wav"
+            print("lean: the soundcheck refused that take (wrong words, or a tag read aloud). Trying again.")
+        return None
+
+    chosen = take(plan, "try")
     if not chosen and not backup and synth.LAST_REFUSAL in (402, 429):
         # Owner, December 8th, 2026: a film blocked by credits goes out once they are back, and the
         # same day with the backup voice if they never come back. Waiting costs nothing: the run
@@ -957,12 +1183,93 @@ def cmd_voice(a) -> int:
                       "an API outage: wait ten minutes inside one command and retry before calling it a blocker.")
     shutil.copyfile(chosen, OUT / "vo.wav")
     align()
+    if not backup:
+        retake_for_pace(plan, take)
     if stage_on(board):
         (OUT / "shot_plan.json").unlink(missing_ok=True)   # a plan belongs to one voice
         print("lean: THE VOICE IS LOCKED. Now the picture, line by line: run `lean.py plan`, fill "
               "out/dispatch/shot_plan.json, then `lean.py check --plan` and `lean.py time`.")
         return 0
     return cmd_time(a)
+
+
+def pace(words: list[dict]) -> tuple[float, float]:
+    """(words a minute over the speech span, the longest gap between two words) from words.json."""
+    ws = sorted((w for w in words if float(w.get("end", 0)) >= float(w.get("start", 0))), key=lambda w: float(w["start"]))
+    if len(ws) < 2:
+        return 0.0, 0.0
+    span = float(ws[-1]["end"]) - float(ws[0]["start"])
+    gap = max(float(b["start"]) - float(a["end"]) for a, b in zip(ws, ws[1:]))
+    return (len(ws) / span * 60.0 if span > 0 else 0.0), max(0.0, gap)
+
+
+def pace_miss(words: list[dict]) -> float:
+    """How far a read is outside PLAYBOOK A11 (wpm band and longest gap), 0 when inside."""
+    v = cfg()["voice"]
+    wpm, gap = pace(words)
+    lo, hi, most = float(v.get("wpm_min", 160)), float(v.get("wpm_max", 185)), float(v.get("pause_max_s", 1.2))
+    return max(0.0, lo - wpm) + max(0.0, wpm - hi) + 20.0 * max(0.0, gap - most)
+
+
+def pace_note(words: list[dict]) -> str:
+    v = cfg()["voice"]
+    wpm, gap = pace(words)
+    target = int(v.get("wpm_target", 170))
+    if wpm > float(v.get("wpm_max", 185)):
+        return (f"Pace: the last read ran {wpm:.0f} words a minute, rushed. Read this one at about {target} words a "
+                "minute, still brisk, every word landing.")
+    return (f"Pace: the last read ran {wpm:.0f} words a minute"
+            + (f" with a {gap:.1f} second gap between two lines" if gap > float(v.get("pause_max_s", 1.2)) else "")
+            + f". Read this one at about {target} words a minute, brisk and conversational, like telling a friend "
+            "the news, each sentence following the last closely.")
+
+
+def retake_for_pace(plan: dict, take) -> None:
+    """PLAYBOOK A11, 160 to 185 words a minute (words.json measured 130 to 177 to December 9th, seven of
+    eleven slow). A take outside the band is taken ONCE more with a brisker director's note, and the
+    better of the two reads is kept. Never a time-stretch (CLAUDE.md). Never a stop: a refused retake
+    keeps the first take."""
+    words = read(OUT / "words.json")["words"]
+    miss = pace_miss(words)
+    wpm, gap = pace(words)
+    record = {"first": {"wpm": round(wpm, 1), "longest_gap_s": round(gap, 2)}, "band": [
+        cfg()["voice"].get("wpm_min", 160), cfg()["voice"].get("wpm_max", 185)]}
+    if miss <= 0:
+        print(f"lean: the read is {wpm:.0f} words a minute, longest gap {gap:.1f}s. Inside the band.")
+        write(OUT / "voice_pace.json", {**record, "kept": "first"})
+        return
+    note = pace_note(words)
+    print(f"lean: the read is {wpm:.0f} words a minute, longest gap {gap:.1f}s, outside PLAYBOOK A11. One retake: {note}")
+    keep = OUT / "takes" / "pace_first"
+    keep.mkdir(parents=True, exist_ok=True)
+    for name in ("vo.wav", "words.json", "captions.json"):
+        shutil.copyfile(OUT / name, keep / name)
+    direction = {**plan, "overall": (str(plan.get("overall") or "") + " " + note).strip()}
+    try:
+        second = take(direction, "pace")
+    except Problem as exc:
+        print(f"lean: the pace retake failed ({str(exc)[:160]}), so the first take stands.")
+        second = None
+    if second is None:
+        write(OUT / "voice_pace.json", {**record, "kept": "first", "retake": "refused"})
+        return
+    shutil.copyfile(second, OUT / "vo.wav")
+    try:
+        align()
+        words2 = read(OUT / "words.json")["words"]
+    except Problem as exc:
+        print(f"lean: the retake would not align ({str(exc)[:160]}), so the first take stands.")
+        words2 = None
+    if words2 is None or pace_miss(words2) >= miss:
+        for name in ("vo.wav", "words.json", "captions.json"):
+            shutil.copyfile(keep / name, OUT / name)
+        kept = "first"
+    else:
+        kept = "retake"
+    wpm2, gap2 = pace(words2) if words2 else (0.0, 0.0)
+    write(OUT / "voice_pace.json", {**record, "retake": {"wpm": round(wpm2, 1), "longest_gap_s": round(gap2, 2)},
+                                    "kept": kept})
+    print(f"lean: the retake read {wpm2:.0f} words a minute. The {kept} take is locked.")
 
 
 def cmd_plan(a) -> int:
@@ -1401,13 +1708,13 @@ def timed_board(board: dict, words: list[dict], cues: list[dict]) -> tuple[dict,
             if name and not any(x.get("event_id") == e.get("id") for x in declared):
                 wav = name if "/" in name else f"assets/sfx/{name.removesuffix('.wav')}.wav"
                 if (REPO / wav).is_file():
-                    declared.append({"wav": wav, "event_id": e.get("id"), "gain": float(e.get("gain", 0.14)),
+                    declared.append({"wav": wav, "event_id": e.get("id"), "gain": float(e.get("gain", sfx_gain())),
                                      "what": (e.get("draw") or {}).get("action", "")})
         for j, snd in enumerate(declared):
             anchor = by_id.get(snd.get("event_id"))
             at = start + (anchor["at_s"] if anchor else offset(snd, 0.0))
             sfx.append({"id": snd.get("id") or f"{s['id']}-snd{j + 1}", "event_id": snd.get("event_id") or "",
-                        "wav": snd["wav"], "gain": float(snd.get("gain", 0.15)),
+                        "wav": snd["wav"], "gain": float(snd.get("gain", sfx_gain())),
                         "what": snd.get("what", ""), "provenance": snd.get("provenance", "Original designed foley."),
                         "at_s": round(at, 3), "dur_s": float(snd.get("dur_s", 1.0))})
         mine = [x for x in authored_shots if x.get("scene_id") == s["id"]] or [
@@ -1441,7 +1748,7 @@ def timed_board(board: dict, words: list[dict], cues: list[dict]) -> tuple[dict,
     if stage_on(board):
         # the shots come from the plan made against this voice (scripts/shot_plan.py), every cue on its word
         import shot_plan
-        plan = load_plan()
+        plan = steer_plan(words)
         found = shot_plan.problems(plan, OUT, words, cfg()["film"]) if plan else ["there is no shot plan"]
         if found:
             raise Problem("the shot plan is not ready (`lean.py check --plan`):\n  " + "\n  ".join(found))
@@ -1453,7 +1760,7 @@ def timed_board(board: dict, words: list[dict], cues: list[dict]) -> tuple[dict,
         out["stage_env"] = env
         out["stage_accents"] = shot_plan.accents(words, env)
         out["motion"] = "off"        # no whip, hit or opening drive over a stage film: its camera is its own
-    sfx += cut_whooshes(board, flat_shots, sfx)
+    sfx = cap_sfx(sfx + cut_whooshes(board, flat_shots, sfx), story_end)
     out["scenes"] = scenes
     out["shots"] = flat_shots
     out["runtime_s"] = story_end
@@ -1490,28 +1797,53 @@ WHOOSH_GAIN = 0.09
 WHOOSH_CLEAR_S = 0.35     # a designed sound starting in the lead-in already fills the air before the cut
 
 
+def sfx_gain() -> float:
+    """The level a designed effect plays at. Raised from 0.14 on December 10th, 2026: with the films
+    carrying four to eight effects instead of forty, the few that play are heard under the voice."""
+    return float(cfg()["film"].get("sfx_gain", 0.3))
+
+
+def cap_sfx(sfx: list[dict], runtime_s: float) -> list[dict]:
+    """PLAYBOOK A6: at most sfx_per_45s_max designed effects per 45 seconds and never two inside
+    sfx_gap_s. Films carried 33 to 86 (20 of 43 on December 8th were automatic whooshes), which reads
+    as Mickey-Mousing and buries the few that mean something. Designed sounds come first, spread over
+    the film; a whoosh plays only where one still fits."""
+    film = cfg()["film"]
+    most = max(1, int(float(film.get("sfx_per_45s_max", 8)) * max(runtime_s, 1.0) / 45.0))
+    gap = float(film.get("sfx_gap_s", 2.0))
+    designed = sorted((x for x in sfx if not str(x.get("id", "")).endswith("-whoosh")), key=lambda x: float(x["at_s"]))
+    spaced = []
+    for x in designed:
+        if not spaced or float(x["at_s"]) - float(spaced[-1]["at_s"]) >= gap:
+            spaced.append(x)
+    if len(spaced) > most:
+        n = len(spaced)
+        spaced = [spaced[round(i * (n - 1) / (most - 1))] for i in range(most)] if most > 1 else spaced[:1]
+    kept = list(spaced)
+    for x in sorted((x for x in sfx if str(x.get("id", "")).endswith("-whoosh")), key=lambda x: float(x["at_s"])):
+        if len(kept) < most and all(abs(float(x["at_s"]) - float(y["at_s"])) >= gap for y in kept):
+            kept.append(x)
+    return sorted(kept, key=lambda x: float(x["at_s"]))
+
+
 def cut_whooshes(board: dict, shots: list[dict], sfx: list[dict]) -> list[dict]:
-    """The air of every whip cut. A studio film (look v2, motion not 'off') whips sideways on each
-    cut (src/look/studio.tsx), and a picture that moves that fast with no sound reads as a glitch.
-    One quiet whoosh peaks on each cut after the first shot. A designed sound landing ON the cut keeps
-    it, since a swish into a hit is the classic pairing. A designed sound that starts in the lead-in
-    already fills that air, so that cut gets none."""
+    """The air of a wipe, and only a wipe. A cut on the action is silent (December 10th, 2026): a
+    whoosh on every cut was 20 of the 43 effects on December 8th, and PLAYBOOK A6 allows four to eight
+    in 45 seconds. A wipe, someone passing close across the lens, carries the air of that pass. A
+    designed sound that starts in the lead-in already fills that air, so that wipe gets none."""
     if not look_v2(board) or str(board.get("motion") or "").lower() == "off":
         return []
     if not (REPO / WHOOSH_WAV).is_file():
         return []
-    stage = stage_on(board)
     out = []
     for k, shot in enumerate(shots[1:], start=1):
-        # a stage film never whips (its camera is its own): a cut on the action is silent, and only a
-        # wipe, someone passing close across the lens, carries the air of that pass
-        if stage and str((shot.get("stage") or {}).get("transition_in") or "") != "wipe":
+        if str((shot.get("stage") or {}).get("transition_in") or shot.get("transition") or "") != "wipe":
             continue
         cut = float(shot["start_s"])
         if any(cut - WHOOSH_CLEAR_S <= float(x["at_s"]) < cut - 0.03 for x in sfx):
             continue
         out.append({"id": f"cut{k}-whoosh", "event_id": "", "wav": WHOOSH_WAV, "gain": WHOOSH_GAIN,
-                    "what": f"the whip cut into shot {shot.get('id', k)}",
+                    "what": f"the wipe into shot {shot.get('id', k)}",
                     "provenance": "Original designed foley.", "at_s": round(max(0.0, cut - WHOOSH_LEAD_S), 3),
                     "dur_s": 0.36})
     return out
@@ -1545,6 +1877,7 @@ def cmd_time(a) -> int:
             raise Problem(f"out/dispatch/{name} is missing. Run `lean.py voice` first.")
     words = read(OUT / "words.json")["words"]
     cues = read(OUT / "captions.json")["cues"]
+    board = steer_and_save(board)
     board, swapped = rotate_music(board, marker()["date"])
     if swapped:
         write(board_path(), board)
@@ -1665,12 +1998,13 @@ def mix(board: dict) -> None:
                   "stem_voice_pinterest.wav"):
         (OUT / stale).unlink(missing_ok=True)
     cmd = [PY, "scripts/mix.py", "--vo", OUT / "vo.wav", "--sfx", OUT / "sfx_events.json", "--vo-at",
-           str(lead_s()), "--out", audio / "mix.wav", "--cut", f"{cut:.4f}", "--stems", "--no-master"]
+           str(lead_s()), "--out", audio / "mix.wav", "--cut", f"{cut:.4f}", "--stems", "--no-master",
+           "--sfx-duck-db", str(float(cfg()["film"].get("sfx_duck_db", -6.0)))]
     track = (board.get("music") or {}).get("track")
     if track and lyria_turn(board.get("date")) and lyria_mix(board, cmd, audio, cut):
         return
     (OUT / "music_lyria.json").unlink(missing_ok=True)
-    run(cmd)
+    run_mix(cmd)
     bed, music = None, {"source": "none", "track": "none"}
     if track:
         try:
@@ -1686,6 +2020,23 @@ def mix(board: dict) -> None:
     master_film(audio, bed, music)
 
 
+def run_mix(cmd: list):
+    """mix.py, and if the louder effects make the unmastered sum clip, the effects come down 3 dB and
+    it mixes again (three times at most). A clip is corrected here, never a reason the film stops."""
+    for _ in range(3):
+        try:
+            return run(cmd)
+        except Problem as exc:
+            if "clips" not in str(exc) or not (OUT / "sfx_events.json").is_file():
+                raise
+        events = read(OUT / "sfx_events.json")
+        for e in events:
+            e["gain"] = round(float(e.get("gain", sfx_gain())) * 0.708, 4)
+        write(OUT / "sfx_events.json", events)
+        print("lean: the effects made the mix clip, so they come down 3 dB and it mixes again")
+    return run(cmd)
+
+
 def lyria_mix(board: dict, cmd: list, audio: Path, cut: float) -> bool:
     """The film's mix on a Lyria day: the voice and sound effects with no library bed, then one
     fresh Lyria beat laid under them and mastered like any bed. Returns False, having changed
@@ -1693,7 +2044,7 @@ def lyria_mix(board: dict, cmd: list, audio: Path, cut: float) -> bool:
     as on any other day."""
     record_path = OUT / "music_lyria.json"
     try:
-        run(cmd)
+        run_mix(cmd)
         rate = _mixlib().read_wav(audio / "mix.wav")[1]
         bed, record = lyria_beat(board, cut, rate)
         master_film(audio, bed, {"source": "lyria", "track": f"lyria:{record.get('lane')}",
@@ -2390,7 +2741,7 @@ def cmd_check(a) -> int:
     if a.plan:
         hard, soft, facts = plan_check(), [], {}
     elif a.board:
-        hard, soft = board_problems(load_board(), date)
+        hard, soft = board_problems(steer_and_save(load_board()), date)
         facts = {}
     else:
         hard, soft, facts = film_problems(date)
@@ -2433,14 +2784,70 @@ def bar() -> float:
                  ["rubric"]["ship_threshold"])
 
 
-# THE EDITING LOOP (owner, December 9th, 2026, voice): "that does not explain why a failing video
-# wouldn't get kicked back and reworked until it's a non-failing video. Right. So you need to create
-# editing loops. If something fails, it just needs to get improved until it passes." The round cap
-# and the bounded creative release that let the December 8th film ship at a median of 6.0 are gone.
-# A film under the bar never publishes. Every defect a judge names, every hard fail and every
-# blocker `lean.py check` finds becomes a work order in out/dispatch/work_orders.json. The next
-# round grades only a new cut, and only once every open work order says what was done about it
-# (`lean.py fixed`). The loop repeats until the panel clears the bar; there is no other way to SHIP.
+# THE EDITING LOOP (owner, December 9th, 2026, voice): "If something fails, it just needs to get improved
+# until it passes." Every defect a judge names, every hard fail and every blocker `lean.py check` finds
+# becomes a work order in out/dispatch/work_orders.json. The next round grades only a new cut, and only
+# once every open work order says what was done about it (`lean.py fixed`). THE LOOP IS BOUNDED TWICE.
+# round_cap (five, owner, December 9th: "It should only have five review rounds ... there's no option for
+# failure") and the review budget (owner, December 10th: review may cost at most review_budget_share of
+# the run, because review is a backstop and the first draft is built to clear the bar). The round that
+# meets either bound ships that cut; there is no hold, skip or fail. The bar is never moved and a score
+# is never rewritten.
+
+SPEND = OUT / "spend.jsonl"
+
+
+def cmd_spend(a) -> int:
+    """Record one agent call's tokens: make (writing, planning, building) or review (a panel judge,
+    film-judge, a critic of a finished cut). Never fails a run: a bad record is skipped when read."""
+    marker()
+    row = {"at": now(), "role": a.role, "agent": " ".join(str(a.agent).split())[:80], "tokens": max(0, int(a.tokens))}
+    if a.usd is not None:
+        row["usd"] = round(float(a.usd), 4)
+    OUT.mkdir(parents=True, exist_ok=True)
+    with SPEND.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row) + "\n")
+    share = review_share()
+    print(f"lean spend: {row['role']} {row['agent']} {row['tokens']} tokens recorded"
+          + (f". Review is {share['share'] * 100:.1f}% of {share['total']} tokens so far" if share else ""))
+    return 0
+
+
+def review_share(path: Path | None = None) -> dict | None:
+    """{review, make, total, share} from the run's spend records, or None when there is nothing to
+    measure (no file, no make records). Missing or broken records never block anything."""
+    path = path or SPEND
+    if not path.is_file():
+        return None
+    review = make = 0
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        try:
+            row = json.loads(line)
+            n = max(0, int(row.get("tokens") or 0))
+        except (ValueError, TypeError, AttributeError):
+            continue
+        if row.get("role") == "review":
+            review += n
+        elif row.get("role") == "make":
+            make += n
+    if make <= 0:
+        return None
+    total = review + make
+    return {"review": review, "make": make, "total": total, "share": review / total}
+
+
+def budget_spent(spend: dict | None, rounds_graded: int, budget: float) -> bool:
+    """True when another panel round would take review past `budget` of the run's tokens. One round's
+    cost is the run's review tokens so far over the rounds graded, this one included. No records: False."""
+    if not spend or rounds_graded < 1 or budget <= 0:
+        return False
+    per_round = spend["review"] / rounds_graded
+    return (spend["review"] + per_round) / (spend["total"] + per_round) > budget
+
+
+def review_budget() -> float:
+    return float(cfg()["panel"].get("review_budget_share", 0.10))
+
 
 def load_orders() -> dict:
     path = OUT / "work_orders.json"
@@ -2488,12 +2895,14 @@ def round_cap() -> int:
 
 
 def grade_round(card: dict, book: dict, scores: list[float], film_hash: str, defects: list[str],
-                hard_fails: list[str], need: float, cap: int = 5) -> dict:
+                hard_fails: list[str], need: float, cap: int = 5, budget_out: bool = False) -> dict:
     """One panel round. Pure: updates the report card and the work orders and returns the round.
     THE CAP (owner, December 9th, 2026): the editing loop has five rounds to clear the bar, and the
     run's definition of done is the film shipping inside them. The round that reaches the cap ships,
     whatever its score; a hard fail found there is fixed on that cut and then it ships. A sixth round
-    is refused, so a run can never grade without end again."""
+    is refused, so a run can never grade without end again. THE REVIEW BUDGET (owner, December 10th,
+    2026): when `budget_out` says another round would take review past its share of the run, this
+    round is the last and ships by the same path as the cap."""
     if card["rounds"] and card["rounds"][-1]["film_sha256"] == film_hash:
         raise Problem("this exact film was already graded. A new round grades a new cut.")
     if card.get("verdict") == "ship" or len(card["rounds"]) >= cap:
@@ -2513,13 +2922,17 @@ def grade_round(card: dict, book: dict, scores: list[float], film_hash: str, def
     entry = {"round": number, "scores": sorted(scores), "median": median, "film_sha256": film_hash,
              "hard_fails": hard_fails, "defects": defects, "graded_at": now()}
     card["rounds"].append(entry)
-    at_cap = number >= cap and not passed
+    at_cap = (number >= cap or budget_out) and not passed
+    if at_cap:
+        entry["last_because"] = "round_cap" if number >= cap else "review_budget"
     entry["work_orders"] = [o["id"] for o in add_orders(book, number, "hard_fail", hard_fails)
                             + ([] if passed or at_cap else add_orders(book, number, "defect", defects))]
     card.update(bar_source="config/dispatch_rubric.yaml", median=median, passed=passed,
                 shortfall=round(max(0.0, need - median), 2), round_cap=cap,
                 verdict="ship" if passed or at_cap else "revise",
                 release="panel_pass" if passed else ("round_cap" if at_cap else None))
+    if at_cap:
+        card["capped_by"] = entry["last_because"]
     return entry
 
 
@@ -2537,14 +2950,25 @@ def cmd_panel(a) -> int:
     defects = [d for d in (a.defect or []) if d and d.strip()]
     if a.defects:
         defects += [d.strip() for d in re.split(r"\s*\|\s*|\n+", a.defects) if d.strip()]
+    spend = review_share()
+    budget = review_budget()
+    out_of_budget = budget_spent(spend, len(card["rounds"]) + 1, budget)
     entry = grade_round(card, book, scores, sha(OUT / "film.mp4"), defects,
-                        [x for x in (a.hard_fail or []) if x], bar(), round_cap())
+                        [x for x in (a.hard_fail or []) if x], bar(), round_cap(), budget_out=out_of_budget)
+    if spend:
+        entry["review_share"] = round(spend["share"], 4)
+        card["review_share"] = round(spend["share"], 4)
+    card["review_budget_share"] = budget
     write(path, card)
     write(OUT / "work_orders.json", book)
     r, median = entry["round"], entry["median"]
     cap = card["round_cap"]
     if card["verdict"] == "ship" and card["release"] == "round_cap":
         fixes = [o for o in book["orders"] if o["id"] in entry["work_orders"]]
+        if entry.get("last_because") == "review_budget":
+            print(f"lean panel: review has cost {spend['share'] * 100:.1f}% of this run's tokens and another round "
+                  f"would take it past {budget * 100:.0f}% (config/lean_routine.json review_budget_share). Review is "
+                  "a backstop, so this round is the last.")
         print(f"lean panel: round {r} of {cap}, median {median}. This is the last round and THIS CUT SHIPS TODAY. "
               "Stop editing." + (" Fix only these hard fails on this cut, record each with `lean.py fixed`, "
               "then `lean.py cut`:\n  " + "\n  ".join(f"{o['id']}: {o['what']}" for o in fixes) if fixes else "")
@@ -3143,10 +3567,13 @@ def cmd_selftest(a) -> int:
        film_beats({"music": {"track": "echoes_of_time_v2"}}, 30.0) == [] and film_beats({}, 30.0) == [])
     cut_shots = [{"id": "a", "start_s": 0.0}, {"id": "b", "start_s": 3.0}, {"id": "c", "start_s": 6.0}]
     hits = cut_whooshes({"look": "v2"}, cut_shots, [{"at_s": 5.8}, {"at_s": 3.0}])
+    ok("no film whooshes on every cut any more (PLAYBOOK A6): a plain cut is silent", hits == [], hits)
+    wipe_shots = [{"id": "a", "start_s": 0.0}, {"id": "b", "start_s": 3.0, "transition": "wipe"},
+                  {"id": "c", "start_s": 6.0, "transition": "wipe"}]
+    hits = cut_whooshes({"look": "v2"}, wipe_shots, [{"at_s": 5.8}])
     have = (REPO / WHOOSH_WAV).is_file()
-    ok("a studio film whooshes on each cut after the first, peaking on the cut and leading into a hit on "
-       "it, and skips a cut whose lead-in already has a sound", (not have and hits == []) or
-       ([h["at_s"] for h in hits] == [round(3.0 - WHOOSH_LEAD_S, 3)]), hits)
+    ok("a wipe carries its whoosh, and a wipe whose lead-in already has a sound gets none",
+       (not have and hits == []) or ([h["at_s"] for h in hits] == [round(3.0 - WHOOSH_LEAD_S, 3)]), hits)
     ok("a film with the studio off, or on look v1, gets no whoosh",
        cut_whooshes({"look": "v2", "motion": "off"}, cut_shots, []) == []
        and cut_whooshes({"look": "v1"}, cut_shots, []) == [])
@@ -3251,6 +3678,81 @@ def cmd_selftest(a) -> int:
         o.update(status="fixed", fix="drew the lines on")
     grade_round(card, book, [7.0, 7.5, 8.0], "%064x" % 100, [], [], need)
     ok("a cut that clears the bar ships", card["verdict"] == "ship" and card["release"] == "panel_pass")
+    # THE REVIEW BUDGET (owner, December 10th, 2026): review is a backstop, at most a share of the run
+    with tempfile.TemporaryDirectory() as d:
+        sp = Path(d) / "spend.jsonl"
+        ok("no spend records measure nothing and never block", review_share(sp) is None
+           and not budget_spent(None, 3, 0.10))
+        sp.write_text("\n".join(json.dumps(r) for r in [
+            {"role": "make", "agent": "writer", "tokens": 400000}, {"role": "review", "agent": "judge-1", "tokens": 20000},
+            {"role": "review", "agent": "judge-2", "tokens": 20000}, "not json", {"role": "review", "tokens": "x"}]
+            if isinstance(r, dict)) + "\nnot json\n")
+        got = review_share(sp)
+        ok("review share is review tokens over all tokens, broken lines skipped",
+           got and got["review"] == 40000 and got["total"] == 440000, got)
+        ok("one round at 9 percent leaves room for none more at 10 percent, two rounds at 20 percent do not",
+           budget_spent(got, 1, 0.10) and not budget_spent(got, 1, 0.20), got)
+        sp.write_text(json.dumps({"role": "review", "agent": "judge", "tokens": 9}) + "\n")
+        ok("review records with no make records measure nothing (a run never stops on missing records)",
+           review_share(sp) is None)
+    card, book = {"date": "2030-01-01", "rounds": []}, {"orders": []}
+    grade_round(card, book, [6.0, 6.0, 6.0], "%064x" % 7, ["s3 the nurse stands still: give her the line"], [], need, 5,
+                budget_out=True)
+    ok("out of review budget, this round is the last and ships by the round cap's path",
+       card["verdict"] == "ship" and card["release"] == "round_cap" and card.get("capped_by") == "review_budget"
+       and len(card["rounds"]) == 1 and not open_orders(book, ("defect",)), card)
+    ok("the review budget is a share in config, starting at ten percent", review_budget() == 0.10, review_budget())
+    # THE FIRST DRAFT RULES: the panel's repeated notes, applied on paper before anything is paid for
+    talk = {"scenes": [{"vo": "A clinic in Lubbock uses an AI scribe on I-27."},
+                       {"vo": "Here's the thing. The catch. It writes 4,000 notes a week."}]}
+    notes = script_notes(talk)
+    ok("the script pass names a missing date, a missing next step, an ending on a figure and filler lines",
+       sum(any(k in n for n in notes) for k in ("no line carries a date", "what happens next", "ends on a figure",
+                                                "filler line", "previews instead")) == 5, notes)
+    ok("a date or a road is not a figure, a count is", not has_figure("The vote is January 12th, 2027 on I-45.")
+       and has_figure("It flags 37% of them.") and has_figure("Forty clinics use it."))
+    good = {"scenes": [{"vo": "On December 9th, a clinic in Lubbock started using an AI scribe."},
+                       {"vo": "It writes 4,000 notes a week, and doctors sign each one."},
+                       {"vo": "The county votes in January on whether every clinic gets it."}]}
+    ok("a dated script with its next step after the numbers has no notes", script_notes(good) == [], script_notes(good))
+    lo, hi, wpm = word_budget()
+    ok("the writer's word budget is the length band read at the target pace",
+       wpm == 170 and lo == max(cfg()["film"]["words_min"], round(cfg()["film"]["seconds_min"] * 170 / 60))
+       and hi == min(cfg()["film"]["words_max"], round(cfg()["film"]["seconds_max"] * 170 / 60)), (lo, hi, wpm))
+    ok("the script critic is handed the standard's story repeats, read at run time", len(story_repeats()) >= 1,
+       story_repeats())
+    brief = script_brief(good)
+    ok("the script brief carries the rubric's story axis as the rubric words it", "story" in brief and " ".join(
+        str(__import__("yaml").safe_load((REPO / "config" / "dispatch_rubric.yaml").read_text())["rubric"]["axes"]
+            ["story"]["asks"]).split())[:40] in brief)
+    slow = [{"word": "w", "start": round(i * 0.4, 3), "end": round(i * 0.4 + 0.3, 3)} for i in range(120)]
+    brisk = [{"word": "w", "start": round(i * 0.35, 3), "end": round(i * 0.35 + 0.3, 3)} for i in range(120)]
+    ok("the pace is measured over the speech span: 150 a minute is slow, 171 is inside the band",
+       pace_miss(slow) > 0 and pace_miss(brisk) == 0 and 149 < pace(slow)[0] < 152, (pace(slow), pace(brisk)))
+    gappy = [dict(w) for w in brisk]
+    for w in gappy[60:]:
+        w["start"] += 2.0
+        w["end"] += 2.0
+    ok("a long gap inside the read is outside the band too, and the note asks for a closer read",
+       pace_miss(gappy) > 0 and "gap" in pace_note(gappy), pace(gappy))
+    accent = legible_accent("#dba128", "#f1efe6", 4.5)       # December 2nd: 1.99:1 on its paper
+    ok("an amber accent at 2:1 on light paper is darkened, same hue, to 4.5:1",
+       contrast(accent, "#f1efe6") >= 4.5 and abs(_hue(accent)[0] - _hue("#dba128")[0]) < 4, accent)
+    ok("an accent on dark paper is lightened instead", contrast(legible_accent("#5a3a10", "#1d2430", 4.5), "#1d2430") >= 4.5)
+    pal_board = {"art": {"palette": {"accent": "#e0962f", "accent2": "#2f7a8c", "paper": "#f4ede1"}}}  # December 8th
+    ok("the board's accent is corrected at plan time and says so", steer_board(pal_board)
+       and contrast(pal_board["art"]["palette"]["accent"], "#f4ede1") >= 4.5)
+    many = [{"id": f"s{i}-snd", "at_s": i * 0.9, "wav": "x"} for i in range(60)] + [
+        {"id": "cut3-whoosh", "at_s": 20.05, "wav": "x"}]
+    kept = cap_sfx(many, 50.0)
+    ok("a film carries at most eight designed effects in 45 seconds, never two inside two seconds",
+       len(kept) <= int(8 * 50 / 45) and all(b["at_s"] - a["at_s"] >= 2.0 for a, b in zip(kept, kept[1:])), kept)
+    quiet = {"date": "2026-12-10", "scenes": [{"id": "s1", "vo": "x", "visual_events": [
+        {"id": "e1", "draw": {"subject": "the clerk", "action": "stamps the form"}},
+        {"id": "e2", "draw": {"subject": "the counter", "action": "counts up to 4,000"}}]}]}
+    got = plan_problems(quiet, limits, 20, shots=False)
+    ok("a beat needs no sound, and a figure that counts up is restaged to land on its word",
+       not any("no sound" in g for g in got) and any("counts up" in g for g in got), got)
     try:
         grade_round({"date": "x", "rounds": []}, {"orders": []}, [5, 5, 5], "%064x" % 1, [], [], need)
         silent = False
@@ -3326,6 +3828,10 @@ def main() -> int:
     p = sub.add_parser("check"); p.add_argument("--board", action="store_true"); p.add_argument("--plan", action="store_true")
     p.set_defaults(fn=cmd_check)
     p = sub.add_parser("plan"); p.add_argument("--again", action="store_true"); p.set_defaults(fn=cmd_plan)
+    sub.add_parser("script-pass").set_defaults(fn=cmd_script_pass)
+    p = sub.add_parser("spend"); p.add_argument("--role", required=True, choices=("make", "review"))
+    p.add_argument("--agent", required=True); p.add_argument("--tokens", required=True, type=int)
+    p.add_argument("--usd", type=float); p.set_defaults(fn=cmd_spend)
     p = sub.add_parser("panel"); p.add_argument("--scores", required=True)
     p.add_argument("--hard-fail", action="append"); p.add_argument("--defect", action="append")
     p.add_argument("--defects", help="several defects separated by | or new lines"); p.set_defaults(fn=cmd_panel)

@@ -46,16 +46,26 @@ You are judging stills and the script, so judge what they can show.
 - Is the subject big in the frame, or a small thing on an empty plain?
 - Is the biggest number made into something you can see, or only printed?
 - Is there one object that changes from the first scene to the last, and one image you would remember?
-- On a board with `"look": "v3"` (LOOK_V3.md): is it one art directed film, flat and printed in its
-  own palette with one accent? Glass, glow, candy saturation or a face on any machine is a defect.
-  An arm or hand that floats off a body, or anything standing with no shadow under it, is a defect.
-  On an older board, judge it by LOOK_V2.md: lit and rounded.
-- Would a returning viewer think this is yesterday's film again? The same lead, the same faces, the
-  same colours or the same opening as either of the last two films costs picture points.
+- On a stage or library film (`shots[].stage` in the storyboard, or any film from December 8th, 2026):
+  the people and places are the painted library, ten recurring Texans and sixteen places painted
+  once in a feature-animation style and acted on a lit set (THE LIBRARY LOOK in
+  `prompts/daily_routine.md`). Judge them as painted and lit. Painted, rounded, lit people and sets
+  are the house style here, never a defect, and never ask for them flat or printed. The coded
+  drawings between them (the mechanism, a document, a map, a label) are flat in the film's palette
+  with one accent. Glass, glow, candy saturation or a face on any machine is a defect. An arm or hand
+  that floats off a body, or anything standing with no shadow under it, is a defect. On an older v3
+  board with no library, judge it by LOOK_V3.md (flat and printed), and older still by LOOK_V2.md.
+- Would a returning viewer think this is yesterday's film again? The cast is the library's ten
+  recurring Texans on purpose, the way a show keeps its characters, so a face from yesterday's film
+  is never a defect. The same story, the same lead object, the same opening shot, the same places in
+  the same order or the same colour grade as either of the last two films costs picture points.
 - Is it smart? Can you say the film's take in one sentence, does it show how the AI works, and do
   its numbers carry their source on screen? A film that names the AI and never explains it, or ends
   on the stock line that a person still checks, costs story points.
-- Does the last frame ask the viewer something specific they could answer in the comments?
+- Does the film end on its payoff line and cut on it? There is no end card, no outro and no question
+  on screen (docs/video/PLAYBOOK.md L1): the question for the comments is `board.ask` and lives in
+  the post caption. Never ask for an end card, a closing question or a call to comment on screen,
+  and never mark a film down for not having one. An end card or a "follow for more" is the defect.
 - Is the place drawn as the county's real region? Is type readable at phone size and clear of the
   caption band and the label chip?
 

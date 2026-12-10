@@ -185,7 +185,7 @@ edition into the next one. Checkpoints, measured from wake:
 |---|---|
 | 0:40 | the story is picked and fact-checked |
 | 1:10 | the treatment is chosen from the writers room |
-| 1:50 | the board passes `lean.py check --board` and the board critic's top fixes are in |
+| 1:50 | the board passes `lean.py check --board`, the board critic's top fixes and the script critic's rewrites are in |
 | 2:10 | the voice is recorded and the board is timed |
 | 3:20 | `out/dispatch/roughcut.mp4`, the WHOLE film, every view drawn at least crudely |
 | 4:30 | the final cut has had two improvement passes and is graded |
@@ -197,18 +197,45 @@ the same mistake as being late. A cut under the bar before round five gets anoth
 fixes every open work order.
 
 Behind a checkpoint means spend the scope ladder, not skip the checkpoint. Cap the fan-out: at most
-three researchers, one validator, four pitchers, one art director, one board critic, one voice director, three scorers
-per round, six agents in flight. Brief a subagent once, in one message, and use what it returns.
+three researchers, one validator, four pitchers, one art director, one board critic, one script critic, one
+voice director, three scorers per round, six agents in flight. Brief a subagent once, in one message, and use what it returns.
 Authoring the film is yours. Every agent this routine spawns is the built-in `general-purpose` type
 with a brief from `prompts/daily/`. The agent types defined under `.claude/agents/` belong to the
 retired lane and expect its ledgers. Do not spawn them.
 
 **Models and effort.** Every agent this routine spawns, the pitchers, the art director, the board
-critic, the scorers, the researchers, the voice director and `film-director` included, runs with
+critic, the script critic, the scorers, the researchers, the voice director and `film-director` included, runs with
 `model: opus` (Opus 5.5, `claude-opus-5-5`) and `effort: medium`. Owner, December 9th, 2026:
 "Everything should run on Opus 5.5 medium by default." and "Don't ever run anything on Fable
 unless I explicitly say so." Never spawn on Fable, Sonnet or Haiku, and never raise the effort,
 unless the owner names that model or effort himself.
+
+## THE FIRST DRAFT IS THE FILM. REVIEW IS A BACKSTOP
+
+The owner, December 10th, 2026: *"build the automations as if there was no review round, so that
+they score high initially."* And: *"You can spend no more than like ten percent of runs on review
+... review is just backup plan."* Eleven editions from November 28th to December 9th took 75 panel
+rounds, opened around 6.3 against the bar and gained 0.3 over every extra round. The panel kept
+naming the same things, so each is a rule the plan meets before anything is drawn: the script pass
+(3.6), the pace of the voice (PHASE 4), the shot plan's hook, view, hold and hands rules (PHASE 4b),
+the sounds (3.4), the figures (PHASE 5) and the accent (3.4, corrected for you). Expect the first cut
+to clear the bar in one or two rounds. Five is the safety cap, not the plan.
+
+**Record what every agent costs.** Each `Agent` call returns its token usage. The moment it returns,
+record it, before anything else:
+
+    L spend --role make --agent "pitcher-comedian" --tokens <total tokens it used>
+    L spend --role review --agent "panel-judge-2 round 1" --tokens <total tokens it used>
+
+`make` is every agent that writes, plans or builds (researchers, pitchers, the art director, the
+board critic, the script critic, the voice director, the director's room). `review` is every agent
+that grades or critiques a finished cut (the three panel judges, `film-judge`). When another panel
+round would take review past `panel.review_budget_share` of the run's tokens
+(`config/lean_routine.json`), `L panel` makes the round it is recording the last one, and that cut
+ships exactly as a round five cut does. Your own work (the board, the plan, the episode code) is make
+too: before each `L panel`, record your session's tokens so far as `--role make --agent orchestrator`
+with the increase since your last record, when your harness shows the count. A missing record never
+stops anything: with no records the round cap alone applies.
 
 ---
 
@@ -426,8 +453,9 @@ yourself (`runs/*/poster.png`): today's film should be unmistakably a different 
 
 ### 3.2 The script
 
-Write it to be performed. About 50 seconds, inside the word band in `config/lean_routine.json`.
-This voice reads about three words a second, so the band is higher than it looks.
+Write it to be performed. About 50 seconds, inside the word budget `L script-pass` prints: the length
+band in `config/lean_routine.json` read at the voice's target pace (`voice.wpm_target`, PLAYBOOK A11),
+never padded to fill it.
 
 - **The take.** Write the film's take in one sentence before the first line: the one thing a viewer
   will know at the end that they did not know this morning. Every line serves it.
@@ -451,6 +479,11 @@ This voice reads about three words a second, so the band is higher than it looks
 - House rules bind it: no em dashes or en dashes, no colons or semicolons, no emojis, never
   "cannot", no sentence opening with "And" or "But", no first person. Dates read "November 12th".
 - Every figure, name and date sits in a claim's quote.
+- **What the panel's story axis asks, built in.** One line carries a date (month and day). One line
+  says the concrete next step, who does what and when. The numbers set up the turn, and the turn or
+  payoff comes after them and is the last line. One tense for the story's events from first line to
+  last. No filler line: every sentence carries one new fact. `L check --board` names each of these
+  as a `script:` note, and the script pass (3.6) fixes them before the voice.
 
 ### 3.3 The visual sentence pass
 
@@ -525,9 +558,13 @@ The rules of the board. `L check --board` enforces every one of them.
 - **Scenes.** One or two sentences of narration in one place. Seven to ten of them. `region` is
   the county's real region, one of the ten in `config/county_regions.json`.
 - **Beats** (`visual_events`). A new picture lands at least every five seconds, so a 50 second film
-  has ten or more. Each has `draw.subject` and `draw.action` as "X does Y", a `sound` (a name
-  from `assets/sfx/`, listed by `ls assets/sfx`), a start (`at_phrase`, exact words from that
-  scene's narration, or `at`, a fraction of the scene) and a `duration_s`. The first beat of the
+  has ten or more. Each has `draw.subject` and `draw.action` as "X does Y", a start (`at_phrase`,
+  exact words from that scene's narration, or `at`, a fraction of the scene) and a `duration_s`.
+- **Sounds are few and chosen** (PLAYBOOK A6, four to eight designed effects in 45 seconds, never two
+  inside two seconds). Give a `sound` (a name from `assets/sfx/`, `ls assets/sfx`) only to the beats
+  where a sound means something: the reveal, the turn, the number landing, a door, a phone. Most
+  beats have none. `L time` keeps at most the A6 count, spread over the film, plays them loud enough
+  to hear under the voice, and puts no whoosh on a cut (only a wipe carries one). The first beat of the
   film starts at 0. At least half the beats carry a `label` of thirty characters or fewer: the
   number, name or date just spoken. The film draws it as a boxed chip for you.
 - **Shots** (a board before stage_from only; a stage film plans them in PHASE 4b, where the same
@@ -542,7 +579,9 @@ The rules of the board. `L check --board` enforces every one of them.
   `art.lead`. It has no face, and it is not either recent film's lead.
 - **Art** (`art`, v3). The art director's block (3.1b), complete: world, seven palette colours,
   palette_jobs, plate, type, light, texture, lead, signature_shot. Plate, type and light differ from
-  yesterday's film.
+  yesterday's film. The accent and accent2 must read on the paper at 4.5:1
+  (`film.accent_contrast_min`). `L check --board` darkens (or on dark paper lightens) an accent
+  that does not, keeping its hue, and says so.
 - **The mechanism.** One scene carries `"mechanism": true` and draws how the AI works in three steps.
 - **Sourced numbers.** At least two labels read `CLAIM · PER SOURCE`: the claim at most thirty
   characters, the source at most twenty four.
@@ -577,12 +616,28 @@ Spawn ONE `general-purpose` agent, told to read `prompts/daily/board_critic.md` 
 its top five fixes in the board, run `L check --board` again, and move on. One round. It exists
 because a thin film is free to fix here and costs an hour to fix after it is drawn.
 
+### 3.6 The script pass
+
+The voice is locked before any panel sees the film, so every story note the panel would give has to
+land here, before the take is paid for (December 9th refused twelve such notes after the voice).
+
+1. `L script-pass` writes `out/dispatch/script_brief.md`: the rubric's hook, story and voice axes in
+   the rubric's own words, the standard's story repeats, the rules above, the word budget, and the
+   notes on this script now.
+2. Spawn ONE `general-purpose` agent, told to read `prompts/daily/script_critic.md` and follow it.
+3. Make its rewrites in the board's narration, run `L check --board`, and go to the voice. One round.
+   A `script:` note still standing after that is a judgement call, never a stop.
+
 ## PHASE 4: THE VOICE
 
 1. Run `L script`, then spawn one `general-purpose` agent with `model: opus` and `effort: medium`, told to read
    `prompts/daily/vo_director.md` and follow it. It writes `out/dispatch/vo_direction.json`. Skip
    this when the run is behind. The voice works without it.
 2. `L voice`. It makes the Gemini take, soundchecks it word for word and force-aligns the captions.
+   Then it measures the read's pace over its speech span (PLAYBOOK A11, `voice.wpm_min` to
+   `voice.wpm_max`) and its longest gap between two words. A read outside the band is taken ONCE more
+   with a brisker director's note and the better read is kept (`out/dispatch/voice_pace.json`).
+   Never time-stretch.
    On a stage board it stops there: the voice is locked and the picture is planned next (PHASE 4b).
    On an older board it also times the board. It retries by itself. If it says a take stumbles on a
    line, rewrite that line in the board and run it again.
@@ -646,6 +701,20 @@ while they are said. Fill each line's `shots`:
   `focus` to rack out and in, `dip` for a jump in time. Never a whip over an empty frame.
 - The mechanism, a document or a diagram is a coded shot: `{"id": ..., "on": ..., "purpose": ...,
   "episode_view": "<a wall view>"}`, drawn by the day's episode. At most a third of the shots.
+- **The hook is a person acting.** Shot 1 is a stage shot with a cast member on screen from the first
+  frame, already doing something on the first words. Never a coded diagram under a headline: cut to
+  the drawing on a later word. `L check --plan` refuses a plan that opens on one.
+- **A view is on screen at most twice** (`film.view_uses_max`), and **no shot holds too long**
+  (PLAYBOOK R1): none over `film.hold_first_s` in the first `film.hold_first_window_s`, none over
+  `film.hold_s` after. Plan a new look inside a scene before you hold. One shot may carry
+  `"emotional_hold": "<why>"` (the payoff, R3), and the last shot keeps the story tail. `L check --plan`
+  corrects what it can for you (a third use becomes another look of the same scene, a long shot is cut
+  on a word inside it to another look) and prints what it changed. Read the changes and keep them
+  or do better.
+- **Hands do what the words say.** A line whose verb is hold, pull, tap, touch, hand or sign has a
+  prop that acts in it, in a hand: a `paper`, `strip`, `tablet`, `clipboard` or `tool` (or a phone),
+  with a cue on the word, or a `hold-up`, `show` or `point` on it. When the word is not an action
+  there (a road sign), say so in the line's `no_hands`.
 
 Then `L check --plan` (exit 1 is the list of fixes). Spawn the board critic once more, told to read
 `prompts/daily/board_critic.md` and answer item 13 on the plan only, and make its top three fixes.
@@ -724,8 +793,11 @@ three files in that directory: the hero drawing, the props, the film.
   subject a tenth of the frame high on an empty plain is a location still, not a shot.
 - **Nothing moves linearly and nothing pops.** Entrances anticipate, overshoot and settle
   (`lib/motion.tsx`: `entrance`, `POP`, `SNAP`, `SETTLE`, `squashStretch`, `anticipate`). People
-  idle (`humanIdle`). Numbers count up and land with a hit (`look/studio.tsx` `CountUp`), and
-  arrows and chart lines draw on (`DrawOn`). An impact lands in the object.
+  idle (`humanIdle`). **A figure from a claim appears at its quoted value on the word that says it**
+  and lands with a hit (a stamp, a pop, a fill). Never count up through in-between numbers no source
+  has: a count-up shows figures the claims do not hold and lands late (December 9th's landed 0.9 s
+  after its word). `CountUp` (`look/studio.tsx`) is only for a run between two quoted figures, timed
+  to finish on the word. Arrows and chart lines draw on (`DrawOn`). An impact lands in the object.
 - **One action per shot, and the subject does it.** On a v2 board the motion studio
   (`look/studio.tsx`, LOOK_V2.md "The motion studio") already hits the camera on every visual
   event, whips every cut, lands chips and hook words on the music's beat and loops the last frame
@@ -811,7 +883,8 @@ a run renders a frame. Never call the renderer by hand.
    `effort: medium`, each told to read `knowledge/craft/TEXAS_STANDARD.md` and then
    `prompts/daily/scorer.md` and follow it, each given the review
    image paths, `out/dispatch/storyboard.json` and `out/dispatch/claims.json`. They do not see each
-   other.
+   other. As each returns, `L spend --role review --agent "panel-judge-<n> round <r>" --tokens <its
+   total tokens>` (and the same for `film-judge` in step 2).
 5. `L panel --scores a,b,c --defect "<defect>" --defect "<defect>" ...`, one `--defect` for EVERY
    defect the three judges ranked, each as the judge wrote it (what is wrong, where, and the fix).
    Add `--hard-fail "<what>"` for each hard fail a judge proved (a factual error, a typo on screen, a
@@ -836,9 +909,11 @@ a run renders a frame. Never call the renderer by hand.
    - A new cut is a new file, so `film-judge` watches it and writes its review again before the panel.
    - A hard fail is a work order too. Before round five it goes back through the loop. In round
      five it is fixed on that cut, recorded with `L fixed`, and the cut ships.
-   - **SHIP** at the bar in `config/dispatch_rubric.yaml`, or at round five, whichever comes first.
-     `L panel` refuses a sixth round and `L deliver` takes the round five cut. Nothing holds, skips
-     or fails the film after that. The bar is never moved and a round is never rewritten.
+   - **SHIP** at the bar in `config/dispatch_rubric.yaml`, at round five, or when another round would
+     take review past `panel.review_budget_share` of the run, whichever comes first (record every
+     judge's tokens with `L spend --role review` before `L panel`). `L panel` refuses a round after
+     the last and `L deliver` takes that cut. Nothing holds, skips or fails the film after that. The
+     bar is never moved and a round is never rewritten.
 
 ## PHASE 7: DELIVER
 

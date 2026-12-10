@@ -15,10 +15,24 @@
     "cast_share_min": 0.5,
     "throughline_states_min": 3,
     "label_chars_max": 30,
-    "words_per_second": 3.0
+    "words_per_second": 3.0,
+    "hold_first_window_s": 10.0,
+    "hold_first_s": 3.0,
+    "hold_s": 4.0,
+    "view_uses_max": 2,
+    "sfx_per_45s_max": 8,
+    "sfx_gap_s": 2.0,
+    "sfx_gain": 0.3,
+    "sfx_duck_db": -6.0,
+    "accent_contrast_min": 4.5
   },
   "voice": {
-    "max_attempts": 3
+    "max_attempts": 3,
+    "wpm_min": 160,
+    "wpm_max": 185,
+    "wpm_target": 170,
+    "pause_max_s": 1.2,
+    "_pace_why": "PLAYBOOK A11, 160 to 185 words a minute. words.json measured 130 to 177 over the eleven editions to December 9th, seven of eleven under 160, and nothing enforced it. lean.py voice measures the take over its speech span and its longest inner gap, and retakes once with a brisker director's note when it is outside the band. Never a time-stretch. The writer's word budget is the length band read at wpm_target."
   },
   "audio": {
     "lufs_target": -14.0,
@@ -42,7 +56,9 @@
   "panel": {
     "judges": 3,
     "round_cap": 5,
-    "_why": "Five rounds (owner, December 9th, 2026, voice): \"It should only have five review rounds. It is required to get the video out in five review rounds. The automation's definition of done is it has five review rounds to get it to the score it needs to be. Period. And there's no option for failure.\" Every round fixes every work order, so the film reaches the bar inside five rounds. scripts/lean.py refuses a sixth round, and the round five cut is the one that ships: there is no hold, skip or fail path. The December 8th change that removed this cap let the December 9th run grade 32 rounds and post nothing."
+    "_why": "Five rounds (owner, December 9th, 2026, voice): \"It should only have five review rounds. It is required to get the video out in five review rounds. The automation's definition of done is it has five review rounds to get it to the score it needs to be. Period. And there's no option for failure.\" Every round fixes every work order, so the film reaches the bar inside five rounds. scripts/lean.py refuses a sixth round, and the round five cut is the one that ships: there is no hold, skip or fail path. The December 8th change that removed this cap let the December 9th run grade 32 rounds and post nothing.",
+    "review_budget_share": 0.1,
+    "_review_budget_why": "Review is a backstop (owner, December 10th, 2026, voice): \"You can spend no more than like ten percent of runs on review ... review is just backup plan you need to learn how to make the engine so good that it outputs good video.\" The orchestrator records every agent's tokens with `lean.py spend --role make|review`. When another panel round would take review past this share of the run's tokens, the round being graded is the last: it ships exactly the way the round_cap cut ships. Missing spend records never stop a run; with no records the round cap alone applies."
   },
   "_length_why": "Shorter film (owner, November 30th, 2026, asked for the publications to grow on every platform). Thirty days of analytics read that day: Texas TikTok films ran 105 to 141 seconds and nearly all stalled near 120 views with 0.7 to 6 percent completion. The one Texas TikTok that broke out was the shortest, 54 seconds, at 739 views. On Instagram the best Texas Reels held viewers about 46 seconds of roughly 110. The story band is now 40 to 54 seconds, so every film lands under 60 seconds and posts as one Story segment. Since December 9th, 2026 the film has no end card (docs/video/PLAYBOOK.md L1): lean.py time sets credits_s to 0 and the credits go in the post caption. Density per second stays at or above the November 12th bar, since 14 shots in 54 seconds is faster than 18 in 100.",
   "_film_why": "The film band and the density floors are the sibling Alaska routine's, measured on its November 12th film: 128 seconds, a new picture on nearly every sentence, a label on most beats, a character in almost every frame. The first Texas daily film ran 54 seconds on ten pictures. The word band is set from this voice's measured pace: 237 words read in 78 seconds on November 12th, about three words a second.",
@@ -62,5 +78,6 @@
     "hook_words_max": 8,
     "_why": "Look v2 and the tone rotation (owner, November 13th, 2026): 'I don't want them all to be negative. I want them to be educational.' Every board on or after v2_from declares one tone, never the tone of the edition before it, and at most watch_max_in_7 'watch' films in any seven days. hook is the first-frame line, at most hook_words_max words. knowledge/craft/LOOK_V2.md is the blueprint.",
     "_v3_why": "Look v3 (owner, December 2nd, 2026: the Texas films reuse 'the same characters every single time', 'no real variety in between two days videos', 'glass morphic coloring' that 'doesn't seem smart'). Every board on or after v3_from is art directed on its own (board.art: world, palette, plate, type, light, texture, lead), casts this story's own adult people, gives no machine a face, shows how the AI works in one mechanism scene, sources its numbers on screen and ends on board.ask, a question for the comments. scripts/lean.py art_problems and variety_problems hold it, against the last two shipped films. knowledge/craft/LOOK_V3.md is the blueprint."
-  }
+  },
+  "_first_draft_why": "The first draft is built to score (owner, December 10th, 2026: build the automations as if there was no review round, so that they score high initially). Eleven editions from November 28th to December 9th took 75 review rounds and gained 0.3 over all the extra rounds. The panels kept naming the same things, so each is a generation rule now, applied at plan time where it steers or corrects the film, never a gate on a finished one. hold_* and view_uses_max are PLAYBOOK R1 and the one-view-twice rule, held in the shot plan and auto-corrected by scripts/shot_plan.py autofix. sfx_* is PLAYBOOK A6: at most sfx_per_45s_max designed effects per 45 seconds, never two inside sfx_gap_s, no automatic whoosh on every cut, and the few that play at sfx_gain, ducked only sfx_duck_db under the voice so they are heard. accent_contrast_min is WCAG 4.5:1 for the accent and accent2 on the paper the coded drawings and labels sit on, auto-darkened at plan time (accents measured 1.99:1 on December 2nd, 3.33:1 on December 4th and 2.11:1 on December 8th against their paper)."
 }

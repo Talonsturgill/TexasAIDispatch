@@ -34,7 +34,11 @@ What is now true:
   open order, so the film clears the bar inside five rounds. `round_cap` in
   `config/lean_routine.json` is 5 and `lean.py` enforces it: a sixth round is refused and the round
   five cut ships. There is no hold, skip, fail or endless loop. The bar is never moved and a score
-  is never rewritten. A day is never skipped.
+  is never rewritten. A day is never skipped. Review is a backstop (owner, December 10th, 2026):
+  the first draft is built to clear the bar, the panel's repeated notes are plan rules in
+  `scripts/lean.py` and `scripts/shot_plan.py`, and when another round would take review past
+  `panel.review_budget_share` of the run's tokens (`lean.py spend`), that round's cut ships the way
+  the round five cut does.
 - **The film is planned on paper to the sibling's density before anything is drawn** (owner,
   November 12th, 2026: *"bring the Texas video automation up to speed"*). A writers room pitches
   it, every sentence gets a picture that is "X does Y", a person from the cast is in most shots,
