@@ -7,7 +7,7 @@ import re
 REASON = 'mandatory-review-coverage'
 ADOPTION = 'autonomous_completion_coverage_adopted'
 POLICY = Path(__file__).resolve().parents[1] / 'config/autonomous_completion_coverage_v1.json'
-POLICY_SHA256 = '7939c89e72eb0f65df3a11032e3f8c7b0bdcbd4dc4c2379c63680e46ee998d7b'
+POLICY_SHA256 = '950ebbd8a8821233198eddb4485831e329ee90c588fe51ee3de56bd54104d276'
 
 
 def digest(path):

@@ -153,7 +153,7 @@ class FilmPivotCapacityTests(unittest.TestCase):
                     self.assertEqual(before[key], after[key])
 
     def test_invalid_receipt_role_scope_model_source_and_identity_refused(self):
-        for key, value in [('model', 'claude-haiku-5-5'), ('effort', 'medium'), ('status', 'running'),
+        for key, value in [('model', 'claude-haiku-5-5'), ('effort', 'high'), ('status', 'running'),
                            ('role', 'phone'), ('provider_unavailable', True), ('agent_id', 'other_agent_123'),
                            ('source_grant_sha256', 'bad'), ('reservation_sha256', 'bad')]:
             plan = copy.deepcopy(self.plan); receipt = json.loads(plan[f.FIELD]['receipt_json']); receipt[key] = value

@@ -7,7 +7,7 @@ import re
 
 REASON = "finish-current-same-worker-handback"
 POLICY = Path(__file__).resolve().parents[1] / "config/autonomous_completion_handback_v1.json"
-POLICY_SHA256 = "97af629e608ad1e5b1b47ba3755435fb8c0d71c89d29fa156fb23f6db287554c"
+POLICY_SHA256 = "15c334710b4307b98f8d2fcd545478984319a37be9f6cdcd9a69ea5f1a982daa"
 
 
 def digest(path):

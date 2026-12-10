@@ -160,7 +160,7 @@ class ReviewCoverageTest(unittest.TestCase):
             self.assertFalse(capacity.grant_capacity(self.state, self.plan)[0])
         for key, value in [('reported_limits', 'I read the full inputs; polish the card.'),
                            ('provider_unavailable', True), ('model', 'claude-haiku-5-5'),
-                           ('effort', 'medium'), ('missing_inputs', []),
+                           ('effort', 'high'), ('missing_inputs', []),
                            ('missing_inputs', [{'path': 'optional.md', 'sha256': 'a' * 64, 'read_complete': False}])]:
             changed = copy.deepcopy(original)
             receipt = json.loads(changed['coverage_evidence']['receipt_json']); receipt[key] = value

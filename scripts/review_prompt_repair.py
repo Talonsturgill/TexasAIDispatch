@@ -8,7 +8,7 @@ import re
 
 REPO = Path(__file__).resolve().parents[1]
 POLICY = REPO / 'config/review_prompt_repair_v1.json'
-POLICY_SHA256 = '781d5ac5c511bb2f12d9a8595f04513951403085570ad0e22c562c1b979c2e7d'
+POLICY_SHA256 = 'd868259e47719d3accb0561aed5f11322f78b9b5a658414235bd4cb8fa63075b'
 REASON = 'mandatory-public-review-prompt-repair'
 FIELD = 'public_review_prompt_repair'
 PUBLIC_CONTRACT = {'schema': 'dispatch_public_visual_facts/1',
