@@ -294,25 +294,32 @@ export const Atmosphere: React.FC<{frame: number; fps: number; camX: number; cam
 };
 
 /**
- * COUNT UP. A number that counts to its value with an overshoot ease instead of sitting on a card.
- * `at` and `t` are seconds on the same clock. Keeps the target's decimals and any prefix or suffix.
+ * COUNT UP (a figure that lands on its word). `at` is the spoken word's start and `t` the clock, in
+ * seconds on the same clock. The figure shows its final value from `at` exactly, with a short settle
+ * (a squash of about 0.12 s) and nothing before the word: it never shows an in-between value.
+ *
+ * Until December 10th, 2026 it counted up from zero over 0.9 s starting on the word, so the number
+ * arrived after the narration had said it and every frame on the way showed a figure the story never
+ * claimed. `dur` is still accepted and only sets the settle (capped at 0.15 s).
  */
 export const CountUp: React.FC<{value: number; t: number; at?: number; dur?: number; prefix?: string;
   suffix?: string; decimals?: number; style?: React.CSSProperties}> = ({
-  value, t, at = 0, dur = 0.9, prefix = '', suffix = '', decimals = 0, style,
+  value, t, at = 0, dur = 0.12, prefix = '', suffix = '', decimals = 0, style,
 }) => {
   const s = t - at;
-  const u = clamp(s / dur);
-  const eased = 1 - Math.pow(1 - u, 3);
-  const n = value * eased;
-  const sq = squash(s - dur, 0.1);
+  const settle = Math.min(0.15, Math.max(0.04, dur));
+  const sq = squash(s, 0.1 * Math.max(0, 1 - s / settle));
   return (
     <span style={{display: 'inline-block', transform: `scale(${sq.sx}, ${sq.sy})`, transformOrigin: '50% 90%',
-      fontVariantNumeric: 'tabular-nums', ...style}}>
-      {prefix}{n.toLocaleString('en-US', {minimumFractionDigits: decimals, maximumFractionDigits: decimals})}{suffix}
+      fontVariantNumeric: 'tabular-nums', visibility: s < 0 ? 'hidden' : 'visible', ...style}}>
+      {prefix}{countUpText(value, decimals)}{suffix}
     </span>
   );
 };
+
+/** The text CountUp shows from its word on: the final value, never an in-between one. */
+export const countUpText = (value: number, decimals = 0) =>
+  value.toLocaleString('en-US', {minimumFractionDigits: decimals, maximumFractionDigits: decimals});
 
 /**
  * DRAW ON. An SVG path that draws itself from 0 to its full length with an ease-out, the way an

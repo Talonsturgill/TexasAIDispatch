@@ -2071,8 +2071,16 @@ def render_manifest(video: Path, kind: str, board: dict, plan: Path, plan_sha: s
 
 
 def label_boxes(board: dict) -> list[dict]:
-    """Every on-screen label a shot on the board names, with its box and its time on
-    screen, so the gate holds the picture's own words to the safe area and sizes (playbook T4, T5)."""
+    """Every on-screen word the film sets, with its box, its smallest font px and its time on
+    screen, so the gate holds the picture's own words to the safe area and sizes (playbook T4, T5).
+
+    Two sources. The labels a shot on the board names, as before. And, since December 10th, 2026,
+    the hook band, every plate and every word a stage prop sets (monitor, phone, chart, paper,
+    strip, tablet, clipboard), measured by video-engine/scripts/text-boxes.mjs from the very layout
+    code that draws them. On December 9th this list was empty and the gate measured captions only,
+    while the judge measured a plate at x 56 and a monitor's lines at 10 px. This is measurement,
+    not a new gate: if the engine cannot be asked (no node, no node_modules, a slow machine), the
+    list is the board's labels alone and the run goes on exactly as it did."""
     out = []
     for shot in board.get("shots") or []:
         end = float(shot["start_s"]) + float(shot["duration_s"])
@@ -2080,7 +2088,30 @@ def label_boxes(board: dict) -> list[dict]:
             out.append({"text": str(lab["text"]), "x": float(lab["x"]), "y": float(lab["y"]), "w": float(lab["w"]),
                         "h": float(lab["h"]), "px": float(lab["px"]), "start": float(lab["at"]),
                         "end": float(lab.get("until", end)), "shot": shot.get("id")})
-    return out
+
+    def engine_words() -> list[dict]:
+        tool = ENGINE / "scripts" / "text-boxes.mjs"
+        if not tool.is_file() or not shutil.which("node"):
+            return []
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "board.json"
+                path.write_text(json.dumps(board), encoding="utf-8")
+                proc = subprocess.run(["node", str(tool), str(path)], cwd=ENGINE, capture_output=True,
+                                      text=True, timeout=120)
+            if proc.returncode != 0:
+                return []
+            got = []
+            for b in json.loads(proc.stdout or "[]"):
+                box = {"text": str(b["text"]), "x": float(b["x"]), "y": float(b["y"]), "w": float(b["w"]),
+                       "h": float(b["h"]), "px": float(b["px"]), "start": float(b["start"]), "end": float(b["end"]),
+                       "shot": b.get("shot"), "source": str(b.get("source", ""))}
+                got.append(box)
+            return got
+        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+            return []
+
+    return out + engine_words()
 
 
 def gate_env() -> None:
