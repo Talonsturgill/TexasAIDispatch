@@ -26,7 +26,7 @@ const AT = {
   phaseFill: 1.54, phasePred: 2.63,
   engineCard: 1.37, engineHand: 2.56, engineStamp: 0.71,
   leftLand: 1.37,
-  leaderOutline: 2.83, leaderGlow: 4.78, leaderLift: 5.13,
+  leaderOutline: 2.83, leaderGlow: 4.78, leaderLift: 4.19,
 };
 // AT-END
 
@@ -91,7 +91,7 @@ const decel = bezier(0.05, 0.7, 0.1, 1);
 const accel = bezier(0.3, 0, 0.8, 0.15);
 
 /** The strip's one place on the page: frame 0 and the last frame draw it here, so the loop lands on itself. */
-const STRIP_Y = 40;
+const STRIP_Y = 20;   // up 20 px so the frame-0 key and source sit clear of the caption box (panel round 2)
 const STRIP_T = `translate(60 ${STRIP_Y}) scale(0.85)`;
 /** The strip's bottom edge on the page, for what sits under it. */
 const STRIP_BOTTOM = STRIP_Y + 1075 * 0.85;
@@ -445,12 +445,13 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           <Txt P={P} x={540} y={STRIP_BOTTOM + 50} size={40} anchor="middle" spacing={1}>IN TESTING, PER TEXAS TECH</Txt>
           {/* the board's ask types on the final strip as the card lifts (panel round 1) */}
           {t >= AT.leaderLift && (() => {
-            // whole at once, so the closing 1.3 s are enough to read it; three lines keep 48 px inside x 120 to 900
-            const k = ease(clamp01((t - AT.leaderLift) / 0.15));
-            const lines = ['WOULD YOU TRUST FLIGHT', 'DATA THAT A MODEL', 'HELPED FILL IN?'];
+            // the board's ask takes the card's place above the strip as the card lifts on "interest", clear of the
+            // caption box and held 2.3 s to the last frame (panel round 2: the ask under the caption read for under 1 s)
+            const k = ease(clamp01((t - AT.leaderLift - 0.2) / 0.25));
+            const lines = ['WOULD YOU TRUST DATA', 'A MODEL HELPED FILL IN?'];
             return (
               <g opacity={k}>
-                {lines.map((l, i) => <Txt key={i} P={P} x={540} y={STRIP_BOTTOM + 108 + i * 56} size={48} anchor="middle" spacing={2} fill={p.accent2}>{l}</Txt>)}
+                {lines.map((l, i) => <Txt key={i} P={P} x={540} y={478 + i * 58} size={48} anchor="middle" spacing={2} fill={p.accent2}>{l}</Txt>)}
               </g>
             );
           })()}
@@ -459,10 +460,10 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               its leader (which ends near x 250), room round 2 */}
           {lift < 1 && (
             <g opacity={1 - lift} transform={`translate(0 ${-16 * lift})`}>
-              <rect x={280} y={442} width={620} height={132} fill={p.paper} stroke={p.ink} strokeWidth={4} />
-              <Txt P={P} x={310} y={512} size={64} anchor="start" spacing={3}>{name.slice(0, nameN)}</Txt>
-              <Txt P={P} x={310} y={558} size={34} anchor="start" spacing={2}>{title.slice(0, titleN)}</Txt>
-              {outline > 0 && <Craft P={P} x={830} y={482} s={0.8} fill="none" draw={outline} />}
+              <rect x={280} y={426} width={620} height={132} fill={p.paper} stroke={p.ink} strokeWidth={4} />
+              <Txt P={P} x={310} y={496} size={64} anchor="start" spacing={3}>{name.slice(0, nameN)}</Txt>
+              <Txt P={P} x={310} y={542} size={34} anchor="start" spacing={2}>{title.slice(0, titleN)}</Txt>
+              {outline > 0 && <Craft P={P} x={830} y={466} s={0.8} fill="none" draw={outline} />}
             </g>
           )}
         </g>,
