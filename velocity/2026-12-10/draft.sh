@@ -27,7 +27,7 @@ for n in $POSTS; do
     cp "$tmp/herorender/slide-01.png" "$d/hero.png"
     cp "$tmp/herorender/render_report.json" "$d/hero_render_report.json"
     python3 scripts/carousel/motion_plates.py "$d"/scene-*.html --out-dir "$d" | tee "$d/motion_plates.json"
-    [ -f "$d/track.json" ] || python3 scripts/velocity/velocity.py track --edition "$eid" --out "$d/track.json"
+    python3 scripts/velocity/velocity.py track --edition "$eid" --out "$d/track.json"
     python3 scripts/velocity/velocity.py reel "$d"/scene-??.png --plates-dir "$d" --copy "$d/copy.json" \
       --track-json "$d/track.json" --out "$d/animatic.mp4" --pinterest-out "$d/animatic_pinterest.mp4" > "$d/animatic.json"
     voice="$d/animatic.voice.wav"
