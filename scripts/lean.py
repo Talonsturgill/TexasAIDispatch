@@ -2633,7 +2633,9 @@ def cmd_deliver(a) -> int:
     post = OUT / "post.txt"
     if not post.is_file() or len(post.read_text(encoding="utf-8").strip()) < 80:
         raise Problem("out/dispatch/post.txt, the social caption, is missing or under 80 characters")
-    bad = copy_problems("the caption", post.read_text(encoding="utf-8"))
+    # the MUSIC credit block is deliver's own addition (below), URL and all, so a second deliver run
+    # checks the caption without it (December 9th edition: the credit's own colon refused the caption)
+    bad = copy_problems("the caption", re.split(r"\n\s*MUSIC\s*\n", post.read_text(encoding="utf-8"))[0])
     if bad:
         raise Problem("fix the caption:\n  " + "\n  ".join(bad))
     hashes = [str(r.get("film_sha256", "")) for r in card["rounds"]]
@@ -2717,7 +2719,10 @@ def ship_evidence(src: Path, dst: Path, dest: Path, stem: str) -> None:
     for role, path in (manifest.get("stems") or {}).items():
         if path and Path(path).is_file():
             copy = dest / f"{stem}.{role}.wav"
-            shutil.copyfile(path, copy)
+            # the Facebook copy is the released master itself, whose manifest already names these copies
+            # (December 9th edition: SameFileError at delivery), so a stem is copied only from elsewhere
+            if Path(path).resolve() != copy.resolve():
+                shutil.copyfile(path, copy)
             stems[role] = str(copy)
     manifest["stems"] = stems
     if manifest.get("plan") and Path(manifest["plan"]).is_file():
