@@ -24,7 +24,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: velocity-render-${{ inputs.ref }}
+  group: velocity-render-${{ inputs.ref }}-${{ inputs.script }}
   cancel-in-progress: false
 
 jobs:
