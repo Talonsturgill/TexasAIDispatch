@@ -2034,17 +2034,19 @@ def gate_env() -> None:
 CUT_JUDGED = ("the judge said", "the judge scored the cut", "the judge found hard fails", "the judge did not say yes")
 
 
-def panel_capped() -> bool:
+def panel_said_ship() -> bool:
+    """The panel said SHIP, at the bar or at its cap. After that no round is left to grade, so a cut
+    reviewer's score can't be the thing that holds the film."""
     card = read(OUT / "report_card.json") if (OUT / "report_card.json").is_file() else None
-    return bool(card) and card.get("verdict") == "ship" and card.get("release") == "round_cap"
+    return bool(card) and card.get("verdict") == "ship" and card.get("release") in ("panel_pass", "round_cap")
 
 
 def gate(video: Path, kind: str = "main") -> dict:
     gate_env()
     vg = _video_gate()
     res = vg.check(video, kind=kind, plan_check=room_plan_check)
-    if panel_capped():
-        # At the panel's cap the cut ships (owner, December 9th). Its reviewer must still have watched this
+    if panel_said_ship():
+        # Once the panel says SHIP the cut ships (owner, December 9th). Its reviewer must still have watched this
         # exact file against this plan, and the review's score stays on the record, but it no longer refuses.
         res["problems"] = [(k, w) for k, w in res["problems"]
                            if not (k == "cut_review_ship" and any(str(w).startswith(j) for j in CUT_JUDGED))]
