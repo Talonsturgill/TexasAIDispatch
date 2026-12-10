@@ -238,7 +238,8 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
             <rect x={10} y={-100} width={170} height={56} fill={p.paper} stroke={p.ink} strokeWidth={3} />
             <Txt P={P} x={95} y={-52} size={48} spacing={2}>PSV</Txt>
             {stamp > 0 && (
-              <g transform={`translate(0 76) rotate(-6) scale(${lerp(1.6, 1, ease(stamp))})`} opacity={ease(stamp)}>
+              // after it lands, the stamp settles with one slow pulse, so the tail is never frozen (room round 3, note 26)
+              <g transform={`translate(0 76) rotate(-6) scale(${lerp(1.6, 1, ease(stamp)) + 0.05 * Math.sin(Math.PI * clamp01((t - AT.engineStamp - 0.6) / 1.2))})`} opacity={ease(stamp)}>
                 <rect x={-200} y={-40} width={400} height={80} fill={p.paper} stroke={p.accent} strokeWidth={8} />
                 <Txt P={P} x={0} y={16} size={48} fill={p.accent} spacing={3}>PROVIDED</Txt>
               </g>
@@ -272,7 +273,9 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
             const drawn = decel(clamp01((t - i * 0.012) / 0.25));
             const u = clamp01((t - turnAt(i)) / 0.15);
             const tone = kept.includes(i) ? mix(p.shade, p.paper, 0.2) : p.accent2;
-            return <Tile key={i} P={P} x={190 + col * 140} y={640 + row * 62} s={1.0} draw={drawn}
+            // after the 27 lands, the 25 that missed breathe slowly, so the tail is never a frozen frame (room round 3, note 26)
+            const breathe = !kept.includes(i) && t > AT.readiness27 + 0.3 ? 0.08 * (1 - Math.cos(2 * Math.PI * (t - AT.readiness27 - 0.3) / 1.4)) : 0;
+            return <Tile key={i} P={P} x={190 + col * 140} y={640 + row * 62} s={1.0 + breathe} draw={drawn}
               fill={u > 0 ? mix(p.paper, tone, ease(u)) : 'none'} />;
           })}
           <g>
@@ -354,7 +357,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     // ------------------------------------------------------------------ e2: the 480-hour phase, predicted
     case 'phase-meter': {
       // No aircraft drawn: the source names no aircraft type for these predictions (room round 2, fact note 5).
-      const u = decel(clamp01((t - 0.2) / (AT.phaseFill - 0.2)));
+      const u = ease(clamp01((t - 0.2) / (AT.phaseFill - 0.2)));   // completes on "480-hour", not early (room round 3, note 21)
       const x0 = 150, x1 = 870;
       const drop = clamp01((t - 0.12) / 0.25);
       const pred = clamp01((t - AT.phasePred) / 0.25);
@@ -431,7 +434,8 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
       const nameN = Math.min(name.length, Math.floor(typed));
       const titleN = Math.min(title.length, Math.max(0, Math.floor(typed - name.length - 2)));
       const outline = decel(clamp01((t - AT.leaderOutline) / 0.6));
-      const glow = Math.sin(Math.PI * clamp01((t - AT.leaderGlow) / 0.6));
+      // no glow on the restored cells: nothing ties the restored data to saving lives (room round 3, note 24, fact note 104)
+      const glow = 0;
       return svg(
         <g>
           <Grid P={P} />
