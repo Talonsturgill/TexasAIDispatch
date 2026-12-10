@@ -1,0 +1,213 @@
+<!doctype html>
+<!-- velocity-2026-12-10-1 scene 8 of 8. Back at the fence near Wellborn after dark: the same neighbor writes the list she wants in writing, -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1350px; overflow:hidden; background:#1E1B18; }
+  body { position:relative; -webkit-font-smoothing:antialiased; }
+  svg#art { position:absolute; left:0; top:0; width:1080px; height:1350px; }
+  .kick { position:absolute; left:84px; top:62px; font-family:"JetBrains Mono", monospace; font-weight:500;
+          font-size:32px; letter-spacing:0.14em; text-transform:uppercase; color:#F1E8D4; z-index:5; }
+  .hook { position:absolute; left:84px; top:108px; width:900px; font-family:"Archivo", sans-serif; font-weight:900;
+          font-stretch:72%; font-size:92px; line-height:0.98; letter-spacing:-0.005em; color:#F1E8D4; z-index:5; }
+  .lab { position:absolute; left:120px; top:272px; max-width:780px; background:#F1E8D4; color:#1E1B18;
+         border:4px solid #1E1B18; border-left:16px solid #D2462A; padding:6px 20px 8px 16px; z-index:4; }
+  .lab .lc { font-family:"Archivo", sans-serif; font-weight:900; font-stretch:72%; font-size:58px; line-height:1.0; }
+  .lab .ls { font-family:"JetBrains Mono", monospace; font-weight:500; font-size:48px; letter-spacing:0.02em; line-height:1.1; }
+</style>
+</head>
+<body>
+<svg id="art" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+<div class="kick" id="kick">BEFORE ANY DEAL</div>
+<h1 class="hook" id="hook">What should Brazos County get in writing first?</h1>
+<script>
+// Shared drawing kit for velocity-2026-12-10-1 (College Station ISD and the TSMC school tax limit).
+// Flat printed look: one fill per shape, ink line, no gradients. Every motion is eased or sinusoidal.
+const C = {ink:'#1E1B18', cream:'#F1E8D4', straw:'#CDA85C', oak:'#59683A', dusk:'#36506F', wood:'#8B5B36', accent:'#D2462A'};
+const SKIN = ['#B07A50', '#E3BC94', '#6E4428'];
+const $ = id => document.getElementById(id);
+const clamp = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const E = {
+  io: x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; },
+  out: x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); },
+  back: x => { x = clamp(x); const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
+};
+const seg = (t, a, b) => E.io((t - a) / (b - a));
+const H = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+// a blink: 0 open, 1 shut, a short sine pulse every period seconds
+function blink(t, period, phase) { const p = (t + phase) % period; return p < .18 ? Math.sin(p / .18 * Math.PI) : 0; }
+// eased stepping cycle: integer steps plus an eased fraction, so nothing moves at constant speed
+function stepEase(t, period) { const k = Math.floor(t / period); return k + E.io(t / period - k); }
+function attr(id, k, v) { const e = $(id); if (e) e.setAttribute(k, v); }
+function rot(id, deg, cx, cy) { attr(id, 'transform', 'rotate(' + deg.toFixed(2) + ' ' + cx + ' ' + cy + ')'); }
+function tr(id, x, y, s) { attr(id, 'transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')' + (s ? ' scale(' + s.toFixed(4) + ')' : '')); }
+const ST = 'stroke="' + C.ink + '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const ST3 = 'stroke="' + C.ink + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+
+// ---- people. Local frame: feet at y 0, head centre at y -372. Adult proportions, mitten hands.
+function hairSVG(style, col) {
+  const f = 'fill="' + col + '" ' + ST3;
+  if (style === 'bob') return '<path d="M-46,-352 Q-54,-428 0,-426 Q54,-428 46,-352 Q44,-334 36,-338 Q38,-394 0,-400 Q-38,-394 -36,-338 Q-44,-334 -46,-352Z" ' + f + '/>';
+  if (style === 'short') return '<path d="M-39,-378 Q-42,-424 0,-422 Q42,-424 39,-378 Q32,-400 0,-402 Q-30,-400 -39,-378Z" ' + f + '/>';
+  if (style === 'bun') return '<circle cx="0" cy="-424" r="17" ' + f + '/><path d="M-39,-372 Q-42,-422 0,-420 Q42,-422 39,-372 Q34,-398 0,-400 Q-32,-398 -39,-372Z" ' + f + '/>';
+  if (style === 'cap') return '<path d="M-40,-384 Q-40,-430 0,-428 Q40,-430 40,-384Z" ' + f + '/><path d="M2,-390 L62,-388 Q66,-378 44,-378 L2,-380Z" ' + f + '/>';
+  if (style === 'bald') return '<path d="M-38,-360 Q-40,-376 -34,-386 L-30,-362Z" ' + f + '/><path d="M38,-360 Q40,-376 34,-386 L30,-362Z" ' + f + '/>';
+  return '';
+}
+function personSVG(id, o) {
+  const sk = o.skin, top = o.top, low = o.bottom || C.ink;
+  let s = '<g id="' + id + '">';
+  if (!o.seated) {
+    s += '<ellipse cx="0" cy="2" rx="82" ry="13" fill="' + C.ink + '" opacity="0.24"/>';
+    s += '<path d="M-44,-198 L-40,-16 L-8,-16 L-4,-198Z" fill="' + low + '" ' + ST + '/>';
+    s += '<path d="M4,-198 L8,-16 L40,-16 L44,-198Z" fill="' + low + '" ' + ST + '/>';
+    s += '<path d="M-44,-18 Q-50,2 -26,2 L-4,2 Q-2,-12 -8,-18Z" fill="' + C.ink + '"/>';
+    s += '<path d="M44,-18 Q50,2 26,2 L4,2 Q2,-12 8,-18Z" fill="' + C.ink + '"/>';
+  }
+  s += '<g id="' + id + '-body">';
+  if (o.longHair) s += '<path id="' + id + '-back" d="M-48,-392 Q-58,-300 -34,-276 L34,-276 Q58,-300 48,-392 Q0,-446 -48,-392Z" fill="' + o.hair + '" ' + ST3 + '/>';
+  s += '<rect x="-13" y="-336" width="26" height="34" fill="' + sk + '" ' + ST3 + '/>';
+  s += '<path d="M-66,-298 Q-76,-250 -58,-188 L58,-188 Q76,-250 66,-298 Q32,-316 0,-314 Q-32,-316 -66,-298Z" fill="' + top + '" ' + ST + '/>';
+  if (o.lapel) s += '<path d="M-20,-310 L0,-262 L20,-310" fill="' + o.lapel + '" ' + ST3 + '/>';
+  else s += '<path d="M-16,-310 L0,-284 L16,-310" fill="none" ' + ST3 + '/>';
+  if (o.front) s += o.front;
+  for (const side of ['L', 'R']) {
+    const sx = side === 'L' ? -62 : 62;
+    s += '<g id="' + id + '-arm' + side + '">';
+    s += '<path d="M' + (sx - 16) + ',-296 L' + (sx - 14) + ',-196 L' + (sx + 14) + ',-196 L' + (sx + 16) + ',-296Z" fill="' + top + '" ' + ST + '/>';
+    s += '<g id="' + id + '-fore' + side + '">';
+    s += '<path d="M' + (sx - 14) + ',-202 L' + (sx - 12) + ',-118 L' + (sx + 12) + ',-118 L' + (sx + 14) + ',-202Z" fill="' + top + '" ' + ST + '/>';
+    s += (o.hold && o.hold[side]) ? o.hold[side](sx) : '';
+    s += '<ellipse cx="' + sx + '" cy="-106" rx="15" ry="17" fill="' + sk + '" ' + ST3 + '/>';
+    s += '</g></g>';
+  }
+  s += '<g id="' + id + '-head">';
+  s += '<ellipse cx="-36" cy="-370" rx="7" ry="11" fill="' + sk + '" ' + ST3 + '/>';
+  s += '<ellipse cx="36" cy="-370" rx="7" ry="11" fill="' + sk + '" ' + ST3 + '/>';
+  s += '<ellipse cx="0" cy="-372" rx="37" ry="45" fill="' + sk + '" ' + ST3 + '/>';
+  s += hairSVG(o.style, o.hair);
+  if (o.longHair) s += '<path id="' + id + '-fringe" d="M-40,-384 Q-30,-424 6,-420 Q40,-418 40,-386 Q22,-404 -6,-400 Q-26,-398 -40,-384Z" fill="' + o.hair + '" ' + ST3 + '/>';
+  s += '<g id="' + id + '-face">';
+  s += '<path d="M-23,-392 L-7,-394 M7,-394 L23,-392" fill="none" ' + ST3 + '/>';
+  s += '<ellipse id="' + id + '-eyeL" cx="-14" cy="-377" rx="4.5" ry="5.5" fill="' + C.ink + '"/>';
+  s += '<ellipse id="' + id + '-eyeR" cx="14" cy="-377" rx="4.5" ry="5.5" fill="' + C.ink + '"/>';
+  s += '<path d="M2,-370 Q9,-356 0,-352" fill="none" ' + ST3 + '/>';
+  s += '<ellipse id="' + id + '-mouth" cx="2" cy="-342" rx="10" ry="2" fill="' + C.ink + '"/>';
+  if (o.glasses) s += '<path d="M-26,-377 a12,10 0 1,0 24,0 a12,10 0 1,0 -24,0 M2,-377 a12,10 0 1,0 24,0 a12,10 0 1,0 -24,0" fill="none" ' + ST3 + '/>';
+  s += '</g></g>';
+  s += '</g></g>';
+  return s;
+}
+// p: {armL:[shoulder, elbow], armR:[...], head, look, blink, mouth, breath, hairWind}
+function rig(id, p) {
+  if (p.armL) { rot(id + '-armL', p.armL[0], -62, -292); rot(id + '-foreL', p.armL[1], -62, -200); }
+  if (p.armR) { rot(id + '-armR', p.armR[0], 62, -292); rot(id + '-foreR', p.armR[1], 62, -200); }
+  rot(id + '-head', p.head || 0, 0, -330);
+  attr(id + '-face', 'transform', 'translate(' + (p.look || 0).toFixed(2) + ' ' + (p.lookY || 0).toFixed(2) + ')');
+  const ry = Math.max(0.6, 5.5 * (1 - (p.blink || 0)));
+  attr(id + '-eyeL', 'ry', ry.toFixed(2)); attr(id + '-eyeR', 'ry', ry.toFixed(2));
+  attr(id + '-mouth', 'ry', (2 + 7 * (p.mouth || 0)).toFixed(2));
+  const b = 1 + 0.012 * (p.breath || 0);
+  attr(id + '-body', 'transform', 'translate(0 -188) scale(1 ' + b.toFixed(4) + ') translate(0 188)');
+  if (p.hairWind !== undefined) rot(id + '-back', p.hairWind, 0, -400);
+}
+// a seated or crowd figure seen from behind: shoulders and the back of a head
+function backSVG(x, y, s, hair, top, i) {
+  return '<g id="bk' + i + '" transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+    '<path d="M-60,40 Q-62,-6 -30,-14 L30,-14 Q62,-6 60,40Z" fill="' + top + '" ' + ST3 + '/>' +
+    '<rect x="-10" y="-30" width="20" height="20" fill="' + SKIN[i % 3] + '" ' + ST3 + '/>' +
+    '<ellipse cx="-27" cy="-52" rx="5" ry="9" fill="' + SKIN[i % 3] + '" ' + ST3 + '/>' +
+    '<ellipse cx="27" cy="-52" rx="5" ry="9" fill="' + SKIN[i % 3] + '" ' + ST3 + '/>' +
+    '<ellipse cx="0" cy="-54" rx="27" ry="32" fill="' + hair + '" ' + ST3 + '/></g>';
+}
+// grass blades along a band; returns markup and a mover
+function grass(id, n, x0, x1, y0, y1, h0, h1, cols, seed) {
+  const blades = [];
+  let s = '<g id="' + id + '">';
+  for (let i = 0; i < n; i++) {
+    const r1 = H(seed + i), r2 = H(seed + i * 3.1), r3 = H(seed + i * 7.7);
+    const b = {x: x0 + (x1 - x0) * r1, y: y0 + (y1 - y0) * r2, h: h0 + (h1 - h0) * r3, ph: r1 * 6.28, id: id + i};
+    b.h *= 0.6 + 0.4 * (b.y - y0) / Math.max(1, y1 - y0);
+    blades.push(b);
+  }
+  blades.sort((a, b) => a.y - b.y);
+  blades.forEach((b, i) => { s += '<path id="' + b.id + '" fill="none" stroke="' + cols[i % cols.length] + '" stroke-width="' + (3 + 3 * (b.y - y0) / Math.max(1, y1 - y0)).toFixed(1) + '" stroke-linecap="round"/>'; });
+  s += '</g>';
+  const move = (t, amp) => {
+    for (const b of blades) {
+      const w = amp * (0.55 + 0.45 * Math.sin(t * 1.3 + b.x * 0.004)) * Math.sin(t * 2.1 + b.ph + b.x * 0.012);
+      attr(b.id, 'd', 'M' + b.x.toFixed(1) + ',' + b.y.toFixed(1) + ' Q' + (b.x + w * 0.3).toFixed(1) + ',' + (b.y - b.h * 0.55).toFixed(1) + ' ' + (b.x + w).toFixed(1) + ',' + (b.y - b.h).toFixed(1));
+    }
+  };
+  return {svg: s, move};
+}
+function fitHook() {
+  const h = document.querySelector('.hook');
+  if (!h) return;
+  let size = 92;
+  h.style.fontSize = size + 'px';
+  while (h.offsetHeight > 160 && size > 56) { size -= 2; h.style.fontSize = size + 'px'; }
+}
+
+</script>
+<script>
+// Back at the fence near Wellborn after dark: the same neighbor writes the list she wants in writing,
+// ticking boxes one by one, the NO TO TSMC sign behind her.
+const GF = grass('gf', 190, -30, 1110, 1070, 1360, 100, 200, [C.oak, C.wood, C.ink, C.oak], 17);
+function build() {
+  let s = '<rect width="1080" height="1350" fill="' + C.ink + '"/>';
+  for (let i = 0; i < 40; i++) s += '<circle cx="' + (H(i + 70) * 1080).toFixed(0) + '" cy="' + (60 + H(i + 90) * 560).toFixed(0) + '" r="' + (2 + 2 * H(i + 5)).toFixed(1) + '" fill="' + C.cream + '"/>';
+  s += '<rect y="684" width="1080" height="20" fill="' + C.dusk + '"/>';
+  for (let i = 0; i < 14; i++) { const x = i * 84 + H(i + 3) * 50, r = 30 + H(i + 12) * 28; s += '<ellipse cx="' + x.toFixed(0) + '" cy="' + (704 - r * 0.5).toFixed(0) + '" rx="' + r.toFixed(0) + '" ry="' + (r * 0.75).toFixed(0) + '" fill="' + C.oak + '" ' + ST3 + '/>'; }
+  s += '<rect y="700" width="1080" height="650" fill="' + C.straw + '"/>';
+  s += '<path d="M-10,864 Q270,880 540,864 Q810,848 1090,866" fill="none" ' + ST3 + '/>';
+  for (let k = 0; k < 7; k++) s += '<rect x="' + (30 + k * 170) + '" y="820" width="18" height="160" fill="' + C.wood + '" ' + ST3 + '/>';
+  s += '<g id="sign"><rect x="152" y="860" width="14" height="200" fill="' + C.wood + '" ' + ST3 + '/><rect x="40" y="752" width="238" height="140" fill="' + C.cream + '" ' + ST + '/>' +
+       '<text x="159" y="814" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="75%" font-size="56" fill="' + C.ink + '">NO TO</text>' +
+       '<text x="159" y="872" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="75%" font-size="56" fill="' + C.ink + '">TSMC</text></g>';
+  let pad = '<g transform="rotate(-8 0 -230)"><rect x="-74" y="-318" width="148" height="186" fill="' + C.straw + '" ' + ST + '/><rect x="-62" y="-304" width="124" height="160" fill="' + C.cream + '" ' + ST3 + '/>';
+  for (let i = 0; i < 4; i++) { const yb = -292 + i * 36; pad += '<rect x="-52" y="' + yb + '" width="22" height="22" fill="none" ' + ST3 + '/><path id="tick' + i + '" d="" fill="none" stroke="' + C.accent + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20,' + (yb + 11) + ' L50,' + (yb + 11) + '" stroke="' + C.dusk + '" stroke-width="4" stroke-linecap="round"/>'; }
+  pad += '</g>';
+  const pen = sx => '<path d="M' + (sx - 4) + ',-112 L' + (sx + 4) + ',-112 L' + (sx + 2) + ',-58 L' + sx + ',-50 L' + (sx - 2) + ',-58Z" fill="' + C.ink + '"/>';
+  s += '<g transform="translate(560 1170) scale(1.3)">' + personSVG('w', {skin: SKIN[0], hair: C.ink, style: '', longHair: true, top: C.dusk, lapel: C.cream, bottom: C.ink, front: pad, hold: {R: pen}}) + '</g>';
+  s += GF.svg;
+  return s;
+}
+function frame(t) {
+  GF.move(t, 24);
+  rot('sign', 1.4 * Math.sin(t * 1.8), 159, 1060);
+  // she ticks the first box on "in writing" (about 2.1 s), then the next ones
+  for (let i = 0; i < 4; i++) {
+    const p = seg(t, 1.6 + i * 1.1, 2.1 + i * 1.1);
+    const yb = -292 + i * 36;
+    const x1 = -48, y1 = yb + 11, x2 = -42, y2 = yb + 18, x3 = -30, y3 = yb + 3;
+    let d = '';
+    if (p > 0) {
+      const a = Math.min(1, p * 2), b = Math.max(0, p * 2 - 1);
+      d = 'M' + x1 + ',' + y1 + ' L' + (x1 + (x2 - x1) * a).toFixed(1) + ',' + (y1 + (y2 - y1) * a).toFixed(1);
+      if (b > 0) d += ' L' + (x2 + (x3 - x2) * b).toFixed(1) + ',' + (y2 + (y3 - y2) * b).toFixed(1);
+    }
+    attr('tick' + i, 'd', d);
+  }
+  const write = Math.sin(t * 7) * (t > 1.2 ? 1 : 0.3);
+  rig('w', {armL: [59, -124], armR: [-35 - 15 * write, 136 + 3 * Math.sin(t * 5)], head: 8, look: -6, lookY: 6,
+            blink: blink(t, 3.2, 0.5), mouth: 0.05, breath: Math.sin(t * 2.2), hairWind: 3 * Math.sin(t * 2.5)});
+}
+const SECONDS = 7;
+
+</script>
+<script>
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  $('art').innerHTML = build();
+  fitHook();
+  frame(0);
+  return true;
+})();
+window.txMotion = { seconds: 7, frame: async (t, opts) => { await window.renderReady; frame(t); } };
+</script>
+</body>
+</html>
