@@ -325,7 +325,7 @@ var LOOKS = {
 };
 
 
-var PEAK = {billion: 2.48, campus: 3.96, who: 4.70, yes: 5.40};
+var PEAK = {spacex: 1.06, billion: 2.48, campus: 3.96, who: 4.70, yes: 5.40};
 var CUT = PEAK.who;                               // s1-b starts on "Who"
 var VA = {k: 1, fx: 540, fy: 250, sx: 540, sy: 250};
 var VB = {k: 1.4, fx: 540, fy: 815, sx: 540, sy: 252};   // the approval box fills the stage
@@ -355,6 +355,8 @@ function frame(t) {
   setView(S.cam, close ? VB : VA);
   attr(S.hand, "visibility", close ? "visible" : "hidden");
   runPlan(S.A, t, Ease.out(seg(t, PEAK.campus - 0.55, PEAK.campus)));
+  // round 3 (H8): the orange power line draws from the turbines into the computer hall and reaches it on "SpaceX's"
+  attr(S.A.power, "d", "M590 244 H" + lerp(590, 706, Ease.out(seg(t, PEAK.spacex - 0.4, PEAK.spacex))).toFixed(1));
   stampIn(S.tag, t, PEAK.billion);
   // the stamp: already coming down at the cut, a short lift for the swing, the slam on "yes", then up off the page
   var hover = -150 + 8 * wave(t, 1.3);

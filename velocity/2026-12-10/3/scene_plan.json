@@ -65,7 +65,7 @@
        "start_s": 0.0,
        "duration_s": 4.7,
        "framing": "medium on a document",
-       "what_the_viewer_sees": "The agreement lies on a desk with its site plan across the top: rows of spinning turbines, a gas line, an orange power line running into a computer hall. The tag $24B lands over it and the hall's server racks light up.",
+       "what_the_viewer_sees": "The agreement lies on a desk with its site plan across the top: rows of spinning turbines and a gas line. On SpaceX's the orange power line draws from the turbines into the computer hall. The tag $24B lands over it and the hall's server racks light up.",
        "what_it_adds_beyond_the_words": "Turbines feeding a computer hall show what the money builds, gas power for computing, and the empty approval box at the bottom waits to be filled.",
        "action": {
         "who": "the $24B tag",
@@ -103,7 +103,13 @@
          "id": "site-plan",
          "carries_words": "AI campus",
          "text_on_screen": "",
-         "in_frame": "turbines turning, the gas line and the orange power line, the whole shot"
+         "in_frame": "turbines turning and the gas line, the whole shot"
+        },
+        {
+         "id": "power-line",
+         "carries_words": "SpaceX's",
+         "text_on_screen": "",
+         "in_frame": "draws from the turbines into the computer hall from 0.66 and reaches it on SpaceX's at 1.06 (H8)"
         },
         {
          "id": "computer-hall",
@@ -130,20 +136,7 @@
        },
        "carry_into_next_cut": "The empty approval box is the next shot's target.",
        "transition": "hard cut",
-       "sound": [
-        {
-         "type": "sfx",
-         "what": "paper settling on a desk",
-         "at_s": 0.0,
-         "why": "Puts the viewer at a desk with the document in hand."
-        },
-        {
-         "type": "sfx",
-         "what": "soft electric hum rising",
-         "at_s": 3.41,
-         "why": "The computer hall's racks light up as campus is said."
-        }
-       ],
+       "sound": [],
        "caption_chunk": "Tax break for SpaceX's $24 billion AI campus"
       },
       {
@@ -165,7 +158,7 @@
          "acts_on_words": "said yes",
          "verb": "slams the stamp",
          "objective": "Approve the agreement.",
-         "obstacle": "The viewer does not yet know whose hand it is.",
+         "obstacle": "Cameron County would not even hear SpaceX's request for its own break.",
          "entrance": "E3"
         }
        ],
@@ -334,12 +327,6 @@
        "sound": [
         {
          "type": "sfx",
-         "what": "chairs creaking, papers lowered",
-         "at_s": 6.67,
-         "why": "Gives the dais a room sound as they look up."
-        },
-        {
-         "type": "sfx",
          "what": "two soft clicks of badge reels",
          "at_s": 9.55,
          "why": "The badges land on the word work."
@@ -428,47 +415,40 @@
        },
        "carry_into_next_cut": "The folder is on the bench in the next shot too.",
        "transition": "hard cut",
-       "sound": [
-        {
-         "type": "sfx",
-         "what": "folder sliding on wood",
-         "at_s": 10.98,
-         "why": "The request is pushed across as the line starts."
-        }
-       ],
+       "sound": [],
        "caption_chunk": "SpaceX asked Cameron County too"
       },
       {
        "shot_id": "s3-b",
        "start_s": 13.5,
-       "duration_s": 3.41,
+       "duration_s": 1.48,
        "framing": "wide on the bench and vote board",
-       "what_the_viewer_sees": "The presiding judge raises a gavel. The vote board flips to 3, then 2, and AGAINST lights in orange. The member on the right shakes their head and the gavel comes down.",
-       "what_it_adds_beyond_the_words": "A split-flap board counting the tally makes the margin readable, and the gavel coming down on hearing closes the door.",
+       "what_the_viewer_sees": "The presiding judge raises a gavel while the vote board flips to 3, then 2. A member of the court sits on each side.",
+       "what_it_adds_beyond_the_words": "A split-flap board counting the tally makes the margin readable, and the raised gavel shows the court about to rule.",
        "action": {
-        "who": "the vote board",
-        "verb": "flips to AGAINST",
-        "peak_s": 14.98,
-        "peak_word": "against"
+        "who": "the judge",
+        "verb": "raises the gavel",
+        "peak_s": 13.71,
+        "peak_word": "voted"
        },
        "characters": [
         {
          "cast_id": "county-judge",
          "acts_on_words": "voted",
-         "verb": "raises and strikes the gavel",
-         "objective": "Close the item.",
+         "verb": "raises the gavel",
+         "objective": "Call the vote.",
          "obstacle": "The court is split.",
          "entrance": "E1",
          "reacts_to": "the request on the bench"
         },
         {
          "cast_id": "county-member",
-         "acts_on_words": "against",
-         "verb": "shakes their head",
+         "acts_on_words": "voted",
+         "verb": "watches the board count",
          "objective": "Refuse even a hearing.",
          "obstacle": "Two colleagues wanted one.",
          "entrance": "E1",
-         "reacts_to": "the board lighting AGAINST"
+         "reacts_to": "the board counting the vote"
         }
        ],
        "props_and_labels": [
@@ -500,26 +480,20 @@
          "id": "tally",
          "carries_words": "3 to 2",
          "text_on_screen": "3–2",
-         "in_frame": "the board reads 0–0, flips to 3 on three at 14.11 and 2 on two at 14.72"
-        },
-        {
-         "id": "against",
-         "carries_words": "against",
-         "text_on_screen": "AGAINST",
-         "in_frame": "lights in orange on against at 14.93"
+         "in_frame": "the board reads 0-0, flips to 3 on three at 14.11 and 2 on two at 14.72"
         },
         {
          "id": "gavel",
          "carries_words": "hearing",
          "text_on_screen": "",
-         "in_frame": "up on voted at 13.71, struck on hearing at 16.04"
+         "in_frame": "raised on voted at 13.71 and held up to the cut"
         }
        ],
        "camera": {
         "move": "locked off",
         "motivated_by": "The board is the event so the frame holds still while it counts."
        },
-       "carry_into_next_cut": "The gavel strike cuts straight to the site at night.",
+       "carry_into_next_cut": "Cut on action: the board stays the anchor and the close lands as AGAINST lights.",
        "transition": "hard cut",
        "sound": [
         {
@@ -527,15 +501,90 @@
          "what": "split-flap clatter",
          "at_s": 14.11,
          "why": "Each digit lands on its number, three then two."
-        },
-        {
-         "type": "sfx",
-         "what": "gavel strike",
-         "at_s": 16.04,
-         "why": "The refusal lands on hearing."
         }
        ],
-       "caption_chunk": "It voted 3 to 2 against even a hearing"
+       "caption_chunk": "It voted 3 to 2"
+      },
+      {
+       "shot_id": "s3-c",
+       "start_s": 14.98,
+       "duration_s": 1.93,
+       "framing": "close on the vote board and the member on the right",
+       "what_the_viewer_sees": "Close on the board as AGAINST lights in orange beside 3-2. The member on the right reads it, then shakes their head. The judge's raised arm at the left edge drops out of frame on hearing.",
+       "what_it_adds_beyond_the_words": "The close makes AGAINST the one thing in frame, and the member's head shake after the light shows a person refusing, not only a number.",
+       "action": {
+        "who": "the vote board",
+        "verb": "lights AGAINST",
+        "peak_s": 14.98,
+        "peak_word": "against"
+       },
+       "characters": [
+        {
+         "cast_id": "county-member",
+         "acts_on_words": "against",
+         "verb": "shakes their head",
+         "objective": "Refuse even a hearing.",
+         "obstacle": "Two colleagues wanted one.",
+         "entrance": "E1",
+         "reacts_to": "the board lighting AGAINST",
+         "note": "The shake starts at 15.18, 0.2 s after AGAINST lights (C11), and ends by 15.93. The mouth stays shut (no lip sync on the narrator's word)."
+        },
+        {
+         "cast_id": "county-judge",
+         "acts_on_words": "hearing",
+         "verb": "brings the gavel down out of frame",
+         "objective": "Close the item.",
+         "obstacle": "The court is split.",
+         "entrance": "E1",
+         "reacts_to": "the vote on the board"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "kicker-3",
+         "carries_words": "SpaceX",
+         "text_on_screen": "SPACEX",
+         "in_frame": "the engine's kicker row, the whole scene"
+        },
+        {
+         "id": "headline-3",
+         "carries_words": "SpaceX asked Cameron County too",
+         "text_on_screen": "SpaceX asked Cameron County too",
+         "in_frame": "the engine's headline, the whole scene"
+        },
+        {
+         "id": "court",
+         "carries_words": "Cameron County",
+         "text_on_screen": "",
+         "in_frame": "the panelled wall, the member's tall chair and the bench edge, the whole shot"
+        },
+        {
+         "id": "tally",
+         "carries_words": "3 to 2",
+         "text_on_screen": "3–2",
+         "in_frame": "the board reads 3-2, the whole shot"
+        },
+        {
+         "id": "against",
+         "carries_words": "against",
+         "text_on_screen": "AGAINST",
+         "in_frame": "lights in orange on the close's first frames, 14.98 to 15.08, and holds"
+        },
+        {
+         "id": "gavel",
+         "carries_words": "hearing",
+         "text_on_screen": "",
+         "in_frame": "the judge's raised arm at the left edge, down and out of frame on hearing at 16.04"
+        }
+       ],
+       "camera": {
+        "move": "hard cut in to a 1.4x close, locked off",
+        "motivated_by": "The word against is the turn of the line, so the camera goes to the board that shows it."
+       },
+       "carry_into_next_cut": "The gavel leaves frame on hearing and the cut goes straight to the site at night.",
+       "transition": "hard cut",
+       "sound": [],
+       "caption_chunk": "against even a hearing"
       }
      ]
     }
@@ -609,20 +658,7 @@
        },
        "carry_into_next_cut": "The beam is still swinging as the cut lands on the frame it joins.",
        "transition": "hard cut",
-       "sound": [
-        {
-         "type": "sfx",
-         "what": "crane winch whine",
-         "at_s": 16.91,
-         "why": "The lift starts with the line."
-        },
-        {
-         "type": "sfx",
-         "what": "wind across the flat",
-         "at_s": 16.91,
-         "why": "Places the site on open coast at night."
-        }
-       ],
+       "sound": [],
        "caption_chunk": "In return SpaceX promises"
       },
       {
@@ -695,12 +731,6 @@
          "what": "beam seating with a clank",
          "at_s": 20.0,
          "why": "The beam seats on five."
-        },
-        {
-         "type": "sfx",
-         "what": "welding crackle",
-         "at_s": 20.05,
-         "why": "Sparks at the joint after the beam seats."
         }
        ],
        "caption_chunk": "At least $5 billion and 100 full-time jobs"
@@ -744,7 +774,7 @@
          "acts_on_words": "Starbase's side",
          "verb": "raises the signed agreement",
          "objective": "File the city's copy.",
-         "obstacle": "The deal runs for decades.",
+         "obstacle": "The 26 payments do not finish until 2051.",
          "entrance": "E1",
          "reacts_to": "the signed agreement"
         }
@@ -787,14 +817,7 @@
        },
        "carry_into_next_cut": "The page leaves frame and the cut goes to the tray where the payments land.",
        "transition": "hard cut",
-       "sound": [
-        {
-         "type": "sfx",
-         "what": "paper lifted from a counter",
-         "at_s": 24.38,
-         "why": "The page rises from the counter before deal."
-        }
-       ],
+       "sound": [],
        "caption_chunk": "Starbase's side of the deal"
       },
       {
@@ -862,12 +885,6 @@
        "carry_into_next_cut": "The clipped stack cuts to the street outside city hall.",
        "transition": "hard cut",
        "sound": [
-        {
-         "type": "sfx",
-         "what": "paper ticks, one per voucher",
-         "at_s": 25.71,
-         "why": "Each payment lands with its own sound, from Over to 26."
-        },
         {
          "type": "sfx",
          "what": "binder clip snap",
@@ -1039,11 +1056,34 @@
   "loops_to_frame_0": "Yes. The payoff hold frames the posted agreement exactly where frame 0 shows it, a match cut on the same page; no fade to black."
  },
  "length_s": 36.16,
- "timing_note": "Round 2. Every time is from words.json (whisper on the recorded voice) and animatic.json timeline.starts (0, 5.99, 10.98, 16.91, 23.4, 32.04, end 36.16). Lines span scene start to next scene start. Peaks are accent word starts. Each scene's PEAK constants in _src/build_r1.py equal word start minus scene start. Whisper writes 'A.I.' (two tokens to the timing check) for AI and 'worked' for work; the take transcript in animatic.mp4.render.json reads 'AI' and 'work'.",
+ "timing_note": "Round 2. Every time is from words.json (whisper on the recorded voice) and animatic.json timeline.starts (0, 5.99, 10.98, 16.91, 23.4, 32.04, end 36.16). Lines span scene start to next scene start. Peaks are accent word starts. Each scene's PEAK constants in _src/build_r1.py equal word start minus scene start. Whisper writes 'A.I.' (two tokens to the timing check) for AI and 'worked' for work; the take transcript in animatic.mp4.render.json reads 'AI' and 'work'. Round 3: s3-b is split at against (14.98) into the wide s3-b (13.50 to 14.98) and the close s3-c (14.98 to 16.91); scene-01 PEAK.spacex 1.06 draws the power line (H8); scene-03 CUT2 = PEAK.against = 4.00.",
  "payoff_hold": {
   "shot_id": "s6-b",
   "start_s": 34.07,
   "end_s": 36.16,
   "seconds": 2.09
- }
+ },
+ "key_idea": {
+  "idea": "The people approving SpaceX's tax break draw SpaceX paychecks: a conflict of interest.",
+  "candidates": [
+   {
+    "metaphor": "Work badges lifted at the dais. Two of the three commissioners raise SpaceX ID badges as the voice says work.",
+    "for": "Acts on the line's own word (work) and counts two of three in one image.",
+    "against": "Needs the dais set and three cast."
+   },
+   {
+    "metaphor": "One person on both sides of a counter, handing the agreement across to themself.",
+    "for": "Reads instantly as self-dealing.",
+    "against": "It claims more than the facts. One commissioner is not both parties, and no line says the members negotiated the deal."
+   },
+   {
+    "metaphor": "A SpaceX logo glowing on the city's vote board.",
+    "for": "Simple and bold.",
+    "against": "A brand on screen before the payoff (H6), and it says SpaceX controls the vote, which no source says."
+   }
+  ],
+  "pick": "Work badges lifted at the dais (s2-a)",
+  "reason": "It is the only one that shows exactly what the sources say, two of three members employed by SpaceX, and it lands on the spoken word work at 9.55, so the image and the line arrive together (P2, P5). The other two overstate the facts."
+ },
+ "sound_note": "Round 3 (A5, A6). Five designed effects in 36.16 s (stamp 5.40, badge clicks 9.55, split-flap 14.11, beam clank 20.00, binder clip 30.49), about 6 per 45 s, plus the street bed under line 6. At most one effect sounds under any word, so voice, music and one effect is the most that plays at once. The winch, wind and welding under 17.12 to 20.05 are cut. The engine renders no effects yet (deck_reel has no sfx path), so this list is for that layer."
 }

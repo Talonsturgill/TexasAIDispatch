@@ -178,7 +178,7 @@ var LOOKS = {
 
 # ------------------------------------------------------------------ scene 1: the tax break and the stamp
 S1 = r"""
-var PEAK = {billion: 2.48, campus: 3.96, who: 4.70, yes: 5.40};
+var PEAK = {spacex: 1.06, billion: 2.48, campus: 3.96, who: 4.70, yes: 5.40};
 var CUT = PEAK.who;                               // s1-b starts on "Who"
 var VA = {k: 1, fx: 540, fy: 250, sx: 540, sy: 250};
 var VB = {k: 1.4, fx: 540, fy: 815, sx: 540, sy: 252};   // the approval box fills the stage
@@ -208,6 +208,8 @@ function frame(t) {
   setView(S.cam, close ? VB : VA);
   attr(S.hand, "visibility", close ? "visible" : "hidden");
   runPlan(S.A, t, Ease.out(seg(t, PEAK.campus - 0.55, PEAK.campus)));
+  // round 3 (H8): the orange power line draws from the turbines into the computer hall and reaches it on "SpaceX's"
+  attr(S.A.power, "d", "M590 244 H" + lerp(590, 706, Ease.out(seg(t, PEAK.spacex - 0.4, PEAK.spacex))).toFixed(1));
   stampIn(S.tag, t, PEAK.billion);
   // the stamp: already coming down at the cut, a short lift for the swing, the slam on "yes", then up off the page
   var hover = -150 + 8 * wave(t, 1.3);
@@ -283,6 +285,9 @@ rig(12, build, frame);
 S3 = r"""
 var PEAK = {spacex: 0.02, county: 1.51, it: 2.52, voted: 2.73, three: 3.13, two: 3.74, against: 4.00, hearing: 5.06};
 var CUT = PEAK.it;                                // s3-b, the wide on the vote, starts on "It"
+var CUT2 = PEAK.against;                          // round 3 (R2): s3-c, the close on the board and the member, cuts in on "against"
+var VW = {k: 1, fx: 540, fy: 245, sx: 540, sy: 245};
+var VC = {k: 1.4, fx: 590, fy: 242, sx: 540, sy: 245};   // the board and the member on the right fill the stage
 var SC = 1.25, EYE = 258, NECK = EYE + 97 * SC;
 var S = {};
 function build() {
@@ -344,13 +349,14 @@ function frame(t) {
   var wide = t >= CUT;
   attr(S.a, "visibility", wide ? "hidden" : "visible");
   attr(S.b, "visibility", wide ? "visible" : "hidden");
+  setView(S.b, t >= CUT2 ? VC : VW);
   // s3-a: the folder slides in from the left and stops on "County"
   var x = lerp(-60, 430, Ease.out(seg(t, 0, PEAK.county)));
   attr(S.folderA, "transform", "translate(" + x.toFixed(1) + " 296) scale(1.4) translate(0 -284)");
   // s3-b: the board counts the vote, then AGAINST lights
   digit(S.dL, S.flipL, t, PEAK.three, 3);
   digit(S.dR, S.flipR, t, PEAK.two, 2);
-  attr(S.ag, "opacity", t >= PEAK.against - 0.05 ? 1 : 0);
+  attr(S.ag, "opacity", seg(t, CUT2, CUT2 + 0.1).toFixed(3));   // lights on the close's first frames (cut on action)
   // the judge watches the board, raises the gavel on "voted" and brings it down on "hearing"
   var up = Ease.out(seg(t, PEAK.voted - 0.3, PEAK.voted + 0.2));
   var down = Ease.inn(seg(t, PEAK.hearing - 0.18, PEAK.hearing));
@@ -359,9 +365,11 @@ function frame(t) {
   pose(S.J, t, {seed: 4, headR: 6, headX: 5, headY: -2, mouth: 0.1,
     rU: lerp(rest[0], aim[0], raise), rF: lerp(rest[1], aim[1], raise), rH: lerp(-20, 150 - aim[0] - aim[1], raise),
     lU: 18, lF: -66});
-  // the other member shakes their head on "against"
-  var shake = Math.sin(2 * Math.PI * (t - PEAK.against + 0.2) / 0.42) * Ease.bump(t, PEAK.against - 0.2, PEAK.against + 0.9);
-  pose(S.M, t, {seed: 5, headR: -5 + 9 * shake, headX: -4, mouth: 0.1 + 0.25 * Ease.bump(t, PEAK.against, PEAK.against + 0.5),
+  // the other member reads the lit board, then shakes their head: the shake starts 0.2 s after AGAINST lights
+  // (C11, cause before reaction), and the mouth stays shut so it never mouths the narrator. The shake is
+  // over by 4.95, before the judge's gavel comes down on "hearing" at the close's left edge.
+  var shake = Math.sin(2 * Math.PI * (t - PEAK.against - 0.2) / 0.42) * Ease.bump(t, PEAK.against + 0.2, PEAK.against + 0.95);
+  pose(S.M, t, {seed: 5, headR: -5 + 9 * shake, headX: -4, mouth: 0.1,
     lU: 16, lF: -66, rU: -16, rF: 66 + 3 * wave(t, 2.2)});
 }
 rig(12, build, frame);
