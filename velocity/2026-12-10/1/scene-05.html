@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- velocity-2026-12-10-1 scene 5 of 6. The December 7 town hall from the stage (round 2, t = 0 at 28.93 s in the reel). A resident speaks at the aisle -->
+<!-- velocity-2026-12-10-1 scene 5 of 6. The December 7 town hall from the stage (round 3, t = 0 at 26.18 s in the reel). A resident speaks at the aisle -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -17,7 +17,7 @@
 </head>
 <body>
 <svg id="art" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
-<div class="kick" id="kick">DECEMBER 7 TOWN HALL</div>
+<div class="kick" id="kick">DECEMBER 7</div>
 <h1 class="hook" id="hook">Most town hall speakers opposed the plant.</h1>
 <script>
 
@@ -270,7 +270,7 @@ function pastureSVG(p, rise, gm, gf, noText) {
   s += gm.svg;
   s += '<g id="' + p + 'rs"><rect x="1273" y="770" width="14" height="230" fill="' + C.ink + '"/>' +
        '<rect x="1180" y="700" width="200" height="84" fill="' + C.oak + '" ' + ST + '/>' +
-       (noText ? '' : '<text id="' + p + 'rst" x="1280" y="760" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" style="font-stretch:70%" font-size="52" fill="' + C.cream + '" opacity="0">WELLBORN</text>') + '</g>';
+       (noText ? '' : '<text id="' + p + 'rst" x="1280" y="760" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" style="font-stretch:70%" font-size="52" textLength="172" lengthAdjust="spacingAndGlyphs" fill="' + C.cream + '" opacity="0">WELLBORN</text>') + '</g>';
   s += '<path d="M-300,866 Q270,882 540,866 Q810,850 1380,868 Q1700,880 2100,866" fill="none" ' + ST3 + '/>';
   s += '<path d="M-300,926 Q270,942 540,926 Q810,910 1380,928 Q1700,940 2100,926" fill="none" ' + ST3 + '/>';
   for (let k = 0; k < 10; k++) {
@@ -289,11 +289,11 @@ function dashCrawl(t) { document.querySelectorAll('.fd').forEach(e => e.setAttri
 
 </script>
 <script>
-// The December 7 town hall from the stage (round 2, t = 0 at 28.93 s in the reel). A resident speaks at the aisle
+// The December 7 town hall from the stage (round 3, t = 0 at 26.18 s in the reel). A resident speaks at the aisle
 // microphone; the camera pushes in on the speaker on "speakers" (1.10) and the rows and the two residents queued behind the speaker
 // turn toward the speaker on "opposed" (1.67). Hard cut to a close as the second sentence starts (2.93): the rows and the
-// queue nod on "common" (3.14), the speaker lifts an open hand on "right project" (4.01) and chops it down on "wrong
-// location" (5.48). No words in the picture; the camera keeps the speaker's face below the caption band.
+// queue nod on "common" (3.14), the speaker lifts an open hand on "right project" (4.09) and chops it down on "wrong
+// location" (5.30). No words in the picture; the camera keeps the speaker's face below the caption band.
 function build() {
   let s = '<g id="cam">';
   s += '<rect x="-300" y="-300" width="1680" height="1800" fill="' + C.dusk + '"/>';
@@ -340,15 +340,15 @@ function frame(t) {
   // the two residents next in line: they turn to the speaker on "opposed" and nod on "common"
   rig('q1', {armL: [8, -8], armR: [-8, -10], head: 2 * Math.sin(t * 0.6) + 6 * turn + 7 * nod, look: 4 + 6 * turn, lookY: 4 * nod, blink: blink(t, 3.2, 0.3), breath: Math.sin(t * 2.0)});
   rig('q2', {armL: [10, -20], armR: [-10, -20], head: -3 - 6 * turn + 7 * nod, look: -3 - 6 * turn, lookY: 4 * nod, blink: blink(t, 4.1, 1.9), breath: Math.sin(t * 2.3 + 1)});
-  // the speaker speaks into the microphone; open hand on "right project" (4.01 s), chop on "wrong location" (5.48 s)
-  const up = popK(t, 4.01, 0.4) * (1 - seg(t, 5.28, 5.48));
-  const chop = E.io((t - 5.28) / 0.2) * (1 - seg(t, 6.6, 7.1));
+  // the speaker speaks into the microphone; open hand on "right project" (4.09 s, 30.27), chop on "wrong location" (5.30 s, 31.48)
+  const up = popK(t, 4.09, 0.4) * (1 - seg(t, 5.12, 5.3));
+  const chop = E.io((t - 5.12) / 0.18) * (1 - seg(t, 6.6, 7.1));
   const talk = (t < 2.75 || (t > 2.95 && t < 6.9)) ? 1 : 0.15;
   rig('sp', {armL: [8, -6], armR: [-16 - 70 * up - 34 * chop, -30 - 100 * up + 60 * chop], head: -3 + 4 * up - 6 * chop + 2 * Math.sin(t * 1.1), look: -2, lookY: -3,
              blink: blink(t, 3.0, 2.4), mouth: talk * (0.3 + 0.5 * Math.abs(Math.sin(t * 10.5))), breath: Math.sin(t * 2.6)});
   // the camera pushes in on the speaker on "speakers" (1.10 s), then a hard cut to a close as the second sentence starts (2.93 s)
   let c = camMix(camAt(540, 860, 540, 860, 1.0), camAt(520, 780, 540, 800, 1.22), seg(t, 0.75, 1.45));
-  if (t >= 2.93) c = camMix(camAt(530, 800, 540, 860, 1.5), camAt(530, 790, 540, 860, 1.56), seg(t, 5.28, 5.7));
+  if (t >= 2.93) c = camMix(camAt(530, 800, 540, 860, 1.5), camAt(530, 790, 540, 860, 1.56), seg(t, 5.12, 5.54));
   camSet(c, 2 * Math.sin(t * 0.8));
 }
 const SECONDS = 9;

@@ -208,7 +208,7 @@ function rig(seconds, build, frame) {
 
 </script>
 <script>
-var KICK = "SPACEX WORKERS", HOOK = "Should SpaceX workers vote on SpaceX's tax break?";
+var KICK = "", HOOK = "Should SpaceX workers vote on SpaceX's tax break?";
 
 /* ---- round 1 helpers ---- */
 /* Two-bone reach for a person's arm. dx, dy: target from the shoulder in the person's own units.
@@ -325,12 +325,12 @@ var LOOKS = {
 };
 
 
-var PEAK = {workers: 1.11, vote: 1.5, brk: 3.03};
-var PUSH0 = 2.3;
+var PEAK = {should: 0.0, workers: 1.10, vote: 1.67, on: 2.03, brk: 3.20};
+var CUT = PEAK.on;                                // s6-b, the payoff hold on the posted page, cuts in on "on"
 var SC = 1.4, EYE = 250, NECK = EYE + 97 * SC;
 var BX = 452, BY = 172, M = 176 / 820;           // the posted agreement on the notice board, at 0.215 scale
 var V0 = {k: 1, fx: 540, fy: 250, sx: 540, sy: 250};
-// the end of the push: the posted page lands exactly where frame 0 shows the agreement
+// s6-b: the posted page framed exactly where frame 0 shows the agreement, locked off to the end
 var VE = {k: 1 / M, fx: BX + (540 - 120) * M, fy: BY + (600 - 112) * M, sx: 540, sy: 600};
 var S = {};
 function build() {
@@ -366,20 +366,21 @@ function build() {
   words(KICK, HOOK);
 }
 function frame(t) {
-  var push = Ease.io(seg(t, PUSH0, PEAK.brk));
-  setView(S.cam, mixView(V0, VE, push));
+  // s6-a locked off on the two neighbours; s6-b cuts to the posted page and holds it (the payoff hold, R3)
+  setView(S.cam, t >= CUT ? VE : V0);
   runPlan(S.A, t, 1);
-  attr(S.wins[2], "fill", t > 2.0 ? P.mudShade : P.salt);
-  // the worker lifts the badge on "workers" and raises the other hand on "vote"
+  // the worker lifts the badge on "workers" and raises the other hand on "vote", and keeps it up to the cut
   var show = Ease.back(seg(t, PEAK.workers - 0.4, PEAK.workers + 0.05));
-  var hand = Ease.back(seg(t, PEAK.vote - 0.38, PEAK.vote + 0.06)) * (1 - Ease.io(seg(t, 2.1, 2.6)));   // down again before the push
+  // after the cut the hand is down again, so no arm reaches into the held page's frame
+  var hand = t >= CUT ? 0 : Ease.back(seg(t, PEAK.vote - 0.38, PEAK.vote + 0.06));
   var aimL = [26, 154], aimR = ik(118 - 80, -150 - 14, 1);
   var lU = lerp(16, aimL[0], show), lF = lerp(-20, aimL[1], show), lH = lerp(0, -4, show);
   pose(S.W, t, {seed: 9, headR: 3 * hand, mouth: 0.1,
     lU: lU, lF: lF, lH: lH, rU: lerp(-12, aimR[0], hand), rF: lerp(16, aimR[1], hand), rH: lerp(0, 168 - aimR[0] - aimR[1], hand)});
-  // the neighbour turns to the raised hand
-  var look = Ease.io(seg(t, PEAK.vote, PEAK.vote + 0.4));
-  pose(S.N, t, {seed: 10, headR: -14 * look, headX: -9 * look, mouth: 0.1 + 0.2 * look,
+  // the neighbour glances at the badge on "workers", then turns to the raised hand on "vote"
+  var glance = Ease.io(seg(t, PEAK.workers - 0.1, PEAK.workers + 0.3));
+  var look = Ease.io(seg(t, PEAK.vote, PEAK.vote + 0.3));
+  pose(S.N, t, {seed: 10, headR: -5 * glance - 9 * look, headX: -3 * glance - 6 * look, mouth: 0.1 + 0.2 * look,
     lU: 12, lF: -14 + 3 * wave(t, 3.2), rU: -12, rF: 14 + 3 * wave(t, 2.6, 0.4)});
 }
 rig(12, build, frame);

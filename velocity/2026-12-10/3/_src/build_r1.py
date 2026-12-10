@@ -11,9 +11,10 @@ Layout rule for every scene (deck_reel.Scene.frame places the 1080x1350 plate at
   words sit inside scene x 180 to 850 (reel x 120 to 900 at any push).
 Prop words are 50 px or more (54 px in the reel), key numbers 84 px or more (90 px in the reel).
 
-PEAK times are seconds from each scene's start, estimated at 2.6 spoken words a second
-(/home/claude/work/d3/est.py). After the new voice exists, re-key every PEAK to its word's spoken
-time minus the scene's start and rebuild.
+PEAK times are seconds from each scene's start: the word's start in words.json (whisper, the
+recorded voice) minus the scene's start in animatic.json timeline.starts (0, 5.99, 10.98, 16.91,
+23.4, 32.04). Round 2 re-keyed them all. Labels sit at scene y 204 to 304 so the art's top fade
+(ART_FADE, to scene y 222) never dims their words and they stay above the caption box (reel 1038).
 """
 import json
 from pathlib import Path
@@ -177,8 +178,8 @@ var LOOKS = {
 
 # ------------------------------------------------------------------ scene 1: the tax break and the stamp
 S1 = r"""
-var PEAK = {billion: 2.65, campus: 4.0, yes: 5.15};
-var CUT = 4.25;                                   // s1-b starts on "Who"
+var PEAK = {billion: 2.48, campus: 3.96, who: 4.70, yes: 5.40};
+var CUT = PEAK.who;                               // s1-b starts on "Who"
 var VA = {k: 1, fx: 540, fy: 250, sx: 540, sy: 250};
 var VB = {k: 1.4, fx: 540, fy: 815, sx: 540, sy: 252};   // the approval box fills the stage
 var S = {};
@@ -189,7 +190,7 @@ function build() {
   for (var i = 0; i < 9; i++) el("path", {d: "M-200 " + (60 + i * 170) + " C300 " + (40 + i * 170) + " 700 " + (90 + i * 170) + " 1300 " + (70 + i * 170),
     stroke: P.mudShade, "stroke-width": 6, fill: "none"}, S.cam);
   S.A = agreement(S.cam);
-  S.tag = label(S.cam, 190, 188, [{s: "$24B", size: 84, w: @@W24@@}, {s: " · PER CITY NOTICE", size: 50, w: @@WCITY@@, fill: P.salt}]);
+  S.tag = label(S.cam, 190, 204, [{s: "$24B", size: 84, w: @@W24@@}, {s: " · PER CITY NOTICE", size: 50, w: @@WCITY@@, fill: P.salt}]);
   // the hand with the rubber stamp, screen-fixed, seen only in the close
   S.hand = el("g", {visibility: "hidden"}, svg);
   el("path", {d: "M560 150 C600 60 700 -20 820 -80 L960 -10 C840 40 700 110 640 190 Z", fill: P.teal, stroke: P.ink, "stroke-width": LW, "stroke-linejoin": "round"}, S.hand);
@@ -224,7 +225,7 @@ rig(12, build, frame);
 
 # ------------------------------------------------------------------ scene 2: who runs Starbase
 S2 = r"""
-var PEAK = {starbase: 1.11, two: 1.5, work: 3.42, spacex: 4.19};
+var PEAK = {who: 0.04, starbase: 0.68, two: 1.71, work: 3.56, spacex: 4.26};
 var SC = 1.35, EYE = 252, NECK = EYE + 97 * SC;
 var V0 = {k: 1, fx: 540, fy: 252, sx: 540, sy: 252};
 var V1 = {k: 1.2, fx: 690, fy: 252, sx: 560, sy: 252};   // the push toward the two who work for SpaceX
@@ -280,8 +281,8 @@ rig(12, build, frame);
 
 # ------------------------------------------------------------------ scene 3: the county will not hear it
 S3 = r"""
-var PEAK = {county: 1.5, voted: 2.65, three: 3.03, two: 3.8, against: 4.19, hearing: 5.34};
-var CUT = 2.1;                                    // s3-b, the wide on the vote, starts on "It"
+var PEAK = {spacex: 0.02, county: 1.51, it: 2.52, voted: 2.73, three: 3.13, two: 3.74, against: 4.00, hearing: 5.06};
+var CUT = PEAK.it;                                // s3-b, the wide on the vote, starts on "It"
 var SC = 1.25, EYE = 258, NECK = EYE + 97 * SC;
 var S = {};
 function build() {
@@ -345,7 +346,7 @@ function frame(t) {
   attr(S.b, "visibility", wide ? "visible" : "hidden");
   // s3-a: the folder slides in from the left and stops on "County"
   var x = lerp(-60, 430, Ease.out(seg(t, 0, PEAK.county)));
-  attr(S.folderA, "transform", "translate(" + x.toFixed(1) + " 284) scale(1.4) translate(0 -284)");
+  attr(S.folderA, "transform", "translate(" + x.toFixed(1) + " 296) scale(1.4) translate(0 -284)");
   // s3-b: the board counts the vote, then AGAINST lights
   digit(S.dL, S.flipL, t, PEAK.three, 3);
   digit(S.dR, S.flipR, t, PEAK.two, 2);
@@ -368,8 +369,8 @@ rig(12, build, frame);
 
 # ------------------------------------------------------------------ scene 4: what SpaceX promises
 S4 = r"""
-var PEAK = {promises: 1.5, five: 2.65, billion: 3.03, hundred: 4.19, jobs: 5.73};
-var CUT = 1.9;                                    // s4-b, the steel going up, starts on "At"
+var PEAK = {promises: 1.72, at: 2.42, five: 3.09, billion: 3.62, hundred: 5.08, jobs: 6.31};
+var CUT = PEAK.at;                                // s4-b, the steel going up, starts on "At"
 var S = {};
 function lattice(parent, x0, y0, x1, y1, vertical) {
   var d = "";
@@ -436,14 +437,14 @@ function build() {
   S.sparks = [];
   for (var i = 0; i < 10; i++) S.sparks.push(el("rect", {x: -3, y: -3, width: 6, height: 6, fill: P.orange, opacity: 0}, b));
   // the two labels, screen-fixed in the stage
-  S.money = label(svg, 186, 186, [{s: "$5B", size: 84, w: @@W5B@@}, {s: " · PER KRGV", size: 50, w: @@WKRGV@@, fill: P.salt}]);
+  S.money = label(svg, 186, 204, [{s: "$5B", size: 84, w: @@W5B@@}, {s: " · PER KRGV", size: 50, w: @@WKRGV@@, fill: P.salt}]);
   S.jobs = el("g", {class: "lbl", opacity: 0}, svg);
-  el("rect", {x: 560, y: 186, width: 282, height: 100, fill: P.nightShade, stroke: P.wall, "stroke-width": 3}, S.jobs);
-  txt(S.jobs, 576, 264, "100", {"font-family": "Archivo", "font-weight": 800, "font-stretch": "64%", "font-size": 84, fill: P.wall});
-  S.jobs._cx = 701; S.jobs._cy = 236;
+  el("rect", {x: 560, y: 204, width: 282, height: 100, fill: P.nightShade, stroke: P.wall, "stroke-width": 3}, S.jobs);
+  txt(S.jobs, 576, 282, "100", {"font-family": "Archivo", "font-weight": 800, "font-stretch": "64%", "font-size": 84, fill: P.wall});
+  S.jobs._cx = 701; S.jobs._cy = 254;
   S.hats = [];
   for (var r = 0; r < 10; r++) for (var q = 0; q < 10; q++) {
-    var hx = 700 + q * 13.6, hy = 200 + r * 8.2;
+    var hx = 700 + q * 13.6, hy = 218 + r * 8.2;
     S.hats.push(el("path", {d: "M" + (hx - 5.5) + " " + (hy + 3) + " C" + (hx - 5.5) + " " + (hy - 4) + " " + (hx + 5.5) + " " + (hy - 4) + " " + (hx + 5.5) + " " + (hy + 3) + " L" + (hx + 6.5) + " " + (hy + 4.5) + " L" + (hx - 6.5) + " " + (hy + 4.5) + " Z",
       fill: P.orange, opacity: 0}, S.jobs));
   }
@@ -487,8 +488,8 @@ rig(12, build, frame);
 
 # ------------------------------------------------------------------ scene 5: what Starbase gets
 S5 = r"""
-var PEAK = {deal: 1.88, over: 2.27, million: 4.19, n26: 5.34, y2051: 6.88};
-var CUT = 2.1;                                    // s5-b, the close on the payments tray, starts on "Over"
+var PEAK = {starbase: 0.10, side: 1.01, deal: 1.73, over: 2.31, million: 3.58, n26: 4.54, y2051: 7.09};
+var CUT = PEAK.over;                              // s5-b, the close on the payments tray, starts on "Over"
 var SC = 1.35, EYE = 232, NECK = EYE + 97 * SC;
 var CX = 300;                                     // the clerk
 var PM = 0.2;                                     // the agreement page held up, at 0.2 scale (164 x 280)
@@ -543,7 +544,7 @@ function build() {
   S.clip = el("g", {}, b);
   el("rect", {x: -50, y: -14, width: 100, height: 22, rx: 4, fill: P.night, stroke: P.ink, "stroke-width": 2.6}, S.clip);
   el("path", {d: "M-30 -14 L-22 -44 L22 -44 L30 -14", fill: "none", stroke: P.wallShade, "stroke-width": 5}, S.clip);
-  S.cash = label(svg, 184, 186, [{s: "OVER ", size: 50, w: @@WOVER@@}, {s: "$556M", size: 84, w: @@W556@@}, {s: " · PER KRGV", size: 50, w: @@WKRGV@@, fill: P.salt}]);
+  S.cash = label(svg, 184, 204, [{s: "OVER ", size: 50, w: @@WOVER@@}, {s: "$556M", size: 84, w: @@W556@@}, {s: " · PER KRGV", size: 50, w: @@WKRGV@@, fill: P.salt}]);
   words(KICK, HOOK);
 }
 function frame(t) {
@@ -584,12 +585,12 @@ rig(12, build, frame);
 
 # ------------------------------------------------------------------ scene 6: the question, and the loop back to frame 0
 S6 = r"""
-var PEAK = {workers: 1.11, vote: 1.5, brk: 3.03};
-var PUSH0 = 2.3;
+var PEAK = {should: 0.0, workers: 1.10, vote: 1.67, on: 2.03, brk: 3.20};
+var CUT = PEAK.on;                                // s6-b, the payoff hold on the posted page, cuts in on "on"
 var SC = 1.4, EYE = 250, NECK = EYE + 97 * SC;
 var BX = 452, BY = 172, M = 176 / 820;           // the posted agreement on the notice board, at 0.215 scale
 var V0 = {k: 1, fx: 540, fy: 250, sx: 540, sy: 250};
-// the end of the push: the posted page lands exactly where frame 0 shows the agreement
+// s6-b: the posted page framed exactly where frame 0 shows the agreement, locked off to the end
 var VE = {k: 1 / M, fx: BX + (540 - 120) * M, fy: BY + (600 - 112) * M, sx: 540, sy: 600};
 var S = {};
 function build() {
@@ -625,20 +626,21 @@ function build() {
   words(KICK, HOOK);
 }
 function frame(t) {
-  var push = Ease.io(seg(t, PUSH0, PEAK.brk));
-  setView(S.cam, mixView(V0, VE, push));
+  // s6-a locked off on the two neighbours; s6-b cuts to the posted page and holds it (the payoff hold, R3)
+  setView(S.cam, t >= CUT ? VE : V0);
   runPlan(S.A, t, 1);
-  attr(S.wins[2], "fill", t > 2.0 ? P.mudShade : P.salt);
-  // the worker lifts the badge on "workers" and raises the other hand on "vote"
+  // the worker lifts the badge on "workers" and raises the other hand on "vote", and keeps it up to the cut
   var show = Ease.back(seg(t, PEAK.workers - 0.4, PEAK.workers + 0.05));
-  var hand = Ease.back(seg(t, PEAK.vote - 0.38, PEAK.vote + 0.06)) * (1 - Ease.io(seg(t, 2.1, 2.6)));   // down again before the push
+  // after the cut the hand is down again, so no arm reaches into the held page's frame
+  var hand = t >= CUT ? 0 : Ease.back(seg(t, PEAK.vote - 0.38, PEAK.vote + 0.06));
   var aimL = [26, 154], aimR = ik(118 - 80, -150 - 14, 1);
   var lU = lerp(16, aimL[0], show), lF = lerp(-20, aimL[1], show), lH = lerp(0, -4, show);
   pose(S.W, t, {seed: 9, headR: 3 * hand, mouth: 0.1,
     lU: lU, lF: lF, lH: lH, rU: lerp(-12, aimR[0], hand), rF: lerp(16, aimR[1], hand), rH: lerp(0, 168 - aimR[0] - aimR[1], hand)});
-  // the neighbour turns to the raised hand
-  var look = Ease.io(seg(t, PEAK.vote, PEAK.vote + 0.4));
-  pose(S.N, t, {seed: 10, headR: -14 * look, headX: -9 * look, mouth: 0.1 + 0.2 * look,
+  // the neighbour glances at the badge on "workers", then turns to the raised hand on "vote"
+  var glance = Ease.io(seg(t, PEAK.workers - 0.1, PEAK.workers + 0.3));
+  var look = Ease.io(seg(t, PEAK.vote, PEAK.vote + 0.3));
+  pose(S.N, t, {seed: 10, headR: -5 * glance - 9 * look, headX: -3 * glance - 6 * look, mouth: 0.1 + 0.2 * look,
     lU: 12, lF: -14 + 3 * wave(t, 3.2), rU: -12, rF: 14 + 3 * wave(t, 2.6, 0.4)});
 }
 rig(12, build, frame);

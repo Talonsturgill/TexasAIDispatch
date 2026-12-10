@@ -325,8 +325,8 @@ var LOOKS = {
 };
 
 
-var PEAK = {promises: 1.5, five: 2.65, billion: 3.03, hundred: 4.19, jobs: 5.73};
-var CUT = 1.9;                                    // s4-b, the steel going up, starts on "At"
+var PEAK = {promises: 1.72, at: 2.42, five: 3.09, billion: 3.62, hundred: 5.08, jobs: 6.31};
+var CUT = PEAK.at;                                // s4-b, the steel going up, starts on "At"
 var S = {};
 function lattice(parent, x0, y0, x1, y1, vertical) {
   var d = "";
@@ -393,14 +393,14 @@ function build() {
   S.sparks = [];
   for (var i = 0; i < 10; i++) S.sparks.push(el("rect", {x: -3, y: -3, width: 6, height: 6, fill: P.orange, opacity: 0}, b));
   // the two labels, screen-fixed in the stage
-  S.money = label(svg, 186, 186, [{s: "$5B", size: 84, w: 110.9}, {s: " · PER KRGV", size: 50, w: 204.5, fill: P.salt}]);
+  S.money = label(svg, 186, 204, [{s: "$5B", size: 84, w: 110.9}, {s: " · PER KRGV", size: 50, w: 204.5, fill: P.salt}]);
   S.jobs = el("g", {class: "lbl", opacity: 0}, svg);
-  el("rect", {x: 560, y: 186, width: 282, height: 100, fill: P.nightShade, stroke: P.wall, "stroke-width": 3}, S.jobs);
-  txt(S.jobs, 576, 264, "100", {"font-family": "Archivo", "font-weight": 800, "font-stretch": "64%", "font-size": 84, fill: P.wall});
-  S.jobs._cx = 701; S.jobs._cy = 236;
+  el("rect", {x: 560, y: 204, width: 282, height: 100, fill: P.nightShade, stroke: P.wall, "stroke-width": 3}, S.jobs);
+  txt(S.jobs, 576, 282, "100", {"font-family": "Archivo", "font-weight": 800, "font-stretch": "64%", "font-size": 84, fill: P.wall});
+  S.jobs._cx = 701; S.jobs._cy = 254;
   S.hats = [];
   for (var r = 0; r < 10; r++) for (var q = 0; q < 10; q++) {
-    var hx = 700 + q * 13.6, hy = 200 + r * 8.2;
+    var hx = 700 + q * 13.6, hy = 218 + r * 8.2;
     S.hats.push(el("path", {d: "M" + (hx - 5.5) + " " + (hy + 3) + " C" + (hx - 5.5) + " " + (hy - 4) + " " + (hx + 5.5) + " " + (hy - 4) + " " + (hx + 5.5) + " " + (hy + 3) + " L" + (hx + 6.5) + " " + (hy + 4.5) + " L" + (hx - 6.5) + " " + (hy + 4.5) + " Z",
       fill: P.orange, opacity: 0}, S.jobs));
   }

@@ -1,9 +1,9 @@
 {
  "film_id": "velocity-2026-12-10-3",
  "proposition": "Starbase's commission, two of whose three members work for SpaceX, approved a tax break for SpaceX's $24 billion AI campus 22 days after Cameron County voted 3 to 2 against even hearing a separate county break.",
- "payoff_frame": "Outside Starbase city hall a worker with a badge raises a hand while the neighbour without one turns to look, and the camera pushes into the posted agreement.",
+ "payoff_frame": "The posted agreement with its orange check fills the frame and holds while the voice asks whether SpaceX workers should vote on SpaceX's tax break, the same page frame 0 opens on.",
  "hook_question": "Who said yes to SpaceX's tax break?",
- "hook_answered_at_s": 9.13,
+ "hook_answered_at_s": 9.55,
  "protagonist": {
   "cast_id": "starbase-commission",
   "named_in_line": "s2-l1",
@@ -37,6 +37,9 @@
   },
   "neighbour": {
    "named_as": "SpaceX workers"
+  },
+  "spacex-rep": {
+   "named_as": "SpaceX"
   }
  },
  "beats": [
@@ -49,9 +52,9 @@
      "line_id": "s1-l1",
      "text": "Tax break for SpaceX's $24 billion AI campus. Who said yes?",
      "start_s": 0.0,
-     "end_s": 5.71,
+     "end_s": 5.99,
      "accent_word": "billion",
-     "accent_word_s": 2.65,
+     "accent_word_s": 2.48,
      "claim_ids": [
       "c1",
       "c2"
@@ -60,27 +63,65 @@
       {
        "shot_id": "s1-a",
        "start_s": 0.0,
-       "duration_s": 4.25,
+       "duration_s": 4.7,
        "framing": "medium on a document",
        "what_the_viewer_sees": "The agreement lies on a desk with its site plan across the top: rows of spinning turbines, a gas line, an orange power line running into a computer hall. The tag $24B lands over it and the hall's server racks light up.",
        "what_it_adds_beyond_the_words": "Turbines feeding a computer hall show what the money builds, gas power for computing, and the empty approval box at the bottom waits to be filled.",
        "action": {
         "who": "the $24B tag",
         "verb": "lands on the site plan",
-        "peak_s": 2.65,
+        "peak_s": 2.48,
         "peak_word": "billion"
        },
        "characters": [],
        "props_and_labels": [
         {
          "id": "kicker-1",
+         "carries_words": "Tax break",
+         "text_on_screen": "TAX BREAK",
+         "in_frame": "the engine's kicker row, the whole scene"
+        },
+        {
+         "id": "headline-1",
          "carries_words": "Tax break for SpaceX's $24 billion AI campus",
-         "text_on_screen": "TAX BREAK / Tax break for SpaceX's $24 billion AI campus"
+         "text_on_screen": "Tax break for SpaceX's $24 billion AI campus",
+         "in_frame": "the engine's headline, the whole scene"
+        },
+        {
+         "id": "desk",
+         "carries_words": "Tax break",
+         "text_on_screen": "",
+         "in_frame": "the wood desk under the page, the whole shot"
+        },
+        {
+         "id": "agreement",
+         "carries_words": "Tax break",
+         "text_on_screen": "",
+         "in_frame": "the agreement page and its ruled text lines, the whole shot"
+        },
+        {
+         "id": "site-plan",
+         "carries_words": "AI campus",
+         "text_on_screen": "",
+         "in_frame": "turbines turning, the gas line and the orange power line, the whole shot"
+        },
+        {
+         "id": "computer-hall",
+         "carries_words": "AI campus",
+         "text_on_screen": "",
+         "in_frame": "the hall's racks, lit from 3.41 to 3.96 on campus"
+        },
+        {
+         "id": "approval-box",
+         "carries_words": "said yes",
+         "text_on_screen": "",
+         "in_frame": "the empty dashed box, the whole shot"
         },
         {
          "id": "tag-24b",
          "carries_words": "$24 billion",
-         "text_on_screen": "$24B · PER CITY NOTICE"
+         "text_on_screen": "$24B · PER CITY NOTICE",
+         "in_frame": "lands on billion at 2.48 and holds to the cut at 4.70"
         }
        ],
        "camera": {
@@ -99,23 +140,23 @@
         {
          "type": "sfx",
          "what": "soft electric hum rising",
-         "at_s": 3.8,
-         "why": "The computer hall powering on lands with campus."
+         "at_s": 3.41,
+         "why": "The computer hall's racks light up as campus is said."
         }
        ],
        "caption_chunk": "Tax break for SpaceX's $24 billion AI campus"
       },
       {
        "shot_id": "s1-b",
-       "start_s": 4.25,
-       "duration_s": 1.46,
+       "start_s": 4.7,
+       "duration_s": 1.29,
        "framing": "close on the approval box",
-       "what_the_viewer_sees": "Close on the approval box. A hand with a rubber stamp hovers, rises and slams down. An orange check fills the box.",
+       "what_the_viewer_sees": "Close on the approval box. A hand with a rubber stamp comes in mid-swing, rises and slams down on yes. An orange check fills the box and the stamp lifts off the page.",
        "what_it_adds_beyond_the_words": "The decision is a single physical stamp, quick and final, and the hand has no face yet, which makes the next question land.",
        "action": {
         "who": "the stamp hand",
         "verb": "slams the stamp",
-        "peak_s": 5.15,
+        "peak_s": 5.4,
         "peak_word": "yes"
        },
        "characters": [
@@ -130,9 +171,40 @@
        ],
        "props_and_labels": [
         {
+         "id": "kicker-1",
+         "carries_words": "Tax break",
+         "text_on_screen": "TAX BREAK",
+         "in_frame": "the engine's kicker row, the whole scene"
+        },
+        {
+         "id": "headline-1",
+         "carries_words": "Tax break for SpaceX's $24 billion AI campus",
+         "text_on_screen": "Tax break for SpaceX's $24 billion AI campus",
+         "in_frame": "the engine's headline, the whole scene"
+        },
+        {
+         "id": "agreement",
+         "carries_words": "Tax break",
+         "text_on_screen": "",
+         "in_frame": "the page's ruled lines and signature rules around the box, the whole shot"
+        },
+        {
+         "id": "approval-box",
+         "carries_words": "said yes",
+         "text_on_screen": "",
+         "in_frame": "the dashed box the stamp comes down on, the whole shot"
+        },
+        {
+         "id": "stamp",
+         "carries_words": "said yes",
+         "text_on_screen": "",
+         "in_frame": "the rubber stamp in the hand, slams on yes at 5.40"
+        },
+        {
          "id": "check-mark",
          "carries_words": "yes",
-         "text_on_screen": ""
+         "text_on_screen": "",
+         "in_frame": "the orange check, from 5.40 to the cut"
         }
        ],
        "camera": {
@@ -145,7 +217,7 @@
         {
          "type": "sfx",
          "what": "rubber stamp thump",
-         "at_s": 5.15,
+         "at_s": 5.4,
          "why": "The approval lands on the word yes."
         }
        ],
@@ -163,25 +235,25 @@
     {
      "line_id": "s2-l1",
      "text": "Who runs Starbase? Two of its three commissioners work for SpaceX.",
-     "start_s": 5.71,
-     "end_s": 10.46,
+     "start_s": 5.99,
+     "end_s": 10.98,
      "accent_word": "work",
-     "accent_word_s": 9.13,
+     "accent_word_s": 9.55,
      "claim_ids": [
       "c10"
      ],
      "shots": [
       {
        "shot_id": "s2-a",
-       "start_s": 5.71,
-       "duration_s": 4.75,
+       "start_s": 5.99,
+       "duration_s": 4.99,
        "framing": "medium wide on three people at a dais",
        "what_the_viewer_sees": "Three commissioners at the dais look up from their agendas. The camera pushes toward the two on the right, who each lift a work badge beside their face. The third turns to look at them.",
        "what_it_adds_beyond_the_words": "Work badges held up at the dais make the conflict physical, and the third member turning to look shows who is outnumbered.",
        "action": {
         "who": "two commissioners",
         "verb": "lift their work badges",
-        "peak_s": 9.13,
+        "peak_s": 9.55,
         "peak_word": "work"
        },
        "characters": [
@@ -224,13 +296,33 @@
        "props_and_labels": [
         {
          "id": "kicker-2",
+         "carries_words": "Who",
+         "text_on_screen": "WHO",
+         "in_frame": "the engine's kicker row, the whole scene"
+        },
+        {
+         "id": "headline-2",
          "carries_words": "Who runs Starbase",
-         "text_on_screen": "STARBASE / Who runs Starbase?"
+         "text_on_screen": "Who runs Starbase?",
+         "in_frame": "the engine's headline, the whole scene"
+        },
+        {
+         "id": "dais",
+         "carries_words": "runs Starbase",
+         "text_on_screen": "",
+         "in_frame": "the panelled wall, three tall chairs and the long desk, the whole shot"
+        },
+        {
+         "id": "agendas",
+         "carries_words": "runs Starbase",
+         "text_on_screen": "",
+         "in_frame": "the agenda pages under their hands, the whole shot"
         },
         {
          "id": "badges",
          "carries_words": "work for SpaceX",
-         "text_on_screen": ""
+         "text_on_screen": "",
+         "in_frame": "two work badges, face down until they go up on work at 9.55"
         }
        ],
        "camera": {
@@ -243,13 +335,13 @@
         {
          "type": "sfx",
          "what": "chairs creaking, papers lowered",
-         "at_s": 6.71,
+         "at_s": 6.67,
          "why": "Gives the dais a room sound as they look up."
         },
         {
          "type": "sfx",
          "what": "two soft clicks of badge reels",
-         "at_s": 9.13,
+         "at_s": 9.55,
          "why": "The badges land on the word work."
         }
        ],
@@ -267,38 +359,67 @@
     {
      "line_id": "s3-l1",
      "text": "SpaceX asked Cameron County too. It voted 3 to 2 against even a hearing.",
-     "start_s": 10.46,
-     "end_s": 16.37,
+     "start_s": 10.98,
+     "end_s": 16.91,
      "accent_word": "against",
-     "accent_word_s": 14.65,
+     "accent_word_s": 14.98,
      "claim_ids": [
       "c9"
      ],
      "shots": [
       {
        "shot_id": "s3-a",
-       "start_s": 10.46,
-       "duration_s": 2.1,
+       "start_s": 10.98,
+       "duration_s": 2.52,
        "framing": "insert on a bench top",
-       "what_the_viewer_sees": "A hand with an orange cuff pushes a request folder across the county's bench under the CAMERON COUNTY plaque.",
+       "what_the_viewer_sees": "A hand in a dark sleeve with an orange cuff pushes a request folder across the county's bench, under the CAMERON COUNTY plaque, and stops it on County.",
        "what_it_adds_beyond_the_words": "A separate folder on a separate bench shows this was its own request to a different government.",
        "action": {
         "who": "the requesting hand",
         "verb": "pushes the folder across the bench",
-        "peak_s": 11.96,
+        "peak_s": 12.49,
         "peak_word": "County"
        },
-       "characters": [],
+       "characters": [
+        {
+         "cast_id": "spacex-rep",
+         "acts_on_words": "SpaceX asked",
+         "verb": "pushes the request folder across the bench",
+         "objective": "Get the county to hear its own tax break request.",
+         "obstacle": "The court has not agreed to hear it.",
+         "entrance": "E1"
+        }
+       ],
        "props_and_labels": [
         {
          "id": "kicker-3",
+         "carries_words": "SpaceX",
+         "text_on_screen": "SPACEX",
+         "in_frame": "the engine's kicker row, the whole scene"
+        },
+        {
+         "id": "headline-3",
          "carries_words": "SpaceX asked Cameron County too",
-         "text_on_screen": "CAMERON COUNTY / SpaceX asked Cameron County too"
+         "text_on_screen": "SpaceX asked Cameron County too",
+         "in_frame": "the engine's headline, the whole scene"
+        },
+        {
+         "id": "bench",
+         "carries_words": "asked Cameron County",
+         "text_on_screen": "",
+         "in_frame": "the county's panelled wall and bench top, the whole shot"
         },
         {
          "id": "plaque",
          "carries_words": "Cameron County",
-         "text_on_screen": "CAMERON COUNTY"
+         "text_on_screen": "CAMERON COUNTY",
+         "in_frame": "on the wall above the bench, the whole shot"
+        },
+        {
+         "id": "folder",
+         "carries_words": "asked",
+         "text_on_screen": "",
+         "in_frame": "the request folder, pushed across and stopped on County at 12.49"
         }
        ],
        "camera": {
@@ -311,7 +432,7 @@
         {
          "type": "sfx",
          "what": "folder sliding on wood",
-         "at_s": 10.86,
+         "at_s": 10.98,
          "why": "The request is pushed across as the line starts."
         }
        ],
@@ -319,15 +440,15 @@
       },
       {
        "shot_id": "s3-b",
-       "start_s": 12.56,
-       "duration_s": 3.81,
+       "start_s": 13.5,
+       "duration_s": 3.41,
        "framing": "wide on the bench and vote board",
        "what_the_viewer_sees": "The presiding judge raises a gavel. The vote board flips to 3, then 2, and AGAINST lights in orange. The member on the right shakes their head and the gavel comes down.",
        "what_it_adds_beyond_the_words": "A split-flap board counting the tally makes the margin readable, and the gavel coming down on hearing closes the door.",
        "action": {
         "who": "the vote board",
         "verb": "flips to AGAINST",
-        "peak_s": 14.65,
+        "peak_s": 14.98,
         "peak_word": "against"
        },
        "characters": [
@@ -352,14 +473,46 @@
        ],
        "props_and_labels": [
         {
+         "id": "kicker-3",
+         "carries_words": "SpaceX",
+         "text_on_screen": "SPACEX",
+         "in_frame": "the engine's kicker row, the whole scene"
+        },
+        {
+         "id": "headline-3",
+         "carries_words": "SpaceX asked Cameron County too",
+         "text_on_screen": "SpaceX asked Cameron County too",
+         "in_frame": "the engine's headline, the whole scene"
+        },
+        {
+         "id": "court",
+         "carries_words": "Cameron County",
+         "text_on_screen": "",
+         "in_frame": "the panelled wall, two tall chairs and the bench, the whole shot"
+        },
+        {
+         "id": "folder",
+         "carries_words": "asked",
+         "text_on_screen": "",
+         "in_frame": "the request folder on the bench in front of the judge, the whole shot"
+        },
+        {
          "id": "tally",
          "carries_words": "3 to 2",
-         "text_on_screen": "3–2"
+         "text_on_screen": "3–2",
+         "in_frame": "the board reads 0–0, flips to 3 on three at 14.11 and 2 on two at 14.72"
         },
         {
          "id": "against",
          "carries_words": "against",
-         "text_on_screen": "AGAINST"
+         "text_on_screen": "AGAINST",
+         "in_frame": "lights in orange on against at 14.93"
+        },
+        {
+         "id": "gavel",
+         "carries_words": "hearing",
+         "text_on_screen": "",
+         "in_frame": "up on voted at 13.71, struck on hearing at 16.04"
         }
        ],
        "camera": {
@@ -372,13 +525,13 @@
         {
          "type": "sfx",
          "what": "split-flap clatter",
-         "at_s": 13.49,
-         "why": "Each digit lands on its number."
+         "at_s": 14.11,
+         "why": "Each digit lands on its number, three then two."
         },
         {
          "type": "sfx",
          "what": "gavel strike",
-         "at_s": 15.8,
+         "at_s": 16.04,
          "why": "The refusal lands on hearing."
         }
        ],
@@ -396,33 +549,58 @@
     {
      "line_id": "s4-l1",
      "text": "In return SpaceX promises. At least $5 billion and 100 full-time jobs.",
-     "start_s": 16.37,
-     "end_s": 22.66,
+     "start_s": 16.91,
+     "end_s": 23.4,
      "accent_word": "billion",
-     "accent_word_s": 19.4,
+     "accent_word_s": 20.53,
      "claim_ids": [
       "c4"
      ],
      "shots": [
       {
        "shot_id": "s4-a",
-       "start_s": 16.37,
-       "duration_s": 1.9,
+       "start_s": 16.91,
+       "duration_s": 2.42,
        "framing": "wide on the empty site at night",
        "what_the_viewer_sees": "A tower crane over the empty salt flat swings a steel beam up off the ground and into the light by the Gulf.",
        "what_it_adds_beyond_the_words": "The empty flat with survey flags shows the campus is still a promise, and the rising beam is the first piece of it.",
        "action": {
         "who": "the crane",
         "verb": "lifts the first beam",
-        "peak_s": 17.87,
+        "peak_s": 18.63,
         "peak_word": "promises"
        },
        "characters": [],
        "props_and_labels": [
         {
          "id": "kicker-4",
+         "carries_words": "In return",
+         "text_on_screen": "IN RETURN",
+         "in_frame": "the engine's kicker row, the whole scene"
+        },
+        {
+         "id": "headline-4",
          "carries_words": "In return SpaceX promises",
-         "text_on_screen": "IN RETURN / In return SpaceX promises"
+         "text_on_screen": "In return SpaceX promises",
+         "in_frame": "the engine's headline, the whole scene"
+        },
+        {
+         "id": "site",
+         "carries_words": "SpaceX promises",
+         "text_on_screen": "",
+         "in_frame": "the night sky, the Gulf line, the empty salt flat and its survey flags, the whole shot"
+        },
+        {
+         "id": "crane",
+         "carries_words": "SpaceX promises",
+         "text_on_screen": "",
+         "in_frame": "the tower crane, jib, cab and cable, the whole shot"
+        },
+        {
+         "id": "beam-a",
+         "carries_words": "promises",
+         "text_on_screen": "",
+         "in_frame": "the steel beam on the hook, lifted into the light by promises at 18.63"
         }
        ],
        "camera": {
@@ -435,13 +613,13 @@
         {
          "type": "sfx",
          "what": "crane winch whine",
-         "at_s": 16.67,
+         "at_s": 16.91,
          "why": "The lift starts with the line."
         },
         {
          "type": "sfx",
          "what": "wind across the flat",
-         "at_s": 16.37,
+         "at_s": 16.91,
          "why": "Places the site on open coast at night."
         }
        ],
@@ -449,28 +627,60 @@
       },
       {
        "shot_id": "s4-b",
-       "start_s": 18.27,
-       "duration_s": 4.39,
+       "start_s": 19.33,
+       "duration_s": 4.07,
        "framing": "low wide on a steel frame",
        "what_the_viewer_sees": "A steel frame stands against the night. A second beam is lowered into the last gap and sparks fly at the joint. $5B lands, then 100, and a grid of orange hard hats fills one by one.",
        "what_it_adds_beyond_the_words": "The frame going up turns the investment into steel, and one hard hat per job counts the hundred out.",
        "action": {
         "who": "the $5B tag",
         "verb": "lands over the steel",
-        "peak_s": 19.4,
+        "peak_s": 20.53,
         "peak_word": "billion"
        },
        "characters": [],
        "props_and_labels": [
         {
+         "id": "kicker-4",
+         "carries_words": "In return",
+         "text_on_screen": "IN RETURN",
+         "in_frame": "the engine's kicker row, the whole scene"
+        },
+        {
+         "id": "headline-4",
+         "carries_words": "In return SpaceX promises",
+         "text_on_screen": "In return SpaceX promises",
+         "in_frame": "the engine's headline, the whole scene"
+        },
+        {
+         "id": "site",
+         "carries_words": "At least $5 billion",
+         "text_on_screen": "",
+         "in_frame": "the night sky, the Gulf line and the salt flat, the whole shot"
+        },
+        {
+         "id": "steel-frame",
+         "carries_words": "At least $5 billion",
+         "text_on_screen": "",
+         "in_frame": "four columns and five beams, the whole shot"
+        },
+        {
+         "id": "beam-b",
+         "carries_words": "$5 billion",
+         "text_on_screen": "",
+         "in_frame": "the second beam on its cable, seated on $5 at 20.0, sparks at the joint to 21.0"
+        },
+        {
          "id": "tag-5b",
          "carries_words": "$5 billion",
-         "text_on_screen": "$5B · PER KRGV"
+         "text_on_screen": "$5B · PER KRGV",
+         "in_frame": "lands on billion at 20.53 and holds to the scene's end"
         },
         {
          "id": "jobs-100",
          "carries_words": "100 full-time jobs",
-         "text_on_screen": "100"
+         "text_on_screen": "100",
+         "in_frame": "lands on 100 at 21.99, its 100 hard hats fill to jobs at 23.22"
         }
        ],
        "camera": {
@@ -483,13 +693,13 @@
         {
          "type": "sfx",
          "what": "beam seating with a clank",
-         "at_s": 19.02,
-         "why": "The beam lands on five."
+         "at_s": 20.0,
+         "why": "The beam seats on five."
         },
         {
          "type": "sfx",
          "what": "welding crackle",
-         "at_s": 19.17,
+         "at_s": 20.05,
          "why": "Sparks at the joint after the beam seats."
         }
        ],
@@ -507,25 +717,25 @@
     {
      "line_id": "s5-l1",
      "text": "Starbase's side of the deal. Over $556 million in 26 payments through 2051.",
-     "start_s": 22.66,
-     "end_s": 31.67,
+     "start_s": 23.4,
+     "end_s": 32.04,
      "accent_word": "million",
-     "accent_word_s": 26.85,
+     "accent_word_s": 26.98,
      "claim_ids": [
       "c6"
      ],
      "shots": [
       {
        "shot_id": "s5-a",
-       "start_s": 22.66,
-       "duration_s": 2.1,
+       "start_s": 23.4,
+       "duration_s": 2.31,
        "framing": "medium on a clerk behind a counter",
        "what_the_viewer_sees": "A city clerk behind the counter at Starbase city hall raises the signed agreement, the orange check visible, while the launch tower blinks in the window.",
        "what_it_adds_beyond_the_words": "The launch tower in the window keeps SpaceX in the room, and the clerk holding the signed page shows the city's copy of the agreement.",
        "action": {
         "who": "the clerk",
         "verb": "raises the signed agreement",
-        "peak_s": 24.54,
+        "peak_s": 25.13,
         "peak_word": "deal"
        },
        "characters": [
@@ -542,8 +752,33 @@
        "props_and_labels": [
         {
          "id": "kicker-5",
+         "carries_words": "Starbase's",
+         "text_on_screen": "STARBASE'S",
+         "in_frame": "the engine's kicker row, the whole scene"
+        },
+        {
+         "id": "headline-5",
          "carries_words": "Starbase's side of the deal",
-         "text_on_screen": "STARBASE'S SIDE / Starbase's side of the deal"
+         "text_on_screen": "Starbase's side of the deal",
+         "in_frame": "the engine's headline, the whole scene"
+        },
+        {
+         "id": "city-hall",
+         "carries_words": "Starbase's side",
+         "text_on_screen": "",
+         "in_frame": "the panelled wall and the counter at Starbase city hall, the whole shot"
+        },
+        {
+         "id": "window",
+         "carries_words": "Starbase's",
+         "text_on_screen": "",
+         "in_frame": "the window with the launch tower and its blinking light, the whole shot"
+        },
+        {
+         "id": "signed-agreement",
+         "carries_words": "deal",
+         "text_on_screen": "",
+         "in_frame": "the page with its site plan and orange check, raised beside the face by deal at 25.13"
         }
        ],
        "camera": {
@@ -556,36 +791,68 @@
         {
          "type": "sfx",
          "what": "paper lifted from a counter",
-         "at_s": 23.96,
-         "why": "The page rises before deal."
+         "at_s": 24.38,
+         "why": "The page rises from the counter before deal."
         }
        ],
        "caption_chunk": "Starbase's side of the deal"
       },
       {
        "shot_id": "s5-b",
-       "start_s": 24.76,
-       "duration_s": 6.91,
+       "start_s": 25.71,
+       "duration_s": 6.33,
        "framing": "close on a payments tray",
-       "what_the_viewer_sees": "Payment vouchers drop one by one into a tray on the counter until there are 26. OVER $556M lands beside the stack, and a binder clip snaps onto it.",
+       "what_the_viewer_sees": "Payment vouchers drop one by one into a tray on the counter, the first on Over and the 26th on 26. OVER $556M lands beside the stack on million, and a binder clip snaps onto it on 2051.",
        "what_it_adds_beyond_the_words": "Twenty six separate vouchers stacking up show the money arrives over many years rather than all at once.",
        "action": {
         "who": "the $556M tag",
         "verb": "lands beside the growing stack",
-        "peak_s": 26.85,
+        "peak_s": 26.98,
         "peak_word": "million"
        },
        "characters": [],
        "props_and_labels": [
         {
-         "id": "tag-556m",
-         "carries_words": "$556 million",
-         "text_on_screen": "OVER $556M · PER KRGV"
+         "id": "kicker-5",
+         "carries_words": "Starbase's",
+         "text_on_screen": "STARBASE'S",
+         "in_frame": "the engine's kicker row, the whole scene"
+        },
+        {
+         "id": "headline-5",
+         "carries_words": "Starbase's side of the deal",
+         "text_on_screen": "Starbase's side of the deal",
+         "in_frame": "the engine's headline, the whole scene"
+        },
+        {
+         "id": "counter",
+         "carries_words": "Starbase's side",
+         "text_on_screen": "",
+         "in_frame": "the panelled wall, the counter and the open ledger, the whole shot"
+        },
+        {
+         "id": "tray",
+         "carries_words": "payments",
+         "text_on_screen": "",
+         "in_frame": "the payments tray, the whole shot"
         },
         {
          "id": "vouchers",
          "carries_words": "26 payments",
-         "text_on_screen": ""
+         "text_on_screen": "",
+         "in_frame": "the first lands on Over at 25.71, the 26th on 26 at 27.94"
+        },
+        {
+         "id": "tag-556m",
+         "carries_words": "Over $556 million",
+         "text_on_screen": "OVER $556M · PER KRGV",
+         "in_frame": "lands on million at 26.98 and holds to the scene's end"
+        },
+        {
+         "id": "clip",
+         "carries_words": "through 2051",
+         "text_on_screen": "",
+         "in_frame": "drops and snaps shut on 2051 at 30.49"
         }
        ],
        "camera": {
@@ -598,13 +865,13 @@
         {
          "type": "sfx",
          "what": "paper ticks, one per voucher",
-         "at_s": 24.93,
-         "why": "Each payment lands with its own sound."
+         "at_s": 25.71,
+         "why": "Each payment lands with its own sound, from Over to 26."
         },
         {
          "type": "sfx",
          "what": "binder clip snap",
-         "at_s": 29.54,
+         "at_s": 30.49,
          "why": "The stack is closed on 2051."
         }
        ],
@@ -622,25 +889,25 @@
     {
      "line_id": "s6-l1",
      "text": "Should SpaceX workers vote on SpaceX's tax break?",
-     "start_s": 31.67,
-     "end_s": 35.35,
+     "start_s": 32.04,
+     "end_s": 36.16,
      "accent_word": "vote",
-     "accent_word_s": 33.17,
+     "accent_word_s": 33.71,
      "claim_ids": [
       "c10"
      ],
      "shots": [
       {
        "shot_id": "s6-a",
-       "start_s": 31.67,
-       "duration_s": 3.68,
-       "framing": "medium wide on two neighbours, pushing to the posted page",
-       "what_the_viewer_sees": "Outside city hall at night a worker lifts a work badge, then raises a hand. The neighbour beside them turns to look. The camera pushes into the agreement posted on the notice board until it fills the frame where the film began.",
-       "what_it_adds_beyond_the_words": "One neighbour has a badge and one does not, so the question is about who gets a say, and the push back to the page closes the loop.",
+       "start_s": 32.04,
+       "duration_s": 2.03,
+       "framing": "medium wide on two neighbours outside city hall",
+       "what_the_viewer_sees": "Outside city hall at night a worker lifts a work badge on workers, then raises a hand on vote. The neighbour beside them glances at the badge, then turns to the raised hand.",
+       "what_it_adds_beyond_the_words": "One neighbour has a badge and one does not, so the question is about who gets a say, and the posted agreement sits on its board between them.",
        "action": {
         "who": "the worker",
         "verb": "raises a hand",
-        "peak_s": 33.17,
+        "peak_s": 33.71,
         "peak_word": "vote"
        },
        "characters": [
@@ -654,36 +921,106 @@
         },
         {
          "cast_id": "neighbour",
-         "acts_on_words": "vote",
-         "verb": "turns to the raised hand",
+         "acts_on_words": "SpaceX workers",
+         "verb": "glances at the badge, then turns to the raised hand",
          "objective": "Weigh the worker's say.",
          "obstacle": "Has no badge.",
          "entrance": "E1",
-         "reacts_to": "the raised hand"
+         "reacts_to": "the badge and the raised hand"
         }
        ],
        "props_and_labels": [
         {
-         "id": "kicker-6",
+         "id": "headline-6",
          "carries_words": "Should SpaceX workers vote on SpaceX's tax break",
-         "text_on_screen": "SPACEX WORKERS / Should SpaceX workers vote on SpaceX's tax break?"
+         "text_on_screen": "Should SpaceX workers vote on SpaceX's tax break?",
+         "in_frame": "the engine's headline, the whole scene"
+        },
+        {
+         "id": "city-hall",
+         "carries_words": "vote",
+         "text_on_screen": "",
+         "in_frame": "the night sky, city hall's front with its lit windows and the sidewalk, the whole shot"
+        },
+        {
+         "id": "notice-board",
+         "carries_words": "tax break",
+         "text_on_screen": "",
+         "in_frame": "the board on its post with the agreement pinned to it, the whole shot"
+        },
+        {
+         "id": "badge",
+         "carries_words": "SpaceX workers",
+         "text_on_screen": "",
+         "in_frame": "the worker's badge, up beside the face by workers at 33.14"
         }
        ],
        "camera": {
-        "move": "push in to the posted agreement",
-        "motivated_by": "The question is about this agreement, so the camera ends on it."
+        "move": "locked off",
+        "motivated_by": "The raised hand and the turning head are the only motion, so they read at once."
        },
-       "carry_into_next_cut": "The posted page lands in frame 0's framing, so the loop restarts on the same page.",
-       "transition": "match cut on loop",
+       "carry_into_next_cut": "The board between them is what the cut goes to.",
+       "transition": "hard cut",
        "sound": [
         {
-         "type": "sfx",
+         "type": "ambience",
          "what": "street hum and a far launch pad generator",
-         "at_s": 31.67,
+         "at_s": 32.04,
          "why": "Places the question on the city's own street."
         }
        ],
-       "caption_chunk": "Should SpaceX workers vote on SpaceX's tax break?"
+       "caption_chunk": "Should SpaceX workers vote on"
+      },
+      {
+       "shot_id": "s6-b",
+       "start_s": 34.07,
+       "duration_s": 2.09,
+       "payoff_hold": true,
+       "framing": "full frame on the posted agreement, frame 0's framing",
+       "what_the_viewer_sees": "Hard cut on on to the posted agreement filling the frame, its site plan running and the orange check in the box, the board's teal edge and pin around it. It holds still to the last frame.",
+       "what_it_adds_beyond_the_words": "The question lands on the signed page itself, check already in the box, so the viewer weighs a done deal, and the page sits where frame 0 opened.",
+       "action": {
+        "who": "the cut",
+        "verb": "lands on the posted agreement",
+        "peak_s": 34.07,
+        "peak_word": "on"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "headline-6",
+         "carries_words": "Should SpaceX workers vote on SpaceX's tax break",
+         "text_on_screen": "Should SpaceX workers vote on SpaceX's tax break?",
+         "in_frame": "the engine's headline, the whole scene"
+        },
+        {
+         "id": "posted-agreement",
+         "carries_words": "SpaceX's tax break",
+         "text_on_screen": "",
+         "in_frame": "the page with turbines turning, lit racks and the orange check, the whole shot"
+        },
+        {
+         "id": "notice-board",
+         "carries_words": "tax break",
+         "text_on_screen": "",
+         "in_frame": "the board's teal edge, its orange pin, the post below and city hall's wall behind, the whole shot"
+        }
+       ],
+       "camera": {
+        "move": "locked off, the named payoff hold",
+        "motivated_by": "The payoff holds still so the question is read on the agreement itself."
+       },
+       "carry_into_next_cut": "The page lands where frame 0 shows it, so the replay starts on the same page.",
+       "transition": "match cut on loop",
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "street hum carries under the hold",
+         "at_s": 34.07,
+         "why": "The street sound carries over the cut so the hold stays outside city hall."
+        }
+       ],
+       "caption_chunk": "SpaceX's tax break?"
       }
      ]
     }
@@ -699,8 +1036,14 @@
  },
  "ending": {
   "last_line_id": "s6-l1",
-  "loops_to_frame_0": "Yes. The last push lands the posted agreement exactly where frame 0 shows it, a match cut on the same page; no fade to black."
+  "loops_to_frame_0": "Yes. The payoff hold frames the posted agreement exactly where frame 0 shows it, a match cut on the same page; no fade to black."
  },
- "length_s": 35.35,
- "timing_note": "All times are estimates at 2.6 words a second from each line's start, before the voice is re-recorded. Re-key PEAK times in each scene's script and every start_s, peak_s and accent_word_s here against words.json after recording."
+ "length_s": 36.16,
+ "timing_note": "Round 2. Every time is from words.json (whisper on the recorded voice) and animatic.json timeline.starts (0, 5.99, 10.98, 16.91, 23.4, 32.04, end 36.16). Lines span scene start to next scene start. Peaks are accent word starts. Each scene's PEAK constants in _src/build_r1.py equal word start minus scene start. Whisper writes 'A.I.' (two tokens to the timing check) for AI and 'worked' for work; the take transcript in animatic.mp4.render.json reads 'AI' and 'work'.",
+ "payoff_hold": {
+  "shot_id": "s6-b",
+  "start_s": 34.07,
+  "end_s": 36.16,
+  "seconds": 2.09
+ }
 }

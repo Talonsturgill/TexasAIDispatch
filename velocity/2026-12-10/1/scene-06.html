@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- velocity-2026-12-10-1 scene 6 of 6. The College Station ISD boardroom on December 10 (round 2, t = 0 at 35.90 s in the reel). 167 lands on "167" -->
+<!-- velocity-2026-12-10-1 scene 6 of 6. The College Station ISD boardroom on December 10 (round 3, t = 0 at 33.15 s in the reel). 167 lands on "167" -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -270,7 +270,7 @@ function pastureSVG(p, rise, gm, gf, noText) {
   s += gm.svg;
   s += '<g id="' + p + 'rs"><rect x="1273" y="770" width="14" height="230" fill="' + C.ink + '"/>' +
        '<rect x="1180" y="700" width="200" height="84" fill="' + C.oak + '" ' + ST + '/>' +
-       (noText ? '' : '<text id="' + p + 'rst" x="1280" y="760" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" style="font-stretch:70%" font-size="52" fill="' + C.cream + '" opacity="0">WELLBORN</text>') + '</g>';
+       (noText ? '' : '<text id="' + p + 'rst" x="1280" y="760" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" style="font-stretch:70%" font-size="52" textLength="172" lengthAdjust="spacingAndGlyphs" fill="' + C.cream + '" opacity="0">WELLBORN</text>') + '</g>';
   s += '<path d="M-300,866 Q270,882 540,866 Q810,850 1380,868 Q1700,880 2100,866" fill="none" ' + ST3 + '/>';
   s += '<path d="M-300,926 Q270,942 540,926 Q810,910 1380,928 Q1700,940 2100,926" fill="none" ' + ST3 + '/>';
   for (let k = 0; k < 10; k++) {
@@ -289,7 +289,7 @@ function dashCrawl(t) { document.querySelectorAll('.fd').forEach(e => e.setAttri
 
 </script>
 <script>
-// The College Station ISD boardroom on December 10 (round 2, t = 0 at 35.90 s in the reel). 167 lands on "167"
+// The College Station ISD boardroom on December 10 (round 3, t = 0 at 33.15 s in the reel). 167 lands on "167"
 // (0.14), the sourced UNOFFICIAL label on "unofficial" (1.26); the 42 sign-ups past the seats file to the door
 // and bunch there on "sign-ups" (2.51); 125 SEATS lands on "125" (3.90) and the seats fill row by row on "seats"
 // (5.19). In the pause before the question the camera dives through the window and lands on "What" (6.34) on
@@ -318,7 +318,7 @@ function build() {
   for (let i = 0; i < 42; i++) s += '<g id="qq' + i + '"><circle r="12" cy="-28" fill="' + C.accent + '" ' + ST3 + '/><path d="M-13,0 Q-13,-17 0,-17 Q13,-17 13,0Z" fill="' + C.accent + '" ' + ST3 + '/></g>';
   s += '</g>';
   s += '<g id="leads">' + leadSVG('ld167') + leadSVG('ld125') + '</g>';
-  s += '<g id="words">' + wordTag('tg167', 270, '167', 110, {mono: true, fill: C.accent}) + labelSVG('lab6', 640, 'UNOFFICIAL', 'PER WTAW') +
+  s += '<g id="words">' + wordTag('tg167', 270, '167', 110, {mono: true, fill: '#A8341C'}) + labelSVG('lab6', 640, 'UNOFFICIAL', 'PER WTAW') +
        tagSVG('tg125', 660, [{text: '125<tspan font-family="Archivo" font-weight="900" font-stretch="75%" style="font-stretch:75%" font-size="60"> SEATS</tspan>', size: 100, y: 88, mono: true}], {h: 112}) + '</g>';
   return s;
 }

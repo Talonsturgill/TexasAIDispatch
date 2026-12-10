@@ -270,7 +270,7 @@ function pastureSVG(p, rise, gm, gf, noText) {
   s += gm.svg;
   s += '<g id="' + p + 'rs"><rect x="1273" y="770" width="14" height="230" fill="' + C.ink + '"/>' +
        '<rect x="1180" y="700" width="200" height="84" fill="' + C.oak + '" ' + ST + '/>' +
-       (noText ? '' : '<text id="' + p + 'rst" x="1280" y="760" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" style="font-stretch:70%" font-size="52" fill="' + C.cream + '" opacity="0">WELLBORN</text>') + '</g>';
+       (noText ? '' : '<text id="' + p + 'rst" x="1280" y="760" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" style="font-stretch:70%" font-size="52" textLength="172" lengthAdjust="spacingAndGlyphs" fill="' + C.cream + '" opacity="0">WELLBORN</text>') + '</g>';
   s += '<path d="M-300,866 Q270,882 540,866 Q810,850 1380,868 Q1700,880 2100,866" fill="none" ' + ST3 + '/>';
   s += '<path d="M-300,926 Q270,942 540,926 Q810,910 1380,928 Q1700,940 2100,926" fill="none" ' + ST3 + '/>';
   for (let k = 0; k < 10; k++) {
@@ -297,6 +297,10 @@ function build() {
   let s = '<g id="cam">';
   s += '<rect x="-300" y="-300" width="1800" height="2600" fill="' + C.cream + '"/>';
   s += '<rect x="-300" y="1580" width="1800" height="700" fill="' + C.wood + '" ' + ST + '/>';
+  // the application in flight: a plain envelope with a red seal. Drawn before the tray, so it lands behind the
+  // tray's front and STATE stays readable on 'state' (round 3, T4 and P7)
+  s += '<g id="env"><rect x="-110" y="-70" width="220" height="140" fill="' + C.cream + '" ' + ST + '/>' +
+       '<path d="M-110,-70 L0,10 L110,-70" fill="none" ' + ST3 + '/><circle cx="0" cy="8" r="16" fill="' + C.accent + '" ' + ST3 + '/></g>';
   // the state tray on its shelf; its letters sit in the strip while the camera holds on it
   s += '<rect x="600" y="420" width="300" height="16" fill="' + C.wood + '" ' + ST3 + '/>';
   s += '<g id="tray"><rect x="640" y="330" width="220" height="90" fill="' + C.straw + '" ' + ST + '/>' +
@@ -310,9 +314,6 @@ function build() {
          '<rect x="' + (x - 46) + '" y="1070" width="92" height="84" rx="10" fill="' + C.straw + '" ' + ST + '/>' +
          '<circle cx="' + x + '" cy="1102" r="9" fill="' + C.ink + '"/><rect x="' + (x - 4) + '" y="1104" width="8" height="24" fill="' + C.ink + '"/></g>';
   }
-  // the application in flight: a plain envelope with a red seal (the voice has already named TSMC)
-  s += '<g id="env"><rect x="-110" y="-70" width="220" height="140" fill="' + C.cream + '" ' + ST + '/>' +
-       '<path d="M-110,-70 L0,10 L110,-70" fill="none" ' + ST3 + '/><circle cx="0" cy="8" r="16" fill="' + C.accent + '" ' + ST3 + '/></g>';
   // the trustee holding the district's key
   const key = sx => '<g id="key"><circle cx="' + sx + '" cy="-96" r="20" fill="none" stroke="' + C.straw + '" stroke-width="9"/>' +
                     '<rect x="' + (sx - 5) + '" y="-176" width="10" height="64" fill="' + C.straw + '" ' + ST3 + '/>' +
@@ -329,7 +330,7 @@ const CA2 = camAt(540, 700, 540, 600, 1.0), CB2 = camAt(540, 1060, 540, 680, 1.0
 function frame(t) {
   // the envelope arcs in from the left and drops into the tray on "state" (1.36 s)
   const p = E.io((t + 0.2) / 1.56);
-  const ex = -170 + (750 - -170) * p, ey = 300 + (360 - 300) * p - 120 * Math.sin(p * Math.PI);
+  const ex = -170 + (750 - -170) * p, ey = 300 + (282 - 300) * p - 120 * Math.sin(p * Math.PI);
   const land = Math.sin(clamp((t - 1.36) / 0.3) * Math.PI);
   attr('env', 'transform', 'translate(' + ex.toFixed(1) + ' ' + ey.toFixed(1) + ') rotate(' + (-14 * (1 - p)).toFixed(2) + ') scale(' + (1 + 0.08 * land).toFixed(3) + ' ' + (1 - 0.12 * land).toFixed(3) + ')');
   tr('tray', 0, 6 * land);
@@ -343,8 +344,9 @@ function frame(t) {
   const watch = seg(t, 0.1, 1.2) * (1 - toDoor);
   rig('tr', {armL: [6 + 2 * Math.sin(t * 1.6), -8], armR: [-14 - 43 * lift, -40 - 53 * lift + 3 * Math.sin(t * 1.8)], head: -5 * watch + 4 * toDoor + 3 * lift, look: 10 * watch + 9 * toDoor, lookY: -9 * watch + 2 * lift,
              blink: blink(t, 3.7, 0.9), mouth: 0.08, breath: Math.sin(t * 2.1)});
-  // the same take tilts from the tray down to the door as the second sentence starts (1.75 to 2.05 s)
-  let c = camMix(CA2, CB2, seg(t, 1.75, 2.05));
+  // the same take tilts from the tray down to the door as the second sentence starts (1.95 to 2.20 s), so
+  // STATE holds in frame from 'state' (1.36) to the end of the word (1.99)
+  let c = camMix(CA2, CB2, seg(t, 1.95, 2.2));
   c = camMix(c, CB3, seg(t, 2.4, 4.6));
   camSet(c, 2 * Math.sin(t * 0.8));
   lead('ldA', 'tgA', 640, 1046, clamp(ka));

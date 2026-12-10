@@ -208,7 +208,7 @@ function rig(seconds, build, frame) {
 
 </script>
 <script>
-var KICK = "STARBASE'S SIDE", HOOK = "Starbase's side of the deal";
+var KICK = "STARBASE'S", HOOK = "Starbase's side of the deal";
 
 /* ---- round 1 helpers ---- */
 /* Two-bone reach for a person's arm. dx, dy: target from the shoulder in the person's own units.
@@ -325,8 +325,8 @@ var LOOKS = {
 };
 
 
-var PEAK = {deal: 1.88, over: 2.27, million: 4.19, n26: 5.34, y2051: 6.88};
-var CUT = 2.1;                                    // s5-b, the close on the payments tray, starts on "Over"
+var PEAK = {starbase: 0.10, side: 1.01, deal: 1.73, over: 2.31, million: 3.58, n26: 4.54, y2051: 7.09};
+var CUT = PEAK.over;                              // s5-b, the close on the payments tray, starts on "Over"
 var SC = 1.35, EYE = 232, NECK = EYE + 97 * SC;
 var CX = 300;                                     // the clerk
 var PM = 0.2;                                     // the agreement page held up, at 0.2 scale (164 x 280)
@@ -381,7 +381,7 @@ function build() {
   S.clip = el("g", {}, b);
   el("rect", {x: -50, y: -14, width: 100, height: 22, rx: 4, fill: P.night, stroke: P.ink, "stroke-width": 2.6}, S.clip);
   el("path", {d: "M-30 -14 L-22 -44 L22 -44 L30 -14", fill: "none", stroke: P.wallShade, "stroke-width": 5}, S.clip);
-  S.cash = label(svg, 184, 186, [{s: "OVER ", size: 50, w: 106.7}, {s: "$556M", size: 84, w: 200.6}, {s: " · PER KRGV", size: 50, w: 204.5, fill: P.salt}]);
+  S.cash = label(svg, 184, 204, [{s: "OVER ", size: 50, w: 106.7}, {s: "$556M", size: 84, w: 200.6}, {s: " · PER KRGV", size: 50, w: 204.5, fill: P.salt}]);
   words(KICK, HOOK);
 }
 function frame(t) {

@@ -270,7 +270,7 @@ function pastureSVG(p, rise, gm, gf, noText) {
   s += gm.svg;
   s += '<g id="' + p + 'rs"><rect x="1273" y="770" width="14" height="230" fill="' + C.ink + '"/>' +
        '<rect x="1180" y="700" width="200" height="84" fill="' + C.oak + '" ' + ST + '/>' +
-       (noText ? '' : '<text id="' + p + 'rst" x="1280" y="760" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" style="font-stretch:70%" font-size="52" fill="' + C.cream + '" opacity="0">WELLBORN</text>') + '</g>';
+       (noText ? '' : '<text id="' + p + 'rst" x="1280" y="760" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" style="font-stretch:70%" font-size="52" textLength="172" lengthAdjust="spacingAndGlyphs" fill="' + C.cream + '" opacity="0">WELLBORN</text>') + '</g>';
   s += '<path d="M-300,866 Q270,882 540,866 Q810,850 1380,868 Q1700,880 2100,866" fill="none" ' + ST3 + '/>';
   s += '<path d="M-300,926 Q270,942 540,926 Q810,910 1380,928 Q1700,940 2100,926" fill="none" ' + ST3 + '/>';
   for (let k = 0; k < 10; k++) {
@@ -332,26 +332,27 @@ function frame(t) {
   attr('rod', 'height', (140 + breathe).toFixed(1)); tr('phead', 0, breathe);
   const opsLevel = 108 + 3 * Math.sin(t * 3.1);
   attr('ops', 'y', (JB - 6 - opsLevel).toFixed(1)); attr('ops', 'height', opsLevel.toFixed(1));
-  const fill = popK(t, 1.84, 1.1);
+  const fill = popK(t, 1.78, 1.1);
   const bondLevel = 40 + 168 * Math.min(1.02, Math.max(0, fill)) + 2 * Math.sin(t * 4);
   attr('bond', 'y', (JB - 6 - bondLevel).toFixed(1)); attr('bond', 'height', bondLevel.toFixed(1));
-  // the jar tags: OPERATING already set as the scene opens, BONDS on "Bond" (0.56 s); both leave before the whip
+  // the jar tags: OPERATING already set as the scene opens, BONDS on "Bond" (0.22 s, 20.88); both leave before the whip
   const outA = 1 - seg(t, 2.75, 2.9);
-  const kO = popK(t, 0.25, 0.36), kB = popK(t, 0.56, 0.36);
+  const kO = 1, kB = popK(t, 0.22, 0.36);
   tagShow('tgO', kO, outA); tagShow('tgB', kB, outA);
-  // the hand rolls the blueprint up on "construction" (4.84 s): the sheet shortens upward into the roller
-  const roll = E.io((t - 4.29) / 0.55);
+  // the hand rolls the blueprint up on "construction" (4.97 s, 25.63): the sheet shortens upward into the roller,
+  // then the hand slides the rolled plan aside along the desk (5.05 to 5.55 s)
+  const roll = E.io((t - 4.42) / 0.55), aside = 150 * seg(t, 5.05, 5.55);
   const h = (JB - JT) * (1 - roll);
   attr('bp', 'transform', 'translate(0 ' + JT + ') scale(1 ' + Math.max(0.001, 1 - roll).toFixed(4) + ') translate(0 ' + (-JT) + ')');
   attr('bp', 'opacity', roll > 0.985 ? 0 : 1);
-  tr('roll', 0, 0);
-  tr('hand', BPX + BPW + 34 + 4 * Math.sin(t * 1.4), JT - 5 + 30 * Math.sin(roll * Math.PI) - 6 * roll);
+  tr('roll', aside, 0);
+  tr('hand', BPX + BPW + 34 + aside + 4 * Math.sin(t * 1.4), JT - 5 + 30 * Math.sin(roll * Math.PI) - 6 * roll);
   // the camera whips from the jars to the blueprint as the second sentence starts (2.80 to 3.10 s)
   camSet(camMix(CA4, CB4, seg(t, 2.8, 3.1)), 2 * Math.sin(t * 0.8));
   lead('ldO', 'tgO', 380, 452, clamp(kO) * outA);
   lead('ldB', 'tgB', 660, JT, clamp(kB) * outA);
-  // the sourced label lands once the plans are rolled away (5.25 s)
-  tagShow('lab4', popK(t, 5.25, 0.4));
+  // the sourced label lands on "isn't" (4.14 s, 24.80) so it reads about 1.5 s before the dissolve clears it
+  tagShow('lab4', popK(t, 4.14, 0.4));
 }
 const SECONDS = 9;
 
