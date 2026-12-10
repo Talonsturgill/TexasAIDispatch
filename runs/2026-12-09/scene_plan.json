@@ -1,19 +1,20 @@
 {
  "film_id": "texas-2026-12-09",
  "title": "The missing flight data",
- "proposition": "A Texas Tech team developed tools for Army aircraft maintenance, and in testing its neural networks restored 37 percent of missing and corrupted flight data, which leaves 63 percent not restored in that testing, per Texas Tech.",
+ "proposition": "A Texas Tech team developed tools for Army aircraft maintenance, and in testing its neural networks restored 37 percent of missing and corrupted flight data, per Texas Tech, which leaves 63 percent not restored in that testing.",
  "payoff_frame": "The flight record strip that opens the film, at the same scale and place as frame 0, with 7 of its 19 gaps inked blue and the rest still scarlet, labelled in testing, per Texas Tech, after the faceless leader card lifts away.",
  "hook_question": "What happened to the rest of the missing flight data?",
- "hook_on_screen": "37% OF MISSING FLIGHT DATA RESTORED IN TESTING",
- "hook_answered_at_s": 24.44,
+ "hook_on_screen": "37% of missing, corrupted data restored in testing",
+ "hook_answered_at_s": 40.64,
+ "hook_answered_note": "The rest is answered on 'still' (40.64 s), when record-left lands 63 OF 100 not restored in testing. The 37 at 23.06 s restates the hook and is not the answer (room round 2, note 63).",
  "hook_fully_answered_at_s": 41.88,
- "hook_answer": "Partly. 37 of every 100 missing or corrupted cells restored in testing, 63 of every 100 not restored in testing.",
+ "hook_answer": "Partly. 37 of every 100 missing and corrupted cells restored in testing, 63 of every 100 not restored in testing.",
  "protagonist": {
   "cast_id": "engineer-patel",
   "named_in_line": "s1-l1",
   "named_by": "a Texas Tech team",
   "objective": "Restore the missing and corrupted flight data the networks were tested on, so maintenance can be planned from it.",
-  "obstacle": "In testing the networks restored 37 of every 100 missing or corrupted cells, so 63 were not restored."
+  "obstacle": "In testing the networks restored 37 of every 100 missing and corrupted cells, so 63 were not restored."
  },
  "cast": {
   "engineer-patel": {
@@ -29,7 +30,7 @@
     "poses": {
      "device": "reading or showing the record in his hands",
      "present": "showing the monitor's line to the viewer",
-     "think": "weighing a result that falls short"
+     "think": "weighing a result that falls short, or a cost"
     },
     "banned_uses": [
      "never a pilot, crew member, maintainer or soldier (m3)",
@@ -62,7 +63,7 @@
   }
  },
  "key_idea_metaphors": {
-  "key_idea": "37 of every 100 missing or corrupted data points restored in testing, 63 not",
+  "key_idea": "37 of every 100 missing and corrupted data points restored in testing, 63 not",
   "candidates": [
    "a printed flight record strip with scarlet gaps that ink blue",
    "a 100 cell grid of missing data points, 37 inked blue and 63 ringed scarlet",
@@ -98,8 +99,8 @@
        "framing": "detail",
        "view": "record-hook",
        "look": "coded",
-       "what_the_viewer_sees": "Frame 0: the printed flight record strip, fully drawn, its 19 scarlet dashed gaps pulsing, with a scarlet MISSING key under it. The hook band types 37% OF MISSING FLIGHT DATA RESTORED IN TESTING above it, starting with '37%'.",
-       "what_it_adds_beyond_the_words": "What the story is about before any noun is spoken: a record shot with holes and a share of them restored in testing, so the viewer has a number and a hedge by 0.8 s.",
+       "what_the_viewer_sees": "Frame 0: the printed flight record strip, fully drawn, its 19 scarlet dashed gaps pulsing, with a scarlet MISSING key under it. PER TEXAS TECH sits at 40 px above the strip from frame 0, and the key reads MISSING OR CORRUPTED. The hook band types 37% of missing, corrupted data restored in testing above it, starting with '37%'.",
+       "what_it_adds_beyond_the_words": "What the story is about before any noun is spoken: a record shot with holes and a share of them restored in testing, credited to Texas Tech from frame 0, so the viewer has a number, a hedge and a source by 0.8 s.",
        "action": {
         "who": "the flight record strip",
         "verb": "pulses its scarlet gaps under the typing hook",
@@ -111,8 +112,8 @@
         {
          "id": "hook-text",
          "carries_words": "AI tools",
-         "text_on_screen": "37% OF MISSING FLIGHT DATA RESTORED IN TESTING",
-         "note": "TypeHook band, frame 0 to 3.4 s, claim c4 with the m2 hedge (m1 as amended)"
+         "text_on_screen": "37% of missing, corrupted data restored in testing",
+         "note": "TypeHook band, frame 0 to 3.4 s, claim c4 with the m2 hedge (m1 as amended, fact note 94)"
         },
         {
          "id": "record-strip",
@@ -123,15 +124,21 @@
         {
          "id": "key-missing",
          "carries_words": "Army aircraft maintenance",
-         "text_on_screen": "MISSING",
-         "note": "48 px scarlet key"
+         "text_on_screen": "MISSING OR CORRUPTED",
+         "note": "48 px scarlet key, fact note 94"
+        },
+        {
+         "id": "source-hook",
+         "carries_words": "a Texas Tech team",
+         "text_on_screen": "PER TEXAS TECH",
+         "note": "40 px from frame 0, fact note 95 (m12)"
         }
        ],
        "camera": {
         "move": "none, the coded view is locked",
         "motivated_by": "The strip and the typing hook carry the motion, so a still frame reads in a quarter second."
        },
-       "carry_into_next_cut": "Match: the strip on paper becomes the record in his hands on the cut at 1.25 s.",
+       "carry_into_next_cut": "Hard cut at 1.25 s from the strip to the researcher the voice names as the team, the record now a tablet in his hands.",
        "transition": "cut",
        "sound": [
         {
@@ -143,7 +150,7 @@
          "why": "A paper slide on frame 0 as the gapped strip is already pulsing under the typing hook, so the film opens on its object."
         }
        ],
-       "caption_chunk": "In Lubbock, / a Texas Tech team built"
+       "caption_chunk": "In Lubbock, / a Texas Tech team built AI tools"
       },
       {
        "shot_id": "s1-a",
@@ -186,18 +193,24 @@
         {
          "id": "hook-text",
          "carries_words": "AI tools",
-         "text_on_screen": "37% OF MISSING FLIGHT DATA RESTORED IN TESTING",
-         "note": "TypeHook band, frame 0 to 3.4 s, claim c4 with the m2 hedge (m1 as amended)"
+         "text_on_screen": "37% of missing, corrupted data restored in testing",
+         "note": "TypeHook band, frame 0 to 3.4 s, claim c4 with the m2 hedge (m1 as amended, fact note 94)"
+        },
+        {
+         "id": "tablet",
+         "carries_words": "AI tools",
+         "text_on_screen": "no text, the tablet's screen faces away from the viewer",
+         "note": "the device pose's painted tablet, frozen library art"
         }
        ],
        "camera": {
         "move": "push-in, lands on 'team' (1.93 s)",
         "motivated_by": "Travels to the researcher as the voice names the team."
        },
-       "carry_into_next_cut": "Cut-in on the same man: the reverse medium closes on him as he reads.",
+       "carry_into_next_cut": "Hard cut on 'Army' to the reverse medium on the same man as he reads.",
        "transition": "cut",
        "sound": [],
-       "caption_chunk": "a Texas Tech team built / AI tools / for Army aircraft maintenance."
+       "caption_chunk": "a Texas Tech team built AI tools / for Army aircraft maintenance."
       },
       {
        "shot_id": "s1-c",
@@ -208,13 +221,13 @@
        "look": "reverse",
        "stage_camera": {
         "move": "push-in",
-        "amount": 1.6
+        "amount": 1.3
        },
-       "what_the_viewer_sees": "A reverse (mirrored) medium on engineer-patel with a strong push-in (amount 1.6) toward his face as he reads the tablet, his eyes dropping to it on 'maintenance'. The ONE TOOL IS AI-ENABLED, PER TEXAS TECH, LUBBOCK plate lands at 3.6 s.",
+       "what_the_viewer_sees": "A reverse (mirrored) medium on engineer-patel with a push-in (amount 1.3) toward his face as he reads the tablet, then looks up from it to the lens on 'maintenance'. The ONE TOOL IS AI-ENABLED, PER TEXAS TECH, LUBBOCK plate lands at 3.6 s.",
        "what_it_adds_beyond_the_words": "That only one of the tools is called AI and that the institution is in Lubbock, so the voice's plural AI tools is narrowed by the source.",
        "action": {
         "who": "engineer-patel",
-        "verb": "looks down at the record",
+        "verb": "looks up from the record to the viewer",
         "peak_s": 4.46,
         "peak_word": "maintenance"
        },
@@ -222,16 +235,16 @@
         {
          "cast_id": "engineer-patel",
          "acts_on_words": "Army aircraft maintenance",
-         "verb": "looks down at the record",
+         "verb": "looks up from the record to the viewer",
          "pose_card_meaning": "device: reading or showing the record",
          "entrance": "E1",
-         "objective": "Read what the record holds.",
+         "objective": "Read what the record holds, then bring it to the viewer.",
          "obstacle": "Gaps where the data should be.",
          "pose_swaps": [
           {
            "at_word": "maintenance",
            "at_s": 4.46,
-           "to": "look:down"
+           "to": "look:camera"
           }
          ]
         }
@@ -243,14 +256,20 @@
          "text_on_screen": "ONE TOOL IS AI-ENABLED · PER TEXAS TECH, LUBBOCK",
          "board_event": "s1-card",
          "at_s": 3.6
+        },
+        {
+         "id": "tablet",
+         "carries_words": "Army aircraft maintenance",
+         "text_on_screen": "no text, the tablet's screen faces away from the viewer",
+         "note": "the device pose's painted tablet, frozen library art"
         }
        ],
        "camera": {
-        "move": "push-in, amount 1.6",
-        "motivated_by": "Closes on his eyes as they go to the record, ending at close size without the close look's seam."
+        "move": "push-in, amount 1.3",
+        "motivated_by": "Closes on his eyes as they come up from the record to the lens, ending near close size without the close look's seam."
        },
-       "carry_into_next_cut": "Eyeline: his look down carries into the medium where he still holds the record.",
-       "transition": "focus",
+       "carry_into_next_cut": "Eyeline: his look to the viewer carries into the medium where he still holds the record.",
+       "transition": "cut",
        "sound": [
         {
          "type": "sfx",
@@ -289,11 +308,11 @@
         "move": "push-in",
         "land_s": 5.8
        },
-       "what_the_viewer_sees": "engineer-patel in a medium, still holding the tablet, the camera pushing in to land on 'real' as he shakes his head.",
+       "what_the_viewer_sees": "engineer-patel in a medium, still holding the tablet, the camera pushing in to land on 'real' as he nods once.",
        "what_it_adds_beyond_the_words": "That the need is felt as a reaction to the record in his hands, a person before the count arrives.",
        "action": {
         "who": "engineer-patel",
-        "verb": "shakes his head over the record",
+        "verb": "nods over the record",
         "peak_s": 5.8,
         "peak_word": "real"
        },
@@ -301,27 +320,34 @@
         {
          "cast_id": "engineer-patel",
          "acts_on_words": "The need is real",
-         "verb": "shakes his head over the record",
+         "verb": "nods over the record",
          "pose_card_meaning": "device: reading or showing the record",
          "entrance": "E1",
-         "objective": "Judge how much the gaps matter.",
-         "obstacle": "A classroom record, far from any fleet.",
+         "objective": "Agree that the gaps matter.",
+         "obstacle": "The gaps in his record are only one team's view of the problem.",
          "pose_swaps": [
           {
            "at_word": "real",
            "at_s": 5.8,
-           "to": "shake"
+           "to": "nod"
           }
          ]
         }
        ],
-       "props_and_labels": [],
+       "props_and_labels": [
+        {
+         "id": "tablet",
+         "carries_words": "The need is real",
+         "text_on_screen": "no text, the tablet's screen faces away from the viewer",
+         "note": "the device pose's painted tablet, frozen library art"
+        }
+       ],
        "camera": {
         "move": "push-in, lands on 'real' (5.8 s)",
-        "motivated_by": "Pushes in to the head shake on the line's last word."
+        "motivated_by": "Pushes in to the nod on the line's last word."
        },
-       "carry_into_next_cut": "Hard cut on 'Federal' to the fleet, from the record in his hands to the aircraft it concerns.",
-       "transition": "focus",
+       "carry_into_next_cut": "Hard cut on Federal, topic turn from the record in his hands to GAO's separate count.",
+       "transition": "cut",
        "sound": [],
        "caption_chunk": "The need is real."
       },
@@ -332,12 +358,12 @@
        "framing": "detail",
        "view": "readiness",
        "look": "coded",
-       "what_the_viewer_sees": "27 identical generic aircraft glyphs draw on as outlines. From 6.5 s they fill scarlet one by one as a scarlet 96 px chip counts up, reading 25 OF 27 at 10.0 s on '25'. The 2 left fill grey on '27'. A 48 px legend reads MISSED GOAL and MET GOAL. The ARMY AND AIR FORCE AIRCRAFT, GAO TESTIMONY, MARCH 4TH plate sits at the left.",
-       "what_it_adds_beyond_the_words": "The size of the miss as a fleet a viewer can count, that it covers Air Force as well as Army aircraft together, and that the count comes from a GAO testimony dated March 4th, a separate source from Texas Tech.",
+       "what_the_viewer_sees": "27 identical type-neutral status tiles (rounded, no wings, rotor or tail) draw on as outlines. From 6.6 s they fill scarlet one by one with no count on screen. On '25' (10.06 s) a scarlet 96 px count, right aligned at x 900, lands as fixed text 25 OF 27. The 2 left fill grey on '27'. A 48 px legend reads MISSED FY 2024 GOAL and MET FY 2024 GOAL. The ARMY AND AIR FORCE AIRCRAFT, GAO TESTIMONY, MARCH 4TH plate sits at the left.",
+       "what_it_adds_beyond_the_words": "The size of the miss as 27 aircraft a viewer can count, that the goals were for fiscal year 2024, that it covers Air Force as well as Army aircraft together, and that the count comes from a GAO testimony dated March 4th, a separate source from Texas Tech.",
        "action": {
-        "who": "27 aircraft glyphs",
-        "verb": "fill scarlet one by one until the chip reads 25 OF 27",
-        "peak_s": 10.03,
+        "who": "the 25 OF 27 count",
+        "verb": "lands over the scarlet tiles",
+        "peak_s": 10.06,
         "peak_word": "25"
        },
        "characters": [],
@@ -352,30 +378,33 @@
         {
          "id": "chip-count",
          "carries_words": "25 of 27",
-         "text_on_screen": "0 OF 27 to 25 OF 27",
-         "note": "96 px scarlet, reads 25 OF 27 from 10.03 s"
+         "text_on_screen": "25 OF 27",
+         "note": "96 px scarlet, fixed text from shot t 3.70 (10.06 s), no count before it (room round 2, new change 1)"
         },
         {
          "id": "legend-missed",
          "carries_words": "missed readiness goals",
-         "text_on_screen": "MISSED GOAL"
+         "text_on_screen": "MISSED FY 2024 GOAL",
+         "note": "fact note 97"
         },
         {
          "id": "legend-met",
          "carries_words": "goals",
-         "text_on_screen": "MET GOAL"
+         "text_on_screen": "MET FY 2024 GOAL",
+         "note": "fact note 97"
         },
         {
-         "id": "fleet-27",
+         "id": "tiles-27",
          "carries_words": "27 aircraft",
-         "text_on_screen": "no text, 27 identical generic glyphs"
+         "text_on_screen": "no text, 27 identical type-neutral status tiles",
+         "note": "fact note 96, m8"
         }
        ],
        "camera": {
         "move": "none, the coded view is locked",
-        "motivated_by": "The glyphs fill one by one, so a still frame lets each be counted."
+        "motivated_by": "The tiles fill one by one and the count lands once, so a still frame lets each be counted."
        },
-       "carry_into_next_cut": "Hard cut, topic turn from the fleet to the people who worked on the tools.",
+       "carry_into_next_cut": "Hard cut, topic turn from GAO's count to the people who worked on the tools.",
        "transition": "cut",
        "sound": [
         {
@@ -384,10 +413,10 @@
          "wav": "assets/sfx/warning_bloom.wav",
          "event_id": "s2-grid",
          "at_s": 6.48,
-         "why": "The warning bloom starts the fleet filling scarlet on 'Federal', the moment GAO's count begins."
+         "why": "The warning bloom starts the status tiles filling scarlet on 'Federal', the moment GAO's count begins."
         }
        ],
-       "caption_chunk": "Federal auditors found / the Army and Air Force / missed readiness goals / for 25 of 27 aircraft."
+       "caption_chunk": "The need is real. / Federal auditors / found the Army and Air Force missed / readiness goals for 25 of 27 aircraft."
       }
      ]
     },
@@ -417,7 +446,7 @@
         "land_s": 13.06
        },
        "what_the_viewer_sees": "A two-shot look on student-nguyen (present pose) with the monitor behind and to the left. The camera pulls out to land on '18', revealing the screen as it types UNDERGRADUATE AND GRADUATE and then 3 CAPSTONE PROJECTS under Per Texas Tech. She gestures toward it on '18'. The MORE THAN 18 STUDENTS HELPED plate lands on 'More'.",
-       "what_it_adds_beyond_the_words": "Which students and what they did: undergraduates and graduates who contributed through 3 capstone projects, so the count reads as contributors and not the builders of the networks (m9).",
+       "what_it_adds_beyond_the_words": "Which students and what they did: undergraduates and graduates who contributed, and three capstone projects students completed, per Le, so the count reads as contributors and not the builders of the networks (m9).",
        "action": {
         "who": "student-nguyen",
         "verb": "gestures toward the roster",
@@ -432,7 +461,7 @@
          "pose_card_meaning": "present: pointing out the work",
          "entrance": "E1",
          "objective": "Show where the students fit.",
-         "obstacle": "The students contributed and did capstones; they did not build the models.",
+         "obstacle": "One student stands in for more than 18, and the roster is still typing behind her.",
          "pose_swaps": [
           {
            "at_word": "18",
@@ -463,7 +492,7 @@
         "move": "pull-out, lands on '18' (13.06 s)",
         "motivated_by": "Pulls back to reveal the roster as the voice counts the students."
        },
-       "carry_into_next_cut": "Eyeline: her gesture toward the work carries into the two shot, where she turns to the researcher.",
+       "carry_into_next_cut": "Hard cut on 'with' to the two shot, where she faces the researcher.",
        "transition": "cut",
        "sound": [
         {
@@ -475,7 +504,7 @@
          "why": "Lands with the MORE THAN 18 STUDENTS HELPED plate on 'More' as the roster starts typing."
         }
        ],
-       "caption_chunk": "More than 18 students / worked on it,"
+       "caption_chunk": "readiness goals for 25 of 27 aircraft. / More than 18 students worked / on it, with faculty and AVX"
       },
       {
        "shot_id": "s3-b",
@@ -487,11 +516,11 @@
        "stage_camera": {
         "move": "hold"
        },
-       "what_the_viewer_sees": "A two shot held still: student-nguyen at right faces left and looks to engineer-patel on 'faculty'; he faces her and nods. The students plate stays at the left.",
-       "what_it_adds_beyond_the_words": "That the students worked alongside the university's own researchers in one room, shown as a look and a nod rather than told.",
+       "what_the_viewer_sees": "A two shot held still: student-nguyen at right faces left toward engineer-patel, and he nods to her on 'faculty', the shot's only swap. The students plate stays at the left.",
+       "what_it_adds_beyond_the_words": "That the students contributed alongside the university's own researchers and faculty, shown as a look and a nod rather than told.",
        "action": {
-        "who": "student-nguyen and engineer-patel",
-        "verb": "look to each other and nod",
+        "who": "engineer-patel",
+        "verb": "nods to the student",
         "peak_s": 14.63,
         "peak_word": "faculty"
        },
@@ -499,18 +528,11 @@
         {
          "cast_id": "student-nguyen",
          "acts_on_words": "with faculty",
-         "verb": "looks to the researcher",
+         "verb": "faces the researcher and listens",
          "pose_card_meaning": "stand: listening, at work",
          "entrance": "E1",
          "objective": "Check in with the faculty.",
-         "obstacle": "The effort is spread over many people.",
-         "pose_swaps": [
-          {
-           "at_word": "faculty",
-           "at_s": 14.63,
-           "to": "look:engineer-patel"
-          }
-         ]
+         "obstacle": "The effort is spread over many people."
         },
         {
          "cast_id": "engineer-patel",
@@ -518,8 +540,8 @@
          "verb": "nods back to the student",
          "pose_card_meaning": "present: showing his work",
          "entrance": "E1",
-         "objective": "Keep the student on the work.",
-         "obstacle": "More than 18 students on one effort.",
+         "objective": "Acknowledge the student's part in the effort.",
+         "obstacle": "The effort is spread over more than 18 students, faculty and a partner company.",
          "pose_swaps": [
           {
            "at_word": "faculty",
@@ -540,12 +562,12 @@
        ],
        "camera": {
         "move": "hold",
-        "motivated_by": "A locked two shot keeps both people and the look between them in one frame."
+        "motivated_by": "A locked two shot keeps both people and the nod between them in one frame."
        },
-       "carry_into_next_cut": "Rack focus from the people to the monitor that names the partner.",
-       "transition": "focus",
+       "carry_into_next_cut": "Hard cut on 'AVX' to the monitor that names the partner.",
+       "transition": "cut",
        "sound": [],
-       "caption_chunk": "worked on it, / with faculty and AVX"
+       "caption_chunk": "on it, with faculty and AVX"
       },
       {
        "shot_id": "s3-c",
@@ -557,7 +579,7 @@
        "stage_camera": {
         "move": "hold"
        },
-       "what_the_viewer_sees": "An insert on the monitor, held, typing PARTNER COMPANY on 'AVX', AVX DEFENSE TECHNOLOGIES on 'Defense' and FORT WORTH on 'Fort', under Per Texas Tech. No person in the shot.",
+       "what_the_viewer_sees": "An insert on the monitor, held, typing PARTNER COMPANY on 'AVX', AVX DEFENSE TECHNOLOGIES on 'Defense' and FORT WORTH on 'Fort', under Per Texas Tech. The PARTNER AVX, FORT WORTH plate lands on 'AVX' in place of the students plate. No person in the shot.",
        "what_it_adds_beyond_the_words": "That AVX is a separate partner company based in another Texas city, kept apart from the students on its own screen (m9).",
        "action": {
         "who": "the monitor",
@@ -576,11 +598,12 @@
          "types": "type:1 on 'AVX' 15.285 s, type:2 on 'Defense' 15.715 s, type:3 on 'Fort' 16.78 s"
         },
         {
-         "id": "plate-s3-students",
-         "carries_words": "students",
-         "text_on_screen": "MORE THAN 18 STUDENTS HELPED · PER TEXAS TECH",
-         "board_event": "s3-students",
-         "note": "the scene's latest plate, still on screen"
+         "id": "plate-s3-avx",
+         "carries_words": "AVX Defense Technologies of Fort Worth",
+         "text_on_screen": "PARTNER AVX, FORT WORTH · PER TEXAS TECH",
+         "board_event": "s3-avx",
+         "at_s": 15.285,
+         "note": "room round 2, the students plate ends at 15.24 s"
         }
        ],
        "camera": {
@@ -588,9 +611,18 @@
         "motivated_by": "A held insert keeps the whole screen readable while it types."
        },
        "carry_into_next_cut": "Hard cut, topic turn from the people to the data on 'Some'.",
-       "transition": "focus",
-       "sound": [],
-       "caption_chunk": "with faculty and AVX / Defense Technologies of Fort Worth."
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "document parse",
+         "wav": "assets/sfx/document_parse.wav",
+         "event_id": "s3-avx",
+         "at_s": 15.285,
+         "why": "A document parse as the PARTNER AVX, FORT WORTH plate lands on 'AVX', so the partner gets its own label and the students' count never sits over it."
+        }
+       ],
+       "caption_chunk": "on it, with faculty and AVX / Defense Technologies of Fort Worth."
       }
      ]
     }
@@ -598,7 +630,7 @@
   },
   {
    "beat_id": "b2",
-   "summary": "The flight data the tools work on arrives missing or corrupted, so the networks learned its patterns and in testing restored 37 of every 100 missing cells.",
+   "summary": "Some flight data is missing or corrupted, and in testing Texas Tech's neural networks, which learn patterns from data, restored 37 of every 100 missing and corrupted cells.",
    "link_to_next": "THEREFORE",
    "lines": [
     {
@@ -620,7 +652,7 @@
        "framing": "detail",
        "view": "record-mechanism",
        "look": "coded",
-       "what_the_viewer_sees": "The coded mechanism. The gapped record scrolls in under its MISSING key on 'Some', the gaps pulsing. From 20.4 s a network of plain nodes lights over it as the strip dims. From 22.5 s a 10 by 10 grid of 100 scarlet ringed cells under MISSING AND CORRUPTED and IN TESTING inks 37 cells blue one by one, the 90 px counter reaching 37 OF 100 at 23.1 s on '37'. The 37% RESTORED IN TESTING plate lands on 'restored'.",
+       "what_the_viewer_sees": "The coded mechanism. The gapped record settles 24 px into place under its MISSING OR CORRUPTED key on 'Some', the gaps pulsing. From 20.4 s a network of plain nodes lights over it as the strip dims. From 22.5 s a 10 by 10 grid of 100 scarlet ringed cells under MISSING AND CORRUPTED and IN TESTING inks 37 cells blue one by one, the 90 px counter reaching 37 OF 100 at 23.1 s on '37'. The 37% RESTORED IN TESTING plate lands on 'restored'.",
        "what_it_adds_beyond_the_words": "How the restore works and how much it got back: a network between the gapped record and the result, and a share of 37 in every 100 cells, labelled in testing and per Texas Tech.",
        "action": {
         "who": "the missing cells",
@@ -640,7 +672,7 @@
         {
          "id": "key-missing",
          "carries_words": "missing or corrupted",
-         "text_on_screen": "MISSING"
+         "text_on_screen": "MISSING OR CORRUPTED"
         },
         {
          "id": "head-grid",
@@ -684,7 +716,7 @@
          "wav": "assets/sfx/warning_bloom.wav",
          "event_id": "s4-gaps",
          "at_s": 17.74,
-         "why": "Warning bloom as the gapped record scrolls in on 'Some', naming the gaps as the problem."
+         "why": "Warning bloom as the gapped record settles into place on 'Some', naming the gaps as the problem."
         },
         {
          "type": "sfx",
@@ -695,7 +727,7 @@
          "why": "A tile lock as the first missing cells ink blue on 'restored', the counter starting its climb to 37."
         }
        ],
-       "caption_chunk": "Some flight / data arrives missing or corrupted. / Neural networks learn its patterns / and restored 37 percent of it."
+       "caption_chunk": "Defense Technologies of Fort Worth. / Some flight data arrives / missing or corrupted. / Neural networks learn its patterns / and restored 37 percent of it."
       },
       {
        "shot_id": "s4-b",
@@ -706,9 +738,9 @@
        "look": "medium",
        "stage_camera": {
         "move": "push-in",
-        "amount": 1.6
+        "amount": 1.3
        },
-       "what_the_viewer_sees": "engineer-patel in a medium with a strong push-in (amount 1.6), holding the tablet. He nods once on 'it'. The 37% RESTORED IN TESTING plate is still at the left.",
+       "what_the_viewer_sees": "engineer-patel in a medium with a push-in (amount 1.3), holding the tablet. He nods once on 'it'. The 37% RESTORED IN TESTING plate is still at the left.",
        "what_it_adds_beyond_the_words": "How the result lands on the person who carries the record: a quiet acknowledgement, not a celebration, which leaves room for what is still open.",
        "action": {
         "who": "engineer-patel",
@@ -742,16 +774,22 @@
          "text_on_screen": "37% RESTORED IN TESTING · PER TEXAS TECH",
          "board_event": "s4-fill",
          "note": "held from 22.52 s"
+        },
+        {
+         "id": "tablet",
+         "carries_words": "flight data",
+         "text_on_screen": "no text, the tablet's screen faces away from the viewer",
+         "note": "the device pose's painted tablet, frozen library art"
         }
        ],
        "camera": {
-        "move": "push-in, amount 1.6",
+        "move": "push-in, amount 1.3",
         "motivated_by": "Closes on his face after the number, ending at close size without the close look's seam."
        },
-       "carry_into_next_cut": "Held anchor: the same man, pulled wide so the monitor behind him reads.",
+       "carry_into_next_cut": "Hard cut on 'same' to the same man without the tablet, wide so the monitor behind him reads.",
        "transition": "cut",
        "sound": [],
-       "caption_chunk": "and restored 37 percent of it. / The same models predicted unplanned"
+       "caption_chunk": "and restored 37 percent of it. / The same models predicted"
       }
      ]
     }
@@ -759,7 +797,7 @@
   },
   {
    "beat_id": "b3",
-   "summary": "Because the same models had learned that data, in testing they predicted unplanned and 480-hour phase maintenance, a second tool tracks engine life, and both tools were provided to the Army.",
+   "summary": "In testing the same networks also predicted unplanned and 480-hour phase maintenance actions, a second tool tracks engine life, and both tools were provided to the Army, per Texas Tech.",
    "link_to_next": "BUT",
    "lines": [
     {
@@ -785,11 +823,11 @@
         "move": "pull-out",
         "land_s": 25.51
        },
-       "what_the_viewer_sees": "A two-shot look on engineer-patel (present pose) with the monitor behind and to his left. The camera pulls out to land on 'predicted' as he gestures to the screen (show), which types PREDICTED IN TESTING on 'same' and UNPLANNED MAINTENANCE on 'unplanned' under Per Texas Tech.",
+       "what_the_viewer_sees": "A two-shot look on engineer-patel (present pose) with the monitor behind and to his left. He turns to the screen on 'same', and the camera pulls out to land on 'predicted' as he shows it to the viewer. The screen types PREDICTED IN TESTING on 'same' and UNPLANNED MAINTENANCE on 'unplanned' under Per Texas Tech.",
        "what_it_adds_beyond_the_words": "Where the models' output shows up, as lines on a screen that stay in testing, so 'predicted' is a forecast and not a repair done.",
        "action": {
         "who": "engineer-patel",
-        "verb": "shows the monitor",
+        "verb": "turns to the monitor, then shows it",
         "peak_s": 25.51,
         "peak_word": "predicted"
        },
@@ -797,13 +835,18 @@
         {
          "cast_id": "engineer-patel",
          "acts_on_words": "The same models predicted",
-         "verb": "gestures to the monitor",
+         "verb": "turns to the monitor, then shows it",
          "pose_card_meaning": "present: showing the monitor's line",
          "entrance": "E1",
          "objective": "Show what the models forecast.",
-         "obstacle": "A forecast made in testing.",
+         "obstacle": "The screen is still typing, so the forecast isn't there to show yet.",
          "reacts_to": "the predictions typing on the monitor",
          "pose_swaps": [
+          {
+           "at_word": "same",
+           "at_s": 24.97,
+           "to": "look:left"
+          },
           {
            "at_word": "predicted",
            "at_s": 25.51,
@@ -827,9 +870,9 @@
         "motivated_by": "Pulls back to reveal the screen as the predictions type."
        },
        "carry_into_next_cut": "Match: the monitor's PREDICTED line becomes the PREDICTED tab on the phase bar.",
-       "transition": "focus",
+       "transition": "cut",
        "sound": [],
-       "caption_chunk": "The same models predicted unplanned"
+       "caption_chunk": "The same models predicted / unplanned repairs"
       },
       {
        "shot_id": "s5-b",
@@ -838,11 +881,11 @@
        "framing": "detail",
        "view": "phase-meter",
        "look": "coded",
-       "what_the_viewer_sees": "A coded phase meter: a helicopter parked at the left, its rotor turning, above a bar with four tick marks. A scarlet UNPLANNED tab drops onto the bar on 'repairs'. The bar fills to a 90 px 480 marker on '480-hour', with HOUR PHASE under it, and a blue PREDICTED tab lands under the marker on 'maintenance'. The 480-HOUR PHASE IN TESTING plate lands with the marker.",
-       "what_it_adds_beyond_the_words": "That two kinds of maintenance were forecast, one unplanned and one at a set point labelled 480-hour phase, drawn as marks on a bar ahead of the aircraft.",
+       "what_the_viewer_sees": "A coded phase meter with no aircraft drawn: one 72 px 480-HOUR PHASE label above a bar with four tick marks. A scarlet UNPLANNED tab pops in under the bar at the left on 'repairs', apart from the label. The bar fills to its end on '480-hour', and a blue PREDICTED tab pops in place under its right end on 'maintenance'. The 480-HOUR PHASE IN TESTING plate lands with the full bar.",
+       "what_it_adds_beyond_the_words": "That two kinds of maintenance were forecast, one unplanned and one at a set point labelled 480-hour phase, drawn as separate marks so the unplanned tab never reads as part of the phase, with no aircraft type named.",
        "action": {
         "who": "the phase bar",
-        "verb": "fills to the 480 marker",
+        "verb": "fills to its 480-hour end",
         "peak_s": 27.7,
         "peak_word": "480-hour"
        },
@@ -859,36 +902,26 @@
          "id": "tab-unplanned",
          "carries_words": "unplanned repairs",
          "text_on_screen": "UNPLANNED",
-         "note": "lands on 'repairs' 26.39 s"
+         "note": "its own scarlet tab under the bar, left, pops on 'repairs' 26.395 s"
         },
         {
-         "id": "marker-480",
-         "carries_words": "480-hour",
-         "text_on_screen": "480",
-         "note": "90 px"
-        },
-        {
-         "id": "label-hour-phase",
-         "carries_words": "phase maintenance",
-         "text_on_screen": "HOUR PHASE"
+         "id": "label-480-phase",
+         "carries_words": "480-hour phase maintenance",
+         "text_on_screen": "480-HOUR PHASE",
+         "note": "72 px, one label above the bar"
         },
         {
          "id": "tab-predicted",
          "carries_words": "predicted",
          "text_on_screen": "PREDICTED",
-         "note": "lands on 'maintenance' 28.77 s, no accuracy figure (m11)"
-        },
-        {
-         "id": "heli-parked",
-         "carries_words": "phase maintenance",
-         "text_on_screen": "no text, one generic helicopter, parked"
+         "note": "pops in place on 'maintenance' 28.77 s, no accuracy figure (m11)"
         }
        ],
        "camera": {
         "move": "none, the coded view is locked",
         "motivated_by": "The tabs and the bar fill act inside a still frame."
        },
-       "carry_into_next_cut": "Held anchor: back to the researcher and the same monitor.",
+       "carry_into_next_cut": "Hard cut on 'So' back to the researcher and the same monitor.",
        "transition": "cut",
        "sound": [
         {
@@ -900,7 +933,7 @@
          "why": "Unfolds as the phase bar reaches the 480 marker and the 480-HOUR PHASE plate lands on '480-hour'."
         }
        ],
-       "caption_chunk": "The same models predicted unplanned / repairs / and the 480-hour phase maintenance."
+       "caption_chunk": "unplanned repairs / and the 480-hour phase maintenance."
       },
       {
        "shot_id": "s5-c",
@@ -928,7 +961,7 @@
          "pose_card_meaning": "present: showing the monitor's line",
          "entrance": "E1",
          "objective": "Point out what the models could flag.",
-         "obstacle": "It is a stated ability, not a field result.",
+         "obstacle": "The line is small on the screen behind him, so he has to point it out.",
          "reacts_to": "the weak parts line on the monitor",
          "pose_swaps": [
           {
@@ -967,8 +1000,8 @@
         "move": "hold",
         "motivated_by": "A still frame lets the point and the line read together."
        },
-       "carry_into_next_cut": "Cut on action: his point carries into the insert on that monitor.",
-       "transition": "focus",
+       "carry_into_next_cut": "Hard cut on 'parts' from his point to the insert on that monitor.",
+       "transition": "cut",
        "sound": [
         {
          "type": "sfx",
@@ -979,7 +1012,7 @@
          "why": "A pulse as the MAINTENANCE TEAMS plate lands on 'crews', naming who Johnston says could use it."
         }
        ],
-       "caption_chunk": "and the 480-hour phase maintenance. / So crews can find weak"
+       "caption_chunk": "and the 480-hour phase maintenance. / So crews can find weak parts"
       },
       {
        "shot_id": "s5-d",
@@ -1021,10 +1054,10 @@
         "move": "hold",
         "motivated_by": "A held insert keeps the whole screen readable while it types."
        },
-       "carry_into_next_cut": "Held anchor: the same monitor, now showing the second tool.",
+       "carry_into_next_cut": "Hard cut on 'second' to the researcher and the same monitor, now showing the second tool.",
        "transition": "cut",
        "sound": [],
-       "caption_chunk": "So crews can find weak / parts and schedule repairs early. / A second tool tracks how much life"
+       "caption_chunk": "So crews can find weak parts / and schedule repairs early. / A second tool tracks"
       }
      ]
     },
@@ -1051,11 +1084,11 @@
         "move": "pull-out",
         "land_s": 33.56
        },
-       "what_the_viewer_sees": "A two-shot look on engineer-patel (present pose) with the monitor behind him. The camera pulls out to land on 'tracks' as the screen types SECOND TOOL and CALLED PSV under Propulsion System Validator, and he explains it with an open hand on 'life'.",
+       "what_the_viewer_sees": "A two-shot look on engineer-patel (present pose) with the monitor behind him. He turns to the screen on 'second', and the camera pulls out to land on 'tracks' as it types SECOND TOOL and CALLED PSV under Propulsion System Validator. He explains it with an open hand on 'life'.",
        "what_it_adds_beyond_the_words": "The second tool's full name and its short form before the case appears, and that the page never calls this one AI (m10).",
        "action": {
         "who": "engineer-patel",
-        "verb": "explains the second tool",
+        "verb": "turns to the monitor, then explains the second tool",
         "peak_s": 34.22,
         "peak_word": "life"
        },
@@ -1063,13 +1096,18 @@
         {
          "cast_id": "engineer-patel",
          "acts_on_words": "A second tool",
-         "verb": "explains the tool on the monitor",
+         "verb": "turns to the monitor, then explains the tool on it",
          "pose_card_meaning": "present: showing the monitor's line",
          "entrance": "E1",
          "objective": "Introduce the engine tool.",
-         "obstacle": "It is a different tool from the AI one.",
+         "obstacle": "The viewer has only met the first tool, so the second needs its name on screen.",
          "reacts_to": "the second tool on the monitor",
          "pose_swaps": [
+          {
+           "at_word": "second",
+           "at_s": 33.09,
+           "to": "look:left"
+          },
           {
            "at_word": "life",
            "at_s": 34.22,
@@ -1092,10 +1130,10 @@
         "move": "pull-out, lands on 'tracks' (33.56 s)",
         "motivated_by": "Pulls back to reveal the screen naming the second tool."
        },
-       "carry_into_next_cut": "Match: the engine tool on the monitor becomes one engine on paper.",
-       "transition": "focus",
+       "carry_into_next_cut": "Hard cut on 'engine' from the engine tool on the monitor to one engine on paper.",
+       "transition": "cut",
        "sound": [],
-       "caption_chunk": "A second tool tracks how much life / an engine has left"
+       "caption_chunk": "A second tool tracks / how much life an engine has left"
       },
       {
        "shot_id": "s6-b",
@@ -1104,7 +1142,7 @@
        "framing": "detail",
        "view": "engine-life",
        "look": "coded",
-       "what_the_viewer_sees": "A coded engine on a cradle with a front output shaft and gearbox and an upturned exhaust, under ONE ENGINE. A blue LIFE LEFT bar drains on 'engine' and a MAINTENANCE RECOMMENDED card lands on 'recommends'. On 'Both' (37.2 s) the view changes to a case holding FSUI and PSV cards, labelled FSUI, PLANNING TOOL and PSV, ENGINE TOOL, which slides into place. A PROVIDED stamp lands on it on 'handed' (38.3 s) as the PROVIDED TO THE ARMY plate lands.",
+       "what_the_viewer_sees": "A coded engine on a cradle with a front output shaft and gearbox and an upturned exhaust, under ONE ENGINE. The exhaust is short and clears the ONE ENGINE rule. A blue LIFE LEFT bar drains on 'engine' and a MAINTENANCE RECOMMENDED card pops in place on 'recommends'. On 'Both' (37.2 s) the view changes to a case holding FSUI and PSV cards, labelled FSUI, PLANNING TOOL and PSV, ENGINE TOOL, which pops in place. A PROVIDED stamp lands on it on 'handed' (38.3 s) as the PROVIDED TO THE ARMY plate lands.",
        "what_it_adds_beyond_the_words": "What life left measures, that the tool's output is a recommendation, what FSUI and PSV are, and what the hand-off was: two tools in a case stamped provided, never fielded (m4).",
        "action": {
         "who": "the PROVIDED stamp",
@@ -1187,7 +1225,7 @@
          "why": "The hand-off thud as the PROVIDED stamp lands on the case of FSUI and PSV on 'handed'."
         }
        ],
-       "caption_chunk": "an engine has left / and recommends the maintenance. / Both tools have been handed to the Army."
+       "caption_chunk": "how much life an engine has left / and recommends the maintenance. / Both tools have been handed to the Army."
       }
      ]
     }
@@ -1217,7 +1255,7 @@
        "framing": "detail",
        "view": "record-left",
        "look": "coded",
-       "what_the_viewer_sees": "The 100 cell grid again, cut in on 'Most': the 37 blue cells dimmed and the other 63 ringed scarlet and pulsing. A scarlet 90 px counter climbs and lands on 63 OF 100 on 'still', with IN TESTING and FROM TEXAS TECH'S 37% at full strength from the first frame. The 63% NOT RESTORED IN TESTING, FROM TEXAS TECH'S 37% plate lands with the count.",
+       "what_the_viewer_sees": "The 100 cell grid again, cut in on 'Most': the 37 blue cells dimmed and the other 63 ringed scarlet and pulsing. A scarlet 90 px counter eases through the climb and lands on 63 OF 100 on 'still', with IN TESTING and FROM TEXAS TECH'S 37% at full strength from the first frame. The 63% NOT RESTORED IN TESTING, FROM TEXAS TECH'S 37% plate lands with the count.",
        "what_it_adds_beyond_the_words": "That what is left is a share a viewer can count, bigger than what was restored, and that this 63 is arithmetic on Texas Tech's own 37 in testing, not a final or fleet-wide figure.",
        "action": {
         "who": "the 63 scarlet cells",
@@ -1275,7 +1313,7 @@
          "why": "A break as the count lands on 63 OF 100 and the 63% NOT RESTORED plate lands on 'still'."
         }
        ],
-       "caption_chunk": "Most of the missing data still isn't"
+       "caption_chunk": "Both tools have been handed to the Army. / Most of the missing data / still isn't restored."
       },
       {
        "shot_id": "s7-b",
@@ -1286,9 +1324,9 @@
        "look": "medium",
        "stage_camera": {
         "move": "push-in",
-        "amount": 1.6
+        "amount": 1.3
        },
-       "what_the_viewer_sees": "engineer-patel in a medium with a strong push-in (amount 1.6), hand to chin (think pose). He shakes his head with a serious expression on 'restored'. The 63% plate stays at the left.",
+       "what_the_viewer_sees": "engineer-patel in a medium with a push-in (amount 1.3), hand to chin (think pose). He shakes his head with a serious expression on 'restored'. The 63% plate stays at the left.",
        "what_it_adds_beyond_the_words": "Who the shortfall weighs on: the person carrying the record reacts to what is still open, a person at the turn of the film.",
        "action": {
         "who": "engineer-patel",
@@ -1330,13 +1368,13 @@
         }
        ],
        "camera": {
-        "move": "push-in, amount 1.6",
+        "move": "push-in, amount 1.3",
         "motivated_by": "Closes on his face as the sentence turns."
        },
-       "carry_into_next_cut": "Rack focus from his face to the monitor typing who spends on upkeep.",
+       "carry_into_next_cut": "Hard cut on 'Agencies' from his face to the monitor typing who spends on upkeep.",
        "transition": "cut",
        "sound": [],
-       "caption_chunk": "Most of the missing data still isn't / restored."
+       "caption_chunk": "still isn't restored."
       }
      ]
     },
@@ -1391,8 +1429,8 @@
         "move": "hold",
         "motivated_by": "A held insert keeps the whole screen readable while it types."
        },
-       "carry_into_next_cut": "Held anchor: the same monitor, pulled back to the researcher.",
-       "transition": "focus",
+       "carry_into_next_cut": "Hard cut on 'dollars' to the researcher with the same monitor behind him.",
+       "transition": "cut",
        "sound": [
         {
          "type": "sfx",
@@ -1403,7 +1441,7 @@
          "why": "A count tick as the BILLIONS ON UPKEEP plate lands on 'billions' beside the typed agency lines."
         }
        ],
-       "caption_chunk": "Agencies spend billions / of dollars maintaining"
+       "caption_chunk": "still isn't restored. / Agencies spend billions of dollars"
       },
       {
        "shot_id": "s8-b",
@@ -1428,10 +1466,10 @@
          "cast_id": "engineer-patel",
          "acts_on_words": "maintaining aircraft",
          "verb": "leans back, serious",
-         "pose_card_meaning": "think: weighing a result that falls short",
+         "pose_card_meaning": "think: weighing what upkeep costs",
          "entrance": "E1",
          "objective": "Register what upkeep costs.",
-         "obstacle": "Nothing says these tools cut that cost.",
+         "obstacle": "The upkeep bill is far bigger than anything one classroom team controls.",
          "reacts_to": "the upkeep the monitor names",
          "pose_swaps": [
           {
@@ -1469,9 +1507,9 @@
         "motivated_by": "A still frame lets the lean read as the line ends."
        },
        "carry_into_next_cut": "Hard cut, topic turn to the person behind the project, landing on the opening strip.",
-       "transition": "focus",
+       "transition": "cut",
        "sound": [],
-       "caption_chunk": "of dollars maintaining / aircraft."
+       "caption_chunk": "Agencies spend billions of dollars / maintaining aircraft."
       }
      ]
     }
@@ -1500,11 +1538,11 @@
        "framing": "detail",
        "view": "leader-record",
        "look": "coded",
-       "what_the_viewer_sees": "The payoff hold on paper. The opening strip, at the same scale and place as frame 0, now with 7 of its 19 gaps blue and IN TESTING, PER TEXAS TECH under it. Above it a faceless card types DY LE (90 px) and PRINCIPAL INVESTIGATOR on 'leader', and a generic aircraft outline with no insignia draws on 'pilot'. On 'saving' (49.62 s) the card and outline lift away, the blue cells glow once, and the CHIEF INTEREST SAVING LIVES, PER TEXAS TECH plate lands. The strip holds to the last frame.",
-       "what_it_adds_beyond_the_words": "Who leads the work and his actual title, why the open gaps matter to him, and that the strip the film began with is only partly restored, in testing.",
+       "what_the_viewer_sees": "The payoff hold on paper. The opening strip, at the same scale and place as frame 0, now with 7 of its 19 gaps blue and IN TESTING, PER TEXAS TECH under it. Above it a faceless card types DY LE (90 px) and PRINCIPAL INVESTIGATOR from shot t 0.12, never an empty box, and a generic aircraft outline with no insignia draws on 'pilot'. On 'saving' (49.62 s) the blue cells glow once under the card and the CHIEF INTEREST SAVING LIVES, PER TEXAS TECH plate lands, with Dy Le's card still on screen. The card and outline lift away from 50.45 s, after the last word, and the bare strip holds to the last frame.",
+       "what_it_adds_beyond_the_words": "Who leads the work and his actual title, his stated chief interest, and that the strip the film began with is only partly restored, in testing.",
        "action": {
-        "who": "the leader card",
-        "verb": "lifts away off the strip",
+        "who": "the blue cells",
+        "verb": "glow once under the leader card",
         "peak_s": 49.62,
         "peak_word": "saving"
        },
@@ -1531,7 +1569,7 @@
          "id": "label-strip",
          "carries_words": "the point",
          "text_on_screen": "IN TESTING, PER TEXAS TECH",
-         "note": "full opacity from the first frame, ink (m2)"
+         "note": "40 px, centred at x 540, full opacity from the first frame, ink (m2)"
         },
         {
          "id": "plate-s9-pin",
@@ -1547,8 +1585,8 @@
         }
        ],
        "camera": {
-        "move": "none, the coded view is locked",
-        "motivated_by": "The strip has to sit exactly where frame 0 has it for the loop, so the card moves and the frame does not."
+        "move": "none in the episode, only the film camera's frozen slow drift",
+        "motivated_by": "The strip has to sit where frame 0 has it for the loop, so the card lifts in the tail and the episode adds no camera move."
        },
        "carry_into_next_cut": "Loop: the last frame is the frame 0 strip at the same scale and place, part blue now.",
        "transition": "cut",
@@ -1567,10 +1605,10 @@
          "wav": "assets/sfx/review_stamp.wav",
          "event_id": "s9-pin",
          "at_s": 49.62,
-         "why": "A stamp as the CHIEF INTEREST SAVING LIVES plate lands and the card lifts away on 'saving'."
+         "why": "A stamp as the CHIEF INTEREST SAVING LIVES plate lands and the blue cells glow on 'saving'."
         }
        ],
-       "caption_chunk": "The project leader, / a former Vietnamese Air Force pilot, / says the point is saving lives.",
+       "caption_chunk": "maintaining aircraft. / The project leader, / a former Vietnamese Air Force pilot, / says the point is saving lives.",
        "hold": "R3 named payoff hold, 6.08 s"
       }
      ]
@@ -1604,8 +1642,8 @@
   },
   {
    "n": 2,
-   "build": "Every close became a medium or a reverse with push-in amount 1.6 (s1-c, s4-b, s7-b). The close look's face painting showed a hard seam at its bottom edge.",
-   "plan_keeps": "The decision stands: each still ends at close size on the face on its word. This also clears note 43 (the seam)."
+   "build": "Every close became a medium or a reverse with a push-in (s1-c, s4-b, s7-b). The close look's face painting showed a hard seam at its bottom edge. Room round 2 cut the push amount from 1.6 to 1.3 for the painting's aliased edge (note 92).",
+   "plan_keeps": "The decision stands: each still ends near close size on the face on its word."
   },
   {
    "n": 3,
@@ -1625,29 +1663,39 @@
   {
    "n": 6,
    "build": "Engine defect, reported and not patched (frozen video-engine/src/stage/props.ts, `left = n - label.length - 1`): the monitor types n minus 1 characters of an unlabelled line. Every monitor line in the plan carries one trailing space so the whole word types.",
-   "plan_keeps": "The plan's text_on_screen gives the lines without the trailing space. See director note 1: stills at 32.3 and 43.3 s still show a missing last letter."
+   "plan_keeps": "The plan's text_on_screen gives the lines without the trailing space. Room round 2 confirmed whole words type at 32.50 and 43.50 s (note 93), so the old director note on a missing letter is closed."
   },
   {
    "n": 7,
    "build": "Engine defect, worked around in the episode only: DailyFilm's camera drift uncovered the unpainted 40 px gutter as a thin ink line at a frame edge on the coded views. FlightDataFilm.tsx now draws its paper and grid 120 px past every edge.",
    "plan_keeps": "The decision stands. This closes the navy bar part of note 45."
+  },
+  {
+   "n": 8,
+   "build": "Room round 2: s3 has its own labelled event at 'AVX Defense' (s3-avx, PARTNER AVX, FORT WORTH · PER TEXAS TECH, sound document_parse at 15.285 s). The students plate lasts 2.8 s and no longer sits over the AVX insert. The film has 15 sounds.",
+   "plan_keeps": "The decision stands: AVX is kept apart from the students (m9), now with its own plate."
+  },
+  {
+   "n": 9,
+   "build": "Room round 2: every focus transition became a cut (9 shots). Focus blurred the whole frame on key words. Carries that promised a rack focus (s3-b, s7-b) now name the hard cut and its word.",
+   "plan_keeps": "The decision stands: each cut lands 0.12 s before its word."
+  },
+  {
+   "n": 10,
+   "build": "Room round 2: s2-a nods on 'real' instead of shaking. s5-a turns to the monitor (look:left) on 'same' before showing it on 'predicted'. s6-a turns to the monitor on 'second' before explaining on 'life'.",
+   "plan_keeps": "The decision stands: the nod agrees with 'The need is real', and both two-shots look at the screen before they present it."
   }
  ],
  "director_notes": [
   {
-   "rule": "P7, T5",
-   "at": "s5-d 32.3 s, s8-a 43.3 s, monitor inserts",
-   "note": "The current stills show the last letter missing on fully typed lines: CAN FIND WEAK PART at 32.3 s (typed from 30.11 s) and CIVILIAN AGENCIE at 43.3 s (typed from 42.24 s). The trailing-space workaround for the props.ts n minus 1 defect (deviation 6) either predates these stills or doesn't work. Confirm on the next draft."
+   "rule": "R1",
+   "at": "s2-b, s4-a, s6-b",
+   "note": "These coded shots are longer than R1's static limit (5.96, 6.3 and 4.86 s) but are not static: s2-b fills a tile about every 0.14 s to 10.18 s, s4-a has three states (strip, network, grid), and s6-b changes view on 'Both'. Only s9-a is named as the R3 payoff hold. The 22nd shot that would split s6-b is barred because the lane allows at most a third of the shots coded."
   },
   {
    "rule": "T5, P7",
    "at": "s3-a, s5-a, s5-c, s6-a, s8-b",
    "note": "In the two-shots the monitor sits small behind the speaker, so its 40 px texture text renders a few pixels high at phone size (stills 13.3, 26.1, 30.5, 34.4, 44.5 s). The shots read through the person, the plate and the following insert, but muted viewers can't read those screens. The text size is set by frozen props.ts. The inserts (s3-c, s5-d, s8-a) carry readable text."
-  },
-  {
-   "rule": "m8",
-   "at": "s2-b",
-   "note": "The 27 identical glyphs read as swept-wing jets at phone size (still 10.3 s). That leans toward fighter aircraft, while GAO's 27 are Army and Air Force aircraft of many types. A rounder, more neutral pictogram would better fit 'silhouettes are generic and name no aircraft type'."
   },
   {
    "rule": "C11, P6",
@@ -1656,18 +1704,13 @@
   },
   {
    "rule": "C6",
-   "at": "s1-a 2.6 s, s1-c 4.46 s",
-   "note": "engineer-patel changes pose twice in sentence 1, holding up the record on 'AI' and looking down on 'maintenance'. Each stage shot must act (shot_plan.py), and the sentence spans two of them."
+   "at": "s1-a 2.6 s, s1-c 4.46 s, s5-a 24.97 and 25.51 s, s6-a 33.09 and 34.22 s",
+   "note": "engineer-patel changes pose twice in sentence 1, holding up the record on 'AI' and looking up from it to the lens on 'maintenance'. Deleting the s1-c cue left the reverse with no act, which lean.py check --plan refused, so look:camera replaced look:down as a visible change. The look-then-present pairs in s5-a and s6-a are also two swaps in one sentence."
   },
   {
    "rule": "L2",
    "at": "s1-b frame 0, s9-a last frame",
-   "note": "The strip matches in scale and place, but frame 0 carries the MISSING key under the strip, while the last frame carries IN TESTING, PER TEXAS TECH instead. The loop is a match on the object, with different text under it."
-  },
-  {
-   "rule": "P3",
-   "at": "s9-a 45.24 to 46.09 s",
-   "note": "For 0.85 s at the head of s9-a the leader card is an empty box until it types on 'leader' (still 46.0 s)."
+   "note": "The strip matches in place, but frame 0 carries the MISSING OR CORRUPTED key and PER TEXAS TECH, while the last frame carries IN TESTING, PER TEXAS TECH. The frozen film camera drift also grows the last frame's strip by about 8 percent (note 70). The loop is a match on the object, with different text under it."
   },
   {
    "rule": "A6",
@@ -1688,6 +1731,11 @@
    "rule": "L3",
    "at": "length",
    "note": "51.3 s is over L3's default. The daily band of 40 to 54 s in config/lean_routine.json governs, and the voice is locked."
+  },
+  {
+   "rule": "Built",
+   "at": "room round 2 new changes 1 to 6",
+   "note": "Built by the run lead. (1) readiness shows no count until shot t 3.70, then fixed 25 OF 27 on '25'. (2) s3-b has engineer-patel's nod on 'faculty' as its only swap, student-nguyen's look cue deleted. (3) s1-c cue is look:camera on 'maintenance', not a deletion, because lean.py check --plan refused a reverse where nothing acts. (4) leader-record's card lifts from shot t 5.21 (50.45 s), the glow stays on 'saving'. (5) Captions were not hand-split: lean.py fit_cues re-breaks each aligned sentence into the fewest cues that fit, never ending on an article, preposition, possessive or auxiliary, giving 30 cues with no gaps, shortest 0.71 s. The plan's caption_chunk fields come from out/dispatch/storyboard.json. (6) brief.json carries proposition_sourced, fact note 106's stake and the new hook in m1."
   }
  ]
 }

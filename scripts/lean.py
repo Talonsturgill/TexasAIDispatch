@@ -1133,40 +1133,81 @@ def caption_voice(board: dict) -> str:
 
 
 def fit_cues(cues: list[dict], words: list[dict], voice: str) -> list[dict]:
-    """Every cue fits the bar in two lines (playbook T2). A cue that does not is split at the word
-    boundary nearest its middle, each half timed from its own words, until all of them fit."""
-    out, cursor = [], 0
+    """Every cue fits the bar in two lines (playbook T2). The cues the alignment wrote are joined back into
+    sentences and each sentence is broken again as a whole, every cue timed from its own aligned words: the
+    fits, none shorter than half a second, no number torn from its noun, no cue ending on an article, a
+    preposition, a possessive or an auxiliary (T3), the fewest cues, none faster than 20 characters a second,
+    then even lengths with a break after a comma or before a joining word preferred. Breaking one cue at a time kept the alignment's own breaks, and they read wrong
+    on their own: "Some flight / data arrives", "how much life / an engine has left", which reads as an engine
+    leaving (December 9th edition, room round 2, T3). A cue that does not align keeps its text and times."""
+    no_end = {norm(x) for x in _NO_END}
+    units, cursor = [], 0
     for c in cues:
         toks = str(c["text"]).split()
         span = words[cursor:cursor + len(toks)]
-        aligned = len(span) == len(toks) and all(norm(w.get("word", "")) == norm(t) for w, t in zip(span, toks))
+        aligned = bool(toks) and len(span) == len(toks) and all(norm(w.get("word", "")) == norm(t) for w, t in zip(span, toks))
         if aligned:
             cursor += len(toks)
-        stack = [(toks, span if aligned else None, float(c["start"]), float(c["end"]))]
-        parts = []
-        while stack:
-            t, sp, a, b = stack.pop(0)
-            if len(caption_layout(" ".join(t), voice)[0]) <= 2 or len(t) < 2 or sp is None:
-                parts.append((t, a, b))
-                continue
-            def score(i):
-                # halves that fit first, then halves that each stay up half a second (T2, a lone
-                # "it," held 0.15 s and padded over the next cue on December 9th), then a break that
-                # keeps a number with its noun and an article or "of" with what follows (T3, "25 of"
-                # / "27 aircraft"), then the lower reading speed (T2, 20 characters a second), then a
-                # break after a comma, then the more even halves
-                cut_s = float(sp[i]["start"])
-                a_txt, b_txt = " ".join(t[:i]), " ".join(t[i:])
-                fits = (len(caption_layout(a_txt, voice)[0]) <= 2) + (len(caption_layout(b_txt, voice)[0]) <= 2)
-                short = (cut_s - 0.04 - a < CUE_MIN_S) + (b - cut_s < CUE_MIN_S)
-                cps = max(len(a_txt) / max(0.3, cut_s - 0.04 - a), len(b_txt) / max(0.3, b - cut_s))
-                return (-fits, short, 1 if splits_unit(t[i - 1], t[i]) else 0, round(cps, 1),
-                        0 if re.search(r"[,;:]$", t[i - 1]) else 1, abs(len(a_txt) - len(b_txt)))
-            k = min(range(1, len(t)), key=score)
-            cut = float(sp[k]["start"])
-            stack = [(t[:k], sp[:k], a, round(cut - 0.04, 3)), (t[k:], sp[k:], round(cut, 3), b)] + stack
-        for t, a, b in parts:
-            out.append({**c, "text": " ".join(t), "start": round(a, 3), "end": round(max(b, a + 0.3), 3)})
+        units.append((c, toks, span if aligned else None))
+    groups, cur = [], []
+    for u in units:
+        if u[2] is None:
+            if cur:
+                groups.append(cur)
+                cur = []
+            groups.append([u])
+            continue
+        cur.append(u)
+        if re.search(r"[.!?][\"')]*$", u[1][-1]):
+            groups.append(cur)
+            cur = []
+    if cur:
+        groups.append(cur)
+    out = []
+    for g in groups:
+        c0 = g[0][0]
+        if g[0][2] is None:
+            a, b = float(c0["start"]), float(c0["end"])
+            out.append({**c0, "text": " ".join(g[0][1]), "start": round(a, 3), "end": round(max(b, a + 0.3), 3)})
+            continue
+        toks = [t for u in g for t in u[1]]
+        sp = [w for u in g for w in u[2]]
+        n, a0, b0 = len(toks), float(c0["start"]), float(g[-1][0]["end"])
+        base_end, k = {}, 0
+        for u in g:
+            k += len(u[1])
+            base_end[k] = float(u[0]["end"])
+
+        def times(i, j):
+            start = a0 if i == 0 else float(sp[i]["start"])
+            if j == n:
+                return start, b0
+            end = float(sp[j]["start"]) - 0.04
+            return start, min(base_end.get(j, end), end)
+
+        def cost(i, j):
+            start, end = times(i, j)
+            txt = " ".join(toks[i:j])
+            unfit = 1 if j - i > 1 and len(caption_layout(txt, voice)[0]) > 2 else 0
+            short = 1 if end - start < CUE_MIN_S else 0
+            unit = 1 if j < n and (splits_unit(toks[j - 1], toks[j]) or (norm(toks[j - 1]) in no_end
+                                                                       and not re.search(r"[.!?,;:]$", toks[j - 1]))) else 0
+            fast = 1 if len(txt) / max(0.3, end - start) > CUE_CPS_MAX else 0
+            joint = 1 if j < n and (re.search(r"[,;:]$", toks[j - 1]) or norm(toks[j]) in _JOINS) else 0
+            return (unfit, short, unit, 1, fast, len(txt) ** 2 - CUE_JOIN_BONUS * joint)
+
+        best: list = [None] * (n + 1)
+        best[0] = ((0,) * 6, [])
+        for j in range(1, n + 1):
+            for i in range(j):
+                if best[i] is None:
+                    continue
+                tot = tuple(x + y for x, y in zip(best[i][0], cost(i, j)))
+                if best[j] is None or tot < best[j][0]:
+                    best[j] = (tot, best[i][1] + [(i, j)])
+        for i, j in best[n][1]:
+            start, end = times(i, j)
+            out.append({**c0, "text": " ".join(toks[i:j]), "start": round(start, 3), "end": round(max(end, start + 0.3), 3)})
     for i, c in enumerate(out):
         c["id"] = f"c{i + 1}"
         if i + 1 < len(out):
@@ -1181,8 +1222,20 @@ def fit_cues(cues: list[dict], words: list[dict], voice: str) -> list[dict]:
 
 
 CUE_MIN_S = 0.5          # playbook T2: no caption shorter than half a second
+CUE_CPS_MAX = 20.0       # playbook T2: a caption reads at no more than 20 characters a second
 CUE_BRIDGE_S = 0.4       # a silence shorter than this keeps the last caption up: no blank frame between cues
 _HOLD_NEXT = {"a", "an", "the", "of", "to", "for", "and", "or", "with", "by", "in", "on", "at", "from"}
+# a cue may well begin on one of these: a joining word starts the next thought (T3)
+_JOINS = {"and", "but", "so", "because", "how", "what", "which", "that", "who", "where", "when", "why",
+          "while", "with", "for", "to", "as", "if"}
+CUE_JOIN_BONUS = 300     # a break at a joint is worth this much evenness (in squared characters)
+# a cue never ends on one of these: the word belongs to what follows (T3, "still isn't / restored.")
+_NO_END = _HOLD_NEXT | {
+    "its", "his", "her", "their", "our", "your", "my", "this", "these", "those", "some", "each", "every", "no",
+    "how", "what", "which", "who", "than", "more", "most", "much", "many", "very", "not",
+    "is", "isn't", "are", "aren't", "was", "wasn't", "were", "weren't", "be", "been", "has", "have", "had",
+    "hasn't", "haven't", "will", "won't", "can", "can't", "could", "would", "should", "may", "might", "must",
+    "do", "does", "did", "don't", "doesn't", "didn't"}
 
 
 def splits_unit(left: str, right: str) -> bool:

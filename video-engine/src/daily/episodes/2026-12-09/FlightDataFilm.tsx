@@ -248,7 +248,8 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
         <g>
           <Grid P={P} />
           {/* right aligned: the plate's leader ends near x 246, y 540, and struck a left-set count (room round 2) */}
-          <Txt P={P} x={900} y={560} size={96} anchor="end" spacing={3} fill={p.accent2}>{`${turned} OF 27`}</Txt>
+          {/* the count arrives whole on the spoken "25" (shot t 3.70), never rolling through unspoken numbers (room round 2) */}
+          {t >= 3.7 && <Txt P={P} x={900} y={560} size={96} anchor="end" spacing={3} fill={p.accent2}>25 OF 27</Txt>}
           {Array.from({length: n}).map((_, i) => {
             const col = i % 6;
             const row = Math.floor(i / 6);
@@ -405,7 +406,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     }
     // ------------------------------------------------------------------ the payoff: the leader, faceless, then the opening strip alone
     case 'leader-record': {
-      const lift = accel(clamp01((t - 4.38) / 0.4));
+      const lift = accel(clamp01((t - 5.21) / 0.4));   // the card stays through "saving lives" (room round 2)
       const name = 'DY LE';
       const title = 'PRINCIPAL INVESTIGATOR';
       // the name types as the voice says "The project leader": the card is never an empty box (room round 1, P3)
@@ -419,12 +420,15 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           <Grid P={P} />
           <g transform={STRIP_T}>{stripRecord(P, t, {scroll: 0, fill: {start: -10, per: 0, dur: 0.01}, pulse: true, glow})}</g>
           <Txt P={P} x={540} y={STRIP_BOTTOM + 50} size={40} anchor="middle" spacing={1}>IN TESTING, PER TEXAS TECH</Txt>
+          {/* the card now stays through "saving lives", so it sits clear of the plate that lands on "saving": below the
+              plate (bottom near y 380, and the film's drift scales the view about 9% by the last frame) and right of
+              its leader (which ends near x 250), room round 2 */}
           {lift < 1 && (
-            <g opacity={1 - lift} transform={`translate(0 ${-60 * lift})`}>
-              <rect x={120} y={330} width={780} height={230} fill={p.paper} stroke={p.ink} strokeWidth={4} />
-              <Txt P={P} x={150} y={450} size={90} anchor="start" spacing={3}>{name.slice(0, nameN)}</Txt>
-              <Txt P={P} x={150} y={530} size={48} anchor="start" spacing={2}>{title.slice(0, titleN)}</Txt>
-              {outline > 0 && <Craft P={P} x={760} y={410} s={1.25} fill="none" draw={outline} />}
+            <g opacity={1 - lift} transform={`translate(0 ${-16 * lift})`}>
+              <rect x={280} y={442} width={620} height={132} fill={p.paper} stroke={p.ink} strokeWidth={4} />
+              <Txt P={P} x={310} y={512} size={64} anchor="start" spacing={3}>{name.slice(0, nameN)}</Txt>
+              <Txt P={P} x={310} y={558} size={34} anchor="start" spacing={2}>{title.slice(0, titleN)}</Txt>
+              {outline > 0 && <Craft P={P} x={830} y={482} s={0.8} fill="none" draw={outline} />}
             </g>
           )}
         </g>,
