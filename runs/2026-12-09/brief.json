@@ -1,0 +1,721 @@
+{
+  "film_id": "texas-2026-12-09",
+  "date": "2026-12-09",
+  "edition": "flight-data-1209",
+  "title": "The missing flight data",
+  "format": "Vertical 1080 by 1920, narrated, no end card. A stage film. The rigged library puppets engineer-patel and student-nguyen act on the classroom set, with coded drawings for the strip, the grid and the meters.",
+  "proposition": "Texas Tech researchers and AVX Defense Technologies developed tools for the Army, and in testing the neural networks restored 37 percent of missing and corrupted flight data, so 63 percent of it was not restored in that testing. The page is Texas Tech's own and the results are self-reported.",
+  "proposition_sourced": "Texas Tech researchers and AVX Defense Technologies developed tools for the Army, and in testing the neural networks restored 37 percent of missing and corrupted flight data, so 63 percent of it was not restored in that testing. The page is Texas Tech's own and the results are self-reported.",
+  "viewer": "A Texan in a phone feed with the sound on or off, who has never heard of a mission capable rate or a flight record. They already believe that when a university, the Army and AI share a headline the problem is handled. They come in expecting a win and should leave knowing what the tools did in testing, what they did not, and who says so.",
+  "stake": "Army and Air Force aircraft that missed their fiscal year 2024 mission capable rate goals (25 of 27, GAO testimony, March 4th, 2026), and a project leader who says his chief interest is saving lives. The film never claims these tools fix that.",
+  "payoff_frame": "The flight record strip that opens the film, laid under the faceless project leader card, with 37 of every 100 missing cells inked blue and 63 of every 100 still open, labelled in testing.",
+  "hook_question": "What happened to the rest of the missing flight data?",
+  "hook_answer": {
+    "first_answer_s": 24.59,
+    "first_answer_words": "restored 37 percent of it",
+    "answered_at_s": 43.83,
+    "answered_words": "Most of the missing data wasn't restored in that testing",
+    "answer": "Partly. 37 of every 100 in testing, and 63 of every 100 not restored in testing."
+  },
+  "mandatories": [
+    {
+      "id": "m1",
+      "rule": "H1 H2 H3 H4 H5",
+      "text": "The hook '37% of missing, corrupted data restored in testing' is on screen from frame 0 and held to at least 3.0 s, typed over the flight record strip with its scarlet gaps and PER TEXAS TECH under the band from frame 0 (the run lead's ruling after room round 1, December 10th, reworded in round 2 to carry c4's 'and corrupted', fact note 94). It is eight words, inside hook_words_max in config/lean_routine.json, and carries claim c4 with the m2 hedge. It never says Army flight data, which the source does not say. The first voice word starts at 0.24 s."
+    },
+    {
+      "id": "m2",
+      "rule": "claims.json cautions on 'restored 37 percent of it' and the 63 not restored in that testing, P4",
+      "text": "Every visual of the 37 of every 100 and the 63 of every 100 carries 'in testing' on screen beside it for as long as it is shown. Labels are l10 and l15 in loosenings. The strip is a drawing of a percentage and carries no real data values, tail numbers or part names."
+    },
+    {
+      "id": "m3",
+      "rule": "claims.json caution on 'crews can find weak parts'",
+      "text": "No pilot, flight crew or aircrew is drawn as a person anywhere. The only people on screen are the two stage puppets and the faceless leader card. Johnston's line about maintenance teams is drawn as a schedule and a flagged part with no crew."
+    },
+    {
+      "id": "m4",
+      "rule": "claims.json caution on 'handed to the Army' (c7)",
+      "text": "The tools are 'provided to the Army' and never shown fielded. Not on a flight line, not in a cockpit, not in a soldier's hands, not in service. The voice says 'handed to', so the label 'FSUI and PSV provided to the Army' carries it."
+    },
+    {
+      "id": "m5",
+      "rule": "claims.json caution on 'billions of dollars' (c10)",
+      "text": "No dollar figure, sign, amount, percent of cost or claimed saving anywhere. 'Billions' is Texas Tech's own framing, labelled per Texas Tech, and no number is drawn with it."
+    },
+    {
+      "id": "m6",
+      "rule": "owner law two in CLAUDE.md, claims.json caution on the project leader (c11)",
+      "text": "Dy Le appears only as a faceless leader card with his name and title. Henry Johnston appears only as a source credit in a label. No real person's likeness is drawn. The puppets engineer-patel and student-nguyen are stand-ins and are never labelled with a real person's name. No logo, seal or insignia of Texas Tech, the Army, GAO or AVX is drawn."
+    },
+    {
+      "id": "m7",
+      "rule": "playbook 6.4 cast from the words, C2",
+      "text": "engineer-patel is the protagonist and stands for the Texas Tech team's researcher, named by 'A team from Texas Tech' at 0.22 to 1.76 s, and may react on any line (the run lead's ruling, December 10th). student-nguyen is cast only from the sentence that names students, which starts at 13.46 s, and appears in no other line."
+    },
+    {
+      "id": "m8",
+      "rule": "claims.json cautions on 'federal auditors', '25 of 27' and 'the need is real' (c9, c25)",
+      "text": "The GAO figure is labelled 'GAO testimony, March 4th, 2026' and is never called an audit. 25 of 27 is Army and Air Force aircraft together and is never shown as Army-only. GAO's testimony never mentions Texas Tech, FSUI or AI, so nothing joins the 25 of 27 to the tools as a cure. The silhouettes are generic and name no aircraft type."
+    },
+    {
+      "id": "m9",
+      "rule": "claims.json cautions on 'more than 18 students' and 'with faculty and AVX' (c8, c16)",
+      "text": "Students are drawn contributing, with capstone sheets and a roster, and never as the builders of the networks. The label says contributed or helped. AVX is the partner company and is never drawn working beside the students."
+    },
+    {
+      "id": "m10",
+      "rule": "claims.json cautions on 'built AI tools' and 'In Lubbock' (c2, c6, c13)",
+      "text": "Only FSUI is called AI-enabled. The Propulsion System Validator is never labelled AI. Place is the institution, 'Texas Tech University, Lubbock', and the work is never captioned as done in Lubbock."
+    },
+    {
+      "id": "m11",
+      "rule": "claims.json caution on 'predicted unplanned repairs' (c4)",
+      "text": "No accuracy figure or error rate is shown for the maintenance predictions. The 480-hour phase label says 'in testing'. The 30 percent and 73 percent data volume results (c17) are not narrated and are not drawn."
+    },
+    {
+      "id": "m12",
+      "rule": "claims.json caution on source A",
+      "text": "Texas Tech's own college news post is the only source for the results and the hand-off. No independent party verified them. Test results and the billions framing carry 'per Texas Tech' on screen."
+    },
+    {
+      "id": "m13",
+      "rule": "L1 L2 R3 config film.credits_s 0",
+      "text": "No end card, no outro, no fade to black, no follow line. The last line is the payoff, the credits go in the post caption, and the last frame is the flight record strip that opens the film."
+    },
+    {
+      "id": "m14",
+      "rule": "CLAUDE.md voice, T1",
+      "text": "The voice is the corrected paid take of 145 words, recorded after room round 2 with fact notes 99 to 101 and the c11 wording, and is never edited, trimmed or time-stretched. Captions come from forced alignment on the final mix."
+    },
+    {
+      "id": "m15",
+      "rule": "house rules, BANNED_COPY in scripts/lean.py",
+      "text": "Every label and caption follows the house rules. No em or en dashes, no colons or semicolons, no emoji, straight quotes, ordinal dates, the contraction can't. GAO's own sentences carry em dashes (c9a), so they are paraphrased and never quoted on screen. If the command is named, print 'Army Aviation and Missile Command (AvMC)' exactly."
+    }
+  ],
+  "length_s": 55.58,
+  "length_note": "L3 in docs/video/PLAYBOOK.md sets 20 to 35 s by default, but the Texas daily lane's band is 40 to 54 s (config/lean_routine.json film.seconds_min 40, seconds_max 54, set November 30th, 2026) and that config governs. The voice is the corrected paid take recorded after room round 2 (fact notes 99 to 101 and the c11 wording), 145 words, inside film.words_min 115 and words_max 155, running from 0.22 s to 54.68 s. It can't be trimmed or time-stretched. The cut length is the last word plus film.story_tail_s 0.9, which is 55.58 s (mix.json duration_s 55.6), 1.58 s over the band's 54 s ceiling, a soft limit in lean.py recorded as build deviation 11, because trimming it needs another paid take. The film has no end card. The L3 clause for 45 to 60 s asks for a new fact every 4 to 5 s. This script has 9 sentences and roughly a dozen distinct facts across 54.5 s of speech, about one every 4.5 s, at 159.8 words a minute, just under the 160 to 185 of A11. The 3 s hold reaching 70 percent can't be measured before the cut exists, so the judge reads it from the final cut.",
+  "locked": {
+    "vo_script": "out/dispatch/vo_script.txt",
+    "words": 145,
+    "first_word_s": 0.22,
+    "last_word_end_s": 54.68,
+    "words_per_minute": 159.8,
+    "music_track": "deep_haze",
+    "music_source": "library"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Texas Tech's Institute for Materials, Manufacturing & Sustainment (IMMS) partnered with Fort Worth-based AVX Defense Technologies, under the U.S. Army's FleetSpace program funded by the Army Aviation and Missile Command (AvMC), to develop the FleetSpace User Interface (FSUI), an integrated operations and maintenance platform.",
+      "source": "https://www.depts.ttu.edu/coe/wcoenews/posts/2026/11/texas-tech-spearheads-us-army-aircraft-resilience.php",
+      "quote": "Texas Tech's Institute for Materials, Manufacturing & Sustainment (IMMS) partnered with Fort Worth-based AVX Defense Technologies, under the U.S. Army's FleetSpace program funded by the Army Aviation and Missile Command (AvMC), to develop the FleetSpace User Interface (FSUI), an integrated operations and maintenance platform.",
+      "script_lines": [
+        1,
+        3
+      ],
+      "role": "spoken. Names the Texas Tech IMMS and AVX Defense Technologies partnership under the Army FleetSpace program."
+    },
+    {
+      "id": "c2",
+      "text": "FSUI is a 3D-interactive, artificial intelligence-enabled decision-making tool intended for the Army's aviation operation, maintenance and sustainment planning.",
+      "source": "https://www.depts.ttu.edu/coe/wcoenews/posts/2026/11/texas-tech-spearheads-us-army-aircraft-resilience.php",
+      "quote": "FSUI is a 3D-interactive, artificial intelligence-enabled decision-making tool based on digitization, analytics, integration and intuitive display of data from disparate sources, intended for the Army's aviation operation, maintenance and sustainment planning.",
+      "script_lines": [
+        1
+      ],
+      "role": "spoken. The only thing the page calls AI-enabled is FSUI."
+    },
+    {
+      "id": "c3",
+      "text": "Texas Tech researchers developed algorithms for data fusion and flight operations and a predictive, data-driven maintenance model, using neural networks, which the page calls simplified models of interconnected units that mimic the processing ability of the human brain, to learn to recognize patterns and make decisions from data.",
+      "source": "https://www.depts.ttu.edu/coe/wcoenews/posts/2026/11/texas-tech-spearheads-us-army-aircraft-resilience.php",
+      "quote": "In addition to FSUI, Texas Tech researchers developed algorithms for data fusion and flight operations and a predictive, data-driven maintenance model. The methods use neural networks, or simplified models of interconnected units that mimic the processing ability of the human brain, to learn to recognize patterns and make decisions from data.",
+      "script_lines": [
+        1,
+        4
+      ],
+      "role": "spoken. Neural networks, the algorithms and the predictive maintenance model."
+    },
+    {
+      "id": "c4",
+      "text": "Researchers noted that in testing the networks predicted unplanned and 480-hour phase maintenance actions and restored 37% of missing and corrupted flight data.",
+      "source": "https://www.depts.ttu.edu/coe/wcoenews/posts/2026/11/texas-tech-spearheads-us-army-aircraft-resilience.php",
+      "quote": "Researchers noted the networks successfully captured complex interactions between aircraft input features and predicted unplanned and 480-hour phase maintenance actions, restored 37% of missing and corrupted flight data and reduced data volume by up to 30% and data files up to 73% in testing.",
+      "script_lines": [
+        4,
+        5,
+        7
+      ],
+      "role": "spoken. The 37 percent restored, the unplanned and 480-hour phase maintenance predictions, all in testing."
+    },
+    {
+      "id": "c5",
+      "text": "IMMS postdoctoral research associate Henry Johnston said the techniques and models allow maintenance teams to identify weak components, schedule repairs proactively and reduce downtime.",
+      "source": "https://www.depts.ttu.edu/coe/wcoenews/posts/2026/11/texas-tech-spearheads-us-army-aircraft-resilience.php",
+      "quote": "\"The developed techniques and models enable data-driven decision-making, allowing maintenance teams to identify weak components, schedule repairs proactively and reduce downtime,\" said Henry Johnston, an IMMS postdoctoral research associate. \"All of these benefits will increase availability of the Army aviation fleet.\"",
+      "script_lines": [
+        5
+      ],
+      "role": "spoken. A quote about what the techniques enable, not a reported field result."
+    },
+    {
+      "id": "c6",
+      "text": "The Texas Tech team also produced a Propulsion System Validator (PSV) that autonomously tracks the remaining useful life of aircraft engines and recommends maintenance actions interlinked with the aviation technical manual.",
+      "source": "https://www.depts.ttu.edu/coe/wcoenews/posts/2026/11/texas-tech-spearheads-us-army-aircraft-resilience.php",
+      "quote": "The Texas Tech team also produced a Propulsion System Validator (PSV). This technology provides military and civil aviation operators with two critical capabilities: autonomously tracking the remaining useful life of aircraft engines and recommending maintenance actions interlinked with the aviation technical manual.",
+      "script_lines": [
+        6
+      ],
+      "role": "spoken. The second tool, the Propulsion System Validator."
+    },
+    {
+      "id": "c7",
+      "text": "The FSUI and PSV have been provided to the Army, with FleetSpace demonstrated at the Army's annual Experimental Demonstration Gateway Event and PSV demonstrated at GE Aerospace.",
+      "source": "https://www.depts.ttu.edu/coe/wcoenews/posts/2026/11/texas-tech-spearheads-us-army-aircraft-resilience.php",
+      "quote": "The FSUI and PSV have been provided to the Army, with FleetSpace demonstrated at the Army's annual Experimental Demonstration Gateway Event and PSV at GE Aerospace, another company with which IMMS has established a working relationship.",
+      "script_lines": [
+        6
+      ],
+      "role": "spoken. The limit on 'handed to the Army'. Provided, not fielded."
+    },
+    {
+      "id": "c8",
+      "text": "Several Texas Tech researchers, faculty members and more than 18 undergraduate and graduate students contributed to the effort. The page does not say students built the neural networks. It credits the algorithms and model to 'Texas Tech researchers' and says only that students contributed and completed capstone projects (see c16).",
+      "source": "https://www.depts.ttu.edu/coe/wcoenews/posts/2026/11/texas-tech-spearheads-us-army-aircraft-resilience.php",
+      "quote": "Several Texas Tech researchers, faculty members and more than 18 undergraduate and graduate students contributed to the effort.",
+      "script_lines": [
+        3
+      ],
+      "role": "spoken. More than 18 students contributed. A limit, they are not the builders of the models."
+    },
+    {
+      "id": "c9",
+      "text": "GAO reported, based on its ongoing work on aircraft sustainment, that the Army and the Air Force did not meet their mission capable rate goals for fiscal year 2024 for 25 of the 27 aircraft that support military-related missions.",
+      "source": "https://files.gao.gov/reports/GAO-26-108888/index.html",
+      "quote": "The Army and the Air Force did not meet their mission capable rate goals for fiscal year 2024 for 25 of the 27 aircraft that support military-related missions, based on our ongoing work on aircraft sustainment.",
+      "script_lines": [
+        2
+      ],
+      "role": "spoken. GAO's 25 of 27 figure for Army and Air Force aircraft together."
+    },
+    {
+      "id": "c9a",
+      "text": "GAO defines the mission capable rate as the percentage of total time when the aircraft can fly and perform at least one mission, and says it is used to assess the health and readiness of an aircraft fleet.",
+      "source": "https://files.gao.gov/reports/GAO-26-108888/index.html",
+      "quote": "The mission capable rate ... the percentage of total time when the aircraft can fly and perform at least one mission ... is used to assess the health and readiness of an aircraft fleet.",
+      "script_lines": [
+        2
+      ],
+      "role": "limit. Only the gloss behind the word 'readiness'. Never quoted on screen, it is paraphrased.",
+      "quote_note": "Three verbatim fragments of the GAO sentence. The source prints em dashes around the definition and they are shown as ellipses here. out/dispatch/claims.json holds the full sentence."
+    },
+    {
+      "id": "c10",
+      "text": "The page calls the advancement toward increased efficiency and operational readiness a major step toward reducing the billions of dollars civilian and defense agencies spend on maintaining aircraft.",
+      "source": "https://www.depts.ttu.edu/coe/wcoenews/posts/2026/11/texas-tech-spearheads-us-army-aircraft-resilience.php",
+      "quote": "The advancement toward increased efficiency and operational readiness is a major step toward reducing the billions of dollars civilian and defense agencies spend on maintaining aircraft.",
+      "script_lines": [
+        8
+      ],
+      "role": "spoken. Texas Tech's own framing of agency spending. No figure."
+    },
+    {
+      "id": "c11",
+      "text": "IMMS Director and principal investigator Dy Le, a former Vietnamese Air Force pilot, says his chief interest is saving lives through this type of work.",
+      "source": "https://www.depts.ttu.edu/coe/wcoenews/posts/2026/11/texas-tech-spearheads-us-army-aircraft-resilience.php",
+      "quote": "IMMS Director and principal investigator Dy Le, a former Vietnamese Air Force pilot, understands the importance of having trustworthy planes, saying his chief interest is saving lives through this type of work.",
+      "script_lines": [
+        9
+      ],
+      "role": "spoken. Dy Le's chief interest, paraphrased by the page, not a direct quote."
+    },
+    {
+      "id": "c12",
+      "text": "In testing the networks restored 37% of missing and corrupted flight data, so the other 63% was not restored in that testing. The page does not state the remainder. It is arithmetic on the c4 figure (100 minus 37) and says nothing about the data's status after testing.",
+      "source": "https://www.depts.ttu.edu/coe/wcoenews/posts/2026/11/texas-tech-spearheads-us-army-aircraft-resilience.php",
+      "quote": "restored 37% of missing and corrupted flight data and reduced data volume by up to 30% and data files up to 73% in testing.",
+      "script_lines": [
+        7
+      ],
+      "role": "spoken. Arithmetic on c4 (100 minus 37). The page itself never states the remainder."
+    },
+    {
+      "id": "c13",
+      "text": "The Edward E. Whitacre Jr. College of Engineering that published the story is in Lubbock, Texas. The page does not itself say where the work was done.",
+      "source": "https://www.depts.ttu.edu/coe/wcoenews/posts/2026/11/texas-tech-spearheads-us-army-aircraft-resilience.php",
+      "quote": "Address 100 Engineering Center Box 43103 Lubbock, Texas 79409-3103",
+      "script_lines": [
+        1
+      ],
+      "role": "limit. The college's printed address only. Never 'built in Lubbock'."
+    },
+    {
+      "id": "c14",
+      "text": "IMMS and AVX have partnered continuously since 2019 as the Army seeks to address bottlenecks concerning fleet operational readiness, availability and resilience.",
+      "source": "https://www.depts.ttu.edu/coe/wcoenews/posts/2026/11/texas-tech-spearheads-us-army-aircraft-resilience.php",
+      "quote": "IMMS and AVX have partnered continuously since 2019 as the Army seeks to address bottlenecks concerning fleet operational readiness, availability and resilience, with Texas Tech researchers earning recognition for their work in developing automation capabilities.",
+      "script_lines": [
+        3
+      ],
+      "role": "spoken. The IMMS and AVX partnership since 2019. Supports 'with AVX', says nothing about students."
+    },
+    {
+      "id": "c16",
+      "text": "Students completed three capstone projects over the course of the effort, learning how the Army aviation fleet is sustained and exploring potential solutions for existing deficiencies, according to Le.",
+      "source": "https://www.depts.ttu.edu/coe/wcoenews/posts/2026/11/texas-tech-spearheads-us-army-aircraft-resilience.php",
+      "quote": "Students completed three capstone projects over the course of the effort, Le said, as they learned how the Army aviation fleet is sustained and explored potential solutions for existing deficiencies.",
+      "script_lines": [
+        3
+      ],
+      "role": "limit. Students completed three capstone projects. Supports the students' role, never as builders of the models."
+    },
+    {
+      "id": "c17",
+      "text": "In testing the networks also reduced data volume by up to 30% and data files up to 73%.",
+      "source": "https://www.depts.ttu.edu/coe/wcoenews/posts/2026/11/texas-tech-spearheads-us-army-aircraft-resilience.php",
+      "quote": "reduced data volume by up to 30% and data files up to 73% in testing.",
+      "script_lines": [],
+      "role": "reference only. Not narrated. The 30 percent and 73 percent figures are not drawn."
+    },
+    {
+      "id": "c25",
+      "text": "GAO-26-108888 is a March 4th, 2026 testimony by Diana Maurer before the Senate Armed Services Subcommittee on Readiness and Management Support.",
+      "source": "https://files.gao.gov/reports/GAO-26-108888/index.html",
+      "quote": "Testimony Before the Subcommittee on Readiness and Management Support, Committee on Armed Services, U.S. Senate For Release on Delivery Expected at 2:30 p.m. ET Wednesday, March 4, 2026",
+      "script_lines": [
+        2
+      ],
+      "role": "label source. Fixes GAO-26-108888 as a March 4th, 2026 Senate testimony, not an audit report."
+    }
+  ],
+  "script_trace": [
+    {
+      "script_text": "Lubbock",
+      "claim_ids": [
+        "c13"
+      ],
+      "limit": "institution address only"
+    },
+    {
+      "script_text": "A team from Texas Tech",
+      "claim_ids": [
+        "c1",
+        "c3",
+        "c6"
+      ]
+    },
+    {
+      "script_text": "AI tools",
+      "claim_ids": [
+        "c2",
+        "c3"
+      ],
+      "limit": "only FSUI is called AI-enabled"
+    },
+    {
+      "script_text": "Army aircraft maintenance",
+      "claim_ids": [
+        "c1",
+        "c2"
+      ]
+    },
+    {
+      "script_text": "Federal auditors",
+      "claim_ids": [
+        "c9",
+        "c25"
+      ],
+      "limit": "a GAO testimony, not an audit"
+    },
+    {
+      "script_text": "the Army and Air Force missed readiness goals for 25 of 27 aircraft",
+      "claim_ids": [
+        "c9",
+        "c9a"
+      ]
+    },
+    {
+      "script_text": "More than 18 students",
+      "claim_ids": [
+        "c8",
+        "c16"
+      ]
+    },
+    {
+      "script_text": "faculty",
+      "claim_ids": [
+        "c8"
+      ]
+    },
+    {
+      "script_text": "AVX Defense Technologies of Fort Worth",
+      "claim_ids": [
+        "c1",
+        "c14"
+      ]
+    },
+    {
+      "script_text": "Some flight data is missing or corrupted",
+      "claim_ids": [
+        "c4"
+      ]
+    },
+    {
+      "script_text": "Neural networks learn its patterns",
+      "claim_ids": [
+        "c3"
+      ]
+    },
+    {
+      "script_text": "restored 37 percent of it",
+      "claim_ids": [
+        "c4",
+        "c17"
+      ],
+      "limit": "c17 is the same sentence in the source and is not narrated"
+    },
+    {
+      "script_text": "predicted unplanned repairs and the 480-hour phase maintenance",
+      "claim_ids": [
+        "c4"
+      ]
+    },
+    {
+      "script_text": "crews can find weak parts and schedule repairs early",
+      "claim_ids": [
+        "c5"
+      ]
+    },
+    {
+      "script_text": "A second tool tracks how much life an engine has left and recommends the maintenance",
+      "claim_ids": [
+        "c6"
+      ]
+    },
+    {
+      "script_text": "Both tools have been handed to the Army",
+      "claim_ids": [
+        "c7"
+      ]
+    },
+    {
+      "script_text": "Most of the missing data wasn't restored in that testing",
+      "claim_ids": [
+        "c12",
+        "c4"
+      ]
+    },
+    {
+      "script_text": "Agencies spend billions of dollars maintaining aircraft",
+      "claim_ids": [
+        "c10"
+      ]
+    },
+    {
+      "script_text": "The project leader, a former Vietnamese Air Force pilot, says his chief interest is saving lives",
+      "claim_ids": [
+        "c11"
+      ]
+    }
+  ],
+  "loosenings": [
+    {
+      "id": "l1",
+      "script_line": 1,
+      "narration": "a Texas Tech team built AI tools for Army aircraft maintenance",
+      "claim_ids": [
+        "c1",
+        "c2",
+        "c3",
+        "c6"
+      ],
+      "source_says": "IMMS at Texas Tech partnered with AVX Defense Technologies under the Army FleetSpace program to develop FSUI, which the page calls AI-enabled (c1, c2). Texas Tech researchers also developed neural network algorithms and a predictive maintenance model (c3) and produced the Propulsion System Validator, which the page never calls AI (c6).",
+      "gap": "'built' stands for developed or produced. 'AI tools' in the plural reaches past FSUI and the neural network methods. 'A Texas Tech team' leaves out the AVX partner and the Army program.",
+      "label_exact": "Texas Tech IMMS and AVX Defense Technologies developed FSUI, an AI-enabled maintenance planning tool, for the Army",
+      "label_on_screen": "AI-ENABLED FSUI · PER TEXAS TECH",
+      "board_label_today": "AI-ENABLED FSUI · PER TEXAS TECH",
+      "board_label_ok": true
+    },
+    {
+      "id": "l2",
+      "script_line": 1,
+      "narration": "A team from Texas Tech in Lubbock",
+      "claim_ids": [
+        "c13"
+      ],
+      "source_says": "Lubbock is the printed address of the Whitacre College of Engineering that published the story. The page never says where the work was done.",
+      "gap": "Lubbock names where Texas Tech is, never where the work was done (c13).",
+      "label_exact": "Texas Tech University, Lubbock",
+      "label_on_screen": "TEXAS TECH UNIVERSITY · LUBBOCK",
+      "board_label_today": "TEXAS TECH · LUBBOCK",
+      "board_label_ok": true,
+      "note": "The Lubbock classroom is a stage set that stands for the university. It is never captioned as the place the work was done."
+    },
+    {
+      "id": "l3",
+      "script_line": 2,
+      "narration": "missed readiness goals",
+      "claim_ids": [
+        "c9",
+        "c9a"
+      ],
+      "source_says": "GAO's words are 'mission capable rate goals for fiscal year 2024'. GAO says the rate 'is used to assess the health and readiness of an aircraft fleet'.",
+      "gap": "'readiness goals' is a gloss. 'Readiness' is what the rate is used to assess, not the name of the metric.",
+      "label_exact": "Missed mission capable rate goals in fiscal year 2024. 25 of 27 Army and Air Force aircraft. GAO, March 4th, 2026",
+      "label_on_screen": "MISSION CAPABLE RATE · FY 2024",
+      "board_label_today": "MISSION CAPABLE RATE · FY 2024",
+      "board_label_ok": true
+    },
+    {
+      "id": "l4",
+      "script_line": 2,
+      "narration": "Federal auditors found",
+      "claim_ids": [
+        "c9",
+        "c25"
+      ],
+      "source_says": "GAO-26-108888 is a March 4th, 2026 Senate Armed Services subcommittee testimony. GAO frames the figure as 'based on our ongoing work on aircraft sustainment'.",
+      "gap": "It is a testimony on ongoing work, not a final audit report. The film never calls it an audit.",
+      "label_exact": "GAO testimony, March 4th, 2026",
+      "label_on_screen": "25 OF 27 MISSED GOALS · GAO TESTIMONY, MARCH 4TH",
+      "board_label_today": "25 OF 27 MISSED GOALS · PER GAO TESTIMONY",
+      "board_label_ok": false,
+      "fix": "The board label has no date. Add March 4th or carry the date on the neighbouring mission capable rate label."
+    },
+    {
+      "id": "l5",
+      "script_line": 2,
+      "narration": "the Army and Air Force missed ... 25 of 27 aircraft",
+      "claim_ids": [
+        "c9"
+      ],
+      "source_says": "The Army and the Air Force did not meet their mission capable rate goals for fiscal year 2024 for 25 of the 27 aircraft that support military-related missions.",
+      "gap": "The 27 count Army and Air Force aircraft together. GAO gives no Army-only count. The silhouettes are generic and name no aircraft type.",
+      "label_exact": "25 of 27 Army and Air Force aircraft",
+      "label_on_screen": "ARMY AND AIR FORCE AIRCRAFT",
+      "board_label_today": "none beyond the voice",
+      "board_label_ok": false,
+      "fix": "Name Army and Air Force on the grid itself, so a muted viewer never reads 25 of 27 as Army-only."
+    },
+    {
+      "id": "l6",
+      "script_line": 2,
+      "narration": "The need is real",
+      "claim_ids": [
+        "c9",
+        "c9a"
+      ],
+      "source_says": "GAO-26-108888 never mentions Texas Tech, IMMS, AVX, FleetSpace, FSUI or AI.",
+      "gap": "This is the film's own framing. GAO does not endorse these tools or ask for them, and its figure is not a result of them.",
+      "label_exact": "GAO testimony, March 4th, 2026",
+      "label_on_screen": "GAO TESTIMONY, MARCH 4TH",
+      "note": "Draw the GAO count and the Texas Tech work as two sources. No arrow, line or caption joins the 25 of 27 to FSUI or the networks as a cure."
+    },
+    {
+      "id": "l7",
+      "script_line": 3,
+      "narration": "More than 18 students worked on it",
+      "claim_ids": [
+        "c8",
+        "c16"
+      ],
+      "source_says": "More than 18 undergraduate and graduate students contributed to the effort, and students completed three capstone projects. The page credits the algorithms and the model to 'Texas Tech researchers'.",
+      "gap": "'worked on it' is looser than 'contributed to the effort'. The students did not build the neural networks or the tools, as far as the page says.",
+      "label_exact": "More than 18 undergraduate and graduate students contributed",
+      "label_on_screen": "MORE THAN 18 STUDENTS HELPED · PER TEXAS TECH",
+      "board_label_today": "MORE THAN 18 STUDENTS · PER TEXAS TECH",
+      "board_label_ok": false,
+      "fix": "The board label drops the verb. Add 'helped' or 'contributed' (MORE THAN 18 CONTRIBUTED fits at 24 characters). 'Helped' is the only gloss allowed and the source word is contributed."
+    },
+    {
+      "id": "l8",
+      "script_line": 3,
+      "narration": "with faculty and AVX Defense Technologies of Fort Worth",
+      "claim_ids": [
+        "c1",
+        "c8",
+        "c14"
+      ],
+      "source_says": "Fort Worth-based AVX Defense Technologies is the partner company under the FleetSpace program. IMMS and AVX have partnered continuously since 2019. Faculty members contributed (c8).",
+      "gap": "AVX is the program partner, not a co-worker of the students. Nothing places the students beside AVX.",
+      "label_exact": "AVX Defense Technologies, Fort Worth",
+      "label_on_screen": "AVX DEFENSE TECHNOLOGIES · FORT WORTH",
+      "board_label_today": "AVX DEFENSE TECHNOLOGIES",
+      "board_label_ok": true
+    },
+    {
+      "id": "l9",
+      "script_line": 4,
+      "narration": "Some flight data is missing or corrupted. Neural networks learn its patterns",
+      "claim_ids": [
+        "c3",
+        "c4"
+      ],
+      "source_says": "The networks restored 37% of 'missing and corrupted flight data' (c4). The methods use neural networks 'to learn to recognize patterns and make decisions from data' (c3).",
+      "gap": "The page says nothing about how or where data goes missing or corrupted, and the voice now draws no cause. The source says 'and', the voice says 'or'. 'Learn its patterns' is looser than 'learn to recognize patterns and make decisions'.",
+      "label_exact": "Restored 37% of missing and corrupted flight data in testing",
+      "label_on_screen": "MISSING OR CORRUPTED",
+      "board_label_today": "MISSING OR CORRUPTED",
+      "board_label_ok": true,
+      "note": "Use 'and' on the 37 and 63 labels, where the source's own wording carries the number."
+    },
+    {
+      "id": "l10",
+      "script_line": 4,
+      "narration": "restored 37 percent of it",
+      "claim_ids": [
+        "c4"
+      ],
+      "source_says": "Researchers noted the networks restored 37% of missing and corrupted flight data ... in testing.",
+      "gap": "The voice drops 'in testing', drops 'missing and corrupted' and leaves 'researchers noted' out. Every result in c4 is a test result Texas Tech reports about itself.",
+      "label_exact": "Restored 37% of missing and corrupted flight data in testing",
+      "label_on_screen": "RESTORED 37% IN TESTING · PER TEXAS TECH",
+      "board_label_today": "37% RESTORED IN TESTING · PER TEXAS TECH",
+      "board_label_ok": true,
+      "note": "This is the 37 of every 100 visual. The label must stay on screen beside it for as long as the cells are shown."
+    },
+    {
+      "id": "l11",
+      "script_line": 5,
+      "narration": "The same models predicted unplanned repairs and the 480-hour phase maintenance",
+      "claim_ids": [
+        "c4"
+      ],
+      "source_says": "The networks predicted unplanned and 480-hour phase maintenance actions in testing. No accuracy figure is given.",
+      "gap": "'repairs' narrows 'maintenance actions'. 'The same models' stands for 'the networks'. No accuracy is claimed, so none is shown.",
+      "label_exact": "Predicted unplanned and 480-hour phase maintenance actions in testing",
+      "label_on_screen": "480-HOUR PHASE · IN TESTING",
+      "board_label_today": "480-HOUR PHASE · IN TESTING",
+      "board_label_ok": true
+    },
+    {
+      "id": "l12",
+      "script_line": 5,
+      "narration": "So crews can find weak parts and schedule repairs early",
+      "claim_ids": [
+        "c5"
+      ],
+      "source_says": "IMMS postdoctoral research associate Henry Johnston said the techniques and models allow maintenance teams to identify weak components, schedule repairs proactively and reduce downtime.",
+      "gap": "It is a statement of what the methods enable, not a field result. 'So' makes it read as a consequence of the 37 percent, and 'crews' is Johnston's 'maintenance teams'. No crew is drawn.",
+      "label_exact": "Maintenance teams can identify weak components and schedule repairs proactively. Henry Johnston, IMMS",
+      "label_on_screen": "CAN SCHEDULE REPAIRS EARLY · PER HENRY JOHNSTON",
+      "board_label_today": "WEAK PARTS · PER HENRY JOHNSTON and REPAIR MOVED EARLIER",
+      "board_label_ok": false,
+      "fix": "REPAIR MOVED EARLIER reads as an outcome. Phrase it as an ability and attribute it to Johnston. Name no real component for the weak part."
+    },
+    {
+      "id": "l13",
+      "script_line": 6,
+      "narration": "A second tool tracks how much life an engine has left and recommends the maintenance",
+      "claim_ids": [
+        "c6"
+      ],
+      "source_says": "The Propulsion System Validator autonomously tracks the remaining useful life of aircraft engines and recommends maintenance actions interlinked with the aviation technical manual.",
+      "gap": "The page never calls the PSV AI, and 'the maintenance' is 'maintenance actions'.",
+      "label_exact": "Propulsion System Validator. Tracks remaining useful engine life and recommends maintenance actions",
+      "label_on_screen": "PROPULSION SYSTEM VALIDATOR",
+      "board_label_today": "ENGINE LIFE LEFT",
+      "board_label_ok": true,
+      "note": "Naming the tool is optional. If it is named, name it exactly and never label it AI."
+    },
+    {
+      "id": "l14",
+      "script_line": 6,
+      "narration": "Both tools have been handed to the Army",
+      "claim_ids": [
+        "c7"
+      ],
+      "source_says": "The FSUI and PSV have been provided to the Army. FleetSpace was demonstrated at the Army's annual Experimental Demonstration Gateway Event and the PSV at GE Aerospace.",
+      "gap": "'handed to' for 'provided to'. The page does not say the Army adopted, fielded or uses either tool.",
+      "label_exact": "FSUI and PSV provided to the Army",
+      "label_on_screen": "PROVIDED TO THE ARMY",
+      "board_label_today": "PROVIDED TO THE ARMY",
+      "board_label_ok": true,
+      "note": "Never on a flight line, in a cockpit or in a soldier's hands."
+    },
+    {
+      "id": "l15",
+      "script_line": 7,
+      "narration": "Most of the missing data wasn't restored in that testing",
+      "claim_ids": [
+        "c12",
+        "c4"
+      ],
+      "source_says": "The networks restored 37% of missing and corrupted flight data in testing. The page never states the remainder.",
+      "gap": "The 63 is arithmetic (100 minus 37), and missing data drops and corrupted.",
+      "label_exact": "63% of missing and corrupted flight data not restored in testing",
+      "label_on_screen": "63% NOT RESTORED IN TESTING",
+      "board_label_today": "63% NOT RESTORED IN TESTING",
+      "board_label_ok": true,
+      "note": "This is the 63 of every 100 visual. The label must stay on screen beside it. The strip is a drawing of a percentage and carries no real data values."
+    },
+    {
+      "id": "l16",
+      "script_line": 8,
+      "narration": "Agencies spend billions of dollars maintaining aircraft",
+      "claim_ids": [
+        "c10"
+      ],
+      "source_says": "The page calls the advancement a major step toward reducing the billions of dollars civilian and defense agencies spend on maintaining aircraft.",
+      "gap": "This is Texas Tech's own framing with no figure and no source, and it covers civilian and defense agencies. The page's 'major step toward reducing' is promotional, not a measured saving.",
+      "label_exact": "Billions on upkeep. Per Texas Tech",
+      "label_on_screen": "BILLIONS ON UPKEEP · PER TEXAS TECH",
+      "board_label_today": "BILLIONS ON UPKEEP · PER TEXAS TECH",
+      "board_label_ok": true,
+      "note": "No dollar sign, amount or claimed saving."
+    },
+    {
+      "id": "l17",
+      "script_line": 9,
+      "narration": "The project leader, a former Vietnamese Air Force pilot, says his chief interest is saving lives",
+      "claim_ids": [
+        "c11"
+      ],
+      "source_says": "IMMS Director and principal investigator Dy Le, a former Vietnamese Air Force pilot, understands the importance of having trustworthy planes, saying his chief interest is saving lives through this type of work.",
+      "gap": "The page paraphrases Le, and The project leader stands for principal investigator.",
+      "label_exact": "Dy Le, IMMS director and principal investigator. His chief interest is saving lives",
+      "label_on_screen": "CHIEF INTEREST SAVING LIVES · PER TEXAS TECH",
+      "board_label_today": "DY LE · IMMS DIRECTOR and CHIEF INTEREST SAVING LIVES · PER TEXAS TECH",
+      "board_label_ok": true,
+      "note": "The leader is a faceless card. No pilot, uniform, flag or face is drawn for 'former pilot'."
+    }
+  ],
+  "board_label_flags": [
+    {
+      "beat": "s2-grid",
+      "label": "25 OF 27 MISSED GOALS · PER GAO TESTIMONY",
+      "problem": "no date and no Army and Air Force wording on the grid (l4, l5)"
+    },
+    {
+      "beat": "s3-students",
+      "label": "MORE THAN 18 STUDENTS · PER TEXAS TECH",
+      "problem": "drops 'contributed', so it reads as if the students built it (l7)"
+    },
+    {
+      "beat": "s5-move",
+      "label": "REPAIR MOVED EARLIER",
+      "problem": "reads as a reported result, where the source is a statement of what the techniques allow (l12)"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.depts.ttu.edu/coe/wcoenews/posts/2026/11/texas-tech-spearheads-us-army-aircraft-resilience.php",
+      "title": "Texas Tech Spearheads U.S. Army Aircraft Resilience",
+      "publisher": "Edward E. Whitacre Jr. College of Engineering, Texas Tech University (WCOE News)",
+      "author": "Jayden Smith",
+      "date": "November 20th, 2026",
+      "standing": "self-reported by Texas Tech, no independent party verifies the 37, 30 or 73 percent figures or the hand-off to the Army"
+    },
+    {
+      "url": "https://files.gao.gov/reports/GAO-26-108888/index.html",
+      "title": "GAO-26-108888, Military Readiness. DOD Should Take Further Actions to Address Challenges Across the Air, Sea, Ground, and Space Domains",
+      "publisher": "U.S. Government Accountability Office",
+      "author": "Diana Maurer, Director, Defense Capabilities and Management",
+      "date": "March 4th, 2026",
+      "standing": "a testimony before the Senate Armed Services Subcommittee on Readiness and Management Support, based on ongoing work, and it never mentions Texas Tech or these tools"
+    }
+  ],
+  "quote_typography_note": "Quotes are verbatim from out/dispatch/claims.json with curly quotes set straight to follow the house rules. Nothing else is changed except the em dashes in c9a. The colon inside the c6 quote is the source's own and is kept so the quote stays verbatim. It is never put on screen."
+}

@@ -802,6 +802,98 @@ def lead_s() -> float:
 VOICE_PARK = 75
 
 
+def local_transcript(wav: Path) -> str:
+    """A verbatim transcript of a voice take made on this machine, with no paid call.
+
+    The recognizer is the aligner's own pinned whisper model. It hears a long take as one
+    stream and can drop or swap a word at a phrase seam, so the take is cut at its pauses and
+    each phrase is heard alone with the room tone around it."""
+    import tempfile
+    import wave as wavemod
+    sys.path.insert(0, str(REPO / "scripts"))
+    import numpy as np
+    import vo_align
+    model = vo_align.alignment_model()
+    exe = shutil.which("whisper-cli") or str(Path.home() / ".cache" / "texas-ai-dispatch" / "bin" / "whisper-cli")
+    if not model.is_file() or not Path(exe).is_file():
+        raise Problem("the local recognizer is not provisioned (whisper-cli and its model). Run "
+                      "scripts/cloud_bootstrap.py --install, or pay for a new take.")
+    x, rate = vo_align.read_wav(wav)
+    runs = vo_align.speech_runs(x, rate)
+    chunks: list[list[float]] = []
+    for a0, b0 in runs:
+        if chunks and a0 - chunks[-1][1] < 0.45:
+            chunks[-1][1] = b0
+        else:
+            chunks.append([a0, b0])
+    pieces = []
+    with tempfile.TemporaryDirectory() as td:
+        for i, (a0, b0) in enumerate(chunks):
+            lo, hi = max(0, int((a0 - 0.30) * rate)), min(len(x), int((b0 + 0.30) * rate))
+            seg = x[lo:hi]
+            k = rate // 16000
+            if rate % 16000 or k < 1:
+                raise Problem(f"the saved take is {rate} Hz and must be a multiple of 16000")
+            seg = seg[: len(seg) // k * k].reshape(-1, k).mean(axis=1)
+            pad = np.zeros(int(0.6 * 16000))
+            seg = np.concatenate([pad, seg, pad])
+            path = Path(td) / f"c{i:02d}.wav"
+            with wavemod.open(str(path), "wb") as w:
+                w.setnchannels(1)
+                w.setsampwidth(2)
+                w.setframerate(16000)
+                w.writeframes((np.clip(seg, -1, 1) * 32767).astype("<i2").tobytes())
+            proc = subprocess.run([exe, "-m", str(model), "-f", str(path), "-l", "en", "-nt", "-np", "-bs", "5"],
+                                  capture_output=True, text=True)
+            if proc.returncode != 0:
+                raise Problem(f"whisper-cli failed on phrase {i}: {(proc.stderr or proc.stdout)[-400:]}")
+            text = " ".join(line.strip() for line in proc.stdout.splitlines() if line.strip())
+            pieces.append(re.sub(r"\s+", " ", text).strip())
+    return " ".join(p for p in pieces if p)
+
+
+def lock_saved_take(a, board: dict) -> int:
+    """`voice --take PATH`: lock a voice that was already paid for, with no call to Gemini.
+
+    Owner, December 9th, 2026: "Reuse any paid Gemini output already saved before paying for new
+    output." A take restored from the paid-assets branch goes through the same grade as a fresh
+    one: measured here, heard by the local recognizer, and held to the script by the verbatim
+    soundcheck. If it does not say the script, it is refused and nothing is locked."""
+    sys.path.insert(0, str(REPO / "scripts"))
+    import vo_synth_gemini as synth
+    src = Path(a.take).expanduser().resolve()
+    if not src.is_file():
+        raise Problem(f"--take {src} does not exist")
+    takes = OUT / "takes" / "saved1"
+    takes.mkdir(parents=True, exist_ok=True)
+    wav = takes / "take1.wav"
+    shutil.copyfile(src, wav)
+    import vo_align
+    x, rate = vo_align.read_wav(wav)
+    print(f"lean: locking the saved take {src.name} ({len(x) / rate:.2f} s). No Gemini call.")
+    transcript = local_transcript(wav)
+    print("lean: heard: " + transcript)
+    entry = {"id": "take1", "model": "saved paid take", "voice": "saved", "wav": str(wav),
+             **synth.measure(x, rate), "transcript": transcript, "source": str(src)}
+    write(takes / "takes.json", [entry])
+    script = (OUT / "vo_script.txt").read_text(encoding="utf-8")
+    est = len(script.split()) / 2.3 + 8
+    proc = run([PY, "scripts/vo_soundcheck.py", "--takes", takes / "takes.json", "--script",
+                OUT / "vo_script.txt", "--cut", f"{est:.1f}"], check=False)
+    if proc.returncode != 0 or not re.search(r"chose (take\d+)", proc.stdout):
+        raise Problem("the saved take does not pass the verbatim soundcheck against today's script, so it "
+                      "is not locked. Fix the board's narration to what the take says, or pay for a new take.")
+    shutil.copyfile(wav, OUT / "vo.wav")
+    align()
+    if stage_on(board):
+        (OUT / "shot_plan.json").unlink(missing_ok=True)
+        print("lean: THE VOICE IS LOCKED (saved paid take). Now the picture, line by line: run `lean.py plan`, "
+              "fill out/dispatch/shot_plan.json, then `lean.py check --plan` and `lean.py time`.")
+        return 0
+    return cmd_time(a)
+
+
+
 def cmd_voice(a) -> int:
     date = marker()["date"]
     board = load_board()
@@ -809,6 +901,8 @@ def cmd_voice(a) -> int:
     if hard:
         raise Problem("fix the board before paying for a voice:\n  " + "\n  ".join(hard))
     cmd_script(a)
+    if getattr(a, "take", None):
+        return lock_saved_take(a, board)
     backup = bool(getattr(a, "backup", False))
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key and not backup:
@@ -1051,39 +1145,127 @@ def caption_voice(board: dict) -> str:
 
 
 def fit_cues(cues: list[dict], words: list[dict], voice: str) -> list[dict]:
-    """Every cue fits the bar in two lines (playbook T2). A cue that does not is split at the word
-    boundary nearest its middle, each half timed from its own words, until all of them fit."""
-    out, cursor = [], 0
+    """Every cue fits the bar in two lines (playbook T2). The cues the alignment wrote are joined back into
+    sentences and each sentence is broken again as a whole, every cue timed from its own aligned words: the
+    fits, none shorter than half a second, no number torn from its noun, no name torn apart and no cue ending on
+    an article, a preposition, a possessive or an auxiliary (T3), none faster than 20 characters a second, every
+    break after a comma or before a joining word where one can be, then the fewest cues, then even lengths. Breaking one cue at a time kept the alignment's own breaks, and they read wrong
+    on their own: "Some flight / data arrives", "how much life / an engine has left", which reads as an engine
+    leaving (December 9th edition, room round 2, T3). A cue that does not align keeps its text and times."""
+    no_end = {norm(x) for x in _NO_END}
+    units, cursor = [], 0
     for c in cues:
         toks = str(c["text"]).split()
         span = words[cursor:cursor + len(toks)]
-        aligned = len(span) == len(toks) and all(norm(w.get("word", "")) == norm(t) for w, t in zip(span, toks))
+        aligned = bool(toks) and len(span) == len(toks) and all(norm(w.get("word", "")) == norm(t) for w, t in zip(span, toks))
         if aligned:
             cursor += len(toks)
-        stack = [(toks, span if aligned else None, float(c["start"]), float(c["end"]))]
-        parts = []
-        while stack:
-            t, sp, a, b = stack.pop(0)
-            if len(caption_layout(" ".join(t), voice)[0]) <= 2 or len(t) < 2 or sp is None:
-                parts.append((t, a, b))
-                continue
-            def score(i):
-                # halves that fit first, then the lower reading speed (T2, 20 characters a second),
-                # then a break after a comma, then the more even halves
-                cut_s = float(sp[i]["start"])
-                a_txt, b_txt = " ".join(t[:i]), " ".join(t[i:])
-                fits = (len(caption_layout(a_txt, voice)[0]) <= 2) + (len(caption_layout(b_txt, voice)[0]) <= 2)
-                cps = max(len(a_txt) / max(0.3, cut_s - 0.04 - a), len(b_txt) / max(0.3, b - cut_s))
-                return (-fits, round(cps, 1), 0 if re.search(r"[,;:]$", t[i - 1]) else 1,
-                        abs(len(a_txt) - len(b_txt)))
-            k = min(range(1, len(t)), key=score)
-            cut = float(sp[k]["start"])
-            stack = [(t[:k], sp[:k], a, round(cut - 0.04, 3)), (t[k:], sp[k:], round(cut, 3), b)] + stack
-        for t, a, b in parts:
-            out.append({**c, "text": " ".join(t), "start": round(a, 3), "end": round(max(b, a + 0.3), 3)})
+        units.append((c, toks, span if aligned else None))
+    groups, cur = [], []
+    for u in units:
+        if u[2] is None:
+            if cur:
+                groups.append(cur)
+                cur = []
+            groups.append([u])
+            continue
+        cur.append(u)
+        if re.search(r"[.!?][\"')]*$", u[1][-1]):
+            groups.append(cur)
+            cur = []
+    if cur:
+        groups.append(cur)
+    out = []
+    for g in groups:
+        c0 = g[0][0]
+        if g[0][2] is None:
+            a, b = float(c0["start"]), float(c0["end"])
+            out.append({**c0, "text": " ".join(g[0][1]), "start": round(a, 3), "end": round(max(b, a + 0.3), 3)})
+            continue
+        toks = [t for u in g for t in u[1]]
+        sp = [w for u in g for w in u[2]]
+        n, a0, b0 = len(toks), float(c0["start"]), float(g[-1][0]["end"])
+        base_end, k = {}, 0
+        for u in g:
+            k += len(u[1])
+            base_end[k] = float(u[0]["end"])
+
+        def times(i, j):
+            start = a0 if i == 0 else float(sp[i]["start"])
+            if j == n:
+                return start, b0
+            end = float(sp[j]["start"]) - 0.04
+            return start, min(base_end.get(j, end), end)
+
+        def cost(i, j):
+            start, end = times(i, j)
+            txt = " ".join(toks[i:j])
+            unfit = 1 if j - i > 1 and len(caption_layout(txt, voice)[0]) > 2 else 0
+            short = 1 if end - start < CUE_MIN_S else 0
+            unit = 1 if j < n and (splits_unit(toks[j - 1], toks[j]) or (norm(toks[j - 1]) in no_end
+                                                                       and not re.search(r"[.!?,;:]$", toks[j - 1]))) else 0
+            if j < n and not unit and not re.search(r"[.!?,;:]$", toks[j - 1]) and toks[j - 1][:1].isupper() and (
+                    toks[j][:1].isupper() or (norm(toks[j]) in {"and", "or", "of"} and j + 1 < n and toks[j + 1][:1].isupper())):
+                unit = 1        # inside a name: "the Army / and Air Force", "Texas / Tech"
+            fast = 1 if len(txt) / max(0.3, end - start) > CUE_CPS_MAX else 0
+            loose = 0 if j == n or re.search(r"[,;:]$", toks[j - 1]) or norm(toks[j]) in _JOINS else 1
+            return (unfit, short, unit, fast, loose, 1, len(txt) ** 2)
+
+        best: list = [None] * (n + 1)
+        best[0] = ((0,) * 7, [])
+        for j in range(1, n + 1):
+            for i in range(j):
+                if best[i] is None:
+                    continue
+                tot = tuple(x + y for x, y in zip(best[i][0], cost(i, j)))
+                if best[j] is None or tot < best[j][0]:
+                    best[j] = (tot, best[i][1] + [(i, j)])
+        for i, j in best[n][1]:
+            start, end = times(i, j)
+            out.append({**c0, "text": " ".join(toks[i:j]), "start": round(start, 3), "end": round(max(end, start + 0.3), 3)})
     for i, c in enumerate(out):
         c["id"] = f"c{i + 1}"
+        if i + 1 < len(out):
+            nxt = out[i + 1]["start"]
+            # the 0.3 s floor above may never reach into the next cue: two cues on screen at once.
+            # A gap shorter than a breath is held over by the cue before it: the bar draws a cue only
+            # while start <= t < end, so a 0.04 s seam blanked the caption for a frame at every split
+            # (December 9th edition, room round 2, T1). Starts stay on the aligned words.
+            if c["end"] > nxt or nxt - c["end"] < CUE_BRIDGE_S:
+                c["end"] = round(max(c["start"] + 0.05, nxt), 3)
+            # T2: a cue faster than 20 characters a second stays up into the silence after it, never past
+            # the next cue. Its start stays on its aligned word (December 9th edition, judge, T2: "Both tools
+            # have been handed to the Army." read at 20.6 a second with 0.48 s of silence after it)
+            need = c["start"] + len(c["text"]) / CUE_CPS_MAX
+            if c["end"] < need:
+                c["end"] = round(min(need, nxt - 0.04 if nxt - c["end"] >= CUE_BRIDGE_S else nxt), 3)
     return out
+
+
+CUE_MIN_S = 0.5          # playbook T2: no caption shorter than half a second
+CUE_CPS_MAX = 20.0       # playbook T2: a caption reads at no more than 20 characters a second
+CUE_BRIDGE_S = 0.4       # a silence shorter than this keeps the last caption up: no blank frame between cues
+_HOLD_NEXT = {"a", "an", "the", "of", "to", "for", "and", "or", "with", "by", "in", "on", "at", "from"}
+# a cue may well begin on one of these: a joining word starts the next thought (T3)
+_JOINS = {"and", "but", "so", "because", "how", "what", "which", "that", "who", "where", "when", "why",
+          "while", "with", "for", "to", "as", "if"}
+# a cue never ends on one of these: the word belongs to what follows (T3, "still isn't / restored.")
+_NO_END = _HOLD_NEXT | {
+    "its", "his", "her", "their", "our", "your", "my", "this", "these", "those", "some", "each", "every", "no",
+    "how", "what", "which", "who", "than", "more", "most", "much", "many", "very", "not",
+    "is", "isn't", "are", "aren't", "was", "wasn't", "were", "weren't", "be", "been", "has", "have", "had",
+    "hasn't", "haven't", "will", "won't", "can", "can't", "could", "would", "should", "may", "might", "must",
+    "do", "does", "did", "don't", "doesn't", "didn't"}
+
+
+def splits_unit(left: str, right: str) -> bool:
+    """A line break here would split a number from its noun or an article from what it names (T3)."""
+    lw, rw = norm(left), norm(right)
+    if not lw or not rw or re.search(r"[.!?,;:]$", left):
+        return False
+    number = bool(re.fullmatch(r"\d[\d,.]*%?", left.strip()))
+    quantity = lw in {"dozens", "hundreds", "thousands", "millions", "billions", "trillions"} and rw == "of"
+    return lw in _HOLD_NEXT or lw == "than" or number or quantity
 
 
 def caption_boxes(captions: list[dict], voice: str) -> list[dict]:
@@ -1592,6 +1774,45 @@ def master_tail_lift(v, m, rate: int, spans: list, want_db: float = 7.0):
     return 10 ** (lift_db * ramp / 20)
 
 
+BED_CARVE_DB = -10.0     # the bed's speech band (300 to 3400 Hz), against the rest of the bed
+
+
+def carve_speech_band(bed, rate: int, gain_db: float = BED_CARVE_DB):
+    """The bed with its speech band (300 to 3400 Hz) turned down, half an octave of ramp each side.
+
+    The video gate wants the music to come back up 6 dB or more between lines (ducking that works),
+    and the sound and motion check (owner, December 9th) wants the voice 10 dB or more over the music
+    in the speech band, measured against the bed in the pauses. With the bed ducked 10 dB and set
+    13.5 dB under the voice, the pauses held the bed only about 3.5 dB under the voice, so every film
+    failed the check, and no duck depth passes both. Carving the band the voice lives in, as the
+    check itself prescribes, passes both: the bed still swells between lines, but not over the words
+    (December 9th edition, the shipping cut)."""
+    import numpy as np
+    if bed is None or len(bed) < 2:
+        return bed
+    spec = np.fft.rfft(np.asarray(bed, dtype=np.float64), axis=0)
+    f = np.fft.rfftfreq(len(bed), 1.0 / rate)
+    lo, hi = 300.0, 3400.0
+    octs = np.zeros_like(f)
+    with np.errstate(divide="ignore"):
+        lf = np.log2(np.maximum(f, 1.0))
+    ramp = 0.5
+    rise = np.clip((lf - (np.log2(lo) - ramp)) / ramp, 0, 1)
+    fall = np.clip(((np.log2(hi) + ramp) - lf) / ramp, 0, 1)
+    octs = np.minimum(rise, fall)
+    g = 10 ** (gain_db * octs / 20)
+    out = np.fft.irfft(spec * (g if spec.ndim == 1 else g[:, None]), n=len(bed), axis=0)
+    return out.astype(np.asarray(bed).dtype)
+
+
+def mixlib_rate(audio: Path, mixlib) -> int:
+    """The voice stem's sample rate, which the bed already matches."""
+    for name in ("mix_stem_voice.wav", "mix.wav"):
+        if (audio / name).is_file():
+            return mixlib.read_wav(audio / name)[1]
+    return 48000
+
+
 def master_film(audio: Path, bed, music: dict) -> dict:
     """Lay the bed (or none) under mix.py's voice and sound effects and master the film.
 
@@ -1599,6 +1820,7 @@ def master_film(audio: Path, bed, music: dict) -> dict:
     sample and the gate can prove the voice sits over the music."""
     import numpy as np
     mixlib = _mixlib()
+    bed = carve_speech_band(bed, mixlib_rate(audio, mixlib)) if bed is not None else bed
     if (audio / "mix_stem_voice.wav").is_file() and (audio / "mix_stem_under.wav").is_file():
         voice, rate = mixlib.read_wav(audio / "mix_stem_voice.wav")
         under, _ = mixlib.read_wav(audio / "mix_stem_under.wav")
@@ -1729,6 +1951,46 @@ def plan_path(date: str) -> Path:
     return run_dir(date) / "scene_plan.json"
 
 
+# The caps (owner, December 9th, 2026, PR #439): "by round five the best cut ships, no hold and no fail
+# path." The room (PR #438, the same day) refused to render any plan its judge scored under the bar, and the
+# video gate refused any cut its judge scored under the bar, even after the room's three rounds and the
+# panel's five were used up. So a film the rounds could not lift to the bar could never ship: the December
+# 9th run looped 32 rounds and lost its cut. At a cap the judges' scores are recorded and stay honest, and
+# they no longer refuse the film. Every measured check still refuses, and a fact flag is never waived.
+ROOM_JUDGED = ("the judge scored", "the judge found hard fails", "the moderator did not end the room on a pass")
+
+
+def room_at_cap(room, plan: dict) -> str | None:
+    """None when the room ran all its rounds and the moderator ended it at the cap with nothing open but the
+    judge's own score and hard fails, else why not."""
+    rounds = (plan.get("room") or {}).get("rounds") or []
+    if len(rounds) != room.MAX_ROUNDS:
+        return f"the room has run {len(rounds)} of its {room.MAX_ROUNDS} rounds"
+    if (rounds[-1].get("moderator") or {}).get("ended") != "cap":
+        return "the moderator did not end the room at its cap"
+    seal = (plan.get("room") or {}).get("approval") or {}
+    if seal.get("ruling") != "cap" or seal.get("plan_sha256") != room.plan_sha(plan):
+        return "the moderator has not sealed this exact plan at the cap"
+    left = room.plan_problems(plan) + [(k, w) for k, w in room.room_problems(plan)
+                                       if not any(str(w).startswith(j) for j in ROOM_JUDGED)]
+    if left:
+        return "; ".join(f"[{k}] {w}" for k, w in left[:6])
+    return None
+
+
+def room_plan_check(path: Path):
+    """director_room.approved, which also passes a plan sealed at the room's cap (above)."""
+    room = _director_room()
+    ok, why, digest = room.approved(path)
+    if ok:
+        return ok, why, digest
+    try:
+        plan = read(path)
+    except (OSError, ValueError):
+        return ok, why, digest
+    return (True, "sealed at the room's cap", room.plan_sha(plan)) if room_at_cap(room, plan) is None else (ok, why, digest)
+
+
 def room_cleared(date: str, board: dict, words: list[dict]) -> tuple[Path, str, list[dict]]:
     """The moderator's sealed plan for this narration, held to the voice's word times.
     Returns its path, its SHA-256 and the beats the cut must move on."""
@@ -1737,9 +1999,16 @@ def room_cleared(date: str, board: dict, words: list[dict]) -> tuple[Path, str, 
     try:
         digest = room.require(path)
     except SystemExit as exc:
-        raise Problem(f"{exc}. Plan the film scene by scene and run the room first "
-                      f"(docs/video/ROOM.md): runs/{date}/scene_plan.json, sealed by "
-                      "`director_room.py approve`. A draft cut (--draft) needs no plan.") from None
+        capped = room_at_cap(room, read(path)) if path.is_file() else "there is no plan"
+        if capped:
+            raise Problem(f"{exc}. Plan the film scene by scene and run the room first "
+                          f"(docs/video/ROOM.md): runs/{date}/scene_plan.json, sealed by "
+                          "`director_room.py approve`, or at the room's cap by the moderator. "
+                          f"Not at the cap: {capped}. A draft cut (--draft) needs no plan.") from None
+        digest = room.plan_sha(read(path))
+        judge = ((read(path).get("room") or {}).get("rounds") or [{}])[-1].get("judge") or {}
+        print(f"lean: THE ROOM IS AT ITS CAP. The plan renders as sealed there, with its judge's score "
+              f"{judge.get('score')} and hard fails {judge.get('hard_fails')} on the record (owner, December 9th).")
     plan = read(path)
     said = " ".join(str(ln.get("text", "")) for ln in room.lines_of(plan))
     if room.norm(said) != room.norm(script_of(board)):
@@ -1814,10 +2083,26 @@ def gate_env() -> None:
         pass
 
 
+CUT_JUDGED = ("the judge said", "the judge scored the cut", "the judge found hard fails", "the judge did not say yes")
+
+
+def panel_said_ship() -> bool:
+    """The panel said SHIP, at the bar or at its cap. After that no round is left to grade, so a cut
+    reviewer's score can't be the thing that holds the film."""
+    card = read(OUT / "report_card.json") if (OUT / "report_card.json").is_file() else None
+    return bool(card) and card.get("verdict") == "ship" and card.get("release") in ("panel_pass", "round_cap")
+
+
 def gate(video: Path, kind: str = "main") -> dict:
     gate_env()
     vg = _video_gate()
-    res = vg.check(video, kind=kind)
+    res = vg.check(video, kind=kind, plan_check=room_plan_check)
+    if panel_said_ship():
+        # Once the panel says SHIP the cut ships (owner, December 9th). Its reviewer must still have watched this
+        # exact file against this plan, and the review's score stays on the record, but it no longer refuses.
+        res["problems"] = [(k, w) for k, w in res["problems"]
+                           if not (k == "cut_review_ship" and any(str(w).startswith(j) for j in CUT_JUDGED))]
+        res["ok"] = not res["problems"]
     vg.write_report(video, res)
     return res
 
@@ -2339,9 +2624,15 @@ def cmd_deliver(a) -> int:
     film = OUT / "film.mp4"
     capped = bool(card) and card.get("verdict") == "ship" and card.get("release") == "round_cap"
     last = card["rounds"][-1] if card and card.get("rounds") else {}
-    # At the cap the graded cut ships. The only edit allowed after it is the hard-fail fix the panel named.
+    # At the cap the graded cut ships. The only edits allowed after it fix what must be fixed on that cut:
+    # the hard fails the panel named, and the blockers `lean.py check` found on it after the last round
+    # (a mechanical fault, a failed sound or motion check). Without the second, a capped cut that fails
+    # the check could neither ship nor be fixed (December 9th edition: the music masked the voice and a
+    # beat gap was found only after round five).
+    post_cap = capped and any(o["kind"] in ("check", "hard_fail") and int(o.get("round", 0)) > len(card["rounds"])
+                              for o in load_orders()["orders"])
     if not card or card.get("verdict") != "ship" or (last.get("film_sha256") != sha(film)
-                                                    and not (capped and last.get("hard_fails"))):
+                                                    and not (capped and (last.get("hard_fails") or post_cap))):
         raise Problem("the panel has not said SHIP for this exact cut. Grade it: lean.py frames, three "
                       "scorers, then lean.py panel --scores a,b,c")
     if not capped and (not card.get("passed") or card.get("release") != "panel_pass"
@@ -2354,7 +2645,9 @@ def cmd_deliver(a) -> int:
     post = OUT / "post.txt"
     if not post.is_file() or len(post.read_text(encoding="utf-8").strip()) < 80:
         raise Problem("out/dispatch/post.txt, the social caption, is missing or under 80 characters")
-    bad = copy_problems("the caption", post.read_text(encoding="utf-8"))
+    # the MUSIC credit block is deliver's own addition (below), URL and all, so a second deliver run
+    # checks the caption without it (December 9th edition: the credit's own colon refused the caption)
+    bad = copy_problems("the caption", re.split(r"\n\s*MUSIC\s*\n", post.read_text(encoding="utf-8"))[0])
     if bad:
         raise Problem("fix the caption:\n  " + "\n  ".join(bad))
     hashes = [str(r.get("film_sha256", "")) for r in card["rounds"]]
@@ -2446,7 +2739,10 @@ def ship_evidence(src: Path, dst: Path, dest: Path, stem: str) -> None:
     for role, path in (manifest.get("stems") or {}).items():
         if path and Path(path).is_file():
             copy = dest / f"{stem}.{role}.wav"
-            shutil.copyfile(path, copy)
+            # the Facebook copy is the released master itself, whose manifest already names these copies
+            # (December 9th edition: SameFileError at delivery), so a stem is copied only from elsewhere
+            if Path(path).resolve() != copy.resolve():
+                shutil.copyfile(path, copy)
             stems[role] = str(copy)
     manifest["stems"] = stems
     if manifest.get("plan") and Path(manifest["plan"]).is_file():
@@ -3019,7 +3315,8 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("init"); p.add_argument("--date", required=True); p.set_defaults(fn=cmd_init)
     sub.add_parser("script").set_defaults(fn=cmd_script)
-    p = sub.add_parser("voice"); p.add_argument("--takes", type=int, default=1); p.add_argument("--backup", action="store_true"); p.set_defaults(fn=cmd_voice)
+    p = sub.add_parser("voice"); p.add_argument("--takes", type=int, default=1); p.add_argument("--backup", action="store_true")
+    p.add_argument("--take", help="lock a paid take already on disk instead of paying for a new one"); p.set_defaults(fn=cmd_voice)
     sub.add_parser("time").set_defaults(fn=cmd_time)
     p = sub.add_parser("paint"); p.add_argument("--plan", action="store_true"); p.add_argument("--proof", action="store_true")
     p.set_defaults(fn=cmd_paint)
