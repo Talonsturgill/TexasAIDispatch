@@ -21,12 +21,12 @@ import {Txt, clamp01, ease, hash01, lerp, mix, pop, rgba, usePaint, type Paint} 
  */
 // AT-BEGIN
 const AT = {
-  readinessTurnEnd: 3.67, readiness25: 3.7, readiness27: 4.62,
-  mechNet: 2.8, mechGrid: 4.9,
-  phaseFill: 1.425, phasePred: 2.495,
-  engineCard: 1.45, engineHand: 2.7, engineStamp: 0.75,
-  leftLand: 1.28,
-  leaderOutline: 2.64, leaderGlow: 4.38, leaderLift: 5.21,
+  readinessTurnEnd: 4.13, readiness25: 4.16, readiness27: 4.95,
+  mechNet: 2.76, mechGrid: 5.07,
+  phaseFill: 1.54, phasePred: 2.63,
+  engineCard: 1.37, engineHand: 2.56, engineStamp: 0.71,
+  leftLand: 1.37,
+  leaderOutline: 2.83, leaderGlow: 4.78, leaderLift: 5.59,
 };
 // AT-END
 

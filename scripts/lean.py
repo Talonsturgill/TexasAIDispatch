@@ -1135,9 +1135,9 @@ def caption_voice(board: dict) -> str:
 def fit_cues(cues: list[dict], words: list[dict], voice: str) -> list[dict]:
     """Every cue fits the bar in two lines (playbook T2). The cues the alignment wrote are joined back into
     sentences and each sentence is broken again as a whole, every cue timed from its own aligned words: the
-    fits, none shorter than half a second, no number torn from its noun, no cue ending on an article, a
-    preposition, a possessive or an auxiliary (T3), the fewest cues, none faster than 20 characters a second,
-    then even lengths with a break after a comma or before a joining word preferred. Breaking one cue at a time kept the alignment's own breaks, and they read wrong
+    fits, none shorter than half a second, no number torn from its noun, no name torn apart and no cue ending on
+    an article, a preposition, a possessive or an auxiliary (T3), none faster than 20 characters a second, every
+    break after a comma or before a joining word where one can be, then the fewest cues, then even lengths. Breaking one cue at a time kept the alignment's own breaks, and they read wrong
     on their own: "Some flight / data arrives", "how much life / an engine has left", which reads as an engine
     leaving (December 9th edition, room round 2, T3). A cue that does not align keeps its text and times."""
     no_end = {norm(x) for x in _NO_END}
@@ -1192,12 +1192,15 @@ def fit_cues(cues: list[dict], words: list[dict], voice: str) -> list[dict]:
             short = 1 if end - start < CUE_MIN_S else 0
             unit = 1 if j < n and (splits_unit(toks[j - 1], toks[j]) or (norm(toks[j - 1]) in no_end
                                                                        and not re.search(r"[.!?,;:]$", toks[j - 1]))) else 0
+            if j < n and not unit and not re.search(r"[.!?,;:]$", toks[j - 1]) and toks[j - 1][:1].isupper() and (
+                    toks[j][:1].isupper() or (norm(toks[j]) in {"and", "or", "of"} and j + 1 < n and toks[j + 1][:1].isupper())):
+                unit = 1        # inside a name: "the Army / and Air Force", "Texas / Tech"
             fast = 1 if len(txt) / max(0.3, end - start) > CUE_CPS_MAX else 0
-            joint = 1 if j < n and (re.search(r"[,;:]$", toks[j - 1]) or norm(toks[j]) in _JOINS) else 0
-            return (unfit, short, unit, 1, fast, len(txt) ** 2 - CUE_JOIN_BONUS * joint)
+            loose = 0 if j == n or re.search(r"[,;:]$", toks[j - 1]) or norm(toks[j]) in _JOINS else 1
+            return (unfit, short, unit, fast, loose, 1, len(txt) ** 2)
 
         best: list = [None] * (n + 1)
-        best[0] = ((0,) * 6, [])
+        best[0] = ((0,) * 7, [])
         for j in range(1, n + 1):
             for i in range(j):
                 if best[i] is None:
@@ -1228,7 +1231,6 @@ _HOLD_NEXT = {"a", "an", "the", "of", "to", "for", "and", "or", "with", "by", "i
 # a cue may well begin on one of these: a joining word starts the next thought (T3)
 _JOINS = {"and", "but", "so", "because", "how", "what", "which", "that", "who", "where", "when", "why",
           "while", "with", "for", "to", "as", "if"}
-CUE_JOIN_BONUS = 300     # a break at a joint is worth this much evenness (in squared characters)
 # a cue never ends on one of these: the word belongs to what follows (T3, "still isn't / restored.")
 _NO_END = _HOLD_NEXT | {
     "its", "his", "her", "their", "our", "your", "my", "this", "these", "those", "some", "each", "every", "no",
