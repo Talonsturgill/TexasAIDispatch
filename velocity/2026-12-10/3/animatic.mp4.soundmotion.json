@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "file": "out/velocity/2026-12-10/3/animatic.mp4",
+  "sha256": "a7458564a740e833b94516807ebb9f29eb749e8d068862d5950a929c6c0db6dd",
+  "passed": false,
+  "sound": {
+    "duration_s": 53.82,
+    "music_expected": true,
+    "speech_from": "words.json",
+    "opening_db": -36.1,
+    "first_sound_s": 0.0,
+    "speech_s": 52.9,
+    "speech_share": 0.983,
+    "pauses": 1,
+    "voice_to_music_db": -104.8,
+    "clash_share": 1.0,
+    "bed_before_voice_db": -36.2,
+    "bed_under_voice_db": -10.2,
+    "duck_db": -26.0,
+    "voice_db": -19.5,
+    "clipped_share": 0.0
+  },
+  "motion": {
+    "seconds_checked": 53.7,
+    "cuts": 0,
+    "transition_s": 2.1,
+    "acting_share": 1.0,
+    "slide_share": 0.0,
+    "still_share": 0.0,
+    "acting_shot_share": 1.0,
+    "dead_shots": []
+  },
+  "timeline": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA~~~AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA~~~~AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA~~~~AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA~~~~AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA~~~AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA~~~AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "problems": [
+    "sound: the music fights the voice: the voice sits only -104.8 dB over the bed in the speech band (needs 10)",
+    "sound: 100% of the read sits under 6 dB over the music (worst at 0.2 s -104.8 dB, 27.6 s -104.8 dB)"
+  ],
+  "work_orders": [
+    "sound: duck the music bed under the voice by at least 117 dB more, or carve 300 to 3400 Hz out of the bed while the voice speaks, and re-mix",
+    "sound: re-mix those lines with the bed ducked further, or move the music's loud passages off them"
+  ]
+}
