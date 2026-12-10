@@ -1762,6 +1762,45 @@ def master_tail_lift(v, m, rate: int, spans: list, want_db: float = 7.0):
     return 10 ** (lift_db * ramp / 20)
 
 
+BED_CARVE_DB = -10.0     # the bed's speech band (300 to 3400 Hz), against the rest of the bed
+
+
+def carve_speech_band(bed, rate: int, gain_db: float = BED_CARVE_DB):
+    """The bed with its speech band (300 to 3400 Hz) turned down, half an octave of ramp each side.
+
+    The video gate wants the music to come back up 6 dB or more between lines (ducking that works),
+    and the sound and motion check (owner, December 9th) wants the voice 10 dB or more over the music
+    in the speech band, measured against the bed in the pauses. With the bed ducked 10 dB and set
+    13.5 dB under the voice, the pauses held the bed only about 3.5 dB under the voice, so every film
+    failed the check, and no duck depth passes both. Carving the band the voice lives in, as the
+    check itself prescribes, passes both: the bed still swells between lines, but not over the words
+    (December 9th edition, the shipping cut)."""
+    import numpy as np
+    if bed is None or len(bed) < 2:
+        return bed
+    spec = np.fft.rfft(np.asarray(bed, dtype=np.float64), axis=0)
+    f = np.fft.rfftfreq(len(bed), 1.0 / rate)
+    lo, hi = 300.0, 3400.0
+    octs = np.zeros_like(f)
+    with np.errstate(divide="ignore"):
+        lf = np.log2(np.maximum(f, 1.0))
+    ramp = 0.5
+    rise = np.clip((lf - (np.log2(lo) - ramp)) / ramp, 0, 1)
+    fall = np.clip(((np.log2(hi) + ramp) - lf) / ramp, 0, 1)
+    octs = np.minimum(rise, fall)
+    g = 10 ** (gain_db * octs / 20)
+    out = np.fft.irfft(spec * (g if spec.ndim == 1 else g[:, None]), n=len(bed), axis=0)
+    return out.astype(np.asarray(bed).dtype)
+
+
+def mixlib_rate(audio: Path, mixlib) -> int:
+    """The voice stem's sample rate, which the bed already matches."""
+    for name in ("mix_stem_voice.wav", "mix.wav"):
+        if (audio / name).is_file():
+            return mixlib.read_wav(audio / name)[1]
+    return 48000
+
+
 def master_film(audio: Path, bed, music: dict) -> dict:
     """Lay the bed (or none) under mix.py's voice and sound effects and master the film.
 
@@ -1769,6 +1808,7 @@ def master_film(audio: Path, bed, music: dict) -> dict:
     sample and the gate can prove the voice sits over the music."""
     import numpy as np
     mixlib = _mixlib()
+    bed = carve_speech_band(bed, mixlib_rate(audio, mixlib)) if bed is not None else bed
     if (audio / "mix_stem_voice.wav").is_file() and (audio / "mix_stem_under.wav").is_file():
         voice, rate = mixlib.read_wav(audio / "mix_stem_voice.wav")
         under, _ = mixlib.read_wav(audio / "mix_stem_under.wav")
@@ -2572,9 +2612,15 @@ def cmd_deliver(a) -> int:
     film = OUT / "film.mp4"
     capped = bool(card) and card.get("verdict") == "ship" and card.get("release") == "round_cap"
     last = card["rounds"][-1] if card and card.get("rounds") else {}
-    # At the cap the graded cut ships. The only edit allowed after it is the hard-fail fix the panel named.
+    # At the cap the graded cut ships. The only edits allowed after it fix what must be fixed on that cut:
+    # the hard fails the panel named, and the blockers `lean.py check` found on it after the last round
+    # (a mechanical fault, a failed sound or motion check). Without the second, a capped cut that fails
+    # the check could neither ship nor be fixed (December 9th edition: the music masked the voice and a
+    # beat gap was found only after round five).
+    post_cap = capped and any(o["kind"] in ("check", "hard_fail") and int(o.get("round", 0)) > len(card["rounds"])
+                              for o in load_orders()["orders"])
     if not card or card.get("verdict") != "ship" or (last.get("film_sha256") != sha(film)
-                                                    and not (capped and last.get("hard_fails"))):
+                                                    and not (capped and (last.get("hard_fails") or post_cap))):
         raise Problem("the panel has not said SHIP for this exact cut. Grade it: lean.py frames, three "
                       "scorers, then lean.py panel --scores a,b,c")
     if not capped and (not card.get("passed") or card.get("release") != "panel_pass"
