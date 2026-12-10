@@ -1,28 +1,24 @@
 <!doctype html>
-<!-- velocity-2026-12-10-1 scene 4 of 8. The mechanism, drawn as a cutaway: IN the plant's value rides in, THE LIMIT presses the school -->
+<!-- velocity-2026-12-10-1 scene 4 of 6. What the limit leaves alone. On a desk the operating-tax jar is held at the cap by a press while the bond -->
 <html>
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  html, body { width:1080px; height:1350px; overflow:hidden; background:#F1E8D4; }
+  html, body { width:1080px; height:1350px; overflow:hidden; background:#8B5B36; }
   body { position:relative; -webkit-font-smoothing:antialiased; }
   svg#art { position:absolute; left:0; top:0; width:1080px; height:1350px; }
   .kick { position:absolute; left:84px; top:62px; font-family:"JetBrains Mono", monospace; font-weight:500;
-          font-size:32px; letter-spacing:0.14em; text-transform:uppercase; color:#1E1B18; z-index:5; }
+          font-size:32px; letter-spacing:0.14em; text-transform:uppercase; color:#F1E8D4; z-index:5; }
   .hook { position:absolute; left:84px; top:108px; width:900px; font-family:"Archivo", sans-serif; font-weight:900;
-          font-stretch:72%; font-size:92px; line-height:0.98; letter-spacing:-0.005em; color:#1E1B18; z-index:5; }
-  .lab { position:absolute; left:120px; top:272px; max-width:780px; background:#F1E8D4; color:#1E1B18;
-         border:4px solid #1E1B18; border-left:16px solid #D2462A; padding:6px 20px 8px 16px; z-index:4; }
-  .lab .lc { font-family:"Archivo", sans-serif; font-weight:900; font-stretch:72%; font-size:58px; line-height:1.0; }
-  .lab .ls { font-family:"JetBrains Mono", monospace; font-weight:500; font-size:48px; letter-spacing:0.02em; line-height:1.1; }
+          font-stretch:72%; font-size:92px; line-height:0.98; letter-spacing:-0.005em; color:#F1E8D4; z-index:5; }
 </style>
 </head>
 <body>
 <svg id="art" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
-<div class="kick" id="kick">HOW THE LIMIT WORKS</div>
-<h1 class="hook" id="hook">Only operating taxes get capped.</h1>
+<div class="kick" id="kick">WHAT IT DOESN'T DO</div>
+<h1 class="hook" id="hook">Bond taxes stay on full value.</h1>
 <script>
 // Shared drawing kit for velocity-2026-12-10-1 (College Station ISD and the TSMC school tax limit).
 // Flat printed look: one fill per shape, ink line, no gradients. Every motion is eased or sinusoidal.
@@ -152,61 +148,128 @@ function fitHook() {
   while (h.offsetHeight > 160 && size > 56) { size -= 2; h.style.fontSize = size + 'px'; }
 }
 
+// ---- camera and labels (round 1 rework). The camera group moves the world; text stays inside x 160 to 860.
+// place world point (fx, fy) at frame point (sx, sy) at scale s
+function camAt(fx, fy, sx, sy, s) { return {fx, fy, sx, sy, s}; }
+function camMix(a, b, k) { const m = (u, v) => u + (v - u) * k; return {fx: m(a.fx, b.fx), fy: m(a.fy, b.fy), sx: m(a.sx, b.sx), sy: m(a.sy, b.sy), s: m(a.s, b.s)}; }
+function camSet(c, wob) {
+  const w = wob || 0;
+  attr('cam', 'transform', 'translate(' + (c.sx - c.fx * c.s + w).toFixed(2) + ' ' + (c.sy - c.fy * c.s + 0.6 * w).toFixed(2) + ') scale(' + c.s.toFixed(4) + ')');
+}
+// a sourced label: claim over "· PER SOURCE", cream card, red flag-tape edge. Pops about its left edge.
+function labelSVG(id, x, y, claim, src) {
+  const w = Math.max(claim.length * 25, (src.length + 2) * 29.5) + 52;
+  return '<g id="' + id + '"><rect x="' + x + '" y="' + y + '" width="' + w.toFixed(0) + '" height="122" fill="' + C.cream + '" ' + ST + '/>' +
+    '<rect x="' + x + '" y="' + y + '" width="16" height="122" fill="' + C.accent + '" ' + ST3 + '/>' +
+    '<text x="' + (x + 32) + '" y="' + (y + 56) + '" font-family="Archivo" font-weight="900" font-stretch="72%" font-size="54" fill="' + C.ink + '">' + claim + '</text>' +
+    '<text x="' + (x + 32) + '" y="' + (y + 106) + '" font-family="JetBrains Mono" font-weight="500" font-size="48" fill="' + C.ink + '">· ' + src + '</text></g>';
+}
+function popAt(id, k, ox, oy) {
+  const s = Math.max(0, k);
+  attr(id, 'transform', 'translate(' + ox + ' ' + oy + ') scale(' + s.toFixed(4) + ') translate(' + (-ox) + ' ' + (-oy) + ')');
+  attr(id, 'opacity', s > 0.02 ? 1 : 0);
+}
+// the proposed plant, drawn the same way everywhere it shows: dashed cream outline, flat dusk fill.
+// The outline rises (scale about its base, y 705) inside id-b; the lettering stays upright at the base.
+function fabSVG(id, rise, noText) {
+  const d = 'fill="' + C.dusk + '" stroke="' + C.cream + '" stroke-width="6" stroke-dasharray="20 12" stroke-linejoin="round"';
+  const r = rise === undefined ? 1 : rise;
+  return '<g id="' + id + '"><g id="' + id + '-b" transform="translate(0 705) scale(1 ' + r + ') translate(0 -705)">' +
+    '<rect class="fd" x="380" y="585" width="100" height="120" ' + d + '/>' +
+    '<rect class="fd" x="480" y="455" width="400" height="250" ' + d + '/>' +
+    '<rect class="fd" x="560" y="395" width="240" height="60" ' + d + '/>' +
+    '<rect class="fd" x="900" y="375" width="34" height="330" ' + d + '/>' +
+    '<rect class="fd" x="950" y="425" width="34" height="280" ' + d + '/></g>' + (noText ? '</g>' :
+    '<text x="680" y="690" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="75%" font-size="72" fill="' + C.cream + '">TSMC</text></g>');
+}
+// the dusk pasture near Wellborn that opens the film (scene 1) and closes it (scene 6's window).
+// p prefixes every id; gm and gf are grass() objects made with ids unique to the scene.
+function pastureSVG(p, rise, gm, gf, noText) {
+  let s = '<rect x="-300" y="-300" width="1680" height="1010" fill="' + C.dusk + '"/>';
+  s += '<rect x="-300" y="600" width="1680" height="110" fill="' + C.cream + '"/>';
+  s += fabSVG(p + 'fab', rise, noText);
+  for (let i = 0; i < 16; i++) {
+    const x = -120 + i * 84 + H(i) * 50, r = 30 + H(i + 9) * 28;
+    if (x > 400 && x < 960) continue;   // the cleared site in front of the plant
+    s += '<ellipse id="' + p + 'oak' + i + '" cx="' + x.toFixed(0) + '" cy="' + (704 - r * 0.55).toFixed(0) + '" rx="' + r.toFixed(0) + '" ry="' + (r * 0.78).toFixed(0) + '" fill="' + C.oak + '" ' + ST3 + '/>';
+  }
+  s += '<rect x="-300" y="700" width="1680" height="760" fill="' + C.straw + '"/>';
+  s += gm.svg;
+  s += '<g id="' + p + 'rs"><rect x="733" y="770" width="14" height="230" fill="' + C.ink + '"/>' +
+       '<rect x="640" y="700" width="200" height="84" fill="' + C.oak + '" ' + ST + '/>' +
+       (noText ? '' : '<text x="740" y="760" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" font-size="52" fill="' + C.cream + '">WELLBORN</text>') + '</g>';
+  s += '<path d="M-300,866 Q270,882 540,866 Q810,850 1380,868" fill="none" ' + ST3 + '/>';
+  s += '<path d="M-300,926 Q270,942 540,926 Q810,910 1380,928" fill="none" ' + ST3 + '/>';
+  for (let k = 0; k < 10; k++) {
+    s += '<rect x="' + (80 + k * 100) + '" y="812" width="18" height="172" fill="' + C.wood + '" ' + ST3 + '/>';
+    s += '<path id="' + p + 'fl' + k + '" fill="' + C.accent + '" ' + ST3 + '/>';
+  }
+  return s;   // the caller adds its foreground grass gf.svg after its own props
+}
+function pastureMove(p, t, gm, gf) {
+  gf.move(t, 24); gm.move(t + 0.7, 8);
+  for (let i = 0; i < 16; i++) { const x = -120 + i * 84 + H(i) * 50; if (x > 400 && x < 960) continue; rot(p + 'oak' + i, 1.5 * Math.sin(t * 1.1 + i), x, 704); }
+  dashCrawl(t);
+}
+function dashCrawl(t) { document.querySelectorAll('.fd').forEach(e => e.setAttribute('stroke-dashoffset', (10 * Math.sin(t * 1.3)).toFixed(2))); }
+
 </script>
 <script>
-// The mechanism, drawn as a cutaway: IN the plant's value rides in, THE LIMIT presses the school
-// operating tax down to the cap, OUT the operations jar stops at the cap while the bond jar fills full.
+// What the limit leaves alone. On a desk the operating-tax jar is held at the cap by a press while the bond
+// jar fills to the brim on "full". The camera whips right to the plant's blueprint; on "construction" the
+// trustee's hand rolls it up and the sourced label lands: the district is not approving construction.
 function build() {
-  let s = '<rect width="1080" height="1350" fill="' + C.cream + '"/>';
-  const panel = (x, title) => '<rect x="' + x + '" y="560" width="310" height="640" fill="none" stroke="' + C.ink + '" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>' +
-    '<text x="' + (x + 155) + '" y="620" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="75%" font-size="54" fill="' + C.ink + '">' + title + '</text>';
-  s += panel(40, 'IN') + panel(385, 'THE LIMIT') + panel(730, 'OUT');
-  // conveyor
-  s += '<rect x="60" y="1030" width="660" height="22" fill="' + C.ink + '"/>';
-  for (let k = 0; k < 8; k++) s += '<g id="roll' + k + '"><circle cx="' + (80 + k * 88) + '" cy="1068" r="18" fill="' + C.wood + '" ' + ST3 + '/><path d="M' + (80 + k * 88) + ',1052 L' + (80 + k * 88) + ',1084" ' + ST3 + '/></g>';
-  s += '<g id="val"><rect x="-80" y="-170" width="160" height="170" fill="' + C.straw + '" ' + ST + '/>' +
-       '<text x="0" y="-104" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" font-size="48" fill="' + C.ink + '">PLANT</text>' +
-       '<text x="0" y="-52" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" font-size="48" fill="' + C.ink + '">VALUE</text></g>';
-  // press
-  s += '<rect x="420" y="640" width="240" height="40" fill="' + C.ink + '"/>';
-  s += '<rect id="rod" x="528" y="680" width="24" height="120" fill="' + C.ink + '"/>';
-  s += '<g id="head"><rect x="455" y="0" width="170" height="54" fill="' + C.wood + '" ' + ST + '/>' +
-       '<text x="540" y="40" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="34" fill="' + C.cream + '">10 YRS</text></g>';
-  s += '<path d="M410,890 L690,890" stroke="' + C.accent + '" stroke-width="8" stroke-dasharray="20 12"/>';
-  s += '<text x="680" y="876" text-anchor="end" font-family="Archivo" font-weight="900" font-stretch="75%" font-size="48" fill="' + C.accent + '">CAP</text>';
-  s += '<g id="gear"><circle cx="440" cy="760" r="34" fill="' + C.straw + '" ' + ST + '/>';
-  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; s += '<rect x="434" y="716" width="12" height="16" fill="' + C.straw + '" ' + ST3 + ' transform="rotate(' + (k * 45) + ' 440 760)"/>'; }
-  s += '<circle cx="440" cy="760" r="9" fill="' + C.ink + '"/></g>';
-  // jars
-  const jar = (x, id, label) => '<rect x="' + x + '" y="700" width="120" height="330" fill="' + C.cream + '" ' + ST + '/>' +
-    '<rect id="' + id + '" x="' + (x + 6) + '" y="1024" width="108" height="0" fill="' + C.dusk + '"/>' +
-    '<rect x="' + x + '" y="700" width="120" height="330" fill="none" ' + ST + '/>' +
-    '<text x="' + (x + 60) + '" y="1110" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="62%" font-size="48" fill="' + C.ink + '">' + label + '</text>';
-  s += jar(748, 'ops', 'OPS') + jar(882, 'bond', 'BONDS');
-  s += '<path d="M742,890 L874,890" stroke="' + C.accent + '" stroke-width="8" stroke-dasharray="20 12"/>';
-  s += '<path d="M876,708 L1008,708" stroke="' + C.ink + '" stroke-width="4" stroke-dasharray="6 8"/>';
-  s += '<text x="946" y="690" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="75%" font-size="48" fill="' + C.ink + '">FULL</text>';
-  s += '<path d="M352,960 L392,960 M380,948 L392,960 L380,972 M698,960 L738,960 M726,948 L738,960 L726,972" fill="none" stroke="' + C.ink + '" stroke-width="6" stroke-linecap="round"/>';
+  let s = '<g id="cam">';
+  s += '<rect x="-300" y="-300" width="2300" height="1800" fill="' + C.wood + '"/>';
+  for (let k = 0; k < 9; k++) s += '<path d="M-300,' + (600 + k * 90) + ' L2000,' + (612 + k * 90) + '" stroke="' + C.ink + '" stroke-width="3" opacity="0.25"/>';
+  // the press and the operating jar
+  s += '<rect x="168" y="560" width="194" height="34" fill="' + C.ink + '"/>';
+  s += '<rect id="rod" x="253" y="594" width="24" height="226" fill="' + C.ink + '"/>';
+  s += '<g id="phead"><rect x="180" y="820" width="170" height="40" fill="' + C.straw + '" ' + ST + '/></g>';
+  const jar = (x, id) => '<rect x="' + x + '" y="640" width="170" height="360" fill="' + C.cream + '" ' + ST + '/>' +
+    '<rect id="' + id + '" x="' + (x + 6) + '" y="994" width="158" height="0" fill="' + C.dusk + '"/>' +
+    '<rect x="' + x + '" y="640" width="170" height="360" fill="none" ' + ST + '/>';
+  s += jar(180, 'ops') + jar(400, 'bond');
+  s += '<path d="M168,860 L362,860" stroke="' + C.accent + '" stroke-width="8" stroke-dasharray="20 12"/>';
+  s += '<text x="265" y="1062" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="65%" font-size="50" fill="' + C.cream + '">OPERATING</text>';
+  s += '<text x="485" y="1062" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" font-size="50" fill="' + C.cream + '">BONDS</text>';
+  s += '<g id="full"><rect x="372" y="568" width="226" height="62" fill="' + C.cream + '" ' + ST3 + '/>' +
+       '<text x="485" y="614" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" font-size="50" fill="' + C.ink + '">FULL VALUE</text></g>';
+  // the blueprint of the proposed plant, to the right
+  s += '<g id="bp"><rect x="880" y="720" width="520" height="360" fill="' + C.dusk + '" ' + ST + '/>' +
+       '<g transform="translate(730 573) scale(0.5)">' + fabSVG('fabbp', 1, true) + '</g>' +
+       '<path d="M1290,1050 L1290,790 L1380,790 M1290,812 L1365,812 M1350,790 L1350,880" fill="none" stroke="' + C.cream + '" stroke-width="5" stroke-dasharray="14 9"/>' +
+       '<path d="M910,1020 L1370,1020" stroke="' + C.cream + '" stroke-width="4" stroke-dasharray="6 8"/></g>';
+  s += '<g id="roll"><rect x="874" y="700" width="532" height="34" rx="16" fill="' + C.cream + '" ' + ST + '/></g>';
+  // the trustee's hand and sleeve
+  s += '<g id="hand"><path d="M0,-26 L320,-30 L320,30 L0,26Z" fill="' + C.ink + '" ' + ST + '/>' +
+       '<rect x="-8" y="-30" width="22" height="60" fill="' + C.cream + '" ' + ST3 + '/>' +
+       '<ellipse cx="-34" cy="0" rx="34" ry="28" fill="' + SKIN[2] + '" ' + ST3 + '/></g>';
+  s += labelSVG('lab4', 830, 568, 'NOT APPROVING CONSTRUCTION', 'PER CSISD VIA WTAW');
+  s += '</g>';
   return s;
 }
 function frame(t) {
-  const cyc = 2.6, k = Math.floor(t / cyc), f = t / cyc - k;
-  const ride = E.io(f / 0.45), leave = E.io((f - 0.86) / 0.14);
-  for (let i = 0; i < 8; i++) rot('roll' + i, 180 * stepEase(t, cyc), 80 + i * 88, 1068);
-  // the press strokes down on "capped" (about 1.7 s) and on every cycle after
-  const press = Math.sin(clamp((f - 0.45) / 0.4) * Math.PI);
-  const hy = 800 + 60 * E.io(press);
-  tr('head', 0, hy);
-  attr('rod', 'height', (120 + 60 * E.io(press)).toFixed(1));
-  rot('gear', 90 * stepEase(t, cyc) + 30 * press, 440, 760);
-  attr('val', 'transform', 'translate(' + (140 + 400 * ride + 140 * leave).toFixed(1) + ' 1030) scale(' + (1 - 0.5 * leave).toFixed(3) + ' ' + ((1 - 0.25 * press) * (1 - 0.5 * leave)).toFixed(3) + ')');
-  attr('val', 'opacity', (E.io(f / 0.08) * (1 - leave)).toFixed(3));
-  // the operations jar rises only to the cap, the bond jar fills to the brim by "full" (about 5.5 s)
-  const opsLevel = 134 * seg(t, 0.4, 2.2);
-  const bondLevel = 316 * seg(t, 1.0, 5.5);
-  const slosh = 3 * Math.sin(t * 4);
-  attr('ops', 'y', (1024 - opsLevel + slosh).toFixed(1)); attr('ops', 'height', (opsLevel - slosh).toFixed(1));
-  attr('bond', 'y', (1024 - bondLevel - slosh).toFixed(1)); attr('bond', 'height', (bondLevel + slosh).toFixed(1));
+  // the press holds the operating jar at the cap; the bond jar fills to the brim on "full" (about 1.75 s)
+  const breathe = 6 * Math.sin(t * 2.4);
+  attr('rod', 'height', (226 + breathe).toFixed(1)); tr('phead', 0, breathe);
+  const opsLevel = 134 + 3 * Math.sin(t * 3.1);
+  attr('ops', 'y', (994 - opsLevel).toFixed(1)); attr('ops', 'height', opsLevel.toFixed(1));
+  const fill = E.back((t - 0.6) / 1.2);
+  const bondLevel = 60 + 290 * Math.min(1.02, Math.max(0, fill)) + 3 * Math.sin(t * 4);
+  attr('bond', 'y', (994 - bondLevel).toFixed(1)); attr('bond', 'height', bondLevel.toFixed(1));
+  popAt('full', E.back((t - 1.6) / 0.35), 485, 630);
+  // the hand reaches in, then rolls the blueprint up on "construction" (about 5.1 s)
+  const reach = E.io((t - 4.0) / 0.55);
+  const roll = E.io((t - 4.6) / 0.55);
+  const top = 720 + 360 * roll;
+  attr('bp', 'transform', 'translate(0 1080) scale(1 ' + (1 - roll).toFixed(4) + ') translate(0 -1080)');
+  attr('bp', 'opacity', roll > 0.985 ? 0 : 1);
+  tr('roll', 0, top - 720 - 3);
+  tr('hand', 1960 - 520 * reach + 6 * Math.sin(t * 1.4) * reach, top - 3);
+  popAt('lab4', E.back((t - 5.0) / 0.4), 830, 629);
+  // the camera whips from the jars to the blueprint as the second sentence starts (about 2.6 s)
+  camSet(camMix(camAt(375, 820, 540, 840, 1.25), camAt(1180, 860, 540, 860, 1.0), seg(t, 2.5, 2.9)), 2 * Math.sin(t * 0.8));
 }
 const SECONDS = 8;
 

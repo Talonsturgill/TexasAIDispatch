@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- velocity-2026-12-10-1 scene 5 of 8. Water and power for the plant: a pipeline from an aquifer 35 miles north pulses toward the site, -->
+<!-- velocity-2026-12-10-1 scene 5 of 6. The December 7 town hall, seen from the stage. A resident at the aisle microphone faces the presenters; -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -13,17 +13,12 @@
           font-size:32px; letter-spacing:0.14em; text-transform:uppercase; color:#F1E8D4; z-index:5; }
   .hook { position:absolute; left:84px; top:108px; width:900px; font-family:"Archivo", sans-serif; font-weight:900;
           font-stretch:72%; font-size:92px; line-height:0.98; letter-spacing:-0.005em; color:#F1E8D4; z-index:5; }
-  .lab { position:absolute; left:120px; top:272px; max-width:780px; background:#F1E8D4; color:#1E1B18;
-         border:4px solid #1E1B18; border-left:16px solid #D2462A; padding:6px 20px 8px 16px; z-index:4; }
-  .lab .lc { font-family:"Archivo", sans-serif; font-weight:900; font-stretch:72%; font-size:58px; line-height:1.0; }
-  .lab .ls { font-family:"JetBrains Mono", monospace; font-weight:500; font-size:48px; letter-spacing:0.02em; line-height:1.1; }
 </style>
 </head>
 <body>
 <svg id="art" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
-<div class="kick" id="kick">NEAR WELLBORN</div>
-<h1 class="hook" id="hook">Noise, water and 180 megawatts a fab.</h1>
-<div class="lab" data-label="180 MW PER FAB · PER WTAW TOWN HALL"><div class="lc">180 MW PER FAB</div><div class="ls">· PER WTAW TOWN HALL</div></div>
+<div class="kick" id="kick">DECEMBER 7 TOWN HALL</div>
+<h1 class="hook" id="hook">Most town hall speakers opposed the plant.</h1>
 <script>
 // Shared drawing kit for velocity-2026-12-10-1 (College Station ISD and the TSMC school tax limit).
 // Flat printed look: one fill per shape, ink line, no gradients. Every motion is eased or sinusoidal.
@@ -153,63 +148,131 @@ function fitHook() {
   while (h.offsetHeight > 160 && size > 56) { size -= 2; h.style.fontSize = size + 'px'; }
 }
 
+// ---- camera and labels (round 1 rework). The camera group moves the world; text stays inside x 160 to 860.
+// place world point (fx, fy) at frame point (sx, sy) at scale s
+function camAt(fx, fy, sx, sy, s) { return {fx, fy, sx, sy, s}; }
+function camMix(a, b, k) { const m = (u, v) => u + (v - u) * k; return {fx: m(a.fx, b.fx), fy: m(a.fy, b.fy), sx: m(a.sx, b.sx), sy: m(a.sy, b.sy), s: m(a.s, b.s)}; }
+function camSet(c, wob) {
+  const w = wob || 0;
+  attr('cam', 'transform', 'translate(' + (c.sx - c.fx * c.s + w).toFixed(2) + ' ' + (c.sy - c.fy * c.s + 0.6 * w).toFixed(2) + ') scale(' + c.s.toFixed(4) + ')');
+}
+// a sourced label: claim over "· PER SOURCE", cream card, red flag-tape edge. Pops about its left edge.
+function labelSVG(id, x, y, claim, src) {
+  const w = Math.max(claim.length * 25, (src.length + 2) * 29.5) + 52;
+  return '<g id="' + id + '"><rect x="' + x + '" y="' + y + '" width="' + w.toFixed(0) + '" height="122" fill="' + C.cream + '" ' + ST + '/>' +
+    '<rect x="' + x + '" y="' + y + '" width="16" height="122" fill="' + C.accent + '" ' + ST3 + '/>' +
+    '<text x="' + (x + 32) + '" y="' + (y + 56) + '" font-family="Archivo" font-weight="900" font-stretch="72%" font-size="54" fill="' + C.ink + '">' + claim + '</text>' +
+    '<text x="' + (x + 32) + '" y="' + (y + 106) + '" font-family="JetBrains Mono" font-weight="500" font-size="48" fill="' + C.ink + '">· ' + src + '</text></g>';
+}
+function popAt(id, k, ox, oy) {
+  const s = Math.max(0, k);
+  attr(id, 'transform', 'translate(' + ox + ' ' + oy + ') scale(' + s.toFixed(4) + ') translate(' + (-ox) + ' ' + (-oy) + ')');
+  attr(id, 'opacity', s > 0.02 ? 1 : 0);
+}
+// the proposed plant, drawn the same way everywhere it shows: dashed cream outline, flat dusk fill.
+// The outline rises (scale about its base, y 705) inside id-b; the lettering stays upright at the base.
+function fabSVG(id, rise, noText) {
+  const d = 'fill="' + C.dusk + '" stroke="' + C.cream + '" stroke-width="6" stroke-dasharray="20 12" stroke-linejoin="round"';
+  const r = rise === undefined ? 1 : rise;
+  return '<g id="' + id + '"><g id="' + id + '-b" transform="translate(0 705) scale(1 ' + r + ') translate(0 -705)">' +
+    '<rect class="fd" x="380" y="585" width="100" height="120" ' + d + '/>' +
+    '<rect class="fd" x="480" y="455" width="400" height="250" ' + d + '/>' +
+    '<rect class="fd" x="560" y="395" width="240" height="60" ' + d + '/>' +
+    '<rect class="fd" x="900" y="375" width="34" height="330" ' + d + '/>' +
+    '<rect class="fd" x="950" y="425" width="34" height="280" ' + d + '/></g>' + (noText ? '</g>' :
+    '<text x="680" y="690" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="75%" font-size="72" fill="' + C.cream + '">TSMC</text></g>');
+}
+// the dusk pasture near Wellborn that opens the film (scene 1) and closes it (scene 6's window).
+// p prefixes every id; gm and gf are grass() objects made with ids unique to the scene.
+function pastureSVG(p, rise, gm, gf, noText) {
+  let s = '<rect x="-300" y="-300" width="1680" height="1010" fill="' + C.dusk + '"/>';
+  s += '<rect x="-300" y="600" width="1680" height="110" fill="' + C.cream + '"/>';
+  s += fabSVG(p + 'fab', rise, noText);
+  for (let i = 0; i < 16; i++) {
+    const x = -120 + i * 84 + H(i) * 50, r = 30 + H(i + 9) * 28;
+    if (x > 400 && x < 960) continue;   // the cleared site in front of the plant
+    s += '<ellipse id="' + p + 'oak' + i + '" cx="' + x.toFixed(0) + '" cy="' + (704 - r * 0.55).toFixed(0) + '" rx="' + r.toFixed(0) + '" ry="' + (r * 0.78).toFixed(0) + '" fill="' + C.oak + '" ' + ST3 + '/>';
+  }
+  s += '<rect x="-300" y="700" width="1680" height="760" fill="' + C.straw + '"/>';
+  s += gm.svg;
+  s += '<g id="' + p + 'rs"><rect x="733" y="770" width="14" height="230" fill="' + C.ink + '"/>' +
+       '<rect x="640" y="700" width="200" height="84" fill="' + C.oak + '" ' + ST + '/>' +
+       (noText ? '' : '<text x="740" y="760" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" font-size="52" fill="' + C.cream + '">WELLBORN</text>') + '</g>';
+  s += '<path d="M-300,866 Q270,882 540,866 Q810,850 1380,868" fill="none" ' + ST3 + '/>';
+  s += '<path d="M-300,926 Q270,942 540,926 Q810,910 1380,928" fill="none" ' + ST3 + '/>';
+  for (let k = 0; k < 10; k++) {
+    s += '<rect x="' + (80 + k * 100) + '" y="812" width="18" height="172" fill="' + C.wood + '" ' + ST3 + '/>';
+    s += '<path id="' + p + 'fl' + k + '" fill="' + C.accent + '" ' + ST3 + '/>';
+  }
+  return s;   // the caller adds its foreground grass gf.svg after its own props
+}
+function pastureMove(p, t, gm, gf) {
+  gf.move(t, 24); gm.move(t + 0.7, 8);
+  for (let i = 0; i < 16; i++) { const x = -120 + i * 84 + H(i) * 50; if (x > 400 && x < 960) continue; rot(p + 'oak' + i, 1.5 * Math.sin(t * 1.1 + i), x, 704); }
+  dashCrawl(t);
+}
+function dashCrawl(t) { document.querySelectorAll('.fd').forEach(e => e.setAttribute('stroke-dashoffset', (10 * Math.sin(t * 1.3)).toFixed(2))); }
+
 </script>
 <script>
-// Water and power for the plant: a pipeline from an aquifer 35 miles north pulses toward the site,
-// a meter swings to 180 MW, and a neighbor cups an ear at the hum.
+// The December 7 town hall, seen from the stage. A resident at the aisle microphone faces the presenters;
+// the camera pushes in on her on "opposed", then cuts to a close; she lifts an open hand on "right project" and chops it down on
+// "wrong location". Two more speakers wait their turn behind her; the rows react.
 function build() {
-  let s = '<rect width="1080" height="1350" fill="' + C.dusk + '"/>';
-  s += '<rect y="640" width="1080" height="710" fill="' + C.straw + '"/>';
-  s += '<path d="M0,640 Q300,610 560,632 Q800,650 1080,624 L1080,646 L0,646Z" fill="' + C.oak + '" ' + ST3 + '/>';
-  // pipeline in perspective, from the horizon toward the viewer
-  s += '<path d="M500,640 L540,640 L700,1350 L380,1350Z" fill="' + C.wood + '" ' + ST + '/>';
-  s += '<path d="M512,640 L528,640 L590,1350 L490,1350Z" fill="' + C.ink + '"/>';
-  for (let i = 0; i < 9; i++) s += '<path id="wd' + i + '" fill="' + C.cream + '"/>';
-  s += '<g id="post"><rect x="300" y="700" width="16" height="200" fill="' + C.ink + '"/>' +
-       '<rect x="196" y="640" width="224" height="104" fill="' + C.cream + '" ' + ST + '/>' +
-       '<text x="308" y="690" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" font-size="50" fill="' + C.ink + '">AQUIFER</text>' +
-       '<text x="308" y="734" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="40" fill="' + C.accent + '">35 MI N</text></g>';
-  // transmission tower
-  s += '<g transform="translate(20 -150)"><path d="M830,1020 L880,600 L930,1020 M845,900 L915,900 M856,800 L904,800 M866,700 L894,700 M845,900 L904,800 M915,900 L856,800 M856,800 L894,700 M904,800 L866,700" fill="none" stroke="' + C.ink + '" stroke-width="7" stroke-linejoin="round"/>';
-  s += '<path d="M820,700 L940,700 M830,760 L930,760" stroke="' + C.ink + '" stroke-width="7"/>';
-  s += '<path id="wire1" fill="none" stroke="' + C.ink + '" stroke-width="3"/><path id="wire2" fill="none" stroke="' + C.ink + '" stroke-width="3"/></g>';
-  // the meter
-  s += '<g transform="translate(880 1010)"><circle r="120" fill="' + C.cream + '" ' + ST + '/>';
-  for (let k = 0; k <= 10; k++) { const a = (-120 + k * 24) * Math.PI / 180; s += '<path d="M' + (98 * Math.sin(a)).toFixed(1) + ',' + (-98 * Math.cos(a)).toFixed(1) + ' L' + (112 * Math.sin(a)).toFixed(1) + ',' + (-112 * Math.cos(a)).toFixed(1) + '" ' + ST3 + '/>'; }
-  s += '<text x="0" y="74" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="48" fill="' + C.ink + '" id="mw">0 MW</text>';
-  s += '<path id="needle" d="M-7,0 L0,-96 L7,0Z" fill="' + C.accent + '" ' + ST3 + '/><circle r="12" fill="' + C.ink + '"/></g>';
-  // sound rings from the far site
-  for (let i = 0; i < 3; i++) s += '<circle id="ring' + i + '" cx="700" cy="660" fill="none" stroke="' + C.cream + '" stroke-width="5"/>';
-  s += '<g transform="translate(160 1250) scale(1.3)">' + personSVG('nb', {skin: SKIN[1], hair: C.wood, style: 'cap', top: C.oak, bottom: C.dusk}) + '</g>';
+  let s = '<g id="cam">';
+  s += '<rect x="-300" y="-300" width="1680" height="1800" fill="' + C.dusk + '"/>';
+  s += '<rect x="-300" y="380" width="1680" height="40" fill="' + C.wood + '"/>';
+  let n = 0;
+  for (let row = 0; row < 4; row++) {
+    const y = 600 + row * 120, sc = 0.7 + row * 0.12;
+    s += '<rect x="-300" y="' + (y + 30 * sc) + '" width="1680" height="' + (60 * sc).toFixed(0) + '" fill="' + C.wood + '" ' + ST3 + '/>';
+    for (let c = 0; c < 12; c++) {
+      const x = -60 + c * 105 + (row % 2) * 52;
+      if (x > 360 && x < 720) continue;   // the aisle
+      s += '<g id="au' + n + '" transform="translate(' + x + ' ' + y + ') scale(' + sc.toFixed(2) + ')">' +
+           '<path d="M-58,44 Q-60,0 -30,-10 L30,-10 Q60,0 58,44Z" fill="' + [C.oak, C.straw, C.cream, C.wood][n % 4] + '" ' + ST3 + '/>' +
+           '<ellipse cx="0" cy="-46" rx="28" ry="34" fill="' + SKIN[n % 3] + '" ' + ST3 + '/>' +
+           '<path d="M-28,-54 Q-26,-84 0,-82 Q26,-84 28,-54 Q14,-70 0,-70 Q-14,-70 -28,-54Z" fill="' + [C.ink, C.wood, C.cream, C.ink][n % 4] + '" ' + ST3 + '/></g>';
+      n++;
+    }
+  }
+  NA = n;
+  // two speakers waiting in the aisle
+  s += '<g transform="translate(450 1010) scale(0.95)">' + personSVG('q1', {skin: SKIN[0], hair: C.wood, style: 'short', top: C.oak, bottom: C.ink}) + '</g>';
+  s += '<g transform="translate(640 980) scale(0.85)">' + personSVG('q2', {skin: SKIN[1], hair: C.ink, style: 'bun', top: C.cream, bottom: C.dusk}) + '</g>';
+  // the speaker at the aisle microphone
+  s += '<g transform="translate(520 1390) scale(1.82)">' + personSVG('sp', {skin: SKIN[2], hair: C.cream, style: 'bob', top: C.straw, bottom: C.ink, glasses: true}) + '</g>';
+  s += '<rect x="618" y="800" width="10" height="560" fill="' + C.ink + '"/>';
+  s += '<path d="M623,800 L584,770" stroke="' + C.ink + '" stroke-width="8" stroke-linecap="round"/><ellipse cx="576" cy="764" rx="18" ry="13" fill="' + C.ink + '"/>';
+  // the stage edge and the presenters' table microphones in the foreground
+  s += '<rect x="-300" y="1120" width="1680" height="400" fill="' + C.wood + '" ' + ST + '/>';
+  s += '<rect x="-300" y="1120" width="1680" height="22" fill="' + C.ink + '"/>';
+  for (const x of [140, 930]) s += '<path d="M' + x + ',1130 L' + x + ',1060 L' + (x + (x < 540 ? 34 : -34)) + ',1030" fill="none" stroke="' + C.ink + '" stroke-width="9" stroke-linecap="round"/>';
+  s += '</g>';
   return s;
 }
+let NA = 0;
 function frame(t) {
-  // water pulses down the pipe in eased surges
-  for (let i = 0; i < 9; i++) {
-    const p = (i + stepEase(t, 0.9)) / 9 % 1;
-    const y = 640 + 710 * p * p, w = 4 + 30 * p * p, h = 10 + 50 * p * p;
-    const cx = 520 + 20 * p * p;
-    attr('wd' + i, 'd', 'M' + (cx - w).toFixed(1) + ',' + y.toFixed(1) + ' L' + (cx + w).toFixed(1) + ',' + y.toFixed(1) + ' L' + (cx + w).toFixed(1) + ',' + (y + h).toFixed(1) + ' L' + (cx - w).toFixed(1) + ',' + (y + h).toFixed(1) + 'Z');
+  // the rows: small breaths, and heads turn toward her on "opposed"
+  const turn = seg(t, 1.6, 2.3);
+  for (let i = 0; i < NA; i++) {
+    const g = $('au' + i); if (!g) continue;
+    const b = g.getAttribute('data-b') || g.getAttribute('transform'); g.setAttribute('data-b', b);
+    g.setAttribute('transform', b + ' translate(0 ' + (2.5 * Math.sin(t * 1.6 + i)).toFixed(2) + ') rotate(' + ((H(i + 3) < 0.5 ? -1 : 1) * 4 * turn * Math.sin(t * 0.7 + i) + 1.5 * Math.sin(t * 1.2 + i)).toFixed(2) + ' 0 -40)');
   }
-  // the mile post sign kicks on "35 miles" (about 5.2 s)
-  const kick = Math.sin(clamp((t - 4.9) / 0.6) * Math.PI);
-  attr('post', 'transform', 'translate(0 -90) translate(308 900) scale(' + (1 + 0.1 * kick).toFixed(3) + ') rotate(' + (-3 * kick).toFixed(2) + ') translate(-308 -900)');
-  // the meter swings to 180 MW on "180 megawatts" (about 1.3 s) and trembles there
-  const m = E.back((t - 0.3) / 1.1);
-  const val = 180 * m + 2 * Math.sin(t * 9) * seg(t, 1.4, 1.8);
-  rot('needle', -120 + 240 * val / 200, 0, 0);
-  $('mw').textContent = Math.round(Math.min(180, Math.max(0, val))) + ' MW';
-  const sag = 26 + 4 * Math.sin(t * 2);
-  attr('wire1', 'd', 'M940,700 Q1010,' + (700 + sag).toFixed(1) + ' 1090,690');
-  attr('wire2', 'd', 'M820,700 Q760,' + (700 + sag).toFixed(1) + ' 700,712');
-  for (let i = 0; i < 3; i++) {
-    const p = ((t + i * 0.8) % 2.4) / 2.4, r = 30 + 260 * E.out(p);
-    attr('ring' + i, 'r', r.toFixed(1)); attr('ring' + i, 'opacity', (1 - p).toFixed(3));
-  }
-  // the neighbor cups an ear on "Noise" and turns toward the hum
-  const ear = seg(t, 0.0, 0.5) * (1 - seg(t, 3.4, 4.0));
-  rig('nb', {armL: [6, -6], armR: [-4 - 121 * ear, -6 - 125 * ear], head: 10 * ear, look: 8 * ear, lookY: -3,
-             blink: blink(t, 3.4, 2.0), mouth: 0.15 * seg(t, 4.0, 4.4), breath: Math.sin(t * 2.4)});
+  rig('q1', {armL: [8, -8], armR: [-8, -10], head: 4 * Math.sin(t * 0.6), look: 4, blink: blink(t, 3.2, 0.3), breath: Math.sin(t * 2.0)});
+  rig('q2', {armL: [10, -20], armR: [-10, -20], head: -3, look: -3, blink: blink(t, 4.1, 1.9), breath: Math.sin(t * 2.3 + 1)});
+  // she speaks into the microphone; open hand on "right project" (about 4.9 s), chop on "wrong location" (about 5.6 s)
+  const up = E.back((t - 4.55) / 0.4) * (1 - seg(t, 5.4, 5.65));
+  const chop = E.io((t - 5.4) / 0.25) * (1 - seg(t, 6.6, 7.2));
+  const talk = (t < 2.7 || (t > 3.1 && t < 6.1)) ? 1 : 0.15;
+  rig('sp', {armL: [8, -6], armR: [-16 - 70 * up - 34 * chop, -30 - 100 * up + 60 * chop], head: -3 + 4 * up - 6 * chop + 2 * Math.sin(t * 1.1), look: -2, lookY: -3,
+             blink: blink(t, 3.0, 2.4), mouth: talk * (0.3 + 0.5 * Math.abs(Math.sin(t * 10.5))), breath: Math.sin(t * 2.6)});
+  // the camera pushes in on her on "opposed" (about 1.75 s)
+  // then a hard cut to a close on her face and hand as the second sentence starts (about 3.15 s)
+  let c = camMix(camAt(540, 860, 540, 860, 1.0), camAt(520, 780, 540, 800, 1.22), seg(t, 1.45, 2.0));
+  if (t >= 3.15) c = camMix(camAt(530, 800, 540, 860, 1.5), camAt(530, 790, 540, 860, 1.56), seg(t, 5.35, 5.8));
+  camSet(c, 2 * Math.sin(t * 0.8));
 }
 const SECONDS = 9;
 

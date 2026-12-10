@@ -1,28 +1,24 @@
 <!doctype html>
-<!-- velocity-2026-12-10-1 scene 6 of 8. The December 7 town hall in the College Station High School auditorium: a speaker at the aisle -->
+<!-- velocity-2026-12-10-1 scene 6 of 6. The College Station ISD boardroom on December 10. 167 pops on "167"; the 125 seats fill on "125"; the -->
 <html>
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  html, body { width:1080px; height:1350px; overflow:hidden; background:#36506F; }
+  html, body { width:1080px; height:1350px; overflow:hidden; background:#F1E8D4; }
   body { position:relative; -webkit-font-smoothing:antialiased; }
   svg#art { position:absolute; left:0; top:0; width:1080px; height:1350px; }
   .kick { position:absolute; left:84px; top:62px; font-family:"JetBrains Mono", monospace; font-weight:500;
-          font-size:32px; letter-spacing:0.14em; text-transform:uppercase; color:#F1E8D4; z-index:5; }
+          font-size:32px; letter-spacing:0.14em; text-transform:uppercase; color:#1E1B18; z-index:5; }
   .hook { position:absolute; left:84px; top:108px; width:900px; font-family:"Archivo", sans-serif; font-weight:900;
-          font-stretch:72%; font-size:92px; line-height:0.98; letter-spacing:-0.005em; color:#F1E8D4; z-index:5; }
-  .lab { position:absolute; left:120px; top:272px; max-width:780px; background:#F1E8D4; color:#1E1B18;
-         border:4px solid #1E1B18; border-left:16px solid #D2462A; padding:6px 20px 8px 16px; z-index:4; }
-  .lab .lc { font-family:"Archivo", sans-serif; font-weight:900; font-stretch:72%; font-size:58px; line-height:1.0; }
-  .lab .ls { font-family:"JetBrains Mono", monospace; font-weight:500; font-size:48px; letter-spacing:0.02em; line-height:1.1; }
+          font-stretch:72%; font-size:92px; line-height:0.98; letter-spacing:-0.005em; color:#1E1B18; z-index:5; }
 </style>
 </head>
 <body>
 <svg id="art" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
-<div class="kick" id="kick">DECEMBER 7 TOWN HALL</div>
-<h1 class="hook" id="hook">Right project, wrong location.</h1>
+<div class="kick" id="kick">DECEMBER 10 HEARINGS</div>
+<h1 class="hook" id="hook">167 unofficial sign-ups. 125 seats.</h1>
 <script>
 // Shared drawing kit for velocity-2026-12-10-1 (College Station ISD and the TSMC school tax limit).
 // Flat printed look: one fill per shape, ink line, no gradients. Every motion is eased or sinusoidal.
@@ -152,53 +148,127 @@ function fitHook() {
   while (h.offsetHeight > 160 && size > 56) { size -= 2; h.style.fontSize = size + 'px'; }
 }
 
+// ---- camera and labels (round 1 rework). The camera group moves the world; text stays inside x 160 to 860.
+// place world point (fx, fy) at frame point (sx, sy) at scale s
+function camAt(fx, fy, sx, sy, s) { return {fx, fy, sx, sy, s}; }
+function camMix(a, b, k) { const m = (u, v) => u + (v - u) * k; return {fx: m(a.fx, b.fx), fy: m(a.fy, b.fy), sx: m(a.sx, b.sx), sy: m(a.sy, b.sy), s: m(a.s, b.s)}; }
+function camSet(c, wob) {
+  const w = wob || 0;
+  attr('cam', 'transform', 'translate(' + (c.sx - c.fx * c.s + w).toFixed(2) + ' ' + (c.sy - c.fy * c.s + 0.6 * w).toFixed(2) + ') scale(' + c.s.toFixed(4) + ')');
+}
+// a sourced label: claim over "· PER SOURCE", cream card, red flag-tape edge. Pops about its left edge.
+function labelSVG(id, x, y, claim, src) {
+  const w = Math.max(claim.length * 25, (src.length + 2) * 29.5) + 52;
+  return '<g id="' + id + '"><rect x="' + x + '" y="' + y + '" width="' + w.toFixed(0) + '" height="122" fill="' + C.cream + '" ' + ST + '/>' +
+    '<rect x="' + x + '" y="' + y + '" width="16" height="122" fill="' + C.accent + '" ' + ST3 + '/>' +
+    '<text x="' + (x + 32) + '" y="' + (y + 56) + '" font-family="Archivo" font-weight="900" font-stretch="72%" font-size="54" fill="' + C.ink + '">' + claim + '</text>' +
+    '<text x="' + (x + 32) + '" y="' + (y + 106) + '" font-family="JetBrains Mono" font-weight="500" font-size="48" fill="' + C.ink + '">· ' + src + '</text></g>';
+}
+function popAt(id, k, ox, oy) {
+  const s = Math.max(0, k);
+  attr(id, 'transform', 'translate(' + ox + ' ' + oy + ') scale(' + s.toFixed(4) + ') translate(' + (-ox) + ' ' + (-oy) + ')');
+  attr(id, 'opacity', s > 0.02 ? 1 : 0);
+}
+// the proposed plant, drawn the same way everywhere it shows: dashed cream outline, flat dusk fill.
+// The outline rises (scale about its base, y 705) inside id-b; the lettering stays upright at the base.
+function fabSVG(id, rise, noText) {
+  const d = 'fill="' + C.dusk + '" stroke="' + C.cream + '" stroke-width="6" stroke-dasharray="20 12" stroke-linejoin="round"';
+  const r = rise === undefined ? 1 : rise;
+  return '<g id="' + id + '"><g id="' + id + '-b" transform="translate(0 705) scale(1 ' + r + ') translate(0 -705)">' +
+    '<rect class="fd" x="380" y="585" width="100" height="120" ' + d + '/>' +
+    '<rect class="fd" x="480" y="455" width="400" height="250" ' + d + '/>' +
+    '<rect class="fd" x="560" y="395" width="240" height="60" ' + d + '/>' +
+    '<rect class="fd" x="900" y="375" width="34" height="330" ' + d + '/>' +
+    '<rect class="fd" x="950" y="425" width="34" height="280" ' + d + '/></g>' + (noText ? '</g>' :
+    '<text x="680" y="690" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="75%" font-size="72" fill="' + C.cream + '">TSMC</text></g>');
+}
+// the dusk pasture near Wellborn that opens the film (scene 1) and closes it (scene 6's window).
+// p prefixes every id; gm and gf are grass() objects made with ids unique to the scene.
+function pastureSVG(p, rise, gm, gf, noText) {
+  let s = '<rect x="-300" y="-300" width="1680" height="1010" fill="' + C.dusk + '"/>';
+  s += '<rect x="-300" y="600" width="1680" height="110" fill="' + C.cream + '"/>';
+  s += fabSVG(p + 'fab', rise, noText);
+  for (let i = 0; i < 16; i++) {
+    const x = -120 + i * 84 + H(i) * 50, r = 30 + H(i + 9) * 28;
+    if (x > 400 && x < 960) continue;   // the cleared site in front of the plant
+    s += '<ellipse id="' + p + 'oak' + i + '" cx="' + x.toFixed(0) + '" cy="' + (704 - r * 0.55).toFixed(0) + '" rx="' + r.toFixed(0) + '" ry="' + (r * 0.78).toFixed(0) + '" fill="' + C.oak + '" ' + ST3 + '/>';
+  }
+  s += '<rect x="-300" y="700" width="1680" height="760" fill="' + C.straw + '"/>';
+  s += gm.svg;
+  s += '<g id="' + p + 'rs"><rect x="733" y="770" width="14" height="230" fill="' + C.ink + '"/>' +
+       '<rect x="640" y="700" width="200" height="84" fill="' + C.oak + '" ' + ST + '/>' +
+       (noText ? '' : '<text x="740" y="760" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" font-size="52" fill="' + C.cream + '">WELLBORN</text>') + '</g>';
+  s += '<path d="M-300,866 Q270,882 540,866 Q810,850 1380,868" fill="none" ' + ST3 + '/>';
+  s += '<path d="M-300,926 Q270,942 540,926 Q810,910 1380,928" fill="none" ' + ST3 + '/>';
+  for (let k = 0; k < 10; k++) {
+    s += '<rect x="' + (80 + k * 100) + '" y="812" width="18" height="172" fill="' + C.wood + '" ' + ST3 + '/>';
+    s += '<path id="' + p + 'fl' + k + '" fill="' + C.accent + '" ' + ST3 + '/>';
+  }
+  return s;   // the caller adds its foreground grass gf.svg after its own props
+}
+function pastureMove(p, t, gm, gf) {
+  gf.move(t, 24); gm.move(t + 0.7, 8);
+  for (let i = 0; i < 16; i++) { const x = -120 + i * 84 + H(i) * 50; if (x > 400 && x < 960) continue; rot(p + 'oak' + i, 1.5 * Math.sin(t * 1.1 + i), x, 704); }
+  dashCrawl(t);
+}
+function dashCrawl(t) { document.querySelectorAll('.fd').forEach(e => e.setAttribute('stroke-dashoffset', (10 * Math.sin(t * 1.3)).toFixed(2))); }
+
 </script>
 <script>
-// The December 7 town hall in the College Station High School auditorium: a speaker at the aisle
-// microphone, rows of neighbors raising hands, people standing in the overflow doorway, a clock that runs four hours.
+// The College Station ISD boardroom on December 10. 167 pops on "167"; the 125 seats fill on "125"; the
+// 42 sign-ups past the seats bunch at the door on "seats". On the question the camera pushes into the
+// window behind, to the same dusk pasture and dashed plant the film opened on, so the loop closes.
+const GF6 = grass('wgf', 170, -60, 1140, 1060, 1400, 100, 190, [C.oak, C.wood, C.ink, C.oak], 11);
+const GM6 = grass('wgm', 130, -60, 1140, 712, 840, 22, 50, [C.oak, C.wood], 51);
+const WK = 280 / 1080;
 function build() {
-  let s = '<rect width="1080" height="1350" fill="' + C.dusk + '"/>';
-  s += '<rect x="80" y="440" width="920" height="120" fill="' + C.wood + '" ' + ST + '/>';
-  s += '<rect x="300" y="456" width="480" height="70" fill="' + C.ink + '"/>';
-  s += '<g transform="translate(160 520)"><circle r="56" fill="' + C.cream + '" ' + ST + '/><path id="hh" d="M0,0 L0,-30" stroke="' + C.ink + '" stroke-width="7" stroke-linecap="round"/><path id="mh" d="M0,0 L0,-46" stroke="' + C.accent + '" stroke-width="5" stroke-linecap="round"/></g>';
-  s += '<rect x="930" y="580" width="140" height="560" fill="' + C.cream + '" ' + ST + '/>';
-  for (let i = 0; i < 3; i++) s += '<g id="door' + i + '"><circle cx="' + (970 + i * 36) + '" cy="' + (700 + i * 50) + '" r="20" fill="' + C.ink + '"/><rect x="' + (950 + i * 36) + '" y="' + (720 + i * 50) + '" width="40" height="160" rx="16" fill="' + C.ink + '"/></g>';
-  let n = 0;
-  for (let row = 0; row < 4; row++) {
-    for (let c = 0; c < 7; c++) {
-      const x = 60 + c * 140 + (row % 2) * 60, y = 740 + row * 150, sc = 0.9 + row * 0.18;
-      if (row >= 2 && c >= 2 && c <= 4) continue;  // the aisle
-      if (x > 930) continue;
-      s += '<g id="hand' + n + '"><path d="M' + (x + 30) + ',' + (y - 20) + ' L' + (x + 34) + ',' + (y - 110) + '" stroke="' + C.ink + '" stroke-width="' + (16 * sc).toFixed(0) + '" stroke-linecap="round"/><circle cx="' + (x + 34) + '" cy="' + (y - 114) + '" r="' + (12 * sc).toFixed(0) + '" fill="' + SKIN[n % 3] + '" ' + ST3 + '/></g>';
-      s += backSVG(x, y, sc, [C.ink, C.wood, C.straw, C.cream][n % 4], [C.oak, C.wood, C.straw, C.cream][(n + 1) % 4], n);
-      n++;
-    }
+  let s = '<g id="cam">';
+  s += '<rect x="-300" y="-300" width="1680" height="1800" fill="' + C.cream + '"/>';
+  // the window on the back wall: scene 1's opening view at 280/1080 scale
+  s += '<defs><clipPath id="wclip"><rect x="590" y="250" width="280" height="306"/></clipPath></defs>';
+  s += '<g clip-path="url(#wclip)"><g transform="translate(590 250) scale(' + WK.toFixed(5) + ')">' + pastureSVG('w', 0.42, GM6, GF6, true) + GF6.svg + '</g></g>';
+  s += '<rect x="590" y="250" width="280" height="306" fill="none" stroke="' + C.ink + '" stroke-width="4"/>';
+  // the label and the count
+  s += labelSVG('lab6', 175, 562, '57 + 110 SIGN-UPS', 'PER WTAW, UNOFFICIAL');
+  s += '<text id="n167" x="300" y="806" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="128" fill="' + C.accent + '">167</text>';
+  // the boardroom's 125 seats
+  s += '<rect x="440" y="700" width="420" height="300" fill="' + C.cream + '" ' + ST + '/>';
+  s += '<rect x="436" y="900" width="10" height="90" fill="' + C.cream + '"/>';
+  for (let i = 0; i < 125; i++) {
+    const c = i % 13, r = Math.floor(i / 13);
+    s += '<rect x="' + (456 + c * 30) + '" y="' + (732 + r * 28) + '" width="20" height="14" fill="' + C.wood + '"/>' +
+         '<circle id="sh' + i + '" cx="' + (466 + c * 30) + '" cy="' + (726 + r * 28) + '" r="10" fill="' + SKIN[i % 3] + '" ' + ST3 + '/>';
   }
-  s += '<rect x="492" y="760" width="8" height="300" fill="' + C.ink + '"/><circle id="mic" cx="496" cy="752" r="12" fill="' + C.ink + '"/>';
-  s += '<g transform="translate(560 1240) scale(1.28)">' + personSVG('sp', {skin: SKIN[2], hair: C.cream, style: 'bob', top: C.straw, bottom: C.ink, glasses: true}) + '</g>';
+  s += '<text x="650" y="1086" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="96" fill="' + C.ink + '">125<tspan font-family="Archivo" font-weight="900" font-stretch="75%" font-size="60"> SEATS</tspan></text>';
+  // the 42 past the seats
+  for (let i = 0; i < 42; i++) s += '<g id="qq' + i + '"><circle r="13" cy="-30" fill="' + C.accent + '" ' + ST3 + '/><path d="M-14,0 Q-14,-18 0,-18 Q14,-18 14,0Z" fill="' + C.accent + '" ' + ST3 + '/></g>';
+  s += '</g>';
   return s;
 }
-const NH = 20;
 function frame(t) {
-  // the clock runs the 90 minute presentation and four hours of questions
-  const hrs = 5.5 * seg(t, 0, 8.5);
-  rot('hh', hrs * 30 + 180, 0, 0); rot('mh', hrs * 360, 0, 0);
-  for (let i = 0; i < NH; i++) {
-    const up = seg(t, 4.3 + H(i) * 0.8, 4.9 + H(i) * 0.8) * (H(i + 40) < 0.75 ? 1 : 0);
-    attr('hand' + i, 'opacity', up > 0.02 ? 1 : 0);
-    attr('hand' + i, 'transform', 'translate(0 ' + (90 * (1 - up)).toFixed(1) + ')');
-    const bob = 3 * Math.sin(t * 1.7 + i);
-    const g = $('bk' + i);
-    if (g) { const b = g.getAttribute('data-b') || g.getAttribute('transform'); g.setAttribute('data-b', b); g.setAttribute('transform', b + ' translate(0 ' + bob.toFixed(2) + ') rotate(' + (2 * Math.sin(t * 1.3 + i)).toFixed(2) + ')'); }
+  pastureMove('w', t, GM6, GF6);
+  // 167 pops on "167" (about 0.5 s); it reads 167 in every frame
+  popAt('n167', 0.75 + 0.25 * E.back((t - 0.15) / 0.4), 300, 770);
+  // the seats fill row by row on "125" (rows land 2.6 to 3.1 s)
+  for (let i = 0; i < 125; i++) {
+    const r = Math.floor(i / 13), on = Math.max(0, E.back((t - 2.55 - r * 0.05) / 0.3));
+    attr('sh' + i, 'transform', 'translate(0 ' + (-40 * (1 - Math.min(1, on)) + 1.5 * Math.sin(t * 2 + i * 0.7) * Math.min(1, on)).toFixed(2) + ')');
+    attr('sh' + i, 'opacity', on > 0.05 ? 1 : 0);
   }
-  for (let i = 0; i < 3; i++) tr('door' + i, 0, 4 * Math.sin(t * 1.5 + i));
-  // the speaker says "right project, wrong location" with one hand cutting the air
-  const talk = t < 1.8 ? 1 : 0.4 * seg(t, 5.0, 5.4);
-  const cut = Math.abs(Math.sin(t * 3.2)) * (t < 2.2 ? 1 : 0.3);
-  rig('sp', {armL: [8, -6], armR: [-39 - 47 * cut, -109 + 13 * cut], head: -8, look: -8, lookY: -4,
-             blink: blink(t, 3.0, 2.4), mouth: talk * (0.5 + 0.5 * Math.abs(Math.sin(t * 11))), breath: Math.sin(t * 2.6)});
+  // the 42 file toward the door and bunch there on "seats" (about 4.4 s)
+  for (let i = 0; i < 42; i++) {
+    const c = i % 7, r = Math.floor(i / 7);
+    const tx = 190 + c * 36, ty = 880 + r * 38;
+    const p = E.io((t - 3.3 - (41 - i) * 0.018) / 0.9);
+    const sx = -160 - c * 30, sy = ty + 40;
+    attr('qq' + i, 'transform', 'translate(' + (sx + (tx - sx) * p).toFixed(1) + ' ' + (sy + (ty - sy) * p + 2.5 * Math.sin(t * 3 + i)).toFixed(1) + ')');
+  }
+  // on the question the camera pushes into the window on "first" (about 7.7 s), ending on scene 1's view at scale 1
+  const W0 = camAt(540, 840, 540, 840, 1.0), W1 = camAt(590 + 540 * WK, 250 + 800 * WK, 540, 800, 1 / WK);
+  const k = seg(t, 7.3, 8.3);
+  camSet(camMix(W0, W1, k), 2 * Math.sin(t * 0.9) * (1 - k));
 }
-const SECONDS = 9;
+const SECONDS = 11;
 
 </script>
 <script>
@@ -209,7 +279,7 @@ window.renderReady = (async () => {
   frame(0);
   return true;
 })();
-window.txMotion = { seconds: 9, frame: async (t, opts) => { await window.renderReady; frame(t); } };
+window.txMotion = { seconds: 11, frame: async (t, opts) => { await window.renderReady; frame(t); } };
 </script>
 </body>
 </html>

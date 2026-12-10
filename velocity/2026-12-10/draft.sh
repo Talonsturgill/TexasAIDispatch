@@ -15,6 +15,8 @@ for n in $POSTS; do
   (
     set -e
     tmp=$(mktemp -d)
+    # motion_plates writes a still plate only when none exists, so a stale one would stand in for a redrawn scene.
+    rm -f "$d"/scene-*-plate.png "$d"/scene-*-plate.mp4 "$d"/scene-??.png
     mkdir -p "$tmp/slides" "$tmp/hero"
     for f in "$d"/scene-*.html; do b=$(basename "$f" .html); cp "$f" "$tmp/slides/slide-${b#scene-}.html"; done
     cp "$d/hero.html" "$tmp/hero/slide-01.html"

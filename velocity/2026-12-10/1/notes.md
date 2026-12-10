@@ -1,33 +1,32 @@
 # velocity-2026-12-10-1 notes
 
-**Take.** The next local decision on TSMC's proposed $22.6 billion AI chip plant near Wellborn sits with the College Station ISD board. It weighs a 10-year school tax cap that the state's packet values at $354 million, with 167 unofficial speaker sign-ups for a boardroom that seats 125.
+**Take.** TSMC applied to the state for a 10-year limit on school operating taxes for its proposed $22.6 billion chip plant near Wellborn. The limit needs both College Station ISD and the governor's office to agree. The state's 20-year analysis estimates TSMC would pay $354 million less. Most speakers at the December 7 town hall opposed the plant, and 167 unofficial sign-ups chased 125 seats at the board's December 10 hearings.
 
-**Format.** A coded, voiced video in 8 scenes, drawn as rigged SVG (window.txMotion), plus a separate hero drawing. The music is calmant (Kevin MacLeod library). I chose video because the story has moving parts that can be drawn: a balance tipping toward Arizona, levy blocks leaving the stack, a press that stamps down to the cap while the bond jar fills, water pulsing down a pipe, a crowd raising hands, sign-ups spilling out the door. It opens on a neighbor at her fence and closes on the same fence after dark (L2 loop).
+**Format.** A coded, voiced video in 6 scenes, drawn as rigged SVG (window.txMotion), plus the existing hero drawing (untouched). Music is calmant (Kevin MacLeod library). Scenes: 1 fence posts flag up for ten years and the dashed TSMC plant rises behind the oaks, then the WELLBORN sign; 2 the TSMC envelope drops into the STATE tray and a door with DISTRICT and GOVERNOR'S OFFICE locks waits on the trustee's key; 3 the red top of a school tax stack moves to a TSMC pallet over a 20-year ruler with 10 red years; 4 a press holds the operating jar at the cap while the bond jar fills, then the trustee rolls up the plant blueprint; 5 the town hall from the stage, push in, hard cut to the resident at the mic; 6 the boardroom fills its 125 seats, 42 red figures bunch at the door, and the camera pushes through the window to scene 1's opening view (L2 loop).
 
-**Timing safety.** No line states an outcome or says "tonight" or "today". Every reference reads "the board takes it up Thursday", and the district's own words say it is not approving construction.
+**Timing safety.** No line says today, tonight or Thursday, and none states an outcome. Copy says the hearings were scheduled for December 10. The district's own words say it is not approving construction. Bond taxes on full value is in voice, picture and copy.
 
-**Overlap with the other two posts.** None. There is no Austin and no Cameron County. The Comptroller is named only in the sources line, and the copy says "the state's review packet". The copy never says "tax break". It says school tax limit or cap.
+## Estimates, fill after alignment
+- Every time in scene_plan.json is an **estimate** at 2.6 spoken words a second, 0.3 s between sentences, 0.55 s between slides. Fill from words.json: each line's start_s, end_s and accent_word_s, each shot's start_s, duration_s and action.peak_s, each sound at_s, hook_answered_at_s, length_s and music.bpm (null, not verified).
+- Scene motion is keyed to the same estimates (local seconds in each scene's frame(t)): s1 flags about 1.5 ("10-year"), plant rise 5.35 ("$22.6 billion"), sign gust 8.4 ("Wellborn"); s2 tray 1.75 ("state"), locks 2.9 and 3.7, key 4.8 ("agree"); s3 lift 1.6 ("$354 million"), ruler 5.2 ("20-year"); s4 jar full 1.8 ("full"), roll-up 5.15 ("construction"); s5 push 1.7 ("opposed"), cut 3.15, chop 5.5 ("wrong location"); s6 167 pops 0.45, seats 2.55 to 3.1 ("125"), window push 7.3 to 8.3. Shift any that land more than 0.3 s off the real word.
+- Estimated length is about 42 s, about 96 words. That is over L3's 20 to 35 s default and over the brief's 40 s. The next cut would be the second sentence of scene 4 ("The district says it isn't approving construction."), but that is a mandatory, so I kept it.
+- Whisper may write "$22.6", "$354" or "167" as words; check the timing step.
 
-## Fill or check after alignment
-- `vo_script.txt` is **what deck_reel actually speaks**: each headline, then the body's first sentence (reel_voice.plan_lines). This does not match the brief's "bodies only". Scene 8's body repeats its headline, so the question is said once, last. If you narrate bodies only, rebuild vo_script and the plan lines from copy.json.
-- `scene_plan.json` timing comes from a 2.6 words-per-second estimate. Fill these from words.json: every line's start_s, end_s and accent_word_s, every shot's start_s, duration_s and action.peak_s, every sound at_s, hook_answered_at_s, length_s and music.bpm (null, because I did not verify the track's BPM). Whisper may write "$22.6" as words. If it does, `timing` will miscount.
-- Scene motion events are keyed to the same estimates. For example, the sign gust on "TSMC" is at about 2.5 s and the beam lands on "Arizona" at about 5.5 s. They sit in each scene's frame(t), with the times in the comments. Shift them if the real read differs by more than 0.3 s.
-- Length is about 50 s, over L3's 20 to 35 s default. The headline-plus-body read leaves no room to cut without losing a sourced fact.
-- `pin.json` uses `scene-08-plate.png`, which has a dark night sky up top for title contrast. Scene 01's plate keeps the cream sourced label under where the pin title goes.
-- Sourced labels (scenes 1, 3, 5, 7) are drawing text kept in the plate, at 48 to 58 px, x 120 to about 900, plate y 272 to about 405. That works out to about frame y 972 to 1105, above a two-line caption band. Check one reel frame for any collision.
+## Risks to check on the first render
+- Sourced labels are drawn in the plate below the caption band (plate y about 560 to 1130, frame y about 1260 to 1830). That keeps them clear of captions, but some sit low in the frame where platform UI can cover them (T4). Check one reel frame per scene.
+- Headlines in scenes 1 and 5 are 7 words, over T6's 6. Each holds the stake; cut "school" or "town hall" if the room disagrees.
+- pin.json now uses scene-06-plate.png, which does not exist until the plates are rendered. The old animatic*, motion_plates.json, render_report.json and words.json in this folder are from the old 8-scene cut and are stale.
+- Engine faults left alone: uniform crossfades (R7), the dark headline band (C10), late captions (T1), silent music before the voice (H2, A2), fade to black at the end (L1) and voice pace (A11).
 
 ## Checks run here
-- `director_room.py check ... --plan-only` passed. `timing` passed on synthetic word times (structure only).
-- `check-copy` showed every platform clean, along with stakes and the reserved list. The `story` (seven-day) check could not run because api.upload-post.com is blocked from this session. **Run it before publishing.**
-- `node --check` passed on every scene's scripts. A DOM shim ran build() and frame(t) across each scene's whole hold with no NaN and no unmatched ids. There is no Math.random, no clock and no http reference.
-- A crude local SVG raster preview (my own, not Chromium) was used only to fix gross layout: the jar labels, the mile post hidden behind the neighbor's cap, the accent spent on a shirt, and the closing scene being too close to scene 1.
+- `director_room.py check scene_plan.json --script vo_script.txt --plan-only` passed.
+- `check_copy_hist.py` with the major reason passed with no problems on every platform.
+- `node --check` passed on every scene's scripts. A DOM shim ran build() and frame(t) across each scene with no NaN and no unmatched ids. No Math.random, no clock, no http reference.
+- A crude local SVG raster (my own, not Chromium) was used to fix layout and to compare scenes with velocity's thumb at 0, 4 and 7.9 s: the closest pair differs by 30.2 against the 6.0 near-duplicate floor.
 
-## Claims cut
-- 2,099 jobs at about $133,000 (Community Impact, citing the application): not in the state's packet I read.
-- "Comptroller approves in one business day" (WTAW headline): the record calls it a recommendation packet.
-- ERCOT 345 kV lines and road phases: one source, with a unit typo.
-
-## Uncertain
-- Some pages came from the reader's cached copy of the same URL, from November 29 to December 10. The quotes in claims.json are the source's own words.
-- The 57 and 110 sign-ups are WTAW's unofficial numbers. The label says UNOFFICIAL, and every caption says "unofficial counts". 167 is a count of sign-ups, which may include the same person twice.
-- The speaker timer light in the hero is illustrative. The sourced fact is the two-minute limit.
+## Claims changed or cut
+- "TSMC asked the district" is wrong; TSMC applied to the Comptroller, and the district and governor's office must both agree (new c23, Comptroller process page).
+- $759M, $405M and $354M are totals over the state's 20-year analysis (2027 to 2046); the limit runs 2032 to 2041 (c6, new c22). Never set next to "10-year" as a 10-year figure.
+- Cut: "county town hall" (no host named), "hand-lettered" signs and the NO TO TSMC sign and its woman, the SIGN-UPS 125 counter, "Thursday ... takes up", the water, power and noise scene (kept in LinkedIn copy as what presenters said), the seven-hours line, self-citation of our own site.
+- Earlier cuts stand: 2,099 jobs at about $133,000, "Comptroller approves", ERCOT 345 kV lines, 77 speakers.
+- Our site page (texasaidocket.com/item/tx-2026-0261) says the Comptroller "decides it". That is outside this folder; the editor should fix it.

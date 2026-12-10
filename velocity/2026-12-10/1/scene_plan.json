@@ -1,706 +1,843 @@
 {
  "film_id": "velocity-2026-12-10-1",
- "proposition": "College Station ISD's board, not the state, takes up a 10-year school tax cap the state's packet values at $354 million for TSMC's proposed $22.6 billion AI chip plant near Wellborn, with more speakers signed up than the room can seat.",
- "payoff_frame": "The Wellborn neighbor at her fence after dark ticking boxes on a list she wants in writing, the NO TO TSMC sign behind her.",
- "hook_question": "Why is a school board weighing TSMC?",
- "hook_answered_at_s": 8.76,
+ "proposition": "TSMC applied to the state for a 10-year school tax limit on its proposed $22.6 billion chip plant near Wellborn, the state estimates it would pay $354 million less over 20 years, and College Station ISD must agree before it happens while most town hall speakers opposed the plant and 167 unofficial sign-ups chase 125 seats.",
+ "payoff_frame": "The boardroom's 125 filled seats with 42 red sign-ups bunched at the door, then the push through the window to the same dusk pasture and dashed TSMC outline the film opened on.",
+ "hook_question": "Who decides whether TSMC gets its 10-year school tax limit?",
+ "hook_answered_at_s": 13.77,
  "protagonist": {
-  "cast_id": "neighbor-wellborn",
-  "named_in_line": "s1-l1",
-  "objective": "Keep the plant off the land around her home, or get its promises in writing.",
-  "obstacle": "A $22.6 billion proposal with a school tax cap on a fast public timeline."
+  "cast_id": "trustee",
+  "named_in_line": "s2-l2",
+  "objective": "Decide whether the district agrees to the 10-year school tax limit.",
+  "obstacle": "A $354 million estimated tax difference, a plant most town hall speakers opposed and more sign-ups than seats."
  },
  "cast": {
-  "neighbor-wellborn": {
-   "named_as": "Wellborn",
-   "card": "A neighbor near Wellborn in a dusk-blue jacket. Personality: protective, practical, steady. Points at what is at stake, then writes it down."
-  },
   "trustee": {
-   "named_as": "school board",
-   "card": "A College Station ISD trustee in glasses. Personality: careful, listening, deliberate. Leans toward the evidence."
-  },
-  "district-clerk": {
-   "named_as": "the district",
-   "card": "A district finance clerk. Personality: precise, quiet, alert. Counts what moves."
-  },
-  "neighbor-cap": {
-   "named_as": "Noise",
-   "card": "A neighbor in a work cap. Personality: skeptical, plain-spoken, outdoors. Listens for the hum."
+   "named_as": "district",
+   "card": "A College Station ISD trustee in glasses and a dark suit. Personality: careful, deliberate, accountable. Holds the district's key; never turns it on screen, because no outcome is stated."
   },
   "town-hall-speaker": {
-   "named_as": "speakers",
-   "card": "A white-haired speaker at the aisle microphone. Personality: firm, civic, measured. Speaks for the room."
+   "named_as": "town hall speakers",
+   "card": "A white-haired resident at the aisle microphone of the December 7 town hall, seen from the stage. Personality: firm, plain, civic. Speaks for herself, not for the film."
+  },
+  "waiting-speakers": {
+   "named_as": "town hall speakers",
+   "card": "Two residents in the aisle behind her, next in line to speak."
+  },
+  "audience": {
+   "named_as": "town hall",
+   "card": "The seated rows of the town hall, faceless at this size, turning toward the speaker."
+  },
+  "sign-ups": {
+   "named_as": "sign-ups",
+   "card": "Small red figures, the 42 sign-ups past the boardroom's 125 seats."
   }
+ },
+ "metaphor_candidates": {
+  "key_idea": "who has to agree to the school tax limit, and what it is worth",
+  "candidates": [
+   "a door with two locks, one key for the district and one for the governor's office",
+   "a balance tipping between Brazos County and Arizona",
+   "a stack of school tax blocks losing its top to TSMC's side"
+  ],
+  "pick": "The two-lock door carries who must agree, the one fact the old cut got wrong (TSMC applied to the state, not the district). The block stack carries the money because it shows $759M becoming $405M as one physical move. The balance is cut: Arizona was a second fact in one line and the scales read as a courtroom."
  },
  "beats": [
   {
    "beat_id": "b1",
-   "summary": "TSMC proposed a $22.6 billion chip plant for AI near Wellborn.",
+   "summary": "TSMC wants a 10-year school tax limit for a proposed $22.6 billion chip plant near Wellborn.",
+   "link_to_next": "THEREFORE",
    "lines": [
     {
      "line_id": "s1-l1",
-     "text": "Why is a school board weighing TSMC? TSMC proposed a $22.6 billion chip plant for AI near Wellborn.",
-     "start_s": 0.15,
-     "end_s": 7.07,
-     "accent_word": "TSMC",
-     "accent_word_s": 2.46,
+     "text": "TSMC wants a 10-year school tax limit.",
+     "start_s": 0.2,
+     "end_s": 3.4,
+     "accent_word": "10-year",
+     "accent_word_s": 1.47,
      "claim_ids": [
-      "c1",
-      "c2",
-      "c3",
-      "c19"
+      "c4"
      ],
      "shots": [
       {
        "shot_id": "s1-a",
-       "start_s": 0,
-       "duration_s": 8.22,
+       "start_s": 0.0,
+       "duration_s": 3.69,
        "framing": "wide",
-       "what_the_viewer_sees": "Straw pasture at dusk near Wellborn, grass whipping in the wind, a red survey flag snapping on a stake, a neighbor at her barbed wire fence lifting her arm to a hand-lettered NO TO TSMC yard sign that rocks in a gust.",
-       "what_it_adds_beyond_the_words": "Open pasture, barbed wire, survey stake and neighbors' yard signs show farmland homes facing this proposal.",
+       "what_the_viewer_sees": "A dusk pasture with a barbed-wire fence of ten posts and the dashed outline of a plant lettered TSMC behind the tree line; ten red flags snap out post by post and a 10 YRS plate swings onto the wires.",
+       "what_it_adds_beyond_the_words": "Ten posts read as ten years in a row of fence: a limit with a length, set on rural land, before the viewer hears where.",
        "action": {
-        "who": "neighbor-wellborn",
-        "verb": "points at the yard sign",
-        "peak_s": 2.46,
-        "peak_word": "TSMC"
+        "who": "ten fence flags",
+        "verb": "snap out post by post",
+        "peak_s": 1.55,
+        "peak_word": "10-year"
        },
-       "characters": [
-        {
-         "cast_id": "neighbor-wellborn",
-         "acts_on_words": "Wellborn",
-         "verb": "points at the sign, then turns to her land",
-         "pose_card_meaning": "worried, protective",
-         "entrance": "E1",
-         "objective": "Keep the plant off the land around her home.",
-         "obstacle": "A $22.6 billion proposal and a fast public process.",
-         "reacts_to": "TSMC proposed a chip plant near Wellborn"
-        }
-       ],
+       "characters": [],
        "props_and_labels": [
         {
-         "id": "sign-no-to-tsmc",
-         "carries_words": "TSMC",
-         "text_on_screen": "NO TO TSMC"
+         "id": "plate-10yrs",
+         "carries_words": "10-year",
+         "text_on_screen": "10 YRS"
         },
         {
-         "id": "label-22-6b",
-         "carries_words": "$22.6 billion",
-         "text_on_screen": "$22.6B PROJECT · PER COMMUNITY IMPACT"
+         "id": "fab-outline",
+         "carries_words": "TSMC",
+         "text_on_screen": "TSMC"
         }
        ],
        "camera": {
-        "move": "slow push from the reel",
-        "motivated_by": "Closing on her pointing arm and the sign."
+        "move": "slow settle from the engine's opening pull",
+        "motivated_by": "Holds the whole fence so all ten flags read as one count."
        },
-       "carry_into_next_cut": "Her raised arm and the rocking sign carry into the trustee's leaning reach.",
-       "transition": "hard cut, topic turn",
+       "carry_into_next_cut": "Continued motion: the camera keeps the same take and pulls back as the plant rises.",
+       "transition": "camera move in one take",
        "sound": [
         {
          "type": "sfx",
-         "what": "wind gust through grass",
-         "at_s": 2.46,
-         "why": "The gust lands as the sign rocks on TSMC."
+         "what": "ten quick cloth snaps",
+         "at_s": 1.5,
+         "why": "Each snap is one year of the limit landing on a post."
         }
        ],
-       "caption_chunk": "Why is a school board weighing TSMC?"
+       "caption_chunk": "TSMC wants a 10-year school tax limit."
+      }
+     ]
+    },
+    {
+     "line_id": "s1-l2",
+     "text": "It's for a proposed $22.6 billion chip plant near Wellborn.",
+     "start_s": 3.69,
+     "end_s": 8.7,
+     "accent_word": "$22.6 billion",
+     "accent_word_s": 5.23,
+     "claim_ids": [
+      "c1",
+      "c2"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1-b",
+       "start_s": 3.69,
+       "duration_s": 4.16,
+       "framing": "wide",
+       "what_the_viewer_sees": "The dashed plant outline rises to full height behind the oaks as the camera pulls back, and a sourced label lands in the grass.",
+       "what_it_adds_beyond_the_words": "Scale: the plant towers over a cattle fence and post oaks; dashed lines say it is proposed, not built.",
+       "action": {
+        "who": "dashed plant outline",
+        "verb": "rises to full height",
+        "peak_s": 5.35,
+        "peak_word": "$22.6 billion"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "label-226",
+         "carries_words": "$22.6 billion chip plant",
+         "text_on_screen": "$22.6B CHIP PLANT · PER COMMUNITY IMPACT"
+        }
+       ],
+       "camera": {
+        "move": "pull back from 1.08 to 1.0",
+        "motivated_by": "Reveals the plant's full height on the number, the re-engagement beat between 4 and 8 s."
+       },
+       "carry_into_next_cut": "Continued motion: the camera turns from the plant to the road sign in the same take.",
+       "transition": "camera move in one take",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "low rising hum under the outline",
+         "at_s": 5.2,
+         "why": "The size of the proposed plant arriving on its price."
+        }
+       ],
+       "caption_chunk": "It's for a proposed $22.6 billion chip plant"
+      },
+      {
+       "shot_id": "s1-c",
+       "start_s": 7.85,
+       "duration_s": 1.19,
+       "framing": "medium",
+       "what_the_viewer_sees": "The camera pushes to a green road sign reading WELLBORN as a gust rocks it on its post.",
+       "what_it_adds_beyond_the_words": "Where it is: a small community's road sign, a few posts from the plant site.",
+       "action": {
+        "who": "Wellborn road sign",
+        "verb": "rocks in a gust",
+        "peak_s": 8.4,
+        "peak_word": "Wellborn"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "sign-wellborn",
+         "carries_words": "Wellborn",
+         "text_on_screen": "WELLBORN"
+        }
+       ],
+       "camera": {
+        "move": "push in to the sign",
+        "motivated_by": "Travels toward the place the voice names."
+       },
+       "carry_into_next_cut": "Held anchor: the TSMC lettering on the outline carries into the TSMC envelope, red on cream (dissolve).",
+       "transition": "dissolve (engine)",
+       "sound": [],
+       "caption_chunk": "near Wellborn."
       }
      ]
     }
-   ],
-   "link_to_next": "BUT"
+   ]
   },
   {
    "beat_id": "b2",
-   "summary": "It first asks College Station ISD for a 10-year school tax limit while still weighing Arizona.",
+   "summary": "It applied to the state, and the district and governor's office must both agree.",
+   "link_to_next": "THEREFORE",
    "lines": [
     {
      "line_id": "s2-l1",
-     "text": "A 10-year school tax limit. TSMC asked the district for it while still weighing Arizona.",
-     "start_s": 8.37,
-     "end_s": 14.14,
-     "accent_word": "Arizona",
-     "accent_word_s": 14.14,
+     "text": "It applied to the state.",
+     "start_s": 9.24,
+     "end_s": 11.14,
+     "accent_word": "state",
+     "accent_word_s": 10.78,
      "claim_ids": [
-      "c4",
-      "c5",
-      "c16"
+      "c7",
+      "c23"
      ],
      "shots": [
       {
        "shot_id": "s2-a",
-       "start_s": 8.22,
-       "duration_s": 7.07,
-       "framing": "medium",
-       "what_the_viewer_sees": "In the boardroom a trustee in glasses watches a balance on the dais rock between cards reading BRAZOS and ARIZONA until it settles toward Arizona, while ten blocks on the dais front fill red one by one under 10 YEARS.",
-       "what_it_adds_beyond_the_words": "The board sits as a balance between two states, each year of the cap counted as a physical block.",
+       "start_s": 9.04,
+       "duration_s": 2.42,
+       "framing": "wide",
+       "what_the_viewer_sees": "An envelope lettered TSMC arcs across a cream hall and drops into a tray marked STATE; the trustee's eyes follow it down.",
+       "what_it_adds_beyond_the_words": "The route: the application goes to the state first, not to the school board, and the board member watches it pass him by.",
        "action": {
-        "who": "trustee",
-        "verb": "leans toward the balance as it tips",
-        "peak_s": 14.14,
-        "peak_word": "Arizona"
+        "who": "TSMC envelope",
+        "verb": "drops into the STATE tray",
+        "peak_s": 10.83,
+        "peak_word": "state"
        },
        "characters": [
         {
          "cast_id": "trustee",
-         "acts_on_words": "the district",
-         "verb": "leans in and reaches toward the balance",
-         "pose_card_meaning": "weighing, careful",
+         "acts_on_words": "state",
+         "verb": "tracks the envelope with his eyes",
+         "pose_card_meaning": "careful, watching",
          "entrance": "E1",
-         "objective": "Judge whether the limit serves the district.",
-         "obstacle": "TSMC can take the plant to Arizona.",
-         "reacts_to": "the balance tipping toward Arizona"
+         "objective": "See where the application goes.",
+         "obstacle": "It goes to the state, not to him.",
+         "reacts_to": "the envelope landing"
         }
        ],
        "props_and_labels": [
         {
-         "id": "balance-cards",
-         "carries_words": "Arizona",
-         "text_on_screen": "BRAZOS / ARIZONA"
+         "id": "envelope",
+         "carries_words": "It applied",
+         "text_on_screen": "TSMC"
         },
         {
-         "id": "ten-blocks",
-         "carries_words": "10-year",
-         "text_on_screen": "10 YEARS"
+         "id": "tray-state",
+         "carries_words": "state",
+         "text_on_screen": "STATE"
         }
        ],
        "camera": {
-        "move": "slow push from the reel",
-        "motivated_by": "Following the beam as it tips toward Arizona."
+        "move": "slow push 1.0 to 1.04",
+        "motivated_by": "Follows the envelope's arc toward the tray."
        },
-       "carry_into_next_cut": "The tipping beam's motion carries into the blocks lifting off the stack.",
-       "transition": "cut on action",
+       "carry_into_next_cut": "Continued motion: the same take turns to the door as the voice names who must agree.",
+       "transition": "camera move in one take",
        "sound": [
         {
          "type": "sfx",
-         "what": "soft wooden knock",
-         "at_s": 14.14,
-         "why": "The beam settles on Arizona with weight."
+         "what": "paper thump",
+         "at_s": 10.79,
+         "why": "The application landing at the state is the event."
         }
        ],
-       "caption_chunk": "A 10-year school tax limit."
+       "caption_chunk": "It applied to the state."
+      }
+     ]
+    },
+    {
+     "line_id": "s2-l2",
+     "text": "The district and governor's office must agree.",
+     "start_s": 11.46,
+     "end_s": 14.16,
+     "accent_word": "agree",
+     "accent_word_s": 13.77,
+     "claim_ids": [
+      "c23"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2-b",
+       "start_s": 11.46,
+       "duration_s": 3.05,
+       "framing": "wide",
+       "what_the_viewer_sees": "A door with two padlocks under placards DISTRICT and GOVERNOR'S OFFICE; each lock jolts as it is named, and the trustee lifts the district's key toward its lock and holds it short.",
+       "what_it_adds_beyond_the_words": "Two separate keys are needed and neither has turned: the decision is still open, which the words alone do not show.",
+       "action": {
+        "who": "trustee",
+        "verb": "lifts the district's key and holds it short of the lock",
+        "peak_s": 13.86,
+        "peak_word": "agree"
+       },
+       "characters": [
+        {
+         "cast_id": "trustee",
+         "acts_on_words": "district",
+         "verb": "raises the key toward the lock",
+         "pose_card_meaning": "deliberate, weighing",
+         "entrance": "E1",
+         "objective": "Decide whether the district agrees.",
+         "obstacle": "The governor's office holds the other key.",
+         "pose_swaps": [
+          {
+           "at_word": "agree",
+           "pose": "key raised, short of the lock"
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "lock-district",
+         "carries_words": "district",
+         "text_on_screen": "DISTRICT"
+        },
+        {
+         "id": "lock-governor",
+         "carries_words": "governor's office",
+         "text_on_screen": "GOVERNOR'S OFFICE"
+        }
+       ],
+       "camera": {
+        "move": "slow push continues",
+        "motivated_by": "Keeps both locks and the trustee's hand in one frame so the two keys read together."
+       },
+       "carry_into_next_cut": "Matched word: TSMC on the envelope carries to TSMC on the pallet in the next scene (dissolve).",
+       "transition": "dissolve (engine)",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "two small padlock clinks",
+         "at_s": 11.97,
+         "why": "Each lock answers to its name, district then governor's office."
+        }
+       ],
+       "caption_chunk": "The district and governor's office must agree."
       }
      ]
     }
-   ],
-   "link_to_next": "THEREFORE"
+   ]
   },
   {
    "beat_id": "b3",
-   "summary": "The state's packet puts the company's school tax savings at $354 million.",
+   "summary": "The state estimates TSMC would pay $354 million less over its 20-year analysis.",
+   "link_to_next": "BUT",
    "lines": [
     {
      "line_id": "s3-l1",
-     "text": "$759 million becomes $405 million. The state's review packet puts TSMC's savings at $354 million.",
-     "start_s": 15.44,
-     "end_s": 21.21,
+     "text": "TSMC would pay $354 million less.",
+     "start_s": 14.71,
+     "end_s": 18.28,
      "accent_word": "$354 million",
-     "accent_word_s": 20.44,
+     "accent_word_s": 15.98,
      "claim_ids": [
       "c6",
-      "c7"
+      "c22"
      ],
      "shots": [
       {
        "shot_id": "s3-a",
-       "start_s": 15.29,
-       "duration_s": 7.07,
-       "framing": "wide",
-       "what_the_viewer_sees": "Three columns on a dark ground: a dashed outline of $759M, a stack of straw blocks whose red top blocks arc off one by one to a third pile, its counter falling from $759M to $405M while the third counter climbs to $354M, a district clerk following each block.",
-       "what_it_adds_beyond_the_words": "Shows proportion: nearly half the stack of school operating levy moves to the company's side.",
+       "start_s": 14.51,
+       "duration_s": 4.08,
+       "framing": "medium",
+       "what_the_viewer_sees": "A stack of straw school tax blocks with a red top; the red top lifts off as one piece, $354M pops on it, and it lands on a pallet marked TSMC; $405M then shows on what stays.",
+       "what_it_adds_beyond_the_words": "Who keeps the difference: the red share moves to TSMC's side, and nearly half of the stack goes with it.",
        "action": {
-        "who": "red levy blocks",
-        "verb": "arc off the stack onto the saved pile",
-        "peak_s": 20.44,
+        "who": "red block section",
+        "verb": "lifts off and swings to TSMC's pallet",
+        "peak_s": 16.12,
         "peak_word": "$354 million"
        },
-       "characters": [
-        {
-         "cast_id": "district-clerk",
-         "acts_on_words": "savings",
-         "verb": "follows each block with her eyes and taps her pen",
-         "pose_card_meaning": "attentive, counting",
-         "entrance": "E1",
-         "objective": "Track what the district would not collect.",
-         "obstacle": "The money moves faster than she can tally.",
-         "reacts_to": "the blocks leaving the levy stack"
-        }
-       ],
+       "characters": [],
        "props_and_labels": [
         {
-         "id": "label-354m",
+         "id": "chunk-354",
          "carries_words": "$354 million",
-         "text_on_screen": "$354M SCHOOL TAX BENEFIT · PER STATE PACKET"
+         "text_on_screen": "$354M"
         },
         {
-         "id": "counter-759-405",
-         "carries_words": "$759 million becomes $405 million",
-         "text_on_screen": "$759M to $405M"
+         "id": "pallet-tsmc",
+         "carries_words": "TSMC",
+         "text_on_screen": "TSMC"
+        },
+        {
+         "id": "stack-405",
+         "carries_words": "less",
+         "text_on_screen": "$405M"
         }
        ],
        "camera": {
-        "move": "slow push from the reel",
-        "motivated_by": "Settling on the $354M pile as it completes."
+        "move": "locked off, slight drift",
+        "motivated_by": "The stack and the pallet must stay level so the move reads as a transfer."
        },
-       "carry_into_next_cut": "The last block lands as the plant value block rolls in on the conveyor.",
-       "transition": "match cut on falling block",
+       "carry_into_next_cut": "Continued motion: the camera tilts down in the same take to the ruler.",
+       "transition": "camera move in one take",
        "sound": [
         {
          "type": "sfx",
-         "what": "soft block clack",
-         "at_s": 20.44,
-         "why": "The final block lands on the number."
+         "what": "one heavy block thud",
+         "at_s": 17.46,
+         "why": "The $354M landing on TSMC's side is the turn of the money."
         }
        ],
-       "caption_chunk": "$759 million becomes $405 million."
+       "caption_chunk": "TSMC would pay $354 million less."
+      }
+     ]
+    },
+    {
+     "line_id": "s3-l2",
+     "text": "That's the state's 20-year estimate.",
+     "start_s": 18.59,
+     "end_s": 20.89,
+     "accent_word": "20-year",
+     "accent_word_s": 19.74,
+     "claim_ids": [
+      "c6",
+      "c22"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3-b",
+       "start_s": 18.59,
+       "duration_s": 2.65,
+       "framing": "medium",
+       "what_the_viewer_sees": "A sourced label lands on the empty dashed outline, then a twenty-tick ruler draws along the floor and its middle ten years turn red.",
+       "what_it_adds_beyond_the_words": "The period: the $354M is spread over a 20-year analysis, and the limit itself covers only the 10 red years inside it.",
+       "action": {
+        "who": "20-year ruler",
+        "verb": "draws tick by tick",
+        "peak_s": 19.71,
+        "peak_word": "20-year"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "label-20yr",
+         "carries_words": "state's 20-year estimate",
+         "text_on_screen": "$759M TO $405M, 20 YRS · PER STATE PACKET"
+        },
+        {
+         "id": "ruler",
+         "carries_words": "20-year",
+         "text_on_screen": "(20 ticks, 10 in red)"
+        }
+       ],
+       "camera": {
+        "move": "tilt down 40 px",
+        "motivated_by": "Takes in the ruler the voice is about to name."
+       },
+       "carry_into_next_cut": "Matched shape: the straw and red columns become the two jars of the next scene at the same screen-left position (dissolve).",
+       "transition": "dissolve (engine)",
+       "sound": [],
+       "caption_chunk": "That's the state's 20-year estimate."
       }
      ]
     }
-   ],
-   "link_to_next": "BUT"
+   ]
   },
   {
    "beat_id": "b4",
-   "summary": "Only operating taxes are capped, and bond taxes still apply to full value.",
+   "summary": "Bond taxes stay on full value and the district says it isn't approving construction.",
+   "link_to_next": "BUT",
    "lines": [
     {
      "line_id": "s4-l1",
-     "text": "Only operating taxes get capped. Taxes that repay school bonds still apply to full value.",
-     "start_s": 22.51,
-     "end_s": 28.28,
+     "text": "Bond taxes stay on full value.",
+     "start_s": 21.44,
+     "end_s": 23.74,
      "accent_word": "full",
-     "accent_word_s": 27.51,
+     "accent_word_s": 22.98,
      "claim_ids": [
       "c4"
      ],
      "shots": [
       {
        "shot_id": "s4-a",
-       "start_s": 22.36,
-       "duration_s": 4.55,
-       "framing": "wide",
-       "what_the_viewer_sees": "A cutaway in three panels, IN, THE LIMIT, OUT: a PLANT VALUE block rides a conveyor under a press marked 10 YRS that stamps it to a red CAP line, then a SCHOOL OPS jar fills only to the cap while a BONDS jar fills to FULL.",
-       "what_it_adds_beyond_the_words": "Explains the mechanism: one tax stream stops at the cap line while the bond stream keeps rising.",
-       "action": {
-        "who": "the press",
-        "verb": "stamps down on the cap line",
-        "peak_s": 24.05,
-        "peak_word": "capped"
-       },
-       "characters": [],
-       "props_and_labels": [
-        {
-         "id": "press-cap",
-         "carries_words": "capped",
-         "text_on_screen": "10 YRS / CAP"
-        },
-        {
-         "id": "bonds-jar",
-         "carries_words": "school bonds",
-         "text_on_screen": "BONDS / FULL"
-        }
-       ],
-       "camera": {
-        "move": "slow push from the reel",
-        "motivated_by": "Moving toward the bond jar as it fills."
-       },
-       "carry_into_next_cut": "Held anchor, the same panel continues into the closer shot.",
-       "transition": "cut in, same scene",
-       "sound": [
-        {
-         "type": "sfx",
-         "what": "press thunk",
-         "at_s": 24.05,
-         "why": "The press lands on capped."
-        }
-       ],
-       "caption_chunk": "Only operating taxes get capped."
-      },
-      {
-       "shot_id": "s4-b",
-       "start_s": 26.91,
-       "duration_s": 2.52,
+       "start_s": 21.24,
+       "duration_s": 2.5,
        "framing": "close",
-       "what_the_viewer_sees": "Close on the OUT panel: the BONDS jar rises past the cap line to its FULL mark while the SCHOOL OPS jar holds at the red cap.",
-       "what_it_adds_beyond_the_words": "Puts the two jars side by side so the difference reads without words.",
+       "what_the_viewer_sees": "On a desk a press holds the operating-tax jar at a red cap line while the bond jar beside it fills to the brim, and a FULL VALUE tag pops above it.",
+       "what_it_adds_beyond_the_words": "The split the limit makes: one school tax is held down, the other is untouched.",
        "action": {
-        "who": "the bond jar",
+        "who": "bond jar",
         "verb": "fills to the brim",
-        "peak_s": 27.51,
+        "peak_s": 23.04,
         "peak_word": "full"
        },
        "characters": [],
        "props_and_labels": [
         {
-         "id": "full-mark",
+         "id": "jar-bonds",
+         "carries_words": "Bond taxes",
+         "text_on_screen": "BONDS"
+        },
+        {
+         "id": "jar-operating",
+         "carries_words": "Bond taxes stay",
+         "text_on_screen": "OPERATING"
+        },
+        {
+         "id": "tag-full",
          "carries_words": "full value",
-         "text_on_screen": "FULL"
+         "text_on_screen": "FULL VALUE"
         }
        ],
        "camera": {
-        "move": "slow push from the reel",
-        "motivated_by": "Following the bond jar's level to the brim."
+        "move": "close at 1.25 on the jars",
+        "motivated_by": "Both jars and the cap line fill the frame so the difference in level reads."
        },
-       "carry_into_next_cut": "The rising level carries into water surging down the pipe.",
-       "transition": "cut on action",
+       "carry_into_next_cut": "Continued motion: a whip pan in the same take carries the eye to the blueprint.",
+       "transition": "whip pan in one take",
        "sound": [
         {
          "type": "sfx",
-         "what": "soft fill chime",
-         "at_s": 27.51,
-         "why": "The jar reaches full on the word."
+         "what": "liquid rising to a glassy tap",
+         "at_s": 23.04,
+         "why": "The bond jar reaching the brim is the point of the line."
         }
        ],
-       "caption_chunk": "full"
+       "caption_chunk": "Bond taxes stay on full value."
       }
      ]
-    }
-   ],
-   "link_to_next": "BUT"
-  },
-  {
-   "beat_id": "b5",
-   "summary": "Neighbors fear noise and new water and power demands.",
-   "lines": [
+    },
     {
-     "line_id": "s5-l1",
-     "text": "Noise, water and 180 megawatts a fab. Water would come from an aquifer 35 miles north.",
-     "start_s": 29.58,
-     "end_s": 35.73,
-     "accent_word": "35 miles",
-     "accent_word_s": 34.58,
+     "line_id": "s4-l2",
+     "text": "The district says it isn't approving construction.",
+     "start_s": 24.05,
+     "end_s": 26.74,
+     "accent_word": "construction",
+     "accent_word_s": 26.36,
      "claim_ids": [
-      "c9",
-      "c10",
-      "c11"
+      "c17"
      ],
      "shots": [
       {
-       "shot_id": "s5-a",
-       "start_s": 29.43,
-       "duration_s": 4.55,
-       "framing": "wide",
-       "what_the_viewer_sees": "A pipeline runs from the horizon toward the viewer with water surging down it, a mile post sign reading AQUIFER 35 MI N kicks in the wind, a meter swings to 180 MW beside a transmission tower, sound rings pulse across the field and a neighbor in a cap cups his ear.",
-       "what_it_adds_beyond_the_words": "Turns distance, power draw and noise into objects a muted viewer can read at once.",
+       "shot_id": "s4-b",
+       "start_s": 23.74,
+       "duration_s": 3.73,
+       "framing": "medium",
+       "what_the_viewer_sees": "The camera whips to a blueprint of the dashed plant; the trustee's hand reaches in and rolls it up, and a sourced label lands above it.",
+       "what_it_adds_beyond_the_words": "The vote in front of the board is about taxes; the plant's plans are set aside, not stamped.",
        "action": {
-        "who": "the meter needle",
-        "verb": "swings to 180 MW",
-        "peak_s": 30.73,
-        "peak_word": "180 megawatts"
+        "who": "trustee's hand",
+        "verb": "rolls up the plant blueprint",
+        "peak_s": 26.39,
+        "peak_word": "construction"
        },
        "characters": [
         {
-         "cast_id": "neighbor-cap",
-         "acts_on_words": "Noise",
-         "verb": "cups a hand to his ear and turns toward the hum",
-         "pose_card_meaning": "listening, uneasy",
-         "entrance": "E1",
-         "objective": "Know what the plant would sound like at night.",
-         "obstacle": "Presenters say the noise is minimal.",
-         "reacts_to": "noise from the proposed fab"
+         "cast_id": "trustee",
+         "acts_on_words": "district",
+         "verb": "rolls the blueprint closed",
+         "pose_card_meaning": "setting it aside",
+         "entrance": "E3",
+         "objective": "Keep construction off the board's table.",
+         "obstacle": "The plant drawing is right in front of it."
         }
        ],
        "props_and_labels": [
         {
-         "id": "label-180mw",
-         "carries_words": "180 megawatts",
-         "text_on_screen": "180 MW PER FAB · PER WTAW TOWN HALL"
+         "id": "label-not-construction",
+         "carries_words": "isn't approving construction",
+         "text_on_screen": "NOT APPROVING CONSTRUCTION · PER CSISD VIA WTAW"
         },
         {
-         "id": "mile-post",
-         "carries_words": "35 miles north",
-         "text_on_screen": "AQUIFER 35 MI N"
+         "id": "blueprint",
+         "carries_words": "construction",
+         "text_on_screen": "(dashed plant drawing)"
         }
        ],
        "camera": {
-        "move": "slow push from the reel",
-        "motivated_by": "Following the water toward the viewer."
+        "move": "whip pan right and pull to 1.0",
+        "motivated_by": "The voice turns from taxes to construction; the camera turns with it."
        },
-       "carry_into_next_cut": "Held anchor, the same panel continues into the closer shot.",
-       "transition": "cut in, same scene",
+       "carry_into_next_cut": "Hard cut, topic turn: from paper to the people in the town hall (dissolve).",
+       "transition": "dissolve (engine)",
        "sound": [
         {
          "type": "sfx",
-         "what": "low electrical hum",
-         "at_s": 30.73,
-         "why": "The hum marks the power draw."
+         "what": "paper roll-up rustle",
+         "at_s": 26.34,
+         "why": "The plans being set aside is the claim the viewer could misread."
         }
        ],
-       "caption_chunk": "Noise, water and 180 megawatts a fab."
-      },
-      {
-       "shot_id": "s5-b",
-       "start_s": 33.98,
-       "duration_s": 2.9,
-       "framing": "close",
-       "what_the_viewer_sees": "Close on the mile post reading AQUIFER 35 MI N as it kicks and the water surges past it toward the viewer.",
-       "what_it_adds_beyond_the_words": "Gives the distance a physical marker beside the pipe that would carry the water.",
-       "action": {
-        "who": "the mile post sign",
-        "verb": "kicks in the wind",
-        "peak_s": 34.58,
-        "peak_word": "35 miles"
-       },
-       "characters": [],
-       "props_and_labels": [
-        {
-         "id": "mile-post-b",
-         "carries_words": "35 miles north",
-         "text_on_screen": "AQUIFER 35 MI N"
-        }
-       ],
-       "camera": {
-        "move": "slow push from the reel",
-        "motivated_by": "Holding the mile post as the surge passes it."
-       },
-       "carry_into_next_cut": "Sound rings bridge into the auditorium murmur.",
-       "transition": "sound bridge",
-       "sound": [
-        {
-         "type": "sfx",
-         "what": "water rush",
-         "at_s": 34.58,
-         "why": "The surge passes the mile post."
-        }
-       ],
-       "caption_chunk": "35 miles"
+       "caption_chunk": "The district says it isn't approving construction."
       }
      ]
     }
-   ],
-   "link_to_next": "THEREFORE"
+   ]
   },
   {
-   "beat_id": "b6",
-   "summary": "At the December 7 town hall most speakers opposed the site.",
+   "beat_id": "b5",
+   "summary": "Most town hall speakers opposed the plant, and a common line was right project, wrong location.",
+   "link_to_next": "THEREFORE",
    "lines": [
     {
-     "line_id": "s6-l1",
-     "text": "Right project, wrong location. Most speakers at the county town hall opposed the plant.",
-     "start_s": 37.03,
-     "end_s": 42.42,
+     "line_id": "s5-l1",
+     "text": "Most town hall speakers opposed the plant.",
+     "start_s": 27.29,
+     "end_s": 29.98,
      "accent_word": "opposed",
-     "accent_word_s": 41.26,
+     "accent_word_s": 28.83,
      "claim_ids": [
       "c12",
       "c13"
      ],
      "shots": [
       {
-       "shot_id": "s6-a",
-       "start_s": 36.88,
-       "duration_s": 3.78,
-       "framing": "wide",
-       "what_the_viewer_sees": "A packed auditorium from behind the rows: a speaker with white hair at the aisle microphone cuts the air with her hand, a wall clock runs through hours, people pack the side doorway, and hands rise across the rows.",
-       "what_it_adds_beyond_the_words": "Overflow doorway and the running clock show crowd size and four hours of questions.",
+       "shot_id": "s5-a",
+       "start_s": 27.09,
+       "duration_s": 3.15,
+       "framing": "wide to medium",
+       "what_the_viewer_sees": "From the stage, a white-haired resident speaks at the aisle microphone with two more residents queued behind her and packed rows beyond; the camera pushes in on her and the rows turn toward her.",
+       "what_it_adds_beyond_the_words": "Whose voice it is: residents lined up in the aisle to speak, seen from where the presenters sat.",
        "action": {
-        "who": "town hall speaker",
-        "verb": "cuts the air with her hand",
-        "peak_s": 37.03,
-        "peak_word": "Right project, wrong location"
+        "who": "camera",
+        "verb": "pushes in on the speaker",
+        "peak_s": 28.81,
+        "peak_word": "opposed"
        },
        "characters": [
         {
          "cast_id": "town-hall-speaker",
-         "acts_on_words": "Right project, wrong location",
-         "verb": "gestures at the stage as she speaks",
-         "pose_card_meaning": "firm, measured",
+         "acts_on_words": "town hall speakers",
+         "verb": "speaks into the microphone",
+         "pose_card_meaning": "firm",
          "entrance": "E1",
-         "objective": "Move the plant somewhere else.",
-         "obstacle": "Presenters who say the site fits."
-        }
-       ],
-       "props_and_labels": [
-        {
-         "id": "clock",
-         "carries_words": "town hall",
-         "text_on_screen": "clock face"
-        }
-       ],
-       "camera": {
-        "move": "slow push from the reel",
-        "motivated_by": "Closing on the speaker at the microphone."
-       },
-       "carry_into_next_cut": "Held anchor, the same panel continues into the closer shot.",
-       "transition": "cut in, same scene",
-       "sound": [
-        {
-         "type": "sfx",
-         "what": "microphone thump",
-         "at_s": 37.03,
-         "why": "Her first word lands at the aisle microphone."
-        }
-       ],
-       "caption_chunk": "Right project, wrong location."
-      },
-      {
-       "shot_id": "s6-b",
-       "start_s": 40.66,
-       "duration_s": 2.91,
-       "framing": "close",
-       "what_the_viewer_sees": "The rows of seated neighbors raise hands one after another while people crowd the side doorway.",
-       "what_it_adds_beyond_the_words": "Shows how many in the room side against the site, rows deep and spilling out.",
-       "action": {
-        "who": "the seated crowd",
-        "verb": "raises hands across the rows",
-        "peak_s": 41.26,
-        "peak_word": "opposed"
-       },
-       "characters": [],
-       "props_and_labels": [
-        {
-         "id": "raised-hands",
-         "carries_words": "opposed",
-         "text_on_screen": "raised hands"
-        }
-       ],
-       "camera": {
-        "move": "slow push from the reel",
-        "motivated_by": "Widening on the rows as hands go up."
-       },
-       "carry_into_next_cut": "Raised hands carry into the sign-ups filling seats.",
-       "transition": "cut on action",
-       "sound": [
-        {
-         "type": "sfx",
-         "what": "crowd murmur swell",
-         "at_s": 41.26,
-         "why": "The room reacts as hands go up."
-        }
-       ],
-       "caption_chunk": "opposed"
-      }
-     ]
-    }
-   ],
-   "link_to_next": "THEREFORE"
-  },
-  {
-   "beat_id": "b7",
-   "summary": "167 sign-ups head to a 125-seat boardroom Thursday, and the district says it is not approving construction.",
-   "lines": [
-    {
-     "line_id": "s7-l1",
-     "text": "167 sign-ups. 125 seats. The board takes it up Thursday and says it is not approving construction.",
-     "start_s": 43.72,
-     "end_s": 50.26,
-     "accent_word": "125 seats",
-     "accent_word_s": 44.87,
-     "claim_ids": [
-      "c14",
-      "c15",
-      "c16",
-      "c17"
-     ],
-     "shots": [
-      {
-       "shot_id": "s7-a",
-       "start_s": 43.57,
-       "duration_s": 7.84,
-       "framing": "wide",
-       "what_the_viewer_sees": "A boardroom grid of 125 chairs, each with a seated head, while 42 red figures file in from the right and queue in the doorway, a counter ticks from 125 to 167 and a clipboard sign-up sheet keeps filling with lines.",
-       "what_it_adds_beyond_the_words": "Makes the gap physical: forty-two people past capacity queue outside the door.",
-       "action": {
-        "who": "the overflow sign-ups",
-        "verb": "file in past the full seats",
-        "peak_s": 44.87,
-        "peak_word": "125 seats"
-       },
-       "characters": [],
-       "props_and_labels": [
-        {
-         "id": "label-167",
-         "carries_words": "167 sign-ups",
-         "text_on_screen": "167 SPEAKER SIGN-UPS · PER WTAW, UNOFFICIAL"
+         "objective": "Be heard by the presenters.",
+         "obstacle": "Two minutes and a long line behind her."
         },
         {
-         "id": "counter",
-         "carries_words": "167 sign-ups",
-         "text_on_screen": "SIGN-UPS 167"
+         "cast_id": "waiting-speakers",
+         "acts_on_words": "town hall speakers",
+         "verb": "shift their weight in line",
+         "pose_card_meaning": "patient",
+         "entrance": "E1",
+         "objective": "Get to the microphone.",
+         "obstacle": "The line ahead of them."
+        },
+        {
+         "cast_id": "audience",
+         "acts_on_words": "town hall",
+         "verb": "turn their heads toward her",
+         "pose_card_meaning": "listening",
+         "entrance": "E1",
+         "objective": "Hear the speaker.",
+         "obstacle": "A full auditorium.",
+         "reacts_to": "the speaker"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "aisle-mic",
+         "carries_words": "speakers",
+         "text_on_screen": ""
         }
        ],
        "camera": {
-        "move": "slow push from the reel",
-        "motivated_by": "Moving toward the doorway queue."
+        "move": "push in from 1.0 to 1.22",
+        "motivated_by": "Moves toward the person the voice is about on the accent word, the midpoint re-engagement."
        },
-       "carry_into_next_cut": "The clipboard's lines hand off to her checklist at the fence.",
-       "transition": "match cut on the written list",
+       "carry_into_next_cut": "Cut on action: hard cut to a close on her face as she starts the quoted line.",
+       "transition": "hard cut in scene",
        "sound": [
         {
-         "type": "sfx",
-         "what": "pen scratch",
-         "at_s": 44.87,
-         "why": "The sheet keeps filling past the seats."
+         "type": "ambience",
+         "what": "auditorium murmur under her voice",
+         "at_s": 27.09,
+         "why": "A packed room is the fact; the murmur carries the size."
         }
        ],
-       "caption_chunk": "167 sign-ups. 125 seats."
+       "caption_chunk": "Most town hall speakers opposed the plant."
       }
      ]
-    }
-   ],
-   "link_to_next": "THEREFORE"
-  },
-  {
-   "beat_id": "b8",
-   "summary": "The question is what Brazos County should get in writing first.",
-   "lines": [
+    },
     {
-     "line_id": "s8-l1",
-     "text": "What should Brazos County get in writing first?",
-     "start_s": 51.56,
-     "end_s": 54.63,
-     "accent_word": "in writing",
-     "accent_word_s": 53.48,
+     "line_id": "s5-l2",
+     "text": "A common line was right project, wrong location.",
+     "start_s": 30.28,
+     "end_s": 33.36,
+     "accent_word": "wrong location",
+     "accent_word_s": 32.59,
      "claim_ids": [
-      "c19"
+      "c13"
      ],
      "shots": [
       {
-       "shot_id": "s8-a",
-       "start_s": 51.41,
-       "duration_s": 4.39,
-       "framing": "medium",
-       "what_the_viewer_sees": "Back at the same fence near Wellborn after dark, the same neighbor holds a clipboard and ticks red checks into four boxes, grass moving and the NO TO TSMC sign behind her.",
-       "what_it_adds_beyond_the_words": "Loops to the opening fence and sign, putting the decision back on neighbors' own list.",
+       "shot_id": "s5-b",
+       "start_s": 30.24,
+       "duration_s": 3.47,
+       "framing": "close",
+       "what_the_viewer_sees": "Close on the speaker: she lifts an open hand on right project and chops it down on wrong location.",
+       "what_it_adds_beyond_the_words": "The phrase is hers: a resident's gesture splits the two halves, so it does not read as the film's opinion.",
        "action": {
-        "who": "neighbor-wellborn",
-        "verb": "ticks the first box",
-        "peak_s": 53.48,
-        "peak_word": "in writing"
+        "who": "town-hall-speaker",
+        "verb": "chops her hand down",
+        "peak_s": 32.62,
+        "peak_word": "wrong location"
        },
        "characters": [
         {
-         "cast_id": "neighbor-wellborn",
-         "acts_on_words": "in writing",
-         "verb": "ticks boxes on her list",
-         "pose_card_meaning": "resolved, practical",
+         "cast_id": "town-hall-speaker",
+         "acts_on_words": "right project, wrong location",
+         "verb": "lifts an open hand, then chops it down",
+         "pose_card_meaning": "firm, plain",
          "entrance": "E1",
-         "objective": "Get promises down before any deal.",
-         "obstacle": "Nothing is signed yet.",
-         "reacts_to": "what Brazos County should get in writing"
+         "objective": "Make the presenters hear the distinction.",
+         "obstacle": "The plant has powerful backers.",
+         "pose_swaps": [
+          {
+           "at_word": "right project",
+           "pose": "open hand up"
+          },
+          {
+           "at_word": "wrong location",
+           "pose": "hand chops down"
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "move": "close at 1.5, leaning to 1.56",
+        "motivated_by": "Leans in on the half of the phrase that carries the objection."
+       },
+       "carry_into_next_cut": "Sound bridge: the town hall murmur carries into the boardroom scene (dissolve).",
+       "transition": "dissolve (engine)",
+       "sound": [],
+       "caption_chunk": "A common line was right project, wrong location."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b6",
+   "summary": "167 unofficial sign-ups head to a boardroom with 125 seats, so what should the district get in writing first.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "s6-l1",
+     "text": "167 unofficial sign-ups. 125 seats.",
+     "start_s": 33.91,
+     "end_s": 38.44,
+     "accent_word": "167",
+     "accent_word_s": 33.91,
+     "claim_ids": [
+      "c14",
+      "c15",
+      "c16"
+     ],
+     "shots": [
+      {
+       "shot_id": "s6-a",
+       "start_s": 33.71,
+       "duration_s": 5.03,
+       "framing": "wide",
+       "what_the_viewer_sees": "A big red 167 pops beside a sourced label; the boardroom's 125 seats fill row by row; 42 red figures file in from the left and bunch at the room's door.",
+       "what_it_adds_beyond_the_words": "The gap made physical: a full room and a crowd of 42 left outside it, which two spoken numbers alone do not show.",
+       "action": {
+        "who": "167 count",
+        "verb": "pops to full size",
+        "peak_s": 34.16,
+        "peak_word": "167"
+       },
+       "characters": [
+        {
+         "cast_id": "sign-ups",
+         "acts_on_words": "sign-ups",
+         "verb": "file to the door and bunch there",
+         "pose_card_meaning": "waiting to be heard",
+         "entrance": "E4",
+         "objective": "Get into the boardroom to speak.",
+         "obstacle": "Only 125 seats and no standing room."
         }
        ],
        "props_and_labels": [
         {
-         "id": "checklist",
-         "carries_words": "in writing",
-         "text_on_screen": "four check boxes"
+         "id": "label-signups",
+         "carries_words": "unofficial sign-ups",
+         "text_on_screen": "57 + 110 SIGN-UPS · PER WTAW, UNOFFICIAL"
+        },
+        {
+         "id": "count-167",
+         "carries_words": "167",
+         "text_on_screen": "167"
+        },
+        {
+         "id": "seats-125",
+         "carries_words": "125 seats",
+         "text_on_screen": "125 SEATS"
         }
        ],
        "camera": {
-        "move": "slow push from the reel",
-        "motivated_by": "Settling on her checklist as she writes."
+        "move": "locked off, slight drift",
+        "motivated_by": "The count, the room and the crowd must sit together to compare."
        },
-       "carry_into_next_cut": "Last frame matches frame 0: same fence, sign and neighbor.",
-       "transition": "loop to frame 0",
+       "carry_into_next_cut": "Held anchor: the window on the back wall stays in frame for the push that follows.",
+       "transition": "camera move in one take",
        "sound": [
         {
          "type": "sfx",
-         "what": "pen tick",
-         "at_s": 53.48,
-         "why": "The first box is ticked on writing."
+         "what": "chairs filling in a quick ripple",
+         "at_s": 36.56,
+         "why": "125 seats taken is the line's second number."
         }
        ],
-       "caption_chunk": "What should Brazos County get in writing first?"
+       "caption_chunk": "167 unofficial sign-ups. 125 seats."
+      }
+     ]
+    },
+    {
+     "line_id": "s6-l2",
+     "text": "What should the district get in writing first?",
+     "start_s": 38.74,
+     "end_s": 41.82,
+     "accent_word": "first",
+     "accent_word_s": 41.43,
+     "claim_ids": [],
+     "shots": [
+      {
+       "shot_id": "s6-b",
+       "start_s": 38.74,
+       "duration_s": 3.43,
+       "framing": "wide to full window",
+       "what_the_viewer_sees": "The red crowd shifts at the door, then the camera pushes through the boardroom window onto the dusk pasture and the dashed TSMC outline.",
+       "what_it_adds_beyond_the_words": "What the decision is about, out past the room: the land near Wellborn, so the question points at the place and loops to the opening.",
+       "action": {
+        "who": "camera",
+        "verb": "pushes through the window",
+        "peak_s": 41.51,
+        "peak_word": "first"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "window",
+         "carries_words": "first",
+         "text_on_screen": ""
+        }
+       ],
+       "camera": {
+        "move": "push in to 3.86 through the window",
+        "motivated_by": "Travels from the room where the question is asked to the land it concerns."
+       },
+       "carry_into_next_cut": "Loop: the last frame is scene 1's pasture and dashed outline at the same framing, so the replay starts on a matched image.",
+       "transition": "loop to frame 0",
+       "sound": [],
+       "caption_chunk": "What should the district get in writing first?"
       }
      ]
     }
@@ -712,29 +849,22 @@
   "library": "Kevin MacLeod (incompetech), CC BY 4.0, credit added by the renderer",
   "bpm": null,
   "in_at_frame": 0,
-  "ending": "The track's real ending lands on the last frame of the question.",
+  "ending": "The track's real ending lands on the last frame of the question (engine).",
   "edits_on_downbeats": true
  },
  "ending": {
-  "last_line_id": "s8-l1",
-  "loops_to_frame_0": "Same fence, same NO TO TSMC sign and the same neighbor as frame 0, now after dark with her list."
+  "last_line_id": "s6-l2",
+  "loops_to_frame_0": "The push through the window ends on scene 1's opening view (dusk pasture, cleared site, dashed TSMC outline at 42 percent height, ten bare fence posts) at scale 1.0, a near match for frame 0 at 1.08."
  },
- "length_s": 55.8,
- "metaphor_candidates": {
-  "key_idea": "a school tax cap",
-  "candidates": [
-   "a balance tipping between Brazos and Arizona",
-   "a press stamping value down to a cap line while a bond jar fills",
-   "a stack of levy blocks losing its top to the company"
-  ],
-  "pick": "All three are used across beats 2 to 4; the press cutaway carries the mechanism because it is the only one that shows bond taxes staying whole."
- },
+ "length_s": 42.2,
+ "timing_note": "Every time in this plan is an estimate at 2.6 spoken words a second with a 0.3 s pause between sentences and a 0.55 s gap between slides. Re-time from words.json after the new voice.",
  "timing_to_fill_after_alignment": [
   "every line's start_s, end_s and accent_word_s",
   "every shot's start_s, duration_s and action.peak_s",
   "every sound at_s",
   "hook_answered_at_s",
   "length_s",
-  "music.bpm"
+  "music.bpm",
+  "scene motion keys in each scene's frame(t), noted in comments with their estimated local seconds"
  ]
 }

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- velocity-2026-12-10-1 scene 1 of 8. Pasture near Wellborn at dusk. A neighbor at her fence points at the hand-lettered NO TO TSMC sign. -->
+<!-- velocity-2026-12-10-1 scene 1 of 6. Pasture near Wellborn at dusk. Ten fence posts take a red flag each on "10-year"; the dashed outline -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -13,17 +13,12 @@
           font-size:32px; letter-spacing:0.14em; text-transform:uppercase; color:#F1E8D4; z-index:5; }
   .hook { position:absolute; left:84px; top:108px; width:900px; font-family:"Archivo", sans-serif; font-weight:900;
           font-stretch:72%; font-size:92px; line-height:0.98; letter-spacing:-0.005em; color:#F1E8D4; z-index:5; }
-  .lab { position:absolute; left:120px; top:272px; max-width:780px; background:#F1E8D4; color:#1E1B18;
-         border:4px solid #1E1B18; border-left:16px solid #D2462A; padding:6px 20px 8px 16px; z-index:4; }
-  .lab .lc { font-family:"Archivo", sans-serif; font-weight:900; font-stretch:72%; font-size:58px; line-height:1.0; }
-  .lab .ls { font-family:"JetBrains Mono", monospace; font-weight:500; font-size:48px; letter-spacing:0.02em; line-height:1.1; }
 </style>
 </head>
 <body>
 <svg id="art" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
-<div class="kick" id="kick">BRAZOS COUNTY</div>
-<h1 class="hook" id="hook">Why is a school board weighing TSMC?</h1>
-<div class="lab" data-label="$22.6B PROJECT · PER COMMUNITY IMPACT"><div class="lc">$22.6B PROJECT</div><div class="ls">· PER COMMUNITY IMPACT</div></div>
+<div class="kick" id="kick">WHO DECIDES?</div>
+<h1 class="hook" id="hook">TSMC wants a 10-year school tax limit.</h1>
 <script>
 // Shared drawing kit for velocity-2026-12-10-1 (College Station ISD and the TSMC school tax limit).
 // Flat printed look: one fill per shape, ink line, no gradients. Every motion is eased or sinusoidal.
@@ -153,50 +148,110 @@ function fitHook() {
   while (h.offsetHeight > 160 && size > 56) { size -= 2; h.style.fontSize = size + 'px'; }
 }
 
+// ---- camera and labels (round 1 rework). The camera group moves the world; text stays inside x 160 to 860.
+// place world point (fx, fy) at frame point (sx, sy) at scale s
+function camAt(fx, fy, sx, sy, s) { return {fx, fy, sx, sy, s}; }
+function camMix(a, b, k) { const m = (u, v) => u + (v - u) * k; return {fx: m(a.fx, b.fx), fy: m(a.fy, b.fy), sx: m(a.sx, b.sx), sy: m(a.sy, b.sy), s: m(a.s, b.s)}; }
+function camSet(c, wob) {
+  const w = wob || 0;
+  attr('cam', 'transform', 'translate(' + (c.sx - c.fx * c.s + w).toFixed(2) + ' ' + (c.sy - c.fy * c.s + 0.6 * w).toFixed(2) + ') scale(' + c.s.toFixed(4) + ')');
+}
+// a sourced label: claim over "· PER SOURCE", cream card, red flag-tape edge. Pops about its left edge.
+function labelSVG(id, x, y, claim, src) {
+  const w = Math.max(claim.length * 25, (src.length + 2) * 29.5) + 52;
+  return '<g id="' + id + '"><rect x="' + x + '" y="' + y + '" width="' + w.toFixed(0) + '" height="122" fill="' + C.cream + '" ' + ST + '/>' +
+    '<rect x="' + x + '" y="' + y + '" width="16" height="122" fill="' + C.accent + '" ' + ST3 + '/>' +
+    '<text x="' + (x + 32) + '" y="' + (y + 56) + '" font-family="Archivo" font-weight="900" font-stretch="72%" font-size="54" fill="' + C.ink + '">' + claim + '</text>' +
+    '<text x="' + (x + 32) + '" y="' + (y + 106) + '" font-family="JetBrains Mono" font-weight="500" font-size="48" fill="' + C.ink + '">· ' + src + '</text></g>';
+}
+function popAt(id, k, ox, oy) {
+  const s = Math.max(0, k);
+  attr(id, 'transform', 'translate(' + ox + ' ' + oy + ') scale(' + s.toFixed(4) + ') translate(' + (-ox) + ' ' + (-oy) + ')');
+  attr(id, 'opacity', s > 0.02 ? 1 : 0);
+}
+// the proposed plant, drawn the same way everywhere it shows: dashed cream outline, flat dusk fill.
+// The outline rises (scale about its base, y 705) inside id-b; the lettering stays upright at the base.
+function fabSVG(id, rise, noText) {
+  const d = 'fill="' + C.dusk + '" stroke="' + C.cream + '" stroke-width="6" stroke-dasharray="20 12" stroke-linejoin="round"';
+  const r = rise === undefined ? 1 : rise;
+  return '<g id="' + id + '"><g id="' + id + '-b" transform="translate(0 705) scale(1 ' + r + ') translate(0 -705)">' +
+    '<rect class="fd" x="380" y="585" width="100" height="120" ' + d + '/>' +
+    '<rect class="fd" x="480" y="455" width="400" height="250" ' + d + '/>' +
+    '<rect class="fd" x="560" y="395" width="240" height="60" ' + d + '/>' +
+    '<rect class="fd" x="900" y="375" width="34" height="330" ' + d + '/>' +
+    '<rect class="fd" x="950" y="425" width="34" height="280" ' + d + '/></g>' + (noText ? '</g>' :
+    '<text x="680" y="690" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="75%" font-size="72" fill="' + C.cream + '">TSMC</text></g>');
+}
+// the dusk pasture near Wellborn that opens the film (scene 1) and closes it (scene 6's window).
+// p prefixes every id; gm and gf are grass() objects made with ids unique to the scene.
+function pastureSVG(p, rise, gm, gf, noText) {
+  let s = '<rect x="-300" y="-300" width="1680" height="1010" fill="' + C.dusk + '"/>';
+  s += '<rect x="-300" y="600" width="1680" height="110" fill="' + C.cream + '"/>';
+  s += fabSVG(p + 'fab', rise, noText);
+  for (let i = 0; i < 16; i++) {
+    const x = -120 + i * 84 + H(i) * 50, r = 30 + H(i + 9) * 28;
+    if (x > 400 && x < 960) continue;   // the cleared site in front of the plant
+    s += '<ellipse id="' + p + 'oak' + i + '" cx="' + x.toFixed(0) + '" cy="' + (704 - r * 0.55).toFixed(0) + '" rx="' + r.toFixed(0) + '" ry="' + (r * 0.78).toFixed(0) + '" fill="' + C.oak + '" ' + ST3 + '/>';
+  }
+  s += '<rect x="-300" y="700" width="1680" height="760" fill="' + C.straw + '"/>';
+  s += gm.svg;
+  s += '<g id="' + p + 'rs"><rect x="733" y="770" width="14" height="230" fill="' + C.ink + '"/>' +
+       '<rect x="640" y="700" width="200" height="84" fill="' + C.oak + '" ' + ST + '/>' +
+       (noText ? '' : '<text x="740" y="760" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" font-size="52" fill="' + C.cream + '">WELLBORN</text>') + '</g>';
+  s += '<path d="M-300,866 Q270,882 540,866 Q810,850 1380,868" fill="none" ' + ST3 + '/>';
+  s += '<path d="M-300,926 Q270,942 540,926 Q810,910 1380,928" fill="none" ' + ST3 + '/>';
+  for (let k = 0; k < 10; k++) {
+    s += '<rect x="' + (80 + k * 100) + '" y="812" width="18" height="172" fill="' + C.wood + '" ' + ST3 + '/>';
+    s += '<path id="' + p + 'fl' + k + '" fill="' + C.accent + '" ' + ST3 + '/>';
+  }
+  return s;   // the caller adds its foreground grass gf.svg after its own props
+}
+function pastureMove(p, t, gm, gf) {
+  gf.move(t, 24); gm.move(t + 0.7, 8);
+  for (let i = 0; i < 16; i++) { const x = -120 + i * 84 + H(i) * 50; if (x > 400 && x < 960) continue; rot(p + 'oak' + i, 1.5 * Math.sin(t * 1.1 + i), x, 704); }
+  dashCrawl(t);
+}
+function dashCrawl(t) { document.querySelectorAll('.fd').forEach(e => e.setAttribute('stroke-dashoffset', (10 * Math.sin(t * 1.3)).toFixed(2))); }
+
 </script>
 <script>
-// Pasture near Wellborn at dusk. A neighbor at her fence points at the hand-lettered NO TO TSMC sign.
-const GF = grass('gf', 190, -30, 1110, 1070, 1360, 100, 200, [C.oak, C.wood, C.ink, C.oak], 11);
-const GM = grass('gm', 140, -30, 1110, 712, 860, 24, 56, [C.oak, C.wood], 51);
+// Pasture near Wellborn at dusk. Ten fence posts take a red flag each on "10-year"; the dashed outline
+// of the proposed TSMC plant rises behind the oaks on "$22.6 billion" as the camera pulls back; the
+// camera then pushes to the Wellborn road sign on "Wellborn". Local times are estimates (2.6 words a second).
+const GF = grass('gf', 170, -60, 1140, 1060, 1400, 100, 190, [C.oak, C.wood, C.ink, C.oak], 11);
+const GM = grass('gm', 130, -60, 1140, 712, 840, 22, 50, [C.oak, C.wood], 51);
 function build() {
-  let s = '<rect width="1080" height="1350" fill="' + C.dusk + '"/>';
-  s += '<rect y="596" width="1080" height="116" fill="' + C.cream + '"/>';
-  for (let i = 0; i < 14; i++) {
-    const x = i * 84 + H(i) * 50, r = 30 + H(i + 9) * 28;
-    s += '<ellipse id="oak' + i + '" cx="' + x.toFixed(0) + '" cy="' + (704 - r * 0.55).toFixed(0) + '" rx="' + r.toFixed(0) + '" ry="' + (r * 0.78).toFixed(0) + '" fill="' + C.oak + '" ' + ST3 + '/>';
-  }
-  s += '<rect y="700" width="1080" height="650" fill="' + C.straw + '"/>';
-  s += GM.svg;
-  s += '<path d="M-10,864 Q270,880 540,864 Q810,848 1090,866" fill="none" ' + ST3 + '/>';
-  s += '<path d="M-10,926 Q270,942 540,926 Q810,910 1090,928" fill="none" ' + ST3 + '/>';
-  for (let k = 0; k < 7; k++) s += '<rect x="' + (30 + k * 170) + '" y="820" width="18" height="160" fill="' + C.wood + '" ' + ST3 + '/>';
-  s += '<rect x="244" y="836" width="12" height="170" fill="' + C.wood + '" ' + ST3 + '/>';
-  s += '<path id="tape" fill="' + C.accent + '" ' + ST3 + '/>';
-  s += '<g id="sign"><rect x="792" y="860" width="14" height="230" fill="' + C.wood + '" ' + ST3 + '/>' +
-       '<rect x="670" y="742" width="258" height="152" fill="' + C.cream + '" ' + ST + '/>' +
-       '<text x="799" y="808" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="75%" font-size="60" fill="' + C.ink + '">NO TO</text>' +
-       '<text x="799" y="872" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="75%" font-size="60" fill="' + C.ink + '">TSMC</text></g>';
-  s += '<g transform="translate(470 1160) scale(1.3)">' + personSVG('w', {skin: SKIN[0], hair: C.ink, style: '', longHair: true, top: C.dusk, lapel: C.cream, bottom: C.ink}) + '</g>';
+  let s = '<g id="cam">' + pastureSVG('', 0.42, GM, GF);
+  // the ten-year plate hung on the wires between posts 3 and 6
+  s += '<g id="yrs"><rect x="372" y="830" width="336" height="104" fill="' + C.cream + '" ' + ST + '/>' +
+       '<text x="540" y="914" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="92" fill="' + C.accent + '">10 YRS</text></g>';
   s += GF.svg;
+  s += labelSVG('lab1', 175, 1006, '$22.6B CHIP PLANT', 'PER COMMUNITY IMPACT');
+  s += '</g>';
   return s;
 }
+const CA = camAt(540, 800, 540, 800, 1.08), CB = camAt(540, 800, 540, 800, 1.0), CC = camAt(740, 790, 620, 800, 1.18);
 function frame(t) {
-  GF.move(t, 26); GM.move(t + 0.7, 9);
-  const flap = Math.sin(t * 5.2), flap2 = Math.sin(t * 5.2 + 1.4);
-  attr('tape', 'd', 'M256,846 Q' + (300 + 10 * flap).toFixed(1) + ',' + (838 + 14 * flap2).toFixed(1) + ' ' + (350 + 8 * flap2).toFixed(1) + ',' + (852 + 18 * flap).toFixed(1) +
-       ' L' + (346 + 8 * flap2).toFixed(1) + ',' + (872 + 18 * flap).toFixed(1) + ' Q' + (298 + 10 * flap).toFixed(1) + ',' + (862 + 14 * flap2).toFixed(1) + ' 256,866Z');
-  // the sign takes a gust on "TSMC" (about 2.5 s), then rocks in the wind
-  const gust = Math.sin(clamp((t - 2.2) / 0.6) * Math.PI) * 5;
-  rot('sign', gust + 1.6 * Math.sin(t * 1.9), 799, 1090);
-  for (let i = 0; i < 14; i++) { const x = i * 84 + H(i) * 50; rot('oak' + i, 1.5 * Math.sin(t * 1.1 + i), x, 704); }
-  // she lifts her arm toward the sign on "TSMC" and turns to the land on "Wellborn" (about 7.1 s)
-  const point = seg(t, 1.8, 2.6) * (1 - seg(t, 6.3, 7.0));
-  const turn = seg(t, 6.6, 7.2);
-  rig('w', {armL: [8 + 2 * Math.sin(t * 1.7), -6], armR: [-8 - 68 * point, -6 - 10 * point], head: -6 * point + 7 * turn,
-            look: 7 * point - 6 * turn, blink: blink(t, 3.6, 1.1), mouth: 0.1 + 0.25 * seg(t, 7.0, 7.4) * (1 - seg(t, 8.0, 8.6)),
-            breath: Math.sin(t * 2.3), hairWind: 4 * Math.sin(t * 2.7)});
+  pastureMove('', t, GM, GF);
+  // ten flags snap out post by post, the last one peaking on "10-year" (about 1.5 s)
+  for (let k = 0; k < 10; k++) {
+    const f = E.back((t - (0.95 + k * 0.045)) / 0.35);
+    const x0 = 80 + k * 100 + 18, len = 64 * Math.max(0, f), fl = Math.sin(t * 5.2 + k), fl2 = Math.sin(t * 5.2 + k + 1.4);
+    attr('fl' + k, 'd', len < 1 ? '' : 'M' + x0 + ',822 Q' + (x0 + len * 0.5 + 4 * fl).toFixed(1) + ',' + (816 + 8 * fl2).toFixed(1) + ' ' + (x0 + len).toFixed(1) + ',' + (826 + 10 * fl).toFixed(1) +
+         ' L' + (x0 + len - 2).toFixed(1) + ',' + (846 + 10 * fl).toFixed(1) + ' Q' + (x0 + len * 0.5 + 4 * fl).toFixed(1) + ',' + (836 + 8 * fl2).toFixed(1) + ' ' + x0 + ',842Z');
+  }
+  popAt('yrs', E.back((t - 1.2) / 0.38), 540, 882);
+  // the plant outline rises on "$22.6 billion" (about 5.3 s) while the camera pulls back
+  const rise = 0.42 + 0.58 * E.back((t - 4.75) / 0.8);
+  attr('fab-b', 'transform', 'translate(0 705) scale(1 ' + rise.toFixed(4) + ') translate(0 -705)');
+  popAt('lab1', E.back((t - 5.1) / 0.4) * (1 - seg(t, 7.5, 7.8)), 175, 1067);
+  // the road sign takes a gust on "Wellborn" (about 8.3 s)
+  rot('rs', 6 * Math.sin(clamp((t - 8.15) / 0.6) * Math.PI) + 1.2 * Math.sin(t * 1.7), 740, 1000);
+  let c = camMix(CA, CB, seg(t, 4.8, 5.6));
+  c = camMix(c, CC, seg(t, 7.85, 8.6));
+  camSet(c, 3 * Math.sin(t * 0.9));
 }
-const SECONDS = 9;
+const SECONDS = 11;
 
 </script>
 <script>
@@ -207,7 +262,7 @@ window.renderReady = (async () => {
   frame(0);
   return true;
 })();
-window.txMotion = { seconds: 9, frame: async (t, opts) => { await window.renderReady; frame(t); } };
+window.txMotion = { seconds: 11, frame: async (t, opts) => { await window.renderReady; frame(t); } };
 </script>
 </body>
 </html>
