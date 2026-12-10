@@ -26,7 +26,7 @@ const AT = {
   phaseFill: 1.54, phasePred: 2.63,
   engineCard: 1.37, engineHand: 2.56, engineStamp: 0.71,
   leftLand: 1.37,
-  leaderOutline: 2.83, leaderGlow: 4.78, leaderLift: 5.59,
+  leaderOutline: 2.83, leaderGlow: 4.78, leaderLift: 5.13,
 };
 // AT-END
 
@@ -293,7 +293,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
         <g>
           <Grid P={P} />
           {/* the hook's 37 is Texas Tech's own test result, sourced from frame 0 (room round 2, fact note 2, m12) */}
-          <Txt P={P} x={120} y={556} size={40} anchor="start" spacing={2}>PER TEXAS TECH</Txt>
+          <Txt P={P} x={120} y={556} size={40} anchor="start" spacing={2}>FLIGHT DATA, PER TEXAS TECH</Txt>
           <g transform={STRIP_T}>{stripRecord(P, t, {scroll: 0, pulse: true})}</g>
           <MissingKey P={P} y={STRIP_BOTTOM + 52} />
         </g>,
@@ -343,14 +343,14 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     // ------------------------------------------------------------------ the turn: 63 of 100 not restored in testing
     case 'record-left': {
       const g = hundred(P, t, {start: 0, per: 0, all: true, pulse: true, y0: 670, pitch: 32, blueOpacity: 0.35});
-      const k = Math.round(63 * ease(clamp01((t - 0.12) / (AT.leftLand - 0.12))));
+      // no rolling count: a fixed 63 OF 100 lands on "wasn't" (room round 3, notes 9, 12, 16)
       return svg(
         <g>
           <Grid P={P} />
           {g.cells}
           <Txt P={P} x={900} y={480} size={48} anchor="end" spacing={2}>IN TESTING</Txt>
-          <Txt P={P} x={900} y={546} size={48} anchor="end" spacing={2}>FROM TEXAS TECH'S 37%</Txt>
-          <Txt P={P} x={120} y={640} size={90} anchor="start" spacing={2} fill={p.accent2}>{`${k} OF 100`}</Txt>
+          <Txt P={P} x={900} y={546} size={48} anchor="end" spacing={2}>100 MINUS TEXAS TECH'S 37</Txt>
+          {t >= AT.leftLand && <Txt P={P} x={120} y={640} size={90} anchor="start" spacing={2} fill={p.accent2}>63 OF 100</Txt>}
         </g>,
       );
     }
