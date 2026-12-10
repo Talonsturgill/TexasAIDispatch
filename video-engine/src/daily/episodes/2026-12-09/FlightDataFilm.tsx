@@ -392,7 +392,8 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
       const lift = accel(clamp01((t - 4.38) / 0.4));
       const name = 'DY LE';
       const title = 'PRINCIPAL INVESTIGATOR';
-      const typed = Math.max(0, (t - 0.85) * 24);
+      // the name types as the voice says "The project leader": the card is never an empty box (room round 1, P3)
+      const typed = Math.max(0, (t - 0.12) * 24);
       const nameN = Math.min(name.length, Math.floor(typed));
       const titleN = Math.min(title.length, Math.max(0, Math.floor(typed - name.length - 2)));
       const outline = decel(clamp01((t - 2.64) / 0.6));
