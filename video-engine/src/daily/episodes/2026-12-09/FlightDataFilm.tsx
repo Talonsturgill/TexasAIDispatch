@@ -373,9 +373,10 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
             </g>
           )}
           {pred > 0 && (
-            <g opacity={ease(pred)} transform={`rotate(-3 700 870) scale(${0.8 + 0.2 * pop(pred)})`} style={{transformOrigin: '700px 870px'}}>
-              <rect x={530} y={840} width={340} height={60} fill={p.accent} />
-              <Txt P={P} x={700} y={887} size={48} fill={p.paper} spacing={2}>PREDICTED</Txt>
+            /* one tab under both kinds: c4 says unplanned and 480-hour phase actions were both predicted (room round 3, fact note) */
+            <g opacity={ease(pred)} transform={`rotate(-2 510 870) scale(${0.8 + 0.2 * pop(pred)})`} style={{transformOrigin: '510px 870px'}}>
+              <rect x={150} y={840} width={720} height={60} fill={p.accent} />
+              <Txt P={P} x={510} y={887} size={48} fill={p.paper} spacing={2}>BOTH PREDICTED</Txt>
             </g>
           )}
         </g>,

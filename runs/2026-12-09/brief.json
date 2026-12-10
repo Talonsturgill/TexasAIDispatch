@@ -11,10 +11,10 @@
   "payoff_frame": "The flight record strip that opens the film, laid under the faceless project leader card, with 37 of every 100 missing cells inked blue and 63 of every 100 still open, labelled in testing.",
   "hook_question": "What happened to the rest of the missing flight data?",
   "hook_answer": {
-    "first_answer_s": 24.44,
+    "first_answer_s": 24.59,
     "first_answer_words": "restored 37 percent of it",
-    "answered_at_s": 41.88,
-    "answered_words": "Most of the missing data still isn't restored",
+    "answered_at_s": 43.83,
+    "answered_words": "Most of the missing data wasn't restored in that testing",
     "answer": "Partly. 37 of every 100 in testing, and 63 of every 100 not restored in testing."
   },
   "mandatories": [
@@ -25,7 +25,7 @@
     },
     {
       "id": "m2",
-      "rule": "claims.json cautions on 'restored 37 percent of it' and 'still isn't restored', P4",
+      "rule": "claims.json cautions on 'restored 37 percent of it' and the 63 not restored in that testing, P4",
       "text": "Every visual of the 37 of every 100 and the 63 of every 100 carries 'in testing' on screen beside it for as long as it is shown. Labels are l10 and l15 in loosenings. The strip is a drawing of a percentage and carries no real data values, tail numbers or part names."
     },
     {
@@ -51,7 +51,7 @@
     {
       "id": "m7",
       "rule": "playbook 6.4 cast from the words, C2",
-      "text": "engineer-patel is the protagonist and stands for the Texas Tech team's researcher, named by 'a Texas Tech team' at 1.37 to 2.23 s, and may react on any line (the run lead's ruling, December 10th). student-nguyen is cast only from the sentence that names students, which starts at 12.44 s, and appears in no other line."
+      "text": "engineer-patel is the protagonist and stands for the Texas Tech team's researcher, named by 'A team from Texas Tech' at 0.22 to 1.76 s, and may react on any line (the run lead's ruling, December 10th). student-nguyen is cast only from the sentence that names students, which starts at 13.46 s, and appears in no other line."
     },
     {
       "id": "m8",
@@ -86,7 +86,7 @@
     {
       "id": "m14",
       "rule": "CLAUDE.md voice, T1",
-      "text": "The voice is the locked paid recording of 141 words and is never edited, trimmed or time-stretched. Every honesty fix lives in on-screen labels. Captions come from forced alignment on the final mix."
+      "text": "The voice is the corrected paid take of 145 words, recorded after room round 2 with fact notes 99 to 101 and the c11 wording, and is never edited, trimmed or time-stretched. Captions come from forced alignment on the final mix."
     },
     {
       "id": "m15",
@@ -94,14 +94,14 @@
       "text": "Every label and caption follows the house rules. No em or en dashes, no colons or semicolons, no emoji, straight quotes, ordinal dates, the contraction can't. GAO's own sentences carry em dashes (c9a), so they are paraphrased and never quoted on screen. If the command is named, print 'Army Aviation and Missile Command (AvMC)' exactly."
     }
   ],
-  "length_s": 51.3,
-  "length_note": "L3 in docs/video/PLAYBOOK.md sets 20 to 35 s by default, but the Texas daily lane's band is 40 to 54 s (config/lean_routine.json film.seconds_min 40, seconds_max 54, set November 30th, 2026) and that config governs. The recorded paid voice is locked at 141 words, inside film.words_min 115 and words_max 155, and runs from 0.24 s to 50.42 s. It can't be trimmed or time-stretched. The cut length is the last word plus film.story_tail_s 0.9, which is 51.3 s (mix.json duration_s 51.333), and the film has no end card. The L3 clause for 45 to 60 s asks for a new fact every 4 to 5 s. This script has 9 sentences and roughly a dozen distinct facts across 50.2 s of speech, about one every 4 s, at 168.6 words a minute, inside the 160 to 185 of A11. The 3 s hold reaching 70 percent can't be measured before the cut exists, so the judge reads it from the final cut.",
+  "length_s": 55.58,
+  "length_note": "L3 in docs/video/PLAYBOOK.md sets 20 to 35 s by default, but the Texas daily lane's band is 40 to 54 s (config/lean_routine.json film.seconds_min 40, seconds_max 54, set November 30th, 2026) and that config governs. The voice is the corrected paid take recorded after room round 2 (fact notes 99 to 101 and the c11 wording), 145 words, inside film.words_min 115 and words_max 155, running from 0.22 s to 54.68 s. It can't be trimmed or time-stretched. The cut length is the last word plus film.story_tail_s 0.9, which is 55.58 s (mix.json duration_s 55.6), 1.58 s over the band's 54 s ceiling, a soft limit in lean.py recorded as build deviation 11, because trimming it needs another paid take. The film has no end card. The L3 clause for 45 to 60 s asks for a new fact every 4 to 5 s. This script has 9 sentences and roughly a dozen distinct facts across 54.5 s of speech, about one every 4.5 s, at 159.8 words a minute, just under the 160 to 185 of A11. The 3 s hold reaching 70 percent can't be measured before the cut exists, so the judge reads it from the final cut.",
   "locked": {
     "vo_script": "out/dispatch/vo_script.txt",
-    "words": 141,
-    "first_word_s": 0.24,
-    "last_word_end_s": 50.42,
-    "words_per_minute": 168.6,
+    "words": 145,
+    "first_word_s": 0.22,
+    "last_word_end_s": 54.68,
+    "words_per_minute": 159.8,
     "music_track": "deep_haze",
     "music_source": "library"
   },
@@ -299,7 +299,7 @@
       "limit": "institution address only"
     },
     {
-      "script_text": "a Texas Tech team",
+      "script_text": "A team from Texas Tech",
       "claim_ids": [
         "c1",
         "c3",
@@ -357,7 +357,7 @@
       ]
     },
     {
-      "script_text": "flight data arrives missing or corrupted",
+      "script_text": "Some flight data is missing or corrupted",
       "claim_ids": [
         "c4"
       ]
@@ -401,7 +401,7 @@
       ]
     },
     {
-      "script_text": "Most of the missing data still isn't restored",
+      "script_text": "Most of the missing data wasn't restored in that testing",
       "claim_ids": [
         "c12",
         "c4"
@@ -414,7 +414,7 @@
       ]
     },
     {
-      "script_text": "The project leader, a former Vietnamese Air Force pilot, says the point is saving lives",
+      "script_text": "The project leader, a former Vietnamese Air Force pilot, says his chief interest is saving lives",
       "claim_ids": [
         "c11"
       ]
@@ -441,12 +441,12 @@
     {
       "id": "l2",
       "script_line": 1,
-      "narration": "In Lubbock",
+      "narration": "A team from Texas Tech in Lubbock",
       "claim_ids": [
         "c13"
       ],
       "source_says": "Lubbock is the printed address of the Whitacre College of Engineering that published the story. The page never says where the work was done.",
-      "gap": "'In Lubbock, a Texas Tech team built' puts the work in Lubbock. The voice is locked, so the label does the correcting.",
+      "gap": "Lubbock names where Texas Tech is, never where the work was done (c13).",
       "label_exact": "Texas Tech University, Lubbock",
       "label_on_screen": "TEXAS TECH UNIVERSITY · LUBBOCK",
       "board_label_today": "TEXAS TECH · LUBBOCK",
@@ -548,13 +548,13 @@
     {
       "id": "l9",
       "script_line": 4,
-      "narration": "Some flight data arrives missing or corrupted. Neural networks learn its patterns",
+      "narration": "Some flight data is missing or corrupted. Neural networks learn its patterns",
       "claim_ids": [
         "c3",
         "c4"
       ],
       "source_says": "The networks restored 37% of 'missing and corrupted flight data' (c4). The methods use neural networks 'to learn to recognize patterns and make decisions from data' (c3).",
-      "gap": "The page says nothing about how or where data goes missing or corrupted, so no cause is drawn. The source says 'and', the voice says 'or'. 'Learn its patterns' is looser than 'learn to recognize patterns and make decisions'.",
+      "gap": "The page says nothing about how or where data goes missing or corrupted, and the voice now draws no cause. The source says 'and', the voice says 'or'. 'Learn its patterns' is looser than 'learn to recognize patterns and make decisions'.",
       "label_exact": "Restored 37% of missing and corrupted flight data in testing",
       "label_on_screen": "MISSING OR CORRUPTED",
       "board_label_today": "MISSING OR CORRUPTED",
@@ -638,13 +638,13 @@
     {
       "id": "l15",
       "script_line": 7,
-      "narration": "Most of the missing data still isn't restored",
+      "narration": "Most of the missing data wasn't restored in that testing",
       "claim_ids": [
         "c12",
         "c4"
       ],
       "source_says": "The networks restored 37% of missing and corrupted flight data in testing. The page never states the remainder.",
-      "gap": "The 63 is arithmetic (100 minus 37). 'Still' implies a present status the page does not report. 'Missing data' drops 'and corrupted'.",
+      "gap": "The 63 is arithmetic (100 minus 37), and missing data drops and corrupted.",
       "label_exact": "63% of missing and corrupted flight data not restored in testing",
       "label_on_screen": "63% NOT RESTORED IN TESTING",
       "board_label_today": "63% NOT RESTORED IN TESTING",
@@ -669,12 +669,12 @@
     {
       "id": "l17",
       "script_line": 9,
-      "narration": "The project leader, a former Vietnamese Air Force pilot, says the point is saving lives",
+      "narration": "The project leader, a former Vietnamese Air Force pilot, says his chief interest is saving lives",
       "claim_ids": [
         "c11"
       ],
       "source_says": "IMMS Director and principal investigator Dy Le, a former Vietnamese Air Force pilot, understands the importance of having trustworthy planes, saying his chief interest is saving lives through this type of work.",
-      "gap": "The page paraphrases Le and does not quote him. 'The point' is a gloss of 'his chief interest'. His own words on survival are in c19, which this film does not use.",
+      "gap": "The page paraphrases Le, and The project leader stands for principal investigator.",
       "label_exact": "Dy Le, IMMS director and principal investigator. His chief interest is saving lives",
       "label_on_screen": "CHIEF INTEREST SAVING LIVES · PER TEXAS TECH",
       "board_label_today": "DY LE · IMMS DIRECTOR and CHIEF INTEREST SAVING LIVES · PER TEXAS TECH",
