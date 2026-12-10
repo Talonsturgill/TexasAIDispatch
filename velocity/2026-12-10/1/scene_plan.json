@@ -690,7 +690,7 @@
      "start_s": 23.66,
      "end_s": 26.02,
      "accent_word": "construction",
-     "accent_word_s": 25.68,
+     "accent_word_s": 25.45,
      "claim_ids": [
       "c17"
      ],
@@ -698,21 +698,21 @@
       {
        "shot_id": "s4-b",
        "start_s": 23.46,
-       "duration_s": 2.72,
+       "duration_s": 1.54,
        "framing": "medium",
-       "what_the_viewer_sees": "A whip pan right to the dashed plant blueprint, where the trustee's hand rests on its roller. On 'construction' the hand rolls the blueprint up, and the sourced label lands after it.",
-       "what_it_adds_beyond_the_words": "The vote in front of the board is about taxes; the plant's plans are set aside, not stamped.",
+       "what_the_viewer_sees": "A whip pan right to the dashed plant blueprint, where the trustee's hand grips its roller. The sourced label NOT APPROVING CONSTRUCTION lands on 'isn't'.",
+       "what_it_adds_beyond_the_words": "The source behind the claim and the plant's plans sitting on the board's desk, held by the trustee's hand before anything is stamped.",
        "action": {
-        "who": "trustee's hand",
-        "verb": "rolls up the plant blueprint",
-        "peak_s": 25.63,
-        "peak_word": "construction"
+        "who": "sourced label",
+        "verb": "pops into the strip",
+        "peak_s": 24.8,
+        "peak_word": "isn't"
        },
        "characters": [
         {
          "cast_id": "trustee",
          "acts_on_words": "district",
-         "verb": "rolls the blueprint up into its roller",
+         "verb": "grips the roller, ready to roll the plan up",
          "pose_card_meaning": "setting it aside",
          "entrance": "E1",
          "objective": "Keep construction off the board's table.",
@@ -736,13 +736,13 @@
          "id": "label-not-construction",
          "carries_words": "isn't approving construction",
          "text_on_screen": "NOT APPROVING CONSTRUCTION · PER CSISD VIA WTAW",
-         "note": "48 px label in the strip, lands on 'isn't' (24.80) and reads to the dissolve (about 26.35), about 1.5 s"
+         "note": "48 px label in the strip, lands on 'isn't' (24.80) and stays through s4-c to the dissolve (about 26.35), about 1.5 s"
         },
         {
          "id": "roller",
          "carries_words": "isn't approving",
          "text_on_screen": "",
-         "note": "the blueprint's roller; the hand slides the rolled plan aside along the desk (25.71 to 26.21)"
+         "note": "the blueprint's roller, gripped by the hand; the roll starts at 25.08, just after the cut to s4-c"
         },
         {
          "id": "desk",
@@ -754,6 +754,77 @@
        "camera": {
         "move": "whip pan right and pull to 1.0",
         "motivated_by": "The voice turns from taxes to construction; the camera turns with it."
+       },
+       "carry_into_next_cut": "Cut on action: the roll. The hard cut at 25.00 to the closer angle catches the hand as it starts rolling the plan up (25.08).",
+       "transition": "hard cut to a closer angle",
+       "sound": [],
+       "caption_chunk": "The district says it isn't approving construction."
+      },
+      {
+       "shot_id": "s4-c",
+       "start_s": 25.0,
+       "duration_s": 1.18,
+       "framing": "close insert, 1.3x",
+       "what_the_viewer_sees": "A closer angle on the hand and roller. On 'construction' the hand rolls the blueprint up into the roller, then slides the rolled plan aside along the desk while the label stays in the strip.",
+       "what_it_adds_beyond_the_words": "The vote in front of the board is about taxes; the plant's plans are rolled up and pushed aside, not stamped.",
+       "action": {
+        "who": "trustee's hand",
+        "verb": "rolls up the plant blueprint",
+        "peak_s": 25.63,
+        "peak_word": "construction"
+       },
+       "characters": [
+        {
+         "cast_id": "trustee",
+         "acts_on_words": "construction",
+         "verb": "rolls the blueprint up into its roller and slides it aside",
+         "pose_card_meaning": "setting it aside",
+         "entrance": "E1",
+         "objective": "Keep construction off the board's table.",
+         "obstacle": "The plant drawing is right in front of it."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "kicker",
+         "carries_words": "isn't approving construction",
+         "text_on_screen": "WHAT IT DOESN'T DO",
+         "note": "drawn by the reel above the art for the whole slide, never spoken (reel_voice.plan_lines speaks headline and body only). Carries what the limit does not do: it approves no construction."
+        },
+        {
+         "id": "label-not-construction",
+         "carries_words": "isn't approving construction",
+         "text_on_screen": "NOT APPROVING CONSTRUCTION · PER CSISD VIA WTAW",
+         "note": "screen-space label held from s4-b, unchanged by the punch-in, reads to the dissolve (about 26.35)"
+        },
+        {
+         "id": "roller",
+         "carries_words": "isn't approving",
+         "text_on_screen": "",
+         "note": "the blueprint rolls up into it by 25.63, then the hand slides it 150 px aside (25.71 to 26.21)"
+        },
+        {
+         "id": "hand",
+         "carries_words": "The district says",
+         "text_on_screen": "",
+         "note": "the trustee's hand and dark sleeve on the roller's right end, framed at 1.3x"
+        },
+        {
+         "id": "blueprint",
+         "carries_words": "construction",
+         "text_on_screen": "",
+         "note": "dashed plant drawing, no lettering, shortening upward into the roller (25.08 to 25.63)"
+        },
+        {
+         "id": "desk",
+         "carries_words": "The district says",
+         "text_on_screen": "",
+         "note": "the same wood desk, closer"
+        }
+       ],
+       "camera": {
+        "move": "hard cut to 1.3x centred on the roller and hand, held to the scene cut",
+        "motivated_by": "Moves in on the hand as it rolls the plan up, so the act of setting construction aside fills the frame and breaks the run of three shots near 2.8 s (R2)."
        },
        "carry_into_next_cut": "Hard cut, topic turn: from paper to the people in the town hall (dissolve).",
        "transition": "dissolve (engine)",
@@ -1144,5 +1215,1535 @@
  "timing_note": "Round 3. Timed to this cut: animatic.json starts 0, 8.81, 13.53, 20.66, 26.18, 33.15, end 42.29. Line and word times come from words.json, except where whisper misplaces or mishears a word; those are read from the take transcript (animatic.mp4.render.json) and animatic.voice.wav band energy: '$22.6' 5.25 (whisper 5.05), '$354' 15.03 (whisper 15.22), \"That's\" 18.67 (whisper 18.08), '20-year' 19.42 (whisper 19.23), 'speakers' 27.27 (whisper 27.47), 'right' 30.27 (whisper 30.44), 'wrong' 31.45 (whisper 31.78), '167' 33.32 (whisper 33.36). Whisper hears \"is an\" for \"isn't\" (24.82), 'oppose' for 'opposed' and 'riding' for 'writing'; the take transcript reads all three correctly, so timing against raw words.json lists s4-l2 and s5-l2 and 86 against 85 words. room/r3-words-corrected.json is words.json with those three words and the waveform onsets above, and the timing check passes on it.",
  "timing_to_fill_after_alignment": [
   "music.bpm (engine)"
- ]
+ ],
+ "room": {
+  "playbook_sha256": "1a772b63904c3d802adaea0d3a99ccd95d5894c8ce00dbf2cece3191f4f71186",
+  "items_yes_means": "the item is met: a hard-fail item is clear, a scored item earns its points",
+  "rounds": [
+   {
+    "round": 1,
+    "notes": [
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 1",
+      "at": "18.2 to 31.2, PLAYBOOK P7, P5, S6",
+      "rubric": "P7, P5, S6",
+      "note": "18.2 to 31.2, PLAYBOOK P7, P5, S6. I lost the money thread and never got it back. \"$759 million becomes $405 million.\" Of what? Nothing on screen or in the voice says whose money, over how long, or who pays it. Then the label reads \"$354M SCHOOL TAX BENEFIT\" while the voice says \"TSMC's savings.\" I read \"school benefit\" as money going *to* the schools. The picture and the words point opposite ways on the one number the film turns on. With the sound off I could not say who wins or loses."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 2",
+      "at": "Whole film, 68.1 s and about 107 words a minute (119 words, first word 0.22, last word ends 67.0). L3, A11",
+      "rubric": "L3, A11",
+      "note": "Whole film, 68.1 s and about 107 words a minute (119 words, first word 0.22, last word ends 67.0). L3, A11. The film runs about twice the default length and the voice is far below 160 to 185 wpm. Numbers drag (\"$22.6\" spans 5.72 to 8.02, \"$759 million\" 18.2 to 20.6). I stopped caring around the 30 s mark and there was half the film left."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 3",
+      "at": "0.0 to 11.1, C2, detector item 2",
+      "rubric": "C2, detector 2",
+      "note": "0.0 to 11.1, C2, detector item 2. The woman in the field with the \"NO TO TSMC\" sign is never named by the voice. Is she a farmer, a protester, a board member? At 6.39 she points at the sign on \"proposed,\" which reads as the narrator taking a side before any opposition is reported (that only comes at 49.7). She returns at 63.7 holding a checklist, still unnamed."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 4",
+      "at": "0.0 to 3.0, H3, hook test Q2",
+      "rubric": "H3, hook test Q2",
+      "note": "0.0 to 3.0, H3, hook test Q2. At 3.0 s the words are \"Why is a school board weighing\" and the screen shows a headline, a \"$22.6B PROJECT\" tag and a protest sign. I can tell what this is about. I cannot say why a Texan should care. No consequence (taxes, water, schools) is in words or picture by 3 s."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 5",
+      "at": "11.19 to 18.2, P5, P8",
+      "rubric": "P5, P8",
+      "note": "11.19 to 18.2, P5, P8. The scene for the school district shows a man in a black robe at a bench beside scales of justice. It reads as a courtroom and a judge, not a school board. Kicker says \"COLLEGE STATION ISD\" while the hook said \"BRAZOS COUNTY.\" I wondered if a lawsuit had started."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 6",
+      "at": "Whole film, detector item 8",
+      "rubric": "detector 8",
+      "note": "Whole film, detector item 8. Four place names (Brazos County, Wellborn, College Station ISD, Arizona) plus \"an aquifer 35 miles north,\" and no map or establishing place ever. I never knew where Wellborn is or how it relates to College Station or the county."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 7",
+      "at": "46.4 to 49.7, S3, P5",
+      "rubric": "S3, P5",
+      "note": "46.4 to 49.7, S3, P5. \"Right project, wrong location.\" is spoken in the narrator's voice with no quote marks in the caption or headline. For about 1.5 s I took it as the publication's opinion. Only at 49.7 does \"Most speakers\" reveal it is a quote from the town hall."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 8",
+      "at": "31.2 to 37.8, S6, R9",
+      "rubric": "S6, R9",
+      "note": "31.2 to 37.8, S6, R9. \"Only operating taxes get capped. Taxes that repay school bonds still apply to full value.\" The IN / THE LIMIT / OUT machine with OPS and BONDS bars is abstract and jargon heavy. This is the midpoint of the film and the dullest moment. Nothing re-engages me here."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 9",
+      "at": "53.35 to 63.7, detector item 10, R1, P1",
+      "rubric": "detector 10, R1, P1",
+      "note": "53.35 to 63.7, detector item 10, R1, P1. Frames at 57.5 and 61.8 are nearly identical rows of chairs; only the caption changes. \"The board takes it up Thursday\" and \"says it is not approving construction\" have no picture of their own. The red dot column beside the chairs did not read to me as the 42 people without a seat."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 10",
+      "at": "58.9 to 63.7 and 63.7 to 67.0, L1, H5",
+      "rubric": "L1, H5, A11",
+      "note": "58.9 to 63.7 and 63.7 to 67.0, L1, H5. \"Not approving construction\" left me confused about what Thursday's vote actually is. Then the film ends on a question to me (\"What should Brazos County get in writing first?\") right after \"construction.\" with no pause (A11). It felt like it stopped, not like it paid off. \"First\" before what was never set up."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 11",
+      "at": "6.39, 10.65, 18.65 to 27.68, 40.45 to 44.71, 57.49 to 61.75, T6, detector item 13",
+      "rubric": "T6, detector 13",
+      "note": "6.39, 10.65, 18.65 to 27.68, 40.45 to 44.71, 57.49 to 61.75, T6, detector item 13. The caption box sits over the source line of the tag every time (\"PER COMMUNITY IMPACT,\" \"PER STATE PACKET,\" \"PER WTAW...\" half covered). Three text layers at once (word-by-word headline up top, tag, caption) all repeat the voice, so I was reading instead of watching. At 0.0 \"PER COMMUNITY IMPACT\" read to me as a metric, not a source."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 12",
+      "at": "46.6 and 53.5, T1, R7",
+      "rubric": "T1, R7",
+      "note": "46.6 and 53.5, T1, R7. Every scene change is the same soft dissolve, and the old caption rides over the new scene: \"miles north.\" is still on screen at 46.6 over the town hall while the voice is already on \"Right\" (started 46.4). At 53.5 three layers ghost together and nothing reads."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 13",
+      "at": "18.25 to 31.15, C10, detector item 2",
+      "rubric": "C10, detector 2",
+      "note": "18.25 to 31.15, C10, detector item 2. The woman in the bottom right corner of the bar chart is a few percent of frame height, half cut off, and only peeks at the bars. I did not know why she was there."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 14",
+      "at": "37.8 to 46.4, P5, C4",
+      "rubric": "P5, C4",
+      "note": "37.8 to 46.4, P5, C4. \"Noise\" and \"water\" get no picture beyond rings around a pylon and an \"AQUIFER 35 MI N\" sign. The man holds the same hand to brow pose at 40.45 and 44.71, looking at nothing named. \"A fab\" is never explained. The rising MW gauge was the one moment here that worked."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 15",
+      "at": "Whole film, top 45% of frame",
+      "rubric": "C10",
+      "note": "Whole film, top 45% of frame. A large blurred dark band sits between the headline and the scene in every shot, so the picture lives in the bottom 40% and the characters stay small at phone size (C10)."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 1",
+      "at": "0.0–68.1s, length and pace. L3, A11",
+      "rubric": "L3, A11",
+      "note": "0.0–68.1s, length and pace. L3, A11. The cut runs 68.1s, against an L3 default of 20–35s and the plan's own `length_s` 55.8. The voice runs at 106 wpm (118 words in 66.8s), well under the 160–185 band. Single words drag: \"$22.6\" 5.72–8.02, \"167 sign-ups\" 53.62–56.4, \"approving\" 61.67–63.09. The whole film is slow, and slow is the biggest reason to swipe."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 2",
+      "at": "0.0–3.0s, the stake. H3 (hard)",
+      "rubric": "H3",
+      "note": "0.0–3.0s, the stake. H3 (hard). By 3.0s the voice has said only \"Why is a school board weighing\". \"TSMC?\" starts at 3.02 and the first number in words (\"$22.6\") starts at 5.72. No consequence and no person who gains or loses is spoken in the hook. Muted at 3s, a viewer sees a woman beside a NO TO TSMC sign and a \"$22.6B PROJECT\" tag, but cannot tell why a Texan should care."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 3",
+      "at": "18.25–31.15s, scene 3 freezes. P2 (hard), R1, P3, detector 4 and 10",
+      "rubric": "P2, R1, P3, detector 4, S5",
+      "note": "18.25–31.15s, scene 3 freezes. P2 (hard), R1, P3, detector 4 and 10. All the blocks have arced and the $354M pile is complete by about 23.0s, while the voice is still on \"$405 million\". \"$354\" is spoken at 28.88. That puts the peak about 5.9s early (the plan's `peak_s` 20.44 also no longer matches the real words). From 23.0 to 31.0 nothing moves except the caption, an 8s hold. The \"$354M SCHOOL TAX BENEFIT\" tag is also on screen from 18.2s, which gives away the number 10s before the voice says it (S5)."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 4",
+      "at": "53.35–63.68s, scene 7 freezes with no picture for its second sentence. P1 (hard), P3, R1, P7",
+      "rubric": "P1, P3, R1, P7",
+      "note": "53.35–63.68s, scene 7 freezes with no picture for its second sentence. P1 (hard), P3, R1, P7. The chair grid and the red overflow column are complete by about 56s. From 56.4 to 63.7 only the caption changes. Nothing shows \"The board takes it up Thursday and says it is not approving construction.\" The planned 125→167 counter (`label-167`/`counter`) is missing. The chair icons are too small to show the 42-person gap at phone size."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 5",
+      "at": "`hook_answered_at_s` 8.76 against the real track. H5",
+      "rubric": "H5",
+      "note": "`hook_answered_at_s` 8.76 against the real track. H5. At 8.76 the voice is saying \"plant for AI\". The answer to \"why is a school board weighing TSMC\" (TSMC asked the district for a tax limit) comes at 13.7–15.87s. For 15s the viewer waits with nothing new in the picture."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 6",
+      "at": "0.0–11.19s, scene 1 is one framing for 11.2s. R1, P3, R4, R9",
+      "rubric": "R1, P3, R4, R9, P5, S6",
+      "note": "0.0–11.19s, scene 1 is one framing for 11.2s. R1, P3, R4, R9. The arm point runs about 3.0–7.0s. From 7.5 to 11.1 only the caption changes. There is no re-engagement beat with a structural change between 4 and 8s (R9). The \"$22.6 billion chip plant for AI\" is never shown, here or anywhere else. No plant, fab or site ever appears, only a text tag (P5, S6)."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 7",
+      "at": "0.0–1.5s, first change. H8, M4",
+      "rubric": "H8, M4",
+      "note": "0.0–1.5s, first change. H8, M4. The only change before 1.5s is a camera pull-back that settles by 0.5s. The plan calls for a \"slow push\", and nothing motivates the move. The first acting change is her arm at about 3.0s, past the 1.5s mark."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 8",
+      "at": "Shot list against the animatic. R4, R2, detector 11",
+      "rubric": "R4, R2, detector 11",
+      "note": "Shot list against the animatic. R4, R2, detector 11. The planned close shots never happen: s4-b at 26.91, s5-b at 33.98 and s6-b at 40.66 (plan clock). The frames at 36.0, 44.0 and 52.0s keep the same wide framing. Every scene is one 6.2–13.4s shot (the sound and motion check counts 3 cuts in 68s), so shot lengths barely vary."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 9",
+      "at": "Every scene change (11.19, 18.25, 31.15, 37.77, 46.42, 53.35, 63.68). R7, R6, detector 5 and 6",
+      "rubric": "R7, R6, detector 5",
+      "note": "Every scene change (11.19, 18.25, 31.15, 37.77, 46.42, 53.35, 63.68). R7, R6, detector 5 and 6. All seven are the same roughly 0.5s crossfade, which passes through a washed-out grey frame (see 31.3s). The plan's hard cut, cut on action, \"match cut on falling block\" and \"match cut on the written list\" were not built. Every cut is a reset."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 10",
+      "at": "All scenes, three text layers at once. T6, detector 13",
+      "rubric": "T6, detector 13",
+      "note": "All scenes, three text layers at once. T6, detector 13. The serif headline at the top repeats the line's first sentence word for word for the whole scene, often more than 6 words (\"Why is a school board weighing TSMC?\", \"Noise, water and 180 megawatts a fab.\"). Under it sit the caption and the source tag. The caption box covers the tag's second line at 6.0s (PER COMMUNITY IMPACT), 19–31s (PER STATE PACKET), 38–46s (PER WTAW TOWN HALL) and 54–62s (PER WTAW, UNOFFICIAL), which looks broken."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 11",
+      "at": "All frames, layout. C10, hook test Q4",
+      "rubric": "C10, hook test Q4",
+      "note": "All frames, layout. C10, hook test Q4. The top 35–40% of every frame is a dark gradient that holds only the headline, so the picture is squeezed into the lower half. The characters fill about 25–30% of frame height, under the 35% that C10 asks for. The neighbor is cut off at the shins. Frame 0 is a small figure under a block of text, which is weak at stopping a thumb."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 12",
+      "at": "42.7–46.4s, scene 5's aquifer line. P2, P3, M5",
+      "rubric": "P2, P3, M5",
+      "note": "42.7–46.4s, scene 5's aquifer line. P2, P3, M5. No water surges down the pipe, the AQUIFER 35 MI N post never kicks, and the neighbor is back to idle. Only the rings drift and the meter jitters from 180 to 178. Nothing peaks on \"35 miles\" (45.0s). Also, at 41.74s whisper heard \"of fab\" for \"a fab\", so check the take."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 13",
+      "at": "31–37.8s, the midpoint. R9",
+      "rubric": "R9",
+      "note": "31–37.8s, the midpoint. R9. The film's least gripping beat, an IN/LIMIT/OUT diagram, sits where the second re-engagement beat should land. There is no reversal, reaction or scale change near the middle, and nothing has been left open since the hook was answered at about 15.9s."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 14",
+      "at": "63.68–68.1s, the ending. L1",
+      "rubric": "L1",
+      "note": "63.68–68.1s, the ending. L1. The last line asks the audience a question instead of landing a payoff. The checklist ticks are the only payoff, and they are small. This scores lower than it would with a real final fact."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 15",
+      "at": "0.0–0.2s, music at frame 0. H2, A2 (low confidence, for the sound critic)",
+      "rubric": "H2, A2",
+      "note": "0.0–0.2s, music at frame 0. H2, A2 (low confidence, for the sound critic). animatic.mp4.soundmotion and animatic_fix report bed_before_voice_db at -71.2, which means the music is effectively silent before the first word at 0.22s, with a 0.15s fade-in. Confirm on the stem."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 1",
+      "at": "28.35 to 31.05, s3-l1 accent \"$354 million\" (spoken 28.88). P2 hard, detector 1 and 4 hard",
+      "rubric": "P2, detector 1",
+      "note": "28.35 to 31.05, s3-l1 accent \"$354 million\" (spoken 28.88). P2 hard, detector 1 and 4 hard. The block transfer and the $354M counter peak around 22.5 to 23.4, about 6 s before the word. The $354M SCHOOL TAX BENEFIT label is already up at 18.25. Then the soundmotion timeline shows the frame frozen from 28.35 to 31.05, so the picture is dead at the exact moment the accent word is spoken."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 2",
+      "at": "67.65 to 68.13, end. L1 hard, L2",
+      "rubric": "L1, L2",
+      "note": "67.65 to 68.13, end. L1 hard, L2. animatic.json has end_start 67.647 with a 0.5 s fade, and the frame at 67.9 is solid black. That is a fade to black. It also breaks the loop the plan promises in ending.loops_to_frame_0, because the last frame is black and not the fence."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 3",
+      "at": "Every plan time field. Template rule and P2 cannot be checked",
+      "rubric": "P2, H5",
+      "note": "Every plan time field. Template rule and P2 cannot be checked. timing_to_fill_after_alignment was never filled. Examples: s7-l1 accent_word_s 44.87 vs real 56.40, s3-l1 20.44 vs 28.88, length_s 55.8 vs 68.13. hook_answered_at_s 8.76 is also wrong (H5). The hook gets answered by \"TSMC asked the district for it\" at 13.70, so the critic has no valid peak_s to measure against."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 4",
+      "at": "36.20, 44.71, 53.23. Plan shots s4-b, s5-b, s6-b missing. P1 plan coverage, R4, R2, detector 11",
+      "rubric": "P1, R4, R2, detector 11",
+      "note": "36.20, 44.71, 53.23. Plan shots s4-b, s5-b, s6-b missing. P1 plan coverage, R4, R2, detector 11. The plan sells three close cut-ins. The animatic holds the same wide framing through each scene, with motion check \"cuts: 3\". Result: 8 shots for 8 lines, from 4.5 to 13.4 s each. A shot length that tracks the line length is a slideshow card."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 5",
+      "at": "9.02 to 11.12 (s1-a, \"near Wellborn\" at 9.90 to 10.21). Detector 4 hard, C9",
+      "rubric": "C9",
+      "note": "9.02 to 11.12 (s1-a, \"near Wellborn\" at 9.90 to 10.21). Detector 4 hard, C9. The scene goes near-still for about 2.1 s on the line that names the protagonist's place. The plan's \"turns to her land\" never shows, and her arm is already down at 10.65."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 6",
+      "at": "37.80 to 46.03, neighbor-cap in s5-a. C4 hard, C5, detector 2 hard",
+      "rubric": "C4, C5, detector 2",
+      "note": "37.80 to 46.03, neighbor-cap in s5-a. C4 hard, C5, detector 2 hard. He holds one pose the whole scene (frames 38.17, 40.45, 44.71): hand at the brow, which reads as shading his eyes or a salute, not \"cups a hand to his ear\". There is no swap on \"Noise\" (37.80). His only action is to idle in a pose that contradicts his plan verb."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 7",
+      "at": "18.25 to 31.15, district-clerk in s3-a. C10, C1, C2",
+      "rubric": "C10, C1, C2",
+      "note": "18.25 to 31.15, district-clerk in s3-a. C10, C1, C2. She is about 8% of frame height and is cut off by the right edge. Her plan verb (\"follows each block with her eyes and taps her pen\") cannot be read at phone size. She is not the subject of either sentence, and her reaction does not read. Rubric: a character that cannot show its verb is cut, not excused."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 8",
+      "at": "58.90 to 63.34, s7-l1 clause \"The board takes it up Thursday and says it is not approving construction\". P1, P5, P3",
+      "rubric": "P1, P5, P3, detector 10",
+      "note": "58.90 to 63.34, s7-l1 clause \"The board takes it up Thursday and says it is not approving construction\". P1, P5, P3. No shot carries this clause. The chair grid and the queue hold from 53.35, so for 4.4 s the captions are the only change (detector 10). \"not approving construction\" is the claim viewers will misread, and the picture gives it nothing."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 9",
+      "at": "0.00 to 3.02, s1-a against hook words \"Why is a school board weighing\". H3 hard (borderline), C2 hard, P5",
+      "rubric": "H3, C2, P5",
+      "note": "0.00 to 3.02, s1-a against hook words \"Why is a school board weighing\". H3 hard (borderline), C2 hard, P5. The subject of the hook sentence is a school board. The picture is a farm neighbor at a fence, and no board or trustee appears until 11.19. TSMC is first spoken at 3.02, which is past the 3.0 s mark. The plan ties her to \"Wellborn\" (10.21), which is 10 s after she appears."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 10",
+      "at": "All scenes, top third of frame. T6, detector 10 and 13, C10",
+      "rubric": "T6, detector 10, C10",
+      "note": "All scenes, top third of frame. T6, detector 10 and 13, C10. A serif headline repeats the line's first sentence word for word, often over 6 words (\"What should Brazos County get in writing first?\" is 8). The caption box repeats the same words again. The headline also stays on sentence one after the voice moves on, for example \"$759 million becomes $405 million\" while \"$354 million\" is spoken at 28.88. It takes about 40% of the frame, which squeezes every character below 35% of frame height. The neighbor at s1 is about 32%, the trustee about 15%."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 11",
+      "at": "4.56 to 11.39, 18.47 to 27.64, 37.8 to 42.3, 53.6 to 63.3. P4 hard, T6 placement",
+      "rubric": "P4, T6",
+      "note": "4.56 to 11.39, 18.47 to 27.64, 37.8 to 42.3, 53.6 to 63.3. P4 hard, T6 placement. The caption box sits on the second line of each source label and hides it: \"PER COMMUNITY IMPACT\", \"PER STATE PACKET\", \"PER WTAW TOWN HALL\", \"PER WTAW, UNOFFICIAL\". The labels also float in the sky band and are not next to the thing they name."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 12",
+      "at": "46.40 to 53.04, town-hall-speaker in s6-a. C1, P4",
+      "rubric": "C1, P4",
+      "note": "46.40 to 53.04, town-hall-speaker in s6-a. C1, P4. The plan says \"at the aisle microphone, from behind the rows, gestures at the stage\". In the animatic (48.97) there is no microphone, and she stands in the middle of the seats facing the camera, so her eyeline points at the viewer and not at the stage. The clock prop \"runs through hours\" to carry four hours of questions, but the voice never says that, so it is a seductive detail (P4, law 3)."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 13",
+      "at": "11.19 to 18.25, s2-a. P2, P6",
+      "rubric": "P2, P6",
+      "note": "11.19 to 18.25, s2-a. P2, P6. The ten year blocks fill on a timer across \"TSMC asked the district for it\" (13.70 to 16.75), not on \"10-year\" (11.32). At 17.89 the beam tip, the last block, the 10/10 counter and the planned knock all hit together, which is more than one signal per key word. The trustee's \"lean in and reach\" is a few pixels of hand travel between 11.59 and 17.9."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 14",
+      "at": "Every scene change (11.12, 18.23, 31.15, 37.77, 46.48, 53.39, 63.71). R7, detector 6, R6",
+      "rubric": "R7, detector 6, R6",
+      "note": "Every scene change (11.12, 18.23, 31.15, 37.77, 46.48, 53.39, 63.71). R7, detector 6, R6. All 7 changes are the same short dissolve. The plan's \"match cut on falling block\" (s3 to s4) and \"match cut on the written list\" (s7 to s8) are not built as matches: the clipboard at bottom left does not land on her checklist at centre frame."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 15",
+      "at": "beats b4 to b5 link_to_next \"BUT\". S2, detector 9. Runtime 68.13 s, L3",
+      "rubric": "S2, detector 9, L3",
+      "note": "beats b4 to b5 link_to_next \"BUT\". S2, detector 9. Runtime 68.13 s, L3. \"Bond taxes still apply to full value, BUT noise, water and 180 megawatts\" is an \"and then\" with a BUT label on it, a topic turn with no cause. Separately, 68 s is roughly twice the 20 to 35 s default, and the 3 s hold has not reached 70%."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 1",
+      "at": "FACT FLAG. 14.04 to 15.44 s, scene 2 voice and caption \"TSMC asked the district for it\" (also Pinterest \"asks College Station ISD for\", YouTube \"wants College Station ISD to cap\")",
+      "rubric": "open fact flag, P4",
+      "note": "FACT FLAG. 14.04 to 15.44 s, scene 2 voice and caption \"TSMC asked the district for it\" (also Pinterest \"asks College Station ISD for\", YouTube \"wants College Station ISD to cap\"). No claim id covers this and the record says otherwise. The Comptroller's JETI process page says the applicant submits the application to the Comptroller, not the school district. The district then has 30 days to agree, after a public hearing, and the Governor's office must also approve. The packet names the applicant as TSMC Arizona Corporation, filed with the state. WTAW (Nov 24) says only \"submitted by\" TSMC. Rules: open fact flag, P4."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 2",
+      "at": "FACT FLAG. 18.25 to 31.15 s, scene 3 headline \"$759 million becomes $405 million\", voice \"TSMC's savings at $354 million\", the scene-03 bars, LinkedIn \"the district would still collect an estimated $405 million\", and the $354 million in every platform's copy",
+      "rubric": "open fact flag, P7",
+      "note": "FACT FLAG. 18.25 to 31.15 s, scene 3 headline \"$759 million becomes $405 million\", voice \"TSMC's savings at $354 million\", the scene-03 bars, LinkedIn \"the district would still collect an estimated $405 million\", and the $354 million in every platform's copy. The packet's three figures are estimated totals for a 20-year analysis (tax years 2027 to 2046, limitation years 2032 to 2041), and it calls $354,128,128 the \"gross tax benefit\". c6 leaves out the period and \"estimated\". Right after \"A 10-year school tax limit\" at 11.19 s, a viewer reads them as 10-year or yearly amounts. The quotes match, but the meaning shown does not. Record the period in c6 and keep the screen and voice from implying another one. Rules: open fact flag, P7."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 3",
+      "at": "FACT FLAG, tied to the publish time. 60.09 s voice \"The board takes it up Thursday\", scene 7 kicker \"THURSDAY, 5 P.M.\", and \"Thursday\" in all the copy",
+      "rubric": "open fact flag",
+      "note": "FACT FLAG, tied to the publish time. 60.09 s voice \"The board takes it up Thursday\", scene 7 kicker \"THURSDAY, 5 P.M.\", and \"Thursday\" in all the copy. Today is Thursday, Dec 10. The hearings start at 5 p.m. CT (23:00 UTC). WTAW says the meeting will \"easily exceed seven hours\" and the board may hold a public vote in open session. Any post that goes live after 5 p.m. CT makes \"takes it up\" stale. After a vote it leaves out the outcome. It can't hold the brief's mandatory, \"Never state an outcome\", and stay true. Gate the publish slot or cut the claim. Rule: open fact flag."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 4",
+      "at": "FACT FLAG. scene-07.png and scene-07.html lines 175 to 176, the counter labeled \"SIGN-UPS\"",
+      "rubric": "open fact flag, P4",
+      "note": "FACT FLAG. scene-07.png and scene-07.html lines 175 to 176, the counter labeled \"SIGN-UPS\". It starts at 125 and counts up to 167, so at scene start, and in the still scene-07.png, it reads \"SIGN-UPS 125\". 125 is the boardroom's seats (c15), not sign-ups (c14). The 9:16 animatic crops it out (frames at 54.5 to 63.3 s), but it shows in the still and any 4:5 use. Rules: open fact flag, P4."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 5",
+      "at": "49 to 53 s, scene 6 voice and caption \"Most speakers at the county town hall\", and LinkedIn \"December 7 county town hall\"",
+      "rubric": "open fact flag",
+      "note": "49 to 53 s, scene 6 voice and caption \"Most speakers at the county town hall\", and LinkedIn \"December 7 county town hall\". Neither source names a host. WTAW says presenters came from the Greater Brazos Partnership, TSMC and Brazos County. Community Impact says \"local officials and economic development representatives\". c12 says \"county town hall\" with no quote behind it. Rule: open fact flag (untraced word)."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 6",
+      "at": "52.11 s and 41.74 s, words.json reads \"oppose the plant\" and \"180 megawatts of fab\". The script and captions say \"opposed\" and \"a fab\"",
+      "rubric": "T1, fact flag",
+      "note": "52.11 s and 41.74 s, words.json reads \"oppose the plant\" and \"180 megawatts of fab\". The script and captions say \"opposed\" and \"a fab\". If the voice really says \"oppose\", it gives speakers at a Dec 7 event a present-tense position no source states. If it says \"of fab\", the unit claim is garbled. Whisper accuracy was 0.935, so this needs an ear check. Rules: T1, then a fact flag if confirmed."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 7",
+      "at": "53.35 to 63.68 s, voice and headline \"167 sign-ups\", and the X, TikTok and Bluesky copy \"167 speaker sign-ups\"",
+      "rubric": "fact accuracy",
+      "note": "53.35 to 63.68 s, voice and headline \"167 sign-ups\", and the X, TikTok and Bluesky copy \"167 speaker sign-ups\". The sources give only \"Unofficial numbers\" (57 and 110). 167 is our own sum, and no source prints it. The label carries \"PER WTAW, UNOFFICIAL\", so the mandatory is met on screen. But the voice and those three platforms state it as firm. Instagram and Telegram say \"Unofficial counts\". Rule: fact accuracy (qualifier dropped)."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 8",
+      "at": "LinkedIn, \"hand-lettered 'No to TSMC' signs\"",
+      "rubric": "open fact flag",
+      "note": "LinkedIn, \"hand-lettered 'No to TSMC' signs\". KBTX says only that \"No to TSMC\" signs line nearby roads. It doesn't call them hand-lettered or handmade. Rule: open fact flag (untraced detail)."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 9",
+      "at": "Facebook, \"Taxes for school bonds would still be paid in full\"",
+      "rubric": "open fact flag",
+      "note": "Facebook, \"Taxes for school bonds would still be paid in full\". The source says I&S taxes are \"assessed and paid on the property's full taxable value\". \"Paid in full\" claims something different. The voice at 34 to 37 s (\"still apply to full value\") is right. Rule: open fact flag (meaning changed)."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 10",
+      "at": "first_comment sources line (LinkedIn, Facebook, YouTube)",
+      "rubric": "source sheet",
+      "note": "first_comment sources line (LinkedIn, Facebook, YouTube). It names \"the College Station ISD hearing notice\", which is not on the source sheet. It leaves out the WTAW report of Nov 24, which is the only verbatim source for the M&O and I&S mechanics (c4), the 5 p.m. Welsh Ave. hearing (c16) and the 3,232 acres (c18). It also leaves out the Comptroller's J0055 page (c7). The WTAW dates of Dec 8 (hearing info, town hall) and Dec 10 (seven hours) check out. Rule: source sheet must match."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 11",
+      "at": "c3 and c6 cite texasaidocket.com/item/tx-2026-0261 (our own page, also the site_page) as a second source",
+      "rubric": "source sheet",
+      "note": "c3 and c6 cite texasaidocket.com/item/tx-2026-0261 (our own page, also the site_page) as a second source. That is self-citation. Its text also says the Comptroller \"posted the application and decides it\", but the Comptroller's process page requires favorable decisions from both the Governor's office and the district. Don't count it as a source, and fix the page. Rule: source sheet."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 12",
+      "at": "41 to 46 s, scene 5, \"180 megawatts a fab\" and \"an aquifer 35 miles north\", with the gauge locked on exactly 180 MW",
+      "rubric": "fact accuracy",
+      "note": "41 to 46 s, scene 5, \"180 megawatts a fab\" and \"an aquifer 35 miles north\", with the gauge locked on exactly 180 MW. The sources say \"expected to be 180mW per fab\" (WTAW's lowercase m), \"roughly 180 megawatts\" (Community Impact) and \"approximately 35 miles north\". These are plans the presenters gave, routed through Upwell, not measured facts. The qualifier is dropped. It's low risk but should be noted. Rule: fact accuracy. Traced clean: $22.6 billion (Community Impact and Manufacturing Dive. The state packet does not state it and cites a $45 billion two-fab figure from the Dallas Business Journal, so the on-screen credit to Community Impact is correct). Also clean: near Wellborn, 2 nm for AI, weighing Arizona, the 10-year M&O limit with I&S on full value, $759,302,247 / $405,174,120 / $354,128,128, noise, \"right project, wrong location\", vast majority opposed, 57 + 110 and two minutes, 125 seats and no standing room, the 5 p.m. Dec 10 hearings, \"NOT giving approval for the construction\", construction 2027 to 2031, 3,232 acres, no final investment decision, the seven hours, and seven trustees in the hero."
+     }
+    ],
+    "responses": [
+     {
+      "note": 1,
+      "reason": "Money thread lost, \"school benefit\" reads as money to the schools (P7, P5, S6). Accept: the red share of the school tax stack moves to a pallet marked TSMC and the voice says TSMC would pay $354 million less; the word \"benefit\" is gone from the film.",
+      "director_source": "room/r1-director.md, naive_viewer item 1",
+      "decision": "accept"
+     },
+     {
+      "note": 2,
+      "reason": "68 s at about 107 wpm (L3, A11). Accept for length (about 42 s estimated), engine for pace.",
+      "director_source": "room/r1-director.md, naive_viewer item 2",
+      "decision": "accept"
+     },
+     {
+      "note": 3,
+      "reason": "Unnamed woman with the NO TO TSMC sign reads as the narrator taking a side (C2, detector 2). Accept: the sign and the woman are cut; the one resident in the film is named by the voice as a town hall speaker and is shown at the mic.",
+      "director_source": "room/r1-director.md, naive_viewer item 3",
+      "decision": "accept"
+     },
+     {
+      "note": 4,
+      "reason": "No stake by 3 s (H3, Q2). Accept: same as critic A 2.",
+      "director_source": "room/r1-director.md, naive_viewer item 4",
+      "decision": "accept"
+     },
+     {
+      "note": 5,
+      "reason": "Robe, bench and scales read as a courtroom (P5, P8). Accept: cut; the district is now a trustee in a suit at a door with DISTRICT and GOVERNOR'S OFFICE locks.",
+      "director_source": "room/r1-director.md, naive_viewer item 5",
+      "decision": "accept"
+     },
+     {
+      "note": 6,
+      "reason": "Four places and no establishing place (detector 8). Accept in part: Arizona and the aquifer are out of the film, the opening is the pasture with a WELLBORN road sign; no map, per the brief's mandatory.",
+      "director_source": "room/r1-director.md, naive_viewer item 6",
+      "decision": "accept"
+     },
+     {
+      "note": 7,
+      "reason": "\"Right project, wrong location\" sounds like our opinion (S3, P5). Accept: the line now comes after \"Most town hall speakers opposed the plant\" and is introduced as \"A common line was\", over a close on the resident saying it.",
+      "director_source": "room/r1-director.md, naive_viewer item 7",
+      "decision": "accept"
+     },
+     {
+      "note": 8,
+      "reason": "IN / LIMIT / OUT machine is abstract at the midpoint (S6, R9). Accept: replaced with two jars, a press holding the operating jar at a cap while the bond jar fills, and the midpoint is now the town hall.",
+      "director_source": "room/r1-director.md, naive_viewer item 8",
+      "decision": "accept"
+     },
+     {
+      "note": 9,
+      "reason": "Chair rows identical, no picture for Thursday or construction, red dots unread (R1, P1). Accept: construction has its own scene, the seats fill row by row on \"125\", and 42 red figures walk to the door.",
+      "director_source": "room/r1-director.md, naive_viewer item 9",
+      "decision": "accept"
+     },
+     {
+      "note": 10,
+      "reason": "Confused what the vote is, abrupt question (L1, H5, A11). Accept in part: \"not approving construction\" now sits in the bond-tax scene and the question gets its own slide after the count; the pause before it is engine.",
+      "director_source": "room/r1-director.md, naive_viewer item 10",
+      "decision": "accept"
+     },
+     {
+      "note": 11,
+      "reason": "Caption covers source lines, three text layers (T6, detector 13). Accept: same as critic A 10; labels now read \"· PER ...\" on one card below the band.",
+      "director_source": "room/r1-director.md, naive_viewer item 11",
+      "decision": "accept"
+     },
+     {
+      "note": 12,
+      "reason": "Old caption rides over the new scene (T1, R7). Engine.",
+      "director_source": "room/r1-director.md, naive_viewer item 12",
+      "decision": "reject",
+      "director_label": "engine (not changed in the plan; the director holds it as engine work)"
+     },
+     {
+      "note": 13,
+      "reason": "Woman in the bar chart corner is tiny (C10, detector 2). Accept: cut.",
+      "director_source": "room/r1-director.md, naive_viewer item 13",
+      "decision": "accept"
+     },
+     {
+      "note": 14,
+      "reason": "Noise and water get no picture, cap pose static, \"a fab\" unexplained (P5, C4). Accept by cut of that scene.",
+      "director_source": "room/r1-director.md, naive_viewer item 14",
+      "decision": "accept"
+     },
+     {
+      "note": 15,
+      "reason": "Dark band squeezes the picture (C10). Engine for the band; characters enlarged as in critic A 11.",
+      "director_source": "room/r1-director.md, naive_viewer item 15",
+      "decision": "counter"
+     },
+     {
+      "note": 16,
+      "reason": "Length and pace (L3, A11). Accept for length, engine for pace: cut from 8 scenes and 118 words to 6 scenes and about 96 words, about 42 s estimated; the 106 wpm voice pace is engine (A11).",
+      "director_source": "room/r1-director.md, critic_a item 1",
+      "decision": "accept"
+     },
+     {
+      "note": 17,
+      "reason": "Stake by 3.0 s (H3). Accept: first headline is now \"TSMC wants a 10-year school tax limit.\" so TSMC, the number and the school tax are spoken by about 1.9 s, and ten red flags snap onto ten fence posts on \"10-year\".",
+      "director_source": "room/r1-director.md, critic_a item 2",
+      "decision": "accept"
+     },
+     {
+      "note": 18,
+      "reason": "Scene 3 freezes, $354M early, tag early (P2, R1, P3, S5). Accept: the red block lifts on \"$354 million\" (peak about 1.6 s local), $405M on \"less\", the label and the 20-tick ruler carry the second sentence, and no figure shows before its word.",
+      "director_source": "room/r1-director.md, critic_a item 3",
+      "decision": "accept"
+     },
+     {
+      "note": 19,
+      "reason": "Scene 7 has no picture for its second sentence, counter missing (P1, P3, R1, P7). Accept: \"not approving construction\" is its own scene (blueprint rolled up by the trustee), the count reads 167 throughout, 42 figures file to the door, and the closing push carries the question.",
+      "director_source": "room/r1-director.md, critic_a item 4",
+      "decision": "accept"
+     },
+     {
+      "note": 20,
+      "reason": "hook_answered_at_s wrong (H5). Accept: hook is now \"Who decides\" and is answered at about 13.8 s on \"agree\" by the two-lock door; plan says it is an estimate.",
+      "director_source": "room/r1-director.md, critic_a item 5",
+      "decision": "accept"
+     },
+     {
+      "note": 21,
+      "reason": "Scene 1 one framing 11 s, no plant shown (R1, P3, R4, R9, P5, S6). Accept: three camera stages in one take (flags, pull back as the dashed plant rises on \"$22.6 billion\", push to the WELLBORN sign), so the plant is now drawn.",
+      "director_source": "room/r1-director.md, critic_a item 6",
+      "decision": "accept"
+     },
+     {
+      "note": 22,
+      "reason": "No change before 1.5 s (H8, M4). Accept: flags start snapping at about 0.4 s and the 10 YRS plate swings in by 1.2 s.",
+      "director_source": "room/r1-director.md, critic_a item 7",
+      "decision": "accept"
+     },
+     {
+      "note": 23,
+      "reason": "Planned close shots never built (R4, R2, detector 11). Accept: built a hard cut to a close in scene 5 and a whip pan in scene 4; plan shots now match what the scenes draw.",
+      "director_source": "room/r1-director.md, critic_a item 8",
+      "decision": "accept"
+     },
+     {
+      "note": 24,
+      "reason": "Every scene change the same crossfade (R7, R6, detector 5, 6). Engine for the crossfade; inside scenes I added a whip pan and a hard cut and kept matched anchors (TSMC lettering to envelope to pallet).",
+      "director_source": "room/r1-director.md, critic_a item 9",
+      "decision": "counter"
+     },
+     {
+      "note": 25,
+      "reason": "Three text layers, headlines too long, caption covers source tags (T6, detector 13). Accept in part: headlines cut to 5 to 7 words and bodies no longer repeat them; every sourced label now sits in the drawing below the caption band, next to its object; the headline band itself is engine.",
+      "director_source": "room/r1-director.md, critic_a item 10",
+      "decision": "accept"
+     },
+     {
+      "note": 26,
+      "reason": "Dark top band squeezes the picture, characters small (C10, Q4). Counter: the band is engine; I enlarged the trustee (scale 1.78) and the town hall speaker (1.82, then a close at 1.5) and cut the small clerk.",
+      "director_source": "room/r1-director.md, critic_a item 11",
+      "decision": "counter"
+     },
+     {
+      "note": 27,
+      "reason": "Aquifer line has no peak (P2, P3, M5). Accept by cut: the water, power and noise scene is gone from the film; water and power stay in LinkedIn copy with \"presenters said\".",
+      "director_source": "room/r1-director.md, critic_a item 12",
+      "decision": "accept"
+     },
+     {
+      "note": 28,
+      "reason": "Dull midpoint (R9). Accept: the midpoint is now the town hall, with a push in on \"opposed\" and a hard cut to her face, a person and a scale change.",
+      "director_source": "room/r1-director.md, critic_a item 13",
+      "decision": "accept"
+     },
+     {
+      "note": 29,
+      "reason": "Ending is a question with a small payoff (L1). Counter: the owner's format ends on a question; the payoff is now the full room with 42 left at the door, then a push through the window to the opening pasture so it loops (L2).",
+      "director_source": "room/r1-director.md, critic_a item 14",
+      "decision": "counter"
+     },
+     {
+      "note": 30,
+      "reason": "Music silent before the first word (H2, A2). Engine.",
+      "director_source": "room/r1-director.md, critic_a item 15",
+      "decision": "reject",
+      "director_label": "engine (not changed in the plan; the director holds it as engine work)"
+     },
+     {
+      "note": 31,
+      "reason": "$354M 6 s early, frame frozen on its word (P2, detector 1, 4). Accept: the transfer now peaks on \"$354 million\" and the ruler draws through the second sentence, so nothing holds still.",
+      "director_source": "room/r1-director.md, critic_b item 1",
+      "decision": "accept"
+     },
+     {
+      "note": 32,
+      "reason": "Fade to black at the end kills the loop (L1, L2). Engine for the fade; in the scene the last frame now pushes through the window to scene 1's opening view so the loop has a match.",
+      "director_source": "room/r1-director.md, critic_b item 2",
+      "decision": "counter"
+     },
+     {
+      "note": 33,
+      "reason": "Plan times never refilled (template, P2, H5). Accept: plan rewritten for the new script; times are estimates and listed in timing_to_fill_after_alignment and notes.md.",
+      "director_source": "room/r1-director.md, critic_b item 3",
+      "decision": "accept"
+     },
+     {
+      "note": 34,
+      "reason": "Missing close cut-ins (P1, R4, R2, detector 11). Accept: same as critic A 8, with 12 shots for 12 lines and shot lengths from 1.2 to 5.0 s.",
+      "director_source": "room/r1-director.md, critic_b item 4",
+      "decision": "accept"
+     },
+     {
+      "note": 35,
+      "reason": "Scene 1 near-still on \"near Wellborn\" (detector 4, C9). Accept: the camera pushes to the WELLBORN sign and it rocks in a gust on the word.",
+      "director_source": "room/r1-director.md, critic_b item 5",
+      "decision": "accept"
+     },
+     {
+      "note": 36,
+      "reason": "Cap neighbor holds one pose (C4, C5, detector 2). Accept by cut: he and his scene are gone.",
+      "director_source": "room/r1-director.md, critic_b item 6",
+      "decision": "accept"
+     },
+     {
+      "note": 37,
+      "reason": "District clerk too small, verb unreadable (C10, C1, C2). Accept: cut.",
+      "director_source": "room/r1-director.md, critic_b item 7",
+      "decision": "accept"
+     },
+     {
+      "note": 38,
+      "reason": "\"Takes it up Thursday and not approving construction\" has no shot (P1, P5, P3). Accept: \"Thursday\" is cut and \"not approving construction\" has its own shot (the blueprint roll-up).",
+      "director_source": "room/r1-director.md, critic_b item 8",
+      "decision": "accept"
+     },
+     {
+      "note": 39,
+      "reason": "Hook subject is a school board but the picture is a farm neighbor (H3, C2, P5). Accept: the neighbor is cut; the opening shows the land and the dashed TSMC plant the line names, and the board member enters on \"district\" in scene 2.",
+      "director_source": "room/r1-director.md, critic_b item 9",
+      "decision": "accept"
+     },
+     {
+      "note": 40,
+      "reason": "Headline repeats the line, over 6 words, stays on sentence one (T6, detector 10, 13, C10). Accept in part: headlines are 5 to 7 words and bodies say something new; the two 7-word headlines (scenes 1 and 5) stay over 6 because each holds the stake; the headline band is engine.",
+      "director_source": "room/r1-director.md, critic_b item 10",
+      "decision": "accept"
+     },
+     {
+      "note": 41,
+      "reason": "Caption box covers source labels, labels float in the sky (P4, T6). Accept: labels moved into the drawing below the caption band and next to the object they name (the plant, the stack, the blueprint, the count).",
+      "director_source": "room/r1-director.md, critic_b item 11",
+      "decision": "accept"
+     },
+     {
+      "note": 42,
+      "reason": "Town hall speaker has no mic and faces the camera (C1, P4). Accept with a counter: she now stands at an aisle mic with two residents queued behind her, and we look from the stage so her eyeline is the presenters'; the clock prop is cut.",
+      "director_source": "room/r1-director.md, critic_b item 12",
+      "decision": "accept"
+     },
+     {
+      "note": 43,
+      "reason": "Scene 2 blocks fill on a timer, too many signals at once (P2, P6). Accept: scene 2 now has one signal per key word (envelope on \"state\", lock on \"district\", lock on \"governor's office\", key on \"agree\").",
+      "director_source": "room/r1-director.md, critic_b item 13",
+      "decision": "accept"
+     },
+     {
+      "note": 44,
+      "reason": "Same dissolve everywhere, match cuts not built (R7, detector 6, R6). Engine for the dissolve; I built matched anchors across cuts (TSMC lettering, the stack becoming the jars) inside the drawings.",
+      "director_source": "room/r1-director.md, critic_b item 14",
+      "decision": "counter"
+     },
+     {
+      "note": 45,
+      "reason": "BUT with no cause between bonds and noise, runtime (S2, detector 9, L3). Accept: beats now run THEREFORE, THEREFORE, BUT, BUT, THEREFORE, and the BUTs are real turns (but bonds are untouched, but most speakers opposed it); runtime as critic A 1.",
+      "director_source": "room/r1-director.md, critic_b item 15",
+      "decision": "accept"
+     },
+     {
+      "note": 46,
+      "reason": "\"TSMC asked the district\" is wrong (fact flag, P4). Accept: voice and copy now say TSMC applied to the state and the district and governor's office must agree; new claim c23 quotes the Comptroller's JETI process page.",
+      "director_source": "room/r1-director.md, fact_checker item 1",
+      "decision": "accept"
+     },
+     {
+      "note": 47,
+      "reason": "$759M, $405M, $354M are 20-year estimates (fact flag, P7). Accept: the voice says \"That's the state's 20-year estimate\", the scene draws a 20-year ruler with the 10 limited years in red, the label reads 20 YRS, and every platform calls it the state's 20-year estimate; c6 and new c22 record the period.",
+      "director_source": "room/r1-director.md, fact_checker item 2",
+      "decision": "accept"
+     },
+     {
+      "note": 48,
+      "reason": "\"Takes it up Thursday\" goes stale today (fact flag). Accept: \"Thursday\" is out of the voice; copy says the hearings were scheduled for December 10 and states no outcome.",
+      "director_source": "room/r1-director.md, fact_checker item 3",
+      "decision": "accept"
+     },
+     {
+      "note": 49,
+      "reason": "Scene 7 counter reads \"SIGN-UPS 125\" (fact flag, P4). Accept: the counter is cut; the number shown is 167 throughout and 125 appears only as \"125 SEATS\".",
+      "director_source": "room/r1-director.md, fact_checker item 4",
+      "decision": "accept"
+     },
+     {
+      "note": 50,
+      "reason": "\"County town hall\" has no source (fact flag). Accept: cut everywhere; it is the December 7 town hall, and c12 now says no host is named.",
+      "director_source": "room/r1-director.md, fact_checker item 5",
+      "decision": "accept"
+     },
+     {
+      "note": 51,
+      "reason": "Whisper heard \"oppose\" and \"of fab\" (T1). Engine for the ear check; \"180 megawatts a fab\" is out of the voice, and \"opposed\" stays in the script for the new take.",
+      "director_source": "room/r1-director.md, fact_checker item 6",
+      "decision": "accept",
+      "director_label": "fact note fixed, not argued: '180 megawatts a fab' was cut from the voice; the ear check on 'opposed' and 'writing' was closed by the round 1 judge (room/r2-judge.md) from the take transcript"
+     },
+     {
+      "note": 52,
+      "reason": "167 stated as firm in voice and three platforms. Accept: the voice says \"167 unofficial sign-ups\", and X, TikTok and Bluesky now say unofficial.",
+      "director_source": "room/r1-director.md, fact_checker item 7",
+      "decision": "accept"
+     },
+     {
+      "note": 53,
+      "reason": "LinkedIn \"hand-lettered\" has no source. Accept: cut, along with the sign itself.",
+      "director_source": "room/r1-director.md, fact_checker item 8",
+      "decision": "accept"
+     },
+     {
+      "note": 54,
+      "reason": "Facebook \"paid in full\" changes the meaning. Accept: now \"still be paid on full value\".",
+      "director_source": "room/r1-director.md, fact_checker item 9",
+      "decision": "accept"
+     },
+     {
+      "note": 55,
+      "reason": "Sources line names a hearing notice not on the sheet and misses Nov 24 and J0055. Accept: hearing notice dropped; WTAW November 24, the Comptroller's process page and the J0055 application and packet added.",
+      "director_source": "room/r1-director.md, fact_checker item 10",
+      "decision": "accept"
+     },
+     {
+      "note": 56,
+      "reason": "Self-citation of our own site in c3 and c6. Accept: removed from claims.json; the site page's wording is outside my folder, so I flag it to the editor.",
+      "director_source": "room/r1-director.md, fact_checker item 11",
+      "decision": "accept"
+     },
+     {
+      "note": 57,
+      "reason": "180 MW and 35 miles are presenters' plans, qualifier dropped. Accept: both are out of the film and LinkedIn says \"presenters said\" and \"presenters put near\".",
+      "director_source": "room/r1-director.md, fact_checker item 12",
+      "decision": "accept"
+     }
+    ],
+    "merged_duplicates": [
+     {
+      "notes": [
+       2,
+       16,
+       45
+      ],
+      "about": "68 s runtime at about 107 wpm (L3, A11)"
+     },
+     {
+      "notes": [
+       4,
+       17,
+       39
+      ],
+      "about": "no stake by 3.0 s and a hook picture that is not the hook's subject (H3, C2)"
+     },
+     {
+      "notes": [
+       18,
+       31
+      ],
+      "about": "the $354M transfer peaked about 6 s early, then froze on its own word (P2, detector 4)"
+     },
+     {
+      "notes": [
+       9,
+       19,
+       38
+      ],
+      "about": "no picture for 'takes it up Thursday' and 'not approving construction' (P1, R1)"
+     },
+     {
+      "notes": [
+       20,
+       33
+      ],
+      "about": "plan times and hook_answered_at_s never refilled from words.json (H5, P2)"
+     },
+     {
+      "notes": [
+       23,
+       34
+      ],
+      "about": "planned close cut-ins never built, one framing per line (R4, R2, detector 11)"
+     },
+     {
+      "notes": [
+       12,
+       24,
+       44
+      ],
+      "about": "the same crossfade at every scene change, match cuts not built (R7, R6)"
+     },
+     {
+      "notes": [
+       11,
+       25,
+       40,
+       41
+      ],
+      "about": "three text layers and the caption box over the source tags (T6, P4, detector 13)"
+     },
+     {
+      "notes": [
+       15,
+       26
+      ],
+      "about": "the dark top band squeezing the picture and characters (C10)"
+     },
+     {
+      "notes": [
+       13,
+       37
+      ],
+      "about": "the tiny district clerk in scene 3 (C10, C2)"
+     },
+     {
+      "notes": [
+       14,
+       27,
+       36
+      ],
+      "about": "the noise and water scene: no peak, cap neighbor frozen in one pose (P2, C4)"
+     },
+     {
+      "notes": [
+       10,
+       29,
+       32
+      ],
+      "about": "the ending: abrupt question and fade to black, no loop (L1, L2)"
+     },
+     {
+      "notes": [
+       8,
+       28
+      ],
+      "about": "the abstract IN / LIMIT / OUT midpoint (S6, R9)"
+     }
+    ],
+    "dropped_notes": [],
+    "director_files": [
+     "room/r1-director.md",
+     "room/r2-director.md (timing editor and director: plan refilled from words.json, judge faults checked)"
+    ],
+    "judge": {
+     "source": "room/r2-judge.md",
+     "items": {
+      "H1": {
+       "yes": true,
+       "evidence": "Frame 0 shows the finished pasture, fence, dashed plant and the headline with '10-year'."
+      },
+      "H2": {
+       "yes": true,
+       "evidence": "music_first_sound_s 0.0, fade-in 0.15 s, first word at 0.21 s."
+      },
+      "H3": {
+       "yes": true,
+       "evidence": "By 3.0 s the voice has said 'TSMC wants a 10-year school tax lim-'; flags snap from 0.4 s."
+      },
+      "S2": {
+       "yes": true,
+       "evidence": "Links THEREFORE, THEREFORE, BUT, BUT, THEREFORE; no two AND THENs in a row."
+      },
+      "P1": {
+       "yes": true,
+       "evidence": "13 shots cover 12 lines; s4-b ends at 26.18 after 'construction.' ends at 26.02."
+      },
+      "P2": {
+       "yes": true,
+       "evidence": "Every rig peak within 0.5 s of its accent onset in the cut; worst s3-l1 up to 0.44 s."
+      },
+      "P4": {
+       "yes": false,
+       "evidence": "props_and_labels incomplete (tape-limit in s1-b and s1-c, pasture in s1-c, fence in s6-b); kicker 'DECEMBER 7 TOWN HALL' shows 'town hall' 0.8 s early; kicker carries_words mismatched."
+      },
+      "P7": {
+       "yes": true,
+       "evidence": "Muted, headlines, the chunk moving to TSMC's pallet, two locks and 167 against 125 SEATS tell it."
+      },
+      "C1": {
+       "yes": true,
+       "evidence": "Every appearance has a line, verb, objective and obstacle."
+      },
+      "C2": {
+       "yes": true,
+       "evidence": "The trustee is the subject in s2-b and s4-b; speakers, queue, audience and sign-ups are named."
+      },
+      "C4": {
+       "yes": true,
+       "evidence": "Pose swaps land on 'right project' and 'wrong location'; rows turn on 'opposed'."
+      },
+      "M1": {
+       "yes": true,
+       "evidence": "All position, scale and rotation go through eases; only a 0.18 s WELLBORN opacity ramp is linear."
+      },
+      "A1": {
+       "yes": true,
+       "evidence": "-14.3 LUFS integrated, true peak -2.8 dBFS by ffmpeg ebur128."
+      },
+      "A2": {
+       "yes": true,
+       "evidence": "Music from frame 0 with a 0.15 s fade-in, opening level -30.1 dB."
+      },
+      "A3": {
+       "yes": true,
+       "evidence": "Voice sits 21.4 dB over the music, never under 9."
+      },
+      "A5": {
+       "yes": true,
+       "evidence": "Only voice and music; the bed stem correlates 1.00 with the music."
+      },
+      "A7": {
+       "yes": true,
+       "evidence": "No effects in the cut, so nothing to test."
+      },
+      "A9": {
+       "yes": true,
+       "evidence": "music_ending real, ending_match 1.0, hit at 41.99, end_fade 0.0."
+      },
+      "T1": {
+       "yes": false,
+       "evidence": "8 of 19 cues come in 4 to 5 frames before their first word, against a 2-frame limit (engine)."
+      },
+      "T2": {
+       "yes": false,
+       "evidence": "Cue 'What should the / district get in writing' runs 20.3 characters a second (engine)."
+      },
+      "T4": {
+       "yes": true,
+       "evidence": "Caption box x 122 to 897 with bottom 1240; strip tags inside x 160 to 860."
+      },
+      "T5": {
+       "yes": false,
+       "evidence": "Red #D2462A on cream tags measures 3.69:1 ($354M) and 3.65:1 (167), under 4.5:1; WELLBORN overhangs its sign."
+      },
+      "L1": {
+       "yes": true,
+       "evidence": "The last line is the question; voice ends 41.77, cut ends 42.29, no fade or outro."
+      },
+      "detector 1": {
+       "yes": true,
+       "evidence": "Every shot names its words and lands within 0.5 s."
+      },
+      "detector 2": {
+       "yes": true,
+       "evidence": "No idle character in any shot."
+      },
+      "detector 4": {
+       "yes": true,
+       "evidence": "still_share 0.03, no dead shots; the s6-b hold has grass sway."
+      },
+      "detector 9": {
+       "yes": true,
+       "evidence": "Links are not mostly 'and then'."
+      },
+      "open fact flag": {
+       "yes": true,
+       "evidence": "All 12 round 1 fact flags closed in voice and on screen; every on-screen number traces."
+      },
+      "Hook (20 of 20)": {
+       "yes": true,
+       "evidence": "Hook test 8, concrete noun 3, answered at 13.19 on 'agree' 3, first change 0.4 s 3, nothing off-hook 3."
+      },
+      "Story: every link a real BUT or THEREFORE (0 of 5)": {
+       "yes": false,
+       "evidence": "b4 to b5 labelled THEREFORE but 'isn't approving construction' does not cause the opposition; a topic turn."
+      },
+      "Story: stake line (3 of 3)": {
+       "yes": true,
+       "evidence": "'TSMC would pay $354 million less.'"
+      },
+      "Story: one new fact per sentence (3 of 3)": {
+       "yes": true,
+       "evidence": "Each sentence adds one new fact."
+      },
+      "Story: three metaphors with a reason (4 of 4)": {
+       "yes": true,
+       "evidence": "Stack and pallet, two locks, jars; each has a reason."
+      },
+      "Picture and words: every shot adds beyond its words (0 of 6)": {
+       "yes": false,
+       "evidence": "s2-a envelope covers STATE on 'state'; s4-b label readable only about 0.5 s and the desk sits empty."
+      },
+      "Picture and words: no line over 3 s without a change (4 of 4)": {
+       "yes": true,
+       "evidence": "Every line changes inside 3 s."
+      },
+      "Picture and words: one signal per key word (3 of 3)": {
+       "yes": true,
+       "evidence": "s3-l2 label and ruler peaks more than 6 frames apart."
+      },
+      "Picture and words: adjacent pairs carry meaning (4 of 4)": {
+       "yes": true,
+       "evidence": "Adjacent shots carry meaning across each cut."
+      },
+      "Picture and words: sound-off test passes with ease (3 of 3)": {
+       "yes": true,
+       "evidence": "Muted, the film still reads."
+      },
+      "Characters (15 of 15)": {
+       "yes": true,
+       "evidence": "Verb, objective and obstacle cohere; E1 entrances fit; moving holds and one focal motion."
+      },
+      "Cuts and motion: shot lengths vary with a named payoff hold (0 of 4)": {
+       "yes": false,
+       "evidence": "s4-a 2.80, s4-b 2.72, s5-a 2.93: a cut every 2.8 s (R2, detector 11)."
+      },
+      "Cuts and motion: half of cuts carry something (4 of 4)": {
+       "yes": true,
+       "evidence": "Half the cuts carry something, with two plan caveats noted."
+      },
+      "Cuts and motion: ambient-only at most 1 in 4 (4 of 4)": {
+       "yes": true,
+       "evidence": "Ambient-only shots stay under one in four."
+      },
+      "Cuts and motion: J or L cuts (0 of 3)": {
+       "yes": false,
+       "evidence": "Picture leads each line by about 0.21 s with no sound lead or carry (engine)."
+      },
+      "Sound: effects 4 to 8 with reasons (0 of 4)": {
+       "yes": false,
+       "evidence": "Plan lists 7 effects and an ambience; the cut has none."
+      },
+      "Sound: downbeat edits and a real ending (0 of 3)": {
+       "yes": false,
+       "evidence": "bpm null, grid confidence 0.132, so downbeats cannot be shown."
+      },
+      "Sound: pace 160 to 185 wpm with a pause (0 of 3)": {
+       "yes": false,
+       "evidence": "About 117 to 123 wpm with 0.3 s of pause before 'What'."
+      },
+      "Ending: loops to frame 0 (3 of 3)": {
+       "yes": true,
+       "evidence": "Same pasture, fence and dashed plant, near frame 0's framing."
+      },
+      "Ending: length within L3 (0 of 2)": {
+       "yes": false,
+       "evidence": "42.3 s against 20 to 35 s."
+      }
+     },
+     "hard_fails": [
+      "P4",
+      "T5",
+      "T1",
+      "T2"
+     ],
+     "score": 70,
+     "verdict": "hold",
+     "arithmetic": "Hook 20, Story 10, Picture and words 14, Characters 15, Cuts and motion 8, Sound 0, Ending 3 = 70",
+     "required_fixes": [
+      "T5: $354M and 167 tag fill to #A8341C, WELLBORN inside its sign",
+      "P4: list tape-limit, pasture and the bare fence, kicker carries_words per kicker, kicker 5 without 'town hall'",
+      "Retime scene_plan.json to the retaken voice (scene starts 0, 8.81, 13.53, 20.66, 26.18, 33.15, end 42.29)",
+      "s2-a: keep STATE readable on 'state'",
+      "s4-b: label lands on 'isn't', hand sets the rolled plan aside",
+      "b4 to b5 relabelled BUT",
+      "Engine: T1 cue starts, T2 last line pager, effects, music level, J and L cuts, pace",
+      "R2: break the run of three 2.8 s shots"
+     ]
+    },
+    "moderator": {
+     "ended": "sent_back",
+     "why": "4 hard fails (P4, T5, T1, T2) and 70 against 0 and 85; all 57 round 1 notes answered, all 12 fact notes accepted and fixed; back to the director with the judge's fixes."
+    }
+   },
+   {
+    "round": 2,
+    "notes": [],
+    "responses": [],
+    "director_files": [
+     "room/r3-director.md (round 3 sections, before 'Round 4, after the r3 judge')"
+    ],
+    "director_answers": [
+     "T5: accept, tag fill #A8341C (5.43:1), WELLBORN fitted inside its sign in all six scenes",
+     "P4: accept, kicker 5 now DECEMBER 7, kicker carries_words fixed, every element in frame listed",
+     "Retime: accept, plan moved to words.json and animatic.json; whisper mishearings corrected in room/r3-words-corrected.json, timing ok on it",
+     "s2-a STATE: accept, envelope lands in the tray so STATE reads on 'state'",
+     "s4-b: accept, label on 'isn't' (24.80), hand slides the rolled plan aside",
+     "b4 to b5: accept, relabelled BUT with the turn in the summaries",
+     "R2 run of 2.8 s shots: not changed this round",
+     "T1, T2, effects, music level, J and L cuts, pace: engine"
+    ],
+    "judge": {
+     "source": "room/r3-judge.md",
+     "items": {
+      "H1": {
+       "yes": true,
+       "evidence": "Frame 0 shows the finished pasture, fence, dashed plant and the headline with '10-year'."
+      },
+      "H2": {
+       "yes": true,
+       "evidence": "music_first_sound_s 0.0; first word 0.18 (whisper), voice span 0.21."
+      },
+      "H3": {
+       "yes": true,
+       "evidence": "By 3.0 s the voice has said 'TSMC wants a 10-year school tax lim-'; flags snap from 0.4 s."
+      },
+      "S2": {
+       "yes": true,
+       "evidence": "THEREFORE, THEREFORE, BUT, BUT, THEREFORE, END; b4 to b5 is now BUT."
+      },
+      "P1": {
+       "yes": true,
+       "evidence": "13 shots cover 12 lines; s4-b ends at 26.18 after 'construction.' ends at 26.02."
+      },
+      "P2": {
+       "yes": true,
+       "evidence": "Peaks within 0.10 s of onsets, except s4-b at 0.18 after the true onset of 'construction' (25.45)."
+      },
+      "P4": {
+       "yes": true,
+       "evidence": "Kicker 5 reads DECEMBER 7, carries_words name each line's words, every element in the fresh frames is listed."
+      },
+      "P7": {
+       "yes": true,
+       "evidence": "Muted, headlines, the chunk moving to TSMC's pallet, two locks and 167 against 125 SEATS tell it."
+      },
+      "C1": {
+       "yes": true,
+       "evidence": "Every appearance has a line, verb, objective and obstacle."
+      },
+      "C2": {
+       "yes": true,
+       "evidence": "The trustee is the subject in s2-b and s4-b; speakers, queue, audience and sign-ups are named."
+      },
+      "C4": {
+       "yes": true,
+       "evidence": "Pose swaps at 30.27 ('right') and 31.48 ('wrong' 31.45) within 2 frames."
+      },
+      "M1": {
+       "yes": true,
+       "evidence": "All position, scale and rotation go through eases; only a 0.18 s WELLBORN opacity ramp is linear."
+      },
+      "A1": {
+       "yes": true,
+       "evidence": "-14.3 LUFS integrated, true peak -2.9 dBTP by ffmpeg ebur128."
+      },
+      "A2": {
+       "yes": true,
+       "evidence": "Music from frame 0 with a 0.15 s fade-in, opening level -30.1 dB."
+      },
+      "A3": {
+       "yes": true,
+       "evidence": "Voice sits 21.4 dB over the music, never under 9."
+      },
+      "A5": {
+       "yes": true,
+       "evidence": "Voice and music only; the bed stem is the music with gain changes."
+      },
+      "A7": {
+       "yes": true,
+       "evidence": "No effects in the cut, so nothing to test."
+      },
+      "A9": {
+       "yes": true,
+       "evidence": "music_ending real, ending_match 1.0, hit at 41.99, end_fade 0.0."
+      },
+      "T1": {
+       "yes": true,
+       "evidence": "Every cue starts within 2 frames of its word on the voice stem; text matches word for word."
+      },
+      "T2": {
+       "yes": false,
+       "evidence": "Cue 'What should the / district get in writing' runs 39 characters in 1.87 s, 20.9 a second (engine)."
+      },
+      "T4": {
+       "yes": true,
+       "evidence": "Caption box x 122 to 897 with bottom 1240; strip tags inside x 160 to 860."
+      },
+      "T5": {
+       "yes": true,
+       "evidence": "$354M and 167 tags now #A8341C at 5.43:1 on cream; WELLBORN wholly on the oak sign."
+      },
+      "L1": {
+       "yes": true,
+       "evidence": "The last line is the question; voice ends 41.77, cut ends 42.29, no fade or outro."
+      },
+      "detector 1": {
+       "yes": true,
+       "evidence": "Every shot names its words and lands within 0.5 s."
+      },
+      "detector 2": {
+       "yes": true,
+       "evidence": "No idle character in any shot."
+      },
+      "detector 4": {
+       "yes": true,
+       "evidence": "still_share 0.028, no dead shots."
+      },
+      "detector 9": {
+       "yes": true,
+       "evidence": "Links are not mostly 'and then'."
+      },
+      "open fact flag": {
+       "yes": true,
+       "evidence": "No fact flag open; DECEMBER 7 is the town hall date cleared in round 1."
+      },
+      "Hook (20 of 20)": {
+       "yes": true,
+       "evidence": "Hook test 8, concrete noun 3, answered at 13.19 on 'agree' 3, first change 0.4 s 3, nothing off-hook 3."
+      },
+      "Picture and words: no line over 3 s without a change (4 of 4)": {
+       "yes": true,
+       "evidence": "Every line changes inside 3 s."
+      },
+      "Picture and words: one signal per key word (3 of 3)": {
+       "yes": true,
+       "evidence": "s3-l2 label and ruler peaks more than 6 frames apart."
+      },
+      "Picture and words: adjacent pairs carry meaning (4 of 4)": {
+       "yes": true,
+       "evidence": "Adjacent shots carry meaning across each cut."
+      },
+      "Picture and words: sound-off test passes with ease (3 of 3)": {
+       "yes": true,
+       "evidence": "Muted, the film still reads."
+      },
+      "Characters (15 of 15)": {
+       "yes": true,
+       "evidence": "Verb, objective and obstacle cohere; E1 entrances fit; moving holds and one focal motion."
+      },
+      "Cuts and motion: shot lengths vary with a named payoff hold (0 of 4)": {
+       "yes": false,
+       "evidence": "s4-a 2.80, s4-b 2.72, s5-a 2.93; longest 1.08 times the shortest in 20.66 to 30.66 against R2's 2 times."
+      },
+      "Cuts and motion: half of cuts carry something (4 of 4)": {
+       "yes": true,
+       "evidence": "Half the cuts carry something, with two plan caveats noted."
+      },
+      "Cuts and motion: ambient-only at most 1 in 4 (4 of 4)": {
+       "yes": true,
+       "evidence": "Ambient-only shots stay under one in four."
+      },
+      "Cuts and motion: J or L cuts (0 of 3)": {
+       "yes": false,
+       "evidence": "Picture leads each line by about 0.21 s with no sound lead or carry (engine)."
+      },
+      "Sound: effects 4 to 8 with reasons (0 of 4)": {
+       "yes": false,
+       "evidence": "Plan lists 7 effects and an ambience; the cut has none."
+      },
+      "Sound: downbeat edits and a real ending (0 of 3)": {
+       "yes": false,
+       "evidence": "bpm null, grid confidence 0.132, so downbeats cannot be shown."
+      },
+      "Sound: pace 160 to 185 wpm with a pause (0 of 3)": {
+       "yes": false,
+       "evidence": "About 117 to 123 wpm with 0.3 s of pause before 'What'."
+      },
+      "Ending: loops to frame 0 (3 of 3)": {
+       "yes": true,
+       "evidence": "Same pasture, fence and dashed plant, near frame 0's framing."
+      },
+      "Ending: length within L3 (0 of 2)": {
+       "yes": false,
+       "evidence": "42.3 s against 20 to 35 s."
+      },
+      "Story (15 of 15)": {
+       "yes": true,
+       "evidence": "Every link BUT or THEREFORE (b4 to b5 now the turn), stake line, one fact per sentence, three metaphors."
+      },
+      "Picture and words: every shot adds beyond its words (6 of 6)": {
+       "yes": true,
+       "evidence": "STATE reads in full on 'state' (10.3); s4-b label reads from 24.80 and the hand slides the plan aside."
+      }
+     },
+     "hard_fails": [
+      "T2"
+     ],
+     "score": 81,
+     "verdict": "hold",
+     "arithmetic": "Hook 20, Story 15, Picture and words 20, Characters 15, Cuts and motion 8, Sound 0, Ending 3 = 81",
+     "required_fixes": [
+      "T2 (engine pager): split or merge the last line so no page reads over 20 characters a second",
+      "R2: hard cut at 25.00 (local 4.34) to a 1.3x angle on the hand and roller held to 26.18, new shot s4-c in scene_plan.json"
+     ]
+    },
+    "moderator": {
+     "ended": "sent_back",
+     "why": "1 hard fail (T2, engine) and 81; the judge named two fixes that together reach exactly 85 with zero hard fails; back to the engine owner and the director."
+    }
+   },
+   {
+    "round": 3,
+    "notes": [],
+    "responses": [],
+    "director_files": [
+     "room/r3-director.md section 'Round 4, after the r3 judge' (s4-c punch-in, scene-03 lift)",
+     "TexasAIDocket PR #667, commit 1b4eee0c on main (caption pager, engine)"
+    ],
+    "director_answers": [
+     "R2: accept, hard cut at local 4.34 (25.00) to camAt(1600, 600, 540, 640, 1.3) held to 26.18; s4-b 23.46 to 25.00, new s4-c 25.00 to 26.18; every peak unchanged",
+     "T2: engine fixed in PR #667, pace_pages may merge the held last page; the gate counts a line break as a space",
+     "Margin: scene-03 red top lift cut from 60 to 18 px to clear the caption box"
+    ],
+    "judge": {
+     "source": "room/r3-judge.md, its two required fixes verified by the moderator in scripts/deck_reel.py (PR #667), scene-04.html and scene_plan.json",
+     "items": {
+      "H1": {
+       "yes": true,
+       "evidence": "Frame 0 shows the finished pasture, fence, dashed plant and the headline with '10-year'."
+      },
+      "H2": {
+       "yes": true,
+       "evidence": "music_first_sound_s 0.0; first word 0.18 (whisper), voice span 0.21."
+      },
+      "H3": {
+       "yes": true,
+       "evidence": "By 3.0 s the voice has said 'TSMC wants a 10-year school tax lim-'; flags snap from 0.4 s."
+      },
+      "S2": {
+       "yes": true,
+       "evidence": "THEREFORE, THEREFORE, BUT, BUT, THEREFORE, END; b4 to b5 is now BUT."
+      },
+      "P1": {
+       "yes": true,
+       "evidence": "13 shots cover 12 lines; s4-b ends at 26.18 after 'construction.' ends at 26.02."
+      },
+      "P2": {
+       "yes": true,
+       "evidence": "Peaks within 0.10 s of onsets, except s4-b at 0.18 after the true onset of 'construction' (25.45)."
+      },
+      "P4": {
+       "yes": true,
+       "evidence": "Kicker 5 reads DECEMBER 7, carries_words name each line's words, every element in the fresh frames is listed."
+      },
+      "P7": {
+       "yes": true,
+       "evidence": "Muted, headlines, the chunk moving to TSMC's pallet, two locks and 167 against 125 SEATS tell it."
+      },
+      "C1": {
+       "yes": true,
+       "evidence": "Every appearance has a line, verb, objective and obstacle."
+      },
+      "C2": {
+       "yes": true,
+       "evidence": "The trustee is the subject in s2-b and s4-b; speakers, queue, audience and sign-ups are named."
+      },
+      "C4": {
+       "yes": true,
+       "evidence": "Pose swaps at 30.27 ('right') and 31.48 ('wrong' 31.45) within 2 frames."
+      },
+      "M1": {
+       "yes": true,
+       "evidence": "All position, scale and rotation go through eases; only a 0.18 s WELLBORN opacity ramp is linear."
+      },
+      "A1": {
+       "yes": true,
+       "evidence": "-14.3 LUFS integrated, true peak -2.9 dBTP by ffmpeg ebur128."
+      },
+      "A2": {
+       "yes": true,
+       "evidence": "Music from frame 0 with a 0.15 s fade-in, opening level -30.1 dB."
+      },
+      "A3": {
+       "yes": true,
+       "evidence": "Voice sits 21.4 dB over the music, never under 9."
+      },
+      "A5": {
+       "yes": true,
+       "evidence": "Voice and music only; the bed stem is the music with gain changes."
+      },
+      "A7": {
+       "yes": true,
+       "evidence": "No effects in the cut, so nothing to test."
+      },
+      "A9": {
+       "yes": true,
+       "evidence": "music_ending real, ending_match 1.0, hit at 41.99, end_fade 0.0."
+      },
+      "T1": {
+       "yes": true,
+       "evidence": "Every cue starts within 2 frames of its word on the voice stem; text matches word for word."
+      },
+      "T2": {
+       "yes": true,
+       "evidence": "PR #667 (1b4eee0c, on main) lets pace_pages take the held last page whole; 'What should the district get in writing first?' becomes one two-line page, 46 characters over 39.57 to 42.29, 16.9 a second; deck_reel --selftest passes this exact case (20.9 before, 16.9 after, gate reads the same)."
+      },
+      "T4": {
+       "yes": true,
+       "evidence": "Caption box x 122 to 897 with bottom 1240; strip tags inside x 160 to 860."
+      },
+      "T5": {
+       "yes": true,
+       "evidence": "$354M and 167 tags now #A8341C at 5.43:1 on cream; WELLBORN wholly on the oak sign."
+      },
+      "L1": {
+       "yes": true,
+       "evidence": "The last line is the question; voice ends 41.77, cut ends 42.29, no fade or outro."
+      },
+      "detector 1": {
+       "yes": true,
+       "evidence": "Every shot names its words and lands within 0.5 s."
+      },
+      "detector 2": {
+       "yes": true,
+       "evidence": "No idle character in any shot."
+      },
+      "detector 4": {
+       "yes": true,
+       "evidence": "still_share 0.028, no dead shots."
+      },
+      "detector 9": {
+       "yes": true,
+       "evidence": "Links are not mostly 'and then'."
+      },
+      "open fact flag": {
+       "yes": true,
+       "evidence": "No fact flag open; DECEMBER 7 is the town hall date cleared in round 1."
+      },
+      "Hook (20 of 20)": {
+       "yes": true,
+       "evidence": "Hook test 8, concrete noun 3, answered at 13.19 on 'agree' 3, first change 0.4 s 3, nothing off-hook 3."
+      },
+      "Picture and words: no line over 3 s without a change (4 of 4)": {
+       "yes": true,
+       "evidence": "Every line changes inside 3 s."
+      },
+      "Picture and words: one signal per key word (3 of 3)": {
+       "yes": true,
+       "evidence": "s3-l2 label and ruler peaks more than 6 frames apart."
+      },
+      "Picture and words: adjacent pairs carry meaning (4 of 4)": {
+       "yes": true,
+       "evidence": "Adjacent shots carry meaning across each cut."
+      },
+      "Picture and words: sound-off test passes with ease (3 of 3)": {
+       "yes": true,
+       "evidence": "Muted, the film still reads."
+      },
+      "Characters (15 of 15)": {
+       "yes": true,
+       "evidence": "Verb, objective and obstacle cohere; E1 entrances fit; moving holds and one focal motion."
+      },
+      "Cuts and motion: half of cuts carry something (4 of 4)": {
+       "yes": true,
+       "evidence": "Half the cuts carry something, with two plan caveats noted."
+      },
+      "Cuts and motion: ambient-only at most 1 in 4 (4 of 4)": {
+       "yes": true,
+       "evidence": "Ambient-only shots stay under one in four."
+      },
+      "Cuts and motion: J or L cuts (0 of 3)": {
+       "yes": false,
+       "evidence": "Picture leads each line by about 0.21 s with no sound lead or carry (engine)."
+      },
+      "Sound: effects 4 to 8 with reasons (0 of 4)": {
+       "yes": false,
+       "evidence": "Plan lists 7 effects and an ambience; the cut has none."
+      },
+      "Sound: downbeat edits and a real ending (0 of 3)": {
+       "yes": false,
+       "evidence": "bpm null, grid confidence 0.132, so downbeats cannot be shown."
+      },
+      "Sound: pace 160 to 185 wpm with a pause (0 of 3)": {
+       "yes": false,
+       "evidence": "About 117 to 123 wpm with 0.3 s of pause before 'What'."
+      },
+      "Ending: loops to frame 0 (3 of 3)": {
+       "yes": true,
+       "evidence": "Same pasture, fence and dashed plant, near frame 0's framing."
+      },
+      "Ending: length within L3 (0 of 2)": {
+       "yes": false,
+       "evidence": "42.3 s against 20 to 35 s."
+      },
+      "Story (15 of 15)": {
+       "yes": true,
+       "evidence": "Every link BUT or THEREFORE (b4 to b5 now the turn), stake line, one fact per sentence, three metaphors."
+      },
+      "Picture and words: every shot adds beyond its words (6 of 6)": {
+       "yes": true,
+       "evidence": "STATE reads in full on 'state' (10.3); s4-b label reads from 24.80 and the hand slides the plan aside."
+      },
+      "Cuts and motion: shot lengths vary with a named payoff hold (4 of 4)": {
+       "yes": true,
+       "evidence": "scene-04.html cuts to CC4 (1.3x on the roller and hand) at local 4.34, reel 25.00, held to 26.18; plan s4-b 23.46 to 25.00 (1.54 s), new s4-c 25.00 to 26.18 (1.18 s); in 20.66 to 30.66 longest 2.93 is 2.48 times shortest 1.18; payoff hold s6-b named."
+      }
+     },
+     "hard_fails": [],
+     "score": 85,
+     "score_as_filed": 81,
+     "verdict": "pass",
+     "arithmetic": "As filed 81 with one hard fail (T2). Fix 1, T2: PR #667 is on main; pace_pages now yields a + b[:k] with len(b) >= k and limits pages by fit_page alone, so the one-word held page 'first?' merges into the fast page; 'What should the district get in writing first?' is 46 characters over 39.57 to 42.29 = 16.9 a second, two lines; deck_reel --selftest runs this exact cue and passes (20.9 before, 16.9 after, gate's caption_cps reads the same). T2 clear, hard fails 0. Fix 2, R2: scene-04.html frame(t) sets camSet(CC4) for t >= CUT4 = 4.34 (reel 25.00), CC4 = camAt(BPX + BPW/2 + 60, 600, 540, 640, 1.3), held to the scene end 26.18; roll-up peak 4.97 and slide aside 5.05 to 5.55 unchanged; scene_plan.json s4-b 23.46 + 1.54 and s4-c 25.00 + 1.18 with props, carries_words and the cut-on-action carry. In 20.66 to 30.66 the shots are 2.80, 1.54, 1.18, 2.93, longest 2.48 times shortest, over R2's 2. Shot lengths item 0 to 4, Cuts and motion 8 to 12. Total Hook 20 + Story 15 + Picture and words 20 + Characters 15 + Cuts and motion 12 + Sound 0 + Ending 3 = 85, zero hard fails: pass by the judge's own arithmetic.",
+     "required_fixes": [
+      "T2 engine pager (PR #667)",
+      "R2 s4-c punch-in in scene-04.html and scene_plan.json"
+     ],
+     "verified": {
+      "scripts/deck_reel.py": "pace_pages merge allowed, fit_page is the limit; --selftest clean including 'a fast page takes the held last page's words ... (T2, 20.9 before, 16.9 after, the gate read 20.9)'",
+      "scripts/video_gate.py": "caption_cps counts a line break as the space it replaced, as page_cps does",
+      "scene-04.html": "CUT4 = 4.34, CC4 at 1.3x on the roller and hand, all peaks unchanged",
+      "scene_plan.json": "s4-b 23.46 to 25.00 and s4-c 25.00 to 26.18; director_room check lists only the room before this record",
+      "timing": "ok on room/r3-words-corrected.json; on words.json it lists s4-l2, s5-l2 and 86 against 85, whisper mishearings ('is an', 'oppose', 'riding') documented by the judge"
+     }
+    },
+    "moderator": {
+     "ended": "pass",
+     "why": "Both of the judge's required fixes are in place (PR #667 on main, s4-c in scene-04.html and scene_plan.json); by its own arithmetic zero hard fails and 85. No fact flag open. Third round of three.",
+     "noted_not_blocking": [
+      "animatic.mp4 (20:18) predates PR #667 and the scene-04 and scene-03 rig edits (20:25): the final render must show the merged last caption page at 16.9 characters a second and the s4-c punch-in, checked at dailies.",
+      "The render's beats from director_room.py timing need the corrected words (room/r3-words-corrected.json) or a fresh alignment; on raw words.json timing lists three whisper mishearings.",
+      "animatic_frames/ is stale again (t043.63.jpg past the 42.29 s end); regenerate from the final cut.",
+      "Points left: effects and ambience (+4), J or L cuts (+3), downbeats (+3), voice pace (+3), length under 35 s (+2)."
+     ]
+    }
+   }
+  ],
+  "approval": {
+   "ruling": "approve",
+   "by": "moderator",
+   "plan_sha256": "ec6939bfe42e9e04d13889fe466a4ef3ce08e0315ef578fd90c997a3255da08e"
+  }
+ }
 }

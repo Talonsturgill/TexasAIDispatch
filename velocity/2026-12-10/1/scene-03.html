@@ -319,9 +319,10 @@ function build() {
 }
 function frame(t) {
   const top = FLOOR - (NB - NR) * BH;
-  // the red top lifts off on "$354 million" (1.56 s), rides to TSMC's pallet and lands by 3.6 s
+  // the red top lifts off on "$354 million" (1.56 s), rides to TSMC's pallet and lands by 3.6 s. Round 4: the lift
+  // is 18 px (was 60) so the red top stays below the Reel caption box (bottom near Reel y 1240) at its peak
   const up = popK(t, 1.56, 0.4), p = E.io((t - 1.85) / 1.75);
-  const x = 330 + 400 * p, y = top + ((FLOOR - 36) - top) * p - 60 * clamp(up) * (1 - p) - 40 * Math.sin(p * Math.PI);
+  const x = 330 + 400 * p, y = top + ((FLOOR - 36) - top) * p - 18 * clamp(up) * (1 - p) - 40 * Math.sin(p * Math.PI);
   const thump = Math.sin(clamp((t - 3.6) / 0.25) * Math.PI);
   attr('chunk', 'transform', 'translate(' + x.toFixed(1) + ' ' + (y + 4 * thump).toFixed(1) + ') rotate(' + (6 * Math.sin(p * Math.PI)).toFixed(2) + ') scale(' + (1 + 0.04 * thump).toFixed(3) + ' ' + (1 - 0.06 * thump).toFixed(3) + ')');
   attr('ghost', 'opacity', seg(t, 1.95, 2.75).toFixed(3));

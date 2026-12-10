@@ -326,6 +326,9 @@ function build() {
   return s;
 }
 const CA4 = camAt(540, 660, 540, 660, 1.0), CB4 = camAt(BPX + BPW / 2, 660, 540, 660, 1.0);
+// round 4 (R2): a hard cut at 4.34 s (25.00 in the reel) to a closer angle, 1.3x, centred on the roller and the
+// hand, held to the scene cut at 5.52 s (26.18). The roll-up (4.97) and the slide aside (5.05 to 5.55) play inside it.
+const CC4 = camAt(BPX + BPW / 2 + 60, 600, 540, 640, 1.3), CUT4 = 4.34;
 function frame(t) {
   // the press holds the operating jar at the cap; the bond jar fills to the brim on "full" (1.84 s)
   const breathe = 5 * Math.sin(t * 2.4);
@@ -348,7 +351,7 @@ function frame(t) {
   tr('roll', aside, 0);
   tr('hand', BPX + BPW + 34 + aside + 4 * Math.sin(t * 1.4), JT - 5 + 30 * Math.sin(roll * Math.PI) - 6 * roll);
   // the camera whips from the jars to the blueprint as the second sentence starts (2.80 to 3.10 s)
-  camSet(camMix(CA4, CB4, seg(t, 2.8, 3.1)), 2 * Math.sin(t * 0.8));
+  camSet(t >= CUT4 ? CC4 : camMix(CA4, CB4, seg(t, 2.8, 3.1)), 2 * Math.sin(t * 0.8));
   lead('ldO', 'tgO', 380, 452, clamp(kO) * outA);
   lead('ldB', 'tgB', 660, JT, clamp(kB) * outA);
   // the sourced label lands on "isn't" (4.14 s, 24.80) so it reads about 1.5 s before the dissolve clears it
