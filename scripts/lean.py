@@ -1221,6 +1221,12 @@ def fit_cues(cues: list[dict], words: list[dict], voice: str) -> list[dict]:
             # (December 9th edition, room round 2, T1). Starts stay on the aligned words.
             if c["end"] > nxt or nxt - c["end"] < CUE_BRIDGE_S:
                 c["end"] = round(max(c["start"] + 0.05, nxt), 3)
+            # T2: a cue faster than 20 characters a second stays up into the silence after it, never past
+            # the next cue. Its start stays on its aligned word (December 9th edition, judge, T2: "Both tools
+            # have been handed to the Army." read at 20.6 a second with 0.48 s of silence after it)
+            need = c["start"] + len(c["text"]) / CUE_CPS_MAX
+            if c["end"] < need:
+                c["end"] = round(min(need, nxt - 0.04 if nxt - c["end"] >= CUE_BRIDGE_S else nxt), 3)
     return out
 
 
@@ -1893,6 +1899,46 @@ def plan_path(date: str) -> Path:
     return run_dir(date) / "scene_plan.json"
 
 
+# The caps (owner, December 9th, 2026, PR #439): "by round five the best cut ships, no hold and no fail
+# path." The room (PR #438, the same day) refused to render any plan its judge scored under the bar, and the
+# video gate refused any cut its judge scored under the bar, even after the room's three rounds and the
+# panel's five were used up. So a film the rounds could not lift to the bar could never ship: the December
+# 9th run looped 32 rounds and lost its cut. At a cap the judges' scores are recorded and stay honest, and
+# they no longer refuse the film. Every measured check still refuses, and a fact flag is never waived.
+ROOM_JUDGED = ("the judge scored", "the judge found hard fails", "the moderator did not end the room on a pass")
+
+
+def room_at_cap(room, plan: dict) -> str | None:
+    """None when the room ran all its rounds and the moderator ended it at the cap with nothing open but the
+    judge's own score and hard fails, else why not."""
+    rounds = (plan.get("room") or {}).get("rounds") or []
+    if len(rounds) != room.MAX_ROUNDS:
+        return f"the room has run {len(rounds)} of its {room.MAX_ROUNDS} rounds"
+    if (rounds[-1].get("moderator") or {}).get("ended") != "cap":
+        return "the moderator did not end the room at its cap"
+    seal = (plan.get("room") or {}).get("approval") or {}
+    if seal.get("ruling") != "cap" or seal.get("plan_sha256") != room.plan_sha(plan):
+        return "the moderator has not sealed this exact plan at the cap"
+    left = room.plan_problems(plan) + [(k, w) for k, w in room.room_problems(plan)
+                                       if not any(str(w).startswith(j) for j in ROOM_JUDGED)]
+    if left:
+        return "; ".join(f"[{k}] {w}" for k, w in left[:6])
+    return None
+
+
+def room_plan_check(path: Path):
+    """director_room.approved, which also passes a plan sealed at the room's cap (above)."""
+    room = _director_room()
+    ok, why, digest = room.approved(path)
+    if ok:
+        return ok, why, digest
+    try:
+        plan = read(path)
+    except (OSError, ValueError):
+        return ok, why, digest
+    return (True, "sealed at the room's cap", room.plan_sha(plan)) if room_at_cap(room, plan) is None else (ok, why, digest)
+
+
 def room_cleared(date: str, board: dict, words: list[dict]) -> tuple[Path, str, list[dict]]:
     """The moderator's sealed plan for this narration, held to the voice's word times.
     Returns its path, its SHA-256 and the beats the cut must move on."""
@@ -1901,9 +1947,16 @@ def room_cleared(date: str, board: dict, words: list[dict]) -> tuple[Path, str, 
     try:
         digest = room.require(path)
     except SystemExit as exc:
-        raise Problem(f"{exc}. Plan the film scene by scene and run the room first "
-                      f"(docs/video/ROOM.md): runs/{date}/scene_plan.json, sealed by "
-                      "`director_room.py approve`. A draft cut (--draft) needs no plan.") from None
+        capped = room_at_cap(room, read(path)) if path.is_file() else "there is no plan"
+        if capped:
+            raise Problem(f"{exc}. Plan the film scene by scene and run the room first "
+                          f"(docs/video/ROOM.md): runs/{date}/scene_plan.json, sealed by "
+                          "`director_room.py approve`, or at the room's cap by the moderator. "
+                          f"Not at the cap: {capped}. A draft cut (--draft) needs no plan.") from None
+        digest = room.plan_sha(read(path))
+        judge = ((read(path).get("room") or {}).get("rounds") or [{}])[-1].get("judge") or {}
+        print(f"lean: THE ROOM IS AT ITS CAP. The plan renders as sealed there, with its judge's score "
+              f"{judge.get('score')} and hard fails {judge.get('hard_fails')} on the record (owner, December 9th).")
     plan = read(path)
     said = " ".join(str(ln.get("text", "")) for ln in room.lines_of(plan))
     if room.norm(said) != room.norm(script_of(board)):
@@ -1978,10 +2031,24 @@ def gate_env() -> None:
         pass
 
 
+CUT_JUDGED = ("the judge said", "the judge scored the cut", "the judge found hard fails", "the judge did not say yes")
+
+
+def panel_capped() -> bool:
+    card = read(OUT / "report_card.json") if (OUT / "report_card.json").is_file() else None
+    return bool(card) and card.get("verdict") == "ship" and card.get("release") == "round_cap"
+
+
 def gate(video: Path, kind: str = "main") -> dict:
     gate_env()
     vg = _video_gate()
-    res = vg.check(video, kind=kind)
+    res = vg.check(video, kind=kind, plan_check=room_plan_check)
+    if panel_capped():
+        # At the panel's cap the cut ships (owner, December 9th). Its reviewer must still have watched this
+        # exact file against this plan, and the review's score stays on the record, but it no longer refuses.
+        res["problems"] = [(k, w) for k, w in res["problems"]
+                           if not (k == "cut_review_ship" and any(str(w).startswith(j) for j in CUT_JUDGED))]
+        res["ok"] = not res["problems"]
     vg.write_report(video, res)
     return res
 
