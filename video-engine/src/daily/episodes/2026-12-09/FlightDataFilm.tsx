@@ -99,9 +99,10 @@ const STRIP_BOTTOM = STRIP_Y + 1075 * 0.85;
 /** The key under the strip: a scarlet dashed cell is what is missing. */
 const MissingKey: React.FC<{P: Paint; y: number; opacity?: number}> = ({P, y, opacity = 1}) => (
   <g opacity={opacity}>
-    <rect x={120} y={y - 30} width={130} height={20} fill="none" stroke={P.p.accent2} strokeWidth={3} strokeDasharray="8 6" />
+    {/* a compact key, so its words end inside x 900 even under the film's drift (panel round 1) */}
+    <rect x={120} y={y - 30} width={70} height={20} fill="none" stroke={P.p.accent2} strokeWidth={3} strokeDasharray="8 6" />
     <path d={`M128 ${y - 26} l14 12 m0 -12 l-14 12 M160 ${y - 26} l14 12 m0 -12 l-14 12`} stroke={P.p.accent2} strokeWidth={3} />
-    <Txt P={P} x={280} y={y} size={48} anchor="start" spacing={2} fill={P.p.accent2}>MISSING OR CORRUPTED</Txt>
+    <Txt P={P} x={210} y={y} size={48} anchor="start" spacing={1} fill={P.p.accent2}>MISSING OR CORRUPTED</Txt>
   </g>
 );
 
@@ -293,9 +294,10 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
         <g>
           <Grid P={P} />
           {/* the hook's 37 is Texas Tech's own test result, sourced from frame 0 (room round 2, fact note 2, m12) */}
-          <Txt P={P} x={120} y={556} size={40} anchor="start" spacing={2}>FLIGHT DATA, PER TEXAS TECH</Txt>
           <g transform={STRIP_T}>{stripRecord(P, t, {scroll: 0, pulse: true})}</g>
-          <MissingKey P={P} y={STRIP_BOTTOM + 52} />
+          <MissingKey P={P} y={STRIP_BOTTOM + 40} />
+          {/* clear of the hook band, which covered it at 0 to 1 s (panel round 1, hard fail), and above the caption box at y 1054 */}
+          <Txt P={P} x={120} y={STRIP_BOTTOM + 86} size={48} anchor="start" spacing={1}>FLIGHT DATA · TEXAS TECH</Txt>
         </g>,
       );
     }
@@ -335,7 +337,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           <g opacity={toGrid}>
             {g.cells}
             <Txt P={P} x={900} y={546} size={48} anchor="end" spacing={2}>IN TESTING</Txt>
-            <Txt P={P} x={120} y={640} size={90} anchor="start" spacing={2} fill={p.accent}>{`${g.n} OF 100`}</Txt>
+            <Txt P={P} x={120} y={640} size={90} anchor="start" spacing={2} fill={p.accent}>{`${g.n}%`}</Txt>
           </g>
         </g>,
       );
@@ -349,8 +351,8 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           <Grid P={P} />
           {g.cells}
           <Txt P={P} x={900} y={480} size={48} anchor="end" spacing={2}>IN TESTING</Txt>
-          <Txt P={P} x={900} y={546} size={48} anchor="end" spacing={2}>100 MINUS TEXAS TECH'S 37</Txt>
-          {t >= AT.leftLand && <Txt P={P} x={120} y={640} size={90} anchor="start" spacing={2} fill={p.accent2}>63 OF 100</Txt>}
+          {/* words, not a derived numeral: no quote holds 63 or 100 (panel round 1, hard fail) */}
+          {t >= AT.leftLand && <Txt P={P} x={900} y={620} size={72} anchor="end" spacing={2} fill={p.accent2}>MOST NOT RESTORED</Txt>}
         </g>,
       );
     }
@@ -441,6 +443,17 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
           <Grid P={P} />
           <g transform={STRIP_T}>{stripRecord(P, t, {scroll: 0, fill: {start: -10, per: 0, dur: 0.01}, pulse: true, glow})}</g>
           <Txt P={P} x={540} y={STRIP_BOTTOM + 50} size={40} anchor="middle" spacing={1}>IN TESTING, PER TEXAS TECH</Txt>
+          {/* the board's ask types on the final strip as the card lifts (panel round 1) */}
+          {t >= AT.leaderLift && (() => {
+            // whole at once, so the closing 1.3 s are enough to read it; three lines keep 48 px inside x 120 to 900
+            const k = ease(clamp01((t - AT.leaderLift) / 0.15));
+            const lines = ['WOULD YOU TRUST FLIGHT', 'DATA THAT A MODEL', 'HELPED FILL IN?'];
+            return (
+              <g opacity={k}>
+                {lines.map((l, i) => <Txt key={i} P={P} x={540} y={STRIP_BOTTOM + 108 + i * 56} size={48} anchor="middle" spacing={2} fill={p.accent2}>{l}</Txt>)}
+              </g>
+            );
+          })()}
           {/* the card now stays through "saving lives", so it sits clear of the plate that lands on "saving": below the
               plate (bottom near y 380, and the film's drift scales the view about 9% by the last frame) and right of
               its leader (which ends near x 250), room round 2 */}
