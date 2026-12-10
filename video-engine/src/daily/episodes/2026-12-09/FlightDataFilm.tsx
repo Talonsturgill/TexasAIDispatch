@@ -67,8 +67,8 @@ const Figure: React.FC<{P: Paint; x: number; y: number; s: number; suit: string;
   );
 };
 
-const Head: React.FC<{P: Paint; title: string; t: number}> = ({P, title, t}) => (
-  <g opacity={ease(clamp01(t / 0.3))}>
+const Head: React.FC<{P: Paint; title: string; t: number; now?: boolean}> = ({P, title, t, now}) => (
+  <g opacity={now ? 1 : ease(clamp01(t / 0.3))}>
     <Txt P={P} x={900} y={480} size={48} anchor="end" spacing={2}>{title}</Txt>
     <path d={`M900 504 L${lerp(900, 300, ease(clamp01(t / 0.5)))} 504`} stroke={P.p.ink} strokeWidth={4} />
   </g>
@@ -176,8 +176,8 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
   const L = len(shot);
 
   const handoffView = (t: number, L: number) => {
-      const slide = ease(clamp01((t - 0.9) / Math.max(0.6, L - 1.2)));
-      const stamp = clamp01((t - 0.35) / 0.35);
+      const slide = ease(clamp01(t / 0.9));
+      const stamp = clamp01((t - 0.75) / 0.35);
       return svg(
         <g>
           <Grid P={P} />
@@ -358,9 +358,9 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
       return svg(
         <g>
           <Grid P={P} />
-          <Head P={P} title="NOT RESTORED IN TESTING" t={t} />
+          <Head P={P} title="NOT RESTORED IN TESTING" t={t} now />
           {g.cells}
-          <g opacity={ease(clamp01((t - 0.3) / 0.4))}>
+          <g>
             <Txt P={P} x={900} y={546} size={48} anchor="end" spacing={2}>PER TEXAS TECH</Txt>
             <Txt P={P} x={120} y={640} size={90} anchor="start" spacing={2} fill={p.accent2}>63 OF 100</Txt>
           </g>
@@ -390,8 +390,8 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
     // ------------------------------------------------------------------ g1: engine life left, a bar
     case 'engine-life': {
       if (t >= 2.7) return handoffView(t - 2.7, Math.max(1, L - 2.7));
-      const drain = ease(clamp01(t / Math.max(1, L * 0.5)));
-      const card = clamp01((t - L * 0.65) / 0.4);
+      const drain = ease(clamp01(t / 1.4));
+      const card = clamp01((t - 1.45) / 0.4);
       const fan = t * 3;
       return svg(
         <g>
@@ -469,7 +469,7 @@ export const FlightDataFilm: React.FC<FilmRenderProps> = ({shot, shot_s}) => {
               {stripRecord(P, t, {scroll: 0, fill: {start: -10, per: 0, dur: 0.01}, pulse: true})}
             </g>
           </g>
-          <g opacity={ease(clamp01((t - 0.5) / 0.4))}>
+          <g>
             <Txt P={P} x={510} y={1010} size={48} anchor="middle" spacing={1} fill={p.accent2}>IN TESTING, PER TEXAS TECH</Txt>
           </g>
         </g>,
