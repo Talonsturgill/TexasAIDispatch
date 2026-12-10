@@ -2,7 +2,7 @@
 
 **Take.** SpaceX's $24 billion gas-fired AI power plant got its tax break from a Starbase commission where two of three members work for SpaceX, 22 days after Cameron County refused to even hold the hearing.
 
-**Format.** A coded, voiced video. Seven SVG scenes (1080x1350, 12 s rigs) plus hero.html. Chamber, then the mechanism cutaway (gas in, turbines, power out to racks), then the county refusal, the badges, what SpaceX promises, what Starbase gets, and the question back in the chamber. The last frame matches frame 0 (gavel raised). Sourced chips are on scenes 1 to 6. No map. No Musk likeness. No logo. Brownsville is not in any headline.
+**Format.** A coded, voiced video. Seven SVG scenes (1080x1350, 12 s rigs) plus hero.html. Chamber, then the mechanism cutaway (gas in, turbines, power out to racks), then the county refusal, the badges in close-up against the chamber's back wall, what SpaceX promises, what Starbase gets, and the question on the street outside city hall (two neighbours, one with a SpaceX badge, at the posted notice). No loop back to frame 0. Sourced chips are on scenes 1 to 6. No map. No Musk likeness. No logo. Brownsville is not in any headline.
 
 **Fair point against (carried in copy).** At least $5B and 100 jobs. SpaceX pays for roads and utilities. Over $556M is guaranteed through 2051. County and school taxes stay.
 
@@ -27,5 +27,7 @@
 - Commission makeup is from November reporting (Newsweek, Tribune).
 - The mayor's quote is from KRGV only, so it is used only as attributed.
 - The seven-day dedupe could not run because the Upload-Post host is blocked here. check-copy is clean apart from that story check.
-- Some object lettering sits in the lower plate, outside the T4 zone, and may sit under the caption band: MW panel, vote board, NO HEARING, bill rows, AYE/NAY.
+- Some object lettering sits in the lower plate, outside the T4 zone, and may sit under the caption band: MW panel, vote board, NO HEARING, bill rows.
 - No browser was available, so frames were checked with a rough rasterizer only. Give the scenes a real render look.
+
+**Redraw after the first real render.** Scene 7 is a new picture (street, two neighbours, the posted notice), with no AYE or NAY and no vote tally. Scene 4 is a close-up on the badges against the back wall, so it no longer repeats scene 1. Hands that slid under papers in scenes 1, 3 and 6 now rest on top. Scene 5's free arm hangs naturally. Scene 6's window moved below the chip. LinkedIn copy no longer says three commissioners voted.

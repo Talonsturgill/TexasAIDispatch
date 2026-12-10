@@ -307,7 +307,7 @@ function fkRight(p, aU, aF, aH, reach) {
 }
 /* The gavel arm from the strike (0) to straight up (1), kept clear of the next chair. */
 function gavelArm(r) {
-  return [10 - 180 * r, -70 + 60 * r - 40 * Math.sin(Math.PI * r), -40 + 60 * r];
+  return [45 - 215 * r, -100 + 90 * r - 40 * Math.sin(Math.PI * r), -45 + 65 * r];
 }
 function gavelIn(p) {
   var g = el("g", {}, p.R.hand);
@@ -320,44 +320,61 @@ function gavelIn(p) {
 
 var PEAK = {vote: 1.2};
 var S = {};
+var K = 1.55, NY = 846;
 function build() {
   var svg = document.getElementById("art");
-  S.set = chamber(svg);
-  dais(svg);
-  S.L = person(svg, 230, 880, 1.15, Object.assign({cut: 96}, PEOPLE.L));
-  S.C = person(svg, 540, 880, 1.15, Object.assign({cut: 96, badge: P.orange, badgeDrop: 30}, PEOPLE.C));
-  S.R = person(svg, 860, 880, 1.15, Object.assign({cut: 96, badge: P.orange, badgeDrop: 30}, PEOPLE.R));
-  gavelIn(S.C);
-  var hit = fkRight(S.C, 10, -70, -40, 88);
-  el("ellipse", {cx: hit[0], cy: hit[1] + 30, rx: 50, ry: 9, fill: P.saltShade}, svg);
-  el("rect", {x: hit[0] - 40, y: hit[1] + 8, width: 80, height: 22, rx: 6, fill: P.mud, stroke: P.ink, "stroke-width": LW}, svg);
-  el("ellipse", {cx: 540, cy: 1062, rx: 120, ry: 12, fill: P.saltShade}, svg);
-  el("path", {d: "M444 1004 L636 1004 L654 1048 L426 1048 Z", fill: P.wall, stroke: P.ink, "stroke-width": LW, "stroke-linejoin": "round"}, svg);
-  // two ballots before the empty space on the desk: AYE and NAY, waiting
-  S.aye = el("g", {}, svg);
-  el("rect", {x: 300, y: 1010, width: 96, height: 50, rx: 6, fill: P.teal, stroke: P.ink, "stroke-width": 2.6}, S.aye);
-  txt(S.aye, 348, 1046, "AYE", {"font-family": "Archivo", "font-weight": 800, "font-stretch": "75%", "font-size": 30, fill: P.wall, "text-anchor": "middle"});
-  S.nay = el("g", {}, svg);
-  el("rect", {x: 684, y: 1010, width: 96, height: 50, rx: 6, fill: P.night, stroke: P.ink, "stroke-width": 2.6}, S.nay);
-  txt(S.nay, 732, 1046, "NAY", {"font-family": "Archivo", "font-weight": 800, "font-stretch": "75%", "font-size": 30, fill: P.wall, "text-anchor": "middle"});
-  daisFront(svg);
+  el("rect", {x: 0, y: 0, width: 1080, height: 1350, fill: P.night}, svg);
+  // a Starbase street at night: stars, the launch tower over the roofline, city hall's front, the sidewalk
+  for (var i = 0; i < 34; i++) el("rect", {x: (20 + hash(i + 11) * 1040).toFixed(1), y: (250 + hash(i + 57) * 250).toFixed(1), width: 3, height: 3, fill: P.wallShade}, svg);
+  var tw = el("g", {}, svg);
+  el("path", {d: "M904 560 L910 330 L944 330 L950 560 Z", fill: P.nightShade, stroke: P.ink, "stroke-width": LW}, tw);
+  var lat = "";
+  for (var yy = 342; yy < 552; yy += 26) lat += "M907 " + yy + " L947 " + (yy + 26) + " M947 " + yy + " L907 " + (yy + 26) + " ";
+  el("path", {d: lat, stroke: P.mud, "stroke-width": 2, fill: "none"}, tw);
+  S.towerLight = el("circle", {cx: 927, cy: 320, r: 9, fill: P.wall, stroke: P.ink, "stroke-width": 2}, tw);
+  // city hall: a long low front with lit office windows
+  el("rect", {x: -10, y: 540, width: 1100, height: 370, fill: P.mud, stroke: P.ink, "stroke-width": LW}, svg);
+  el("rect", {x: -10, y: 540, width: 1100, height: 22, fill: P.mudShade, stroke: P.ink, "stroke-width": 2}, svg);
+  S.wins = [];
+  [30, 236, 664, 870].forEach(function (x, k) {
+    var w = el("rect", {x: x, y: 610, width: 170, height: 120, fill: P.salt, stroke: P.ink, "stroke-width": 2.6}, svg);
+    el("path", {d: "M" + (x + 85) + " 610 V730 M" + x + " 670 H" + (x + 170), stroke: P.mudShade, "stroke-width": 6}, svg);
+    S.wins.push(w);
+  });
+  // the sidewalk
+  el("rect", {x: 0, y: 910, width: 1080, height: 440, fill: P.saltShade, stroke: P.ink, "stroke-width": LW}, svg);
+  el("path", {d: "M0 960 H1080 M200 910 L120 1350 M880 910 L960 1350", stroke: P.salt, "stroke-width": 6}, svg);
+  // the public notice board on its post between them, the posted agreement lifting in the wind
+  el("rect", {x: 534, y: 820, width: 12, height: 530, fill: P.mudShade, stroke: P.ink, "stroke-width": 2.4}, svg);
+  el("path", {d: "M432 606 L540 584 L648 606 Z", fill: P.mudShade, stroke: P.ink, "stroke-width": 2.6, "stroke-linejoin": "round"}, svg);
+  el("rect", {x: 446, y: 606, width: 188, height: 226, fill: P.teal, stroke: P.ink, "stroke-width": LW}, svg);
+  el("rect", {x: 466, y: 628, width: 148, height: 184, fill: P.wall, stroke: P.ink, "stroke-width": 2.4}, svg);
+  for (var r = 0; r < 7; r++) el("path", {d: "M482 " + (656 + r * 18) + " H" + (598 - (r % 3) * 14), stroke: P.wallShade, "stroke-width": 6}, svg);
+  el("rect", {x: 540, y: 776, width: 56, height: 24, fill: "none", stroke: P.orange, "stroke-width": 4, transform: "rotate(-6 568 788)"}, svg);
+  S.flap = el("path", {d: "", fill: P.wallShade, stroke: P.ink, "stroke-width": 2}, svg);
+  el("circle", {cx: 540, cy: 638, r: 6, fill: P.orange, stroke: P.ink, "stroke-width": 1.8}, svg);
+  // two neighbours on the sidewalk: one wears a SpaceX work badge, one does not
+  S.W = person(svg, 286, NY, K, {skin: "#C9946E", skinShade: "#AC7A55", hair: "#3B2A1E", style: "side", jacket: P.night,
+    jacketShade: P.nightShade, shirt: P.wall, cut: 330, badge: P.orange});
+  S.N = person(svg, 794, NY, K, {skin: "#9A6446", skinShade: "#7F4F34", hair: "#211814", style: "curly", jacket: P.teal,
+    jacketShade: P.tealShade, shirt: P.salt, cut: 330});
   words(KICK, HOOK);
 }
 function frame(t) {
-  sockAt(S.set, t);
-  // the gavel lifts again and stays up, unresolved, the way frame 0 began
-  var raise = 0.55 + 0.45 * Ease.out(seg(t, 0, PEAK.vote + 0.6)) - 0.04 * Ease.bump(t, PEAK.vote - 0.15, PEAK.vote + 0.35);
-  var r = Math.min(1, raise + 0.02 * wave(t, 1.8));
-  var A = gavelArm(0.82 + 0.18 * r);
-  pose(S.C, t, {seed: 1, rU: A[0], rF: A[1], rH: A[2], lU: 18, lF: -78,
-    headR: 4 * wave(t, 3.0), badgeR: 7 * wave(t, 1.6)});
-  // on "vote" the two ballots lift a little, and the others look to the centre seat
-  var v = Ease.bump(t, PEAK.vote - 0.2, PEAK.vote + 0.6);
-  tr(S.aye, 0, -14 * v, 0); tr(S.nay, 0, -14 * v, 0);
-  var look = Ease.io(seg(t, PEAK.vote - 0.3, PEAK.vote + 0.2));
-  pose(S.L, t, {seed: 2, headR: 8 * look, headX: 5 * look, lU: 16, lF: -80 + 6 * wave(t, 1.5), rU: -20, rF: 76 + 8 * wave(t, 1.9, 0.3)});
-  pose(S.R, t, {seed: 3, headR: -8 * look, headX: -5 * look, lU: 22, lF: -82 + 8 * wave(t, 1.7, 0.2), rU: -22, rF: 80 + 10 * wave(t, 1.2),
-    badgeR: 7 * wave(t, 2.1, 0.5)});
+  attr(S.towerLight, "fill", Math.sin(2 * Math.PI * t / 1.6) > 0 ? P.wall : P.nightShade);
+  // one office light in city hall goes out late in the shot
+  attr(S.wins[3], "fill", t > 2.6 ? P.mudShade : P.salt);
+  // the bottom corner of the posted agreement lifts and drops in the gusts
+  var lift = 0.5 + 0.5 * Math.sin(2 * Math.PI * t / 0.9) * (0.6 + 0.4 * Math.sin(2 * Math.PI * t / 3.1));
+  var cx = 614 - 30 * lift, cy = 812 - 34 * lift;
+  attr(S.flap, "d", "M614 770 L" + cx.toFixed(1) + " " + cy.toFixed(1) + " L572 812 Z");
+  // on "vote" they turn to each other; the worker opens a hand toward the notice
+  var look = Ease.io(seg(t, PEAK.vote - 0.35, PEAK.vote + 0.2));
+  var g = Ease.io(seg(t, PEAK.vote - 0.2, PEAK.vote + 0.45));
+  pose(S.W, t, {seed: 9, headR: 7 * look, headX: 6 * look, mouth: talk(t, PEAK.vote - 0.1, PEAK.vote + 1.2, 9) * 0.7,
+    lU: 6, lF: -6 + 3 * wave(t, 2.8), rU: -6 - 6 * g, rF: 6 - 46 * g, rH: -20 * g, badgeR: 7 * wave(t, 1.7)});
+  pose(S.N, t, {seed: 10, headR: -7 * look, headX: -6 * look, mouth: 0.12,
+    lU: 6 + 2 * wave(t, 3.2), lF: -6, rU: -6, rF: 6 + 3 * wave(t, 2.6, 0.4)});
 }
 rig(12, build, frame);
 

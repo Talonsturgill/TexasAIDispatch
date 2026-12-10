@@ -1,14 +1,14 @@
 {
   "film_id": "velocity-2026-12-10-3",
   "proposition": "SpaceX's $24 billion gas-fired AI plant got its tax break from a Starbase commission where two of three members work for SpaceX, 22 days after Cameron County refused to even hold a hearing.",
-  "payoff_frame": "The mayor's gavel held up over the stamped agreement while two orange SpaceX badges hang on the dais.",
+  "payoff_frame": "Two neighbours outside Starbase city hall at night, one with an orange SpaceX badge and one without, turn to each other under the posted agreement.",
   "hook_question": "Who gets to say yes to SpaceX's tax break?",
   "hook_answered_at_s": 26.91,
   "protagonist": {
     "cast_id": "starbase-commission",
     "named_in_line": "s1-l1",
     "objective": "Approve the abatement and development agreement for the SpaceX power plant.",
-    "obstacle": "Cameron County refused to hear the same request and two of its three members work for SpaceX."
+    "obstacle": "Cameron County refused to hear the same request, and two of Starbase's three commissioners work for SpaceX."
   },
   "cast": {
     "starbase-commission": {
@@ -31,6 +31,12 @@
     },
     "resident": {
       "named_as": "residents"
+    },
+    "neighbour-badge": {
+      "named_as": "SpaceX workers"
+    },
+    "neighbour": {
+      "named_as": "Cameron County residents"
     }
   },
   "beats": [
@@ -408,8 +414,8 @@
               "shot_id": "s4-a",
               "start_s": 25.0,
               "duration_s": 3.26,
-              "framing": "medium",
-              "what_the_viewer_sees": "Back at the Starbase dais. Orange lanyards on two of the three commissioners swing their ID cards around to face us. The third has none and looks across at them.",
+              "framing": "close",
+              "what_the_viewer_sees": "Close on the three Starbase commissioners against the chamber's back wall, a framed print of the tower above them. Orange lanyards on two of them swing their ID cards around to face us. The third has none and looks across at them.",
               "what_it_adds_beyond_the_words": "Which seats belong to the company, two orange employee cards out of three, the decision seen as a badge count.",
               "action": {
                 "who": "ID cards",
@@ -449,7 +455,7 @@
               ],
               "camera": {
                 "move": "locked off",
-                "motivated_by": "Same framing as the vote so the badges read as the change."
+                "motivated_by": "Moved in close from the opening wide so the badges read at a glance."
               },
               "carry_into_next_cut": "The mayor's lean carries into the next beat.",
               "transition": "no cut, action continues",
@@ -467,8 +473,8 @@
               "shot_id": "s4-b",
               "start_s": 28.26,
               "duration_s": 3.2,
-              "framing": "medium",
-              "what_the_viewer_sees": "The mayor in the centre leans forward to the microphone and speaks while the badge settles on the jacket.",
+              "framing": "close",
+              "what_the_viewer_sees": "The mayor in the centre leans forward and speaks, one hand opening off the desk, while the badge settles on the jacket.",
               "what_it_adds_beyond_the_words": "The chair of the vote holds a senior company title, the same person who struck the gavel earlier.",
               "action": {
                 "who": "mayor",
@@ -762,7 +768,7 @@
                 "move": "locked off",
                 "motivated_by": "Holding so the remaining rows read."
               },
-              "carry_into_next_cut": "Hard cut, topic turn, back to the dais for the question.",
+              "carry_into_next_cut": "Hard cut, topic turn, out to the street for the question.",
               "transition": "hard cut",
               "sound": [],
               "caption_chunk": "County and school taxes stay"
@@ -791,60 +797,57 @@
               "shot_id": "s7-a",
               "start_s": 52.11,
               "duration_s": 4.47,
-              "framing": "wide",
-              "what_the_viewer_sees": "The Starbase dais again. The mayor holds the gavel raised. AYE and NAY ballots lift in front of the commissioners as the side members turn to the centre.",
-              "what_it_adds_beyond_the_words": "The same raised gavel as the opening frame, now facing the viewer with ballots up, the decision handed over.",
+              "framing": "medium",
+              "what_the_viewer_sees": "Outside Starbase city hall at night, two neighbours stand on the sidewalk either side of the public notice board where the agreement is posted, its corner lifting in the wind. One wears an orange SpaceX work badge, one does not. On vote they turn to each other and the badge wearer opens a hand toward the notice.",
+              "what_it_adds_beyond_the_words": "The decision leaves the chamber for the street, where people with and without the badge live with it, and the question is handed to the viewer.",
               "action": {
-                "who": "commissioners",
-                "verb": "lift their ballots",
+                "who": "neighbours",
+                "verb": "turn to each other",
                 "peak_s": 53.31,
                 "peak_word": "vote"
               },
               "characters": [
                 {
-                  "cast_id": "mayor",
+                  "cast_id": "neighbour-badge",
                   "acts_on_words": "SpaceX workers",
-                  "verb": "holds the gavel up",
-                  "objective": "Call the vote.",
-                  "obstacle": "The question of who should vote.",
+                  "verb": "gestures toward the notice",
+                  "objective": "Make sense of the deal as a neighbour.",
+                  "obstacle": "Works for the company that asked.",
                   "entrance": "E1"
                 },
                 {
-                  "cast_id": "commissioner-left",
-                  "acts_on_words": "vote",
-                  "verb": "lifts a ballot",
-                  "objective": "Cast a vote.",
-                  "obstacle": "Outnumbered.",
-                  "entrance": "E1"
-                },
-                {
-                  "cast_id": "commissioner-right",
-                  "acts_on_words": "vote",
-                  "verb": "lifts a ballot",
-                  "objective": "Cast a vote.",
-                  "obstacle": "Works for the applicant.",
+                  "cast_id": "neighbour",
+                  "acts_on_words": "SpaceX's tax break",
+                  "verb": "turns to listen",
+                  "objective": "Know who decided for the town.",
+                  "obstacle": "No say past the posted notice.",
                   "entrance": "E1"
                 }
               ],
               "props_and_labels": [
                 {
-                  "id": "ballots",
-                  "carries_words": "vote",
-                  "text_on_screen": "AYE NAY"
+                  "id": "notice",
+                  "carries_words": "tax break",
+                  "text_on_screen": ""
+                },
+                {
+                  "id": "badge",
+                  "carries_words": "SpaceX workers",
+                  "text_on_screen": ""
                 }
               ],
               "camera": {
                 "move": "locked off",
-                "motivated_by": "Matching the first frame so the loop closes."
+                "motivated_by": "A still frame on two faces so the question sits with the viewer."
               },
-              "carry_into_next_cut": "Loops on the raised gavel into frame 0.",
-              "transition": "loop to frame 0",
+              "carry_into_next_cut": "Ends on the two neighbours facing each other under the posted notice.",
+              "transition": "end card",
               "sound": [
                 {
                   "type": "sfx",
-                  "what": "room tone and wind",
+                  "what": "wind and a flapping sheet of paper",
                   "at_s": 52.11,
-                  "why": "Returns to the opening room."
+                  "why": "The street outside, a new place for the question."
                 }
               ],
               "caption_chunk": "Should they vote on it?"
@@ -863,7 +866,7 @@
   },
   "ending": {
     "last_line_id": "s7-l1",
-    "loops_to_frame_0": "The last frame is the same dais with the gavel raised, which is where frame 0 starts its swing."
+    "loops_to_frame_0": "No loop. The last frame is a new place, the street outside city hall, and holds on the question."
   },
   "length_s": 56.58
 }

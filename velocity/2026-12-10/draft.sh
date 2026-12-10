@@ -7,6 +7,7 @@ set -u
 DAY="${DAY:?}"
 ROOT="out/velocity/$DAY"
 POSTS="${POSTS:-1 2 3}"
+# set -e inside the subshell only works when the subshell is not on the left of || or &&.
 fail=0
 for n in $POSTS; do
   d="$ROOT/$n"; eid="velocity-$DAY-$n"
@@ -49,6 +50,8 @@ PY
     python3 scripts/video_gate.py frames "$d/animatic.mp4" --out "$d/animatic_frames" || true
     python3 scripts/video_fix.py check "$d/animatic.mp4" --facts "$d/animatic.json" --out "$d/animatic_fix.json" --words "$d/words.json" || true
     rm -rf "$tmp"
-  ) || { echo "post $n FAILED"; fail=1; }
+  )
+  rc=$?
+  if [ $rc -ne 0 ]; then echo "post $n FAILED ($rc)"; fail=1; fi
 done
 exit $fail

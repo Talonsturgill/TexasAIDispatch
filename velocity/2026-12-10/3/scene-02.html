@@ -307,7 +307,7 @@ function fkRight(p, aU, aF, aH, reach) {
 }
 /* The gavel arm from the strike (0) to straight up (1), kept clear of the next chair. */
 function gavelArm(r) {
-  return [10 - 180 * r, -70 + 60 * r - 40 * Math.sin(Math.PI * r), -40 + 60 * r];
+  return [45 - 215 * r, -100 + 90 * r - 40 * Math.sin(Math.PI * r), -45 + 65 * r];
 }
 function gavelIn(p) {
   var g = el("g", {}, p.R.hand);

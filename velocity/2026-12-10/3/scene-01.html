@@ -307,7 +307,7 @@ function fkRight(p, aU, aF, aH, reach) {
 }
 /* The gavel arm from the strike (0) to straight up (1), kept clear of the next chair. */
 function gavelArm(r) {
-  return [10 - 180 * r, -70 + 60 * r - 40 * Math.sin(Math.PI * r), -40 + 60 * r];
+  return [45 - 215 * r, -100 + 90 * r - 40 * Math.sin(Math.PI * r), -45 + 65 * r];
 }
 function gavelIn(p) {
   var g = el("g", {}, p.R.hand);
@@ -324,12 +324,9 @@ function build() {
   var svg = document.getElementById("art");
   S.set = chamber(svg);
   dais(svg);
-  S.L = person(svg, 230, 880, 1.15, Object.assign({cut: 96}, PEOPLE.L));
-  S.C = person(svg, 540, 880, 1.15, Object.assign({cut: 96, badge: P.mudShade, badgeDrop: 30}, PEOPLE.C));
-  S.R = person(svg, 860, 880, 1.15, Object.assign({cut: 96, badge: P.mudShade, badgeDrop: 30}, PEOPLE.R));
-  gavelIn(S.C);
+  // everything on the desk first, so every hand rests on top of the papers
   // the sound block where the strike lands, placed by the arm's own reach
-  var hit = fkRight(S.C, 10, -70, -40, 88);
+  var hit = fkRight({x: 540, y: 880, s: 1.15}, 45, -100, -45, 88);
   S.block = el("g", {}, svg);
   el("ellipse", {cx: hit[0], cy: hit[1] + 30, rx: 50, ry: 9, fill: P.saltShade}, S.block);
   el("rect", {x: hit[0] - 40, y: hit[1] + 8, width: 80, height: 22, rx: 6, fill: P.mud, stroke: P.ink, "stroke-width": LW}, S.block);
@@ -349,12 +346,16 @@ function build() {
   el("path", {d: "M250 1010 L250 1052", stroke: P.ink, "stroke-width": 2}, S.copy);
   S.page = el("path", {d: "", fill: P.wall, stroke: P.ink, "stroke-width": 2.6, "stroke-linejoin": "round"}, S.copy);
   S.pageLine = el("path", {d: "", stroke: P.wallShade, "stroke-width": 4}, S.copy);
-  // the right commissioner's microphone
-  S.mic = el("g", {transform: "translate(110 0)"}, svg);
-  el("path", {d: "M760 1050 C756 1010 752 990 740 962", stroke: P.ink, "stroke-width": 5, fill: "none"}, S.mic);
-  el("rect", {x: 724, y: 940, width: 28, height: 34, rx: 12, fill: P.nightShade, stroke: P.ink, "stroke-width": 2.6}, S.mic);
-  el("rect", {x: 740, y: 1044, width: 44, height: 14, rx: 4, fill: P.nightShade, stroke: P.ink, "stroke-width": 2.4}, S.mic);
-  S.micLight = el("rect", {x: 768, y: 1048, width: 10, height: 6, fill: P.wall}, S.mic);
+  S.L = person(svg, 230, 880, 1.15, Object.assign({cut: 96}, PEOPLE.L));
+  S.C = person(svg, 540, 880, 1.15, Object.assign({cut: 96, badge: P.mudShade, badgeDrop: 30}, PEOPLE.C));
+  S.R = person(svg, 860, 880, 1.15, Object.assign({cut: 96, badge: P.mudShade, badgeDrop: 30}, PEOPLE.R));
+  gavelIn(S.C);
+  // the right commissioner's microphone on his right, clear of his badge; his right hand holds its stem
+  S.mic = el("g", {}, svg);
+  el("rect", {x: 910, y: 1056, width: 48, height: 14, rx: 4, fill: P.nightShade, stroke: P.ink, "stroke-width": 2.4}, S.mic);
+  el("path", {d: "M934 1058 C930 1010 918 976 904 950", stroke: P.ink, "stroke-width": 5, fill: "none"}, S.mic);
+  el("rect", {x: 886, y: 914, width: 28, height: 34, rx: 12, fill: P.nightShade, stroke: P.ink, "stroke-width": 2.6, transform: "rotate(-20 900 931)"}, S.mic);
+  S.micLight = el("rect", {x: 942, y: 1060, width: 10, height: 6, fill: P.wall}, S.mic);
   daisFront(svg);
   chip(svg, "$24B INITIAL PHASES", "CITY NOTICE", 150, 226);
   words(KICK, HOOK);
@@ -381,12 +382,12 @@ function frame(t) {
   pose(S.C, t, {seed: 1, rU: A[0], rF: A[1], rH: A[2], lU: 18, lF: -78, mouth: talk(t, PEAK.strike + 0.4, PEAK.strike + 2.2, 1),
     headR: -4 * Ease.bump(t, PEAK.strike - 0.6, PEAK.strike + 0.6), badgeR: 5 * wave(t, 1.9)});
   attr(S.stamp, "opacity", t >= PEAK.strike ? 1 : 0);
-  // left: reads, turning pages with the right hand
-  pose(S.L, t, {seed: 2, lU: 16, lF: -80, rU: -22, rF: 70 - 34 * Math.sin(Math.PI * u), headR: 3, headY: 4,
+  // left: reads, the right hand riding the turning page from the right leaf to the left, always on the desk
+  pose(S.L, t, {seed: 2, lU: 16, lF: -80, rU: -45 + 17 * u, rF: 100 - 2 * u - 6 * Math.sin(Math.PI * u), headR: 3, headY: 4,
     mouth: 0.1});
-  // right: speaks into the microphone, the hand turning on the point
+  // right: speaks into the microphone, his right hand on its stem, his left resting on the desk
   var g = wave(t, 1.7, 0.2);
-  pose(S.R, t, {seed: 3, lU: 24, lF: -84, rU: -30 - 8 * g, rF: 96 + 16 * g, rH: -20 + 14 * wave(t, 0.85), headR: -6, headX: -4,
+  pose(S.R, t, {seed: 3, lU: -12, lF: -48 + 3 * wave(t, 2.6), rU: -45 - 2 * g, rF: 100 + 3 * g, rH: -10, headR: 6, headX: 4,
     mouth: talk(t, 0.0, PEAK.strike - 0.5, 3) + talk(t, PEAK.billion - 0.4, 12, 5) * 0.8, badgeR: 6 * wave(t, 2.3, 0.4)});
   attr(S.micLight, "fill", (t < PEAK.strike - 0.5 || t > PEAK.billion - 0.4) ? P.orange : P.wallShade);
 }

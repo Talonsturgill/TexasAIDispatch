@@ -307,7 +307,7 @@ function fkRight(p, aU, aF, aH, reach) {
 }
 /* The gavel arm from the strike (0) to straight up (1), kept clear of the next chair. */
 function gavelArm(r) {
-  return [10 - 180 * r, -70 + 60 * r - 40 * Math.sin(Math.PI * r), -40 + 60 * r];
+  return [45 - 215 * r, -100 + 90 * r - 40 * Math.sin(Math.PI * r), -45 + 65 * r];
 }
 function gavelIn(p) {
   var g = el("g", {}, p.R.hand);
@@ -372,16 +372,19 @@ function build() {
     {skin: "#A06A49", skinShade: "#855437", hair: "#231A15", style: "curly", jacket: P.night, jacketShade: P.nightShade, shirt: P.salt},
     {skin: "#CF9A74", skinShade: "#B27F5B", hair: "#4A3A2C", style: "short", beard: true, jacket: P.teal, jacketShade: P.tealShade, shirt: P.wall, tie: P.mud}
   ];
-  S.P = [];
-  [205, 372, 540, 708, 875].forEach(function (x, i) {
+  [205, 372, 540, 708, 875].forEach(function (x) {
     el("rect", {x: x - 74, y: 812, width: 148, height: 178, rx: 16, fill: P.nightShade, stroke: P.ink, "stroke-width": 2.4}, svg);
-    S.P.push(person(svg, x, 914, 0.8, Object.assign({cut: 96}, looks[i])));
   });
-  // the request folder in front of the centre seat; NO HEARING lands on "hearing"
+  // the request folder in front of the centre seat, on the bench before the people so the judge's hands rest on it
   el("ellipse", {cx: 540, cy: 1066, rx: 120, ry: 10, fill: P.saltShade}, svg);
   S.folder = el("g", {}, svg);
   el("path", {d: "M440 1010 L640 1010 L656 1056 L424 1056 Z", fill: P.salt, stroke: P.ink, "stroke-width": LW, "stroke-linejoin": "round"}, S.folder);
   el("path", {d: "M450 1004 L630 1004 L644 1046 L436 1046 Z", fill: P.wall, stroke: P.ink, "stroke-width": 2.6, "stroke-linejoin": "round"}, S.folder);
+  S.P = [];
+  [205, 372, 540, 708, 875].forEach(function (x, i) {
+    S.P.push(person(svg, x, 914, 0.8, Object.assign({cut: 96}, looks[i])));
+  });
+  // NO HEARING lands on "hearing", above the judge's hands
   S.stamp = el("g", {opacity: 0}, svg);
   el("rect", {x: 462, y: 1012, width: 160, height: 30, fill: "none", stroke: P.orange, "stroke-width": 4, transform: "rotate(-4 542 1027)"}, S.stamp);
   txt(S.stamp, 542, 1036, "NO HEARING", {"font-family": "Archivo", "font-weight": 800, "font-stretch": "70%", "font-size": 24, fill: P.orange, "text-anchor": "middle", transform: "rotate(-4 542 1027)"});
@@ -412,8 +415,8 @@ function frame(t) {
     var toward = (i < 2 ? 5 : i > 2 ? -5 : 0) * Ease.io(seg(t, 0.3 + i * 0.15, 1.4 + i * 0.15));
     var talking = i === 2 ? talk(t, 0, PEAK.hearing - 0.2, 7) : (i === 1 || i === 3 ? talk(t, PEAK.vote - 1.2, PEAK.vote + 1.6, i) * 0.7 : 0.1);
     pose(p, t, {seed: i + 4, headR: toward + 2 * wave(t, 2.6, i * 0.3), mouth: talking,
-      lU: 18, lF: -70 + (i === 2 ? -10 * push : 6 * wave(t, 1.9, i * 0.2)),
-      rU: -18, rF: 70 + (i === 2 ? 10 * push : 6 * wave(t, 2.1, i * 0.25))});
+      lU: i === 2 ? 18 : 8, lF: i === 2 ? -58 - 6 * push : -56 + 5 * wave(t, 1.9, i * 0.2),
+      rU: i === 2 ? -18 : -8, rF: i === 2 ? 58 + 6 * push : 56 + 5 * wave(t, 2.1, i * 0.25)});
   });
 }
 rig(12, build, frame);

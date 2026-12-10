@@ -307,7 +307,7 @@ function fkRight(p, aU, aF, aH, reach) {
 }
 /* The gavel arm from the strike (0) to straight up (1), kept clear of the next chair. */
 function gavelArm(r) {
-  return [10 - 180 * r, -70 + 60 * r - 40 * Math.sin(Math.PI * r), -40 + 60 * r];
+  return [45 - 215 * r, -100 + 90 * r - 40 * Math.sin(Math.PI * r), -45 + 65 * r];
 }
 function gavelIn(p) {
   var g = el("g", {}, p.R.hand);
@@ -320,23 +320,40 @@ function gavelIn(p) {
 
 var PEAK = {work: 1.9, mayor: 3.61};
 var S = {};
+var K = 1.45, NY = 790;           // the camera moves in: bigger people, the window gone, the back wall behind them
 function build() {
   var svg = document.getElementById("art");
-  S.set = chamber(svg);
-  dais(svg);
-  // closer on the same three seats: two lanyards in the accent, one without
-  S.L = person(svg, 230, 880, 1.15, Object.assign({cut: 96}, PEOPLE.L));
-  S.C = person(svg, 540, 880, 1.15, Object.assign({cut: 96}, PEOPLE.C));
-  S.R = person(svg, 860, 880, 1.15, Object.assign({cut: 96}, PEOPLE.R));
-  // each wears a work badge: the ID card turning on its clip, front then back
+  el("rect", {x: 0, y: 0, width: 1080, height: 1350, fill: P.night}, svg);
+  // the chamber's back wall seen close: plaster, a wood rail, a framed print of the launch tower at night
+  el("rect", {x: 0, y: 226, width: 1080, height: 900, fill: P.wall}, svg);
+  el("rect", {x: 0, y: 500, width: 1080, height: 14, fill: P.wallShade, stroke: P.ink, "stroke-width": 2}, svg);
+  el("rect", {x: 0, y: 514, width: 1080, height: 520, fill: P.wallShade}, svg);
+  for (var v = 0; v < 7; v++) el("path", {d: "M" + (90 + v * 150) + " 514 V1034", stroke: P.wall, "stroke-width": 4}, svg);
+  var fr = el("g", {}, svg);
+  el("rect", {x: 400, y: 304, width: 280, height: 170, fill: P.salt, stroke: P.ink, "stroke-width": LW}, fr);
+  el("rect", {x: 416, y: 320, width: 248, height: 138, fill: P.night, stroke: P.ink, "stroke-width": 2}, fr);
+  el("path", {d: "M416 430 H664 V458 H416 Z", fill: P.saltShade}, fr);
+  el("path", {d: "M584 430 L587 352 L603 352 L606 430 Z", fill: P.nightShade, stroke: P.ink, "stroke-width": 2}, fr);
+  S.printLight = el("circle", {cx: 595, cy: 346, r: 4, fill: P.wall}, fr);
+  // chair backs, tall and close
+  [185, 540, 895].forEach(function (cx) {
+    el("rect", {x: cx - 150, y: 640, width: 300, height: 420, rx: 30, fill: P.tealShade, stroke: P.ink, "stroke-width": LW}, svg);
+  });
+  // the desk top the hands rest on
+  el("path", {d: "M0 1024 L1080 1024 L1080 1170 L0 1170 Z", fill: P.salt, stroke: P.ink, "stroke-width": LW}, svg);
+  S.L = person(svg, 185, NY, K, Object.assign({cut: 162}, PEOPLE.L));
+  S.C = person(svg, 540, NY, K, Object.assign({cut: 162}, PEOPLE.C));
+  S.R = person(svg, 895, NY, K, Object.assign({cut: 162}, PEOPLE.R));
+  // two of the three wear SpaceX work badges on orange lanyards; the card turns on its clip
   S.cards = [];
-  [[S.C, 540], [S.R, 860]].forEach(function (q) {
-    el("path", {d: "M" + (q[1] - 26) + " 866 L" + (q[1] - 8) + " 900 M" + (q[1] + 26) + " 866 L" + (q[1] + 8) + " 900",
-      stroke: P.orange, "stroke-width": 8, "stroke-linecap": "round"}, svg);
+  [[S.C, 540], [S.R, 895]].forEach(function (q) {
+    var x = q[1];
+    el("path", {d: "M" + (x - 34) + " " + (NY - 20) + " L" + (x - 11) + " " + (NY + 60) + " M" + (x + 34) + " " + (NY - 20) + " L" + (x + 11) + " " + (NY + 60),
+      stroke: P.orange, "stroke-width": 10, "stroke-linecap": "round"}, svg);
     var g = el("g", {}, svg);
     var front = el("g", {}, g);
-    el("rect", {x: -36, y: 0, width: 72, height: 92, rx: 7, fill: P.wall, stroke: P.ink, "stroke-width": LW}, front);
-    el("rect", {x: -26, y: 12, width: 30, height: 34, fill: P.wallShade, stroke: P.ink, "stroke-width": 2.2}, front);
+    el("rect", {x: -36, y: 0, width: 72, height: 92, rx: 7, fill: P.wall, stroke: P.ink, "stroke-width": 2.6}, front);
+    el("rect", {x: -26, y: 12, width: 30, height: 34, fill: P.wallShade, stroke: P.ink, "stroke-width": 2}, front);
     el("circle", {cx: -11, cy: 24, r: 8, fill: P.mud}, front);
     el("path", {d: "M-23 46 C-20 35 -2 35 1 46 Z", fill: P.mud}, front);
     el("rect", {x: 10, y: 15, width: 16, height: 6, fill: P.ink}, front);
@@ -344,36 +361,37 @@ function build() {
     el("rect", {x: -26, y: 56, width: 52, height: 12, fill: P.orange}, front);
     el("rect", {x: -26, y: 76, width: 34, height: 6, fill: P.ink}, front);
     var back = el("g", {}, g);
-    el("rect", {x: -36, y: 0, width: 72, height: 92, rx: 7, fill: P.teal, stroke: P.ink, "stroke-width": LW}, back);
+    el("rect", {x: -36, y: 0, width: 72, height: 92, rx: 7, fill: P.teal, stroke: P.ink, "stroke-width": 2.6}, back);
     el("path", {d: "M-22 24 H22 M-22 42 H22 M-22 60 H14", stroke: P.tealShade, "stroke-width": 6}, back);
-    S.cards.push({g: g, front: front, back: back, x: q[1], y: 898});
+    el("rect", {x: -7, y: -12, width: 14, height: 16, rx: 3, fill: P.wallShade, stroke: P.ink, "stroke-width": 2}, g);
+    S.cards.push({g: g, front: front, back: back, x: x, y: NY + 58});
   });
-  daisFront(svg);
+  // the desk front, close enough that only the top of the panel shows
+  el("rect", {x: 0, y: 1170, width: 1080, height: 180, fill: P.mud, stroke: P.ink, "stroke-width": LW}, svg);
+  el("path", {d: "M0 1186 H1080", stroke: P.mudShade, "stroke-width": 6}, svg);
   chip(svg, "2 OF 3 WORK FOR SPACEX", "NEWSWEEK", 150, 226);
   words(KICK, HOOK);
 }
 function frame(t) {
-  sockAt(S.set, t);
   // the cards turn on their clips; on "work" both swing round to face us and hold, then sway on
   S.cards.forEach(function (c, i) {
     var turn = t < PEAK.work - 0.35 ? Math.cos(2 * Math.PI * (t / 1.3 + i * 0.27)) : 1;
     var settle = Ease.out(seg(t, PEAK.work - 0.35, PEAK.work));
     var sx = t < PEAK.work - 0.35 ? turn : (1 - settle) * Math.cos(2 * Math.PI * ((PEAK.work - 0.35) / 1.3 + i * 0.27)) + settle;
     if (t > PEAK.work + 0.8) sx = Math.cos(0.55 * Math.sin(2 * Math.PI * (t - PEAK.work - 0.8) / (1.7 + i * 0.3)));
-    var sway = 6 * wave(t, 1.6 + i * 0.2, i * 0.3);
-    tr(c.g, c.x, c.y, sway, Math.max(0.04, Math.abs(sx)), 1);
+    var sway = 5 * wave(t, 1.6 + i * 0.2, i * 0.3);
+    tr(c.g, c.x, c.y, sway, 1.4 * Math.max(0.04, Math.abs(sx)), 1.4);
     c.front.setAttribute("visibility", sx >= 0 ? "visible" : "hidden");
     c.back.setAttribute("visibility", sx >= 0 ? "hidden" : "visible");
   });
-  // the left commissioner, the one without a badge, looks across at the others on "work"
+  // the commissioner without a badge looks across at the other two on "work"
   var look = Ease.io(seg(t, PEAK.work - 0.3, PEAK.work + 0.25));
-  pose(S.L, t, {seed: 2, headR: 9 * look, headX: 6 * look, lU: 16, lF: -78, rU: -16, rF: 74 + 10 * wave(t, 2.4),
-    mouth: 0.1});
-  // the mayor in the centre leans in and speaks on "mayor"; the right commissioner turns pages of notes
+  pose(S.L, t, {seed: 2, headR: 8 * look, headX: 5 * look, lU: 6, lF: -52, rU: -6, rF: 52 + 4 * wave(t, 2.4), mouth: 0.1});
+  // the mayor in the centre leans in and speaks on "mayor", the right hand opening off the desk
   var lean = Ease.io(seg(t, PEAK.mayor - 0.4, PEAK.mayor + 0.1));
   pose(S.C, t, {seed: 1, headY: 6 * lean, headR: -3 * lean, mouth: talk(t, PEAK.mayor - 0.1, PEAK.mayor + 2.2, 2),
-    lU: 20 - 6 * lean, lF: -82, rU: -24 - 20 * lean * (0.7 + 0.3 * wave(t, 0.9)), rF: 84 + 26 * lean, rH: 10 * wave(t, 0.8)});
-  pose(S.R, t, {seed: 3, headR: -5, lU: 22, lF: -82 + 8 * wave(t, 1.1), rU: -20, rF: 80 + 12 * wave(t, 1.3, 0.4),
+    lU: 6, lF: -52, rU: -6 - 12 * lean, rF: 52 + 26 * lean * (0.85 + 0.15 * wave(t, 0.9)), rH: -14 * lean});
+  pose(S.R, t, {seed: 3, headR: -4, lU: 6, lF: -52 + 4 * wave(t, 1.1), rU: -6, rF: 52 + 4 * wave(t, 1.3, 0.4),
     mouth: talk(t, 0, PEAK.work - 0.4, 4) * 0.6});
 }
 rig(12, build, frame);

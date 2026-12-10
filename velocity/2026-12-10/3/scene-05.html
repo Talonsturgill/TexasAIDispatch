@@ -307,7 +307,7 @@ function fkRight(p, aU, aF, aH, reach) {
 }
 /* The gavel arm from the strike (0) to straight up (1), kept clear of the next chair. */
 function gavelArm(r) {
-  return [10 - 180 * r, -70 + 60 * r - 40 * Math.sin(Math.PI * r), -40 + 60 * r];
+  return [45 - 215 * r, -100 + 90 * r - 40 * Math.sin(Math.PI * r), -45 + 65 * r];
 }
 function gavelIn(p) {
   var g = el("g", {}, p.R.hand);
@@ -374,7 +374,7 @@ function frame(t) {
   // the sledge swings in a steady rhythm and lands its hardest blow on "roads"
   var period = 1.4, ph = ((t - PEAK.roads) % period + period) % period;
   var lift = ph < 0.95 ? Ease.io(ph / 0.95) : 1 - Ease.inn((ph - 0.95) / 0.45);
-  pose(S.W, t, {seed: 6, rU: -40 - 110 * lift, rF: 20 - 40 * lift, rH: -30 + 10 * lift, lU: -14 - 70 * lift, lF: 60 - 20 * lift,
+  pose(S.W, t, {seed: 6, rU: -40 - 110 * lift, rF: 20 - 40 * lift, rH: -30 + 10 * lift, lU: 8 + 6 * lift, lF: -10 - 8 * lift,
     headR: -6 + 4 * lift, mouth: 0.15 + 0.3 * Ease.bump(ph, 1.3, 1.4)});
   var sink = Math.min(1, Math.max(0, (t - 0.5) / (PEAK.roads + 0.2))) * 18;
   tr(S.stake, 0, sink + 4 * Ease.bump(ph, 1.32, 1.4), 0);

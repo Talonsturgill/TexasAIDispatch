@@ -307,7 +307,7 @@ function fkRight(p, aU, aF, aH, reach) {
 }
 /* The gavel arm from the strike (0) to straight up (1), kept clear of the next chair. */
 function gavelArm(r) {
-  return [10 - 180 * r, -70 + 60 * r - 40 * Math.sin(Math.PI * r), -40 + 60 * r];
+  return [45 - 215 * r, -100 + 90 * r - 40 * Math.sin(Math.PI * r), -45 + 65 * r];
 }
 function gavelIn(p) {
   var g = el("g", {}, p.R.hand);
@@ -325,14 +325,21 @@ function build() {
   el("rect", {x: 0, y: 0, width: 1080, height: 1350, fill: P.night}, svg);
   // a kitchen in Starbase at night: window onto the tower, a table, the tax bill
   el("rect", {x: 0, y: 226, width: 1080, height: 700, fill: P.teal}, svg);
-  el("rect", {x: 600, y: 270, width: 400, height: 340, fill: P.night, stroke: P.wall, "stroke-width": 12}, svg);
-  el("path", {d: "M820 600 L826 380 L858 380 L864 600 Z", fill: P.nightShade, stroke: P.ink, "stroke-width": 2.6}, svg);
-  S.tower = el("circle", {cx: 842, cy: 370, r: 8, fill: P.wall, stroke: P.ink, "stroke-width": 2}, svg);
-  el("path", {d: "M600 520 L1000 520 L1000 604 L600 604 Z", fill: P.salt}, svg);
-  el("path", {d: "M800 270 V610 M600 440 H1000", stroke: P.wall, "stroke-width": 10}, svg);
+  // the window sits below the label chip so the chip never covers its frame
+  var wg = el("g", {transform: "translate(0 70)"}, svg);
+  el("rect", {x: 600, y: 270, width: 400, height: 340, fill: P.night, stroke: P.wall, "stroke-width": 12}, wg);
+  el("path", {d: "M820 600 L826 380 L858 380 L864 600 Z", fill: P.nightShade, stroke: P.ink, "stroke-width": 2.6}, wg);
+  S.tower = el("circle", {cx: 842, cy: 370, r: 8, fill: P.wall, stroke: P.ink, "stroke-width": 2}, wg);
+  el("path", {d: "M600 520 L1000 520 L1000 604 L600 604 Z", fill: P.salt}, wg);
+  el("path", {d: "M800 270 V610 M600 440 H1000", stroke: P.wall, "stroke-width": 10}, wg);
   // the resident at the table, mug in one hand
   el("path", {d: "M0 990 L1080 990 L1080 1350 L0 1350 Z", fill: P.mud, stroke: P.ink, "stroke-width": LW}, svg);
   el("path", {d: "M0 1010 H1080", stroke: P.mudShade, "stroke-width": 5}, svg);
+  // the tax bill: three lines, city, county, school
+  el("ellipse", {cx: 620, cy: 1268, rx: 230, ry: 14, fill: P.mudShade}, svg);
+  el("path", {d: "M430 1040 L790 1040 L820 1262 L400 1262 Z", fill: P.wall, stroke: P.ink, "stroke-width": LW, "stroke-linejoin": "round"}, svg);
+  el("rect", {x: 440, y: 1054, width: 150, height: 14, fill: P.wallShade}, svg);
+  // the resident comes after the bill, so her hands rest on the paper instead of sliding under it
   S.Rz = person(svg, 760, 900, 1.12, {skin: "#D8A07A", skinShade: "#BB845F", hair: "#5A3B26", style: "long", jacket: P.wallShade,
     jacketShade: P.saltShade, shirt: P.salt, cut: 80});
   // the mug and its steam
@@ -341,10 +348,6 @@ function build() {
   el("path", {d: "M968 1006 C996 1006 996 1042 965 1042", fill: "none", stroke: P.ink, "stroke-width": 5}, svg);
   S.steam = [el("path", {fill: "none", stroke: P.wallShade, "stroke-width": 6, "stroke-linecap": "round"}, svg),
              el("path", {fill: "none", stroke: P.wallShade, "stroke-width": 6, "stroke-linecap": "round"}, svg)];
-  // the tax bill: three lines, city, county, school
-  el("ellipse", {cx: 620, cy: 1268, rx: 230, ry: 14, fill: P.mudShade}, svg);
-  el("path", {d: "M430 1040 L790 1040 L820 1262 L400 1262 Z", fill: P.wall, stroke: P.ink, "stroke-width": LW, "stroke-linejoin": "round"}, svg);
-  el("rect", {x: 440, y: 1054, width: 150, height: 14, fill: P.wallShade}, svg);
   S.rows = [];
   [["CITY", 1110], ["COUNTY", 1166], ["SCHOOL", 1222]].forEach(function (q, i) {
     txt(svg, 436 - i * 6, q[1], q[0], {"font-family": "JetBrains Mono", "font-weight": 700, "font-size": 30, fill: P.ink});
