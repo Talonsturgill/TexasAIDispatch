@@ -43,3 +43,34 @@ Answers to room/r2-judge.md. Scenes patched by _build/patch_scenes_r3.py (from _
 - `director_room.py check scene_plan.json --script vo_script.txt`: lists only ["room", "the plan never went through the room"]. --plan-only: ok.
 - node --check, the two-run determinism test (_build/rig_test_r2.js) and librsvg previews pass on all six scenes. velocity scene_problems lists nothing for the new kickers.
 - The plates, PNGs and animatic in P are stale and need a re-render.
+
+## Round 4 pass, answers to room/r3-judge.md
+Scenes 3 to 5 patched in place (backup in _build/r3_backup). Plan changed by _build/plan_r4.py. copy.json, vo_script.txt and the timing are unchanged.
+- **T5. Accept.** Each first label line (scene-03 WEAK SPOTS IN SOME MATH, scene-04 8.1% DROP / 8.1% DROP, DECEMBER 4, scene-05 52% OF THE FIRST PRICE) goes from #D63A25 to #FF6B4F, which gives 5.93:1 on the label's #1F1D24 (it was 3.57:1). The left bar stays #D63A25. The OPENAI and ANTHROPIC plates keep their #1F1D24 fill, so the cream #EFE6D2 text is 13.43:1 (it was 3.77:1 on red). The stamp shows each plate lighting up.
+- **T5, every other text in the rigs, computed (WCAG relative luminance).** The second label lines and the $47,804 readout are cream on #1F1D24, 13.43:1. The split-flap digits are cream on #2B2932, 11.54:1. $10 MILLION (s1 and s6), HB 815, YOUR CITY, NOV/OCT 2025 are #1F1D24 on #EFE6D2, 13.43:1. No text in the rigs is red anywhere now. The kicker, headline and captions come from the engine (deck_reel.text_layers, render_band), so I did not change them.
+- **P4. Accept.** Every element in every shot is now listed. I checked each shot's framing in the HTML camera and in my frame grabs at 2.0, 4.8, 8.0, 12.0, 15.5, 18.5, 23.0, 25.5, 28.0, 32.5, 35.0, 37.8 and 39.8 s.
+  - The kicker is now listed in s1-b, s2-b, s3-b, s4-b, s5-b, s6-b and s6-c. Its carries_words are words of each shot's own line, because the check needs that: State (Texas), That (the first buy), OpenAI and Anthropic made the models (c6: the NSA named those models), That (the sell-off), About half (dated December 8), and it (your city).
+  - s1-a gets money-stack and loose-bills.
+  - s1-b gets money-stack, tag-10m, ghost-outline and the kicker.
+  - s2-a gets stamp (with its pad) and check-mark.
+  - s2-b gets torn-page and the kicker.
+  - s3-a gets lock.
+  - s3-b gets lock, tiles, crack and the kicker.
+  - s4-a gets ticker.
+  - s4-b gets ticker-step, sell-keys and the kicker. I also added traders as a character, because the close framing keeps their bodies, arms and hands in frame (frame 25.5).
+  - s5-a gets dial, lost-arc and mark.
+  - s5-b gets needle, hub-coin, dial, lost-arc and the kicker.
+  - s6-a gets table.
+  - s6-b gets the kicker.
+  - s6-c gets money-stack, ghost-outline and the kicker.
+  - Wall and floor are set, not props.
+  - s1-a's text now says the hands ease open still holding the half stack. s6-b's removed_and_why no longer claims a false length rank.
+- **One signal per key word. Accept, rig change.**
+  - "weak" and "Anthropic": the lock jolt is gone on both. The red tile and its crack carry each word, plus the plate stamping in on "Anthropic".
+  - "OpenAI" and "Anthropic": the lens flashes are gone. They now flash only on "models".
+  - "Anthropic": the plate no longer turns red.
+  - "first": only the bar pops. The mark stays dark and the lost arc keeps its 18 px width.
+  - s3-a, s3-b and s5-b what_the_viewer_sees now match the rigs.
+- **Sound effects. Left as they are.** scripts/deck_reel.py has no effects or SFX path, so the plan's seven effects stay unrendered. That is engine work.
+- **Checks.** node --check passes on all six scenes. The two-run determinism test (_build/rig_test_r2.js) says deterministic for all six. `timing` returns ok with no problems. The full `check` lists only ["room", "the plan never went through the room"]. The plates, PNGs and animatic are stale and need a re-render.
+- r5: scene-03 nameplates now fade in flat over 0.15 s starting 0.22 s after each probe hit (OAI+0.22, ANT+0.22), no scale pop, per r3-judge-recheck fix (P6). Positions unchanged (T4).

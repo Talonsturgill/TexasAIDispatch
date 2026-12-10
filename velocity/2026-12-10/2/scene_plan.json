@@ -73,7 +73,7 @@
        "start_s": 0.0,
        "duration_s": 3.95,
        "framing": "medium wide, two hands on the banded stack, tag above",
-       "what_the_viewer_sees": "Two hands grip a banded stack of state bills under a $10 MILLION tag, loose bills already fluttering off the top; a red cut runs across the middle and the top half breaks loose and drops out of frame, leaving a dashed red outline of the full stack. The tag jolts once on '$10 million', and on 'How?' the empty outline flashes and the hands open, empty. Nothing else stands in the frame.",
+       "what_the_viewer_sees": "Two hands grip a banded stack of state bills under a $10 MILLION tag, loose bills already fluttering off the top; a red cut runs across the middle and the top half breaks loose and drops out of frame, leaving a dashed red outline of the full stack. The tag jolts once on '$10 million', and on 'How?' the empty outline flashes and the hands ease open a little, still holding the half stack. Nothing else stands in the frame.",
        "what_it_adds_beyond_the_words": "How big the loss is, drawn as an empty red outline where the upper half of the bills stood, and whose money it was through the state's hands that cannot hold it together.",
        "action": {
         "who": "money-stack",
@@ -121,6 +121,18 @@
          "carries_words": "Texas",
          "text_on_screen": "TEXAS",
          "note": "drawn by the engine from copy.json for the whole scene; its words are the headline's first words, spoken within 1 s of the scene start"
+        },
+        {
+         "id": "money-stack",
+         "carries_words": "$10 million",
+         "text_on_screen": "",
+         "note": "r4: the banded stack of state bills the hands hold; its top half breaks off on 'half'"
+        },
+        {
+         "id": "loose-bills",
+         "carries_words": "lost",
+         "text_on_screen": "",
+         "note": "r4: the three bills already fluttering off the top from frame 0"
         }
        ],
        "camera": {
@@ -194,6 +206,30 @@
          "id": "bills",
          "carries_words": "money",
          "text_on_screen": ""
+        },
+        {
+         "id": "money-stack",
+         "carries_words": "money",
+         "text_on_screen": "",
+         "note": "r4: the half stack the bills slide off"
+        },
+        {
+         "id": "tag-10m",
+         "carries_words": "State money",
+         "text_on_screen": "$10 MILLION",
+         "note": "r4: still in the strip from s1-a; it names how much state money"
+        },
+        {
+         "id": "ghost-outline",
+         "carries_words": "money",
+         "text_on_screen": "",
+         "note": "r4: the dashed red outline of the full stack stays around the half stack"
+        },
+        {
+         "id": "kicker",
+         "carries_words": "State",
+         "text_on_screen": "TEXAS",
+         "note": "drawn by the engine from copy.json for the whole scene, so it is on screen in this shot too; the state in 'State money' is Texas"
         }
        ],
        "camera": {
@@ -281,6 +317,18 @@
          "carries_words": "First buy",
          "text_on_screen": "FIRST BUY",
          "note": "drawn by the engine from copy.json for the whole scene; its words are the headline's first words, spoken within 1 s of the scene start"
+        },
+        {
+         "id": "stamp",
+         "carries_words": "First buy",
+         "text_on_screen": "",
+         "note": "r4: the inked stamp and its pad on the counter; the clerk carries it to the ticket"
+        },
+        {
+         "id": "check-mark",
+         "carries_words": "First buy",
+         "text_on_screen": "",
+         "note": "r4: the red check the stamp leaves on the ticket on 'coin', the buy recorded"
         }
        ],
        "camera": {
@@ -346,6 +394,18 @@
          "id": "ring",
          "carries_words": "2025",
          "text_on_screen": ""
+        },
+        {
+         "id": "torn-page",
+         "carries_words": "November 2025",
+         "text_on_screen": "",
+         "note": "r4: the OCT 2025 page the hand rips away to show NOV 2025; its words go as it rips"
+        },
+        {
+         "id": "kicker",
+         "carries_words": "That",
+         "text_on_screen": "FIRST BUY",
+         "note": "drawn by the engine from copy.json for the whole scene, so it is on screen in this shot too; 'That' is the first buy"
         }
        ],
        "camera": {
@@ -382,7 +442,7 @@
        "start_s": 13.18,
        "duration_s": 3.75,
        "framing": "medium, padlock in the centre, AI machine probes",
-       "what_the_viewer_sees": "A padlock with four tiles of code marks across its body; a faceless AI machine on the left reaches its probe from tile to tile and lands on one that turns red, and a crack runs down the lock as it jolts; the sourced label stamps into the strip above. Only this one machine stands in the frame; the right of the lock is open wall.",
+       "what_the_viewer_sees": "A padlock with four tiles of code marks across its body; a faceless AI machine on the left reaches its probe from tile to tile and lands on one that turns red, and a crack runs down the lock; the sourced label stamps into the strip above. Only this one machine stands in the frame; the right of the lock is open wall.",
        "what_it_adds_beyond_the_words": "What 'weak spots in encryption' looks like, one tile of the lock's math giving way under a machine's probe, with the claim tied to the NSA through AP on screen.",
        "action": {
         "who": "ai-model",
@@ -428,6 +488,12 @@
          "carries_words": "NSA",
          "text_on_screen": "NSA",
          "note": "drawn by the engine from copy.json for the whole scene; its words are the headline's first words, spoken within 1 s of the scene start"
+        },
+        {
+         "id": "lock",
+         "carries_words": "encryption",
+         "text_on_screen": "",
+         "note": "r4: the padlock that holds the four tiles"
         }
        ],
        "camera": {
@@ -464,7 +530,7 @@
        "start_s": 16.93,
        "duration_s": 3.12,
        "framing": "wide, the lock between two machines, nameplates below",
-       "what_the_viewer_sees": "The frame pulls back: a second AI machine stands on the right of the lock. On 'OpenAI' a nameplate OPENAI stamps into the strip on the left and the left machine taps its red tile; the right machine's probe reaches in, tests tile four once, lifts, and on 'Anthropic' drives onto it as it turns red and the ANTHROPIC plate stamps in on the right. On 'models' both lenses flash red together.",
+       "what_the_viewer_sees": "The frame pulls back: a second AI machine stands on the right of the lock. On 'OpenAI' a dark nameplate OPENAI stamps into the strip on the left and the left machine taps its red tile; the right machine's probe reaches in, tests tile four once, lifts, and on 'Anthropic' drives onto it as it turns red, a second crack runs down the lock and the dark ANTHROPIC plate stamps in on the right. On 'models' both lenses flash red together.",
        "what_it_adds_beyond_the_words": "That two separate companies' models found the flaws, each machine with its own plate and its own red tile, so the finding is not one lab's.",
        "action": {
         "who": "ai-model-b",
@@ -509,6 +575,30 @@
          "id": "machines",
          "carries_words": "models",
          "text_on_screen": ""
+        },
+        {
+         "id": "lock",
+         "carries_words": "the models",
+         "text_on_screen": "",
+         "note": "r4: the lock the models probe; the line names whose models they are"
+        },
+        {
+         "id": "tiles",
+         "carries_words": "Anthropic",
+         "text_on_screen": "",
+         "note": "r4: the four tiles; the first stays red and tile four turns red on 'Anthropic'"
+        },
+        {
+         "id": "crack",
+         "carries_words": "Anthropic",
+         "text_on_screen": "",
+         "note": "r4: the first crack stays and a second runs down the lock on 'Anthropic'"
+        },
+        {
+         "id": "kicker",
+         "carries_words": "OpenAI and Anthropic made the models",
+         "text_on_screen": "NSA",
+         "note": "drawn by the engine from copy.json for the whole scene, so it is on screen in this shot too; the NSA statement named OpenAI's and Anthropic's models (c6), so it still attributes this line"
         }
        ],
        "camera": {
@@ -594,6 +684,12 @@
          "carries_words": "Traders",
          "text_on_screen": "TRADERS",
          "note": "drawn by the engine from copy.json for the whole scene; its words are the headline's first words, spoken within 1 s of the scene start"
+        },
+        {
+         "id": "ticker",
+         "carries_words": "Bitcoin",
+         "text_on_screen": "",
+         "note": "r4: the line on the desk-front ticker, already sliding from frame 0"
         }
        ],
        "camera": {
@@ -630,7 +726,7 @@
        "start_s": 24.9,
        "duration_s": 1.35,
        "framing": "insert, the ticker",
-       "what_the_viewer_sees": "Close on the ticker as the red step scrolls left; on 'December' a red date pin drops onto the step and the label in the strip gains its date, reading 8.1% DROP, DECEMBER 4 · ASSOCIATED PRESS.",
+       "what_the_viewer_sees": "Close on the desk front: the traders' hands stay on the sunk red sell keys above the ticker as the red step scrolls left; on 'December' a red date pin drops onto the step and the label in the strip gains its date, reading 8.1% DROP, DECEMBER 4 · ASSOCIATED PRESS.",
        "what_it_adds_beyond_the_words": "Which step on the line the date belongs to, pinned on the drop itself, and that the Associated Press dates the 8.1 percent fall.",
        "action": {
         "who": "date-pin",
@@ -638,7 +734,19 @@
         "peak_s": 25.33,
         "peak_word": "December"
        },
-       "characters": [],
+       "characters": [
+        {
+         "cast_id": "traders",
+         "acts_on_words": "That",
+         "verb": "keep their hands clamped on the sunk sell keys",
+         "pose_card_meaning": "shock, held",
+         "entrance": "E1",
+         "objective": "Hold their sell orders in.",
+         "obstacle": "The drop they sold into is already done.",
+         "reacts_to": "the red step they caused scrolling past",
+         "note": "r4: the close framing keeps their bodies, arms and hands above the desk in frame; faces are above it"
+        }
+       ],
        "props_and_labels": [
         {
          "id": "pin",
@@ -650,6 +758,24 @@
          "carries_words": "December 4",
          "text_on_screen": "8.1% DROP, DECEMBER 4 · ASSOCIATED PRESS",
          "note": "r3: the date is added to the label on 'December' (25.33), not shown before it is spoken (P4)"
+        },
+        {
+         "id": "ticker-step",
+         "carries_words": "That",
+         "text_on_screen": "",
+         "note": "r4: the red step scrolling left is what 'That' points to"
+        },
+        {
+         "id": "sell-keys",
+         "carries_words": "That",
+         "text_on_screen": "",
+         "note": "r4: the sunk red keys on the desk above the ticker, the selling 'That' points to"
+        },
+        {
+         "id": "kicker",
+         "carries_words": "That",
+         "text_on_screen": "TRADERS",
+         "note": "drawn by the engine from copy.json for the whole scene, so it is on screen in this shot too; 'That' is the traders' sell-off"
         }
        ],
        "camera": {
@@ -718,6 +844,24 @@
          "carries_words": "December 8",
          "text_on_screen": "DECEMBER 8",
          "note": "drawn by the engine from copy.json for the whole scene; its words are the headline's first words, spoken within 1 s of the scene start"
+        },
+        {
+         "id": "dial",
+         "carries_words": "a coin was",
+         "text_on_screen": "",
+         "note": "r4: the brass dial with its tick marks and the stand of the readout"
+        },
+        {
+         "id": "lost-arc",
+         "carries_words": "$47,804",
+         "text_on_screen": "",
+         "note": "r4: the red arc the needle trails from the first-buy mark down to $47,804"
+        },
+        {
+         "id": "mark",
+         "carries_words": "was",
+         "text_on_screen": "",
+         "note": "r4: the first-buy tick, what a coin was at the start"
         }
        ],
        "camera": {
@@ -754,7 +898,7 @@
        "start_s": 30.9,
        "duration_s": 3.16,
        "framing": "insert, readout and two bars on the dial face",
-       "what_the_viewer_sees": "Close on the dial face: a full brass bar for the first price, and under it a red bar that fills to 52 percent on 'half'. On 'first' the first-buy bar pops, the first-buy mark on the dial turns red and the lost arc thickens; the sourced label stamps into the strip on 'price'.",
+       "what_the_viewer_sees": "Close on the dial face: the needle, the hub coin and the red arc stay in frame; a full brass bar for the first price, and under it a red bar that fills to 52 percent on 'half'. On 'first' the first-buy bar pops once; the sourced label stamps into the strip on 'price'.",
        "what_it_adds_beyond_the_words": "The exact share, 52 percent, as two bars side by side, and that the Texas Tribune is the source, so 'about half' is checkable at a glance.",
        "action": {
         "who": "bar-now",
@@ -779,6 +923,36 @@
          "id": "label-c4",
          "carries_words": "first price",
          "text_on_screen": "52% OF THE FIRST PRICE · TEXAS TRIBUNE"
+        },
+        {
+         "id": "needle",
+         "carries_words": "About half",
+         "text_on_screen": "",
+         "note": "r4: the red needle resting about half way down from the mark"
+        },
+        {
+         "id": "hub-coin",
+         "carries_words": "price",
+         "text_on_screen": "",
+         "note": "r4: the Bitcoin coin at the dial's hub, whose price the dial reads"
+        },
+        {
+         "id": "dial",
+         "carries_words": "the first price",
+         "text_on_screen": "",
+         "note": "r4: the dial face and tick marks behind the bars"
+        },
+        {
+         "id": "lost-arc",
+         "carries_words": "half",
+         "text_on_screen": "",
+         "note": "r4: the red arc of the lost half, now at fixed width"
+        },
+        {
+         "id": "kicker",
+         "carries_words": "About half",
+         "text_on_screen": "DECEMBER 8",
+         "note": "drawn by the engine from copy.json for the whole scene, so it is on screen in this shot too; it dates the 'about half'"
         }
        ],
        "camera": {
@@ -859,6 +1033,12 @@
          "carries_words": "Your city",
          "text_on_screen": "YOUR CITY",
          "note": "drawn by the engine for the whole scene; 'your city' is spoken at 35.33"
+        },
+        {
+         "id": "table",
+         "carries_words": "A bill",
+         "text_on_screen": "",
+         "note": "r4: the table the bill page slides across"
         }
        ],
        "camera": {
@@ -925,6 +1105,12 @@
          "carries_words": "$10 million",
          "text_on_screen": "YOUR CITY",
          "note": "held up from s6-a, jumps once on '$10 million' (38.14); 65 px in the strip"
+        },
+        {
+         "id": "kicker",
+         "carries_words": "it",
+         "text_on_screen": "YOUR CITY",
+         "note": "drawn by the engine from copy.json for the whole scene, so it is on screen in this shot too; 'it' is your city"
         }
        ],
        "camera": {
@@ -935,7 +1121,7 @@
        "transition": "hard cut",
        "sound": [],
        "caption_chunk": "Would you let it put $10 million in Bitcoin?",
-       "removed_and_why": "The named payoff hold (R3) is this look, 2.99 s (36.15 to 39.14), the longest shot after s1-a and s2-a; the cut moved from 36.91 to 'buy' so the look holds."
+       "removed_and_why": "The named payoff hold (R3) is this look, 2.99 s (36.15 to 39.14), the one shot that holds on a face with no new prop action after 'you' (s3-a, s3-b, s4-a, s5-a and s5-b run longer but carry action); the cut moved from 36.91 to 'buy' so the look holds."
       },
       {
        "shot_id": "s6-c",
@@ -972,6 +1158,24 @@
          "carries_words": "it",
          "text_on_screen": "",
          "note": "r3: plain band as in frame 0; YOUR CITY is the scene's kicker above, so the loop swaps TEXAS for YOUR CITY in the kicker (T4)"
+        },
+        {
+         "id": "money-stack",
+         "carries_words": "$10 million",
+         "text_on_screen": "",
+         "note": "r4: the full banded stack in the two hands, as in frame 0"
+        },
+        {
+         "id": "ghost-outline",
+         "carries_words": "$10 million",
+         "text_on_screen": "",
+         "note": "r4: the dashed red outline around the stack, as in frame 0"
+        },
+        {
+         "id": "kicker",
+         "carries_words": "it",
+         "text_on_screen": "YOUR CITY",
+         "note": "drawn by the engine from copy.json for the whole scene, so it is on screen in this shot too; 'it' is your city, and it replaces frame 0's TEXAS"
         }
        ],
        "camera": {
@@ -1000,5 +1204,1317 @@
   "loops_to_frame_0": "The last shot is frame 0's framing, two hands on a banded stack under the $10 MILLION tag, so the end runs straight back into the state's stack breaking in half."
  },
  "length_s": 40.69,
- "timing_note": "Round 2: every line, accent, peak, pose swap and sound time is the whisper word time of this voice (words.json, seconds from the start of the reel). Shot starts are the animatic's scene starts (0.0, 5.77, 13.18, 20.05, 26.25, 34.06) plus each rig's in-scene cut; each scene's rig constants are the same words in scene-local seconds. Refill if the final voice changes. Round 3: s6 in-scene cut moved to 'buy' (36.15) for the payoff hold; every other time unchanged."
+ "timing_note": "Round 2: every line, accent, peak, pose swap and sound time is the whisper word time of this voice (words.json, seconds from the start of the reel). Shot starts are the animatic's scene starts (0.0, 5.77, 13.18, 20.05, 26.25, 34.06) plus each rig's in-scene cut; each scene's rig constants are the same words in scene-local seconds. Refill if the final voice changes. Round 3: s6 in-scene cut moved to 'buy' (36.15) for the payoff hold; every other time unchanged.",
+ "room": {
+  "playbook_sha256": "1a772b63904c3d802adaea0d3a99ccd95d5894c8ce00dbf2cece3191f4f71186",
+  "items_yes_means": "the item is met: a hard-fail item is clear, a scored item earns its points",
+  "rounds": [
+   {
+    "round": 1,
+    "notes": [
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 1",
+      "at": "19.4 to 37.0, S5, P7, detector 9, open fact question.",
+      "rubric": "P7, S5, detector 9, open fact flag",
+      "note": "19.4 to 37.0, S5, P7, detector 9, open fact question. The timeline runs backwards and the numbers fight each other. \"TUESDAY MORNING, now one coin is $47,804\" comes first, then \"FRIDAY AFTERNOON, Bitcoin fell 8.1% to $48,260\". So the \"fall\" lands higher than the \"now\" price, and I could not tell which day came first. The chart at 32.09 to 37.03 reads \"WED $59,000+\" falling to \"FRI $48,260 -8.1%\". A drop from $59,000 to $48,260 is about 18%, not 8.1%. That is where I stopped trusting the numbers. The fact checker should clear this before anything else."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 2",
+      "at": "3.0, 12.34, 22.22, 37.03, T1 (hard).",
+      "rubric": "T1",
+      "note": "3.0, 12.34, 22.22, 37.03, T1 (hard). The captions run ahead of the voice. At 3.0 the caption already says \"In 2025 lawmakers put\" while the voice is still on \"go?\" (\"In\" starts at 3.9). At 12.34 it says \"The Comptroller's office bought half in\" while the voice is still reading 91,336 (\"The\" starts at 14.9, so the caption is 2.6s early). At 22.22 it says \"That is about 52 percent of the\" (\"That\" starts at 25.4, 3.2s early). At 37.03 it says \"found weak spots\" (\"found\" starts at 38.5). Reading ahead of the voice made me tune out of the voice."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 3",
+      "at": "0 to 26.4, H5.",
+      "rubric": "H5",
+      "note": "0 to 26.4, H5. I misread the hook. \"Where did half of $10 million go?\" is followed by \"bought half in November\" and a \"BUY 1 $5,000,000\" tag (10 to 19s). So I took the answer to be \"half went into the November buy\". The real point, about $5 million of value gone, is never said. I had to work it out myself from \"52 percent\" at 26.4, so the question never felt answered."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 4",
+      "at": "72.1 to 74.0, S2, detector 1 and 9, P5.",
+      "rubric": "P5, S2, detector 1 and 9",
+      "note": "72.1 to 74.0, S2, detector 1 and 9, P5. \"A patch is expected within months\" shows up 30 seconds after the encryption beat, after the city bill and the debate. I did not know what was being patched. The header \"PATCH WITHIN MONTHS\" sits over a woman holding a coin, and nothing in the picture is a patch."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 5",
+      "at": "51.5, S2, detector 9.",
+      "rubric": "S2, detector 9",
+      "note": "51.5, S2, detector 9. \"Traders sold\" goes straight into \"Every city and county could buy in\" with no but or therefore. From here it felt like three stories stapled together: the reserve losing value, the AI encryption scare, and HB 815."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 6",
+      "at": "35.4 to 41.4 and 41.8 to 51.0, P5, S6.",
+      "rubric": "P5, S6",
+      "note": "35.4 to 41.4 and 41.8 to 51.0, P5, S6. The AI turn (the NSA, OpenAI, Anthropic) is shown only as a paper marked \"NSA STATEMENT\" with grey lines, and no AI appears on screen until 41.8. When it does, the \"AI MODEL\" label is on the padlock itself, so the AI looks like the thing being cracked, not the thing doing the cracking. I could not tell whether anyone's wallet was actually broken into."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 7",
+      "at": "64.3 to 71.0, C2, P5.",
+      "rubric": "C2, P5",
+      "note": "64.3 to 71.0, C2, P5. Brian Harrison and Giovanni Capriglione are named but never shown or identified. I did not know they are lawmakers or who holds which view. The scale leans toward GAMBLING at 61.05, 66.65 and 71.58, so the film seems to take Harrison's side."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 8",
+      "at": "Every frame, 0 to 79, P4, detector 13, weakens H1.",
+      "rubric": "H1, P4, detector 13",
+      "note": "Every frame, 0 to 79, P4, detector 13, weakens H1. A dark, smudged, blurry band with blobs sits between the headline and the drawing (about y 560 to 900 at full size). It looks like a render error, and it is already there on frame 0."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 9",
+      "at": "19.79, 29.48, 0 to 9.7, 41.4 to 51.0, T6, detector 10.",
+      "rubric": "T6, detector 10",
+      "note": "19.79, 29.48, 0 to 9.7, 41.4 to 51.0, T6, detector 10. The same sentence is on screen two or three times at once. At 19.79 \"$47,804\" is in the header, the caption and the gauge. At 29.48 \"fell 8.1% to $48,260\" is in the header and the caption, with \"8.1% DROP FRIDAY\" in the lower third. Headers longer than 6 words repeat the voice (0, 41.4, 51.0, 60.7, 72.0). At 41.8 to 51.0 the floor labels MATH IN / AI FINDS WEAK SPOT / PRICE OUT repeat the voice again. Mostly text was changing, not pictures."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 10",
+      "at": "10.14 to 19.39 and 72.3 to 78.0, P4, detector 13, C10.",
+      "rubric": "C10, P4, detector 13",
+      "note": "10.14 to 19.39 and 72.3 to 78.0, P4, detector 13, C10. The caption box covers the big \"$91,336\" price board, which reads as \"$9 1,33\". At 17.28 a second price (\"$8?,???\") appears half hidden and is never spoken, so I wondered what it was. At 72.3 to 78.0 the caption covers the woman's face. The clerk (about 22% of frame height) and the woman (about 30%) are both under the 35% that C10 asks for in their key shots."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 11",
+      "at": "12.34, 17.28, 46.90, 0.5, T4 (hard).",
+      "rubric": "T4",
+      "note": "12.34, 17.28, 46.90, 0.5, T4 (hard). Elements are cut off at the right edge, past x 900: the \"BUY 1/2 $5,000,000\" tag, the RESERVE plaque, the \"PRICE\" tag at 46.90, and a bill flying off screen at 0.5."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 12",
+      "at": "0 to 79, A11, L3.",
+      "rubric": "A11, L3",
+      "note": "0 to 79, A11, L3. The voice reads about 159 words in 77s, roughly 124 words a minute against a 160 to 185 target. The runtime is 79s against the 20 to 35s default. Three long numbers in 25 seconds (91,336 takes 1.9s, 47,804 takes 2.4s, 48,260 takes 2.1s), plus 54,636 on the gauge and 59,000 on the chart, turned into number soup. I stopped caring around 29 to 35."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 13",
+      "at": "50.96 to 60.65, M5, detector 3, P4.",
+      "rubric": "M5, P4, detector 3",
+      "note": "50.96 to 60.65, M5, detector 3, P4. In the bill scene the buildings stand still for about 9.7s. Only a flag moves, and an unexplained lock icon floats in the sky (51.36, 56.77). Nobody acts out \"buy in\" or \"up to ten million\"."
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 14",
+      "at": "10.14 and 22.22 to 27.15, T3.",
+      "rubric": "T3",
+      "note": "10.14 and 22.22 to 27.15, T3. Caption breaks split an article from its noun: \"a / coin.\" and \"of the / first buy's price.\""
+     },
+     {
+      "role": "naive_viewer",
+      "source": "room/r1-film-naive-viewer.md item 15",
+      "at": "72.0 to 79.0, L2, C2, L1.",
+      "rubric": "C2, L1, L2",
+      "note": "72.0 to 79.0, L2, C2, L1. The film ends on a woman nobody named, holding a coin with no Bitcoin mark. It does not loop back to frame 0 (the cash stack in hands). In the last half second the headline fades out and leaves only the blurry band, which reads as an ending fade."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 1",
+      "at": "0.00 to 0.90, H2 and A2 (hard).",
+      "rubric": "A2, H2",
+      "note": "0.00 to 0.90, H2 and A2 (hard). No music at frame 0. animatic.music.wav is silent until 0.90 s (silencedetect), and the beat file itself opens with 0.88 s of silence. The music only gets to about -36 dB by 2.0 s, so the first second plays the voice over dead air. animatic_fix.json passed this because its `first_sound_s` 0.2 picked up the voice, not the music."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 2",
+      "at": "Runtime 78.99 s against `length_s` 59.5, L3.",
+      "rubric": "L3",
+      "note": "Runtime 78.99 s against `length_s` 59.5, L3. The film runs more than twice the 20 to 35 s default. The hook is answered by about 28 s, and 50 s are left after that. This is the single biggest reason viewers leave."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 3",
+      "at": "Every scene, R2, R7, detector 6 and 11.",
+      "rubric": "R2, R7, detector 6 and 11",
+      "note": "Every scene, R2, R7, detector 6 and 11. The cut is 8 single-framing scenes with holds of 10.24, 10.15, 10.19, 12.84, 10.04, 10.19, 11.77 and 7.07 s. That is a cut roughly every 10 s, and every `transition` in the plan is a cross-fade (100 percent, over the 60 percent limit). In no 10 s window is the longest shot twice the shortest. This reads as a slideshow."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 4",
+      "at": "17.5 to 19.3, 39.0 to 41.3 and 70.6 to 71.5, detector 4 (hard), M6.",
+      "rubric": "M6, detector 4",
+      "note": "17.5 to 19.3, 39.0 to 41.3 and 70.6 to 71.5, detector 4 (hard), M6. In the animatic_fix timeline these stretches are still (`.`). The 39.0 to 41.3 stretch runs 2.3 s on the NSA sheet, under \"found weak spots in some encryption math\", at the film's midpoint, which is the worst place to freeze."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 5",
+      "at": "0 to 79, H1 and M5.",
+      "rubric": "H1, M5",
+      "note": "0 to 79, H1 and M5. On every frame the top 45 percent (y 0 to about 900) is a murky out-of-focus blur plate behind a static headline. Half the phone screen shows mud with nothing happening in it, and frame 0 opens on that empty backdrop."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 6",
+      "at": "19.70 to 34.13, P7 (hard) and S5.",
+      "rubric": "P7, S5",
+      "note": "19.70 to 34.13, P7 (hard) and S5. The voice and the headline say \"TUESDAY MORNING. Now one coin is $47,804\". The next scene says \"FRIDAY AFTERNOON. Bitcoin fell 8.1% to $48,260\". A cold viewer just heard that the price is $47,804 and is now told it \"fell\" to a higher number. The order runs backwards and looks like an error. Trust is lost right at the answer to the hook."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 7",
+      "at": "10.3 to 14.2, T4, T6 and P6.",
+      "rubric": "P6, T4, T6",
+      "note": "10.3 to 14.2, T4, T6 and P6. The caption box covers the \"$91,336 PER COIN\" board, so the key number on screen is hidden behind a caption that says the same number. The same happens at 3.0 s, where the caption covers the \"$10 MILLION\" label."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 8",
+      "at": "72.10 to 78.49, `payoff_frame`, C10 and L1.",
+      "rubric": "C10, L1",
+      "note": "72.10 to 78.49, `payoff_frame`, C10 and L1. On the payoff shot the caption box covers the Texan's eyes and the patched coin. The plan's payoff is \"looks straight at you\". The viewer never sees the look or the patch bolting on."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 9",
+      "at": "78.95, L1 (hard) and L2.",
+      "rubric": "L1, L2",
+      "note": "78.95, L1 (hard) and L2. The last frame is black (mean luma 0, from `end_start` 78.49 and `fade` 0.5). The film fades to black, which also breaks the loop back to frame 0 that the plan's `ending.loops_to_frame_0` promises. The music stem fades from -31.7 dB at 77.0 s to -49.1 dB at 78.7 s, which looks like a fade, not a real ending (A9, moderate confidence)."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 10",
+      "at": "3.94 to 9.74, R9.",
+      "rubric": "R9",
+      "note": "3.94 to 9.74, R9. In the 4 to 8 s re-engagement window the film plays backstory (\"In 2025 lawmakers put ten million dollars...\") on the same stack shot. There is no reversal, no close-up and no change in scale. The first cut comes at 9.74 s."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 11",
+      "at": "Real pace about 122 wpm (159 words in 77.3 s), A11.",
+      "rubric": "A11",
+      "note": "Real pace about 122 wpm (159 words in 77.3 s), A11. That is well under 160. Even if each number counts as several spoken words, the pace stays slow. \"91,336 dollars\" alone takes 11.18 to 14.06 s, and \"47,804 dollars\" takes 21.49 to 24.5 s. No gap is longer than 0.5 s, so there is no pause before the payoff line."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 12",
+      "at": "60.65 to 72.42, M5, P3 and C2.",
+      "rubric": "C2, M5, P3",
+      "note": "60.65 to 72.42, M5, P3 and C2. For 11.77 s the balance \"keeps rocking\". Two named lawmakers (Brian Harrison at 64.34 and Giovanni Capriglione at 68.24) get no visual change of their own. The picture does nothing different when each name lands, so the motion is ambient only."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 13",
+      "at": "`hook_question` and `hook_answered_at_s` 28.12, H5.",
+      "rubric": "H5",
+      "note": "`hook_question` and `hook_answered_at_s` 28.12, H5. The hook asks where the money \"went\". The film never says outright that nothing went anywhere and the coin's value fell. The answer is only implied by \"52 percent of the first buy's price\" at 26.39 to 28.40 s. Also, the plan's 28.12 is an estimate that was never refilled from the real timings (`timing_note`)."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 14",
+      "at": "Every line's `start_s`, `accent_word_s` and `peak_s`, P2 (hard, unverifiable).",
+      "rubric": "P2",
+      "note": "Every line's `start_s`, `accent_word_s` and `peak_s`, P2 (hard, unverifiable). The plan's times are stale. For example, s2-l1's accent \"bought\" is planned at 7.4 but spoken at 10.26, and s5-l1's \"weak\" is planned at 28.12 but spoken at 43.00. P2 cannot be checked against this plan as filed."
+     },
+     {
+      "role": "critic_a",
+      "source": "room/r1-film-critic-a.md item 15",
+      "at": "51.46, S3.",
+      "rubric": "S3",
+      "note": "51.46, S3. The stake for the viewer (\"your city\", HB 815) arrives only at 51 s, which is 23 s after the hook resolves. Anyone who stays past 28 s gets no reason to keep watching until a new topic starts."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 1",
+      "at": "Whole film, all 8 scenes. It reads as eight title cards, not a film.",
+      "rubric": "M4, P1, R1, R2, R4, R7, detector 11, detector 3, detector 6",
+      "note": "Whole film, all 8 scenes. It reads as eight title cards, not a film. One shot per sentence, holds 10.24 / 10.15 / 10.19 / 12.84 / 10.04 / 10.19 / 11.77 / 7.07 s. Every hold breaks R1 (3 s in the first 10 s, 4 s after). In every 10 s window longest to shortest is about 1:1 (R2, detector 11). 7 of 7 transitions are the same 1.5 s cross-fade (R7, detector 6). 8 of 8 shots have `camera.move` \"slow push in\", which barely shows on screen (M4, detector 3). Plan shot s4-b (NSA insert) never gets a cut. It sits as a small corner sheet inside the scene-04 wide (P1 coverage, R4)."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 2",
+      "at": "Every scene's word-timing constants are still the pre-voice estimates (each tagged \"refill from words.json\" in scene-0N.html). So the actions land on the wrong words. This is a hard fail under P2 and detector item 1.",
+      "rubric": "C2, C4, P2, detector 1, detector item 1",
+      "note": "Every scene's word-timing constants are still the pre-voice estimates (each tagged \"refill from words.json\" in scene-0N.html). So the actions land on the wrong words. This is a hard fail under P2 and detector item 1. - 15.3 s (scene-02 HIT2): the clerk stamps BUY 2 and the calendar flips while the voice says \"the Comptroller's office\". \"a month later\" comes at 18.80 to 19.05, so the stamp is 3.7 s early. During 17 to 19 s the picture area barely moves (motion index 0.7). - 33.7 s (scene-04 WEAK): the red underline and WEAK SPOTS FOUND are already drawn at 36.0 s. \"weak spots\" is spoken at 39.32, so they arrive 5.6 s early. The reader-hand pulls the sheet during \"$48,260 dollars\", before \"The NSA said\" at 35.42 (C2, C4). - 42.3 s (scene-05 WEAK): the red pin starts 0.7 s before \"weak\" at 43.00 (P2 hard over 0.5). - 70.91 s (scene-07): the balance runs on a 5.6 s cosine timer after DEC. On \"the horizon is decades\" it tips toward the GAMBLING pan, the opposite of the words. The rocking is a timed swap, not tied to \"gambling\" at 65.81 or \"decades\" at 70.91 (C4 hard, detector 1). - Scene-01 PEAK 1.2 against \"half\" at 0.80 is 0.4 s late (P2, over 0.3)."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 3",
+      "at": "Scenes 2, 6 and 8. The caption box covers the subject, so the acting is invisible.",
+      "rubric": "C4, C5, P4, P7, detector 13",
+      "note": "Scenes 2, 6 and 8. The caption box covers the subject, so the acting is invisible. - 72 to 78.49 s: the caption sits over the Texan's eyes for the whole scene. The planned look to camera on \"city\" at 75.78 (scene-08 CITY eye and brow swap) and the payoff face in `payoff_frame` cannot be seen. The face only clears in the last 0.5 s, after the voice ends (C4, C5 not visible, detector 13, P7). - 10.3 to 11.2 s: the caption hides the $91,336 board at the moment \"91,336\" is spoken (11.18). The board reads \"$9?,33?\" (P4, detector 13). - 51 to 60 s: the caption covers the domes and roofs where the coins are supposed to drop into slots (`what_the_viewer_sees` s6-a), so the coin landings are lost (detector 13)."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 4",
+      "at": "Whole film, upper 40 to 45 percent of every frame.",
+      "rubric": "P4, T6, detector 10",
+      "note": "Whole film, upper 40 to 45 percent of every frame. A blurred band carries a kicker plus a serif headline that repeats the voice. The caption repeats the same words at the same time, so on-screen text triples the voice. Three headlines run 6 to 7 words: \"Every city and county could buy in\", \"A patch is expected within months\", \"Gambling to one, decades to another\" (T6, detector 10). The kickers \"TWO BUYS\", \"TUESDAY MORNING\", \"FRIDAY AFTERNOON\", \"HOLD OR SELL\" are in no shot's `props_and_labels` and carry no voice words, since the voice never says Tuesday or Friday (P4 hard)."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 5",
+      "at": "Every character key shot. The characters are too small.",
+      "rubric": "C10",
+      "note": "Every character key shot. The characters are too small. Because the band takes the top of the frame, the art lives in the lower half. The clerk (scene 2), the tapping hand (scene 3) and the Texan (scene 8) each fill about 25 to 31 percent of frame height (C10 needs 35 percent)."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 6",
+      "at": "46.18 to 50.86 s, s5-l1 second sentence. Nothing on screen acts out \"Traders feared AI could pick the locks on crypto wallets, so they sold\".",
+      "rubric": "C2, P1, P3",
+      "note": "46.18 to 50.86 s, s5-l1 second sentence. Nothing on screen acts out \"Traders feared AI could pick the locks on crypto wallets, so they sold\". No traders, no wallet, no sale. Scene-05 defines SOLD but no code uses it. The price tag already dropped at 44.7 s. That is about 5 s with no visual change (P3, P1). People are the subject of the line, but no person is on screen (C2, cast rule 6.4)."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 7",
+      "at": "20.6 to 29.0 s, s3-a.",
+      "rubric": "C4, M5, P3, R1, detector 3",
+      "note": "20.6 to 29.0 s, s3-a. The needle lands by 20.6. For the next 8.4 s the only motion is a tapping hand on a loop (motion index 1.0 to 2.3), through \"That is about 52 percent of the first buy's price\" (25.38 to 28.40). The 52% label has been at the bottom since frame 1 of the scene (P3, R1, M5, detector 3). The tap is a timed loop, not a reaction to new words (C4)."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 8",
+      "at": "4.2 to 9.2 s, s1-l1 second sentence.",
+      "rubric": "P5, R9, detector 1",
+      "note": "4.2 to 9.2 s, s1-l1 second sentence. \"lawmakers put ten million dollars of state money into Bitcoin\" plays over bills flying off the stack. The picture shows money leaving while the words say money going in, and there is no Bitcoin anywhere in the shot (P5, detector 1). Nothing structural changes between 4 and 8 s (R9)."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 9",
+      "at": "Scenes 3 to 4, 19.39 to 41.42 s. The two shots contradict each other (P8, P7, detector 8).",
+      "rubric": "P7, P8, detector 8",
+      "note": "Scenes 3 to 4, 19.39 to 41.42 s. The two shots contradict each other (P8, P7, detector 8). The kicker reads TUESDAY MORNING with \"Now one coin is $47,804\". The next scene reads FRIDAY AFTERNOON with \"fell 8.1% to $48,260\". No flashback cue tells the viewer the order is reversed. A cold viewer sees the price \"fall\" to a number higher than \"now\"."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 10",
+      "at": "All 7 cuts. The planned carries never show up (R6, detector 5).",
+      "rubric": "R6, detector 5",
+      "note": "All 7 cuts. The planned carries never show up (R6, detector 5). At 9.80 s the stack ghosts over the counter in an unrelated position, so bills do not become tickets. At 19.45 s the dial ghosts over the clerk. At 50.96 s there are no coins on the balance; it holds dice and calendars. At 71.9 s the left pan and the top-right coin do not match. All of these are plain dissolves, so every cut reads as a reset."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 11",
+      "at": "60.65 to 71.9 s, s7-a.",
+      "rubric": "C2, P5",
+      "note": "60.65 to 71.9 s, s7-a. The labels GAMBLING and DECADES sit on dice and calendar pages, so the picture says the word the voice says (\"say robot, show robot\", law 5, P5). The voice names Brian Harrison and Giovanni Capriglione, but neither appears and nobody reacts. This is the film's only human conflict, and no character plays it (6.4 reaction shots, C2)."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 12",
+      "at": "14.9 to 19 s, s2-a props.",
+      "rubric": "P4",
+      "note": "14.9 to 19 s, s2-a props. The calendar page reads \"BUY 2\" instead of a date, and a second price \"$8?,???\" appears on the board (17.4 s). The voice says neither (P4 hard). Nothing marks \"a month later\" with a date."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 13",
+      "at": "29.68 to 32 s, s4-a.",
+      "rubric": "P2, T5",
+      "note": "29.68 to 32 s, s4-a. The red drop only becomes readable on the tape at about 31 to 32 s, about 1 s after \"fell\" at 30.11 (P2). The NSA sheet is a corner prop with text too small to read at phone size (T5)."
+     },
+     {
+      "role": "critic_b",
+      "source": "room/r1-film-critic-b.md item 14",
+      "at": "Plan fields.",
+      "rubric": "C4, C5, H5, P2, P7, R1, R2, R7, detector 13",
+      "note": "Plan fields. `timing_note` says the times are estimates to refill from words.json, and that refill never ran. `hook_answered_at_s` 28.12 is stale, since \"52%\" is spoken at 26.39. `length_s` 59.5 against an actual 78.99 s. Beat b6 has no `link_to_next`. animatic_fix passed because it measures how much motion there is, not whether it syncs with the words (H5, P2). - (1) The structure is eight ~10 s cards with all cross-fades (R1, R2, R7). - (2) The timing constants were never refilled from words.json, so actions land 3.7 to 5.6 s early and the balance tips to GAMBLING on \"decades\" (P2, C4). - (3) The caption covers the Texan's face and the planned look on \"city\", plus the $91,336 board and the roof slots (C5, detector 13, P7)."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 1",
+      "at": "copy_platforms.json linkedin, paragraph 4, claim c12",
+      "rubric": "open fact flag, claim c12",
+      "note": "copy_platforms.json linkedin, paragraph 4, claim c12. OPEN FACT FLAG. The post says Capriglione argues \"selling now would turn a paper loss into a real one.\" No source has that. KWTX and KSAT have no \"paper loss\", \"selling\" or \"locking in\". Capriglione's words are \"I believe the state's horizon is measured in decades, not months or days\", \"The idea for a state is to hold because we all know that long-term investing beats any other quick decisions\" and \"We can have this conversation today when it's down by 50%, but I'd like to have it when it's up 200% as well\". The argument is put in his mouth. Fix it to what he said or cut it."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 2",
+      "at": "Scene 3, 19.4 to about 21.5s (frame at 19.79), claim c4",
+      "rubric": "open fact flag, claim c4",
+      "note": "Scene 3, 19.4 to about 21.5s (frame at 19.79), claim c4. OPEN FACT FLAG, P4. The dial readout rolls through untraced prices ($54,636 at 19.79) while the caption already shows \"Now one coin is $47,804.\" Two different \"now\" prices are on screen at once. A paused frame shows a number that is in no source."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 3",
+      "at": "Scene 7, 60.65 to 71.9s, claims c10 and c12, P5 and P8",
+      "rubric": "fact, claim c10, claim c12, P5, P8",
+      "note": "Scene 7, 60.65 to 71.9s, claims c10 and c12, P5 and P8. Attribution gets lost in context. The scene comes straight after the HB 815 scene, so \"Brian Harrison calls it gambling with people's money\" reads as Harrison calling the city and county bill gambling. In KSAT and KWTX both Harrison and Capriglione were talking about the state's reserve, not HB 815. \"It\" has no named object in the voice or on screen."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 4",
+      "at": "Scene 2 headline \"Bought at $91,336 a coin\", 9.74 to 19.4s, claims c2 and c3",
+      "rubric": "fact, claim c2, claim c3",
+      "note": "Scene 2 headline \"Bought at $91,336 a coin\", 9.74 to 19.4s, claims c2 and c3. The headline stays up over the BUY 2 board ($86,937, frame 17.28) and over \"the rest a month later.\" Only the first $5 million was bought at $91,336 (click2houston \"The Comptroller's office purchased the Bitcoin the morning of Nov. 20 when the price of a single bitcoin was $91,336\"). The second buy was at $86,937 (KSAT). The headline puts the full $10 million at one price."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 5",
+      "at": "Scene 8 voice \"A patch is expected within months\", 71.92s, and kicker PATCH WITHIN MONTHS, claim c8",
+      "rubric": "fact, claim c8",
+      "note": "Scene 8 voice \"A patch is expected within months\", 71.92s, and kicker PATCH WITHIN MONTHS, claim c8. Unattributed forecast stated as fact. The source is one person: \"Bitcoin's developers are already working on a patch that should address the issue within the coming months, Catalini said.\" No name or label on screen or in the voice. Every other scene carries a source label. This one has none."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 6",
+      "at": "Scene 3 voice \"Now one coin is $47,804\", 19.7 to 21.5s, claim c4",
+      "rubric": "fact, claim c4",
+      "note": "Scene 3 voice \"Now one coin is $47,804\", 19.7 to 21.5s, claim c4. The figure is from Tuesday morning, Dec. 8 (KWTX \"A single Bitcoin was worth $47,804 Tuesday morning\"). The film runs Dec. 10 or later. The voice says \"Now\" and drops the date. Only the kicker TUESDAY MORNING carries it, so with the sound on and the kicker missed the price is asserted as current."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 7",
+      "at": "Spine, scenes 1 to 5, and copy_platforms.json pinterest description, claims c4, c5 and c7",
+      "rubric": "fact, claim c4, claim c5, claim c7",
+      "note": "Spine, scenes 1 to 5, and copy_platforms.json pinterest description, claims c4, c5 and c7. Causation goes further than the sources. The hook asks where half the $10 million went and scenes 4 and 5 answer \"How AI moved it.\" The sources tie the NSA warning to a drop from above $59,000 Wednesday to $48,260 Friday (AP), about 19 percent. The halving runs from $91,336 in Nov. 2025 (KWTX also has \"roughly $97,000 earlier this year\"). Pinterest \"After an NSA statement ... Bitcoin fell 8.1 percent and the Texas reserve is worth about half\" reads as the NSA causing the half. LinkedIn (\"The latest push down\") and X (\"adding to the slide\") have it right."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 8",
+      "at": "copy_platforms.json linkedin paragraph 3, claim c9",
+      "rubric": "fact, claim c9",
+      "note": "copy_platforms.json linkedin paragraph 3, claim c9. \"City councils and commissioners courts would make that call\" does not trace. HB 815 text says only \"A municipality or county may invest not more than $10 million of its money or money under its control.\" No source names the deciding body. Low risk but untraced."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 9",
+      "at": "claims.json c11 (Mitch Little)",
+      "rubric": "fact, claim c11",
+      "note": "claims.json c11 (Mitch Little). used_in lists LinkedIn but the LinkedIn copy does not use it. KSAT confirms \"doesn't lend itself very well to state function.\" Housekeeping only, no screen impact."
+     },
+     {
+      "role": "fact_checker",
+      "source": "room/r1-film-fact-checker.md item 10",
+      "at": "claims.json c6 note",
+      "rubric": "fact, claim c6",
+      "note": "claims.json c6 note. GV Wire/Reuters names only Anthropic (\"Anthropic unveiled an algorithm...\"), and its exact text has no \"weak spots\" or \"math\". OpenAI plus \"weak spots in some of the math\" traces only to AP (NBC DFW) and the Tribune carrying AP. The voice line at 35.7s is still covered by AP's \"AI models from OpenAI and Anthropic found weak spots in some of the math that keeps data secure online.\" No change on screen. The sheet should say the OpenAI naming is AP's alone."
+     }
+    ],
+    "responses": [
+     {
+      "note": 1,
+      "decision": "accept",
+      "reason": "Accept (S5, P7, detector 9). Date order fixed; $59,000 and $48,260 are off the film and 8.1% is tied only to December 4."
+     },
+     {
+      "note": 2,
+      "decision": "reject",
+      "reason": "Engine (T1). Captions ahead of the voice are the engine's.",
+      "director_label": "engine (not changed in the plan; the director holds it as engine work)"
+     },
+     {
+      "note": 3,
+      "decision": "accept",
+      "reason": "Accept (H5). The hook says the loss (\"lost half its $10 million\") and the halving is said out loud on December 8; no $5 million figure, since the real loss is near $4.6 million."
+     },
+     {
+      "note": 4,
+      "decision": "accept",
+      "reason": "Accept (S2, P5). The patch line is cut."
+     },
+     {
+      "note": 5,
+      "decision": "accept",
+      "reason": "Accept (S2, detector 9). Beats now link THEREFORE, BUT, THEREFORE, THEREFORE, BUT."
+     },
+     {
+      "note": 6,
+      "decision": "accept",
+      "reason": "Accept (P5, S6). AI is two machines that probe the lock, each with its own nameplate; the lock is the thing being cracked."
+     },
+     {
+      "note": 7,
+      "decision": "accept",
+      "reason": "Accept (C2, P5). The named lawmakers and the scale are cut from the film."
+     },
+     {
+      "note": 8,
+      "decision": "reject",
+      "reason": "Engine (P4, detector 13). The blurred band is the reel's layout.",
+      "director_label": "engine (not changed in the plan; the director holds it as engine work)"
+     },
+     {
+      "note": 9,
+      "decision": "counter",
+      "reason": "Counter (T6, detector 10). The typeset headline is the engine's; floor labels are gone and each scene has one sourced label that adds the source, not the voice."
+     },
+     {
+      "note": 10,
+      "decision": "accept",
+      "reason": "Accept (P4, C10). Board and face clear of the band; no unspoken second price; figures larger."
+     },
+     {
+      "note": 11,
+      "decision": "accept",
+      "reason": "Accept (T4). Every tag, plate and label with text sits inside the frame; only the loose bills and the falling half stack exit right, on purpose, as motion."
+     },
+     {
+      "note": 12,
+      "decision": "accept",
+      "reason": "Accept (A11, L3). Three spoken figures instead of five, 91 words, about 41 s; overall pace is engine."
+     },
+     {
+      "note": 13,
+      "decision": "accept",
+      "reason": "Accept (M5, detector 3, P4). The bill scene is now a Texan acting on \"bill\", \"city\" and \"you\"."
+     },
+     {
+      "note": 14,
+      "decision": "reject",
+      "reason": "Engine (T3). Caption line breaks are the engine's.",
+      "director_label": "engine (not changed in the plan; the director holds it as engine work)"
+     },
+     {
+      "note": 15,
+      "decision": "accept",
+      "reason": "Accept (L2, C2, L1). The Texan is named \"your city\" in the voice and the last shot repeats frame 0 with the band YOUR CITY; the fade is engine."
+     },
+     {
+      "note": 16,
+      "decision": "reject",
+      "reason": "Engine (H2, A2). Silence before the music starts is the engine's beat stem; scene_plan music in_at_frame stays 0.",
+      "director_label": "engine (not changed in the plan; the director holds it as engine work)"
+     },
+     {
+      "note": 17,
+      "decision": "accept",
+      "reason": "Accept (L3). Cut from 8 scenes and 159 words to 6 scenes and 91 words, about 41 s estimated; hook answered at about 30.5 s."
+     },
+     {
+      "note": 18,
+      "decision": "accept",
+      "reason": "Accept (R2, R7, detector 6 and 11). Every scene now has a planned hard cut inside it (scene 6 has two), shots of 1.1 to 5.1 s, and the plan mixes hard cuts and cross-fades."
+     },
+     {
+      "note": 19,
+      "decision": "accept",
+      "reason": "Accept (detector 4, M6). Every scene moves from frame 0 (bills flutter, probe hops, ticker slides, needle sweeps); the NSA sheet is gone, replaced by the probe and lock action."
+     },
+     {
+      "note": 20,
+      "decision": "reject",
+      "reason": "Engine (H1, M5). The blurred top band is the reel's layout; scenes put sourced labels and heads in the clear strip under it.",
+      "director_label": "engine (not changed in the plan; the director holds it as engine work)"
+     },
+     {
+      "note": 21,
+      "decision": "accept",
+      "reason": "Accept (P7, S5). Date order now: November 2025 buy, December 4 drop (\"fell another 8.1%\"), December 8 at $47,804. No $48,260 on screen."
+     },
+     {
+      "note": 22,
+      "decision": "accept",
+      "reason": "Accept (T4, T6, P6). The $91,336 board and the $10 MILLION tag sit outside the caption band."
+     },
+     {
+      "note": 23,
+      "decision": "accept",
+      "reason": "Accept (C10, L1). The Texan's face is below the band and the payoff look on \"you\" gets its own close-up shot."
+     },
+     {
+      "note": 24,
+      "decision": "reject",
+      "reason": "Engine (L1, L2). Fade to black is the engine's; the last shot repeats frame 0's framing so the loop reads once the fade is fixed.",
+      "director_label": "engine (not changed in the plan; the director holds it as engine work)"
+     },
+     {
+      "note": 25,
+      "decision": "accept",
+      "reason": "Accept (R9). Hard cut at about 3.8 s into the coin press, so 4 to 8 s carries the first buy and a new location."
+     },
+     {
+      "note": 26,
+      "decision": "reject",
+      "reason": "Engine (A11). Voice pace is the engine's; the script is shorter and has only three spoken figures.",
+      "director_label": "engine (not changed in the plan; the director holds it as engine work)"
+     },
+     {
+      "note": 27,
+      "decision": "accept",
+      "reason": "Accept (M5, P3, C2). The lawmakers' scene is cut from the film; every named thing now acts on its word."
+     },
+     {
+      "note": 28,
+      "decision": "accept",
+      "reason": "Accept (H5). The hook now says the loss outright (\"Texas lost half its $10 million. How?\") and the answer lands on \"About half the first price\"."
+     },
+     {
+      "note": 29,
+      "decision": "accept",
+      "reason": "Accept (P2). Plan times are rebuilt from the new script; still estimates, marked in timing_note and notes.md for refill."
+     },
+     {
+      "note": 30,
+      "decision": "accept",
+      "reason": "Accept (S3). \"Your city\" lands in the last scene at about 34 s, inside a 41 s film, about 4 s after the hook is answered."
+     },
+     {
+      "note": 31,
+      "decision": "accept",
+      "reason": "Accept (R1, R2, R7, M4, R4). In-scene hard cuts on group framings replace the single held framing; no whole-picture push."
+     },
+     {
+      "note": 32,
+      "decision": "accept",
+      "reason": "Accept (P2, detector 1, C4). Every action constant is re-estimated from the new script and marked to refill from words.json; the balance and its timer are cut."
+     },
+     {
+      "note": 33,
+      "decision": "accept",
+      "reason": "Accept (C5, detector 13, P7). Texan's face, the $91,336 board and the dial readout sit outside the caption band; the rooftops scene is cut."
+     },
+     {
+      "note": 34,
+      "decision": "counter",
+      "reason": "Counter (T6, P4). The typeset band is the engine's; kickers now carry spoken words (State money, November 2025, OpenAI and Anthropic, December 4, About half, Your city) and headlines are 6 to 8 words."
+     },
+     {
+      "note": 35,
+      "decision": "accept",
+      "reason": "Accept (C10). Clerk, traders and Texan are larger, with heads raised into the strip above the band."
+     },
+     {
+      "note": 36,
+      "decision": "accept",
+      "reason": "Accept (P3, P1, C2). Scene 4 shows three traders slamming SELL keys on \"sold\"."
+     },
+     {
+      "note": 37,
+      "decision": "accept",
+      "reason": "Accept (P3, R1, M5). The needle lands on \"forty-seven\", then a hard cut to the bar that fills to 52% on \"half\"; the 52% label stamps in only then."
+     },
+     {
+      "note": 38,
+      "decision": "accept",
+      "reason": "Accept (P5, detector 1). Bills now go into a press that strikes a coin on \"Bitcoin\"."
+     },
+     {
+      "note": 39,
+      "decision": "accept",
+      "reason": "Accept (P8, P7, detector 8). Told in date order with fixed dates; no Tuesday or Friday."
+     },
+     {
+      "note": 40,
+      "decision": "accept",
+      "reason": "Accept (R6, detector 5). Each plan cut names a carry (half stack, clerk's hand, red step, red line to red needle, eyes to camera, loop to frame 0)."
+     },
+     {
+      "note": 41,
+      "decision": "accept",
+      "reason": "Accept (P5, C2). The debate scene is cut from the film; both quotes stay in LinkedIn as exact words about the state reserve."
+     },
+     {
+      "note": 42,
+      "decision": "accept",
+      "reason": "Accept (P4). The second buy and BUY 2 are off the film; the calendar tears OCT 2025 to NOV 2025 on \"November\"."
+     },
+     {
+      "note": 43,
+      "decision": "accept",
+      "reason": "Accept (P2, T5). The red step reaches the head on \"fell\" and the date pin drops on \"December\"; the label is 48 px."
+     },
+     {
+      "note": 44,
+      "decision": "accept",
+      "reason": "Accept (H5, P2). hook_answered_at_s, length_s and every line time are rebuilt and b6 is the last beat; refill noted."
+     },
+     {
+      "note": 45,
+      "decision": "accept",
+      "reason": "Accept (open flag, c12). \"Paper loss\" removed; LinkedIn quotes his exact words and says he spoke of the state fund."
+     },
+     {
+      "note": 46,
+      "decision": "accept",
+      "reason": "Accept (open flag, c4, P4). The readout shows $--,--- until the needle lands, then only $47,804."
+     },
+     {
+      "note": 47,
+      "decision": "accept",
+      "reason": "Accept (P5, P8, c10, c12). Harrison and Capriglione are off the film; in LinkedIn they sit in a paragraph about the state fund."
+     },
+     {
+      "note": 48,
+      "decision": "accept",
+      "reason": "Accept (c2, c3). The headline is \"First buy, $91,336 a coin\" and the second buy is off the film."
+     },
+     {
+      "note": 49,
+      "decision": "accept",
+      "reason": "Accept (c8). The patch line is off the film; LinkedIn keeps it as Catalini's words."
+     },
+     {
+      "note": 50,
+      "decision": "accept",
+      "reason": "Accept (c4). The voice says \"By December 8 a coin was $47,804\"; no \"now\" anywhere."
+     },
+     {
+      "note": 51,
+      "decision": "accept",
+      "reason": "Accept (c4, c5, c7). \"Fell another 8.1%\" follows the November buy, and the Pinterest title and description say the scare \"added to\" the drop."
+     },
+     {
+      "note": 52,
+      "decision": "accept",
+      "reason": "Accept (c9). \"City councils and commissioners courts\" line cut."
+     },
+     {
+      "note": 53,
+      "decision": "accept",
+      "reason": "Accept (housekeeping, c11). used_in is empty with a note."
+     },
+     {
+      "note": 54,
+      "decision": "accept",
+      "reason": "Accept (c6). Note added that OpenAI naming is AP's alone."
+     }
+    ],
+    "merged_duplicates": [
+     {
+      "notes": [
+       1,
+       21,
+       39,
+       50
+      ],
+      "about": "the price timeline ran backwards ($47,804 'now' before the fall to $48,260) and 'now' dropped the date"
+     },
+     {
+      "notes": [
+       10,
+       22,
+       23,
+       33
+      ],
+      "about": "the caption box covered the $91,336 board, the Texan's face and the payoff look"
+     },
+     {
+      "notes": [
+       12,
+       17,
+       26
+      ],
+      "about": "runtime 79 s and voice pace near 122 wpm"
+     },
+     {
+      "notes": [
+       18,
+       31
+      ],
+      "about": "eight single-framing scenes of about 10 s, all cross-fades, read as a slideshow"
+     },
+     {
+      "notes": [
+       8,
+       20,
+       34,
+       9
+      ],
+      "about": "the blurred top band and headlines repeating the voice"
+     },
+     {
+      "notes": [
+       3,
+       28
+      ],
+      "about": "the hook question never answered out loud"
+     },
+     {
+      "notes": [
+       29,
+       32,
+       44
+      ],
+      "about": "plan and rig times were pre-voice estimates never refilled from words.json"
+     },
+     {
+      "notes": [
+       4,
+       49
+      ],
+      "about": "the patch line, unattributed and out of place"
+     },
+     {
+      "notes": [
+       7,
+       27,
+       41,
+       47
+      ],
+      "about": "the lawmakers' scene: unnamed on screen, no action, attribution lost"
+     },
+     {
+      "notes": [
+       15,
+       24
+      ],
+      "about": "the ending faded out and did not loop to frame 0"
+     }
+    ],
+    "dropped_notes": [],
+    "director_files": [
+     "room/r1-director.md",
+     "room/r2-director.md (timing refill and director's pass on the frames)"
+    ],
+    "judge": {
+     "source": "room/r2-judge.md",
+     "items": {
+      "H1": {
+       "yes": true,
+       "evidence": "Frame 0: two hands on the STATE OF TEXAS stack under $10 MILLION, bills in the air."
+      },
+      "H2": {
+       "yes": true,
+       "evidence": "Music first sound 0.02 s, first word 0.21 s."
+      },
+      "H3": {
+       "yes": true,
+       "evidence": "By 3.0 s 'Texas lost half its $10 million' is spoken and the stack has lost its top half."
+      },
+      "S2": {
+       "yes": true,
+       "evidence": "No two AND THEN links in a row."
+      },
+      "P1": {
+       "yes": true,
+       "evidence": "Every line has a shot and every shot a line, 0.0 to 40.69 with no gaps."
+      },
+      "P2": {
+       "yes": true,
+       "evidence": "timing is clean, rig peaks sit on their accent words."
+      },
+      "P4": {
+       "yes": false,
+       "evidence": "Coin press in s1-a unlisted, stack-city unlisted in s6-b, machine B in s3-a, kickers shown 4 to 5.5 s before spoken."
+      },
+      "P7": {
+       "yes": true,
+       "evidence": "Muted, headline, kicker and captions make the change and who it hits plain."
+      },
+      "C1": {
+       "yes": false,
+       "evidence": "ai-model-b on screen all of s3-a (13.18 to 16.93) with no appearance entry."
+      },
+      "C2": {
+       "yes": true,
+       "evidence": "Each listed character is the subject of its line or reacts to it."
+      },
+      "C4": {
+       "yes": true,
+       "evidence": "Pose swaps at 10.16, 22.17 and 37.35 land on new information."
+      },
+      "M1": {
+       "yes": true,
+       "evidence": "Every position, scale and rotation runs through an ease or a decaying sine."
+      },
+      "A1": {
+       "yes": true,
+       "evidence": "-14.3 LUFS, -2.8 dBTP."
+      },
+      "A2": {
+       "yes": true,
+       "evidence": "Music at 0.02 s with a 0.15 s fade-in."
+      },
+      "A3": {
+       "yes": true,
+       "evidence": "Voice to music 17.6 dB, nowhere under 9 LU."
+      },
+      "A5": {
+       "yes": true,
+       "evidence": "Voice and music only."
+      },
+      "A7": {
+       "yes": true,
+       "evidence": "No effects in the cut; planned at_s equal visual peaks."
+      },
+      "A9": {
+       "yes": false,
+       "evidence": "Last 2 s fade a sustained section from about 39.2 s, not the track's real ending."
+      },
+      "T1": {
+       "yes": true,
+       "evidence": "Captions aligned by whisper, each page starts on its first word."
+      },
+      "T2": {
+       "yes": true,
+       "evidence": "66 px, at most 2 lines, chunks 0.5 s or longer."
+      },
+      "T4": {
+       "yes": false,
+       "evidence": "Prop words below reel y 1248 and AI MODEL and YOUR CITY clipped at x 120."
+      },
+      "T5": {
+       "yes": false,
+       "evidence": "Prop text under 48 px: SELL 20 px, UP TO $10M EACH 28 px, AI MODEL 40 px."
+      },
+      "L1": {
+       "yes": true,
+       "evidence": "Cut ends 0.69 s after the payoff question with no outro card or fade."
+      },
+      "detector 1": {
+       "yes": true,
+       "evidence": "Every shot names its words and peaks on them."
+      },
+      "detector 2": {
+       "yes": false,
+       "evidence": "Machine B hovers on a sine bob in s3-a until 'Anthropic', which is idling."
+      },
+      "detector 4": {
+       "yes": true,
+       "evidence": "Dead stretches 10.2 to 13.2 and 31.5 to 34.1 rebuilt in the rigs, pending re-render."
+      },
+      "detector 9": {
+       "yes": true,
+       "evidence": "Most links carry cause or contrast."
+      },
+      "open fact flag": {
+       "yes": true,
+       "evidence": "All 14 claims confirmed and none flagged."
+      },
+      "Hook (17 of 20)": {
+       "yes": false,
+       "evidence": "Off-hook coin press in frame 0.0 to 3.95 costs 3 points."
+      },
+      "Story (10 of 15)": {
+       "yes": false,
+       "evidence": "b2 to b3 and b4 to b5 links mislabeled, 0 of 5 on links."
+      },
+      "Picture and words (11 of 20)": {
+       "yes": false,
+       "evidence": "s2-b says November and shows NOV 2025; signals stacked on 'half' and 'weak'."
+      },
+      "Characters (10 of 15)": {
+       "yes": false,
+       "evidence": "ai-model-b had no appearance entry in s3-a."
+      },
+      "Cuts and motion (11 of 15)": {
+       "yes": false,
+       "evidence": "Named payoff hold s6-b was really 2.23 s."
+      },
+      "Sound (0 of 10)": {
+       "yes": false,
+       "evidence": "No effects in the cut, ending a fade, pace 112 wpm."
+      },
+      "Ending (3 of 5)": {
+       "yes": false,
+       "evidence": "Loop passes from the rig; length 40.69 s over L3."
+      }
+     },
+     "hard_fails": [
+      "P4",
+      "C1",
+      "A9",
+      "T4",
+      "T5",
+      "detector 2"
+     ],
+     "score": 62,
+     "verdict": "hold",
+     "required_fixes": [
+      "T4 and T5: move prop words into the safe strip at 48 px or more, cut those that cannot reach it",
+      "A9: end the music on the beat's real last bar, no gain fade",
+      "C1 and detector 2: hide machine B in s3-a until the pull-back or list it with a real probe action",
+      "P4: hide or list the coin press in s1-a, list stack-city in s6-b, stop kickers showing words before they are spoken",
+      "Scored: payoff hold, one signal per key word, link labels, s2-b image, effects, pace, length"
+     ]
+    },
+    "moderator": {
+     "ended": "sent_back",
+     "why": "6 hard fails and 62 against 0 and 85; every round 1 note answered, every fact flag accepted and fixed; back to the director with the judge's fixes"
+    }
+   },
+   {
+    "round": 2,
+    "notes": [],
+    "responses": [],
+    "director_files": [
+     "room/r3-director.md (answers to r2-judge)"
+    ],
+    "director_answers": [
+     "T4, T5: accept, prop words moved into the strip at 48 px or more, small words cut",
+     "C1, detector 2: accept, machine B hidden until the s3-b pull-back and given a real probe",
+     "P4: accept, press hidden until s1-b, stack-city listed, kickers set to each headline's opening words",
+     "A9: engine, the beat cut to its own ending",
+     "Payoff hold and one signal on 'half' and 'weak': accept; b2 to b3 relabelled BUT; b4 to b5 kept THEREFORE with reason"
+    ],
+    "judge": {
+     "source": "room/r3-judge.md",
+     "items": {
+      "H1": {
+       "yes": true,
+       "evidence": "Frame 0: two hands on the STATE OF TEXAS stack under $10 MILLION, bills in the air."
+      },
+      "H2": {
+       "yes": true,
+       "evidence": "Music at 0.003 s, 'Texas' at 0.21 s."
+      },
+      "H3": {
+       "yes": true,
+       "evidence": "By 3.0 s 'Texas lost half its $10 million' is spoken and the stack has lost its top half."
+      },
+      "S2": {
+       "yes": true,
+       "evidence": "No two AND THEN links in a row."
+      },
+      "P1": {
+       "yes": true,
+       "evidence": "Every line has a shot and every shot a line, 0.0 to 40.69 with no gaps."
+      },
+      "P2": {
+       "yes": true,
+       "evidence": "timing is clean, rig peaks sit on their accent words."
+      },
+      "P7": {
+       "yes": true,
+       "evidence": "Muted, headline, kicker and captions make the change and who it hits plain."
+      },
+      "C2": {
+       "yes": true,
+       "evidence": "Each listed character is the subject of its line or reacts to it."
+      },
+      "C4": {
+       "yes": true,
+       "evidence": "Pose swaps at 10.16, 22.17 and 37.35 land on new information."
+      },
+      "M1": {
+       "yes": true,
+       "evidence": "Every position, scale and rotation runs through an ease or a decaying sine."
+      },
+      "A1": {
+       "yes": true,
+       "evidence": "-14.3 LUFS, -2.1 dBTP."
+      },
+      "A2": {
+       "yes": true,
+       "evidence": "Music at 0.02 s with a 0.15 s fade-in."
+      },
+      "A3": {
+       "yes": true,
+       "evidence": "12.4 to 28.4 LU while the voice speaks, never under 9."
+      },
+      "A5": {
+       "yes": true,
+       "evidence": "Voice and music only."
+      },
+      "A7": {
+       "yes": true,
+       "evidence": "No effects in the cut; planned at_s equal visual peaks."
+      },
+      "T1": {
+       "yes": true,
+       "evidence": "Captions aligned by whisper, each page starts on its first word."
+      },
+      "T2": {
+       "yes": true,
+       "evidence": "66 px, at most 2 lines, chunks 0.5 s or longer."
+      },
+      "L1": {
+       "yes": true,
+       "evidence": "Cut ends 0.69 s after the payoff question with no outro card or fade."
+      },
+      "detector 1": {
+       "yes": true,
+       "evidence": "Every shot names its words and peaks on them."
+      },
+      "detector 2": {
+       "yes": true,
+       "evidence": "No idle character; machine B probes and drives on 'Anthropic'."
+      },
+      "detector 4": {
+       "yes": true,
+       "evidence": "Longest still run 0.6 s (33.3 to 33.9)."
+      },
+      "detector 9": {
+       "yes": true,
+       "evidence": "Most links carry cause or contrast."
+      },
+      "open fact flag": {
+       "yes": true,
+       "evidence": "All 14 claims confirmed and none flagged."
+      },
+      "P4": {
+       "yes": false,
+       "evidence": "Kickers on screen but unlisted in second shots; tag, ghost, lock, tiles, crack, ticker step, needle, hub coin and outline unlisted."
+      },
+      "C1": {
+       "yes": true,
+       "evidence": "Every listed appearance has acts_on_words, verb, objective and obstacle; no unlisted character on screen."
+      },
+      "A9": {
+       "yes": true,
+       "evidence": "The bed rings down on the Lyria file's own tail, ending_gain_drop_db 0.0."
+      },
+      "T4": {
+       "yes": true,
+       "evidence": "Every prop word in reel x 120 to 900 and above y 1248."
+      },
+      "T5": {
+       "yes": false,
+       "evidence": "Red label first lines #D63A25 on #1F1D24 at 3.57:1 and cream on red plates at 3.77:1."
+      },
+      "Hook (20 of 20)": {
+       "yes": true,
+       "evidence": "All hook items met; the press is gone from s1-a."
+      },
+      "Story (15 of 15)": {
+       "yes": true,
+       "evidence": "b2 to b3 relabelled BUT, b4 to b5 THEREFORE holds on c5 and c7."
+      },
+      "Picture and words (11 of 20)": {
+       "yes": false,
+       "evidence": "s2-b adds no fact beyond the date; signals stacked on 'first', 'weak' and 'Anthropic'."
+      },
+      "Characters (15 of 15)": {
+       "yes": true,
+       "evidence": "ai-model-b has its s3-b entry."
+      },
+      "Cuts and motion (15 of 15)": {
+       "yes": true,
+       "evidence": "s6-b holds the look 2.99 s as the named payoff hold."
+      },
+      "Sound (3 of 10)": {
+       "yes": false,
+       "evidence": "Real music ending earns 3; no effects in the cut and 113 wpm."
+      },
+      "Ending (3 of 5)": {
+       "yes": false,
+       "evidence": "Loops to frame 0; length 40.69 s over L3."
+      }
+     },
+     "hard_fails": [
+      "P4",
+      "T5"
+     ],
+     "score": 82,
+     "verdict": "hold",
+     "required_fixes": [
+      "T5: label first lines to a red that clears 4.5:1 on #1F1D24, plates keep the dark fill",
+      "P4: list every on-screen element in each shot (kickers in second shots, tag-10m, ghost-outline, tiles, crack, ticker-step, needle, hub-coin) and fix s1-a and s6-b text",
+      "Points: one signal per key word on 'first', 'weak' and 'Anthropic'; effects; s2-b fact"
+     ]
+    },
+    "moderator": {
+     "ended": "sent_back",
+     "why": "2 hard fails (P4, T5) and 82; back to the director with the judge's fixes"
+    }
+   },
+   {
+    "round": 3,
+    "notes": [],
+    "responses": [],
+    "director_files": [
+     "room/r3-director.md 'Round 4 pass' section and its r5 line (answers to r3-judge and to the recheck)"
+    ],
+    "director_answers": [
+     "T5: accept, label first lines #FF6B4F (5.93:1), plates keep the dark fill (13.43:1)",
+     "P4: accept, every on-screen element listed shot by shot, s1-a and s6-b text fixed",
+     "One signal per key word: accept, lock jolt and lens flashes on names removed, 'first' fires only the bar pop",
+     "Recheck P6 fix: accept, scene-03 nameplates fade in flat over 0.15 s from 0.22 s after each probe hit, no scale pop, positions unchanged",
+     "Sound effects, voice pace and length: engine and recorded voice, left as they are"
+    ],
+    "judge": {
+     "source": "room/r3-judge-recheck.md, its required fix verified by the moderator in scene-03.html",
+     "items": {
+      "H1": {
+       "yes": true,
+       "evidence": "Frame 0: two hands on the STATE OF TEXAS stack under $10 MILLION, bills in the air."
+      },
+      "H2": {
+       "yes": true,
+       "evidence": "Music at 0.003 s, 'Texas' at 0.21 s."
+      },
+      "H3": {
+       "yes": true,
+       "evidence": "By 3.0 s 'Texas lost half its $10 million' is spoken and the stack has lost its top half."
+      },
+      "S2": {
+       "yes": true,
+       "evidence": "No two AND THEN links in a row."
+      },
+      "P1": {
+       "yes": true,
+       "evidence": "Every line has a shot and every shot a line, 0.0 to 40.69 with no gaps."
+      },
+      "P2": {
+       "yes": true,
+       "evidence": "timing is clean, rig peaks sit on their accent words."
+      },
+      "P7": {
+       "yes": true,
+       "evidence": "Muted, headline, kicker and captions make the change and who it hits plain."
+      },
+      "C2": {
+       "yes": true,
+       "evidence": "Each listed character is the subject of its line or reacts to it."
+      },
+      "C4": {
+       "yes": true,
+       "evidence": "Pose swaps at 10.16, 22.17 and 37.35 land on new information."
+      },
+      "M1": {
+       "yes": true,
+       "evidence": "Every position, scale and rotation runs through an ease or a decaying sine."
+      },
+      "A1": {
+       "yes": true,
+       "evidence": "-14.3 LUFS, -2.1 dBTP."
+      },
+      "A2": {
+       "yes": true,
+       "evidence": "Music at 0.02 s with a 0.15 s fade-in."
+      },
+      "A3": {
+       "yes": true,
+       "evidence": "12.4 to 28.4 LU while the voice speaks, never under 9."
+      },
+      "A5": {
+       "yes": true,
+       "evidence": "Voice and music only."
+      },
+      "A7": {
+       "yes": true,
+       "evidence": "Still no effects in the cut, so no effect can miss its frame."
+      },
+      "T1": {
+       "yes": true,
+       "evidence": "Captions aligned by whisper, each page starts on its first word."
+      },
+      "T2": {
+       "yes": true,
+       "evidence": "66 px, at most 2 lines, chunks 0.5 s or longer."
+      },
+      "L1": {
+       "yes": true,
+       "evidence": "Cut ends 0.69 s after the payoff question with no outro card or fade."
+      },
+      "detector 1": {
+       "yes": true,
+       "evidence": "Every shot names its words and peaks on them."
+      },
+      "detector 2": {
+       "yes": true,
+       "evidence": "No idle character; machine B probes and drives on 'Anthropic'."
+      },
+      "detector 4": {
+       "yes": true,
+       "evidence": "Longest still run 0.6 s (33.3 to 33.9)."
+      },
+      "detector 9": {
+       "yes": true,
+       "evidence": "Most links carry cause or contrast."
+      },
+      "open fact flag": {
+       "yes": true,
+       "evidence": "All 14 claims confirmed and none flagged."
+      },
+      "P4": {
+       "yes": true,
+       "evidence": "Every element id in each rig matched to its shot's camera and listed (recheck table, s1-a to s6-c)."
+      },
+      "C1": {
+       "yes": true,
+       "evidence": "Every listed appearance has acts_on_words, verb, objective and obstacle; no unlisted character on screen."
+      },
+      "A9": {
+       "yes": true,
+       "evidence": "The bed rings down on the Lyria file's own tail, ending_gain_drop_db 0.0."
+      },
+      "T4": {
+       "yes": true,
+       "evidence": "Every prop word in reel x 120 to 900 and above y 1248."
+      },
+      "T5": {
+       "yes": true,
+       "evidence": "Label first lines #FF6B4F on #1F1D24 5.93:1, plates cream on #1F1D24 13.43:1, no red rig text left."
+      },
+      "Hook (20 of 20)": {
+       "yes": true,
+       "evidence": "Unchanged from r3: hook test, concrete noun, answered at 31.61, change by 1.5 s, nothing off-hook."
+      },
+      "Story (15 of 15)": {
+       "yes": true,
+       "evidence": "Unchanged: every link BUT or THEREFORE, stake line, one fact per sentence, three metaphors."
+      },
+      "Characters (15 of 15)": {
+       "yes": true,
+       "evidence": "Unchanged; traders added to s4-b correctly."
+      },
+      "Cuts and motion (15 of 15)": {
+       "yes": true,
+       "evidence": "Unchanged; the s6-b field no longer claims a false length rank."
+      },
+      "Picture and words: every shot adds beyond its words (0 of 6)": {
+       "yes": false,
+       "evidence": "s2-b still shows only the spoken date; the s1-b coin hides behind the hand and the press is clipped."
+      },
+      "Picture and words: no line over 3 s without a change (4 of 4)": {
+       "yes": true,
+       "evidence": "Every long line carries flips, stamps, sweeps or swaps inside 3 s."
+      },
+      "Picture and words: one signal per key word (3 of 3)": {
+       "yes": true,
+       "evidence": "Recheck left 'OpenAI' and 'Anthropic' stacked by the plate pop; scene-03 now fades each plate in flat 0.22 to 0.37 s after its probe hit (OAI 3.82, ANT 4.68 scene-local), no scale pop, so the hit and red tile are the one signal; 'first' and 'weak' already clean."
+      },
+      "Picture and words: adjacent pairs carry meaning (4 of 4)": {
+       "yes": true,
+       "evidence": "Stack to press, one tile to two machines, red step to red needle, city stack to state stack."
+      },
+      "Picture and words: sound-off test passes with ease (3 of 3)": {
+       "yes": true,
+       "evidence": "Muted, the headline, captions, half stack, labels and bars carry it."
+      },
+      "Sound: effects 4 to 8 per 45 s (0 of 4)": {
+       "yes": false,
+       "evidence": "The engine has no effects path, so the cut has 0 effects."
+      },
+      "Sound: music edits on downbeats and a real ending (3 of 3)": {
+       "yes": true,
+       "evidence": "The file's own ring-out ends it and the 34.99 join sits on the bar grid."
+      },
+      "Sound: voice pace 160 to 185 wpm with a pause (0 of 3)": {
+       "yes": false,
+       "evidence": "113 wpm, set by the recorded voice."
+      },
+      "Ending: loops to frame 0 (3 of 3)": {
+       "yes": true,
+       "evidence": "Last frames 39.2 to 40.53 repeat frame 0 with the kicker YOUR CITY."
+      },
+      "Ending: length within L3 (0 of 2)": {
+       "yes": false,
+       "evidence": "40.69 s against 20 to 35 s."
+      }
+     },
+     "hard_fails": [],
+     "score": 85,
+     "score_as_filed": 84,
+     "verdict": "pass",
+     "arithmetic": "Recheck as filed: Hook 20, Story 15, Picture and words 13, Characters 15, Cuts and motion 15, Sound 3, Ending 3 = 84, zero hard fails, one point short on P6 'one signal per key word' because the OPENAI and ANTHROPIC plates stamped in with a 1.06 to 1 scale pop on the probe hits. Its required fix: fade each plate in flat or start it 0.22 s after its hit. Verified in scene-03.html draw(): plate(id, h) sets opacity seg(t, h+0.22, h+0.37) in shot b, transform identity (no pop, positions unchanged so T4 holds), nA and nB stay #1F1D24 (T5 holds). Against r3_backup the old 1.06 scale pop and the red plate fill are gone. P6 goes to 3 of 3, Picture and words to 14 (0+4+3+4+3), total 20+15+14+15+15+3+3 = 85, zero hard fails: pass by the judge's own arithmetic.",
+     "required_fixes": [
+      "scene-03: take the stamp off each plate's word (flat fade, or start 0.22 s after the hit)"
+     ],
+     "verified": {
+      "scene-03.html": "plates fade in flat over 0.15 s from OAI+0.22 and ANT+0.22, no scale, fill #1F1D24",
+      "rig_test_r2.js": "all six scenes deterministic",
+      "node --check scene-03 script": "ok"
+     }
+    },
+    "moderator": {
+     "ended": "pass",
+     "why": "The judge's one required fix is in scene-03.html; by its own arithmetic zero hard fails and 85. No fact flag open. Third round of three.",
+     "noted_not_blocking": [
+      "The plates, PNGs and animatic predate the r4 and r5 rig patches: re-render, then confirm T5 (dark plates, #FF6B4F label lines) and the flat plate fades on the frames at dailies.",
+      "s3-b what_the_viewer_sees and the plate notes still say each plate 'stamps in' on its word; the rig now fades it in 0.22 s after. Wording only, outside the room record, so left as filed.",
+      "Kicker entries in second shots carry words of the shot's line because the checker requires it (judge's note): engine-side fix.",
+      "Points left on the table: s2-b fact and s1-b coin (+6), effects path (+4), voice pace and length (+5)."
+     ]
+    }
+   }
+  ],
+  "approval": {
+   "ruling": "approve",
+   "by": "moderator",
+   "plan_sha256": "9d47e64613860526b68958dc341abd56c3935b8aa6204753904a43c46ce67656"
+  }
+ }
 }
