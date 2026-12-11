@@ -1,0 +1,3792 @@
+{
+  "date": "2026-12-11",
+  "title": "Skin that sorts first",
+  "topic": "A Rice lab in Houston built artificial skin that sorts stretch, bend and heat into separate signals, and with them a deep learning model named what touched it more than 95 percent of the time, against about 72 percent for a model on one mixed signal.",
+  "tone": "wonder",
+  "hook": "How does this patch know a finger?",
+  "beat": "science-machines",
+  "episode": "skin-sorts-1211",
+  "entities": [
+    "Rice University",
+    "Raudel Avila",
+    "Sungkyunkwan University",
+    "Science Advances",
+    "Houston"
+  ],
+  "treatment": {
+    "logline": "A Rice team in Houston built skin that sorts its own signals, and the model reading them names what touches it more than 95 percent of the time.",
+    "cold_open": "A fingertip presses a thumb sized patch on a lab bench and the monitor beside it types FINGER, while the student who pressed it leans in.",
+    "turn": "The design of the sensor mattered as much as the model. Three separate signals beat one mixed signal.",
+    "button": "One patch on one bench, drawn out into a dotted outline of a whole hand it could one day wrap."
+  },
+  "hero": {
+    "name": "the five sensor patch",
+    "why": "a thumb sized stretchy square with five silicon strips in two layers is the machine this story is about, and no film has drawn it"
+  },
+  "art": {
+    "world": "a mechanical engineering lab at Rice University in Houston in late November, flat white fluorescent tubes over a bench of laptops and test objects, a grey Gulf Coast sky beyond the window",
+    "palette": {
+      "paper": "#f4efe6",
+      "ink": "#262130",
+      "accent": "#e0532e",
+      "accent2": "#2b8a72",
+      "shade": "#6a6378",
+      "sky": "#c9cdd0",
+      "ground": "#5f6650"
+    },
+    "palette_jobs": {
+      "accent": "the name the model gives and the 95 percent",
+      "accent2": "the three separate channels the skin sorts on its own"
+    },
+    "plate": "index",
+    "type": "grotesk",
+    "light": "fluorescent",
+    "texture": "paper",
+    "lead": {
+      "name": "the five sensor patch",
+      "is": "a thumb sized clear stretchy square with thin silicon strips inside, three on top and two underneath, pointing different ways",
+      "stands_for": "the skin that sorts stretch, bend and heat before the deep learning model names what touched it"
+    },
+    "signature_shot": "a fingertip presses the patch, three teal traces split cleanly out of it, and the index card stamps FINGER in persimmon"
+  },
+  "ask": "Would you want a robot hand that can feel heat?",
+  "throughline": {
+    "object": "the five sensor patch",
+    "states": [
+      {
+        "scene_id": "s1",
+        "state": "flat on the bench under a fingertip"
+      },
+      {
+        "scene_id": "s2",
+        "state": "its signal one grey knot"
+      },
+      {
+        "scene_id": "s5",
+        "state": "opened into two layers with three teal traces leaving it"
+      },
+      {
+        "scene_id": "s8",
+        "state": "a dotted outline of a whole hand tiled with patches"
+      }
+    ]
+  },
+  "fingerprint": {
+    "pov": "the bench, at the height of the patch",
+    "layout": "a person at the bench beside a monitor, cut against flat index card diagrams",
+    "hero_treatment": "the patch opened as a two layer cutaway",
+    "palette": "card stock and plum ink with one persimmon name and three teal traces"
+  },
+  "music": {
+    "track": "thinking_music",
+    "played": "lyria",
+    "lyria_lane": "warm_house"
+  },
+  "wall_views": [
+    "press",
+    "knot",
+    "team",
+    "layers",
+    "plates",
+    "hand"
+  ],
+  "credits": "TEXAS AI DOCKET\nSOURCES\nRice University news release\nScience Advances, November 25th, 2026\nNews-Medical\nTPR\nILLUSTRATION\nOriginal authored drawings",
+  "scenes": [
+    {
+      "id": "s1",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "mechanism": false,
+      "vo": "In a Rice University lab in Houston, a fingertip presses artificial skin, and an AI model names it.",
+      "vo_claims": [
+        "c2",
+        "c24",
+        "c3",
+        "c38",
+        "c5",
+        "c9"
+      ],
+      "visual_events": [
+        {
+          "id": "s1-press",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "test_press",
+          "label": "Rice University, Houston",
+          "draw": {
+            "subject": "a fingertip",
+            "action": "presses the clear patch flat on the bench, at bench height"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s1-press2",
+          "at_phrase": "presses artificial",
+          "duration_s": 1.0,
+          "sound": "test_press",
+          "draw": {
+            "subject": "the fingertip",
+            "action": "lifts and presses the patch again, which ripples teal"
+          },
+          "at_s": 3.84
+        },
+        {
+          "id": "s1-name",
+          "at_phrase": "names it",
+          "duration_s": 1.2,
+          "sound": "document_parse",
+          "label": "FINGER",
+          "draw": {
+            "subject": "the monitor",
+            "action": "types the word FINGER",
+            "emotion": "the student smiles"
+          },
+          "at_s": 6.92
+        }
+      ],
+      "start_s": 0.0,
+      "duration_s": 8.13,
+      "planes": []
+    },
+    {
+      "id": "s2",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "mechanism": false,
+      "vo": "Touch is messy. Stretching, bending and heat arrive tangled in one signal.",
+      "vo_claims": [
+        "c4"
+      ],
+      "visual_events": [
+        {
+          "id": "s2-knot",
+          "at_phrase": "Stretching",
+          "duration_s": 2.0,
+          "sound": "spectral_response",
+          "label": "Stretch, bend, heat",
+          "draw": {
+            "subject": "three coloured traces",
+            "action": "twist into one grey knot as they leave the patch"
+          },
+          "at_s": 1.91
+        }
+      ],
+      "start_s": 8.13,
+      "duration_s": 6.47,
+      "planes": []
+    },
+    {
+      "id": "s3",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "mechanism": false,
+      "vo": "On one mixed signal, a model was right about 72 percent of the time.",
+      "vo_claims": [
+        "c7"
+      ],
+      "visual_events": [
+        {
+          "id": "s3-look",
+          "at_phrase": "mixed signal",
+          "duration_s": 1.0,
+          "sound": "pencil_scratch",
+          "draw": {
+            "subject": "the student",
+            "action": "looks from the screen down to the bench"
+          },
+          "at_s": 1.01
+        },
+        {
+          "id": "s3-bar",
+          "at_phrase": "72 percent",
+          "duration_s": 1.6,
+          "sound": "decision_stop",
+          "label": "RICE SAYS ABOUT 72%",
+          "draw": {
+            "subject": "the score chart",
+            "action": "fills to 72 and stalls short of the line",
+            "emotion": "the student frowns"
+          },
+          "at_s": 3.42
+        }
+      ],
+      "start_s": 14.6,
+      "duration_s": 5.64,
+      "planes": []
+    },
+    {
+      "id": "s4",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "mechanism": false,
+      "vo": "Raudel Avila's team and Sungkyunkwan University sort the signals inside the skin first.",
+      "vo_claims": [
+        "c1",
+        "c10",
+        "c2",
+        "c40"
+      ],
+      "visual_events": [
+        {
+          "id": "s4-cards",
+          "at_phrase": "Sungkyunkwan",
+          "duration_s": 1.2,
+          "sound": "paper_photo_slide",
+          "draw": {
+            "subject": "two index cards",
+            "action": "land, Rice above and Sungkyunkwan below, joined through the patch"
+          },
+          "at_s": 1.542
+        },
+        {
+          "id": "s4-turn",
+          "at_phrase": "inside the skin",
+          "duration_s": 1.6,
+          "sound": "material_candidate",
+          "label": "Rice and Sungkyunkwan",
+          "draw": {
+            "subject": "the student",
+            "action": "points down at the patch as the narrator says inside the skin"
+          },
+          "at_s": 4.04
+        }
+      ],
+      "start_s": 20.24,
+      "duration_s": 6.18,
+      "planes": []
+    },
+    {
+      "id": "s5",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "mechanism": true,
+      "vo": "Silicon sits in two layers, three sensors on top and two below. Stretch, bend and heat leave separately, and the model names the object.",
+      "vo_claims": [
+        "c10",
+        "c20",
+        "c21",
+        "c22",
+        "c25",
+        "c30",
+        "c4",
+        "c5"
+      ],
+      "visual_events": [
+        {
+          "id": "s5-layers",
+          "at_phrase": "two layers",
+          "duration_s": 1.8,
+          "sound": "material_candidate",
+          "draw": {
+            "subject": "the patch",
+            "action": "opens into two layers, three strips above and two below, each turned a different way"
+          },
+          "at_s": 1.24
+        },
+        {
+          "id": "s5-split",
+          "at_phrase": "leave separately",
+          "duration_s": 1.6,
+          "sound": "lora_packet",
+          "label": "Three signals",
+          "draw": {
+            "subject": "three teal traces",
+            "action": "leave the patch apart and fly to the computer"
+          },
+          "at_s": 6.78
+        },
+        {
+          "id": "s5-model",
+          "at_phrase": "names the object",
+          "duration_s": 1.4,
+          "sound": "review_stamp",
+          "label": "Names the object",
+          "draw": {
+            "subject": "the model",
+            "action": "lights three channel slots one at a time and slides out an index card stamped FINGER"
+          },
+          "at_s": 8.64
+        }
+      ],
+      "start_s": 26.42,
+      "duration_s": 10.12,
+      "planes": []
+    },
+    {
+      "id": "s6",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "mechanism": false,
+      "vo": "With three signals, it was right more than 95 percent of the time, and told a heated plate from an unheated one 98 times in 100.",
+      "vo_claims": [
+        "c6",
+        "c8"
+      ],
+      "visual_events": [
+        {
+          "id": "s6-bar",
+          "at_phrase": "95 percent",
+          "duration_s": 1.0,
+          "sound": "result_shelf_stop",
+          "label": "RICE SAYS OVER 95%",
+          "draw": {
+            "subject": "the score chart",
+            "action": "fills past 95 beside the stalled 72",
+            "emotion": "the student grins"
+          },
+          "at_s": 2.82
+        },
+        {
+          "id": "s6-plates",
+          "at_phrase": "98 times",
+          "duration_s": 1.8,
+          "sound": "warning_bloom",
+          "label": "RICE SAYS 98 OF 100",
+          "draw": {
+            "subject": "two identical plates",
+            "action": "one glows with heat as tally marks fill to 98 of 100"
+          },
+          "at_s": 7.08
+        }
+      ],
+      "start_s": 36.54,
+      "duration_s": 9.24,
+      "planes": []
+    },
+    {
+      "id": "s7",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "mechanism": false,
+      "vo": "So far, it's one patch on one lab bench.",
+      "vo_claims": [
+        "c35",
+        "c36"
+      ],
+      "visual_events": [
+        {
+          "id": "s7-bench",
+          "at_phrase": "one patch",
+          "duration_s": 1.6,
+          "sound": "pencil_scratch",
+          "draw": {
+            "subject": "the student",
+            "action": "looks down at the bench and opens her hands, small in the wide room"
+          },
+          "at_s": 1.135
+        }
+      ],
+      "start_s": 45.78,
+      "duration_s": 3.44,
+      "planes": []
+    },
+    {
+      "id": "s8",
+      "county": "Harris",
+      "region": "gulf",
+      "interior": true,
+      "mechanism": false,
+      "vo": "Here, better AI began with better skin. Scaled up, it could wrap a whole hand.",
+      "vo_claims": [
+        "c29",
+        "c36",
+        "c35"
+      ],
+      "visual_events": [
+        {
+          "id": "s8-sensor",
+          "at_phrase": "better skin",
+          "duration_s": 1.4,
+          "sound": "field_marker",
+          "draw": {
+            "subject": "the student",
+            "action": "smiles and nods on better skin"
+          },
+          "at_s": 1.95
+        },
+        {
+          "id": "s8-hand",
+          "at_phrase": "whole hand",
+          "duration_s": 0.9,
+          "sound": "review_stamp",
+          "label": "Could wrap a hand",
+          "draw": {
+            "subject": "a dotted outline of her hand",
+            "action": "tiles itself with patches, one at a time"
+          },
+          "at_s": 4.63
+        },
+        {
+          "id": "s8-last",
+          "at": 0.88,
+          "duration_s": 0.7,
+          "sound": "pads_pop",
+          "draw": {
+            "subject": "the last patch tile",
+            "action": "snaps into the palm and the hand outline settles"
+          },
+          "at_s": 5.509
+        }
+      ],
+      "start_s": 49.22,
+      "duration_s": 6.26,
+      "planes": []
+    }
+  ],
+  "stage_env": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.287,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.956,
+    0.8,
+    0.977,
+    1.0,
+    0.88,
+    0.935,
+    0.967,
+    0.787,
+    0.891,
+    0.845,
+    0.899,
+    0.489,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.671,
+    0.672,
+    1.0,
+    1.0,
+    1.0,
+    0.746,
+    0.786,
+    0.837,
+    0.54,
+    0.714,
+    1.0,
+    0.978,
+    0.897,
+    0.957,
+    0.853,
+    0.783,
+    0.935,
+    0.975,
+    0.99,
+    0.99,
+    0.924,
+    0.891,
+    0.831,
+    0.843,
+    0.55,
+    0.395,
+    0.837,
+    0.888,
+    0.877,
+    0.751,
+    0.32,
+    0.433,
+    0.529,
+    0.496,
+    0.894,
+    1.0,
+    0.924,
+    0.686,
+    0.676,
+    0.723,
+    0.118,
+    0.416,
+    0.778,
+    0.572,
+    0.403,
+    0.05,
+    0.145,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.366,
+    0.734,
+    0.332,
+    0.236,
+    0.158,
+    0.171,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.756,
+    0.953,
+    0.853,
+    0.0,
+    0.572,
+    0.632,
+    0.538,
+    0.936,
+    0.632,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.032,
+    0.386,
+    0.476,
+    0.518,
+    0.76,
+    0.625,
+    0.778,
+    0.811,
+    0.831,
+    0.82,
+    0.895,
+    0.809,
+    0.719,
+    0.685,
+    0.556,
+    0.0,
+    0.0,
+    0.0,
+    0.635,
+    0.428,
+    0.576,
+    0.814,
+    0.823,
+    0.898,
+    0.343,
+    0.092,
+    0.093,
+    0.599,
+    0.865,
+    0.825,
+    0.808,
+    0.606,
+    0.832,
+    0.57,
+    0.636,
+    0.75,
+    0.857,
+    0.812,
+    0.422,
+    0.0,
+    0.549,
+    0.913,
+    0.849,
+    0.612,
+    0.391,
+    0.166,
+    0.05,
+    0.042,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.581,
+    0.843,
+    0.938,
+    0.926,
+    0.767,
+    0.0,
+    0.0,
+    0.0,
+    0.693,
+    0.976,
+    0.995,
+    0.976,
+    0.95,
+    0.91,
+    0.889,
+    0.956,
+    1.0,
+    1.0,
+    1.0,
+    0.997,
+    0.98,
+    0.96,
+    0.835,
+    0.786,
+    0.746,
+    0.548,
+    0.634,
+    0.637,
+    0.662,
+    0.694,
+    0.789,
+    0.848,
+    0.881,
+    0.866,
+    0.9,
+    0.908,
+    0.909,
+    0.848,
+    0.78,
+    0.629,
+    0.62,
+    0.725,
+    0.462,
+    0.09,
+    0.208,
+    0.171,
+    0.319,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.638,
+    0.606,
+    0.557,
+    0.522,
+    0.982,
+    0.896,
+    0.517,
+    0.0,
+    0.622,
+    0.896,
+    0.936,
+    0.715,
+    0.0,
+    0.0,
+    0.858,
+    0.866,
+    0.79,
+    0.986,
+    1.0,
+    0.903,
+    0.792,
+    0.81,
+    0.833,
+    0.847,
+    0.807,
+    0.789,
+    0.749,
+    0.763,
+    0.744,
+    0.75,
+    0.727,
+    0.544,
+    0.241,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.089,
+    0.412,
+    0.607,
+    0.694,
+    0.575,
+    0.0,
+    0.474,
+    0.461,
+    0.217,
+    0.629,
+    0.694,
+    0.435,
+    0.329,
+    0.661,
+    0.812,
+    0.817,
+    0.943,
+    0.883,
+    0.865,
+    0.871,
+    0.8,
+    0.758,
+    0.78,
+    0.761,
+    0.598,
+    0.226,
+    0.0,
+    0.0,
+    0.844,
+    0.891,
+    0.979,
+    1.0,
+    1.0,
+    1.0,
+    0.957,
+    0.772,
+    1.0,
+    1.0,
+    0.979,
+    0.962,
+    0.933,
+    0.933,
+    0.866,
+    0.726,
+    0.652,
+    0.638,
+    0.52,
+    0.223,
+    0.174,
+    0.204,
+    0.285,
+    0.286,
+    0.648,
+    0.793,
+    0.711,
+    0.616,
+    0.0,
+    0.621,
+    0.058,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.694,
+    0.873,
+    0.811,
+    0.789,
+    0.961,
+    0.729,
+    0.778,
+    0.85,
+    0.857,
+    0.764,
+    0.292,
+    0.034,
+    0.0,
+    0.0,
+    0.625,
+    0.749,
+    0.512,
+    0.529,
+    0.477,
+    0.818,
+    0.953,
+    1.0,
+    1.0,
+    1.0,
+    0.964,
+    0.855,
+    0.805,
+    0.711,
+    0.499,
+    0.232,
+    0.121,
+    0.574,
+    0.651,
+    0.709,
+    0.689,
+    0.61,
+    0.585,
+    0.654,
+    0.782,
+    0.964,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.898,
+    0.894,
+    0.912,
+    0.878,
+    0.788,
+    1.0,
+    0.881,
+    0.584,
+    0.744,
+    0.636,
+    0.365,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.51,
+    1.0,
+    1.0,
+    1.0,
+    0.986,
+    0.891,
+    0.857,
+    0.779,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.902,
+    0.905,
+    0.916,
+    0.986,
+    1.0,
+    0.921,
+    0.119,
+    0.441,
+    0.731,
+    0.643,
+    0.0,
+    0.48,
+    0.718,
+    0.739,
+    0.762,
+    0.838,
+    1.0,
+    0.714,
+    0.724,
+    0.915,
+    0.975,
+    0.854,
+    0.768,
+    0.471,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.854,
+    1.0,
+    1.0,
+    0.97,
+    0.879,
+    0.762,
+    0.907,
+    0.715,
+    0.939,
+    0.86,
+    0.76,
+    0.689,
+    0.982,
+    0.823,
+    0.687,
+    0.63,
+    0.496,
+    0.84,
+    0.876,
+    0.915,
+    0.82,
+    0.223,
+    0.0,
+    0.407,
+    0.867,
+    0.475,
+    0.917,
+    0.871,
+    0.781,
+    0.464,
+    0.0,
+    0.699,
+    0.816,
+    0.841,
+    0.809,
+    0.728,
+    0.706,
+    0.861,
+    0.975,
+    0.731,
+    0.729,
+    1.0,
+    0.993,
+    0.731,
+    0.816,
+    0.841,
+    0.583,
+    0.0,
+    0.0,
+    0.246,
+    0.687,
+    0.511,
+    0.424,
+    0.771,
+    0.963,
+    0.869,
+    0.535,
+    0.0,
+    0.415,
+    0.608,
+    0.767,
+    0.58,
+    0.565,
+    0.709,
+    0.922,
+    1.0,
+    0.904,
+    0.959,
+    0.686,
+    0.52,
+    0.826,
+    0.285,
+    0.537,
+    0.44,
+    0.429,
+    0.913,
+    0.855,
+    0.786,
+    0.602,
+    0.312,
+    0.088,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.787,
+    0.93,
+    1.0,
+    1.0,
+    0.971,
+    1.0,
+    0.853,
+    0.874,
+    0.959,
+    1.0,
+    0.777,
+    0.668,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.798,
+    0.933,
+    0.903,
+    1.0,
+    1.0,
+    0.802,
+    0.701,
+    0.477,
+    0.233,
+    0.468,
+    0.713,
+    0.982,
+    0.96,
+    0.917,
+    0.925,
+    0.945,
+    0.833,
+    0.524,
+    0.0,
+    0.656,
+    0.916,
+    0.931,
+    0.743,
+    0.821,
+    0.819,
+    0.773,
+    0.875,
+    1.0,
+    0.986,
+    1.0,
+    0.586,
+    0.308,
+    0.618,
+    0.988,
+    0.928,
+    0.944,
+    0.871,
+    0.489,
+    0.891,
+    1.0,
+    1.0,
+    0.999,
+    0.996,
+    0.94,
+    0.969,
+    0.957,
+    0.932,
+    0.7,
+    0.425,
+    0.849,
+    0.965,
+    0.858,
+    0.554,
+    0.6,
+    0.657,
+    0.893,
+    0.825,
+    0.804,
+    0.742,
+    0.471,
+    0.0,
+    0.004,
+    0.027,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.481,
+    0.633,
+    0.688,
+    0.706,
+    0.701,
+    0.817,
+    1.0,
+    0.915,
+    0.728,
+    0.253,
+    0.0,
+    0.0,
+    0.0,
+    0.525,
+    0.642,
+    0.838,
+    0.846,
+    0.852,
+    0.884,
+    0.93,
+    0.669,
+    0.774,
+    0.946,
+    0.953,
+    0.913,
+    0.837,
+    0.533,
+    0.573,
+    0.0,
+    0.0,
+    0.867,
+    0.99,
+    0.984,
+    0.903,
+    0.692,
+    0.771,
+    0.813,
+    0.811,
+    0.761,
+    0.788,
+    0.76,
+    0.559,
+    0.736,
+    0.938,
+    1.0,
+    1.0,
+    0.864,
+    0.786,
+    0.694,
+    0.742,
+    0.565,
+    0.742,
+    0.79,
+    0.787,
+    0.123,
+    0.34,
+    0.534,
+    0.595,
+    0.43,
+    0.191,
+    0.192,
+    0.118,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.215,
+    0.765,
+    0.741,
+    0.458,
+    0.254,
+    0.341,
+    0.613,
+    0.64,
+    0.597,
+    0.0,
+    0.454,
+    0.167,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.487,
+    0.693,
+    0.711,
+    0.738,
+    0.769,
+    1.0,
+    0.875,
+    0.931,
+    0.704,
+    0.0,
+    0.633,
+    0.564,
+    0.796,
+    0.953,
+    0.959,
+    0.972,
+    0.888,
+    0.533,
+    0.685,
+    0.693,
+    0.862,
+    0.829,
+    0.0,
+    0.503,
+    0.591,
+    0.0,
+    0.65,
+    0.912,
+    0.91,
+    0.583,
+    0.0,
+    0.0,
+    0.592,
+    0.585,
+    0.491,
+    0.323,
+    0.763,
+    0.973,
+    0.832,
+    0.768,
+    0.71,
+    0.802,
+    1.0,
+    1.0,
+    1.0,
+    0.979,
+    0.818,
+    0.548,
+    0.078,
+    0.0,
+    0.012,
+    0.421,
+    0.641,
+    0.546,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.454,
+    0.255,
+    1.0,
+    1.0,
+    0.927,
+    0.643,
+    0.816,
+    0.736,
+    0.772,
+    1.0,
+    0.933,
+    0.845,
+    0.653,
+    0.654,
+    0.996,
+    0.926,
+    0.568,
+    0.795,
+    0.936,
+    0.952,
+    0.932,
+    0.761,
+    0.459,
+    0.452,
+    0.462,
+    0.807,
+    0.878,
+    0.853,
+    0.771,
+    0.533,
+    0.0,
+    0.241,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.286,
+    0.853,
+    0.822,
+    0.123,
+    0.0,
+    0.643,
+    0.525,
+    0.332,
+    0.765,
+    0.89,
+    0.755,
+    0.653,
+    0.743,
+    1.0,
+    0.901,
+    0.81,
+    0.962,
+    0.978,
+    0.792,
+    0.546,
+    0.201,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.204,
+    0.407,
+    0.593,
+    0.667,
+    0.004,
+    0.272,
+    0.337,
+    0.77,
+    0.857,
+    0.699,
+    0.636,
+    0.338,
+    0.0,
+    0.513,
+    0.768,
+    0.73,
+    0.687,
+    0.588,
+    0.279,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.792,
+    0.845,
+    0.88,
+    0.95,
+    0.961,
+    0.914,
+    0.919,
+    0.919,
+    0.903,
+    0.67,
+    0.609,
+    0.0,
+    0.426,
+    0.483,
+    0.42,
+    0.13,
+    0.072,
+    0.113,
+    0.119,
+    0.493,
+    0.695,
+    0.673,
+    0.556,
+    0.23,
+    0.45,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.594,
+    0.706,
+    0.781,
+    0.757,
+    0.656,
+    0.693,
+    0.665,
+    0.347,
+    0.585,
+    0.602,
+    0.663,
+    0.665,
+    0.631,
+    0.684,
+    0.757,
+    0.833,
+    0.559,
+    0.0,
+    0.0,
+    0.585,
+    0.861,
+    0.273,
+    0.0,
+    0.0,
+    0.381,
+    0.257,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.326,
+    0.76,
+    0.907,
+    0.977,
+    0.915,
+    0.872,
+    0.873,
+    0.695,
+    0.6,
+    0.815,
+    0.787,
+    0.827,
+    0.86,
+    0.842,
+    0.914,
+    0.885,
+    0.886,
+    0.89,
+    0.929,
+    0.96,
+    0.959,
+    0.904,
+    0.71,
+    0.579,
+    0.0,
+    0.718,
+    0.766,
+    0.796,
+    0.858,
+    0.659,
+    0.771,
+    0.889,
+    0.418,
+    0.198,
+    0.606,
+    0.056,
+    0.0,
+    0.142,
+    0.0,
+    0.0,
+    0.53,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.549,
+    0.986,
+    0.968,
+    0.206,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.674,
+    0.809,
+    0.64,
+    0.789,
+    0.873,
+    0.776,
+    0.749,
+    0.699,
+    0.524,
+    0.569,
+    0.581,
+    0.647,
+    0.948,
+    0.845,
+    0.61,
+    0.764,
+    0.899,
+    0.838,
+    0.811,
+    0.773,
+    0.485,
+    0.596,
+    0.101,
+    0.066,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.949,
+    0.587,
+    0.0,
+    1.0,
+    0.943,
+    0.579,
+    0.388,
+    0.671,
+    0.837,
+    0.774,
+    0.75,
+    0.419,
+    0.0,
+    0.64,
+    0.923,
+    0.836,
+    0.839,
+    0.916,
+    0.806,
+    0.544,
+    0.91,
+    0.896,
+    0.948,
+    0.937,
+    0.9,
+    0.851,
+    0.815,
+    0.76,
+    0.689,
+    0.754,
+    0.858,
+    0.914,
+    0.876,
+    0.564,
+    0.752,
+    0.805,
+    0.547,
+    0.0,
+    0.0,
+    0.0,
+    0.42,
+    0.465,
+    0.566,
+    0.722,
+    0.707,
+    0.0,
+    0.0,
+    0.0,
+    0.332,
+    0.717,
+    0.552,
+    0.58,
+    0.569,
+    0.505,
+    0.826,
+    0.776,
+    0.855,
+    0.732,
+    0.299,
+    0.529,
+    0.167,
+    0.0,
+    0.457,
+    0.535,
+    0.403,
+    0.338,
+    0.801,
+    0.846,
+    0.773,
+    0.711,
+    0.364,
+    0.026,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.738,
+    1.0,
+    0.857,
+    0.552,
+    0.532,
+    0.448,
+    0.961,
+    0.929,
+    0.762,
+    0.955,
+    0.553,
+    0.101,
+    0.074,
+    0.132,
+    0.139,
+    0.143,
+    0.711,
+    0.814,
+    0.654,
+    0.615,
+    0.873,
+    0.604,
+    0.224,
+    0.0,
+    0.318,
+    0.05,
+    0.876,
+    0.922,
+    0.703,
+    0.516,
+    0.0,
+    0.0,
+    0.065,
+    0.191,
+    0.824,
+    0.921,
+    0.975,
+    0.806,
+    0.435,
+    0.0,
+    0.398,
+    0.814,
+    0.932,
+    0.982,
+    0.85,
+    0.538,
+    0.07,
+    0.053,
+    0.762,
+    0.776,
+    0.743,
+    0.935,
+    0.68,
+    0.741,
+    0.872,
+    0.916,
+    0.845,
+    0.811,
+    0.852,
+    0.851,
+    0.412,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.534,
+    0.842,
+    0.916,
+    0.9,
+    0.891,
+    0.853,
+    0.878,
+    0.939,
+    0.994,
+    0.98,
+    0.763,
+    0.702,
+    0.752,
+    0.702,
+    0.907,
+    0.995,
+    0.878,
+    0.646,
+    0.0,
+    0.0,
+    0.371,
+    0.49,
+    0.533,
+    0.455,
+    0.855,
+    0.882,
+    0.879,
+    0.952,
+    0.929,
+    0.599,
+    0.67,
+    0.986,
+    0.925,
+    0.84,
+    0.412,
+    0.252,
+    0.292,
+    0.225,
+    0.262,
+    0.711,
+    0.989,
+    1.0,
+    1.0,
+    0.759,
+    0.551,
+    0.643,
+    0.0,
+    0.157,
+    0.0,
+    0.349,
+    0.054,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.38,
+    0.658,
+    0.981,
+    0.986,
+    0.696,
+    0.0,
+    0.04,
+    0.877,
+    1.0,
+    0.904,
+    0.813,
+    0.754,
+    0.685,
+    0.013,
+    0.18,
+    0.515,
+    0.0,
+    0.372,
+    0.137,
+    0.166,
+    0.674,
+    0.607,
+    0.598,
+    0.629,
+    0.838,
+    0.963,
+    0.931,
+    0.965,
+    0.972,
+    0.814,
+    0.0,
+    0.726,
+    0.522,
+    0.639,
+    0.772,
+    0.701,
+    0.625,
+    0.562,
+    0.0,
+    0.456,
+    0.669,
+    0.572,
+    0.514,
+    0.0,
+    0.0,
+    0.736,
+    0.871,
+    0.901,
+    0.8,
+    0.7,
+    0.571,
+    0.552,
+    0.589,
+    0.829,
+    0.939,
+    0.97,
+    0.993,
+    0.983,
+    0.941,
+    0.868,
+    0.829,
+    0.842,
+    0.801,
+    0.73,
+    0.612,
+    0.449,
+    0.214,
+    0.338,
+    0.335,
+    0.096,
+    0.017,
+    0.0,
+    0.272,
+    0.679,
+    0.712,
+    0.189,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.144,
+    0.21,
+    0.712,
+    0.781,
+    0.786,
+    0.868,
+    0.808,
+    0.705,
+    0.615,
+    0.459,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.748,
+    0.771,
+    0.632,
+    0.792,
+    0.641,
+    0.722,
+    0.848,
+    0.926,
+    0.954,
+    0.92,
+    0.946,
+    0.908,
+    0.787,
+    0.751,
+    0.764,
+    0.783,
+    0.904,
+    0.706,
+    0.226,
+    0.709,
+    0.637,
+    0.228,
+    0.186,
+    0.826,
+    0.894,
+    0.876,
+    0.873,
+    0.863,
+    0.772,
+    0.638,
+    0.775,
+    0.161,
+    0.0,
+    0.0,
+    0.0,
+    0.884,
+    0.725,
+    0.626,
+    0.726,
+    0.514,
+    0.567,
+    0.734,
+    0.736,
+    0.722,
+    0.693,
+    0.642,
+    0.0,
+    0.0,
+    0.318,
+    0.594,
+    0.865,
+    0.876,
+    0.649,
+    0.152,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.097,
+    0.55,
+    0.627,
+    0.182,
+    0.632,
+    0.852,
+    0.946,
+    0.826,
+    0.711,
+    0.964,
+    0.881,
+    0.829,
+    0.562,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.465,
+    0.0,
+    0.222,
+    0.361,
+    0.636,
+    0.269,
+    0.685,
+    0.913,
+    0.853,
+    0.809,
+    0.378,
+    0.209,
+    0.844,
+    0.548,
+    0.412,
+    0.335,
+    0.289,
+    0.572,
+    0.655,
+    0.562,
+    0.426,
+    0.373,
+    0.192,
+    0.122,
+    0.174,
+    0.187,
+    0.534,
+    0.854,
+    0.857,
+    0.819,
+    0.764,
+    0.522,
+    0.081,
+    0.0,
+    0.0,
+    0.497,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "stage_accents": [
+    0.66,
+    1.12,
+    2.29,
+    3.33,
+    4.48,
+    8.26,
+    10.04,
+    10.82,
+    12.2,
+    12.77,
+    15.99,
+    17.42,
+    18.475,
+    20.42,
+    21.05,
+    21.782,
+    22.44,
+    23.08,
+    23.8,
+    24.28,
+    26.6,
+    27.99,
+    28.52,
+    28.98,
+    30.4,
+    33.67,
+    36.72,
+    42.65,
+    49.93,
+    52.44
+  ],
+  "motion": "off",
+  "shots": [
+    {
+      "id": "s1-a",
+      "scene_id": "s1",
+      "framing": "detail",
+      "view": "press",
+      "cast": [],
+      "purpose": "bench height view of a fingertip already pressing the clear patch as the lab is named, the film's question as a picture",
+      "line": "c1",
+      "transition": "cut",
+      "start_s": 0.0,
+      "duration_s": 3.21
+    },
+    {
+      "id": "s1-b",
+      "scene_id": "s1",
+      "framing": "medium",
+      "view": "classroom:reverse:student-nguyen",
+      "cast": [
+        "student-nguyen"
+      ],
+      "purpose": "the person behind the finger, watching the reader as the press lands",
+      "line": "c2",
+      "transition": "cut",
+      "start_s": 3.21,
+      "duration_s": 3.25,
+      "stage": {
+        "place": "classroom",
+        "look": "reverse",
+        "t0": 3.21,
+        "t1": 6.46,
+        "camera": {
+          "move": "push-in",
+          "land_s": 5.03
+        },
+        "cast": [
+          {
+            "char": "student-nguyen",
+            "pose": "stand",
+            "mark": [
+              -0.45,
+              4.6
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 3.33,
+                "do": "beat",
+                "hold": 0.45
+              },
+              {
+                "t": 3.84,
+                "do": "nod"
+              },
+              {
+                "t": 4.48,
+                "do": "beat",
+                "hold": 0.45
+              },
+              {
+                "t": 5.03,
+                "do": "look:monitor"
+              },
+              {
+                "t": 5.6,
+                "do": "nod"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "student-nguyen"
+      }
+    },
+    {
+      "id": "s1-c",
+      "scene_id": "s1",
+      "framing": "detail",
+      "view": "classroom:insert:monitor",
+      "cast": [
+        "student-nguyen"
+      ],
+      "purpose": "the screen types the name the model gives, so the claim is seen working",
+      "line": "c3",
+      "transition": "cut",
+      "start_s": 6.46,
+      "duration_s": 1.68,
+      "stage": {
+        "place": "classroom",
+        "look": "insert",
+        "t0": 6.46,
+        "t1": 8.14,
+        "camera": {
+          "move": "push-in",
+          "land_s": 6.92
+        },
+        "cast": [
+          {
+            "char": "student-nguyen",
+            "pose": "stand",
+            "mark": [
+              -0.45,
+              4.6
+            ],
+            "faces": "right",
+            "cues": []
+          }
+        ],
+        "props": [
+          {
+            "kind": "monitor",
+            "id": "monitor",
+            "at": [
+              0.55,
+              -1.55,
+              4.7
+            ],
+            "label": " ",
+            "lines": [
+              "FINGER ",
+              "IN REAL TIME "
+            ],
+            "cues": [
+              {
+                "t": 6.58,
+                "do": "light"
+              },
+              {
+                "t": 6.58,
+                "do": "type:1"
+              },
+              {
+                "t": 7.39,
+                "do": "type:2"
+              }
+            ]
+          }
+        ],
+        "transition_in": "cut",
+        "subject": "monitor"
+      }
+    },
+    {
+      "id": "s1-d",
+      "scene_id": "s2",
+      "framing": "close",
+      "view": "classroom:close:student-nguyen",
+      "cast": [
+        "student-nguyen"
+      ],
+      "purpose": "her face reacts to the right answer, then cools as the narrator calls touch messy",
+      "line": "c4",
+      "transition": "cut",
+      "start_s": 8.14,
+      "duration_s": 1.78,
+      "stage": {
+        "place": "classroom",
+        "look": "close",
+        "t0": 8.14,
+        "t1": 9.92,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "student-nguyen",
+            "pose": "stand",
+            "mark": [
+              -0.45,
+              4.6
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 9.15,
+                "do": "expr:worried"
+              },
+              {
+                "t": 8.26,
+                "do": "explain",
+                "hold": 0.45
+              },
+              {
+                "t": 8.73,
+                "do": "nod"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "student-nguyen"
+      }
+    },
+    {
+      "id": "s2-a",
+      "scene_id": "s2",
+      "framing": "detail",
+      "view": "knot",
+      "cast": [],
+      "purpose": "three separate sensations twist into one grey knot, the problem drawn",
+      "line": "c5",
+      "transition": "cut",
+      "start_s": 9.92,
+      "duration_s": 4.74
+    },
+    {
+      "id": "s3-a",
+      "scene_id": "s3",
+      "framing": "medium",
+      "view": "classroom:medium:student-nguyen",
+      "cast": [
+        "student-nguyen"
+      ],
+      "purpose": "she turns from the screen to check how a model does on the knot",
+      "line": "c7",
+      "transition": "cut",
+      "start_s": 14.66,
+      "duration_s": 2.39,
+      "stage": {
+        "place": "classroom",
+        "look": "medium",
+        "t0": 14.66,
+        "t1": 17.05,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "student-nguyen",
+            "pose": "device",
+            "mark": [
+              -0.45,
+              4.6
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 15.99,
+                "do": "expr:worried"
+              },
+              {
+                "t": 14.78,
+                "do": "explain",
+                "hold": 0.45
+              },
+              {
+                "t": 15.27,
+                "do": "nod"
+              },
+              {
+                "t": 15.99,
+                "do": "beat",
+                "hold": 0.45
+              },
+              {
+                "t": 16.74,
+                "do": "look:monitor"
+              }
+            ]
+          }
+        ],
+        "props": [
+          {
+            "kind": "monitor",
+            "id": "monitor",
+            "at": [
+              0.55,
+              -1.55,
+              4.7
+            ],
+            "label": " ",
+            "lines": [
+              "ONE SIGNAL "
+            ],
+            "cues": [
+              {
+                "t": 14.78,
+                "do": "light"
+              },
+              {
+                "t": 15.61,
+                "do": "type:1"
+              }
+            ]
+          }
+        ],
+        "transition_in": "cut",
+        "subject": "student-nguyen"
+      }
+    },
+    {
+      "id": "s3-b",
+      "scene_id": "s3",
+      "framing": "detail",
+      "view": "classroom:insert:chart",
+      "cast": [
+        "student-nguyen"
+      ],
+      "purpose": "the single bar climbs and stalls at 72, short of the top",
+      "line": "c8",
+      "transition": "cut",
+      "start_s": 17.05,
+      "duration_s": 1.98,
+      "stage": {
+        "place": "classroom",
+        "look": "insert",
+        "t0": 17.05,
+        "t1": 19.03,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "student-nguyen",
+            "pose": "think",
+            "mark": [
+              -0.45,
+              4.6
+            ],
+            "faces": "right",
+            "cues": []
+          }
+        ],
+        "props": [
+          {
+            "kind": "chart",
+            "id": "chart",
+            "at": [
+              0.6,
+              -1.55,
+              4.8
+            ],
+            "label": "RIGHT ANSWERS",
+            "values": [
+              0.72,
+              0.0
+            ],
+            "lines": [
+              "ONE SIGNAL",
+              "THREE"
+            ],
+            "cues": [
+              {
+                "t": 17.42,
+                "do": "fill"
+              }
+            ]
+          }
+        ],
+        "transition_in": "cut",
+        "subject": "chart"
+      }
+    },
+    {
+      "id": "s3-c",
+      "scene_id": "s3",
+      "framing": "close",
+      "view": "classroom:close:student-nguyen",
+      "cast": [
+        "student-nguyen"
+      ],
+      "purpose": "her doubt at 72 lands the problem on a face before the fix",
+      "line": "c9",
+      "transition": "cut",
+      "start_s": 19.03,
+      "duration_s": 1.27,
+      "stage": {
+        "place": "classroom",
+        "look": "close",
+        "t0": 19.03,
+        "t1": 20.3,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "student-nguyen",
+            "pose": "stand",
+            "mark": [
+              -0.45,
+              4.6
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 19.15,
+                "do": "expr:worried"
+              },
+              {
+                "t": 19.15,
+                "do": "explain",
+                "hold": 0.45
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "student-nguyen"
+      }
+    },
+    {
+      "id": "s4-a",
+      "scene_id": "s4",
+      "framing": "detail",
+      "view": "team",
+      "cast": [],
+      "purpose": "two index cards name the two universities and pin the patch between them, so the team is a team and not the student",
+      "line": "c10",
+      "transition": "cut",
+      "start_s": 20.3,
+      "duration_s": 2.66
+    },
+    {
+      "id": "s4-b",
+      "scene_id": "s4",
+      "framing": "wide",
+      "view": "classroom:two:student-nguyen",
+      "cast": [
+        "student-nguyen"
+      ],
+      "purpose": "she looks to the screen as it lists the three signals the skin sorts, the answer placed in the hardware",
+      "line": "c12",
+      "transition": "cut",
+      "start_s": 22.96,
+      "duration_s": 3.52,
+      "stage": {
+        "place": "classroom",
+        "look": "two",
+        "t0": 22.96,
+        "t1": 26.48,
+        "camera": {
+          "move": "dolly-in",
+          "land_s": 24.96
+        },
+        "cast": [
+          {
+            "char": "student-nguyen",
+            "pose": "device",
+            "mark": [
+              -0.45,
+              4.6
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 23.08,
+                "do": "beat",
+                "hold": 0.45
+              },
+              {
+                "t": 23.8,
+                "do": "nod"
+              },
+              {
+                "t": 24.28,
+                "do": "beat",
+                "hold": 0.45
+              },
+              {
+                "t": 24.96,
+                "do": "look:monitor"
+              }
+            ]
+          }
+        ],
+        "props": [
+          {
+            "kind": "monitor",
+            "id": "monitor",
+            "at": [
+              0.55,
+              -1.55,
+              4.7
+            ],
+            "label": " ",
+            "lines": [
+              "STRETCH ",
+              "BEND ",
+              "HEAT "
+            ],
+            "cues": [
+              {
+                "t": 23.08,
+                "do": "light"
+              },
+              {
+                "t": 23.8,
+                "do": "type:1"
+              },
+              {
+                "t": 24.28,
+                "do": "type:2"
+              },
+              {
+                "t": 24.96,
+                "do": "type:3"
+              }
+            ]
+          }
+        ],
+        "transition_in": "cut",
+        "subject": "student-nguyen"
+      }
+    },
+    {
+      "id": "s5-a",
+      "scene_id": "s5",
+      "framing": "detail",
+      "view": "layers",
+      "cast": [],
+      "purpose": "the patch opens into its two layers and three signals leave in separate lanes, the mechanism",
+      "line": "c13",
+      "transition": "cut",
+      "start_s": 26.48,
+      "duration_s": 7.68
+    },
+    {
+      "id": "s5-b",
+      "scene_id": "s5",
+      "framing": "medium",
+      "view": "classroom:medium:student-nguyen",
+      "cast": [
+        "student-nguyen"
+      ],
+      "purpose": "she reacts as the model names the object, the answer landing on a face",
+      "line": "c16",
+      "transition": "cut",
+      "start_s": 34.16,
+      "duration_s": 2.44,
+      "stage": {
+        "place": "classroom",
+        "look": "medium",
+        "t0": 34.16,
+        "t1": 36.6,
+        "camera": {
+          "move": "push-in",
+          "land_s": 35.6
+        },
+        "cast": [
+          {
+            "char": "student-nguyen",
+            "pose": "device",
+            "mark": [
+              -0.45,
+              4.6
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 34.28,
+                "do": "look:down"
+              },
+              {
+                "t": 34.78,
+                "do": "beat",
+                "hold": 0.45
+              },
+              {
+                "t": 35.06,
+                "do": "nod"
+              },
+              {
+                "t": 35.6,
+                "do": "expr:surprised"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "student-nguyen"
+      }
+    },
+    {
+      "id": "s6-b",
+      "scene_id": "s6",
+      "framing": "detail",
+      "view": "classroom:insert:chart",
+      "cast": [
+        "student-nguyen"
+      ],
+      "purpose": "the three signal bar runs past the stalled 72 bar to 95 before the number is said, the comparison drawn to scale",
+      "line": "c17",
+      "transition": "cut",
+      "start_s": 36.6,
+      "duration_s": 3.75,
+      "stage": {
+        "place": "classroom",
+        "look": "insert",
+        "t0": 36.6,
+        "t1": 40.35,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "student-nguyen",
+            "pose": "think",
+            "mark": [
+              -0.45,
+              4.6
+            ],
+            "faces": "right",
+            "cues": []
+          }
+        ],
+        "props": [
+          {
+            "kind": "chart",
+            "id": "chart",
+            "at": [
+              0.6,
+              -1.55,
+              4.8
+            ],
+            "label": "RIGHT ANSWERS",
+            "values": [
+              0.72,
+              0.95
+            ],
+            "lines": [
+              "ONE SIGNAL",
+              "THREE"
+            ],
+            "cues": [
+              {
+                "t": 36.72,
+                "do": "fill"
+              }
+            ]
+          }
+        ],
+        "transition_in": "cut",
+        "subject": "chart"
+      }
+    },
+    {
+      "id": "s6-c",
+      "scene_id": "s6",
+      "framing": "close",
+      "view": "classroom:close:student-nguyen",
+      "cast": [
+        "student-nguyen"
+      ],
+      "purpose": "her grin lands the payoff before the hot plate test",
+      "line": "c18",
+      "transition": "cut",
+      "start_s": 40.35,
+      "duration_s": 1.25,
+      "stage": {
+        "place": "classroom",
+        "look": "close",
+        "t0": 40.35,
+        "t1": 41.6,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "student-nguyen",
+            "pose": "stand",
+            "mark": [
+              -0.45,
+              4.6
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 40.47,
+                "do": "expr:smile"
+              },
+              {
+                "t": 40.47,
+                "do": "explain",
+                "hold": 0.45
+              },
+              {
+                "t": 40.96,
+                "do": "nod"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "student-nguyen"
+      }
+    },
+    {
+      "id": "s6-d",
+      "scene_id": "s6",
+      "framing": "detail",
+      "view": "plates",
+      "cast": [],
+      "purpose": "two identical plates, one hot, and the tally fills to 98 of 100",
+      "line": "c19",
+      "transition": "cut",
+      "start_s": 41.6,
+      "duration_s": 4.24
+    },
+    {
+      "id": "s7-a",
+      "scene_id": "s7",
+      "framing": "wide",
+      "view": "classroom:wide:student-nguyen",
+      "cast": [
+        "student-nguyen"
+      ],
+      "purpose": "pulling out to the whole room shows how small the test still is, one patch on one bench",
+      "line": "c21",
+      "transition": "dip",
+      "start_s": 45.84,
+      "duration_s": 3.97,
+      "stage": {
+        "place": "classroom",
+        "look": "wide",
+        "t0": 45.84,
+        "t1": 49.81,
+        "camera": {
+          "move": "dolly-out"
+        },
+        "cast": [
+          {
+            "char": "student-nguyen",
+            "pose": "walk",
+            "mark": [
+              -0.45,
+              4.6
+            ],
+            "faces": "right",
+            "walk_to": [
+              0.35,
+              4.9
+            ],
+            "cues": [
+              {
+                "t": 45.96,
+                "do": "explain",
+                "hold": 0.45
+              },
+              {
+                "t": 46.625,
+                "do": "nod"
+              },
+              {
+                "t": 47.26,
+                "do": "beat",
+                "hold": 0.45
+              },
+              {
+                "t": 47.92,
+                "do": "look:monitor"
+              },
+              {
+                "t": 48.46,
+                "do": "show",
+                "hold": 0.45
+              },
+              {
+                "t": 49.4,
+                "do": "nod"
+              }
+            ],
+            "walk_t": [
+              46.04,
+              49.61
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "dip",
+        "subject": "student-nguyen"
+      }
+    },
+    {
+      "id": "s8-a",
+      "scene_id": "s8",
+      "framing": "medium",
+      "view": "classroom:reverse:student-nguyen",
+      "cast": [
+        "student-nguyen"
+      ],
+      "purpose": "her nod carries the take, better skin before a bigger brain",
+      "line": "c22",
+      "transition": "cut",
+      "start_s": 49.81,
+      "duration_s": 2.51,
+      "stage": {
+        "place": "classroom",
+        "look": "reverse",
+        "t0": 49.81,
+        "t1": 52.32,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "student-nguyen",
+            "pose": "present",
+            "mark": [
+              -0.45,
+              4.6
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 49.93,
+                "do": "expr:smile"
+              },
+              {
+                "t": 49.93,
+                "do": "explain",
+                "hold": 0.45
+              },
+              {
+                "t": 50.65,
+                "do": "nod"
+              },
+              {
+                "t": 51.17,
+                "do": "beat",
+                "hold": 0.45
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "student-nguyen"
+      }
+    },
+    {
+      "id": "s8-b",
+      "scene_id": "s8",
+      "framing": "detail",
+      "view": "hand",
+      "cast": [],
+      "purpose": "a dotted outline of a hand tiles itself with patches, what scaling up could reach",
+      "line": "c23",
+      "transition": "cut",
+      "start_s": 52.32,
+      "duration_s": 3.16
+    }
+  ],
+  "runtime_s": 55.48,
+  "captions": [
+    {
+      "id": "c1",
+      "start": 0.2,
+      "end": 1.62,
+      "text": "In a Rice University"
+    },
+    {
+      "id": "c2",
+      "start": 1.62,
+      "end": 2.82,
+      "text": "lab in Houston,"
+    },
+    {
+      "id": "c3",
+      "start": 2.82,
+      "end": 5.6,
+      "text": "a fingertip presses artificial skin,"
+    },
+    {
+      "id": "c4",
+      "start": 5.6,
+      "end": 8.26,
+      "text": "and an AI model names it."
+    },
+    {
+      "id": "c5",
+      "start": 8.26,
+      "end": 10.04,
+      "text": "Touch is messy."
+    },
+    {
+      "id": "c6",
+      "start": 10.04,
+      "end": 12.2,
+      "text": "Stretching, bending and heat"
+    },
+    {
+      "id": "c7",
+      "start": 12.2,
+      "end": 14.78,
+      "text": "arrive tangled in one signal."
+    },
+    {
+      "id": "c8",
+      "start": 14.78,
+      "end": 16.94,
+      "text": "On one mixed signal, a model"
+    },
+    {
+      "id": "c9",
+      "start": 16.94,
+      "end": 19.64,
+      "text": "was right about 72 percent of the time."
+    },
+    {
+      "id": "c10",
+      "start": 20.42,
+      "end": 21.46,
+      "text": "Raudel Avila's team"
+    },
+    {
+      "id": "c11",
+      "start": 21.46,
+      "end": 23.52,
+      "text": "and Sungkyunkwan University sort"
+    },
+    {
+      "id": "c12",
+      "start": 23.52,
+      "end": 25.9,
+      "text": "the signals inside the skin first."
+    },
+    {
+      "id": "c13",
+      "start": 26.6,
+      "end": 28.52,
+      "text": "Silicon sits in two layers,"
+    },
+    {
+      "id": "c14",
+      "start": 28.52,
+      "end": 30.9,
+      "text": "three sensors on top and two below."
+    },
+    {
+      "id": "c15",
+      "start": 31.52,
+      "end": 32.57,
+      "text": "Stretch, bend"
+    },
+    {
+      "id": "c16",
+      "start": 32.57,
+      "end": 34.28,
+      "text": "and heat leave separately,"
+    },
+    {
+      "id": "c17",
+      "start": 34.28,
+      "end": 36.08,
+      "text": "and the model names the object."
+    },
+    {
+      "id": "c18",
+      "start": 36.72,
+      "end": 38.73,
+      "text": "With three signals, it was right"
+    },
+    {
+      "id": "c19",
+      "start": 38.73,
+      "end": 40.96,
+      "text": "more than 95 percent of the time,"
+    },
+    {
+      "id": "c20",
+      "start": 40.96,
+      "end": 42.25,
+      "text": "and told a heated plate"
+    },
+    {
+      "id": "c21",
+      "start": 42.25,
+      "end": 45.32,
+      "text": "from an unheated one 98 times in 100."
+    },
+    {
+      "id": "c22",
+      "start": 45.96,
+      "end": 46.625,
+      "text": "So far,"
+    },
+    {
+      "id": "c23",
+      "start": 46.625,
+      "end": 48.94,
+      "text": "it's one patch on one lab bench."
+    },
+    {
+      "id": "c24",
+      "start": 49.4,
+      "end": 50.95,
+      "text": "Here, better AI began"
+    },
+    {
+      "id": "c25",
+      "start": 50.95,
+      "end": 52.44,
+      "text": "with better skin."
+    },
+    {
+      "id": "c26",
+      "start": 52.44,
+      "end": 54.58,
+      "text": "Scaled up, it could wrap a whole hand."
+    }
+  ],
+  "credits_s": 0.0,
+  "look": "v3",
+  "paint": false,
+  "stage": true,
+  "words": [
+    {
+      "word": "In",
+      "start": 0.2,
+      "end": 0.46
+    },
+    {
+      "word": "a",
+      "start": 0.46,
+      "end": 0.66
+    },
+    {
+      "word": "Rice",
+      "start": 0.66,
+      "end": 1.1
+    },
+    {
+      "word": "University",
+      "start": 1.12,
+      "end": 1.62
+    },
+    {
+      "word": "lab",
+      "start": 1.62,
+      "end": 1.93
+    },
+    {
+      "word": "in",
+      "start": 1.93,
+      "end": 2.29
+    },
+    {
+      "word": "Houston,",
+      "start": 2.29,
+      "end": 2.82
+    },
+    {
+      "word": "a",
+      "start": 2.82,
+      "end": 3.33
+    },
+    {
+      "word": "fingertip",
+      "start": 3.33,
+      "end": 3.84
+    },
+    {
+      "word": "presses",
+      "start": 3.84,
+      "end": 4.46
+    },
+    {
+      "word": "artificial",
+      "start": 4.48,
+      "end": 5.03
+    },
+    {
+      "word": "skin,",
+      "start": 5.03,
+      "end": 5.58
+    },
+    {
+      "word": "and",
+      "start": 5.6,
+      "end": 5.98
+    },
+    {
+      "word": "an",
+      "start": 5.98,
+      "end": 6.23
+    },
+    {
+      "word": "AI",
+      "start": 6.23,
+      "end": 6.58
+    },
+    {
+      "word": "model",
+      "start": 6.58,
+      "end": 6.92
+    },
+    {
+      "word": "names",
+      "start": 6.92,
+      "end": 7.39
+    },
+    {
+      "word": "it.",
+      "start": 7.39,
+      "end": 8.0
+    },
+    {
+      "word": "Touch",
+      "start": 8.26,
+      "end": 8.73
+    },
+    {
+      "word": "is",
+      "start": 8.73,
+      "end": 9.15
+    },
+    {
+      "word": "messy.",
+      "start": 9.15,
+      "end": 9.74
+    },
+    {
+      "word": "Stretching,",
+      "start": 10.04,
+      "end": 10.68
+    },
+    {
+      "word": "bending",
+      "start": 10.82,
+      "end": 11.36
+    },
+    {
+      "word": "and",
+      "start": 11.36,
+      "end": 11.74
+    },
+    {
+      "word": "heat",
+      "start": 11.74,
+      "end": 12.2
+    },
+    {
+      "word": "arrive",
+      "start": 12.2,
+      "end": 12.77
+    },
+    {
+      "word": "tangled",
+      "start": 12.77,
+      "end": 13.18
+    },
+    {
+      "word": "in",
+      "start": 13.18,
+      "end": 13.48
+    },
+    {
+      "word": "one",
+      "start": 13.48,
+      "end": 13.87
+    },
+    {
+      "word": "signal.",
+      "start": 13.87,
+      "end": 14.42
+    },
+    {
+      "word": "On",
+      "start": 14.78,
+      "end": 15.27
+    },
+    {
+      "word": "one",
+      "start": 15.27,
+      "end": 15.61
+    },
+    {
+      "word": "mixed",
+      "start": 15.61,
+      "end": 15.99
+    },
+    {
+      "word": "signal,",
+      "start": 15.99,
+      "end": 16.43
+    },
+    {
+      "word": "a",
+      "start": 16.43,
+      "end": 16.74
+    },
+    {
+      "word": "model",
+      "start": 16.74,
+      "end": 16.94
+    },
+    {
+      "word": "was",
+      "start": 16.94,
+      "end": 17.17
+    },
+    {
+      "word": "right",
+      "start": 17.17,
+      "end": 17.42
+    },
+    {
+      "word": "about",
+      "start": 17.42,
+      "end": 17.88
+    },
+    {
+      "word": "72",
+      "start": 18.02,
+      "end": 18.475
+    },
+    {
+      "word": "percent",
+      "start": 18.475,
+      "end": 18.745
+    },
+    {
+      "word": "of",
+      "start": 18.745,
+      "end": 18.93
+    },
+    {
+      "word": "the",
+      "start": 18.93,
+      "end": 19.15
+    },
+    {
+      "word": "time.",
+      "start": 19.15,
+      "end": 19.64
+    },
+    {
+      "word": "Raudel",
+      "start": 20.42,
+      "end": 20.76
+    },
+    {
+      "word": "Avila's",
+      "start": 20.76,
+      "end": 21.05
+    },
+    {
+      "word": "team",
+      "start": 21.05,
+      "end": 21.46
+    },
+    {
+      "word": "and",
+      "start": 21.46,
+      "end": 21.782
+    },
+    {
+      "word": "Sungkyunkwan",
+      "start": 21.782,
+      "end": 22.285
+    },
+    {
+      "word": "University",
+      "start": 22.44,
+      "end": 23.08
+    },
+    {
+      "word": "sort",
+      "start": 23.08,
+      "end": 23.52
+    },
+    {
+      "word": "the",
+      "start": 23.52,
+      "end": 23.8
+    },
+    {
+      "word": "signals",
+      "start": 23.8,
+      "end": 24.28
+    },
+    {
+      "word": "inside",
+      "start": 24.28,
+      "end": 24.72
+    },
+    {
+      "word": "the",
+      "start": 24.72,
+      "end": 24.96
+    },
+    {
+      "word": "skin",
+      "start": 24.96,
+      "end": 25.33
+    },
+    {
+      "word": "first.",
+      "start": 25.33,
+      "end": 25.9
+    },
+    {
+      "word": "Silicon",
+      "start": 26.6,
+      "end": 27.08
+    },
+    {
+      "word": "sits",
+      "start": 27.08,
+      "end": 27.38
+    },
+    {
+      "word": "in",
+      "start": 27.38,
+      "end": 27.66
+    },
+    {
+      "word": "two",
+      "start": 27.66,
+      "end": 27.99
+    },
+    {
+      "word": "layers,",
+      "start": 27.99,
+      "end": 28.5
+    },
+    {
+      "word": "three",
+      "start": 28.52,
+      "end": 28.98
+    },
+    {
+      "word": "sensors",
+      "start": 28.98,
+      "end": 29.25
+    },
+    {
+      "word": "on",
+      "start": 29.25,
+      "end": 29.51
+    },
+    {
+      "word": "top",
+      "start": 29.51,
+      "end": 29.81
+    },
+    {
+      "word": "and",
+      "start": 29.81,
+      "end": 30.1
+    },
+    {
+      "word": "two",
+      "start": 30.1,
+      "end": 30.4
+    },
+    {
+      "word": "below.",
+      "start": 30.4,
+      "end": 30.9
+    },
+    {
+      "word": "Stretch,",
+      "start": 31.52,
+      "end": 32.12
+    },
+    {
+      "word": "bend",
+      "start": 32.12,
+      "end": 32.57
+    },
+    {
+      "word": "and",
+      "start": 32.57,
+      "end": 32.88
+    },
+    {
+      "word": "heat",
+      "start": 32.88,
+      "end": 33.2
+    },
+    {
+      "word": "leave",
+      "start": 33.2,
+      "end": 33.67
+    },
+    {
+      "word": "separately,",
+      "start": 33.67,
+      "end": 34.28
+    },
+    {
+      "word": "and",
+      "start": 34.28,
+      "end": 34.64
+    },
+    {
+      "word": "the",
+      "start": 34.64,
+      "end": 34.78
+    },
+    {
+      "word": "model",
+      "start": 34.78,
+      "end": 35.06
+    },
+    {
+      "word": "names",
+      "start": 35.06,
+      "end": 35.34
+    },
+    {
+      "word": "the",
+      "start": 35.34,
+      "end": 35.6
+    },
+    {
+      "word": "object.",
+      "start": 35.6,
+      "end": 36.08
+    },
+    {
+      "word": "With",
+      "start": 36.72,
+      "end": 37.24
+    },
+    {
+      "word": "three",
+      "start": 37.24,
+      "end": 37.64
+    },
+    {
+      "word": "signals,",
+      "start": 37.64,
+      "end": 38.08
+    },
+    {
+      "word": "it",
+      "start": 38.08,
+      "end": 38.37
+    },
+    {
+      "word": "was",
+      "start": 38.37,
+      "end": 38.52
+    },
+    {
+      "word": "right",
+      "start": 38.52,
+      "end": 38.73
+    },
+    {
+      "word": "more",
+      "start": 38.73,
+      "end": 38.91
+    },
+    {
+      "word": "than",
+      "start": 38.91,
+      "end": 39.3
+    },
+    {
+      "word": "95",
+      "start": 39.36,
+      "end": 39.81
+    },
+    {
+      "word": "percent",
+      "start": 39.81,
+      "end": 40.07
+    },
+    {
+      "word": "of",
+      "start": 40.07,
+      "end": 40.24
+    },
+    {
+      "word": "the",
+      "start": 40.24,
+      "end": 40.47
+    },
+    {
+      "word": "time,",
+      "start": 40.47,
+      "end": 40.96
+    },
+    {
+      "word": "and",
+      "start": 40.96,
+      "end": 41.34
+    },
+    {
+      "word": "told",
+      "start": 41.34,
+      "end": 41.5
+    },
+    {
+      "word": "a",
+      "start": 41.5,
+      "end": 41.72
+    },
+    {
+      "word": "heated",
+      "start": 41.72,
+      "end": 42.0
+    },
+    {
+      "word": "plate",
+      "start": 42.0,
+      "end": 42.25
+    },
+    {
+      "word": "from",
+      "start": 42.25,
+      "end": 42.42
+    },
+    {
+      "word": "an",
+      "start": 42.42,
+      "end": 42.65
+    },
+    {
+      "word": "unheated",
+      "start": 42.65,
+      "end": 42.99
+    },
+    {
+      "word": "one",
+      "start": 42.99,
+      "end": 43.48
+    },
+    {
+      "word": "98",
+      "start": 43.62,
+      "end": 44.15
+    },
+    {
+      "word": "times",
+      "start": 44.15,
+      "end": 44.45
+    },
+    {
+      "word": "in",
+      "start": 44.45,
+      "end": 44.77
+    },
+    {
+      "word": "100.",
+      "start": 44.77,
+      "end": 45.32
+    },
+    {
+      "word": "So",
+      "start": 45.96,
+      "end": 46.4
+    },
+    {
+      "word": "far,",
+      "start": 46.4,
+      "end": 46.625
+    },
+    {
+      "word": "it's",
+      "start": 46.625,
+      "end": 46.915
+    },
+    {
+      "word": "one",
+      "start": 46.915,
+      "end": 47.26
+    },
+    {
+      "word": "patch",
+      "start": 47.26,
+      "end": 47.59
+    },
+    {
+      "word": "on",
+      "start": 47.59,
+      "end": 47.92
+    },
+    {
+      "word": "one",
+      "start": 47.92,
+      "end": 48.19
+    },
+    {
+      "word": "lab",
+      "start": 48.19,
+      "end": 48.46
+    },
+    {
+      "word": "bench.",
+      "start": 48.46,
+      "end": 48.94
+    },
+    {
+      "word": "Here,",
+      "start": 49.4,
+      "end": 49.93
+    },
+    {
+      "word": "better",
+      "start": 49.93,
+      "end": 50.3
+    },
+    {
+      "word": "AI",
+      "start": 50.3,
+      "end": 50.65
+    },
+    {
+      "word": "began",
+      "start": 50.65,
+      "end": 50.95
+    },
+    {
+      "word": "with",
+      "start": 50.95,
+      "end": 51.17
+    },
+    {
+      "word": "better",
+      "start": 51.17,
+      "end": 51.51
+    },
+    {
+      "word": "skin.",
+      "start": 51.51,
+      "end": 52.06
+    },
+    {
+      "word": "Scaled",
+      "start": 52.44,
+      "end": 52.9
+    },
+    {
+      "word": "up,",
+      "start": 52.9,
+      "end": 53.2
+    },
+    {
+      "word": "it",
+      "start": 53.2,
+      "end": 53.41
+    },
+    {
+      "word": "could",
+      "start": 53.41,
+      "end": 53.54
+    },
+    {
+      "word": "wrap",
+      "start": 53.54,
+      "end": 53.69
+    },
+    {
+      "word": "a",
+      "start": 53.69,
+      "end": 53.85
+    },
+    {
+      "word": "whole",
+      "start": 53.85,
+      "end": 54.15
+    },
+    {
+      "word": "hand.",
+      "start": 54.15,
+      "end": 54.58
+    }
+  ],
+  "beats": [],
+  "timed_at": "2026-12-11T09:22:55+00:00",
+  "run_id": "2026-12-11"
+}

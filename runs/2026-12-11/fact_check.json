@@ -1,0 +1,495 @@
+{
+ "date": "2026-12-11",
+ "edition": "skin-sorts-1211",
+ "checker": "fact checker (PLAYBOOK section 4, Fact checker role; Round 0 gate; section 8: any open fact flag is a hard fail)",
+ "sources": "Sources reopened 2026-12-11 for the room round 1 re-check. news-medical.net, tpr.org, eurekalert.org/news-releases/1153991 and rice.edu/about fetched 200; news.rice.edu still returns HTTP 406. Every claims.json quote was matched verbatim against the opened text: c1, c11, c12 now match on EurekAlert (Rice's release as posted there); c2 to c10, c13, c20 to c25, c28, c29, c36 match on News-Medical and EurekAlert; c30, c32, c33, c35 on TPR; c38 on rice.edu/about ('Located on a 300-acre forested campus in Houston, Texas'). c37 ('Nov. 30, 2026') matches nowhere opened; EurekAlert dates the release '1-Dec-2026'. c12's three fragments match EurekAlert ('Journal Science Advances', 'DOI 10.1126/sciadv.aek1093', 'Article Publication Date 25-Nov-2026'). TPR is dated 'Published December 2, 2026'.",
+ "script": [
+  {
+   "scene": "s1",
+   "text": "In a Rice University lab in Houston, a fingertip presses artificial skin, and an AI model names it.",
+   "claim_ids": [
+    "c1",
+    "c2",
+    "c3",
+    "c5",
+    "c9",
+    "c38"
+   ],
+   "verdict": "SIGNED",
+   "reason": "Houston now traces to c38 (rice.edu/about, verbatim). Rice lab: c1/c2. 'artificial skin' is now in c3's quote. Fingertip pressing: c9/c24 and News-Medical 'as it pressed against the sensor'. 'AI model ... names it' rests on c5 (see the c5 FLAG under claims_sheet). Bookkeeping: board s1 vo_claims and scene_plan s1-l1 should add c9."
+  },
+  {
+   "scene": "s2",
+   "text": "Touch is messy.",
+   "claim_ids": [
+    "c4",
+    "c3"
+   ],
+   "verdict": "SIGNED",
+   "reason": "Framing of c4 and c3."
+  },
+  {
+   "scene": "s2",
+   "text": "Stretching, bending and heat arrive tangled in one signal.",
+   "claim_ids": [
+    "c4",
+    "c7"
+   ],
+   "verdict": "SIGNED",
+   "reason": "c4 'tangled together'; c7 'single mixed sensing signal'."
+  },
+  {
+   "scene": "s3",
+   "text": "On one mixed signal, a model was right about 72 percent of the time.",
+   "claim_ids": [
+    "c7"
+   ],
+   "verdict": "SIGNED",
+   "reason": "'a model using only a single mixed sensing signal achieved approximately 72% accuracy'. Earlier FLAG ('the model') fixed."
+  },
+  {
+   "scene": "s4",
+   "text": "Raudel Avila's team and Sungkyunkwan University sort the signals inside the skin first.",
+   "claim_ids": [
+    "c1",
+    "c2",
+    "c10"
+   ],
+   "verdict": "SIGNED",
+   "reason": "Earlier FLAG (untraced 'So ... fixed' chronology and 'lab') fixed. Name: c1. Team: News-Medical 'Avila and his collaborators'. Sungkyunkwan: c2. 'inside the skin first': c10 'separate those signals in the hardware itself, before the information ever reaches an artificial intelligence system'."
+  },
+  {
+   "scene": "s5",
+   "text": "Silicon sits in two layers, three sensors on top and two below.",
+   "claim_ids": [
+    "c20",
+    "c21",
+    "c30"
+   ],
+   "verdict": "SIGNED",
+   "reason": "Unchanged."
+  },
+  {
+   "scene": "s5",
+   "text": "Stretch, bend and heat leave separately, and the model names the object.",
+   "claim_ids": [
+    "c4",
+    "c10",
+    "c22",
+    "c25",
+    "c5"
+   ],
+   "verdict": "SIGNED",
+   "reason": "c10, c25 separately; naming rests on c5 (see c5 FLAG). Board vo_claims now carry c10, c22, c25; scene_plan s5-l1 still lists no c10 or c25, add them."
+  },
+  {
+   "scene": "s6",
+   "text": "With three signals, it was right more than 95 percent of the time, and told a heated plate from an unheated one 98 times in 100.",
+   "claim_ids": [
+    "c6",
+    "c8"
+   ],
+   "verdict": "SIGNED",
+   "reason": "Unchanged."
+  },
+  {
+   "scene": "s7",
+   "text": "So far, it's one patch on one lab bench.",
+   "claim_ids": [
+    "c35",
+    "c36"
+   ],
+   "verdict": "SIGNED",
+   "reason": "Unchanged. Board vo_claims for s7 still lists only c35; add c36."
+  },
+  {
+   "scene": "s8",
+   "text": "Here, better AI began with better skin.",
+   "claim_ids": [
+    "c36",
+    "c29"
+   ],
+   "verdict": "SIGNED",
+   "reason": "c36 'Sometimes, it begins with designing better ways to collect and organize the information that AI receives' (News-Medical, adjacent to c36's quote). scene_plan s8-l1 lists only c29; add c36."
+  },
+  {
+   "scene": "s8",
+   "text": "Scaled up, it could wrap a whole hand.",
+   "claim_ids": [
+    "c35"
+   ],
+   "verdict": "SIGNED",
+   "reason": "Unchanged."
+  }
+ ],
+ "labels": [
+  {
+   "where": "board s1-press",
+   "text": "Rice University, Houston",
+   "claim_ids": [
+    "c2",
+    "c38"
+   ],
+   "verdict": "SIGNED",
+   "reason": "Houston traces to c38."
+  },
+  {
+   "where": "board s1-name",
+   "text": "FINGER",
+   "claim_ids": [
+    "c9",
+    "c24"
+   ],
+   "verdict": "SIGNED",
+   "reason": "Finger is a tested object."
+  },
+  {
+   "where": "board s2-knot",
+   "text": "Stretch, bend, heat",
+   "claim_ids": [
+    "c4"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "board s3-bar",
+   "text": "ABOUT 72% · PER RICE",
+   "claim_ids": [
+    "c7"
+   ],
+   "verdict": "SIGNED",
+   "reason": "Matched verbatim in the release text republished with 'Source: Rice University'."
+  },
+  {
+   "where": "board s4-turn",
+   "text": "Rice and Sungkyunkwan",
+   "claim_ids": [
+    "c2"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "board s5-layers",
+   "text": "3 ON TOP, 2 BELOW",
+   "claim_ids": [
+    "c30"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "board s5-split",
+   "text": "Three signals",
+   "claim_ids": [
+    "c6",
+    "c10"
+   ],
+   "verdict": "SIGNED",
+   "reason": "'all three sensing channels'."
+  },
+  {
+   "where": "board s5-model",
+   "text": "Deep learning model",
+   "claim_ids": [
+    "c5"
+   ],
+   "verdict": "SIGNED",
+   "reason": "'a deep learning model' is now in c5's quote."
+  },
+  {
+   "where": "board s5-model draw",
+   "text": "FINGER (stamped card)",
+   "claim_ids": [
+    "c9"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "board s6-bar",
+   "text": "OVER 95% · PER RICE",
+   "claim_ids": [
+    "c6"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "board s6-plates",
+   "text": "98 OF 100 · PER RICE",
+   "claim_ids": [
+    "c8"
+   ],
+   "verdict": "SIGNED",
+   "reason": "Plate test only."
+  },
+  {
+   "where": "board s7-bench",
+   "text": "One patch, one bench",
+   "claim_ids": [
+    "c35",
+    "c36"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "board s8-sensor",
+   "text": "Better skin first",
+   "claim_ids": [
+    "c36",
+    "c29"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "board s8-hand",
+   "text": "Could wrap a hand",
+   "claim_ids": [
+    "c35"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "tsx press",
+   "text": "ARTIFICIAL SKIN",
+   "claim_ids": [
+    "c3"
+   ],
+   "verdict": "SIGNED",
+   "reason": "c3's quote now carries 'artificial skin'."
+  },
+  {
+   "where": "tsx knot",
+   "text": "ONE MIXED SIGNAL",
+   "claim_ids": [
+    "c7"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "tsx knot",
+   "text": "STRETCH / BEND / HEAT",
+   "claim_ids": [
+    "c4"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "tsx knot",
+   "text": "? ? ?",
+   "claim_ids": [],
+   "verdict": "SIGNED",
+   "reason": "Not a fact claim."
+  },
+  {
+   "where": "tsx layers",
+   "text": "1 IN / 2 SORT / 3 OUT",
+   "claim_ids": [
+    "c10"
+   ],
+   "verdict": "SIGNED",
+   "reason": "Process labels; sorting in hardware per c10."
+  },
+  {
+   "where": "tsx layers",
+   "text": "3 ON TOP / 2 BELOW",
+   "claim_ids": [
+    "c30"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "tsx layers",
+   "text": "STRETCH / BEND / HEAT (lanes)",
+   "claim_ids": [
+    "c10",
+    "c25"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "tsx layers",
+   "text": "MODEL / FINGER",
+   "claim_ids": [
+    "c5",
+    "c9"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "tsx plates",
+   "text": "HEATED / UNHEATED",
+   "claim_ids": [
+    "c8"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "tsx plates",
+   "text": "98 OF 100 (tally counts up, settles on 98, two misses)",
+   "claim_ids": [
+    "c8"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "tsx hand",
+   "text": "COULD, SCALED UP",
+   "claim_ids": [
+    "c35"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "tsx hand",
+   "text": "ONE PATCH TODAY",
+   "claim_ids": [
+    "c35"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "shot_plan s1-b, s1-c, s5-b monitor label",
+   "text": "AI MODEL",
+   "claim_ids": [
+    "c5"
+   ],
+   "verdict": "SIGNED",
+   "reason": "Earlier 'Touch reader' FLAG fixed. 'the AI model analyzed the patterns to identify the object' is in the News-Medical and EurekAlert text; c5's quote does not carry the phrase (see c5 FLAG)."
+  },
+  {
+   "where": "shot_plan s1-b, s1-c monitor",
+   "text": "FINGER",
+   "claim_ids": [
+    "c9"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "shot_plan s5-b monitor",
+   "text": "SPONGE / PEN / EARBUD",
+   "claim_ids": [
+    "c9",
+    "c24"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "shot_plan s3-b chart",
+   "text": "RIGHT ANSWERS / ONE SIGNAL / 0.72",
+   "claim_ids": [
+    "c7"
+   ],
+   "verdict": "SIGNED",
+   "reason": ""
+  },
+  {
+   "where": "shot_plan s6-b chart",
+   "text": "RIGHT ANSWERS / ONE SIGNAL, THREE / 0.72, 0.95",
+   "claim_ids": [
+    "c7",
+    "c6"
+   ],
+   "verdict": "SIGNED",
+   "reason": "Bar at 0.95 stands for 'more than 95'; the spoken line and board label say 'more than'/'OVER'."
+  },
+  {
+   "where": "shot_plan s4-c monitor",
+   "text": "(SAME MODEL removed; no s4-c monitor in shot_plan)",
+   "claim_ids": [],
+   "verdict": "SIGNED",
+   "reason": "Earlier FLAG fixed by the cut."
+  },
+  {
+   "where": "video-engine/src/daily/episodes/2026-12-11/SkinSortsFilm.tsx",
+   "text": "all drawn text re-read: ARTIFICIAL SKIN, ONE MIXED SIGNAL, STRETCH/BEND/HEAT, ? ? ?, 1 IN/2 SORT/3 OUT, 3 ON TOP/2 BELOW, MODEL, FINGER, HEATED/UNHEATED, n OF 100 (settles 98), COULD, SCALED UP, ONE PATCH TODAY",
+   "claim_ids": [
+    "c3",
+    "c4",
+    "c7",
+    "c10",
+    "c30",
+    "c5",
+    "c9",
+    "c8",
+    "c35"
+   ],
+   "verdict": "SIGNED",
+   "reason": "No text changed since the earlier sign-off; each still traces as listed above."
+  },
+  {
+   "where": "board credits line 3",
+   "text": "Rice University news release, November 30th, 2026",
+   "claim_ids": [
+    "c37"
+   ],
+   "verdict": "FLAG",
+   "reason": "c37's quote 'Nov. 30, 2026' matches no opened source (news.rice.edu returns 406). The only opened copy of the release, EurekAlert, is dated '1-Dec-2026'. Fix: requote c37 from a source that opens and shows November 30th, or change the credit to a date an opened source carries, or drop the date."
+  },
+  {
+   "where": "board credits lines 4 and 5",
+   "text": "Science Advances, November 25th, 2026 / TPR, December 2nd, 2026",
+   "claim_ids": [
+    "c12"
+   ],
+   "verdict": "SIGNED",
+   "reason": "c12 matched on EurekAlert ('Article Publication Date 25-Nov-2026'); TPR page reads 'Published December 2, 2026'."
+  },
+  {
+   "where": "board topic (published to the feed by lean.py, line 2777) and board treatment.logline / treatment.turn",
+   "text": "'A Rice lab in Houston made an AI model far better at naming what touches it by building a skin...'; logline '...by fixing the skin, not the software'; turn '...with no bigger model'",
+   "claim_ids": [
+    "c6",
+    "c7",
+    "c10"
+   ],
+   "verdict": "FLAG",
+   "reason": "'made an AI model far better' and 'fixing' tell the 72 and 95 percent as one model improved. The source gives the 72 as 'By comparison, a model using only a single mixed sensing signal', a separate comparison model, the same reason s3 and the SAME MODEL label were flagged and fixed. 'with no bigger model' traces to no quote. Fix e.g. topic: 'A Rice lab in Houston and Sungkyunkwan University built a skin that separates stretch, bend and heat before an AI model sees them, and with all three signals it named what touched it more than 95 percent of the time.'"
+  },
+  {
+   "where": "runs/2026-12-11/scene_plan.json proposition",
+   "text": "'...sorting stretch, bend and heat in the hardware took a model from about 72 percent right on one mixed signal to more than 95 percent on three...'",
+   "claim_ids": [
+    "c6",
+    "c7"
+   ],
+   "verdict": "FLAG",
+   "reason": "'took a model from ... to' says one model went from 72 to 95. No source states that; c7 is 'a model using only a single mixed sensing signal', given 'By comparison', and c6 is 'the system' using all three channels. Fix e.g. '...a model on one mixed signal was right about 72 percent of the time, and the system on three signals more than 95 percent...'."
+  }
+ ],
+ "out_of_scope_notes": [
+  "board scenes carry county 'Harris'; the sources never say Harris County (claims caution). It is a place-plate field, not on-screen text, so it is noted, not flagged. If any surface prints it, it needs a sourced claim.",
+  "scene_plan cast 'student-nguyen' is a library stand-in, never labelled; no name reaches the screen."
+ ],
+ "open_flags": 4,
+ "signed_off": false,
+ "round": "room round 1 re-check, 2026-12-11",
+ "claims_sheet": [
+  {
+   "claim": "c5",
+   "verdict": "FLAG",
+   "reason": "c5's text says the deep learning model 'identifies the object touching it'; its new quote ('the researchers combined their sensor with a wireless communication system and a deep learning model.') carries no identification. s1 ('an AI model names it'), s5 ('the model names the object') and the AI MODEL / FINGER / SPONGE PEN EARBUD screens rest on that half. The words are in the same source two sentences on: 'The system transmitted those signals wirelessly to a computer, where the AI model analyzed the patterns to identify the object in real time.' Fix: requote c5 with that sentence (or add it as a claim)."
+  },
+  {
+   "claim": "c37",
+   "verdict": "FLAG",
+   "reason": "See board credits line 3."
+  }
+ ]
+}

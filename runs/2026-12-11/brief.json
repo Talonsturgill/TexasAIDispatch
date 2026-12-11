@@ -1,0 +1,279 @@
+{
+ "film_id": "texas-2026-12-11",
+ "date": "2026-12-11",
+ "edition": "skin-sorts-1211",
+ "title": "Skin that sorts first",
+ "proposition": "At Rice University in Houston, Raudel Avila's team and Sungkyunkwan University built artificial skin that sorts stretch, bend and heat into separate signals in the hardware, so a deep learning model names what touches it more than 95 percent of the time, against about 72 percent for a model on one mixed signal. It is one lab patch, and every use beyond the bench is could.",
+ "proposition_claims": [
+  "c1",
+  "c2",
+  "c5",
+  "c6",
+  "c7",
+  "c10",
+  "c35",
+  "c36"
+ ],
+ "viewer": "A Texan in a phone feed, sound on or off, who assumes better AI means a bigger model or more data. They should leave knowing a Houston lab made the AI better by building a better sensor, by how much, and that it is still one patch on one bench.",
+ "stake": "Robots, prosthetics and wearables that could better understand what touches them (c11), framed only as could. Not narrated as a claim, it lives in the throughline toward the hand.",
+ "payoff_frame": "The five sensor patch from the opening, at the end tiled out into a dotted outline of a whole hand it could one day wrap, with the model's name for the touch still on screen. It is the same patch as frame 0, so the last frame loops to the first (L1, L2).",
+ "hook_question": "How does a patch of artificial skin know a finger from anything else?",
+ "hook_answer": {
+  "first_answer_s": 20.42,
+  "first_answer_words": "sort the signals inside the skin first",
+  "answered_at_s": 36.72,
+  "answered_words": "With three signals, it was right more than 95 percent of the time",
+  "answer": "The skin sorts stretch, bend and heat into separate signals before the model sees them. A model on one mixed signal was about 72 percent right, and with three separate signals the system was right more than 95 percent of the time."
+ },
+ "mandatories": [
+  {
+   "id": "m1",
+   "rule": "H1 H3 H4 H5 H8, law 7",
+   "text": "Frame 0 is the finished hook image. A fingertip on the patch and the model naming it, with Rice University, Houston, readable by 3.0 s. The first voice word starts at 0.22 s (H2 needs 0.3 s or less)."
+  },
+  {
+   "id": "m2",
+   "rule": "claims cautions, P4, T6",
+   "text": "Numbers read exactly as sourced. 'about 72 percent' (c7) is one mixed signal. 'more than 95 percent' (c6) is all three channels. '98 in 100' (c8) is the separate heated and unheated plate test only and is never shown as overall accuracy. Each number carries its own label beside it while shown."
+  },
+  {
+   "id": "m3",
+   "rule": "claims cautions, S3, honest scope",
+   "text": "A lab demonstration. Nothing is shown deployed, worn, fitted to a robot or a prosthetic, or on a hand. The whole hand at the end is a dotted could, per Avila's own scaling remark (c35), and the 'one patch on one lab bench' line carries c35 and c36."
+  },
+  {
+   "id": "m4",
+   "rule": "claims caution on the three channels",
+   "text": "The three channels are stretching, bending and temperature. Never pressure, never force. Two layers with three sensors on top and two below (c21, c30), silicon in a soft stretchy material (c20)."
+  },
+  {
+   "id": "m5",
+   "rule": "claims caution on people, CLAUDE.md law two, 6.4",
+   "text": "Raudel Avila is named only as the lab's corresponding author (c1). No real likeness of him is drawn and the first author is never named or described. Any person at the bench is a library stand-in and is never labelled with a real name. No Rice, Sungkyunkwan or Science Advances logo or seal."
+  },
+  {
+   "id": "m6",
+   "rule": "claims caution on place, law one of drawing Texas",
+   "text": "Place is Houston. Never Harris County. Gulf Coast light and sky outside the lab, never Hill Country or West Texas."
+  },
+  {
+   "id": "m7",
+   "rule": "P4",
+   "text": "Test objects come only from the tested list (c9, c24). The model's on-screen names are from that list, FINGER first."
+  }
+ ],
+ "length_s": 54.6,
+ "length_note": "The locked voice runs 0.22 s to 53.74 s (out/dispatch/words.json, 131 words, vo.wav 54.0 s), so the real length is about 54.6 s with the tail. That is over the L3 default of 20 to 35 s. L3 allows 45 to 60 s only with a new fact every 4 to 5 s. The script lands a new fact on average every 6.8 s across 8 sentences, so the overrun is a stated deviation from L3, carried because the voice is locked and audio is never time-stretched. A shorter cut would trim script lines and re-synth, never stretch.",
+ "locked": {
+  "script": "out/dispatch/vo_script.txt",
+  "words": "out/dispatch/words.json"
+ },
+ "script_trace": [
+  {
+   "line": 1,
+   "text": "In a Rice University lab in Houston, a fingertip presses artificial skin, and an AI model names it.",
+   "claims": [
+    "c2",
+    "c3",
+    "c5",
+    "c9"
+   ],
+   "note": "Houston has no claim in claims.json. See trace_gaps."
+  },
+  {
+   "line": 2,
+   "text": "Touch is messy. Stretching, bending and heat arrive tangled in one signal.",
+   "claims": [
+    "c4"
+   ]
+  },
+  {
+   "line": 3,
+   "text": "On one mixed signal, the model was right about 72 percent of the time.",
+   "claims": [
+    "c7"
+   ]
+  },
+  {
+   "line": 4,
+   "text": "So Raudel Avila's lab and Sungkyunkwan University fixed the skin, not the software.",
+   "claims": [
+    "c1",
+    "c2",
+    "c10"
+   ]
+  },
+  {
+   "line": 5,
+   "text": "Silicon sits in two layers, three sensors on top and two below. Stretch, bend and heat leave separately, and the model names the object.",
+   "claims": [
+    "c20",
+    "c21",
+    "c30",
+    "c22",
+    "c4",
+    "c5"
+   ]
+  },
+  {
+   "line": 6,
+   "text": "With three signals, it was right more than 95 percent of the time, and told a heated plate from an unheated one 98 times in 100.",
+   "claims": [
+    "c6",
+    "c8"
+   ]
+  },
+  {
+   "line": 7,
+   "text": "So far, it's one patch on one lab bench.",
+   "claims": [
+    "c35",
+    "c36"
+   ]
+  },
+  {
+   "line": 8,
+   "text": "Here, better AI began with better skin. Scaled up, it could wrap a whole hand.",
+   "claims": [
+    "c29",
+    "c36",
+    "c35"
+   ]
+  }
+ ],
+ "trace_gaps": [],
+ "sources": [
+  "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+  "https://www.eurekalert.org/news-releases/1153991",
+  "https://www.news-medical.net/news/20261202/Bioinspired-flexible-sensor-untangles-complex-Tactile-signals-for-soft-robotics-and-wearables.aspx",
+  "https://www.tpr.org/science-technology/2026-12-02/rice-university-researchers-develop-a-form-of-artificial-skin-that-could-advance-robotics-smart-watches"
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Raudel Avila is an assistant professor of mechanical engineering at Rice University and a corresponding author of the study.",
+   "source": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+   "quote": "assistant professor of mechanical engineering at Rice and a corresponding author of the study"
+  },
+  {
+   "id": "c2",
+   "text": "The sensor was developed by researchers at Rice University and Sungkyunkwan University in South Korea.",
+   "source": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+   "quote": "researchers at Rice University and Sungkyunkwan University in South Korea have developed a flexible electronic sensor"
+  },
+  {
+   "id": "c3",
+   "text": "The sensor is a flexible, stretchable, bioinspired artificial skin that borrows a strategy from human skin.",
+   "source": "https://www.news-medical.net/news/20261202/Bioinspired-flexible-sensor-untangles-complex-Tactile-signals-for-soft-robotics-and-wearables.aspx",
+   "quote": "By borrowing a strategy from human skin, the technology can distinguish between stretching, bending and temperature changes"
+  },
+  {
+   "id": "c4",
+   "text": "The sensor distinguishes stretching, bending and temperature changes, which tangle together in conventional electronic sensors.",
+   "source": "https://www.news-medical.net/news/20261202/Bioinspired-flexible-sensor-untangles-complex-Tactile-signals-for-soft-robotics-and-wearables.aspx",
+   "quote": "the technology can distinguish between stretching, bending and temperature changes - sensations that often become tangled together in conventional electronic sensors."
+  },
+  {
+   "id": "c5",
+   "text": "The team paired the sensor with a wireless system and a deep learning model that identifies the object touching it.",
+   "source": "https://www.news-medical.net/news/20261202/Bioinspired-flexible-sensor-untangles-complex-Tactile-signals-for-soft-robotics-and-wearables.aspx",
+   "quote": "The system transmitted those signals wirelessly to a computer, where the AI model analyzed the patterns to identify the object in real time."
+  },
+  {
+   "id": "c6",
+   "text": "Using all three sensing channels, the system classified the objects with more than 95 percent accuracy.",
+   "source": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+   "quote": "the system correctly classified the objects with more than 95% accuracy"
+  },
+  {
+   "id": "c7",
+   "text": "A model using only a single mixed sensing signal reached approximately 72 percent accuracy.",
+   "source": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+   "quote": "a model using only a single mixed sensing signal achieved approximately 72% accuracy"
+  },
+  {
+   "id": "c8",
+   "text": "In a separate experiment the system told heated and unheated plates apart in 98 out of 100 measurements.",
+   "source": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+   "quote": "the system correctly distinguished heated and unheated plates in 98 out of 100 measurements"
+  },
+  {
+   "id": "c9",
+   "text": "Objects tested included a finger, a sponge, an eraser, a pen, an earbud, a nail clipper and heated and unheated metal plates.",
+   "source": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+   "quote": "including a finger, sponge, eraser, pen, earbud, nail clipper and heated and unheated metal plates"
+  },
+  {
+   "id": "c10",
+   "text": "Avila said the approach separates the signals in the hardware itself, before the information reaches an AI system.",
+   "source": "https://www.news-medical.net/news/20261202/Bioinspired-flexible-sensor-untangles-complex-Tactile-signals-for-soft-robotics-and-wearables.aspx",
+   "quote": "Our approach is to separate those signals in the hardware itself, before the information ever reaches an artificial intelligence system. That gives the software a much clearer picture of what's happening."
+  },
+  {
+   "id": "c12",
+   "text": "The paper was published in Science Advances on November 25th, 2026.",
+   "source": "https://www.eurekalert.org/news-releases/1153991",
+   "quote": "Science Advances ... 25-Nov-2026 ... 10.1126/sciadv.aek1093"
+  },
+  {
+   "id": "c20",
+   "text": "The sensor is built from extremely thin layers of silicon embedded in a soft, stretchable material.",
+   "source": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+   "quote": "The researchers built their sensor using extremely thin layers of silicon embedded in a soft, stretchable material."
+  },
+  {
+   "id": "c21",
+   "text": "Sensing elements sit in two layers, one above the other.",
+   "source": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+   "quote": "They also placed sensing elements in two layers, one above the other"
+  },
+  {
+   "id": "c22",
+   "text": "Some sensing elements respond more to stretching and bending and others to temperature.",
+   "source": "https://www.news-medical.net/news/20261202/Bioinspired-flexible-sensor-untangles-complex-Tactile-signals-for-soft-robotics-and-wearables.aspx",
+   "quote": "the researchers strategically positioned the microscopic sensing elements in different directions, making some of the elements more sensitive to stretching and bending and others more responsive to temperature changes."
+  },
+  {
+   "id": "c24",
+   "text": "The team tested eight different objects and stimuli.",
+   "source": "https://www.news-medical.net/news/20261202/Bioinspired-flexible-sensor-untangles-complex-Tactile-signals-for-soft-robotics-and-wearables.aspx",
+   "quote": "They tested the technology using eight different objects and stimuli, including a finger, sponge, eraser, pen, earbud, nail clipper and heated and unheated metal plates."
+  },
+  {
+   "id": "c29",
+   "text": "Avila said the way a sensor is designed can matter as much as more data or computing power.",
+   "source": "https://www.news-medical.net/news/20261202/Bioinspired-flexible-sensor-untangles-complex-Tactile-signals-for-soft-robotics-and-wearables.aspx",
+   "quote": "We often think about making artificial intelligence smarter by giving it more data or more computing power, but this work shows that the way we design the sensor itself can be just as important to provide physically meaningful data,"
+  },
+  {
+   "id": "c30",
+   "text": "The layered arrangement places three sensors on top and two on the bottom.",
+   "source": "https://www.tpr.org/science-technology/2026-12-02/rice-university-researchers-develop-a-form-of-artificial-skin-that-could-advance-robotics-smart-watches",
+   "quote": "Placing them in layers \u2014 three sensors on top, two on bottom \u2014 allows them to tell the difference between stretching and bending."
+  },
+  {
+   "id": "c35",
+   "text": "Avila said this is one sensing element, and scaling it into an array could wrap a whole hand or torso.",
+   "source": "https://www.tpr.org/science-technology/2026-12-02/rice-university-researchers-develop-a-form-of-artificial-skin-that-could-advance-robotics-smart-watches",
+   "quote": "This [development] is just one of those sensing elements. If you scale this sensor to have a multiple array, something that is a little bit more human-like \u2014 or maybe larger scale, you can wrap around the entire hand or wrap around the entire torso"
+  },
+  {
+   "id": "c36",
+   "text": "The release says more work is still needed to expand the sensor's capabilities.",
+   "source": "https://www.news-medical.net/news/20261202/Bioinspired-flexible-sensor-untangles-complex-Tactile-signals-for-soft-robotics-and-wearables.aspx",
+   "quote": "While additional work is still needed to expand capabilities, the research shows that improving AI doesn't always begin with developing a more powerful algorithm."
+  },
+  {
+   "id": "c37",
+   "text": "Rice published its news release on November 30th, 2026.",
+   "source": "https://news.rice.edu/news/2026/rice-researchers-develop-artificial-skin-can-distinguish-movement-and-temperature",
+   "quote": "Nov. 30, 2026"
+  },
+  {
+   "id": "c38",
+   "text": "Rice University is located in Houston, Texas.",
+   "source": "https://www.rice.edu/about",
+   "quote": "Located on a 300-acre forested campus in Houston, Texas"
+  }
+ ]
+}
