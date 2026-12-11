@@ -1,0 +1,218 @@
+{
+ "video": "/home/user/TexasAIDispatch/out/dispatch/film-pinterest.mp4",
+ "kind": "pinterest",
+ "video_sha256": "7b2eaaf0efaaef237267ac2fc4cd866f501a0e0c6a02c485f0dbc3c03850fe4f",
+ "plan_sha256": "edc11f5080cdbabbbd945ccefb0076dbfac2e0f5361f4fde128b94c140a54810",
+ "rubric": "docs/video/PLAYBOOK.md section 8",
+ "score": 60,
+ "bar": "zero hard fails and the section 8 bar",
+ "hard_fails": [
+  "T4: text outside x 120 to 900, y 240 to 1248 still on cut sha 7b2eaaf0. Hook band 'How does this patch know a finger?' glyphs start at x 75 (full-res 1.0 s). Every top-left chip card starts at x 56 with glyphs from about x 88 ('RICE SAYS ABOUT 72%' 19.1 s, 'Three signals' 34.0 s, 'RICE SAYS 98 OF 100' 44.5 s, 'Could wrap a hand' 54.8 s). 'TWO ON BOTTOM' starts at x 55 (34.0 s). Below y 1248: 'EIGHT OBJECTS TESTED' at y about 1560 to 1600 (1.0 s) and 'WOULD YOU WANT A ROBOT HAND THAT CAN FEEL HEAT?' at y 1335 to 1445 (54.8 s)",
+  "T5: text under 48 px persists. The s5-b AI MODEL screen is gone (fixed), but the chip text 'RICE SAYS ABOUT 72%', 'RICE SAYS 98 OF 100', 'Three signals', 'Could wrap a hand' runs about 30 px cap height (19.1, 34.0, 44.5, 54.8 s). Render manifest text is still [], so the gate measured none of it"
+ ],
+ "verdict": "hold",
+ "frames_seen": [
+  "/home/user/TexasAIDispatch/out/dispatch/watch-pinterest/sheet.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch-pinterest/t001.73.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch-pinterest/t007.32.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch-pinterest/t022.18.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch-pinterest/t036.42.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch-pinterest/t048.86.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/tmp/rev6/p1.0.png",
+  "/home/user/TexasAIDispatch/out/dispatch/tmp/rev6/p19.1.png",
+  "/home/user/TexasAIDispatch/out/dispatch/tmp/rev6/p54.8.png"
+ ],
+ "frames_note": "Read the contact sheet, watch frames t001.73, t007.32, t022.18, t036.42, t048.86 and full-resolution extractions at 1.0, 19.1 and 54.8 s. Main and Pinterest pictures are pixel-identical at 1.0, 19.1, 34.0, 44.5 and 54.8 s (mean diff 0.0).",
+ "items": {
+  "characters_act_the_words": {
+   "yes": true,
+   "evidence": "student-nguyen worried on 'messy' (t009.55), looks down at her tablet on 'mixed' (t016.01), worried brow on 72 (full-res 19.1 s), works the tablet on 'names the object' (t036.42), smile on 95 (t040.87), walks on 'one patch' (48.0 s), palm-up on 'better skin' (t051.91)."
+  },
+  "no_slideshow_feel": {
+   "yes": true,
+   "evidence": "soundmotion.json for sha 9d3e8995: passed, 21 cuts, acting_share 0.733, acting_shot_share 0.801, still_share 0.023. Bars fill before 95 (t040.87), grid fills to 98 OF 100 (full-res 44.5 s), tiles fill the hand (t053.77 to t054.55). Dead stretches rose from 3 to 5 (17.2 to 19.0, 19.1 to 20.3, 23.1 to 26.5, 40.5 to 41.6, 49.9 to 52.3 s), scored under moving_holds."
+  },
+  "frames_look_right": {
+   "yes": false,
+   "evidence": "No. s7-a now has the student walking (t046.83, t048.86, full-res 48.0 s) but 'one patch on one lab bench' still plays over a school classroom with no patch and no bench, first law. The rug ends in a jagged plate edge at bottom right (48.0 s). The close plate still ends with a hard seam near y 1830 and a jagged notch in her hairline at the left temple (full-res 19.1 s). At 34.0 s the STRETCH label runs into the MODEL card border at x about 710. T4 and T5 as in hard_fails."
+  },
+  "look_not_flat": {
+   "yes": true,
+   "evidence": "Classroom set is lit by a warm window key and a desk lamp with depth of field (full-res 25.0 s, 48.0 s); cards carry shadows and live parts (heat lines over the heated plate 44.5 s, hand tiles 54.8 s)."
+  },
+  "humans_not_deformed": {
+   "yes": true,
+   "evidence": "Face read at full res at 19.1 s and in t009.55, t016.01, t036.42, t051.91: eyes, nose, mouth, jaw and hands intact; walk at 48.0 s has two legs and feet planted. The hairline notch and plate seam at 19.1 s are compositing edges logged under frames_look_right."
+  },
+  "reels_readable_pace": {
+   "yes": true,
+   "evidence": "Captions are 2 lines at about 60 to 64 px in a box from about x 195 to 825, bottom edge near y 1233, above 1240, on every full-res frame read (1.0, 19.1, 25.0, 36.0, 40.9, 44.5, 48.0 s). Fastest chunk about 18 characters a second."
+  },
+  "illustrated_not_template": {
+   "yes": true,
+   "evidence": "Each card is drawn for its sentence: three traces knotting into ONE MIXED SIGNAL (t012.14), the two-layer patch THREE ON TOP, TWO ON BOTTOM with 1 IN and MODEL (t028.39 to t032.95), heated vs unheated plates over a 100 cell grid (44.5 s), the hand filling with tiles (54.8 s)."
+  }
+ },
+ "scored": {
+  "hook": {
+   "points": 12,
+   "of": 20,
+   "items": {
+    "hook_test_four_questions (8)": [
+     false,
+     "Q2 still fails: the words to 3.0 s are 'In a Rice University lab in Houston, a fingertip presses' and no Texan who gains or loses is named or shown in frames 0 to 90 (full-res 1.0 s shows finger, patch, test objects, 8 OBJECTS TESTED)."
+    ],
+    "concrete_noun_in_hook (3)": [
+     true,
+     "'fingertip', 'artificial skin', 'patch', 'finger'."
+    ],
+    "answered_at_named_second (3)": [
+     true,
+     "hook_answered_at_s 35.06; the screen lists SPONGE, PEN, EARBUD (t035.46, t036.42, full-res 36.0 s)."
+    ],
+    "first_visual_change_by_1_5s (3)": [
+     true,
+     "Band types from frame 0 and the press and ripple change by 1.0 s (t001.73)."
+    ],
+    "nothing_off_hook_first_3s (3)": [
+     true,
+     "Finger, patch, three test objects and EIGHT OBJECTS TESTED only (full-res 1.0 s); numeral now follows the quote."
+    ]
+   }
+  },
+  "story": {
+   "points": 9,
+   "of": 15,
+   "items": {
+    "every_link_but_or_therefore (5)": [
+     true,
+     "b1 BUT, b2 THEREFORE, b3 THEREFORE, b4 BUT, b5 BUT in the plan."
+    ],
+    "stake_line_present (3)": [
+     false,
+     "render.json script unchanged; no line says who gains or loses. The closing question at 54.8 s is an ask, not a stake (S3)."
+    ],
+    "one_new_fact_per_sentence (3)": [
+     false,
+     "'Here, better AI began with better skin.' (about 51.0 s, t051.91) restates the finding."
+    ],
+    "key_idea_three_metaphors (4)": [
+     true,
+     "key_idea_metaphors lists three candidates with a written reason."
+    ]
+   }
+  },
+  "picture_and_words": {
+   "points": 14,
+   "of": 20,
+   "items": {
+    "every_shot_adds (6)": [
+     false,
+     "s7-a (t046.83, t048.86, full-res 48.0 s) adds a walk but still shows a classroom, no patch and no bench, under 'one patch on one lab bench'."
+    ],
+    "no_line_over_3s_without_change (4)": [
+     true,
+     "s5 changes on 'layers', 'three sensors', 'two below', 'leave' (t028.39 to t033.95); s1-c types FINGER on 'model' (t007.32)."
+    ],
+    "one_signal_per_key_word (3)": [
+     true,
+     "One action per accent word: bars fill on With before 95 (t039.76 to t040.87), grid fills to 98 (t043.36, t044.02)."
+    ],
+    "adjacent_pairs_carry_meaning (4)": [
+     true,
+     "72 bar to worried face (t018.42 to t019.55); 95 bars to smile (t040.87 to t043.36)."
+    ],
+    "sound_off_test_with_ease (3)": [
+     true,
+     "Muted, ONE SIGNAL vs THREE bars and the 98 OF 100 grid tell what changed."
+    ]
+   }
+  },
+  "characters": {
+   "points": 11,
+   "of": 15,
+   "items": {
+    "verb_objective_obstacle (5)": [
+     true,
+     "student-nguyen watches results and reacts, objective and obstacle from the plan."
+    ],
+    "entrances_e1_to_e6 (3)": [
+     true,
+     "All E1, already in frame mid-hold."
+    ],
+    "recurring_character_only_for_job (3)": [
+     true,
+     "Used only as the reactor her card names; off screen while Avila's team is named (t022.18)."
+    ],
+    "moving_holds_one_focal_motion (4)": [
+     false,
+     "soundmotion.json for sha 88de7bb9 still flags five nothing-acting stretches: 17.2 to 19.0, 19.1 to 20.3, 23.1 to 26.5, 40.5 to 41.6, 49.9 to 52.3 s."
+    ]
+   }
+  },
+  "cuts_and_motion": {
+   "points": 11,
+   "of": 15,
+   "items": {
+    "lengths_vary_named_payoff_hold (4)": [
+     false,
+     "Payoff s8-b runs 54.15 to 55.5 s, about 1.35 s, no long payoff hold (R3)."
+    ],
+    "half_of_cuts_carry (4)": [
+     true,
+     "Most cuts are named carries or topic turns in carry_into_next_cut."
+    ],
+    "ambient_only_at_most_1_in_4 (4)": [
+     true,
+     "5 dead stretches against 21 cuts, under 1 in 4; acting_shot_share 0.798."
+    ],
+    "j_or_l_cuts (3)": [
+     true,
+     "Voice runs across cuts; s7-a to s8-a is an L cut."
+    ]
+   }
+  },
+  "sound": {
+   "points": 0,
+   "of": 10,
+   "items": {
+    "effects_4_to_8_per_45s (4)": [
+     false,
+     "render.json sfx_cues still lists 17 cues in 55.5 s, about 13.8 per 45 s; 53.85 and 54.729 sit under 2 s apart (A6)."
+    ],
+    "music_downbeats_real_ending (3)": [
+     false,
+     "The Pinterest copy is voice only by the December 3rd rule, so there is no music ending to score."
+    ],
+    "voice_pace_and_payoff_pause (3)": [
+     false,
+     "Same locked take: about 131 words over 0.2 to 54.6 s, about 145 wpm, under 160 (A11)."
+    ]
+   }
+  },
+  "ending": {
+   "points": 3,
+   "of": 5,
+   "items": {
+    "loops_to_frame_0 (3)": [
+     true,
+     "Last frame's patch over ONE PATCH TODAY (t054.55, full-res 54.8 s) is the frame 0 patch."
+    ],
+    "length_within_L3 (2)": [
+     false,
+     "55.5 s, over the 20 to 35 s default."
+    ]
+   }
+  }
+ },
+ "judge_note": "Round 5 cap re-watch of sha 7b2eaaf0. Verified: the s1-c monitor header bar is blank and the screen reads only FINGER (t007.32). The blanking does not touch T4 or T5: the hook band glyphs still start near x 75 (1.0 s), the 'RICE SAYS ABOUT 72%' chip still starts at x 56 with about 30 px caps (full-res 19.1 s), 'Could wrap a hand' chip at x 56 and the closing question at y 1335 to 1445 (full-res 54.8 s). Render text is still []. Hairline notch and plate seam near y 1830 remain at 19.1 s; s7-a still a classroom under 'lab bench' (t048.86). Score unchanged. Verdict hold on the merits; shipping at the round cap is the owner's rule, not this judge's verdict. Same model family as the director (Opus 5.5); no other family available and no A-or-B pair was given.",
+ "fix_orders": [
+  "Move the hook band, every top-left chip and TWO ON BOTTOM so glyphs start at x 120 or more; keep EIGHT OBJECTS TESTED and the closing question above y 1248",
+  "Set chip text at 48 px or more and list every on-screen string in render text[]",
+  "Show the patch on a lab bench under 'one patch on one lab bench' in s7-a",
+  "Extend the close plate to the frame bottom (seam near y 1830 at 19.1 s), clean the hairline notch, and clear STRETCH from the MODEL card at 34.0 s",
+  "Give the five dead stretches one focal motion each",
+  "Cut sound effects to 4 to 8 per 45 s",
+  "Name a stake by 3 s and give the payoff a long hold"
+ ]
+}
