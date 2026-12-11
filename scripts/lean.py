@@ -1562,7 +1562,12 @@ def cmd_time(a) -> int:
         write(board_path(), board)
         print(f"lean: {swapped}")
     timed, sfx = timed_board(board, words, cues)
-    credit = music_credit(board) if (OUT / "music_bed.wav").is_file() or (board.get("music") or {}).get("track") else ""
+    # On a Lyria day the film plays a fresh beat with no credit (owner, December 6th, 2026), so the board's
+    # rotation track is not credited (December 11th edition: credits.txt named a track the film never played).
+    # When no beat could be made the cut falls back to the library bed and music_bed.wav carries the credit.
+    lyria_day = lyria_turn(marker()["date"]) and not (OUT / "music_bed.wav").is_file()
+    credit = "" if lyria_day else (music_credit(board) if (OUT / "music_bed.wav").is_file()
+                                   or (board.get("music") or {}).get("track") else "")
     credits = str(board.get("credits") or "").rstrip()
     if credit and credit.splitlines()[-1] not in credits:
         credits = (credits + "\n" + credit).strip()
