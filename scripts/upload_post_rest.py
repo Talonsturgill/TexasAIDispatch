@@ -184,7 +184,27 @@ def video_cleared(path, platform):
         manifest['stems'] = {k: here(v) for k, v in (manifest.get('stems') or {}).items()}
         if manifest.get('plan'):
             manifest['plan'] = here(manifest['plan'])
-    res = video_gate.check(path, kind=video_gate.kind_for(platform), manifest=manifest)
+    # The caps (owner, December 9th, 2026): lean.py gate passes a plan the moderator sealed at the room's
+    # cap and, once the edition's panel said SHIP (at the bar or at round five), no longer lets the cut
+    # judge's score refuse it. This helper ran the bare gate, so a film released at the caps could never
+    # post (December 11th edition: every destination BLOCKED). Same rules here; every measured check
+    # still refuses, and the judge must still have watched this exact file.
+    plan_check, judged = None, ()
+    try:
+        import lean
+        plan_check, judged = lean.room_plan_check, lean.CUT_JUDGED
+    except Exception:  # noqa: BLE001 - the bare gate is the fallback
+        pass
+    res = video_gate.check(path, kind=video_gate.kind_for(platform), manifest=manifest, plan_check=plan_check)
+    card_file = path.parent / 'report_card.json'
+    try:
+        card = json.loads(card_file.read_text()) if card_file.is_file() else {}
+    except (OSError, ValueError):
+        card = {}
+    if judged and card.get('verdict') == 'ship' and card.get('release') in ('panel_pass', 'round_cap'):
+        res['problems'] = [(k, w) for k, w in res['problems']
+                           if not (k == 'cut_review_ship' and any(str(w).startswith(j) for j in judged))]
+        res['ok'] = not res['problems']
     video_gate.write_report(path, res)
     if not res['ok']:
         raise ValueError('video gate refused ' + path.name + ': '

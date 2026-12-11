@@ -33,8 +33,7 @@ News-Medical
 TPR
 ILLUSTRATION
 Original authored drawings
-MUSIC
-"Thinking Music" by Kevin MacLeod (incompetech.com) - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) - trimmed and synced to picture
+MUSIC (a fresh Lyria warm house beat made for this film alone, no credit; the board named a rotation track that was never played)
 
 Note: the story runs 55s; the band is 40 to 54
 
@@ -45,3 +44,114 @@ Note: these shots hold longer than six seconds. Cut inside them or give them a s
 Note: the opening is quiet: the picture moves 1.93 in seconds 1 to 3 (aim for 3.0 or more). Give the first shot an action that runs through the hook
 
 Note: the picture barely moves from 31.0s to 32.6s (1.6s). Give that shot an action on screen, not only the camera push
+
+SOCIAL
+{
+  "date": "2026-12-11",
+  "ran_at": "2026-12-11T10:08:44.650968+00:00",
+  "dry_run": false,
+  "deliveries": [
+    {
+      "platform": "threads",
+      "placement": "feed",
+      "state": "SKIPPED",
+      "reason": "dropped by the owner (December 5th, 2026)"
+    },
+    {
+      "platform": "discord",
+      "placement": "feed",
+      "state": "SKIPPED",
+      "reason": "dropped by the owner (December 2nd, 2026)"
+    },
+    {
+      "platform": "facebook",
+      "placement": "feed",
+      "state": "SCHEDULED",
+      "scheduled_local": "Fri Dec 11, 7:15 AM Central",
+      "request_id": "31c2da54531b4bc582222f6ff5cf1d1c",
+      "job_id": "f6ea6719e9ee441dbbe61b336b321469"
+    },
+    {
+      "platform": "linkedin",
+      "placement": "feed",
+      "state": "SCHEDULED",
+      "scheduled_local": "Fri Dec 11, 3:30 PM Central",
+      "request_id": "58fd279ffb71487d8dee70384a62c76f",
+      "job_id": "7a2b6becb9ba4619a1b48e53a23f6a09"
+    },
+    {
+      "platform": "instagram",
+      "placement": "feed",
+      "state": "SCHEDULED",
+      "scheduled_local": "Fri Dec 11, 6:15 AM Central",
+      "request_id": "b00b08d2963043a1b7175659c220d67f",
+      "job_id": "bc5888e0d03c49fdb52496cc1e4b2c2a"
+    },
+    {
+      "platform": "tiktok",
+      "placement": "feed",
+      "state": "SCHEDULED",
+      "scheduled_local": "Fri Dec 11, 5:00 PM Central",
+      "request_id": "164f6f84718049d38232e4ebb34e5906",
+      "job_id": "d823140660a641f49e1d894ac9cdc432"
+    },
+    {
+      "platform": "youtube",
+      "placement": "feed",
+      "state": "SCHEDULED",
+      "scheduled_local": "Fri Dec 11, 6:30 AM Central",
+      "request_id": "79e17aa0b9374a3b9fd4b9592b73b6e7",
+      "job_id": "f7d3d20828934d03af5e126e53c4f056"
+    },
+    {
+      "platform": "instagram",
+      "placement": "story",
+      "state": "SCHEDULED",
+      "scheduled_local": "Fri Dec 11, 7:00 AM Central",
+      "request_id": "e72f27cf5a0f46c487baf92bdc76a7c2",
+      "job_id": "26d9c4b35a024e37a9dae816639f0be1"
+    },
+    {
+      "platform": "facebook",
+      "placement": "story",
+      "state": "SCHEDULED",
+      "scheduled_local": "Fri Dec 11, 7:45 AM Central",
+      "request_id": "0a8a998b64dd4d32bbdbea9c85064f50",
+      "job_id": "1cf81a996bf34842adcbdf645c18002d"
+    },
+    {
+      "platform": "x",
+      "placement": "feed",
+      "state": "SCHEDULED",
+      "scheduled_local": "Fri Dec 11, 10:15 AM Central",
+      "request_id": "cd68c16be9e040ac964bf62b47e0efc9",
+      "job_id": "e8a84bdba75247039a755493e2338add"
+    },
+    {
+      "platform": "bluesky",
+      "placement": "feed",
+      "state": "SCHEDULED",
+      "scheduled_local": "Fri Dec 11, 7:30 PM Central",
+      "request_id": "9b99e5eacd5c4caabb8f70ca6bd2c4c9",
+      "job_id": "eed02370c12a48ba86a0e769f8ced9fa"
+    },
+    {
+      "platform": "pinterest",
+      "placement": "feed",
+      "state": "SCHEDULED",
+      "scheduled_local": "Fri Dec 11, 2:00 PM Central",
+      "request_id": "bfb8940dbece4fa0815c6aae6b9869d1",
+      "job_id": "da403c636ea84a2a9749c3e5943d308d"
+    },
+    {
+      "platform": "telegram",
+      "placement": "feed",
+      "state": "SCHEDULED",
+      "scheduled_local": "Fri Dec 11, 7:30 AM Central",
+      "request_id": "20a94913f1194018acdcd359db8635d9",
+      "job_id": "fcbfa5fa95df45f29c44e305eb42ee51"
+    }
+  ],
+  "state": "POSTED",
+  "also": []
+}
