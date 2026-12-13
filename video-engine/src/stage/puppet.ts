@@ -721,8 +721,14 @@ export const drawPuppet = (rig: Rig, c: Controls, place: Placement, tex: (src: s
   return calls;
 };
 
-/** Where a named point of the piece is this frame (in the piece's pixels), for props and eyelines. */
-export const locate = (rig: Rig, c: Controls, what: 'head' | 'eyes' | 'mouth' | 'wrist-left' | 'wrist-right' | 'feet' | 'top'): [number, number] => {
+/** How far past the wrist the palm's middle sits, as a share of the forearm (wrist to elbow). */
+export const PALM_K = 0.32;
+
+export type Spot = 'head' | 'eyes' | 'mouth' | 'wrist-left' | 'wrist-right' | 'hand-left' | 'hand-right' | 'feet' | 'top';
+
+/** Where a named point of the piece is this frame (in the piece's pixels), for props and eyelines.
+ * `hand-left` and `hand-right` are the palm's middle, where a held prop's grip sits (props.ts). */
+export const locate = (rig: Rig, c: Controls, what: Spot): [number, number] => {
   const F = (i: number): [number, number] => rig.face ? [rig.face[i * 3], rig.face[i * 3 + 1]] : rig.nose;
   const none = rig.arms.map(() => 0);
   const head = (p: [number, number], z: number) => deformPoint(rig, c, p[0], p[1], z, 1, none, none);
@@ -731,9 +737,30 @@ export const locate = (rig: Rig, c: Controls, what: 'head' | 'eyes' | 'mouth' | 
   if (what === 'mouth') return head(F(13), 0);
   if (what === 'top') return head([rig.pivot[0], rig.top], 0);
   if (what === 'feet') return deformPoint(rig, c, rig.feet[0], rig.feet[1], 0, 0, none, none);
-  const a = what === 'wrist-left' ? rig.arms[0] : rig.arms[rig.arms.length - 1];
+  const left = what === 'wrist-left' || what === 'hand-left';
+  const a = left ? rig.arms[0] : rig.arms[rig.arms.length - 1];
   if (!a) return [rig.W / 2, rig.H * 0.55];
   const w = rig.arms.map((_, i) => (rig.arms[i] === a ? 1 : 0));
   const z = rig.arms.map(() => 0);
-  return deformPoint(rig, c, a.wrist.px, a.wrist.py, 0, 0, z, w);
+  const wrist = deformPoint(rig, c, a.wrist.px, a.wrist.py, 0, 0, z, w);
+  if (what === 'wrist-left' || what === 'wrist-right') return wrist;
+  const elbow = deformPoint(rig, c, a.elbow.px, a.elbow.py, 0, 0, w, z);
+  return [wrist[0] + (wrist[0] - elbow[0]) * PALM_K, wrist[1] + (wrist[1] - elbow[1]) * PALM_K];
+};
+
+/** How far a forearm has turned from its painted rest this frame, radians (positive: clockwise on the
+ * piece). A held prop tilts with part of it. */
+export const forearmTurn = (rig: Rig, c: Controls, side: 'left' | 'right'): number => {
+  const a = side === 'left' ? rig.arms[0] : rig.arms[rig.arms.length - 1];
+  if (!a) return 0;
+  const w = rig.arms.map((_, i) => (rig.arms[i] === a ? 1 : 0));
+  const z = rig.arms.map(() => 0);
+  const wr = deformPoint(rig, c, a.wrist.px, a.wrist.py, 0, 0, z, w);
+  const el = deformPoint(rig, c, a.elbow.px, a.elbow.py, 0, 0, w, z);
+  const now = Math.atan2(wr[1] - el[1], wr[0] - el[0]);
+  const rest = Math.atan2(a.wrist.py - a.elbow.py, a.wrist.px - a.elbow.px);
+  let d = now - rest;
+  while (d > Math.PI) d -= 2 * Math.PI;
+  while (d < -Math.PI) d += 2 * Math.PI;
+  return d;
 };

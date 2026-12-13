@@ -1,3 +1,4 @@
+import {STAGE_LOOK} from './look';
 import placesJson from './places.json';
 
 /**
@@ -137,7 +138,8 @@ export const plateMesh = (pl: Place): PlateMesh => {
 /** Circle of confusion in frame pixels for something at camera-space depth z. */
 export const defocus = (cam: Camera, z: number): number => {
   const k = Math.abs(1 - cam.focus / Math.max(0.1, z));
-  return Math.min(26, FRAME_H * 0.0055 * cam.aperture * (cam.f / F0) * k);
+  // the house material keeps only a share of the lens's depth of field (stage/look.ts: painted, not bokeh)
+  return Math.min(26, FRAME_H * 0.0055 * cam.aperture * (cam.f / F0) * k) * STAGE_LOOK.depth;
 };
 
 /** Project the plate. With `mirror` the painting is read right to left: the far side of the same room. */

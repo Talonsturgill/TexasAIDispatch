@@ -8,6 +8,8 @@
  * Everything drawn is a function of the arrays the caller passes. No clock, no randomness.
  */
 
+import {STAGE_LOOK} from './look';
+
 export type Tex = {tex: WebGLTexture; w: number; h: number};
 
 export type DrawCall = {
@@ -29,6 +31,8 @@ export type DrawCall = {
   wrap?: [number, number, number, number];
   /** defocus, in screen pixels */
   blur?: number;
+  /** 0..1: roll highlights off and flatten shading toward a painted card (stage/look.ts) */
+  matte?: number;
   opacity?: number;
   /** how far each eye's opening slides its picture, in texture coordinates */
   gaze0?: [number, number];
@@ -49,7 +53,7 @@ const FS = `#version 300 es
 precision highp float;
 in vec2 vUV; in float vAlpha; in float vKind; in vec3 vColor;
 uniform sampler2D uTex; uniform vec2 uTexSize;
-uniform vec3 uTint; uniform vec4 uWrap; uniform float uBlur; uniform float uOpacity;
+uniform vec3 uTint; uniform vec4 uWrap; uniform float uBlur; uniform float uOpacity; uniform float uMatte;
 uniform vec2 uGaze0; uniform vec2 uGaze1;
 out vec4 outColor;
 // past the picture's edge the picture is read mirrored (the plate's apron, gaze slides near a rim)
@@ -80,6 +84,17 @@ void main() {
     c += tap(uv + vec2( 0.35 * r.x, -r.y), lod) * 0.18;
   }
   c.rgb *= uTint * vColor;
+  // matte: a painted card, not a glossy render. Highlights roll off above a knee (no specular shine) and
+  // the shading is pulled a little toward the middle, on the colour without its alpha
+  if (uMatte > 0.001 && c.a > 0.002) {
+    vec3 col = c.rgb / c.a;
+    float l = dot(col, vec3(0.299, 0.587, 0.114));
+    float knee = 0.66;
+    float lr = l > knee ? knee + (l - knee) * 0.38 : l;
+    col *= l > 1e-4 ? mix(1.0, lr / l, uMatte) : 1.0;
+    col = mix(col, vec3(0.5) + (col - vec3(0.5)) * 0.9, uMatte);
+    c.rgb = col * c.a;
+  }
   // light wrap: the room's colour creeps over the thin edge of the alpha, so a person sits in the light
   float edge = c.a * (1.0 - smoothstep(0.55, 1.0, c.a));
   c.rgb += uWrap.rgb * uWrap.a * edge;
@@ -129,7 +144,7 @@ class Renderer {
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('stage program: ' + gl.getProgramInfoLog(prog));
     const loc: Program['loc'] = {};
-    for (const n of ['uRes', 'uTex', 'uTexSize', 'uTint', 'uWrap', 'uBlur', 'uOpacity', 'uGaze0', 'uGaze1']) {
+    for (const n of ['uRes', 'uTex', 'uTexSize', 'uTint', 'uWrap', 'uBlur', 'uOpacity', 'uMatte', 'uGaze0', 'uGaze1']) {
       loc[n] = gl.getUniformLocation(prog, n);
     }
     const attr: Program['attr'] = {};
@@ -218,6 +233,7 @@ class Renderer {
       gl.uniform4f(p.loc.uWrap, w[0], w[1], w[2], w[3]);
       gl.uniform1f(p.loc.uBlur, (c.blur ?? 0) * scale);
       gl.uniform1f(p.loc.uOpacity, c.opacity ?? 1);
+      gl.uniform1f(p.loc.uMatte, c.matte ?? STAGE_LOOK.matte);
       const g0 = c.gaze0 ?? [0, 0], g1 = c.gaze1 ?? [0, 0];
       gl.uniform2f(p.loc.uGaze0, g0[0], g0[1]);
       gl.uniform2f(p.loc.uGaze1, g1[0], g1[1]);

@@ -1,3 +1,5 @@
+import {CAPTION_TOP_MIN} from '../look3/CaptionBar';
+import {PLATE_Y} from '../look3/Plate';
 import {type Frame} from './camera';
 import {buildRig, hasPiece, type Rig} from './puppet';
 import {F0, FRAME_H, FRAME_W, type Place, project, restCamera} from './set';
@@ -41,6 +43,52 @@ export type StagePerformer = {
 
 export const HEIGHT_M = 1.72;
 const A = FRAME_W / FRAME_H;
+
+/**
+ * THE ACTING BAND (December 10th, 2026). 33 of 75 review rounds on eleven editions marked the caption bar
+ * hiding the action: the medium put the eyes at 30 percent of the frame with 1.3 m of height in it, which
+ * set the hands and anything they held at chest height, right inside the bar (about y 1054 to 1234). The
+ * plate band runs from y 262 down to about 470. So the looks that show hands are framed from the band
+ * between them: the crown under the plate band, the hands acting (eyes plus HANDS_M) above the bar's
+ * highest edge, and an insert sets the words it frames inside the band and the safe width.
+ */
+export const ACT_TOP_PX = PLATE_Y + 208;
+export const ACT_BOTTOM_PX = CAPTION_TOP_MIN - 14;
+/** the safe width (playbook T4) an insert's words are framed inside */
+export const SAFE_LEFT_PX = 120, SAFE_RIGHT_PX = 900;
+/** metres from the eyes up to the crown, and down to where the hands act (a held prop, a gesture, a tap) */
+export const CROWN_M = 0.14, HANDS_M = 0.5;
+
+/** The frame height (metres) and the eyes' row (fraction) that hold crown to hands inside the band. */
+export const actingFrame = (minH: number): {H: number; v: number} => {
+  const band = (ACT_BOTTOM_PX - ACT_TOP_PX) / FRAME_H;
+  const H = Math.max(minH, (CROWN_M + HANDS_M) / band);
+  return {H, v: ACT_TOP_PX / FRAME_H + CROWN_M / H};
+};
+
+/** An insert: the frame height (metres) that sets the focus (its words) inside the band and the safe
+ * width, and the row its middle sits on. */
+export const insertFrame = (focus_m: [number, number]): {H: number; v: number} => {
+  const band = (ACT_BOTTOM_PX - ACT_TOP_PX) / FRAME_H, safe = (SAFE_RIGHT_PX - SAFE_LEFT_PX) / FRAME_W;
+  const H = Math.max(focus_m[1] / (band * 0.94), (focus_m[0] / (safe * 0.94)) / A);
+  return {H, v: (ACT_TOP_PX + ACT_BOTTOM_PX) / 2 / FRAME_H};
+};
+
+/** The hand actions (perform.ts) a cue can start. */
+export const HAND_CUE = /^(gesture|explain|beat|point|raise|hold-up|show|open|welcome|shrug|hand-over|give|hand|pass|take|tap)\b/;
+
+/**
+ * The look that shows a shot's acting. A wide is kept for a room where nobody's hands act; when someone
+ * in a wide gestures, taps, shows or hands over, or holds a prop, the hands would act a few dozen pixels
+ * tall at the foot of the frame, so the shot is taken as a two-shot (or a medium on the one person).
+ */
+export const actingLook = (look: Look, cast: StagePerformer[], props: {held_by?: string}[], t0: number, t1: number): Look => {
+  if (look !== 'wide') return look;
+  const acts = cast.some((p) => (p.cues ?? []).some((c) => HAND_CUE.test(c.do) && c.t >= t0 - 0.3 && c.t <= t1))
+    || props.some((q) => !!q.held_by);
+  if (!acts) return look;
+  return cast.length > 1 ? 'two' : 'medium';
+};
 
 /** A person's painting for a look: busts for close looks, bodies otherwise. */
 export const pieceFor = (p: StagePerformer, look: Look, isSubject: boolean): string => {
@@ -101,7 +149,7 @@ export const eyesOf = (pl: Place, char: string, mark: [number, number]): [number
 
 /** The frame a look puts on its subject. `at` is the subject's eyes or the prop's centre. */
 export const lookFrame = (look: Look, at: [number, number, number], faces: 'left' | 'right', opts: {
-  size_m?: number; mirror?: boolean; faceH_m?: number} = {}): Frame => {
+  size_m?: number; mirror?: boolean; faceH_m?: number; focus_m?: [number, number]} = {}): Frame => {
   // look room: a face looking right sits left of centre
   const side = faces === 'right' ? -1 : 1;
   const fh = opts.faceH_m ?? 0.26;
@@ -110,14 +158,24 @@ export const lookFrame = (look: Look, at: [number, number, number], faces: 'left
       return {at, size_m: fh, fill: 0.27, u: 0.5 + side * 0.07, v: 0.34, f: 2.1, aperture: 0.62, mirror: opts.mirror};
     case 'ots':
       return {at, size_m: fh, fill: 0.22, u: 0.5 + side * 0.12, v: 0.36, f: 2.0, aperture: 0.7, mirror: opts.mirror};
-    case 'medium':
-      return {at, size_m: 1.3, fill: 1.0, u: 0.5 + side * 0.08, v: 0.3, f: 1.5, aperture: 0.4, mirror: opts.mirror};
-    case 'two':
-      return {at, size_m: opts.size_m ?? 2.0, fill: 1.0, u: 0.5, v: 0.36, f: 1.3, aperture: 0.3, mirror: opts.mirror};
-    case 'insert':
-      return {at, size_m: opts.size_m ?? 0.6, fill: 0.62, u: 0.5, v: 0.46, f: 1.9, aperture: 0.75, mirror: opts.mirror};
-    case 'reverse':
-      return {at, size_m: 1.3, fill: 1.0, u: 0.5 + side * 0.08, v: 0.3, f: 1.5, aperture: 0.4, mirror: true};
+    case 'medium': {
+      // crown to hands inside the acting band (the hands clear the caption bar)
+      const {H, v} = actingFrame(1.3);
+      return {at, size_m: H, fill: 1.0, u: 0.5 + side * 0.08, v, f: 1.5, aperture: 0.4, mirror: opts.mirror};
+    }
+    case 'two': {
+      const {H, v} = actingFrame(opts.size_m ?? 2.0);
+      return {at, size_m: H, fill: 1.0, u: 0.5, v, f: 1.3, aperture: 0.3, mirror: opts.mirror};
+    }
+    case 'insert': {
+      // `size_m` here is the focus's height; `focus_m` (both sides) frames its words inside the band
+      const fr = insertFrame(opts.focus_m ?? [opts.size_m ?? 0.6, opts.size_m ?? 0.6]);
+      return {at, size_m: fr.H, fill: 1.0, u: 0.5, v: fr.v, f: 1.9, aperture: 0.75, mirror: opts.mirror};
+    }
+    case 'reverse': {
+      const {H, v} = actingFrame(1.3);
+      return {at, size_m: H, fill: 1.0, u: 0.5 + side * 0.08, v, f: 1.5, aperture: 0.4, mirror: true};
+    }
     default:
       return {at, size_m: 1, fill: 1, u: 0.5, v: 0.5, f: F0, aperture: 0.15};
   }

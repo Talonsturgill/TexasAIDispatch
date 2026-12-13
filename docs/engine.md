@@ -74,15 +74,29 @@ made before the voice, or for another voice (hashes of vo.wav and words.json), i
   Eyes look by sliding the eye texture inside the lids.
 - **Performance** (`perform.ts`): the mouth from syllables times the voice's loudness, on twos with a
   one-frame lead; blinks, saccades and breathing always; gestures on cues with anticipation, overshoot,
-  hold and return; nods on accents; `look:X` and `expr:X` cues.
+  hold and return; nods on accents; `look:X` and `expr:X` cues. Hand work: `hand-over` (also `give`,
+  `pass`, `take`) reaches the arm out and leans into it, `tap` lifts the hand and beats the forearm, and a
+  performer who is `holding` a prop carries that forearm up in front of the body.
 - **Set** (`set.ts`, `places.json`): each painted place as a box with depth ("tour into the picture"),
   read through a shift lens, so a camera can push, truck, pan, tilt, crane and arc with real parallax.
   Depth of field is drawn in four bands; rack focus moves the plane.
 - **Camera** (`camera.ts`): push-in, pull-out, dolly-in/out, truck-left/right, pan, tilt, crane, arc,
   rack, hold, handheld, lock, pan-to. Every move is eased and can land on a word (`land_on`).
-- **Coverage** (`coverage.ts`): wide, two, medium, close, insert, ots, reverse.
+- **Coverage** (`coverage.ts`): wide, two, medium, close, insert, ots, reverse. Two, medium and reverse
+  frame the acting region (crown to hands) between y 470 and y 1040, so faces, hands and a held prop sit
+  above the caption band. An insert fits the prop's words inside that band and x 120 to 900. A wide with
+  hand cues or a held prop is taken as a two (or a medium for one person), since a wide can't show hands.
+- **Layout** (`layout.ts`): the shot at a moment without paint (look, camera, people, props), so the
+  drawing and the render manifest measure the same frame.
 - **Props** (`props.ts`): a phone that lights and rings, a monitor cart that types lines on (or rings out
-  a video call), a stretcher that rolls, a chart that fills, a map with drawn-on routes. Each acts on cues.
+  a video call), a stretcher that rolls, a chart that fills, a map with drawn-on routes, and five kinds
+  held in the hand: `paper`, `strip`, `tablet`, `clipboard`, `tool` (tweezers, wrench, screwdriver, pen,
+  stylus, probe, scanner). A held prop names `held_by` and sits at that puppet's palm with a painted hand
+  on it, so it moves with the arm; `pass_to` and a `pass` cue hand it to someone else. Words on any prop
+  are set to read at 52 px or more on the frame, inside the safe area and above the caption band, or
+  drawn greeked (soft bars) when they can't be. Each acts on cues.
+- **Look** (`look.ts`): matte painted library. No rim light, no sheen on glass, highlights rolled off in
+  the shader, background blur and screen glow turned well down.
 - **Cutter** (`StageFilm.tsx`): cut, wipe, focus, dip. `DailyFilm.tsx` hands any shot carrying `stage`
   to it, with the film's flat camera, hit, whip and opening drive off.
 
