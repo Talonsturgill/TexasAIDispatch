@@ -1,0 +1,390 @@
+{
+ "film_id": "texas-2026-12-16",
+ "date": "2026-12-16",
+ "edition": "porch-legs-1216",
+ "title": "Who climbs your steps",
+ "proposition": "In Austin, Amazon is testing Rivr's boxy robot on four wheeled legs that carries a package from the van up to the door while the driver stays in the van sorting the next stop, and the small, supervised test still has to prove a driver plus a robot beats a driver alone.",
+ "proposition_claims": [
+  "c1",
+  "c4",
+  "c8",
+  "c9",
+  "c10",
+  "c12",
+  "c13",
+  "c26"
+ ],
+ "viewer": "A Texan in a phone feed, sound on or off, who pictures delivery robots as sidewalk coolers or drones and assumes a robot delivery means no driver. They should leave knowing the robot works beside a driver who stays in the van, that it climbs stairs on legs that end in wheels, and that this is a small test in Austin with no robot count and an opt out, not a rollout.",
+ "stake": "Who gets to the door faster, and who carries the box up the steps. Amazon pitches the robot taking the box while the driver sorts the next stop (c12). Skeptics say it could slow efficient drivers and eat van space (c26), and Amazon already ended Scout (c28). The last line names the stake as a question (S3).",
+ "payoff_frame": "The doorbell feed from frame 0, now with the kraft package alone on the doormat and a blue wheel rolling out of frame, while the question 'Is a driver plus a robot faster than a driver alone?' lands. Same feed and framing as frame 0, so the last frame loops to the first (L1, L2), and the throughline package ends in its last state (TEXAS_STANDARD section 3 item 7).",
+ "hook_question": "Who just climbed your porch steps?",
+ "hook_answer": {
+  "first_answer_s": 6.39,
+  "first_answer_words": "a boxy robot",
+  "first_answer_claims": [
+   "c1",
+   "c8"
+  ],
+  "answered_at_s": 15.97,
+  "answered_words": "So the robot could take this box to the door",
+  "answered_claims": [
+   "c10",
+   "c12"
+  ],
+  "answer": "A Rivr robot Amazon is testing (c1, c4, c8). It could take the box from the van to the door while the driver stays in the van and sorts the next stop (c10, c12).",
+  "note": "The coordinator cited c5 for 'robot' and c9 for 'door'. In claims.json c5 is the Rivr acquisition and c9 is roll and step, so the brief traces 'robot' to c8 and 'door' to c12 and c10."
+ },
+ "mandatories": [
+  {
+   "id": "m1",
+   "rule": "H1 H2 H3 H4 H8, law 7",
+   "text": "Frame 0 is the finished hook image: the doorbell feed with the blue four legged box lifting a wheel onto a porch step, Austin readable by 3.0 s. The first voice word starts at 0.18 s, inside H2's 0.3 s. Music is under frame 0. The board hook 'Who just climbed your porch steps?' is answered in picture and voice by 'robot' at 6.39 s and the why by 'door' at 15.97 s (H5)."
+  },
+  {
+   "id": "m2",
+   "rule": "claims cautions, S3, honest scope",
+   "text": "Small scale, early stage, supervised, no robot count, no rollout. Nothing is shown as deployed across Austin, a fleet, a city map of robots or a number of robots. Line 4 says 'could take' (c12), so the van and door split is pictured as Amazon's described use, never as a measured speed gain. The 'One stop, two drop-offs at once' line is cut, so no shot prints or acts out two drop-offs."
+  },
+  {
+   "id": "m3",
+   "rule": "claims cautions, P4",
+   "text": "The 2025 Veho pilot (c20 to c22, c25) is a different robot and trial. Its 95% and 400 deliveries are never shown or said. c14 (a resident saying a person steered with a controller) is never shown as fact. No one is drawn steering the robot with a controller."
+  },
+  {
+   "id": "m4",
+   "rule": "claims caution on training, P5",
+   "text": "The simulator line (c23, c24) says 'learns to move' and is Rivr's own description, attributed to Rivr on screen ('RIVR SAYS'). It never shows stairs as the thing learned. No model name, no camera or sensor rig, no claim about how Austin units perceive. Nvidia is not shown or named."
+  },
+  {
+   "id": "m5",
+   "rule": "c8, c9, c15, P5",
+   "text": "The robot is drawn as the sources describe it: a boxy cargo body on four jointed legs, each ending in a wheel, rolling on flat ground and stepping up curbs and stairs. Blue is supported by c15. No face, no head, no dog features."
+  },
+  {
+   "id": "m6",
+   "rule": "P4, TEXAS_STANDARD section 4 2026-12-11",
+   "text": "Print numbers and names only as claim quotes hold them: Scout, 2022 (c28), Safety Ambassadors (c13), Amazon (c1), Rivr (c4). 'Efficient drivers' as c26 has it. Write curb, never kerb. No Amazon smile logo before the payoff (H6). Amazon is the story, so the name may be said and set as type, but no trademark art."
+  },
+  {
+   "id": "m7",
+   "rule": "law two of drawing Texas, 6.4, TEXAS_STANDARD section 3 items 2 and 10",
+   "text": "The man at the kitchen table, the driver and the Safety Ambassador are library stand-ins, never named and never labelled as real people. Each acts with his or her hands on the line (lifts the phone, sorts boxes, watches the robot) and keeps one role id across the film. The driver works for a local delivery contractor (c3), so no Amazon employee badge is implied."
+  },
+  {
+   "id": "m8",
+   "rule": "law one of drawing Texas",
+   "text": "Place is Austin. Travis County has no claim, so it is never printed or said. Drawn place follows the board's Austin region plates. No Panhandle, West Texas or Gulf Coast cues."
+  },
+  {
+   "id": "m9",
+   "rule": "S2, detector item 9",
+   "text": "Beat links follow the script's own turns: rolls BUT steps (line 3), THEREFORE the driver stays in the van (line 4 'So'), BUT skeptics (line 6), THEREFORE it has to prove one thing (line 8 'Now'). No two AND THEN links in a row."
+  }
+ ],
+ "length_s": 46.5,
+ "length_note": "The re-recorded voice runs 0.18 s to 45.64 s (out/dispatch/words.json, 133 words), vo.wav is 45.92 s, so the film is about 46.5 s with the tail. That is inside this agent's band in config/lean_routine.json (seconds_min to seconds_max), which overrides L3's 20 to 35 s default. Against L3's 45 to 60 s rule, new facts land at [0.18, 4.5, 9.06, 10.98, 13.82, 19.26, 25.8, 29.7, 34.34, 36.66, 42.44], a mean of 4.23 s apart. The longest stretch is 6.54 s (19.26 to 25.8). L3's 3 s hold is not measured. The voice is locked and audio is never time-stretched.",
+ "locked": {
+  "script": "out/dispatch/vo_script.txt",
+  "script_sha256": "a1777b9c63f43249d5d9728bafc1d61bf9d4ea2f5e9111b825cf76887b9f754a",
+  "words": "out/dispatch/words.json",
+  "voice": "out/dispatch/vo.wav"
+ },
+ "script_trace": [
+  {
+   "line": 1,
+   "start_s": 0.18,
+   "text": "In Austin, a delivery is climbing porch steps on four legs.",
+   "claims": [
+    "c1",
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "note": "Austin c1. Four legs c8. Steps c9 (stairs) and c10 (doorsteps). 'Porch' is the doorstep of c10, never a claim that it climbed a particular house."
+  },
+  {
+   "line": 2,
+   "start_s": 4.5,
+   "text": "Amazon is testing it, a boxy robot from Rivr with a wheel on every leg.",
+   "claims": [
+    "c1",
+    "c4",
+    "c8"
+   ],
+   "note": "Amazon testing c1. Rivr c4. Boxy robot, a wheel on every leg c8."
+  },
+  {
+   "line": 3,
+   "start_s": 9.06,
+   "text": "On flat ground, it rolls. At a curb or a stair, it steps up.",
+   "claims": [
+    "c9"
+   ],
+   "note": "Rolls flat, steps up curbs and stairs, c9. Curb, never kerb."
+  },
+  {
+   "line": 4,
+   "start_s": 13.82,
+   "text": "So the robot could take this box to the door while the driver sorts the next stop in the van.",
+   "claims": [
+    "c10",
+    "c12"
+   ],
+   "note": "'Could take' matches c12's could. Robot to the door while the driver stays in the van organizing the next stop. Amazon's described use, not a measured result."
+  },
+  {
+   "line": 5,
+   "start_s": 19.26,
+   "text": "Rivr says it learns to move by trial and error in physics simulators, and keeps learning from real deliveries.",
+   "claims": [
+    "c23",
+    "c24"
+   ],
+   "note": "Trial and error in physics simulators c23, learning from real deliveries c24. Rivr's own description, per caution."
+  },
+  {
+   "line": 6,
+   "start_s": 25.8,
+   "text": "Skeptics say it could slow efficient drivers and eat van space. Amazon ended tests of an earlier robot, Scout, in 2022.",
+   "claims": [
+    "c26",
+    "c28"
+   ],
+   "note": "'Efficient drivers' and van space, c26. Scout ended in 2022, c28. Scout is an earlier, different robot."
+  },
+  {
+   "line": 7,
+   "start_s": 34.34,
+   "text": "Safety Ambassadors watch the robots. Amazon hasn't said how many, and customers can opt out.",
+   "claims": [
+    "c13",
+    "c19",
+    "c16"
+   ],
+   "note": "Safety Ambassadors c13. No count c19. Opt out through customer service c16."
+  },
+  {
+   "line": 8,
+   "start_s": 40.32,
+   "text": "Now it has to prove one thing. Is a driver plus a robot faster than a driver alone?",
+   "claims": [
+    "c11",
+    "c12",
+    "c26",
+    "c27"
+   ],
+   "note": "The open question sets Amazon's pitch (c11, c12) against the skeptics (c26). c27 frames the robot as alongside drivers. No answer is claimed."
+  }
+ ],
+ "trace_gaps": [
+  "Line 1 'porch steps': no quote says porch. It is the doorstep of c10 reached by the stairs of c9.",
+  "Line 5 'real deliveries': c24's quote says real-world self-supervised learning. The claim text reads it as real deliveries."
+ ],
+ "sources": [
+  "https://techcrunch.com/2025/05/27/veho-is-piloting-rivrs-dog-like-robots-for-last-100-yards-parcel-delivery-in-austin/",
+  "https://thenextweb.com/news/amazon-delivery-robots-rivr-austin-test",
+  "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+  "https://www.freightwaves.com/news/amazon-testing-last-mile-delivery-robots-in-texas",
+  "https://www.rivr.ai/",
+  "https://www.supplychaindive.com/news/amazon-tests-robots-in-texas-that-can-assist-delivery-drivers/876815/",
+  "https://www.supplychaindive.com/news/veho-rivr-robot-deliveries-texas-trial/750204/"
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Amazon says it is testing delivery robots in real-world conditions through small-scale experiments in Austin, Texas.",
+   "source": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "quote": "currently testing this technology in real world environments via small-scale experiments in Austin, Texas",
+   "source_type": "primary_company"
+  },
+  {
+   "id": "c2",
+   "text": "Amazon published its announcement of the Austin robot tests on December 7th, 2026.",
+   "source": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "quote": "December 07, 2026",
+   "source_type": "primary_company"
+  },
+  {
+   "id": "c3",
+   "text": "Amazon is running the Austin tests with local delivery service contractors.",
+   "source": "https://www.freightwaves.com/news/amazon-testing-last-mile-delivery-robots-in-texas",
+   "quote": "said in a blog post on Monday that it is conducting pilot tests of the technology in Austin, Texas, in partnership with local delivery service contractors",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c4",
+   "text": "Amazon describes Rivr, the company it acquired, as a physical AI and robotics company focused on doorstep delivery.",
+   "source": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "quote": "a physical AI and robotics company focused on collaborative technology that can help with doorstep delivery",
+   "source_type": "primary_company"
+  },
+  {
+   "id": "c5",
+   "text": "Amazon bought Rivr in March and did not disclose the terms.",
+   "source": "https://thenextweb.com/news/amazon-delivery-robots-rivr-austin-test",
+   "quote": "Amazon bought it in March without disclosing terms",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c6",
+   "text": "Rivr is a Swiss company that spun out of the university ETH Zurich.",
+   "source": "https://thenextweb.com/news/amazon-delivery-robots-rivr-austin-test",
+   "quote": "RIVR is a spinout of the Swiss university ETH Zurich.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c7",
+   "text": "The robots Amazon is testing are wheeled-legged delivery robots.",
+   "source": "https://www.freightwaves.com/news/amazon-testing-last-mile-delivery-robots-in-texas",
+   "quote": "small-scale trials of wheeled-legged delivery robots",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c8",
+   "text": "The robot is a boxy cargo body on four jointed legs, each ending in a wheel.",
+   "source": "https://thenextweb.com/news/amazon-delivery-robots-rivr-austin-test",
+   "quote": "Both show a boxy cargo body on four jointed legs, each ending in a wheel.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c9",
+   "text": "The robot rolls on flat ground and steps up curbs and stairs.",
+   "source": "https://thenextweb.com/news/amazon-delivery-robots-rivr-austin-test",
+   "quote": "The robot can roll on flat ground and step up kerbs and stairs.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c10",
+   "text": "Amazon's goal is for the robots to carry packages from delivery vehicles to customer doorsteps alongside drivers.",
+   "source": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "quote": "carrying packages from delivery vehicles to customer doorsteps",
+   "source_type": "primary_company"
+  },
+  {
+   "id": "c11",
+   "text": "At a stop with several deliveries, a robot could handle one drop-off while the driver handles another.",
+   "source": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "quote": "a robot could handle one drop-off, while the DA simultaneously manages another",
+   "source_type": "primary_company"
+  },
+  {
+   "id": "c12",
+   "text": "A driver could send the robot to the door while staying in the vehicle to organize packages for the next stop.",
+   "source": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "quote": "deploy the robot to the customer’s door at the current stop, while they stay in the vehicle and organize packages for the next stop",
+   "source_type": "primary_company"
+  },
+  {
+   "id": "c13",
+   "text": "During the tests the robots work under the close supervision of Amazon Safety Ambassadors who monitor them.",
+   "source": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "quote": "operates under the close supervision of Amazon Safety Ambassadors, who monitor the robot and ensure safety during testing",
+   "source_type": "primary_company"
+  },
+  {
+   "id": "c14",
+   "text": "An Austin resident who posted video of a robot wrote that a person was steering it with a controller.",
+   "source": "https://thenextweb.com/news/amazon-delivery-robots-rivr-austin-test",
+   "quote": "In the same post, he wrote that a person was steering the robot with a controller.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c15",
+   "text": "Video posted before the announcement showed a blue robot climbing up the rear step of an Amazon van.",
+   "source": "https://thenextweb.com/news/amazon-delivery-robots-rivr-austin-test",
+   "quote": "The blue robot works its way up the rear step of an Amazon van and climbs aboard on its own.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c16",
+   "text": "Customers who do not want robot deliveries during the tests can opt out through Amazon customer service.",
+   "source": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "quote": "Customers who prefer not to receive deliveries involving robots during these tests can opt out by contacting our customer service team.",
+   "source_type": "primary_company"
+  },
+  {
+   "id": "c17",
+   "text": "Amazon calls building robots for sidewalks, stairs, weather and changing outdoor conditions a significant technical undertaking.",
+   "source": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "quote": "Developing robots that can navigate sidewalks, stairs, weather, and ever-changing outdoor environments represents a significant technical undertaking",
+   "source_type": "primary_company"
+  },
+  {
+   "id": "c18",
+   "text": "Amazon tested the robots inside its own facilities before taking them to Austin streets.",
+   "source": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+   "quote": "started small-scale tests inside our facilities with new delivery robots",
+   "source_type": "primary_company"
+  },
+  {
+   "id": "c19",
+   "text": "Amazon has not said how many robots are in the Austin trial.",
+   "source": "https://thenextweb.com/news/amazon-delivery-robots-rivr-austin-test",
+   "quote": "The post does not say how many robots are in the Austin trial.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c20",
+   "text": "In a 2025 Austin trial with Veho, the Rivr robot completed about 95% of its deliveries with limited intervention.",
+   "source": "https://www.supplychaindive.com/news/amazon-tests-robots-in-texas-that-can-assist-delivery-drivers/876815/",
+   "quote": "the robot completed about 95% of its deliveries successfully and required limited intervention",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c21",
+   "text": "The 2025 Veho trial made 400 deliveries over two weeks.",
+   "source": "https://www.supplychaindive.com/news/veho-rivr-robot-deliveries-texas-trial/750204/",
+   "quote": "The trial wrapped up last Friday with 400 deliveries made over two weeks",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c22",
+   "text": "In the 2025 trial, people stepped in for spotty internet connections and deliveries that had to cross a lawn.",
+   "source": "https://www.supplychaindive.com/news/veho-rivr-robot-deliveries-texas-trial/750204/",
+   "quote": "Limited intervention was needed, save for instances of spotty internet connection or a delivery needing to traverse a recipient's lawn.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c23",
+   "text": "Rivr trains its legged robots by trial and error in GPU physics simulators from companies like Nvidia.",
+   "source": "https://www.freightwaves.com/news/amazon-testing-last-mile-delivery-robots-in-texas",
+   "quote": "uses parallel graphics processing unit simulators from companies like Nvidia to recreate complex real-world physics and train its legged robots through trial and error",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c24",
+   "text": "Rivr says its AI combines large-scale reinforcement learning in simulation with self-supervised learning from real deliveries.",
+   "source": "https://www.rivr.ai/",
+   "quote": "combining large-scale reinforcement learning in simulation with real-world self-supervised learning",
+   "source_type": "primary_company"
+  },
+  {
+   "id": "c25",
+   "text": "Rivr's founder said in 2025 that the robots can run autonomously while remote operators can step in when one gets stuck.",
+   "source": "https://techcrunch.com/2025/05/27/veho-is-piloting-rivrs-dog-like-robots-for-last-100-yards-parcel-delivery-in-austin/",
+   "quote": "Bjelonic told TechCrunch the bots can operate autonomously, but remote operators will be able to tap in if they get stuck.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c26",
+   "text": "Skeptics say such robots could slow efficient drivers and take up package space in delivery vans.",
+   "source": "https://www.freightwaves.com/news/amazon-testing-last-mile-delivery-robots-in-texas",
+   "quote": "robots could slow down efficient drivers and take up valuable package space in delivery vans",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c27",
+   "text": "Rivr and its partners say the robots are not meant to replace human delivery drivers.",
+   "source": "https://www.freightwaves.com/news/amazon-testing-last-mile-delivery-robots-in-texas",
+   "quote": "Rivr and its partners say the robots are not intended to replace human delivery drivers.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c28",
+   "text": "Amazon ended field tests of its earlier Scout delivery robot in 2022.",
+   "source": "https://www.supplychaindive.com/news/amazon-tests-robots-in-texas-that-can-assist-delivery-drivers/876815/",
+   "quote": "of its autonomous delivery robot Scout in 2022 after it fell short of meeting customers' needs",
+   "source_type": "journalism"
+  }
+ ]
+}

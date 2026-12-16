@@ -1,0 +1,384 @@
+{
+ "video": "/home/user/TexasAIDispatch/out/dispatch/film.mp4",
+ "kind": "main",
+ "video_sha256": "fa287d776d02e55faf83349fa1ee38422346e05f21a963fedaa3d837989ac5ba",
+ "plan_sha256": "2038991bdbec94ee9c990a613276b3587e2391e91677ea1e70e2753bad46f8b2",
+ "plan_file_sha256": "1852ef40aa21945777305cec69354fbb6b563c01f73e67f2dcd96177cb510c8a",
+ "rubric": "docs/video/PLAYBOOK.md section 8",
+ "verdict": "hold",
+ "score": 53,
+ "hard_fails": [
+  "C2",
+  "T4",
+  "A9"
+ ],
+ "hard_fail_checks": {
+  "H1": {
+   "clear": true,
+   "evidence": "Frame 0.00 s: the doorbell-feed card with the blue robot, kraft box and limestone-walled stairs reads at a glance; the robot's leg is mid slam. The hook band is typing WHO over the top of it, but the picture under it is finished."
+  },
+  "H2": {
+   "clear": true,
+   "evidence": "First word at 0.18 s (gate first_word_s). Main cut: music in from frame 0, start_db -9.9 dBFS, fade_in_s 0.167 in mix.json."
+  },
+  "H3": {
+   "clear": true,
+   "evidence": "By 3.0 s the voice has said 'In Austin, a delivery is climbing porch steps on four legs' and frames 0.91 and 1.46 show the robot with the box at the porch stairs under 'WHO JUST CLIMBED YOUR PORCH STEPS?'."
+  },
+  "S2": {
+   "clear": true,
+   "evidence": "Plan link_to_next: b1 BUT, b2 THEREFORE, b3 BUT, b4 BUT, b5 THEREFORE, b6 last. No AND THEN."
+  },
+  "P1": {
+   "clear": true,
+   "evidence": "Plan c1 to c24 each have at least one shot, every shot carries a line; the cut follows that order in the sampled frames."
+  },
+  "P2": {
+   "clear": true,
+   "evidence": "Plan peak_s matches accent_word_s on every shot I checked (s1-a 0.51, s2-c 7.63, s3-a 12.78, s9-c 45.23), and the gate's characters_act_the_words beat-motion measure passed."
+  },
+  "P4": {
+   "clear": true,
+   "evidence": "Every chip, label and character in the plan names its carried words (e.g. label FOUR JOINTED LEGS under 'wheel on every leg', THIS STOP / NEXT STOP under c10 to c11)."
+  },
+  "P7": {
+   "clear": true,
+   "evidence": "Muted, frames 0.91, 13.10, 16.37, 29.17 and 46.50 show a robot carrying a box up porch stairs, a van handoff and the box left on the mat. It passes, though not with ease (see scored item)."
+  },
+  "C1": {
+   "clear": true,
+   "evidence": "Every character entry in the plan has acts_on_words, verb, objective and obstacle filled."
+  },
+  "C2": {
+   "clear": false,
+   "evidence": "Round 4 puts lineworker-cole (the Safety Ambassador) on lines she is neither the subject of nor visibly reacting to a shown subject, 30 s before the voice names her role at c19 (34.34 s). 4.38 to 5.9 s, 'Amazon is testing it': she stands on the Capitol walk at sunset and looks off frame (frames 4.37, 5.57), nothing tested in shot. She also carries s7-a 'Skeptics say it could slow' (26.20), s7-d and s7-e 'Scout, in 2022' (32.26, 33.13) and s9-a2 'Now it has to prove one thing' (41.90). Section 6.4 casts a character only once the voice has named the role, and the approved plan's own cast card says she is 'first on screen in c19 where the voice names the role'. The plan (scene_plan.json, unchanged since 07:01, plan_sha256 2038991b) still lists engineer-patel in the kitchen for s2-a, s7-a, s7-d, s7-e and s9-a2, so these five shots are not the shots the room passed."
+  },
+  "C4": {
+   "clear": true,
+   "evidence": "Pose changes in the sampled Patel frames (startle 3.64, worried 26.20, worried 32.26, smile 41.90) fall on new information in their lines; no timed swaps seen."
+  },
+  "M1": {
+   "clear": true,
+   "evidence": "Not observable from stills. No linear-looking slides seen in the sampled frames; not contradicted."
+  },
+  "A1": {
+   "clear": true,
+   "evidence": "Gate measured -14.2 LUFS integrated (target -14 +-1) and true peak -1.7 dBTP on film.mp4."
+  },
+  "A3": {
+   "clear": true,
+   "evidence": "Gate measured voice 14.0 dB over music median, lowest 3 s window 9.9 dB: at or over the hard floor of 9, though under the 12 target in that window."
+  },
+  "A5": {
+   "clear": true,
+   "evidence": "Plan places at most one effect per moment over voice and music; gate found no stray sounds and a mix residual of -42.8 dB."
+  },
+  "A7": {
+   "clear": true,
+   "evidence": "sfx_cues in the manifest match the plan's sound at_s values (3.24, 7.63, 10.46, 12.78, 31.86, 39.1, 44.93); gate no_stray_sounds passed. Frame-exact sync is not checkable from stills."
+  },
+  "T1": {
+   "clear": true,
+   "evidence": "Gate script_accuracy 0.984 on the final mix, captions run 0.18 to 45.64 s from forced alignment; sampled captions match the voice word for word."
+  },
+  "T2": {
+   "clear": true,
+   "evidence": "Gate captions_readable passed: every caption at or under 20 characters a second, 2 lines, 62 to 64 px."
+  },
+  "T4": {
+   "clear": false,
+   "evidence": "On-screen text outside the safe area x 120 to 900, y 240 to 1248. Round 3: the ending ask now sits inside (ink about x 214 to 859, y 640 to 810 at 46.50 s), but the hook title still starts at x 76 (measured bright pixels, frame 0.91 s, band text x 76 to 741). Frame 21.83 s: the 'RIVR SAYS TRIAL AND ERROR' plaque runs from about x 58 to 640 with its text starting near x 90. Every chip plaque (3.64 AUSTIN, TEXAS; 8.03 A WHEEL ON EVERY LEG; 35.72 SAFETY AMBASSADORS WATCH; 39.50 OPT OUT VIA CUSTOMER SERVICE) sits at the same left edge. The manifest's text list is empty, so the gate never measured these."
+  },
+  "T5": {
+   "clear": true,
+   "evidence": "Round 3 fixed the ending ask: dark ink on a paper plate, measured contrast about 6.5 to 1 on frame 46.50 s (rows 650 to 800), type about 50 px cap height. Captions 62 to 64 px; plaques dark ink on light plaque at about 60 px type."
+  },
+  "L1": {
+   "clear": true,
+   "evidence": "No outro card (gate no_outro_card clean). The last frame at 45.63 is the doorbell feed with the box on the mat under 'faster than a driver alone?'."
+  },
+  "detector_1": {
+   "clear": true,
+   "evidence": "Each shot names its words in the plan and the beat-motion measure passed. The weak spots (robot named over the man at 4.5 to 7.2 s) are reaction shots the playbook allows, scored under P5 below rather than counted as a hard fail."
+  },
+  "detector_2": {
+   "clear": true,
+   "evidence": "No character only enters or idles. Patel nods, looks and leans (frames 4.37 to 7.28, 26.20, 32.26). Cole turns her head at 35.72 to 38.19."
+  },
+  "detector_4": {
+   "clear": true,
+   "evidence": "Gate still_share 0.00 and freezedetect found no frozen stretch over 1 s."
+  },
+  "detector_9": {
+   "clear": true,
+   "evidence": "Beat links are BUT and THEREFORE throughout (see S2)."
+  },
+  "fact_flags": {
+   "clear": true,
+   "evidence": "No open fact flag in the plan's room record; I did not re-check claims."
+  },
+  "A2": {
+   "clear": true,
+   "evidence": "Music stem audible from frame 0, start_db -9.9 dBFS, fade in 0.167 s (5 frames)."
+  },
+  "A9": {
+   "clear": false,
+   "evidence": "The last 2 s do not hold the track's real ending. thinking_music runs 195.9 s and its real ending decays to silence (music_bed.wav last 1.5 s fall from -67 to -180 dB). The film's music stem is still at -14 to -21 dB on its final 0.1 s windows, cut about 30 s into the piece (stem_music.wav re-written at 08:54 with the identical tail; last windows -14 and -21 dB), so the film ends mid-track, not on the ending the plan's music.ending promises."
+  }
+ },
+ "scored_items": {
+  "hook_test_four_questions": {
+   "points": 8,
+   "yes": true,
+   "earned": 8,
+   "evidence": "What: a robot delivery climbing a porch in Austin. Why care: the title says YOUR porch steps. Waiting on: who climbed it. Frame 0 shows a big blue robot with a box."
+  },
+  "hook_concrete_noun": {
+   "points": 3,
+   "yes": true,
+   "earned": 3,
+   "evidence": "'porch steps', 'Austin', 'four legs' in the hook line at 0.18 to 4.02 s."
+  },
+  "hook_answered_at_named_second": {
+   "points": 3,
+   "yes": true,
+   "earned": 3,
+   "evidence": "hook_answered_at_s 6.39; frame 6.42 captions 'a boxy robot from Rivr'."
+  },
+  "first_visual_change_by_1_5s": {
+   "points": 3,
+   "yes": true,
+   "earned": 3,
+   "evidence": "The new hook leg slam changes the picture before 1.5 s: at 0.00 s the robot's left leg reaches down-left, at 0.91 s that leg is raised and planted, with the body shifted (full-res frames compared). The first cut is still at 2.22 s."
+  },
+  "nothing_off_hook_first_3s": {
+   "points": 3,
+   "yes": true,
+   "earned": 3,
+   "evidence": "0 to 3 s: the robot on the porch, then the startled man whose porch it is (2.37, 3.64). Nothing unrelated."
+  },
+  "story_links_but_therefore": {
+   "points": 5,
+   "yes": true,
+   "earned": 5,
+   "evidence": "b1 BUT, b2 THEREFORE, b3 BUT, b4 BUT, b5 THEREFORE."
+  },
+  "story_stake_line": {
+   "points": 3,
+   "yes": true,
+   "earned": 3,
+   "evidence": "c22 to c24: 'Now it has to prove one thing. Is a driver plus a robot faster than a driver alone?' and c15 to c16 skeptics on slower drivers."
+  },
+  "story_one_fact_per_sentence": {
+   "points": 3,
+   "yes": false,
+   "earned": 0,
+   "evidence": "'Now it has to prove one thing.' (40.32 s) is a preview line with no new fact (S4). 'Amazon hasn't said how many, and customers can opt out.' carries two facts."
+  },
+  "story_three_metaphors": {
+   "points": 4,
+   "yes": false,
+   "earned": 0,
+   "evidence": "Neither the plan nor its room records three visual-metaphor candidates for the key idea and a reason for the pick."
+  },
+  "pw_every_shot_adds": {
+   "points": 6,
+   "yes": false,
+   "earned": 0,
+   "evidence": "4.50 to 8.78 s: 'Amazon is testing it, a boxy robot from Rivr' plays over a hard-hatted woman at the Capitol (4.37, 5.57) and a man holding a blank dark tablet (6.42, 7.28); the robot is not on screen. 34.34 to 36.32 s: 'Safety Ambassadors watch the robots' shows a woman on the Capitol walk with no robot (35.72, 36.38)."
+  },
+  "pw_no_line_over_3s_without_change": {
+   "points": 4,
+   "yes": true,
+   "earned": 4,
+   "evidence": "Lines run under 3 s; the 4.7 s sim-grid shot changes inside (21.83 vs 24.57, REAL DELIVERIES panel rises)."
+  },
+  "pw_one_signal_per_key_word": {
+   "points": 3,
+   "yes": false,
+   "earned": 0,
+   "evidence": "Captions highlight every word karaoke-style while chips land on the same accent words with an effect and a pose swap, e.g. 31.86 'Scout': chip 'SCOUT TESTS ENDED IN 2022', photo-slide effect and worried pose at once."
+  },
+  "pw_adjacent_pairs_mean": {
+   "points": 4,
+   "yes": false,
+   "earned": 0,
+   "evidence": "Some pairs work (doorbell feed then startled owner, 1.46 to 2.37; split THIS STOP / NEXT STOP, 16.37). Others now say nothing together: the startled man at night in his kitchen (3.64) cuts to an unnamed woman in a hard hat at the Capitol at sunset (4.37), then back to the kitchen (6.42); the trial-and-error grid (24.74) cuts to her worried face at the Capitol (26.20). Night kitchen and sunset Capitol alternate with no stated link (detector 12, and 8 for geography)."
+  },
+  "pw_sound_off_with_ease": {
+   "points": 3,
+   "yes": false,
+   "earned": 0,
+   "evidence": "Muted, 4.5 to 8.8 s and 34.3 to 39.8 s are a woman at the Capitol, a man with a tablet and the woman again; only the plaques say what changed. It passes barely, not with ease."
+  },
+  "char_verb_objective_obstacle_cohere": {
+   "points": 5,
+   "yes": false,
+   "earned": 0,
+   "evidence": "Patel's objective is the doorbell feed on his phone at the kitchen table, but the cut stands him up holding a dark slab that bends like cloth (39.03, 39.50) and the opt-out 'call' never reaches his face. Cole still wears a lineworker's hard hat, tool belt and work gloves with no robot anywhere in frame, and round 4 gives her lines whose objective (keep the robot in sight) has nothing to act on: 'Amazon is testing it' (4.37), skeptics (26.20), Scout (32.26). The new van driver with a body (16.37) is coherent."
+  },
+  "char_entrances_fit": {
+   "points": 3,
+   "yes": true,
+   "earned": 3,
+   "evidence": "All E1, characters already mid-action; fits."
+  },
+  "char_recurring_used_for_job": {
+   "points": 3,
+   "yes": false,
+   "earned": 0,
+   "evidence": "Cole's job on the card is the Safety Ambassador watching the robots (c19). Round 4 uses her for Amazon's test announcement (4.37), the skeptics (26.20), Scout (32.26) and the closing setup (41.90), outside that job."
+  },
+  "char_moving_holds_one_focal_motion": {
+   "points": 4,
+   "yes": true,
+   "earned": 4,
+   "evidence": "Holds move (still_share 0). Chips now land on their cuts (SCOUT TESTS ENDED IN 2022 is up at 30.56 before the Scout pose; OPT OUT VIA CUSTOMER SERVICE at 39.03). The ending no longer stacks: the robot is out of frame at 45.80 and the ask plate fades in only at the end (46.50)."
+  },
+  "cuts_lengths_vary_named_payoff_hold": {
+   "points": 4,
+   "yes": false,
+   "earned": 0,
+   "evidence": "Shots run 0.87 to 4.72 s, but there is no planned long hold on the payoff: the last shot is 2.85 s and the longest is the mid-film sim grid."
+  },
+  "cuts_half_carry": {
+   "points": 4,
+   "yes": true,
+   "earned": 4,
+   "evidence": "Most transitions in the plan are cut on action, eyeline or axis; frames 1.46 to 2.37 and 10.86 to 12.07 show the carried eyeline."
+  },
+  "cuts_ambient_at_most_1_in_4": {
+   "points": 4,
+   "yes": true,
+   "earned": 4,
+   "evidence": "Subjects act in every sampled shot: robot climbs, rolls, parks; Patel and Cole change pose."
+  },
+  "cuts_j_l_at_scene_changes": {
+   "points": 3,
+   "yes": true,
+   "earned": 3,
+   "evidence": "Effects lead scene cuts by a few frames (4.32 before 4.38, 19.08 before 19.14, 25.62 before 25.68, 40.14 before 40.2) and the voice runs across."
+  },
+  "sound_effects_4_to_8_per_45s": {
+   "points": 4,
+   "yes": false,
+   "earned": 0,
+   "evidence": "18 effect events in 46.6 s (mix.json sfx_events 18), more than double A6's 4 to 8."
+  },
+  "sound_downbeats_real_ending": {
+   "points": 3,
+   "yes": false,
+   "earned": 0,
+   "evidence": "The film ends about 30 s into a 196 s track with the music still at -14 to -21 dB on its last windows; no real ending (A9)."
+  },
+  "sound_voice_pace_and_payoff_pause": {
+   "points": 3,
+   "yes": false,
+   "earned": 0,
+   "evidence": "133 words over 41.6 s of speech is 192 wpm, over 185. The pause before the payoff line is 0.56 s (39.76 to 40.32), shorter than the 0.98 s pause at 33.36."
+  },
+  "ending_loops_to_frame_0": {
+   "points": 3,
+   "yes": true,
+   "earned": 3,
+   "evidence": "Last frame 45.63 is the same doorbell feed and stairs as frame 0, the box now on the mat."
+  },
+  "ending_length_L3": {
+   "points": 2,
+   "yes": false,
+   "earned": 0,
+   "evidence": "46.6 s; L3 allows 45 to 60 s only once the 3 s hold reaches 70%, and no hold figure is on record. Default is 20 to 35 s."
+  }
+ },
+ "items": {
+  "characters_act_the_words": {
+   "yes": false,
+   "evidence": "The robot is off screen while the voice names it: 2.22 to 4.02 'climbing porch steps on four legs' over the man's face (2.37, 3.64); 4.50 to 8.78 'Amazon is testing it, a boxy robot from Rivr' over the Safety Ambassador standing at the Capitol (4.37, 5.57) and then the man holding a blank tablet (6.42, 7.28). 'Safety Ambassadors watch the robots' (35.72, 36.38, now at the Capitol) still has no robot. 'customers can opt out' (39.03, 39.50) never shows a call. The gate's motion-at-beat measure passes, but what moves is a face, not the action the words describe."
+  },
+  "no_slideshow_feel": {
+   "yes": false,
+   "evidence": "Round 4 splits the talking heads between two people (Patel 8 shots, Cole about 9), but they are still mostly portrait holds with small expression changes under a plaque that restates the line (AMAZON SAYS SMALL-SCALE TEST at 4.37 and 6.42, MAY SLOW DRIVERS at 26.20 to 27.65, SCOUT TESTS ENDED IN 2022 at 32.26 to 33.47), now cutting between a night kitchen and a sunset Capitol with no link. Frames 41.65, 41.90, 42.20 and 42.22 (Cole) differ mainly in caption text (detector 10). The robot sections move well."
+  },
+  "frames_look_right": {
+   "yes": false,
+   "evidence": "Cutout plates still end in a hard horizontal edge with background showing below: Patel at 10.86 (y about 1698) and 2.37 (y about 1797); and now Cole's close shots too, at 26.20 (row jump 13.8 at y about 1635) and 41.90 (17.0 at y about 1653), visible as a dark band under her vest. The round 2 ending-ask defect is fixed (ink on paper, inside the safe area). The hook title and every plaque still sit left of x 120 (T4)."
+  },
+  "look_not_flat": {
+   "yes": false,
+   "evidence": "The people are painted and lit, but the protagonist robot is only ever a flat stencil drawing: doorbell card (0.00 to 2.2, 12.1 to 13.7, 43.7 to 46.6), side diagram (7.5 to 10.9), van cutaway and split (13.7 to 19.1, 28.1 to 29.6), wireframe sim grid on graph paper (21 to 25.7). About 19 s of 46.6 s are flat diagram with no depth, and the two idioms clash at every cut."
+  },
+  "humans_not_deformed": {
+   "yes": false,
+   "evidence": "Faces, glasses and hands are well formed (5.57, 35.72), but in the close shots the man's body is sliced off at the waist by the cutout's bottom edge with the room showing through below (Patel at 10.86, y about 1698; Cole at 26.20 and 41.90, y about 1635 and 1653, re-measured on this render; the walking wide at 30.56 and the Capitol wide at 35.72 are whole), which reads as a truncated body. The device in his hands at 39.03 and 39.50 bends like cloth."
+  },
+  "reels_readable_pace": {
+   "yes": true,
+   "evidence": "Gate captions_readable passed (at or under 20 characters a second, 2 lines, 62 to 64 px), the voice averages 175 wpm over its span, and captions sit inside y 1054 to 1240. Plaque plus caption at once is busy but readable."
+  },
+  "illustrated_not_template": {
+   "yes": true,
+   "evidence": "The drawings are made for this story: the wheeled jointed-leg robot climbing limestone stairs (0.91, 12.07), the van cargo bay with the driver's arm (16.01), the nine-cell trial-and-error grid with fallen robots (21.83), the THIS STOP / NEXT STOP split. The plaque chip on every shot is a repeated template element, which is scored under the other items."
+  }
+ },
+ "frames_seen": [
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t000.91.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t001.46.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t002.37.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t003.64.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t004.37.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t005.57.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t006.42.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t007.28.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t008.03.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t010.19.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t010.86.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t011.38.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t012.07.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t013.10.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t013.18.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t016.01.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t016.37.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t017.42.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t017.88.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t018.92.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t020.47.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t021.83.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t021.98.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t024.57.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t024.74.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t026.20.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t027.30.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t027.65.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t029.17.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t030.56.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t030.59.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t032.26.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t033.13.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t033.47.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t034.74.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t035.72.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t036.38.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t038.19.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t039.03.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t039.29.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t039.50.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t041.65.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t041.90.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t042.20.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t042.22.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t043.46.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t043.75.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t045.11.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/t045.63.jpg",
+  "/home/user/TexasAIDispatch/out/dispatch/watch/sheet.jpg"
+ ],
+ "reviewer": {
+  "model": "claude-opus-5-5",
+  "same_family_as_director": true,
+  "note": "No judge from a different model family is available in this session, so this review runs on the director's family. Playbook section 4 asks for a different family where one is available."
+ },
+ "order_check": "The main and Pinterest cuts were compared frame by frame in both orders (main against Pinterest, Pinterest against main): mean grey difference 0.0 on all 49 sampled frames, so the picture judgment is the same for both and only the audio items differ.",
+ "at_cap_note": "The room ended at its cap. This review records the judgment honestly as hold; it is not rewritten to ship because of the cap.",
+ "panel_round": 4,
+ "changes_seen_round_4": "Fixed: the robot leaves the porch feed before the ask plate fades in (45.80, 46.50), so the ending no longer stacks motions; the driver's arm bends naturally with the hand on the box (17.88); the sim grid is two rows. New problem: five kitchen shots (s2-a, s7-a, s7-d, s7-e, s9-a2) are now the Safety Ambassador at the Capitol, which puts her on screen from 4.37 s, 30 s before the voice names her role, outside the plan the room passed (C2), and her close plates show the same cut-off edge as Patel's. Unchanged: hook title and plaques left of x 120 (T4), music ends mid-track (A9), 18 effects, robot off screen under 4.5 to 8.8 s and 34.3 to 38.2 s."
+}

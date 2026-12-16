@@ -178,78 +178,78 @@ film against each of them first, and a repeat of one is the first defect they ra
 
 <!-- standards:findings:start (written by scripts/standards.py build, do not edit by hand) -->
 
-Built from the panel record of 27 shipped films in `runs/*/report_card.json`.
-0 of the 27 cleared the bar on the panel's own score. The median final score was 6.5. Every film below the bar shipped at the round cap with these defects still in it, so the first cut has to arrive without them.
+Built from the panel record of 28 shipped films in `runs/*/report_card.json`.
+0 of the 28 cleared the bar on the panel's own score. The median final score was 6.5. Every film below the bar shipped at the round cap with these defects still in it, so the first cut has to arrive without them.
 
 ### 1. The same picture held or repeated (reads as a slideshow)
 
-- **How often:** named in 96 panel rounds across 26 films, most recently 2026-12-08, 2026-12-09, 2026-12-11. Still in the shipped cut of 17 films.
+- **How often:** named in 101 panel rounds across 27 films, most recently 2026-12-09, 2026-12-11, 2026-12-16. Still in the shipped cut of 18 films.
 - **Plan it out:** Every sentence gets a new picture. No view twice in a row, and no composition held past three seconds unless something in it travels across the frame.
-- **Judges, 2026-12-09:** "A2, whole film look: glossy 3D CG lit by a warm lamp cut against flat blueprint cards on a v3 board, repeating December 8th's CG cast and top-banner hook. Fix: draw the cast flat in the board palette"
 - **Judges, 2026-12-11:** "REPEAT people pose: she never presses the patch"
+- **Judges, 2026-12-16:** "REPEAT same picture held: engineer-patel at the one kitchen table carries 13 to 15 shots, the December 9th lead in the same hoodie, never touching the robot, a box or the van. Fix: recast him at his front door or as the "
 
 ### 2. People pose instead of acting
 
-- **How often:** named in 86 panel rounds across 25 films, most recently 2026-12-08, 2026-12-09, 2026-12-11. Still in the shipped cut of 14 films.
+- **How often:** named in 90 panel rounds across 26 films, most recently 2026-12-09, 2026-12-11, 2026-12-16. Still in the shipped cut of 15 films.
 - **Plan it out:** Before a shot is drawn, write the verb each person in it performs on the spoken line, with their hands, and change pose and emotion ON the beat. A person with no verb is cut from the shot or given one.
-- **Judges, 2026-12-09:** "A1, 0.0 to 4.4 s hook: frame 0 is a paper title card with a static strip and no person, then a neutral wide with the caption over his chest. Fix: open over the shoulder on hands dragging the strip, finger on a scarlet ho"
 - **Judges, 2026-12-11:** "REPEAT people pose: she never presses the patch"
+- **Judges, 2026-12-16:** "REPEAT people pose: he stands hand to chin through s7 and s9 and never raises the phone on 'opt out'"
 
 ### 3. On-screen type collides, wraps or hides
 
-- **How often:** named in 60 panel rounds across 25 films, most recently 2026-12-08, 2026-12-09, 2026-12-11. Still in the shipped cut of 6 films.
+- **How often:** named in 65 panel rounds across 26 films, most recently 2026-12-09, 2026-12-11, 2026-12-16. Still in the shipped cut of 7 films.
 - **Plan it out:** Place every label and heading against the caption band, the chip and the faces at phone size before the render. A string that wraps is rewritten shorter, never shrunk.
-- **Judges, 2026-12-09:** "A10, the PER TEXAS TECH source lines under the chips are about 9 px at 540 wide. Fix: enlarge them"
 - **Judges, 2026-12-11:** "s6-d opens with the OVER 95% chip still up"
+- **Judges, 2026-12-16:** "REPEAT type: labels sit over his head at s2 and s8-c, the SKEPTICS SAY IT EATS VAN SPACE plate is ghosted, the caption covers the robot in the hook and at s9-c. Fix: labels below the face line at full opacity, art clear "
 
 ### 4. Picture or words that the claims don't support
 
-- **How often:** named in 35 panel rounds across 21 films, most recently 2026-12-08, 2026-12-09, 2026-12-11. Still in the shipped cut of 1 film.
+- **How often:** named in 37 panel rounds across 22 films, most recently 2026-12-09, 2026-12-11, 2026-12-16. Still in the shipped cut of 1 film.
 - **Plan it out:** Every number, date, name and place on screen or in the voice traces to a claim quote, and every map puts the place where it really is.
-- **Judges, 2026-12-09:** "C7, 49 to 55 s: Dy Le is a faceless card and the film ends on a quote. Fix: draw him placing the strip, then the ask"
 - **Judges, 2026-12-11:** "s5-a step chips print the numerals 1, 2 and 3, which no claim quote holds"
+- **Judges, 2026-12-16:** "the kitchen window is black. Fix: a vest-only Ambassador on a Travis County street with the van at the curb"
 
 ### 5. The line is never shown, only said or printed
 
-- **How often:** named in 35 panel rounds across 20 films, most recently 2026-12-08, 2026-12-09, 2026-12-11. Still in the shipped cut of 3 films.
+- **How often:** named in 40 panel rounds across 21 films, most recently 2026-12-09, 2026-12-11, 2026-12-16. Still in the shipped cut of 4 films.
 - **Plan it out:** Each scene's picture is the thing its line says, happening. Not a printed word for it and not an unrelated character sliding in.
-- **Judges, 2026-12-09:** "C5, the kiosk monitor insert appears three times (16.73, 35.78, 47.83) with typewriter filler, and billions of dollars (45.95) is never visible. Fix: replace each insert with a picture of its own sentence"
 - **Judges, 2026-12-11:** "REPEAT line not shown: s7-a one patch on one lab bench over an empty classroom"
+- **Judges, 2026-12-16:** "REPEAT line not shown: 'climbing porch steps', 'it rolls' and 'it steps up' play on close-ups of his face"
 
 ### 6. Floating arms, bodiless heads, broken figures
 
-- **How often:** named in 38 panel rounds across 19 films, most recently 2026-12-07, 2026-12-08, 2026-12-11. Still in the shipped cut of 4 films.
+- **How often:** named in 42 panel rounds across 20 films, most recently 2026-12-08, 2026-12-11, 2026-12-16. Still in the shipped cut of 5 films.
 - **Plan it out:** Anything held sits in the hand at the rig's hand anchor (figureHandsV3 on an older v3 board). Every arm joins a body, every body has a whole figure, and everything standing casts a shadow.
-- **Judges, 2026-12-08:** "s8-a and s10-b hallway patients are cut-out heads behind floating mattress rectangles"
 - **Judges, 2026-12-11:** "REPEAT floating part: the hook finger hangs from a bar under the band with no visible hand"
+- **Judges, 2026-12-16:** "REPEAT line not shown: 'climbing porch steps', 'it rolls' and 'it steps up' play on close-ups of his face"
 
 ### 7. The ending has no payoff
 
-- **How often:** named in 18 panel rounds across 13 films, most recently 2026-12-08, 2026-12-09, 2026-12-11. Still in the shipped cut of 2 films.
+- **How often:** named in 23 panel rounds across 14 films, most recently 2026-12-09, 2026-12-11, 2026-12-16. Still in the shipped cut of 3 films.
 - **Plan it out:** Plan the button, the throughline object's last state, on the board and look for it in the last frame.
-- **Judges, 2026-12-09:** "B9, s2 and the ending: The need is real ties GAO to these tools, which the cautions warn against, and the film never says what happens next. Fix: attribute the GAO link as context only and add the next step (the FleetSpa"
 - **Judges, 2026-12-11:** "Ending: the hand outline does not return to the opening press"
+- **Judges, 2026-12-16:** "A9 the film ends mid-track. Fix: one idiom, type inside the safe area, end on the track's ending"
 
 ### 8. A person cropped or a shot opening empty
 
-- **How often:** named in 23 panel rounds across 12 films, most recently 2026-12-03, 2026-12-08, 2026-12-09. Still in the shipped cut of 4 films.
+- **How often:** named in 26 panel rounds across 13 films, most recently 2026-12-08, 2026-12-09, 2026-12-16. Still in the shipped cut of 5 films.
 - **Plan it out:** People are on stage from a shot's first frame and fully inside it, never cut by the edge.
-- **Judges, 2026-12-08:** "whip-blur empty frames"
 - **Judges, 2026-12-09:** "B5, the monitor insert repeats at 16.73, 33.36, 35.78 and 47.83, typing cuts off mid-word (DEFENSE AGENCIE, CALLED P). Fix: replace s6-a and s8-b with drawn figures and finish typing 0.5 s before each cut"
+- **Judges, 2026-12-16:** "Hook 0 to 1.5 s: the title band crops the box on the robot and nobody is in frame"
 
 ### 9. The subject reads tiny or flat
 
-- **How often:** named in 14 panel rounds across 10 films, most recently 2026-12-08, 2026-12-09, 2026-12-11. Still in the shipped cut of 1 film.
+- **How often:** named in 15 panel rounds across 11 films, most recently 2026-12-09, 2026-12-11, 2026-12-16. Still in the shipped cut of 1 film.
 - **Plan it out:** The thing the line is about is big in the frame and drawn with weight, never a small icon on an empty plain.
-- **Judges, 2026-12-09:** "B3, 49.12 to 55.58 (s9-a): the emotional beat (former Vietnamese Air Force pilot, saving lives) plays 6.5 s on a faceless name card with a tiny plane icon. Fix: a person who reacts, or give the aircraft and crew real sca"
 - **Judges, 2026-12-11:** "s5-b the monitor list SPONGE PEN EARBUD and its AI MODEL header are too small to read at phone size"
+- **Judges, 2026-12-16:** "s6-b: the simulated robots are tiny thin outlines. Fix: fewer, bigger cells, one tumbling"
 
 ### 10. A person changes identity between shots
 
-- **How often:** named in 2 panel rounds across 2 films, most recently 2026-12-08, 2026-12-09. Still in the shipped cut of 0 films.
+- **How often:** named in 3 panel rounds across 3 films, most recently 2026-12-08, 2026-12-09, 2026-12-16. Still in the shipped cut of 0 films.
 - **Plan it out:** One person is one role id and one spec for the whole film. Check each returning person against the first shot they appear in.
-- **Judges, 2026-12-08:** "patient changes identity in s5-a and s5-c (pham instead of banks)"
 - **Judges, 2026-12-09:** "A4, all scenes: no Lubbock, the window blown out to white. Fix: High Plains cotton stubble and a flat horizon through the window and Texas Tech identity in the room"
+- **Judges, 2026-12-16:** "REPEAT same picture held: 11 to 15 shots are engineer-patel in the same hoodie at the same kitchen table, and he was December 9th's lead. Fix: cut the kitchen to a few shots and give the time to robot and van shots, or c"
 
 <!-- standards:findings:end -->
 
@@ -267,3 +267,7 @@ has come back three times, move its rule up into section 2.
 - 2026-12-11: a label written "CLAIM · PER SOURCE" makes the shared chrome set the source as a small line with a dash; write sourced labels as "RICE SAYS OVER 95%" so they read at phone size.
 - 2026-12-11: numerals on screen ("3 ON TOP", "8 OBJECTS", step numbers "1 IN") were refused where the quote spells the number in words. Print numbers exactly as the claim quote has them.
 - 2026-12-11: a single gesture cue per sentence left the stage shots near still and failed the acting check; plan a nod, look or beat about every second word on every stage shot.
+- 2026-12-16: one library person at one kitchen table carried 11 to 15 shots and every judge called it the same picture held; when the lead object can't stand on a painted set, plan a second place or a second person before the voice.
+- 2026-12-16: the phone and monitor props rendered blank or off frame on the kitchen-table set; still every insert on a set before planning screen text on it, or draw the screen as a coded shot.
+- 2026-12-16: the fact check re-voiced the film because the script said the robot 'takes' the box where Amazon wrote 'could'; carry the source's own modal verb into the script before the first take.
+- 2026-12-16: a fast read with no pause over 0.8 s left the gate's duck depth only the bed's decaying ending to measure; write one real pause before the payoff into the script.

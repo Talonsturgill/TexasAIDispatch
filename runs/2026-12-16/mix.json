@@ -1,0 +1,95 @@
+{
+  "duration_s": 46.567,
+  "cut_s": 46.5667,
+  "peak_dbfs_premaster": -1.66,
+  "lufs_premaster": -21.16,
+  "lufs_target": -14.0,
+  "lufs_achieved": -14.2,
+  "lufs_shortfall_db": 0.2,
+  "crest_factor_db": 19.5,
+  "limiter": true,
+  "mix_notes": [
+    "A linear master (one gain and one limiter curve) applied to the voice and the music alike, so the stems sum to the mix. Sample count unchanged."
+  ],
+  "master_gain_db": 1.66,
+  "time_stretch": 1.0,
+  "tracks": [
+    {
+      "id": "vo",
+      "time_stretch": 1.0
+    },
+    {
+      "id": "sfx",
+      "time_stretch": 1.0,
+      "events": 18
+    },
+    {
+      "id": "thinking_music",
+      "role": "bed",
+      "time_stretch": 1.0,
+      "gain_db": 8.53,
+      "voice_over_music_db": 15.09
+    }
+  ],
+  "bed": true,
+  "bed_track_id": "thinking_music",
+  "bed_gap_below_voice_db": null,
+  "bed_source_lufs": null,
+  "bed_gain_db": null,
+  "sfx_events": 18,
+  "stem_voice": "/home/user/TexasAIDispatch/out/dispatch/audio/mix_stem_voice.wav",
+  "stem_under": "/home/user/TexasAIDispatch/out/dispatch/audio/mix_stem_under.wav",
+  "mastering": null,
+  "master_file": "/home/user/TexasAIDispatch/out/dispatch/mix.wav",
+  "master_sha256": "7f56b6215eafcd212638986aacfbd58fc20f09c42279349cdaf9895ea6324c0d",
+  "voice_stem": "/home/user/TexasAIDispatch/out/dispatch/audio/mix_vo.wav",
+  "voice_stem_samples": 2235202,
+  "master": {
+    "lufs_target": -14.0,
+    "true_peak_max_dbtp": -1.5,
+    "gain_db": 9.99,
+    "limiter_ceiling_db": -2.0,
+    "limited_db": -12.11,
+    "lufs": -14.2,
+    "true_peak_dbtp": -1.6,
+    "linear": true
+  },
+  "music_bus": {
+    "bed": true,
+    "bed_gain_db": 8.53,
+    "duck_db": -10.0,
+    "duck_lead_s": 0.09,
+    "fade_in_s": 0.167,
+    "ridden_db": -7.42,
+    "voice_over_music_db": 15.09,
+    "post_master_ride": -0.12,
+    "tail_lift_db": 6.02
+  },
+  "music": {
+    "source": "library",
+    "track": "thinking_music"
+  },
+  "stems": {
+    "voice": "/home/user/TexasAIDispatch/out/dispatch/stem_voice.wav",
+    "music": "/home/user/TexasAIDispatch/out/dispatch/stem_music.wav"
+  },
+  "bed_file": "/home/user/TexasAIDispatch/out/dispatch/music_bed.wav",
+  "bed_file_sha256": "18a2af1e753896f07e16ba206e15d395b520a89540edcee1d9286250c0eb2346",
+  "bed_preparation_manifest": "/home/user/TexasAIDispatch/out/dispatch/music_bed.json",
+  "pinterest": {
+    "master": {
+      "lufs_target": -14.0,
+      "true_peak_max_dbtp": -1.5,
+      "gain_db": 10.3,
+      "limiter_ceiling_db": -2.0,
+      "limited_db": -12.3,
+      "lufs": -14.3,
+      "true_peak_dbtp": -1.5,
+      "linear": true
+    },
+    "music": "none",
+    "stems": {
+      "voice": "/home/user/TexasAIDispatch/out/dispatch/stem_voice_pinterest.wav"
+    }
+  }
+}

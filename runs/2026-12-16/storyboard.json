@@ -1,0 +1,3650 @@
+{
+  "date": "2026-12-16",
+  "title": "Who climbs your steps",
+  "topic": "Amazon is testing Rivr's wheeled-legged delivery robots in Austin, which carry a box from the van up to the door while the driver stays in the van sorting the next stop.",
+  "tone": "explainer",
+  "hook": "Who just climbed your porch steps?",
+  "beat": "the-road",
+  "episode": "porch-legs-1216",
+  "entities": [
+    "Amazon",
+    "Rivr",
+    "Austin",
+    "Travis County"
+  ],
+  "treatment": {
+    "logline": "In Austin, Amazon is testing a boxy robot on four wheeled legs that climbs to the door while the driver stays in the van sorting the next stop.",
+    "cold_open": "At night in a suburban Austin kitchen a man lifts his phone and the doorbell feed shows a blue box on four legs stepping up his porch stairs, and his face goes from neutral to surprised.",
+    "turn": "Skeptics say it slows fast drivers and eats van space, and Amazon already ended its earlier Scout robot, so this is a small supervised test with no count and an opt out.",
+    "button": "The test has to prove a driver plus a robot beats a driver alone, while the doorbell feed shows the box alone on the mat and a blue wheel rolling away."
+  },
+  "hero": {
+    "name": "the four legged box",
+    "why": "a boxy blue cargo body on four jointed legs with a wheel on each, the machine this story is about, which no film has drawn"
+  },
+  "art": {
+    "world": "a suburban Austin street in Travis County on a December night, porch lights on over limestone steps and live oaks, a plain delivery van idling at the curb, the Hill Country road at the city's edge beyond",
+    "palette": {
+      "paper": "#efe9dc",
+      "ink": "#1a2030",
+      "accent": "#2f7fd6",
+      "accent2": "#b98a52",
+      "shade": "#4a5470",
+      "sky": "#26314d",
+      "ground": "#7d7462"
+    },
+    "palette_jobs": {
+      "accent": "the robot and every move it makes, the blue body, the leg that folds, the wheel lifting onto a step",
+      "accent2": "the one package, kraft brown, from van shelf to doormat"
+    },
+    "plate": "stencil",
+    "type": "condensed",
+    "light": "night",
+    "texture": "grain",
+    "lead": {
+      "name": "the four legged box",
+      "is": "a boxy blue cargo body on four jointed legs, each ending in a wheel, that rolls flat and steps up curbs and stairs",
+      "stands_for": "the AI trained in simulators and on real deliveries, shown by what its legs decide at each step"
+    },
+    "signature_shot": "on the doorbell feed the blue box crouches at the top stair, one leg folds, its wheel lifts onto the porch, and the kraft package tilts and settles"
+  },
+  "ask": "Would you let a robot climb your porch steps, or call to opt out?",
+  "throughline": {
+    "object": "the kraft package",
+    "states": [
+      {
+        "scene_id": "s1",
+        "state": "riding on the robot's back up the porch stairs"
+      },
+      {
+        "scene_id": "s4",
+        "state": "lifted off the van shelf into the robot while the next stop's boxes stack up"
+      },
+      {
+        "scene_id": "s7",
+        "state": "squeezed between boxes in a crowded van"
+      },
+      {
+        "scene_id": "s9",
+        "state": "alone on the doormat in the doorbell feed, a blue wheel rolling out of frame"
+      }
+    ]
+  },
+  "fingerprint": {
+    "pov": "the doorbell camera and the van's cargo bay",
+    "layout": "a man at a night kitchen table cut against flat stencil cutaways of the van and the porch",
+    "hero_treatment": "the leg drawn as a jointed diagram that folds its wheel up a step",
+    "palette": "night navy and stencil board with one blue robot and one kraft box"
+  },
+  "music": {
+    "track": "thinking_music"
+  },
+  "wall_views": [
+    "porch",
+    "bay",
+    "legs",
+    "split",
+    "sim",
+    "crowded",
+    "doormat"
+  ],
+  "credits": "TEXAS AI DOCKET\nSOURCES\nAmazon, December 7th, 2026\nFreightWaves\nThe Next Web\nSupply Chain Dive\nRivr\nILLUSTRATION\nOriginal authored drawings\nMUSIC\n\"Thinking Music\" by Kevin MacLeod (incompetech.com) - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) - trimmed and synced to picture",
+  "scenes": [
+    {
+      "id": "s1",
+      "county": "Travis",
+      "region": "blackland",
+      "interior": true,
+      "mechanism": false,
+      "vo": "In Austin, a delivery is climbing porch steps on four legs.",
+      "vo_claims": [
+        "c1",
+        "c8",
+        "c9"
+      ],
+      "visual_events": [
+        {
+          "id": "s1-feed",
+          "at": 0.0,
+          "duration_s": 1.5,
+          "sound": "camera_reacquire",
+          "label": "Austin, Texas",
+          "draw": {
+            "subject": "the doorbell feed",
+            "action": "shows a blue box on four legs lifting a wheel onto the first porch step",
+            "emotion": "the man at the table squints at his phone"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s1-legs",
+          "at_phrase": "four legs",
+          "duration_s": 1.08,
+          "sound": "robot_servo",
+          "draw": {
+            "subject": "the man at the table",
+            "action": "jumps in his seat as the doorbell feed shows legs on his steps",
+            "emotion": "surprised"
+          },
+          "at_s": 3.24
+        }
+      ],
+      "start_s": 0.0,
+      "duration_s": 4.32,
+      "planes": []
+    },
+    {
+      "id": "s2",
+      "county": "Travis",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": false,
+      "vo": "Amazon is testing it, a boxy robot from Rivr with a wheel on every leg.",
+      "vo_claims": [
+        "c1",
+        "c4",
+        "c8"
+      ],
+      "visual_events": [
+        {
+          "id": "s2-test",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "field_marker",
+          "label": "Amazon says small-scale test",
+          "draw": {
+            "subject": "his phone on the table",
+            "action": "rings with the front door alert"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s2-wheel",
+          "at_phrase": "wheel on every leg",
+          "duration_s": 1.29,
+          "sound": "assistive_servo",
+          "label": "A wheel on every leg",
+          "draw": {
+            "subject": "four wheels",
+            "action": "tick one by one at the ends of the four jointed legs"
+          },
+          "at_s": 3.31
+        }
+      ],
+      "start_s": 4.32,
+      "duration_s": 4.6,
+      "planes": []
+    },
+    {
+      "id": "s3",
+      "county": "Travis",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": false,
+      "vo": "On flat ground, it rolls. At a curb or a stair, it steps up.",
+      "vo_claims": [
+        "c9"
+      ],
+      "visual_events": [
+        {
+          "id": "s3-roll",
+          "duration_s": 1.2,
+          "sound": "freight_roll",
+          "draw": {
+            "subject": "the robot in side profile",
+            "action": "rolls along with its wheels turning, then he tracks it on his screen"
+          },
+          "at_phrase": "rolls",
+          "at_s": 1.54
+        },
+        {
+          "id": "s3-step",
+          "at_phrase": "steps up",
+          "duration_s": 0.92,
+          "sound": "concrete_shoe_contact",
+          "label": "Steps up curbs and stairs",
+          "draw": {
+            "subject": "the robot on the doorbell feed",
+            "action": "crouches at the top stair, folds a leg and sets its wheel on the porch"
+          },
+          "at_s": 3.86
+        }
+      ],
+      "start_s": 8.92,
+      "duration_s": 4.78,
+      "planes": []
+    },
+    {
+      "id": "s4",
+      "county": "Travis",
+      "region": "blackland",
+      "interior": true,
+      "mechanism": false,
+      "vo": "So the robot could take this box to the door while the driver sorts the next stop in the van.",
+      "vo_claims": [
+        "c10",
+        "c12"
+      ],
+      "visual_events": [
+        {
+          "id": "s4-load",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "carton_roller_place",
+          "draw": {
+            "subject": "the driver's hand",
+            "action": "sets the kraft package on the robot's back and it rolls out of the van"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s4-sort",
+          "at_phrase": "sorts the next stop",
+          "duration_s": 1.6,
+          "sound": "freight_count",
+          "label": "Driver stays in the van",
+          "draw": {
+            "subject": "a split frame",
+            "action": "puts the robot at this stop's door beside the driver's hand sorting the next stop's shelf"
+          },
+          "at_s": 3.32
+        }
+      ],
+      "start_s": 13.7,
+      "duration_s": 5.38,
+      "planes": []
+    },
+    {
+      "id": "s6",
+      "county": "Travis",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": true,
+      "vo": "Rivr says it learns to move by trial and error in physics simulators, and keeps learning from real deliveries.",
+      "vo_claims": [
+        "c23",
+        "c24"
+      ],
+      "visual_events": [
+        {
+          "id": "s6-q",
+          "at": 0.0,
+          "duration_s": 1.2,
+          "sound": "library_open",
+          "draw": {
+            "subject": "the man",
+            "action": "opens his laptop and it types HOW IT LEARNS"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s6-sim",
+          "at_phrase": "trial and error",
+          "duration_s": 1.8,
+          "sound": "causal_break",
+          "label": "Rivr says trial and error",
+          "draw": {
+            "subject": "rows of simulated robots",
+            "action": "tumble on rough simulated ground and try again"
+          },
+          "at_s": 2.0
+        },
+        {
+          "id": "s6-real",
+          "at_phrase": "real deliveries",
+          "duration_s": 1.45,
+          "sound": "document_parse",
+          "label": "Learns from real deliveries",
+          "draw": {
+            "subject": "a real delivery panel",
+            "action": "slides up and feeds an arrow back into the grid of tries"
+          },
+          "at_s": 5.09
+        }
+      ],
+      "start_s": 19.08,
+      "duration_s": 6.54,
+      "planes": []
+    },
+    {
+      "id": "s7",
+      "county": "Travis",
+      "region": "blackland",
+      "interior": true,
+      "mechanism": false,
+      "vo": "Skeptics say it could slow efficient drivers and eat van space. Amazon ended tests of an earlier robot, Scout, in 2022.",
+      "vo_claims": [
+        "c26",
+        "c28"
+      ],
+      "visual_events": [
+        {
+          "id": "s7-slow",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "decision_stop",
+          "label": "May slow drivers, skeptics say",
+          "draw": {
+            "subject": "the man",
+            "action": "loses his smile and shakes his head at the doubt"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s7-crowd",
+          "at_phrase": "eat van space",
+          "duration_s": 1.4,
+          "sound": "carton_dual_seal",
+          "label": "Skeptics say it eats van space",
+          "draw": {
+            "subject": "the parked robot",
+            "action": "rolls in and takes the floor space while the boxes pack tight around the kraft box"
+          },
+          "at_s": 2.64
+        },
+        {
+          "id": "s7-scout",
+          "at_phrase": "Amazon ended",
+          "duration_s": 1.6,
+          "sound": "paper_photo_slide",
+          "label": "Scout tests ended in 2022",
+          "draw": {
+            "subject": "his phone",
+            "action": "shows SCOUT, TESTS ENDED 2022 as he lowers it, worried"
+          },
+          "at_s": 4.08
+        }
+      ],
+      "start_s": 25.62,
+      "duration_s": 8.54,
+      "planes": []
+    },
+    {
+      "id": "s8",
+      "county": "Travis",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": false,
+      "vo": "Safety Ambassadors watch the robots. Amazon hasn't said how many, and customers can opt out.",
+      "vo_claims": [
+        "c13",
+        "c19",
+        "c16"
+      ],
+      "visual_events": [
+        {
+          "id": "s8-watch",
+          "at_phrase": "Safety Ambassadors",
+          "duration_s": 1.6,
+          "sound": "sensor_heartbeat",
+          "label": "Safety Ambassadors watch",
+          "draw": {
+            "subject": "the Safety Ambassador",
+            "action": "stands on the Capitol's south walk in Austin and looks down the walk where the robot works"
+          },
+          "at_s": 0.18
+        },
+        {
+          "id": "s8-opt",
+          "at_phrase": "and customers",
+          "duration_s": 1.4,
+          "sound": "review_stamp",
+          "label": "Opt out via customer service",
+          "draw": {
+            "subject": "the man",
+            "action": "lifts his phone to his ear as it calls CUSTOMER SERVICE"
+          },
+          "at_s": 4.04
+        }
+      ],
+      "start_s": 34.16,
+      "duration_s": 5.98,
+      "planes": []
+    },
+    {
+      "id": "s9",
+      "county": "Travis",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": false,
+      "vo": "Now it has to prove one thing. Is a driver plus a robot faster than a driver alone?",
+      "vo_claims": [
+        "c26"
+      ],
+      "visual_events": [
+        {
+          "id": "s9-van",
+          "at": 0.0,
+          "duration_s": 1.4,
+          "sound": "dominoes_click",
+          "draw": {
+            "subject": "the man",
+            "action": "leans back from the table and looks toward his front door"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s9-mat",
+          "at_phrase": "driver alone",
+          "duration_s": 1.61,
+          "sound": "carton_roller_place",
+          "draw": {
+            "subject": "the robot on the doorbell feed",
+            "action": "sets the kraft box on the doormat and rolls away down the steps out of frame"
+          },
+          "at_s": 4.79
+        }
+      ],
+      "start_s": 40.14,
+      "duration_s": 6.4,
+      "planes": []
+    }
+  ],
+  "stage_env": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.608,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.955,
+    0.898,
+    0.575,
+    0.501,
+    0.621,
+    0.177,
+    0.88,
+    0.963,
+    0.917,
+    0.974,
+    0.91,
+    0.773,
+    0.451,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.967,
+    0.772,
+    0.261,
+    0.767,
+    1.0,
+    0.82,
+    0.798,
+    0.831,
+    0.98,
+    1.0,
+    0.925,
+    0.521,
+    0.799,
+    0.963,
+    0.917,
+    0.933,
+    0.934,
+    0.872,
+    0.94,
+    0.998,
+    0.687,
+    0.463,
+    0.241,
+    0.0,
+    0.487,
+    0.32,
+    0.343,
+    0.879,
+    0.927,
+    0.918,
+    0.904,
+    0.937,
+    0.879,
+    0.82,
+    0.831,
+    0.474,
+    0.0,
+    0.0,
+    0.235,
+    0.435,
+    0.494,
+    0.489,
+    0.945,
+    0.836,
+    0.542,
+    0.0,
+    0.44,
+    0.683,
+    0.662,
+    0.283,
+    0.055,
+    0.9,
+    0.908,
+    0.474,
+    0.23,
+    0.0,
+    0.385,
+    0.437,
+    0.587,
+    0.943,
+    0.925,
+    0.863,
+    0.584,
+    0.011,
+    0.0,
+    0.0,
+    0.686,
+    0.948,
+    0.955,
+    0.902,
+    0.887,
+    0.787,
+    0.596,
+    0.815,
+    0.867,
+    0.763,
+    0.775,
+    0.52,
+    0.391,
+    0.001,
+    0.0,
+    0.424,
+    0.491,
+    0.463,
+    0.152,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.642,
+    1.0,
+    0.951,
+    0.99,
+    1.0,
+    1.0,
+    1.0,
+    0.803,
+    0.581,
+    1.0,
+    0.992,
+    0.941,
+    0.9,
+    0.894,
+    0.782,
+    0.5,
+    0.498,
+    0.0,
+    0.338,
+    0.755,
+    0.848,
+    0.643,
+    0.406,
+    0.264,
+    0.267,
+    0.863,
+    0.888,
+    0.886,
+    0.909,
+    0.826,
+    0.557,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.732,
+    0.721,
+    0.203,
+    0.0,
+    0.0,
+    0.129,
+    0.947,
+    0.662,
+    0.692,
+    0.614,
+    0.0,
+    0.01,
+    0.524,
+    0.535,
+    0.741,
+    0.73,
+    0.771,
+    0.564,
+    0.649,
+    1.0,
+    1.0,
+    1.0,
+    0.524,
+    0.797,
+    0.979,
+    0.999,
+    0.756,
+    0.097,
+    0.0,
+    0.074,
+    0.266,
+    0.834,
+    0.825,
+    0.815,
+    0.73,
+    0.655,
+    0.861,
+    1.0,
+    0.995,
+    0.885,
+    0.187,
+    0.343,
+    0.714,
+    0.548,
+    0.314,
+    0.107,
+    0.0,
+    0.387,
+    0.719,
+    0.642,
+    0.073,
+    0.788,
+    0.781,
+    0.373,
+    0.384,
+    0.517,
+    0.646,
+    0.925,
+    0.962,
+    0.901,
+    0.952,
+    0.972,
+    0.921,
+    0.696,
+    0.772,
+    0.776,
+    0.825,
+    0.814,
+    0.833,
+    0.836,
+    0.784,
+    0.145,
+    0.596,
+    0.748,
+    0.812,
+    0.499,
+    0.656,
+    0.838,
+    0.843,
+    0.545,
+    0.393,
+    0.094,
+    0.0,
+    0.271,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.109,
+    0.931,
+    0.854,
+    0.542,
+    0.189,
+    0.0,
+    0.089,
+    0.942,
+    1.0,
+    1.0,
+    0.857,
+    0.512,
+    0.008,
+    0.0,
+    0.764,
+    1.0,
+    0.9,
+    0.862,
+    0.882,
+    0.852,
+    0.881,
+    0.743,
+    0.271,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.775,
+    1.0,
+    0.854,
+    0.762,
+    0.995,
+    1.0,
+    1.0,
+    0.96,
+    0.817,
+    0.017,
+    0.0,
+    0.068,
+    0.296,
+    0.244,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.654,
+    1.0,
+    0.556,
+    0.821,
+    0.0,
+    0.0,
+    0.576,
+    0.453,
+    0.329,
+    0.833,
+    1.0,
+    1.0,
+    1.0,
+    0.998,
+    0.96,
+    0.935,
+    0.915,
+    0.592,
+    0.44,
+    0.938,
+    1.0,
+    0.932,
+    0.924,
+    0.499,
+    0.352,
+    0.519,
+    0.606,
+    0.451,
+    0.0,
+    0.666,
+    1.0,
+    0.893,
+    0.864,
+    0.832,
+    0.799,
+    0.724,
+    0.749,
+    0.729,
+    0.0,
+    0.0,
+    0.77,
+    0.359,
+    0.0,
+    0.461,
+    0.643,
+    0.518,
+    0.256,
+    0.0,
+    0.738,
+    1.0,
+    0.798,
+    0.466,
+    0.0,
+    0.447,
+    0.515,
+    0.933,
+    1.0,
+    0.974,
+    0.357,
+    0.0,
+    0.0,
+    0.041,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.488,
+    0.644,
+    0.833,
+    1.0,
+    0.702,
+    0.987,
+    0.832,
+    0.665,
+    0.983,
+    1.0,
+    1.0,
+    0.972,
+    0.725,
+    0.406,
+    0.985,
+    0.901,
+    0.832,
+    0.235,
+    0.218,
+    0.419,
+    0.887,
+    0.887,
+    0.372,
+    0.0,
+    0.495,
+    0.681,
+    0.838,
+    0.556,
+    0.0,
+    0.0,
+    0.558,
+    0.519,
+    0.491,
+    0.953,
+    1.0,
+    0.741,
+    0.598,
+    0.385,
+    0.0,
+    0.0,
+    0.914,
+    0.866,
+    0.604,
+    0.524,
+    0.026,
+    0.201,
+    0.351,
+    0.152,
+    0.229,
+    0.701,
+    0.72,
+    0.536,
+    0.857,
+    0.473,
+    0.415,
+    0.0,
+    0.617,
+    1.0,
+    1.0,
+    0.931,
+    0.901,
+    1.0,
+    0.857,
+    0.717,
+    0.591,
+    0.47,
+    0.11,
+    0.23,
+    0.897,
+    0.968,
+    0.842,
+    0.25,
+    0.866,
+    0.875,
+    0.387,
+    0.0,
+    0.409,
+    0.631,
+    0.873,
+    0.891,
+    0.901,
+    0.931,
+    0.943,
+    0.895,
+    0.561,
+    0.748,
+    0.941,
+    0.79,
+    0.493,
+    0.436,
+    0.55,
+    0.315,
+    0.829,
+    0.944,
+    0.772,
+    0.0,
+    0.353,
+    0.238,
+    0.0,
+    0.869,
+    0.86,
+    0.895,
+    0.924,
+    0.952,
+    0.902,
+    0.657,
+    0.206,
+    0.335,
+    0.474,
+    0.342,
+    0.703,
+    0.908,
+    0.809,
+    0.623,
+    0.238,
+    0.229,
+    0.798,
+    0.792,
+    0.837,
+    0.724,
+    0.452,
+    0.266,
+    0.99,
+    0.952,
+    0.935,
+    0.833,
+    0.617,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.269,
+    0.666,
+    0.812,
+    1.0,
+    1.0,
+    0.883,
+    0.269,
+    0.902,
+    0.971,
+    0.878,
+    0.45,
+    0.5,
+    0.456,
+    1.0,
+    0.924,
+    0.606,
+    0.836,
+    0.91,
+    0.494,
+    0.438,
+    0.74,
+    0.643,
+    0.91,
+    0.953,
+    1.0,
+    1.0,
+    1.0,
+    0.964,
+    0.874,
+    0.45,
+    0.199,
+    0.48,
+    0.761,
+    0.977,
+    0.966,
+    0.911,
+    0.927,
+    0.939,
+    0.916,
+    0.758,
+    0.383,
+    0.0,
+    0.0,
+    0.899,
+    0.887,
+    0.659,
+    0.167,
+    0.0,
+    0.268,
+    0.56,
+    0.417,
+    0.19,
+    0.056,
+    0.682,
+    0.785,
+    0.792,
+    0.876,
+    0.911,
+    0.881,
+    0.863,
+    0.931,
+    0.971,
+    0.894,
+    0.916,
+    0.452,
+    0.0,
+    0.625,
+    0.783,
+    0.802,
+    0.824,
+    0.868,
+    0.814,
+    0.631,
+    0.521,
+    0.622,
+    0.714,
+    0.636,
+    0.682,
+    0.383,
+    0.0,
+    0.0,
+    0.208,
+    0.97,
+    0.805,
+    0.512,
+    0.763,
+    0.661,
+    0.0,
+    0.429,
+    0.48,
+    0.541,
+    0.653,
+    0.757,
+    0.675,
+    0.668,
+    0.586,
+    0.367,
+    0.46,
+    0.305,
+    0.313,
+    0.007,
+    0.134,
+    0.259,
+    0.068,
+    0.353,
+    0.238,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.773,
+    0.979,
+    0.812,
+    0.019,
+    0.195,
+    0.164,
+    0.076,
+    1.0,
+    0.709,
+    0.197,
+    0.492,
+    0.186,
+    0.645,
+    0.88,
+    1.0,
+    0.993,
+    1.0,
+    0.999,
+    0.995,
+    0.899,
+    0.572,
+    0.0,
+    0.165,
+    0.825,
+    0.861,
+    0.891,
+    0.794,
+    0.742,
+    0.884,
+    0.94,
+    1.0,
+    1.0,
+    0.937,
+    0.603,
+    0.369,
+    0.881,
+    0.774,
+    0.777,
+    0.953,
+    1.0,
+    0.428,
+    0.448,
+    0.45,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.244,
+    0.366,
+    0.088,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.008,
+    0.363,
+    0.591,
+    0.478,
+    0.0,
+    0.492,
+    0.981,
+    0.768,
+    0.0,
+    0.0,
+    0.84,
+    0.985,
+    0.078,
+    0.169,
+    0.438,
+    0.389,
+    0.487,
+    1.0,
+    0.977,
+    0.907,
+    0.952,
+    0.982,
+    0.64,
+    0.0,
+    0.352,
+    0.433,
+    0.99,
+    0.715,
+    0.224,
+    0.564,
+    0.564,
+    0.543,
+    0.523,
+    0.459,
+    0.205,
+    0.824,
+    0.933,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.935,
+    0.456,
+    0.075,
+    0.215,
+    1.0,
+    0.771,
+    0.608,
+    0.614,
+    0.916,
+    0.738,
+    0.466,
+    0.237,
+    0.357,
+    0.84,
+    0.864,
+    1.0,
+    0.888,
+    0.816,
+    0.216,
+    0.094,
+    0.401,
+    0.138,
+    0.0,
+    0.341,
+    0.368,
+    0.552,
+    0.669,
+    0.814,
+    0.756,
+    0.424,
+    0.0,
+    0.0,
+    0.669,
+    0.846,
+    0.875,
+    0.554,
+    0.0,
+    0.0,
+    0.0,
+    0.865,
+    0.881,
+    0.817,
+    0.902,
+    0.903,
+    0.757,
+    0.375,
+    0.472,
+    0.0,
+    0.585,
+    0.671,
+    0.274,
+    0.0,
+    0.0,
+    0.331,
+    0.394,
+    0.31,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.158,
+    0.89,
+    0.972,
+    0.984,
+    1.0,
+    1.0,
+    0.952,
+    0.653,
+    0.893,
+    0.969,
+    0.94,
+    0.988,
+    0.833,
+    0.243,
+    0.0,
+    0.779,
+    0.966,
+    1.0,
+    0.98,
+    0.869,
+    0.993,
+    0.607,
+    0.269,
+    0.0,
+    0.465,
+    0.535,
+    0.806,
+    0.738,
+    0.513,
+    0.245,
+    0.0,
+    0.0,
+    0.351,
+    0.834,
+    0.756,
+    0.516,
+    0.853,
+    0.788,
+    0.506,
+    0.0,
+    0.153,
+    0.781,
+    0.879,
+    0.876,
+    0.756,
+    0.693,
+    0.862,
+    0.793,
+    0.775,
+    0.812,
+    0.734,
+    0.82,
+    1.0,
+    1.0,
+    0.984,
+    0.542,
+    0.834,
+    0.89,
+    0.829,
+    0.789,
+    0.276,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.361,
+    0.561,
+    0.557,
+    0.389,
+    0.322,
+    0.889,
+    0.773,
+    0.811,
+    0.906,
+    0.788,
+    0.363,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.333,
+    0.852,
+    0.866,
+    0.663,
+    0.0,
+    0.53,
+    0.213,
+    0.04,
+    0.975,
+    0.962,
+    1.0,
+    0.884,
+    0.349,
+    0.427,
+    0.255,
+    0.744,
+    0.864,
+    0.85,
+    0.756,
+    0.347,
+    0.111,
+    0.389,
+    0.237,
+    0.73,
+    0.496,
+    0.0,
+    0.0,
+    0.104,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.468,
+    0.589,
+    0.579,
+    0.584,
+    1.0,
+    1.0,
+    0.994,
+    0.819,
+    0.127,
+    0.048,
+    0.288,
+    0.831,
+    1.0,
+    0.993,
+    0.912,
+    0.847,
+    0.579,
+    0.749,
+    0.729,
+    0.671,
+    0.321,
+    0.294,
+    0.393,
+    0.573,
+    0.689,
+    0.591,
+    0.733,
+    0.549,
+    0.358,
+    0.042,
+    0.0,
+    0.683,
+    0.967,
+    1.0,
+    0.829,
+    0.474,
+    0.255,
+    0.651,
+    0.024,
+    0.778,
+    0.758,
+    0.615,
+    0.824,
+    0.932,
+    0.821,
+    0.583,
+    0.345,
+    0.554,
+    0.501,
+    0.0,
+    0.091,
+    0.0,
+    0.006,
+    0.389,
+    0.222,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.733,
+    0.882,
+    0.983,
+    0.926,
+    0.914,
+    0.624,
+    0.505,
+    0.981,
+    1.0,
+    0.917,
+    0.807,
+    0.542,
+    0.644,
+    0.816,
+    0.839,
+    0.495,
+    0.611,
+    0.845,
+    0.707,
+    0.352,
+    0.593,
+    0.841,
+    0.956,
+    0.439,
+    0.475,
+    0.38,
+    0.424,
+    0.6,
+    0.907,
+    0.892,
+    0.827,
+    0.713,
+    0.705,
+    0.736,
+    0.675,
+    0.82,
+    0.967,
+    0.907,
+    0.805,
+    0.52,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.716,
+    0.898,
+    0.819,
+    0.216,
+    0.516,
+    0.365,
+    0.788,
+    0.779,
+    0.431,
+    0.0,
+    0.416,
+    0.921,
+    0.941,
+    0.937,
+    0.746,
+    0.521,
+    0.205,
+    0.373,
+    0.891,
+    0.838,
+    0.0,
+    0.509,
+    0.771,
+    0.695,
+    0.723,
+    0.0,
+    0.0,
+    0.38,
+    0.904,
+    0.746,
+    0.5,
+    0.221,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.488,
+    0.834,
+    0.945,
+    0.853,
+    0.836,
+    0.851,
+    0.879,
+    0.843,
+    0.853,
+    0.595,
+    0.0,
+    0.56,
+    0.75,
+    0.449,
+    0.394,
+    0.384,
+    0.689,
+    0.621,
+    0.474,
+    0.197,
+    0.449,
+    0.935,
+    0.0,
+    0.151,
+    0.291,
+    0.703,
+    0.969,
+    0.944,
+    0.593,
+    0.345,
+    0.464,
+    0.493,
+    0.724,
+    0.801,
+    0.833,
+    0.948,
+    0.946,
+    0.958,
+    0.899,
+    0.719,
+    0.008,
+    0.109,
+    0.366,
+    0.731,
+    0.483,
+    0.081,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.915,
+    0.716,
+    0.51,
+    0.89,
+    0.793,
+    0.306,
+    0.314,
+    0.346,
+    0.717,
+    0.915,
+    0.811,
+    0.902,
+    0.943,
+    0.898,
+    0.261,
+    0.876,
+    0.864,
+    0.628,
+    0.0,
+    0.0,
+    0.286,
+    0.0,
+    0.702,
+    0.885,
+    0.626,
+    0.555,
+    0.561,
+    0.968,
+    0.883,
+    0.532,
+    0.864,
+    1.0,
+    1.0,
+    0.955,
+    0.437,
+    0.957,
+    0.826,
+    0.84,
+    0.61,
+    0.0,
+    0.0,
+    0.004,
+    0.051,
+    0.0,
+    0.0,
+    0.721,
+    0.826,
+    0.576,
+    0.4,
+    0.291,
+    0.265,
+    0.499,
+    0.065,
+    0.381,
+    0.898,
+    0.872,
+    0.809,
+    0.305,
+    0.747,
+    0.919,
+    0.883,
+    0.931,
+    0.77,
+    0.238,
+    0.373,
+    0.814,
+    0.948,
+    0.927,
+    0.885,
+    0.719,
+    0.242,
+    0.724,
+    0.738,
+    0.884,
+    0.841,
+    0.636,
+    0.563,
+    0.806,
+    0.813,
+    0.797,
+    0.756,
+    0.853,
+    0.776,
+    0.709,
+    0.445,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "stage_accents": [
+    0.51,
+    1.28,
+    1.97,
+    4.5,
+    6.02,
+    6.71,
+    9.52,
+    10.46,
+    12.78,
+    14.4,
+    15.1,
+    15.97,
+    19.26,
+    19.68,
+    23.4,
+    24.17,
+    25.8,
+    26.64,
+    27.29,
+    27.69,
+    29.7,
+    30.19,
+    31.1,
+    34.34,
+    35.32,
+    36.66,
+    38.63
+  ],
+  "motion": "off",
+  "shots": [
+    {
+      "id": "s1-a",
+      "scene_id": "s1",
+      "framing": "detail",
+      "view": "porch",
+      "cast": [],
+      "purpose": "the doorbell camera's fisheye view of a blue box on four wheeled legs already climbing a limestone porch stair, the film's question as a picture",
+      "line": "c1",
+      "transition": "cut",
+      "start_s": 0.0,
+      "duration_s": 2.22
+    },
+    {
+      "id": "s1-b",
+      "scene_id": "s1",
+      "framing": "close",
+      "view": "kitchen-table:close:engineer-patel",
+      "cast": [
+        "engineer-patel"
+      ],
+      "purpose": "the man whose porch it is, at his kitchen table at night, sees it on his phone and his face jumps on the legs",
+      "line": "c3",
+      "transition": "cut",
+      "start_s": 2.22,
+      "duration_s": 2.16,
+      "stage": {
+        "place": "kitchen-table",
+        "look": "close",
+        "t0": 2.22,
+        "t1": 4.38,
+        "camera": {
+          "move": "push-in",
+          "land_s": 3.54
+        },
+        "cast": [
+          {
+            "char": "engineer-patel",
+            "pose": "device",
+            "mark": [
+              0.25,
+              4.5
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 2.34,
+                "do": "look:down"
+              },
+              {
+                "t": 2.72,
+                "do": "beat",
+                "hold": 0.4
+              },
+              {
+                "t": 3.24,
+                "do": "expr:surprised"
+              },
+              {
+                "t": 3.54,
+                "do": "lean-back"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "engineer-patel"
+      }
+    },
+    {
+      "id": "s2-a",
+      "scene_id": "s2",
+      "framing": "medium",
+      "view": "capitol-exterior:medium:lineworker-cole",
+      "cast": [
+        "lineworker-cole"
+      ],
+      "purpose": "an Amazon Safety Ambassador on the Capitol's south walk in Austin, the company's test given a person on the street",
+      "line": "c4",
+      "transition": "cut",
+      "start_s": 4.38,
+      "duration_s": 1.52,
+      "stage": {
+        "place": "capitol-exterior",
+        "look": "medium",
+        "t0": 4.38,
+        "t1": 5.9,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "stand",
+            "mark": [
+              -0.2,
+              4.8
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 4.5,
+                "do": "explain",
+                "hold": 0.45
+              },
+              {
+                "t": 5.17,
+                "do": "look:left"
+              },
+              {
+                "t": 5.42,
+                "do": "nod"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s2-b",
+      "scene_id": "s2",
+      "framing": "medium",
+      "view": "kitchen-table:medium:engineer-patel",
+      "cast": [
+        "engineer-patel"
+      ],
+      "purpose": "he leans in to read the odd shape on the screen, a stranger meeting the machine",
+      "line": "c5",
+      "transition": "cut",
+      "start_s": 5.9,
+      "duration_s": 1.61,
+      "stage": {
+        "place": "kitchen-table",
+        "look": "medium",
+        "t0": 5.9,
+        "t1": 7.51,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "engineer-patel",
+            "pose": "device",
+            "mark": [
+              0.25,
+              4.5
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 6.02,
+                "do": "lean-in"
+              },
+              {
+                "t": 6.39,
+                "do": "expr:talking"
+              },
+              {
+                "t": 6.97,
+                "do": "nod"
+              },
+              {
+                "t": 6.71,
+                "do": "gesture",
+                "hold": 0.5
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "engineer-patel"
+      }
+    },
+    {
+      "id": "s2-c",
+      "scene_id": "s2",
+      "framing": "detail",
+      "view": "legs",
+      "cast": [],
+      "purpose": "a side drawing of the robot, its four jointed legs each ticking a wheel at the end, so the body plan is seen",
+      "line": "c6",
+      "transition": "cut",
+      "start_s": 7.51,
+      "duration_s": 3.35
+    },
+    {
+      "id": "s3-b",
+      "scene_id": "s3",
+      "framing": "close",
+      "view": "kitchen-table:close:engineer-patel",
+      "cast": [
+        "engineer-patel"
+      ],
+      "purpose": "his eyes drop to the feed as it reaches the curb, the man whose steps these are bracing for the climb",
+      "line": "c8",
+      "transition": "cut",
+      "start_s": 10.86,
+      "duration_s": 1.27,
+      "stage": {
+        "place": "kitchen-table",
+        "look": "close",
+        "t0": 10.86,
+        "t1": 12.13,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "engineer-patel",
+            "pose": "think",
+            "mark": [
+              0.25,
+              4.5
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 10.98,
+                "do": "look:down"
+              },
+              {
+                "t": 11.67,
+                "do": "nod"
+              },
+              {
+                "t": 12.78,
+                "do": "nod"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "engineer-patel"
+      }
+    },
+    {
+      "id": "s3-a",
+      "scene_id": "s3",
+      "framing": "detail",
+      "view": "porch",
+      "cast": [],
+      "purpose": "the signature shot from the doorbell: the blue box crouches at the top stair, folds a leg and sets its wheel on the porch, the step a curb or stair needs",
+      "line": "c8",
+      "transition": "cut",
+      "start_s": 12.13,
+      "duration_s": 1.57
+    },
+    {
+      "id": "s4-a",
+      "scene_id": "s4",
+      "framing": "detail",
+      "view": "bay",
+      "cast": [],
+      "purpose": "inside the van's cargo bay the driver's hands set the kraft box on the robot's back and it rolls out down the rear step",
+      "line": "c9",
+      "transition": "cut",
+      "start_s": 13.7,
+      "duration_s": 2.41
+    },
+    {
+      "id": "s4-b",
+      "scene_id": "s4",
+      "framing": "detail",
+      "view": "split",
+      "cast": [],
+      "purpose": "a split frame, the robot at one door while the driver's hands sort the next stop's boxes, the two jobs side by side",
+      "line": "c10",
+      "transition": "cut",
+      "start_s": 16.11,
+      "duration_s": 3.03
+    },
+    {
+      "id": "s6-a",
+      "scene_id": "s6",
+      "framing": "medium",
+      "view": "kitchen-table:ots:engineer-patel",
+      "cast": [
+        "engineer-patel"
+      ],
+      "purpose": "he looks down at his screen to find out how a box on legs learns, curiosity on a face before the answer",
+      "line": "c12",
+      "transition": "cut",
+      "start_s": 19.14,
+      "duration_s": 1.82,
+      "stage": {
+        "place": "kitchen-table",
+        "look": "ots",
+        "t0": 19.14,
+        "t1": 20.96,
+        "camera": {
+          "move": "push-in",
+          "land_s": 20.54
+        },
+        "cast": [
+          {
+            "char": "engineer-patel",
+            "pose": "think",
+            "mark": [
+              0.25,
+              4.5
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 19.26,
+                "do": "look:down"
+              },
+              {
+                "t": 20.07,
+                "do": "nod"
+              },
+              {
+                "t": 20.54,
+                "do": "beat",
+                "hold": 0.4
+              },
+              {
+                "t": 19.68,
+                "do": "explain",
+                "hold": 0.45
+              },
+              {
+                "t": 20.32,
+                "do": "look:left"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "engineer-patel"
+      }
+    },
+    {
+      "id": "s6-b",
+      "scene_id": "s6",
+      "framing": "detail",
+      "view": "sim",
+      "cast": [],
+      "purpose": "the mechanism: rows of simulated robots tumble off simulated stairs and try again, then a real porch delivery feeds back into the grid, trial and error and real deliveries drawn",
+      "line": "c13",
+      "transition": "cut",
+      "start_s": 20.96,
+      "duration_s": 4.72
+    },
+    {
+      "id": "s7-a",
+      "scene_id": "s7",
+      "framing": "close",
+      "view": "capitol-exterior:close:lineworker-cole",
+      "cast": [
+        "lineworker-cole"
+      ],
+      "purpose": "the Ambassador hears the doubt about her own test and her face tightens, the skeptics' case landing on the person running it",
+      "line": "c15",
+      "transition": "cut",
+      "start_s": 25.68,
+      "duration_s": 2.46,
+      "stage": {
+        "place": "capitol-exterior",
+        "look": "close",
+        "t0": 25.68,
+        "t1": 28.14,
+        "camera": {
+          "move": "push-in"
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "stand",
+            "mark": [
+              -0.2,
+              4.8
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 25.8,
+                "do": "expr:worried"
+              },
+              {
+                "t": 26.28,
+                "do": "explain",
+                "hold": 0.45
+              },
+              {
+                "t": 26.9,
+                "do": "shake"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s7-b",
+      "scene_id": "s7",
+      "framing": "detail",
+      "view": "crowded",
+      "cast": [],
+      "purpose": "the parked robot takes a whole shelf in the van and the boxes it displaces pile up, the cost in space drawn",
+      "line": "c16",
+      "transition": "cut",
+      "start_s": 28.14,
+      "duration_s": 1.44
+    },
+    {
+      "id": "s7-c",
+      "scene_id": "s7",
+      "framing": "wide",
+      "view": "kitchen-table:wide:engineer-patel",
+      "cast": [
+        "engineer-patel"
+      ],
+      "purpose": "he gets up from the table and paces toward the window as the earlier robot's end is named, the doubt carried in his walk",
+      "line": "c17",
+      "transition": "cut",
+      "start_s": 29.58,
+      "duration_s": 2.16,
+      "stage": {
+        "place": "kitchen-table",
+        "look": "wide",
+        "t0": 29.58,
+        "t1": 31.74,
+        "camera": {
+          "move": "truck-right"
+        },
+        "cast": [
+          {
+            "char": "engineer-patel",
+            "pose": "walk",
+            "mark": [
+              0.25,
+              4.5
+            ],
+            "faces": "right",
+            "walk_to": [
+              0.9,
+              4.3
+            ],
+            "cues": [
+              {
+                "t": 30.19,
+                "do": "look:down"
+              },
+              {
+                "t": 31.48,
+                "do": "shake"
+              }
+            ],
+            "walk_t": [
+              29.78,
+              31.54
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "engineer-patel"
+      }
+    },
+    {
+      "id": "s7-d",
+      "scene_id": "s7",
+      "framing": "medium",
+      "view": "capitol-exterior:medium:lineworker-cole",
+      "cast": [
+        "lineworker-cole"
+      ],
+      "purpose": "the Ambassador looks down at the name of the robot Amazon already dropped, the company's history on its own worker",
+      "line": "c18",
+      "transition": "cut",
+      "start_s": 31.74,
+      "duration_s": 0.87,
+      "stage": {
+        "place": "capitol-exterior",
+        "look": "medium",
+        "t0": 31.74,
+        "t1": 32.61,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "stand",
+            "mark": [
+              -0.2,
+              4.8
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 31.86,
+                "do": "look:down"
+              },
+              {
+                "t": 32.22,
+                "do": "explain",
+                "hold": 0.45
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s7-e",
+      "scene_id": "s7",
+      "framing": "close",
+      "view": "capitol-exterior:close:lineworker-cole",
+      "cast": [
+        "lineworker-cole"
+      ],
+      "purpose": "she shrugs on the year the last test ended, the old failure carried on a face",
+      "line": "c18",
+      "transition": "cut",
+      "start_s": 32.61,
+      "duration_s": 1.61,
+      "stage": {
+        "place": "capitol-exterior",
+        "look": "close",
+        "t0": 32.61,
+        "t1": 34.22,
+        "camera": {
+          "move": "push-in"
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "stand",
+            "mark": [
+              -0.2,
+              4.8
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 32.73,
+                "do": "shrug"
+              },
+              {
+                "t": 32.73,
+                "do": "expr:worried"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s8-0",
+      "scene_id": "s8",
+      "framing": "wide",
+      "view": "capitol-exterior:wide:lineworker-cole",
+      "cast": [
+        "lineworker-cole"
+      ],
+      "purpose": "the Capitol's south walk in Austin where a Safety Ambassador stands on site, eyes down the walk, supervision in person",
+      "line": "c19",
+      "transition": "cut",
+      "start_s": 34.22,
+      "duration_s": 0.98,
+      "stage": {
+        "place": "capitol-exterior",
+        "look": "wide",
+        "t0": 34.22,
+        "t1": 35.2,
+        "camera": {
+          "move": "dolly-in",
+          "land_s": 34.9
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "stand",
+            "mark": [
+              -0.2,
+              4.8
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 34.34,
+                "do": "look:down"
+              },
+              {
+                "t": 34.9,
+                "do": "nod"
+              },
+              {
+                "t": 35.84,
+                "do": "nod"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s8-a",
+      "scene_id": "s8",
+      "framing": "medium",
+      "view": "capitol-exterior:medium:lineworker-cole",
+      "cast": [
+        "lineworker-cole"
+      ],
+      "purpose": "she watches down the walk where the robot works, the close supervision the line names",
+      "line": "c19",
+      "transition": "cut",
+      "start_s": 35.2,
+      "duration_s": 1.34,
+      "stage": {
+        "place": "capitol-exterior",
+        "look": "medium",
+        "t0": 35.2,
+        "t1": 36.54,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "stand",
+            "mark": [
+              -0.2,
+              4.8
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 35.32,
+                "do": "look:left"
+              },
+              {
+                "t": 35.84,
+                "do": "nod"
+              },
+              {
+                "t": 34.34,
+                "do": "explain",
+                "hold": 0.45
+              },
+              {
+                "t": 34.9,
+                "do": "gesture",
+                "hold": 0.4
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s8-b",
+      "scene_id": "s8",
+      "framing": "close",
+      "view": "capitol-exterior:close:lineworker-cole",
+      "cast": [
+        "lineworker-cole"
+      ],
+      "purpose": "she shrugs at the question nobody has answered, how many robots are out there",
+      "line": "c20",
+      "transition": "cut",
+      "start_s": 36.54,
+      "duration_s": 1.54,
+      "stage": {
+        "place": "capitol-exterior",
+        "look": "close",
+        "t0": 36.54,
+        "t1": 38.08,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "stand",
+            "mark": [
+              -0.2,
+              4.8
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 36.66,
+                "do": "look:left"
+              },
+              {
+                "t": 37.79,
+                "do": "shrug"
+              },
+              {
+                "t": 37.55,
+                "do": "nod"
+              },
+              {
+                "t": 37.34,
+                "do": "explain",
+                "hold": 0.45
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s8-c",
+      "scene_id": "s8",
+      "framing": "medium",
+      "view": "kitchen-table:medium:engineer-patel",
+      "cast": [
+        "engineer-patel"
+      ],
+      "purpose": "he lifts the phone to his ear to call customer service, the opt out as something a customer does",
+      "line": "c21",
+      "transition": "cut",
+      "start_s": 38.08,
+      "duration_s": 2.12,
+      "stage": {
+        "place": "kitchen-table",
+        "look": "medium",
+        "t0": 38.08,
+        "t1": 40.2,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "engineer-patel",
+            "pose": "device",
+            "mark": [
+              0.25,
+              4.5
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 38.63,
+                "do": "raise"
+              },
+              {
+                "t": 39.1,
+                "do": "expr:talking"
+              },
+              {
+                "t": 39.32,
+                "do": "nod"
+              },
+              {
+                "t": 38.89,
+                "do": "gesture",
+                "hold": 0.4
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "engineer-patel"
+      }
+    },
+    {
+      "id": "s9-a",
+      "scene_id": "s9",
+      "framing": "wide",
+      "view": "kitchen-table:wide:engineer-patel",
+      "cast": [
+        "engineer-patel"
+      ],
+      "purpose": "the whole kitchen at night, the man alone at the table with the question still open",
+      "line": "c22",
+      "transition": "cut",
+      "start_s": 40.2,
+      "duration_s": 1.18,
+      "stage": {
+        "place": "kitchen-table",
+        "look": "wide",
+        "t0": 40.2,
+        "t1": 41.38,
+        "camera": {
+          "move": "dolly-in",
+          "land_s": 41.25
+        },
+        "cast": [
+          {
+            "char": "engineer-patel",
+            "pose": "think",
+            "mark": [
+              0.25,
+              4.5
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 40.32,
+                "do": "look:down"
+              },
+              {
+                "t": 41.25,
+                "do": "lean-back"
+              },
+              {
+                "t": 41.82,
+                "do": "nod"
+              },
+              {
+                "t": 40.94,
+                "do": "explain",
+                "hold": 0.45
+              },
+              {
+                "t": 41.5,
+                "do": "gesture",
+                "hold": 0.4
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "engineer-patel"
+      }
+    },
+    {
+      "id": "s9-a2",
+      "scene_id": "s9",
+      "framing": "close",
+      "view": "capitol-exterior:close:lineworker-cole",
+      "cast": [
+        "lineworker-cole"
+      ],
+      "purpose": "the Ambassador looks down the walk as the one thing the test must prove is named, the person whose watching decides it",
+      "line": "c22",
+      "transition": "cut",
+      "start_s": 41.38,
+      "duration_s": 0.94,
+      "stage": {
+        "place": "capitol-exterior",
+        "look": "close",
+        "t0": 41.38,
+        "t1": 42.32,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "stand",
+            "mark": [
+              -0.2,
+              4.8
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 41.5,
+                "do": "look:left"
+              },
+              {
+                "t": 41.82,
+                "do": "nod"
+              },
+              {
+                "t": 41.25,
+                "do": "explain",
+                "hold": 0.45
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s9-b",
+      "scene_id": "s9",
+      "framing": "medium",
+      "view": "kitchen-table:reverse:engineer-patel",
+      "cast": [
+        "engineer-patel"
+      ],
+      "purpose": "from the window side he looks toward his front door as the test's question is put to him, the customer it is asked for",
+      "line": "c23",
+      "transition": "cut",
+      "start_s": 42.32,
+      "duration_s": 1.37,
+      "stage": {
+        "place": "kitchen-table",
+        "look": "reverse",
+        "t0": 42.32,
+        "t1": 43.69,
+        "camera": {
+          "move": "push-in",
+          "land_s": 43.35
+        },
+        "cast": [
+          {
+            "char": "engineer-patel",
+            "pose": "think",
+            "mark": [
+              0.25,
+              4.5
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 43.06,
+                "do": "look:left"
+              },
+              {
+                "t": 43.35,
+                "do": "nod"
+              },
+              {
+                "t": 42.44,
+                "do": "explain",
+                "hold": 0.45
+              },
+              {
+                "t": 42.84,
+                "do": "gesture",
+                "hold": 0.4
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "engineer-patel"
+      }
+    },
+    {
+      "id": "s9-c",
+      "scene_id": "s9",
+      "framing": "detail",
+      "view": "doormat",
+      "cast": [],
+      "purpose": "back to the doorbell view, changed: the kraft box sits alone on the doormat and a blue wheel rolls out of frame",
+      "line": "c24",
+      "transition": "cut",
+      "start_s": 43.69,
+      "duration_s": 2.85
+    }
+  ],
+  "runtime_s": 46.54,
+  "captions": [
+    {
+      "id": "c1",
+      "start": 0.18,
+      "end": 1.62,
+      "text": "In Austin, a delivery"
+    },
+    {
+      "id": "c2",
+      "start": 1.62,
+      "end": 4.02,
+      "text": "is climbing porch steps on four legs."
+    },
+    {
+      "id": "c3",
+      "start": 4.5,
+      "end": 5.69,
+      "text": "Amazon is testing it,"
+    },
+    {
+      "id": "c4",
+      "start": 5.69,
+      "end": 7.24,
+      "text": "a boxy robot from Rivr"
+    },
+    {
+      "id": "c5",
+      "start": 7.24,
+      "end": 9.06,
+      "text": "with a wheel on every leg."
+    },
+    {
+      "id": "c6",
+      "start": 9.06,
+      "end": 10.98,
+      "text": "On flat ground, it rolls."
+    },
+    {
+      "id": "c7",
+      "start": 10.98,
+      "end": 13.82,
+      "text": "At a curb or a stair, it steps up."
+    },
+    {
+      "id": "c8",
+      "start": 13.82,
+      "end": 15.1,
+      "text": "So the robot could take"
+    },
+    {
+      "id": "c9",
+      "start": 15.1,
+      "end": 16.44,
+      "text": "this box to the door while"
+    },
+    {
+      "id": "c10",
+      "start": 16.44,
+      "end": 17.28,
+      "text": "the driver sorts"
+    },
+    {
+      "id": "c11",
+      "start": 17.28,
+      "end": 18.56,
+      "text": "the next stop in the van."
+    },
+    {
+      "id": "c12",
+      "start": 19.26,
+      "end": 21.36,
+      "text": "Rivr says it learns to move by trial"
+    },
+    {
+      "id": "c13",
+      "start": 21.36,
+      "end": 22.96,
+      "text": "and error in physics simulators,"
+    },
+    {
+      "id": "c14",
+      "start": 22.96,
+      "end": 23.92,
+      "text": "and keeps learning"
+    },
+    {
+      "id": "c15",
+      "start": 23.92,
+      "end": 25.08,
+      "text": "from real deliveries."
+    },
+    {
+      "id": "c16",
+      "start": 25.8,
+      "end": 27.29,
+      "text": "Skeptics say it could slow"
+    },
+    {
+      "id": "c17",
+      "start": 27.29,
+      "end": 29.24,
+      "text": "efficient drivers and eat van space."
+    },
+    {
+      "id": "c18",
+      "start": 29.7,
+      "end": 31.86,
+      "text": "Amazon ended tests of an earlier robot,"
+    },
+    {
+      "id": "c19",
+      "start": 31.86,
+      "end": 33.36,
+      "text": "Scout, in 2022."
+    },
+    {
+      "id": "c20",
+      "start": 34.34,
+      "end": 36.66,
+      "text": "Safety Ambassadors watch the robots."
+    },
+    {
+      "id": "c21",
+      "start": 36.66,
+      "end": 38.2,
+      "text": "Amazon hasn't said how many,"
+    },
+    {
+      "id": "c22",
+      "start": 38.2,
+      "end": 39.76,
+      "text": "and customers can opt out."
+    },
+    {
+      "id": "c23",
+      "start": 40.32,
+      "end": 42.44,
+      "text": "Now it has to prove one thing."
+    },
+    {
+      "id": "c24",
+      "start": 42.44,
+      "end": 44.15,
+      "text": "Is a driver plus a robot"
+    },
+    {
+      "id": "c25",
+      "start": 44.15,
+      "end": 45.64,
+      "text": "faster than a driver alone?"
+    }
+  ],
+  "credits_s": 0.0,
+  "look": "v3",
+  "paint": false,
+  "stage": true,
+  "words": [
+    {
+      "word": "In",
+      "start": 0.18,
+      "end": 0.51
+    },
+    {
+      "word": "Austin,",
+      "start": 0.51,
+      "end": 0.89
+    },
+    {
+      "word": "a",
+      "start": 0.89,
+      "end": 1.28
+    },
+    {
+      "word": "delivery",
+      "start": 1.28,
+      "end": 1.62
+    },
+    {
+      "word": "is",
+      "start": 1.62,
+      "end": 1.97
+    },
+    {
+      "word": "climbing",
+      "start": 1.97,
+      "end": 2.34
+    },
+    {
+      "word": "porch",
+      "start": 2.34,
+      "end": 2.72
+    },
+    {
+      "word": "steps",
+      "start": 2.72,
+      "end": 3.0
+    },
+    {
+      "word": "on",
+      "start": 3.0,
+      "end": 3.24
+    },
+    {
+      "word": "four",
+      "start": 3.24,
+      "end": 3.54
+    },
+    {
+      "word": "legs.",
+      "start": 3.54,
+      "end": 4.02
+    },
+    {
+      "word": "Amazon",
+      "start": 4.5,
+      "end": 4.93
+    },
+    {
+      "word": "is",
+      "start": 4.93,
+      "end": 5.17
+    },
+    {
+      "word": "testing",
+      "start": 5.17,
+      "end": 5.42
+    },
+    {
+      "word": "it,",
+      "start": 5.42,
+      "end": 5.69
+    },
+    {
+      "word": "a",
+      "start": 5.69,
+      "end": 6.02
+    },
+    {
+      "word": "boxy",
+      "start": 6.02,
+      "end": 6.39
+    },
+    {
+      "word": "robot",
+      "start": 6.39,
+      "end": 6.71
+    },
+    {
+      "word": "from",
+      "start": 6.71,
+      "end": 6.97
+    },
+    {
+      "word": "Rivr",
+      "start": 6.97,
+      "end": 7.24
+    },
+    {
+      "word": "with",
+      "start": 7.24,
+      "end": 7.45
+    },
+    {
+      "word": "a",
+      "start": 7.45,
+      "end": 7.63
+    },
+    {
+      "word": "wheel",
+      "start": 7.63,
+      "end": 7.86
+    },
+    {
+      "word": "on",
+      "start": 7.86,
+      "end": 8.09
+    },
+    {
+      "word": "every",
+      "start": 8.09,
+      "end": 8.33
+    },
+    {
+      "word": "leg.",
+      "start": 8.33,
+      "end": 8.78
+    },
+    {
+      "word": "On",
+      "start": 9.06,
+      "end": 9.52
+    },
+    {
+      "word": "flat",
+      "start": 9.52,
+      "end": 9.82
+    },
+    {
+      "word": "ground,",
+      "start": 9.82,
+      "end": 10.16
+    },
+    {
+      "word": "it",
+      "start": 10.16,
+      "end": 10.46
+    },
+    {
+      "word": "rolls.",
+      "start": 10.46,
+      "end": 10.9
+    },
+    {
+      "word": "At",
+      "start": 10.98,
+      "end": 11.45
+    },
+    {
+      "word": "a",
+      "start": 11.45,
+      "end": 11.67
+    },
+    {
+      "word": "curb",
+      "start": 11.67,
+      "end": 11.84
+    },
+    {
+      "word": "or",
+      "start": 11.84,
+      "end": 12.04
+    },
+    {
+      "word": "a",
+      "start": 12.04,
+      "end": 12.25
+    },
+    {
+      "word": "stair,",
+      "start": 12.25,
+      "end": 12.5
+    },
+    {
+      "word": "it",
+      "start": 12.5,
+      "end": 12.78
+    },
+    {
+      "word": "steps",
+      "start": 12.78,
+      "end": 13.09
+    },
+    {
+      "word": "up.",
+      "start": 13.09,
+      "end": 13.58
+    },
+    {
+      "word": "So",
+      "start": 13.82,
+      "end": 14.19
+    },
+    {
+      "word": "the",
+      "start": 14.19,
+      "end": 14.4
+    },
+    {
+      "word": "robot",
+      "start": 14.4,
+      "end": 14.66
+    },
+    {
+      "word": "could",
+      "start": 14.66,
+      "end": 14.85
+    },
+    {
+      "word": "take",
+      "start": 14.85,
+      "end": 15.1
+    },
+    {
+      "word": "this",
+      "start": 15.1,
+      "end": 15.38
+    },
+    {
+      "word": "box",
+      "start": 15.38,
+      "end": 15.6
+    },
+    {
+      "word": "to",
+      "start": 15.6,
+      "end": 15.77
+    },
+    {
+      "word": "the",
+      "start": 15.77,
+      "end": 15.97
+    },
+    {
+      "word": "door",
+      "start": 15.97,
+      "end": 16.23
+    },
+    {
+      "word": "while",
+      "start": 16.23,
+      "end": 16.44
+    },
+    {
+      "word": "the",
+      "start": 16.44,
+      "end": 16.7
+    },
+    {
+      "word": "driver",
+      "start": 16.7,
+      "end": 17.02
+    },
+    {
+      "word": "sorts",
+      "start": 17.02,
+      "end": 17.28
+    },
+    {
+      "word": "the",
+      "start": 17.28,
+      "end": 17.48
+    },
+    {
+      "word": "next",
+      "start": 17.48,
+      "end": 17.68
+    },
+    {
+      "word": "stop",
+      "start": 17.68,
+      "end": 17.87
+    },
+    {
+      "word": "in",
+      "start": 17.87,
+      "end": 17.99
+    },
+    {
+      "word": "the",
+      "start": 17.99,
+      "end": 18.14
+    },
+    {
+      "word": "van.",
+      "start": 18.14,
+      "end": 18.56
+    },
+    {
+      "word": "Rivr",
+      "start": 19.26,
+      "end": 19.68
+    },
+    {
+      "word": "says",
+      "start": 19.68,
+      "end": 19.86
+    },
+    {
+      "word": "it",
+      "start": 19.86,
+      "end": 20.07
+    },
+    {
+      "word": "learns",
+      "start": 20.07,
+      "end": 20.32
+    },
+    {
+      "word": "to",
+      "start": 20.32,
+      "end": 20.54
+    },
+    {
+      "word": "move",
+      "start": 20.54,
+      "end": 20.76
+    },
+    {
+      "word": "by",
+      "start": 20.76,
+      "end": 21.08
+    },
+    {
+      "word": "trial",
+      "start": 21.08,
+      "end": 21.36
+    },
+    {
+      "word": "and",
+      "start": 21.36,
+      "end": 21.58
+    },
+    {
+      "word": "error",
+      "start": 21.58,
+      "end": 21.83
+    },
+    {
+      "word": "in",
+      "start": 21.83,
+      "end": 22.07
+    },
+    {
+      "word": "physics",
+      "start": 22.07,
+      "end": 22.385
+    },
+    {
+      "word": "simulators,",
+      "start": 22.385,
+      "end": 22.89
+    },
+    {
+      "word": "and",
+      "start": 22.96,
+      "end": 23.4
+    },
+    {
+      "word": "keeps",
+      "start": 23.4,
+      "end": 23.66
+    },
+    {
+      "word": "learning",
+      "start": 23.66,
+      "end": 23.92
+    },
+    {
+      "word": "from",
+      "start": 23.92,
+      "end": 24.17
+    },
+    {
+      "word": "real",
+      "start": 24.17,
+      "end": 24.53
+    },
+    {
+      "word": "deliveries.",
+      "start": 24.53,
+      "end": 25.08
+    },
+    {
+      "word": "Skeptics",
+      "start": 25.8,
+      "end": 26.28
+    },
+    {
+      "word": "say",
+      "start": 26.28,
+      "end": 26.51
+    },
+    {
+      "word": "it",
+      "start": 26.51,
+      "end": 26.64
+    },
+    {
+      "word": "could",
+      "start": 26.64,
+      "end": 26.9
+    },
+    {
+      "word": "slow",
+      "start": 26.9,
+      "end": 27.29
+    },
+    {
+      "word": "efficient",
+      "start": 27.29,
+      "end": 27.69
+    },
+    {
+      "word": "drivers",
+      "start": 27.69,
+      "end": 28.02
+    },
+    {
+      "word": "and",
+      "start": 28.02,
+      "end": 28.26
+    },
+    {
+      "word": "eat",
+      "start": 28.26,
+      "end": 28.5
+    },
+    {
+      "word": "van",
+      "start": 28.5,
+      "end": 28.77
+    },
+    {
+      "word": "space.",
+      "start": 28.77,
+      "end": 29.24
+    },
+    {
+      "word": "Amazon",
+      "start": 29.7,
+      "end": 30.19
+    },
+    {
+      "word": "ended",
+      "start": 30.19,
+      "end": 30.5
+    },
+    {
+      "word": "tests",
+      "start": 30.5,
+      "end": 30.73
+    },
+    {
+      "word": "of",
+      "start": 30.73,
+      "end": 30.88
+    },
+    {
+      "word": "an",
+      "start": 30.88,
+      "end": 31.1
+    },
+    {
+      "word": "earlier",
+      "start": 31.1,
+      "end": 31.48
+    },
+    {
+      "word": "robot,",
+      "start": 31.48,
+      "end": 31.86
+    },
+    {
+      "word": "Scout,",
+      "start": 31.86,
+      "end": 32.22
+    },
+    {
+      "word": "in",
+      "start": 32.22,
+      "end": 32.73
+    },
+    {
+      "word": "2022.",
+      "start": 32.73,
+      "end": 33.36
+    },
+    {
+      "word": "Safety",
+      "start": 34.34,
+      "end": 34.9
+    },
+    {
+      "word": "Ambassadors",
+      "start": 34.9,
+      "end": 35.32
+    },
+    {
+      "word": "watch",
+      "start": 35.32,
+      "end": 35.59
+    },
+    {
+      "word": "the",
+      "start": 35.59,
+      "end": 35.84
+    },
+    {
+      "word": "robots.",
+      "start": 35.84,
+      "end": 36.32
+    },
+    {
+      "word": "Amazon",
+      "start": 36.66,
+      "end": 37.11
+    },
+    {
+      "word": "hasn't",
+      "start": 37.11,
+      "end": 37.34
+    },
+    {
+      "word": "said",
+      "start": 37.34,
+      "end": 37.55
+    },
+    {
+      "word": "how",
+      "start": 37.55,
+      "end": 37.79
+    },
+    {
+      "word": "many,",
+      "start": 37.79,
+      "end": 38.2
+    },
+    {
+      "word": "and",
+      "start": 38.2,
+      "end": 38.63
+    },
+    {
+      "word": "customers",
+      "start": 38.63,
+      "end": 38.89
+    },
+    {
+      "word": "can",
+      "start": 38.89,
+      "end": 39.1
+    },
+    {
+      "word": "opt",
+      "start": 39.1,
+      "end": 39.32
+    },
+    {
+      "word": "out.",
+      "start": 39.32,
+      "end": 39.76
+    },
+    {
+      "word": "Now",
+      "start": 40.32,
+      "end": 40.75
+    },
+    {
+      "word": "it",
+      "start": 40.75,
+      "end": 40.94
+    },
+    {
+      "word": "has",
+      "start": 40.94,
+      "end": 41.09
+    },
+    {
+      "word": "to",
+      "start": 41.09,
+      "end": 41.25
+    },
+    {
+      "word": "prove",
+      "start": 41.25,
+      "end": 41.5
+    },
+    {
+      "word": "one",
+      "start": 41.5,
+      "end": 41.82
+    },
+    {
+      "word": "thing.",
+      "start": 41.82,
+      "end": 42.3
+    },
+    {
+      "word": "Is",
+      "start": 42.44,
+      "end": 42.84
+    },
+    {
+      "word": "a",
+      "start": 42.84,
+      "end": 43.06
+    },
+    {
+      "word": "driver",
+      "start": 43.06,
+      "end": 43.35
+    },
+    {
+      "word": "plus",
+      "start": 43.35,
+      "end": 43.58
+    },
+    {
+      "word": "a",
+      "start": 43.58,
+      "end": 43.81
+    },
+    {
+      "word": "robot",
+      "start": 43.81,
+      "end": 44.15
+    },
+    {
+      "word": "faster",
+      "start": 44.15,
+      "end": 44.52
+    },
+    {
+      "word": "than",
+      "start": 44.52,
+      "end": 44.76
+    },
+    {
+      "word": "a",
+      "start": 44.76,
+      "end": 44.93
+    },
+    {
+      "word": "driver",
+      "start": 44.93,
+      "end": 45.23
+    },
+    {
+      "word": "alone?",
+      "start": 45.23,
+      "end": 45.64
+    }
+  ],
+  "beats": [],
+  "timed_at": "2026-12-16T08:54:19+00:00",
+  "run_id": "2026-12-16"
+}
