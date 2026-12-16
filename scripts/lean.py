@@ -1781,6 +1781,23 @@ def master_tail_lift(v, m, rate: int, spans: list, want_db: float = 7.0):
     if talk.sum() < 5 or hold.sum() < 3:
         return None
     depth = float(np.median(mdb[hold]) - np.median(mdb[talk]))
+    # Measure it the gate's way too (16 kHz, its own frames and masks). With only a handful of frames
+    # between lines one frame flips the median, and on December 16th, 2026 this read 7.4 dB where the
+    # gate read 3.7 and refused the cut. The lift answers the lower of the two.
+    try:
+        import video_gate as vg
+        n3 = (min(len(v), len(m)) // 3) * 3
+        gv = np.asarray(v[:n3], dtype=np.float64).reshape(-1, 3).mean(axis=1)
+        gm = np.asarray(m[:n3], dtype=np.float64).reshape(-1, 3).mean(axis=1)
+        gvd, gmd = vg.frame_db(gv), vg.frame_db(gm)
+        gk = min(len(gvd), len(gmd))
+        gvd, gmd = gvd[:gk], gmd[:gk]
+        gtalk = (gvd > -40) & vg.spans_mask(spans, gk, 0.1)
+        gbetween = ~vg.spans_mask([(a - 0.4, b + 0.4) for a, b in spans], gk, 0.1) & (np.arange(gk) * 0.1 > 0.3)
+        if gtalk.sum() >= 5 and gbetween.sum() >= 1:
+            depth = min(depth, float(np.median(gmd[gbetween]) - np.median(gmd[gtalk])))
+    except Exception:
+        pass
     if depth >= want_db:
         return None
     lift_db = min(9.0, want_db - depth + 0.3)
@@ -1865,7 +1882,9 @@ def master_film(audio: Path, bed, music: dict) -> dict:
         # The bed comes up on the hold after the last word. A take with few pauses leaves only that hold
         # between lines, and a track's own ending decays there, so the bed is lifted on the hold until it
         # sits DUCK_LIFT_DB over its level under the voice (at most 9 dB), measured as video_gate.py does.
-        for _ in range(3):
+        # Eight passes, not three: on a track whose own ending decays inside the hold, each pass lifts
+        # only part of the way and three passes stopped short of the gate (December 16th, 2026 edition).
+        for _ in range(8):
             lift = master_tail_lift(v, m, rate, spans)
             if lift is None:
                 break
