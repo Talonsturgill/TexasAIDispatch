@@ -1,0 +1,2695 @@
+{
+ "film_id": "texas-2026-12-16",
+ "title": "Who climbs your steps",
+ "episode": "porch-legs-1216",
+ "proposition": "In Austin, Amazon is testing Rivr's boxy robot on four wheeled legs that could carry a package from the van up to the door while the driver stays in the van sorting the next stop, and the small supervised test still has to prove a driver plus a robot beats a driver alone.",
+ "payoff_frame": "The doorbell feed from frame 0, changed: the kraft box alone on the doormat as a blue wheel rolls out of frame on alone.",
+ "hook_question": "Who just climbed your porch steps?",
+ "hook_answered_at_s": 6.39,
+ "hook_answer": "A boxy robot from Rivr that Amazon is testing, first named on robot (6.39 s, c5). Why it is there is answered on door (15.97 s, c9): it could take the box to the door while the driver stays in the van.",
+ "brief_hook_answer": {
+  "first_answer_s": 6.39,
+  "first_answer_words": "a boxy robot",
+  "first_answer_claims": [
+   "c1",
+   "c8"
+  ],
+  "answered_at_s": 15.97,
+  "answered_words": "So the robot could take this box to the door",
+  "answered_claims": [
+   "c10",
+   "c12"
+  ],
+  "answer": "A Rivr robot Amazon is testing (c1, c4, c8). It could take the box from the van to the door while the driver stays in the van and sorts the next stop (c10, c12).",
+  "note": "The coordinator cited c5 for 'robot' and c9 for 'door'. In claims.json c5 is the Rivr acquisition and c9 is roll and step, so the brief traces 'robot' to c8 and 'door' to c12 and c10."
+ },
+ "protagonist": {
+  "cast_id": "rivr-robot",
+  "named_in_line": "c5",
+  "named_by": "a boxy robot from Rivr",
+  "objective": "Carry the box from the van to the door while the driver sorts the next stop.",
+  "obstacle": "Curbs and stairs, skeptics who say it could slow efficient drivers and eat van space, and Scout's ended tests."
+ },
+ "cast": {
+  "rivr-robot": {
+   "named_as": "a boxy robot",
+   "role": "the protagonist, the wheeled-legged delivery robot (claim c8)"
+  },
+  "engineer-patel": {
+   "named_as": "customers",
+   "role": "library stand-in for the customer whose porch it is, named as customers in c21, reacting to his doorbell feed before that, never named or labelled as a real person"
+  },
+  "lineworker-cole": {
+   "named_as": "Safety Ambassadors",
+   "role": "library stand-in for a Safety Ambassador, first on screen in c19 where the voice names the role, on site with no device and no controller"
+  },
+  "van-driver": {
+   "named_as": "the driver",
+   "role": "the van driver of a local delivery contractor (c3), seen only as an arm from off frame, named in c10"
+  }
+ },
+ "throughline": {
+  "object": "the kraft package",
+  "states": [
+   {
+    "scene_id": "s1",
+    "state": "riding on the robot's back up the porch stairs"
+   },
+   {
+    "scene_id": "s4",
+    "state": "lifted off the van shelf into the robot while the next stop's boxes stack up"
+   },
+   {
+    "scene_id": "s7",
+    "state": "squeezed between boxes in a crowded van"
+   },
+   {
+    "scene_id": "s9",
+    "state": "alone on the doormat in the doorbell feed, a blue wheel rolling out of frame"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "A boxy Rivr robot that Amazon is testing climbs an Austin porch, and its legs end in wheels, so on flat ground it simply rolls.",
+   "lines": [
+    {
+     "line_id": "c1",
+     "text": "In Austin,",
+     "start_s": 0.18,
+     "end_s": 0.89,
+     "accent_word": "Austin",
+     "accent_word_s": 0.51,
+     "claim_ids": [
+      "c1"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1-a",
+       "start_s": 0.0,
+       "duration_s": 2.22,
+       "framing": "detail, fisheye doorbell feed",
+       "what_the_viewer_sees": "Frame 0 is the doorbell camera's night feed at full frame width, live dot lit, with FRONT DOOR in its corner: a large blue boxy body on four jointed legs sits low in the frame, already mid climb on a pale limestone porch stair, the kraft box plain on its back under the hook band. Its front wheel lifts onto the next step as the voice says Austin, and the Austin, Texas chip lands in the chip band.",
+       "what_it_adds_beyond_the_words": "Night, a fisheye lens high over a front door, pale limestone treads and a lit live dot tell a cold viewer this is someone's home security camera catching a machine nobody expected.",
+       "action": {
+        "who": "the robot",
+        "verb": "lifts its front wheel onto the next stair",
+        "peak_s": 0.51,
+        "peak_word": "Austin"
+       },
+       "characters": [
+        {
+         "cast_id": "rivr-robot",
+         "acts_on_words": "Austin",
+         "verb": "climbs, lifting one wheeled leg at a time",
+         "objective": "Carry the kraft box from the van to the front door on its own.",
+         "obstacle": "Porch stairs and curbs that a wheel alone can't climb.",
+         "entrance": "E1",
+         "pose_card_meaning": "working, already mid climb"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "chip-austin",
+         "carries_words": "Austin",
+         "text_on_screen": "Austin, Texas"
+        },
+        {
+         "id": "feed-tag",
+         "carries_words": "In Austin",
+         "text_on_screen": "FRONT DOOR, the feed's corner tag naming where the camera hangs"
+        }
+       ],
+       "camera": {
+        "move": "locked doorbell lens, the robot climbs toward it",
+        "motivated_by": "The doorbell camera is fixed to the wall, so the robot does the moving, climbing toward the lens."
+       },
+       "carry_into_next_cut": "The robot keeps climbing toward the lens into c2, the same shot continuing.",
+       "transition": "none, the shot continues",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "camera reacquire",
+         "file": "assets/sfx/camera_reacquire.wav",
+         "at_s": 0.0,
+         "why": "The camera reacquire chirp says a security feed just woke on motion at frame 0."
+        }
+       ],
+       "view": "porch",
+       "caption_chunk": "In Austin"
+      }
+     ]
+    },
+    {
+     "line_id": "c2",
+     "text": "a delivery is climbing",
+     "start_s": 0.89,
+     "end_s": 2.34,
+     "accent_word": "climbing",
+     "accent_word_s": 1.97,
+     "claim_ids": [
+      "c8",
+      "c9"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1-a-cont",
+       "start_s": 0.0,
+       "duration_s": 2.22,
+       "framing": "detail, fisheye doorbell feed",
+       "what_the_viewer_sees": "The same feed: the robot lifts its left then right front wheel, its body rises a step closer to the lens, the box rocking on its back, its rear wheels following.",
+       "what_it_adds_beyond_the_words": "The climbing gait itself, front wheels lifting in turn and the body rising after them, so a viewer sees how legs ending in wheels take one stair at a time.",
+       "action": {
+        "who": "the robot",
+        "verb": "rises a full stair toward the lens",
+        "peak_s": 1.97,
+        "peak_word": "climbing"
+       },
+       "characters": [
+        {
+         "cast_id": "rivr-robot",
+         "acts_on_words": "climbing",
+         "verb": "climbs, front wheels then body",
+         "objective": "Carry the kraft box from the van to the front door on its own.",
+         "obstacle": "Porch stairs and curbs that a wheel alone can't climb.",
+         "entrance": "E1"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "kraft-box",
+         "carries_words": "a delivery",
+         "text_on_screen": "no text, the kraft package riding the robot's back (throughline state 1)"
+        }
+       ],
+       "camera": {
+        "move": "locked doorbell lens, the robot fills more of it",
+        "motivated_by": "The climb brings the robot closer to the fixed camera, which is the move."
+       },
+       "carry_into_next_cut": "Hard cut on action to the man whose porch it is: the feed's glow carries into his face.",
+       "transition": "cut on action",
+       "sound": [],
+       "view": "porch",
+       "continues_shot": "s1-a",
+       "caption_chunk": "a delivery is climbing"
+      }
+     ]
+    },
+    {
+     "line_id": "c3",
+     "text": "porch steps on four legs.",
+     "start_s": 2.34,
+     "end_s": 4.02,
+     "accent_word": "four",
+     "accent_word_s": 3.24,
+     "claim_ids": [
+      "c8"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1-b",
+       "start_s": 2.22,
+       "duration_s": 2.16,
+       "framing": "close",
+       "what_the_viewer_sees": "Kitchen table at night. The man holds his painted phone low, its glow lighting his face as he looks down on porch, jumps with his eyebrows up on four and leans back from the screen on legs while the camera pushes in.",
+       "what_it_adds_beyond_the_words": "Whose porch this is: a man at home after dark, alone at his kitchen table, startled by his own doorbell feed, so the stake is a stranger machine at a private front door.",
+       "action": {
+        "who": "engineer-patel",
+        "verb": "jumps in his seat, eyebrows up",
+        "peak_s": 3.24,
+        "peak_word": "four"
+       },
+       "characters": [
+        {
+         "cast_id": "engineer-patel",
+         "acts_on_words": "four legs",
+         "verb": "looks down at the feed, then jolts back",
+         "objective": "Work out what is on his porch and whether he wants it there.",
+         "obstacle": "All he has is a small doorbell feed at night and no one to ask.",
+         "entrance": "E1",
+         "pose_card_meaning": "device, surprised",
+         "pose_swaps": [
+          {
+           "at_word": "four",
+           "at_s": 3.24,
+           "to": "expr:surprised"
+          }
+         ],
+         "reacts_to": "the doorbell feed of the robot on his own porch, on the painted phone in his hand"
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "move": "push-in to his face, landing on legs",
+        "motivated_by": "The reaction is the news, so the camera closes on his face as the word lands."
+       },
+       "carry_into_next_cut": "His face carries across the cut into the reverse angle on the same face.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "robot servo",
+         "file": "assets/sfx/robot_servo.wav",
+         "at_s": 3.24,
+         "why": "The servo whir on four puts the robot's legs in the room with him."
+        }
+       ],
+       "view": "kitchen-table:close:engineer-patel",
+       "caption_chunk": "porch steps on four legs"
+      }
+     ]
+    },
+    {
+     "line_id": "c4",
+     "text": "Amazon is testing it,",
+     "start_s": 4.5,
+     "end_s": 5.69,
+     "accent_word": "testing",
+     "accent_word_s": 5.17,
+     "claim_ids": [
+      "c1"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2-a",
+       "start_s": 4.38,
+       "duration_s": 1.52,
+       "framing": "reverse",
+       "what_the_viewer_sees": "The reverse angle across the table: he looks down at the screen on Amazon, then looks up and mouths the word test on testing as the camera pushes in. The Amazon says small-scale test chip sits in the chip band.",
+       "what_it_adds_beyond_the_words": "The trial named on a face that didn't expect it: a man at home at night reading that his own front door is part of a company's experiment, so the test is felt as something happening to residents.",
+       "action": {
+        "who": "engineer-patel",
+        "verb": "looks up and mouths the word test",
+        "peak_s": 5.17,
+        "peak_word": "testing"
+       },
+       "characters": [
+        {
+         "cast_id": "engineer-patel",
+         "acts_on_words": "Amazon is testing",
+         "verb": "looks down, looks up, mouths test",
+         "objective": "Work out what is on his porch and whether he wants it there.",
+         "obstacle": "All he has is a small doorbell feed at night and no one to ask.",
+         "entrance": "E1",
+         "pose_card_meaning": "device, taken aback",
+         "pose_swaps": [
+          {
+           "at_word": "testing",
+           "at_s": 5.17,
+           "to": "expr:talking"
+          }
+         ],
+         "reacts_to": "the doorbell feed of the robot on his own porch, on the painted phone in his hand"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "chip-amazon-test",
+         "carries_words": "Amazon is testing",
+         "text_on_screen": "Amazon says small-scale test"
+        }
+       ],
+       "camera": {
+        "move": "push-in, landing on testing",
+        "motivated_by": "The word lands on his face, so the camera closes on it."
+       },
+       "carry_into_next_cut": "He drops his eyes back to the screen, carrying into the medium where he leans in to read it.",
+       "transition": "cut on eyeline",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "field marker",
+         "file": "assets/sfx/field_marker.wav",
+         "at_s": 4.32,
+         "why": "A marker tick leads the cut a few frames early, a J cut that flags the word test."
+        }
+       ],
+       "view": "kitchen-table:reverse:engineer-patel",
+       "caption_chunk": "Amazon is testing it"
+      }
+     ]
+    },
+    {
+     "line_id": "c5",
+     "text": "a boxy robot from Rivr",
+     "start_s": 5.69,
+     "end_s": 7.24,
+     "accent_word": "boxy",
+     "accent_word_s": 6.02,
+     "claim_ids": [
+      "c4",
+      "c8"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2-b",
+       "start_s": 5.9,
+       "duration_s": 1.61,
+       "framing": "medium",
+       "what_the_viewer_sees": "He lifts the painted phone and leans in to read the odd shape on the feed on boxy, mouths robot to himself and gives a slow nod on Rivr, the kitchen window dark behind him.",
+       "what_it_adds_beyond_the_words": "A stranger meeting the machine for the first time: his lean and squint say the shape is unfamiliar and worth a second look, and his nod says he now has a name for it.",
+       "action": {
+        "who": "engineer-patel",
+        "verb": "leans in toward the screen to read the shape",
+        "peak_s": 6.02,
+        "peak_word": "boxy"
+       },
+       "characters": [
+        {
+         "cast_id": "engineer-patel",
+         "acts_on_words": "a boxy robot",
+         "verb": "leans in, mouths the word, nods",
+         "objective": "Work out what is on his porch and whether he wants it there.",
+         "obstacle": "All he has is a small doorbell feed at night and no one to ask.",
+         "entrance": "E1",
+         "pose_card_meaning": "device, curious",
+         "pose_swaps": [
+          {
+           "at_word": "boxy",
+           "at_s": 6.02,
+           "to": "lean-in"
+          }
+         ],
+         "reacts_to": "the doorbell feed of the robot on his own porch, on the painted phone in his hand"
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "move": "hold, slight drift with his lean",
+        "motivated_by": "He moves toward the subject, so the camera holds and lets the lean carry it."
+       },
+       "carry_into_next_cut": "His look into the screen carries to the diagram of what he is looking at, the robot drawn in profile.",
+       "transition": "cut on eyeline",
+       "sound": [],
+       "view": "kitchen-table:medium:engineer-patel",
+       "caption_chunk": "a boxy robot from Rivr"
+      }
+     ]
+    },
+    {
+     "line_id": "c6",
+     "text": "with a wheel on every leg.",
+     "start_s": 7.24,
+     "end_s": 8.78,
+     "accent_word": "wheel",
+     "accent_word_s": 7.63,
+     "claim_ids": [
+      "c8"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2-c",
+       "start_s": 7.51,
+       "duration_s": 3.35,
+       "framing": "side diagram",
+       "what_the_viewer_sees": "A stencil-board side view: the blue body on four jointed legs above FOUR JOINTED LEGS. On wheel, a blue ring snaps around the first leg's wheel, then the next three tick in one by one, while the A wheel on every leg chip sits in the chip band.",
+       "what_it_adds_beyond_the_words": "The body plan a doorbell lens can't show: knees that fold like a dog's, each leg ending in a real wheel, counted off foot by foot so the hybrid of walking and rolling is plain.",
+       "action": {
+        "who": "the four wheels",
+        "verb": "tick one by one in blue rings",
+        "peak_s": 7.63,
+        "peak_word": "wheel"
+       },
+       "characters": [
+        {
+         "cast_id": "rivr-robot",
+         "acts_on_words": "wheel on every leg",
+         "verb": "holds its stance while each wheel is ringed",
+         "objective": "Carry the kraft box from the van to the front door on its own.",
+         "obstacle": "Porch stairs and curbs that a wheel alone can't climb.",
+         "entrance": "E1"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "stencil-legs",
+         "carries_words": "every leg",
+         "text_on_screen": "FOUR JOINTED LEGS"
+        },
+        {
+         "id": "chip-wheel",
+         "carries_words": "a wheel on every leg",
+         "text_on_screen": "A wheel on every leg"
+        },
+        {
+         "id": "wheel-rings",
+         "carries_words": "wheel",
+         "text_on_screen": "no text, four blue rings"
+        }
+       ],
+       "camera": {
+        "move": "locked diagram, the rings move",
+        "motivated_by": "A diagram reads best still, so the counting rings do the moving."
+       },
+       "carry_into_next_cut": "The shot continues into c7, where the same robot starts to roll.",
+       "transition": "none, the shot continues",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "assistive servo",
+         "file": "assets/sfx/assistive_servo.wav",
+         "at_s": 7.63,
+         "why": "Each servo tick marks a wheel being counted on its leg."
+        }
+       ],
+       "view": "legs",
+       "caption_chunk": "with a wheel on every leg"
+      }
+     ]
+    },
+    {
+     "line_id": "c7",
+     "text": "On flat ground, it rolls.",
+     "start_s": 9.06,
+     "end_s": 10.9,
+     "accent_word": "rolls",
+     "accent_word_s": 10.46,
+     "claim_ids": [
+      "c9"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2-c-cont",
+       "start_s": 7.51,
+       "duration_s": 3.35,
+       "framing": "side diagram",
+       "what_the_viewer_sees": "The same diagram: on On the robot starts at the left edge of the ground line and rolls about halfway across the frame to the right, all four wheels spinning and its legs held low, arriving on rolls.",
+       "what_it_adds_beyond_the_words": "What the wheels are for: the legs stay still and low while the wheels do the travelling, so on a flat sidewalk this machine is a cart, not a walker.",
+       "action": {
+        "who": "the robot",
+        "verb": "rolls right on spinning wheels, legs held low",
+        "peak_s": 10.46,
+        "peak_word": "rolls"
+       },
+       "characters": [
+        {
+         "cast_id": "rivr-robot",
+         "acts_on_words": "it rolls",
+         "verb": "rolls on four spinning wheels",
+         "objective": "Carry the kraft box from the van to the front door on its own.",
+         "obstacle": "Porch stairs and curbs that a wheel alone can't climb.",
+         "entrance": "E1"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "ground-line",
+         "carries_words": "flat ground",
+         "text_on_screen": "no text, the flat ground line it rolls along"
+        }
+       ],
+       "camera": {
+        "move": "locked diagram, the robot crosses it",
+        "motivated_by": "The robot travelling across a still frame is the whole point of the line."
+       },
+       "carry_into_next_cut": "Its rightward roll cuts to the man's eyes dropping to the feed as it reaches the curb.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "freight roll",
+         "file": "assets/sfx/freight_roll.wav",
+         "at_s": 10.46,
+         "why": "A freight roll on rolls gives the spinning wheels their sound."
+        }
+       ],
+       "view": "legs",
+       "continues_shot": "s2-c",
+       "caption_chunk": "On flat ground, it rolls."
+      }
+     ]
+    }
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "beat_id": "b2",
+   "summary": "A wheel can't roll up a curb or a stair, so there it steps up on its legs.",
+   "lines": [
+    {
+     "line_id": "c8",
+     "text": "At a curb or a stair, it steps up.",
+     "start_s": 10.98,
+     "end_s": 13.58,
+     "accent_word": "steps",
+     "accent_word_s": 12.78,
+     "claim_ids": [
+      "c9"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3-b",
+       "start_s": 10.86,
+       "duration_s": 1.27,
+       "framing": "close",
+       "what_the_viewer_sees": "Close at the table: his eyes drop to the feed on At and he gives a small tight nod on curb, bracing for the climb.",
+       "what_it_adds_beyond_the_words": "The man whose steps these are, reading the hard part before it happens, so the step-up that follows lands as the thing he was waiting to see.",
+       "action": {
+        "who": "engineer-patel",
+        "verb": "nods, bracing",
+        "peak_s": 11.67,
+        "peak_word": "curb"
+       },
+       "characters": [
+        {
+         "cast_id": "engineer-patel",
+         "acts_on_words": "At a curb",
+         "verb": "drops his eyes to the feed and nods",
+         "objective": "Work out what is on his porch and whether he wants it there.",
+         "obstacle": "All he has is a small doorbell feed at night and no one to ask.",
+         "entrance": "E1",
+         "pose_card_meaning": "device, bracing",
+         "pose_swaps": [
+          {
+           "at_word": "At",
+           "at_s": 10.98,
+           "to": "look:down"
+          }
+         ],
+         "reacts_to": "the doorbell feed of the robot on his own porch, on the painted phone in his hand"
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "move": "hold on his face",
+        "motivated_by": "His eyes dropping is the action, so a still frame lets it read."
+       },
+       "carry_into_next_cut": "His downward eyeline cuts to the feed itself at the top stair.",
+       "transition": "cut on eyeline",
+       "sound": [],
+       "view": "kitchen-table:close:engineer-patel",
+       "caption_chunk": "At a curb or a stair,"
+      },
+      {
+       "shot_id": "s3-a",
+       "start_s": 12.13,
+       "duration_s": 1.57,
+       "framing": "detail, fisheye doorbell feed",
+       "what_the_viewer_sees": "The doorbell feed again: the robot crouches at the top stair on stair, one front leg folds and its wheel lifts onto the porch, then it steps up on steps and up, the box tilting and settling.",
+       "what_it_adds_beyond_the_words": "The single move that makes this machine different from a wheeled cart: a knee folding, a wheel rising over the lip, the body following, at the exact spot where a cart would stall.",
+       "action": {
+        "who": "the robot",
+        "verb": "folds a leg and sets its wheel on the porch",
+        "peak_s": 12.78,
+        "peak_word": "steps"
+       },
+       "characters": [
+        {
+         "cast_id": "rivr-robot",
+         "acts_on_words": "it steps up",
+         "verb": "crouches, folds a leg and lifts onto the porch",
+         "objective": "Carry the kraft box from the van to the front door on its own.",
+         "obstacle": "Porch stairs and curbs that a wheel alone can't climb.",
+         "entrance": "E1",
+         "pose_card_meaning": "working, the signature step"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "chip-steps-up",
+         "carries_words": "steps up",
+         "text_on_screen": "Steps up curbs and stairs"
+        },
+        {
+         "id": "kraft-box",
+         "carries_words": "it steps up",
+         "text_on_screen": "no text, the box tilts and settles on its back"
+        }
+       ],
+       "camera": {
+        "move": "locked doorbell lens, the robot rises into it",
+        "motivated_by": "The fixed camera at the door is where the robot is heading, so it climbs into frame."
+       },
+       "carry_into_next_cut": "Hard cut to the van, a topic turn from how it climbs to why it climbs.",
+       "transition": "hard cut, topic turn",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "concrete shoe contact",
+         "file": "assets/sfx/concrete_shoe_contact.wav",
+         "at_s": 12.78,
+         "why": "A wheel contact on concrete lands the step on steps."
+        }
+       ],
+       "view": "porch",
+       "caption_chunk": "it steps up."
+      }
+     ]
+    }
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "beat_id": "b3",
+   "summary": "Because it can climb to the door itself, it could take the box there while the driver stays in the van sorting the next stop.",
+   "lines": [
+    {
+     "line_id": "c9",
+     "text": "So the robot could take this box to the door",
+     "start_s": 13.82,
+     "end_s": 16.23,
+     "accent_word": "door",
+     "accent_word_s": 15.97,
+     "claim_ids": [
+      "c10",
+      "c12"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4-a",
+       "start_s": 13.7,
+       "duration_s": 2.41,
+       "framing": "cutaway wide, cargo bay",
+       "what_the_viewer_sees": "The van's cargo bay in cutaway at night: the driver's arm reaches in from the right and sets the kraft box on the robot's back, the box settles, the hand withdraws, and the robot rolls out the open rear door and drops down the rear step toward the street on door.",
+       "what_it_adds_beyond_the_words": "Where the trip starts and who loads it: shelves of parcels, a dome light, an open rear door and the driver's own hand, so the handoff from person to machine is seen.",
+       "action": {
+        "who": "the robot",
+        "verb": "rolls out the rear door and down the step",
+        "peak_s": 15.97,
+        "peak_word": "door"
+       },
+       "characters": [
+        {
+         "cast_id": "rivr-robot",
+         "acts_on_words": "take this box to the door",
+         "verb": "takes the box and rolls out",
+         "objective": "Carry the kraft box from the van to the front door on its own.",
+         "obstacle": "Porch stairs and curbs that a wheel alone can't climb.",
+         "entrance": "E1"
+        },
+        {
+         "cast_id": "van-driver",
+         "acts_on_words": "this box",
+         "verb": "sets the box on the robot's back, then lets go",
+         "objective": "Hand off this stop's box fast.",
+         "obstacle": "The robot sits low at the rear step, a reach down from the shelf.",
+         "entrance": "E1",
+         "reacts_to": "the robot parked on the van's rear step waiting for the box"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "kraft-box",
+         "carries_words": "this box",
+         "text_on_screen": "no text, lifted off the van shelf onto the robot (throughline state 2)"
+        }
+       ],
+       "camera": {
+        "move": "locked cutaway, the robot crosses it",
+        "motivated_by": "The robot crosses the bay toward the door, so the frame holds the whole route."
+       },
+       "carry_into_next_cut": "The robot's leftward exit carries into the split, where it is already at the left-hand door.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "carton roller place",
+         "file": "assets/sfx/carton_roller_place.wav",
+         "at_s": 13.7,
+         "why": "The carton place sound marks the box landing on the robot's back."
+        }
+       ],
+       "view": "bay",
+       "caption_chunk": "So the robot could take this box to the door"
+      }
+     ]
+    },
+    {
+     "line_id": "c10",
+     "text": "while the driver sorts the",
+     "start_s": 16.23,
+     "end_s": 17.48,
+     "accent_word": "sorts",
+     "accent_word_s": 17.02,
+     "claim_ids": [
+      "c12"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4-b",
+       "start_s": 16.11,
+       "duration_s": 3.03,
+       "framing": "split frame",
+       "what_the_viewer_sees": "A split frame on a white seam: left, THIS STOP, the robot is already parked at a front door with the box on its back; right, NEXT STOP, the driver's arm lifts the first of the next stop's boxes from the van floor up to the shelf on sorts.",
+       "what_it_adds_beyond_the_words": "Simultaneity: two places side by side in one frame, a front porch and a van shelf, both busy at the same moment, which a sentence can only say in sequence.",
+       "action": {
+        "who": "the driver's arm",
+        "verb": "lifts the first next-stop box onto the shelf",
+        "peak_s": 17.02,
+        "peak_word": "sorts"
+       },
+       "characters": [
+        {
+         "cast_id": "van-driver",
+         "acts_on_words": "the driver sorts",
+         "verb": "lifts boxes up to the shelf",
+         "objective": "Get the next stop ready before the robot is back.",
+         "obstacle": "A crowded van floor and only two hands.",
+         "entrance": "E1"
+        },
+        {
+         "cast_id": "rivr-robot",
+         "acts_on_words": "while",
+         "verb": "holds the box at this stop's door",
+         "objective": "Carry the kraft box from the van to the front door on its own.",
+         "obstacle": "Porch stairs and curbs that a wheel alone can't climb.",
+         "entrance": "E1"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "chip-driver",
+         "carries_words": "driver",
+         "text_on_screen": "Driver stays in the van"
+        },
+        {
+         "id": "stencil-stops",
+         "carries_words": "the driver sorts",
+         "text_on_screen": "THIS STOP / NEXT STOP"
+        }
+       ],
+       "camera": {
+        "move": "locked split, both halves act",
+        "motivated_by": "Two jobs at once is the idea, so both halves act while the frame holds still."
+       },
+       "carry_into_next_cut": "The shot continues into c11.",
+       "transition": "none, the shot continues",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "freight count",
+         "file": "assets/sfx/freight_count.wav",
+         "at_s": 17.02,
+         "why": "The count of boxes being shelved is the driver's work on sorts."
+        }
+       ],
+       "view": "split",
+       "caption_chunk": "while the driver sorts the"
+      }
+     ]
+    },
+    {
+     "line_id": "c11",
+     "text": "next stop in the van.",
+     "start_s": 17.48,
+     "end_s": 18.56,
+     "accent_word": "next",
+     "accent_word_s": 17.48,
+     "claim_ids": [
+      "c12"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4-b-cont",
+       "start_s": 16.11,
+       "duration_s": 3.03,
+       "framing": "split frame",
+       "what_the_viewer_sees": "The same split: on next stop the robot crouches and sets the kraft box down on this stop's doormat, while on the right the rest of the next stop's boxes go up onto the shelf.",
+       "what_it_adds_beyond_the_words": "The two jobs finishing together: a parcel set down at one house at the very second another is shelved in the van, so the intended saving is visible without a number.",
+       "action": {
+        "who": "the robot",
+        "verb": "crouches and sets the box on this stop's mat",
+        "peak_s": 17.48,
+        "peak_word": "next"
+       },
+       "characters": [
+        {
+         "cast_id": "rivr-robot",
+         "acts_on_words": "next stop",
+         "verb": "crouches and sets the box down",
+         "objective": "Carry the kraft box from the van to the front door on its own.",
+         "obstacle": "Porch stairs and curbs that a wheel alone can't climb.",
+         "entrance": "E1"
+        },
+        {
+         "cast_id": "van-driver",
+         "acts_on_words": "in the van",
+         "verb": "shelves the rest of the boxes",
+         "objective": "Get the next stop ready before the robot is back.",
+         "obstacle": "A crowded van floor and only two hands.",
+         "entrance": "E1"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "kraft-box",
+         "carries_words": "next stop",
+         "text_on_screen": "no text, set down on this stop's mat"
+        }
+       ],
+       "camera": {
+        "move": "locked split",
+        "motivated_by": "The two halves finishing together is the whole point, so nothing distracts from it."
+       },
+       "carry_into_next_cut": "Hard cut to the man reading his screen, a topic turn to how it learned to do this.",
+       "transition": "hard cut, topic turn",
+       "sound": [],
+       "view": "split",
+       "continues_shot": "s4-b",
+       "caption_chunk": "next stop in the van."
+      }
+     ]
+    }
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "beat_id": "b4",
+   "summary": "Moving on its own has to be learned, and Rivr says it learns by trial and error in physics simulators and from real deliveries.",
+   "lines": [
+    {
+     "line_id": "c12",
+     "text": "Rivr says it learns to move",
+     "start_s": 19.26,
+     "end_s": 20.76,
+     "accent_word": "learns",
+     "accent_word_s": 20.07,
+     "claim_ids": [
+      "c23",
+      "c24"
+     ],
+     "shots": [
+      {
+       "shot_id": "s6-a",
+       "start_s": 19.14,
+       "duration_s": 1.82,
+       "framing": "over the shoulder, close",
+       "what_the_viewer_sees": "Over his shoulder, close: he looks down at the painted phone in his hands on Rivr, nods on learns and holds still on move as the camera pushes in on his face.",
+       "what_it_adds_beyond_the_words": "Curiosity on a customer before the answer: he goes looking for how a box on legs was taught, so the mechanism that follows arrives as his question being answered.",
+       "action": {
+        "who": "engineer-patel",
+        "verb": "nods at what he reads",
+        "peak_s": 20.07,
+        "peak_word": "learns"
+       },
+       "characters": [
+        {
+         "cast_id": "engineer-patel",
+         "acts_on_words": "Rivr says it learns",
+         "verb": "looks down at the screen and nods",
+         "objective": "Find out how a box on legs learned to move.",
+         "obstacle": "All he has is a small screen and the company's word for it.",
+         "entrance": "E1",
+         "pose_card_meaning": "think, reading",
+         "pose_swaps": [
+          {
+           "at_word": "learns",
+           "at_s": 20.07,
+           "to": "nod"
+          }
+         ],
+         "reacts_to": "the company's answer on the screen in his hands"
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "move": "push-in, landing on move",
+        "motivated_by": "The camera follows his attention toward the screen as the sentence reaches what is learned."
+       },
+       "carry_into_next_cut": "His downward look carries into the simulator grid, the picture of what he is reading.",
+       "transition": "cut on eyeline",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "library open",
+         "file": "assets/sfx/library_open.wav",
+         "at_s": 19.08,
+         "why": "A page opening sound as he starts to read sets up the answer."
+        }
+       ],
+       "view": "kitchen-table:ots:engineer-patel",
+       "caption_chunk": "Rivr says it learns to move"
+      }
+     ]
+    },
+    {
+     "line_id": "c13",
+     "text": "by trial and error in physics simulators,",
+     "start_s": 20.76,
+     "end_s": 22.89,
+     "accent_word": "error",
+     "accent_word_s": 21.58,
+     "claim_ids": [
+      "c23"
+     ],
+     "shots": [
+      {
+       "shot_id": "s6-b",
+       "start_s": 20.96,
+       "duration_s": 4.72,
+       "framing": "grid diagram",
+       "what_the_viewer_sees": "A grid of nine wireframe cells of rough plain ground, the Rivr says trial and error chip above it. Wireframe robots start across on trial, and on error they tip and tumble on the rough ground and get an X, over and over, while the middle one turns solid blue and makes it across clean as the camera begins to push in on it.",
+       "what_it_adds_beyond_the_words": "Trial and error drawn as many falls in parallel, dozens of failures for one success, which shows why a simulator is the place to fail cheaply before a real street.",
+       "action": {
+        "who": "the simulated robots",
+        "verb": "tip and tumble on the rough ground",
+        "peak_s": 21.58,
+        "peak_word": "error"
+       },
+       "characters": [
+        {
+         "cast_id": "rivr-robot",
+         "acts_on_words": "trial and error",
+         "verb": "tries, falls, tries again in nine copies",
+         "objective": "Find the one way to move that keeps it upright.",
+         "obstacle": "Every wrong move tips it over.",
+         "entrance": "E1"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "x-marks",
+         "carries_words": "error",
+         "text_on_screen": "X"
+        },
+        {
+         "id": "chip-trial",
+         "carries_words": "trial and error",
+         "text_on_screen": "Rivr says trial and error"
+        },
+        {
+         "id": "solid-blue-try",
+         "carries_words": "trial and error",
+         "text_on_screen": "no text, the middle try turns solid blue and crosses clean"
+        }
+       ],
+       "camera": {
+        "move": "slow push-in on the clean try",
+        "motivated_by": "The one try that works is where the camera is headed, and it lands as the real deliveries arrive."
+       },
+       "carry_into_next_cut": "The shot continues into c14, the push still travelling.",
+       "transition": "none, the shot continues",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "causal break",
+         "file": "assets/sfx/causal_break.wav",
+         "at_s": 21.08,
+         "why": "A break sound on trial makes the first fall felt."
+        }
+       ],
+       "view": "sim",
+       "caption_chunk": "by trial and error in physics simulators,"
+      }
+     ]
+    },
+    {
+     "line_id": "c14",
+     "text": "and keeps learning from real deliveries.",
+     "start_s": 22.96,
+     "end_s": 25.08,
+     "accent_word": "real",
+     "accent_word_s": 24.17,
+     "claim_ids": [
+      "c24"
+     ],
+     "shots": [
+      {
+       "shot_id": "s6-b-cont",
+       "start_s": 20.96,
+       "duration_s": 4.72,
+       "framing": "grid diagram with a panel below",
+       "what_the_viewer_sees": "The push lands on real: the bottom row of tries clears and a REAL DELIVERIES panel slides up in its place, a small blue robot climbing a real porch step with its box, and a blue arrow feeds up from the porch into the grid of tries.",
+       "what_it_adds_beyond_the_words": "The loop between the two kinds of practice: one real porch under many simulated grounds, with the arrow showing that what happens on a doorstep goes back into the training.",
+       "action": {
+        "who": "the REAL DELIVERIES panel",
+        "verb": "slides up under the grid as its robot climbs a porch step",
+        "peak_s": 24.17,
+        "peak_word": "real"
+       },
+       "characters": [
+        {
+         "cast_id": "rivr-robot",
+         "acts_on_words": "keeps learning",
+         "verb": "climbs a real porch step in the panel",
+         "objective": "Bring what a real doorstep teaches back to the simulator.",
+         "obstacle": "Real porches are messier than simulated ground.",
+         "entrance": "E1"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "panel-real",
+         "carries_words": "real deliveries",
+         "text_on_screen": "REAL DELIVERIES"
+        },
+        {
+         "id": "arrow-feedback",
+         "carries_words": "keeps learning",
+         "text_on_screen": "no text, a blue arrow from the porch up into the grid"
+        },
+        {
+         "id": "chip-real",
+         "carries_words": "real deliveries",
+         "text_on_screen": "Learns from real deliveries"
+        }
+       ],
+       "camera": {
+        "move": "push-in, landing on real",
+        "motivated_by": "The camera arrives as the panel rises, so the hold breaks on the word."
+       },
+       "carry_into_next_cut": "Hard cut back to the man as the doubt turns the story.",
+       "transition": "hard cut, topic turn",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "document parse",
+         "file": "assets/sfx/document_parse.wav",
+         "at_s": 24.17,
+         "why": "A parse sound on real marks the real delivery entering the training."
+        }
+       ],
+       "view": "sim",
+       "continues_shot": "s6-b",
+       "caption_chunk": "and keeps learning from real deliveries."
+      }
+     ]
+    }
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "beat_id": "b5",
+   "summary": "Skeptics say it could slow efficient drivers and eat van space, Amazon ended an earlier robot, Scout, in 2022, and the Austin test is watched by Safety Ambassadors, with no robot count and an opt out for customers.",
+   "lines": [
+    {
+     "line_id": "c15",
+     "text": "Skeptics say it could slow",
+     "start_s": 25.8,
+     "end_s": 27.29,
+     "accent_word": "slow",
+     "accent_word_s": 26.9,
+     "claim_ids": [
+      "c26"
+     ],
+     "shots": [
+      {
+       "shot_id": "s7-a",
+       "start_s": 25.68,
+       "duration_s": 2.46,
+       "framing": "close",
+       "what_the_viewer_sees": "Close on him: his smile drops to a worried look on Skeptics and he shakes his head once, slowly, on slow. The May slow drivers, skeptics say chip lands in the chip band.",
+       "what_it_adds_beyond_the_words": "The doubt lands on the customer who was just impressed, his face cooling in real time, so the counter case has a person it would cost.",
+       "action": {
+        "who": "engineer-patel",
+        "verb": "shakes his head once, slowly",
+        "peak_s": 26.9,
+        "peak_word": "slow"
+       },
+       "characters": [
+        {
+         "cast_id": "engineer-patel",
+         "acts_on_words": "Skeptics say",
+         "verb": "frowns and shakes his head",
+         "objective": "Work out what is on his porch and whether he wants it there.",
+         "obstacle": "All he has is a small doorbell feed at night and no one to ask.",
+         "entrance": "E1",
+         "pose_card_meaning": "think, doubtful",
+         "pose_swaps": [
+          {
+           "at_word": "Skeptics",
+           "at_s": 25.8,
+           "to": "expr:worried"
+          }
+         ],
+         "reacts_to": "the skeptics' case that it could slow drivers"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "chip-skeptics-slow",
+         "carries_words": "Skeptics say it could slow",
+         "text_on_screen": "May slow drivers, skeptics say"
+        }
+       ],
+       "camera": {
+        "move": "hold on his face",
+        "motivated_by": "The face turning is the whole event, so nothing else moves."
+       },
+       "carry_into_next_cut": "His downward look carries into the van floor, where the cost is drawn.",
+       "transition": "cut on eyeline",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "decision stop",
+         "file": "assets/sfx/decision_stop.wav",
+         "at_s": 25.62,
+         "why": "A stop sound leads the cut as his smile drops."
+        }
+       ],
+       "view": "kitchen-table:close:engineer-patel",
+       "caption_chunk": "Skeptics say it could slow"
+      }
+     ]
+    },
+    {
+     "line_id": "c16",
+     "text": "efficient drivers and eat van space.",
+     "start_s": 27.29,
+     "end_s": 29.24,
+     "accent_word": "space",
+     "accent_word_s": 28.77,
+     "claim_ids": [
+      "c26"
+     ],
+     "shots": [
+      {
+       "shot_id": "s7-b",
+       "start_s": 28.14,
+       "duration_s": 1.44,
+       "framing": "cutaway wide, cargo bay",
+       "what_the_viewer_sees": "The cargo bay again: the robot rolls in across the floor and parks, and around it the floor parcels pack tight against each other, the kraft box outlined and squeezed among them on space.",
+       "what_it_adds_beyond_the_words": "What eating van space looks like: one machine parked on floor that parcels used to fill, the rest crowded tight around it, so the cost is counted in cargo room rather than words.",
+       "action": {
+        "who": "the robot",
+        "verb": "rolls in and parks on the floor",
+        "peak_s": 28.77,
+        "peak_word": "space"
+       },
+       "characters": [
+        {
+         "cast_id": "rivr-robot",
+         "acts_on_words": "eat van space",
+         "verb": "rolls in and parks",
+         "objective": "Park itself in the bay between stops.",
+         "obstacle": "The bay is already full of parcels.",
+         "entrance": "E1"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "chip-space",
+         "carries_words": "eat van space",
+         "text_on_screen": "Skeptics say it eats van space"
+        },
+        {
+         "id": "kraft-box-outline",
+         "carries_words": "van space",
+         "text_on_screen": "no text, the kraft box outlined and squeezed in the stack (throughline state 3)"
+        }
+       ],
+       "camera": {
+        "move": "locked cutaway",
+        "motivated_by": "The same bay as s4-a, held so the change in it reads."
+       },
+       "carry_into_next_cut": "Hard cut back to the man as the earlier robot is named.",
+       "transition": "hard cut, reaction",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "carton dual seal",
+         "file": "assets/sfx/carton_dual_seal.wav",
+         "at_s": 28.5,
+         "why": "A carton thump on van lands as the parcels pack tight."
+        }
+       ],
+       "view": "crowded",
+       "caption_chunk": "efficient drivers and eat van space."
+      }
+     ]
+    },
+    {
+     "line_id": "c17",
+     "text": "Amazon ended tests of an earlier robot,",
+     "start_s": 29.7,
+     "end_s": 31.86,
+     "accent_word": "ended",
+     "accent_word_s": 30.19,
+     "claim_ids": [
+      "c28"
+     ],
+     "shots": [
+      {
+       "shot_id": "s7-c",
+       "start_s": 29.58,
+       "duration_s": 2.16,
+       "framing": "medium",
+       "what_the_viewer_sees": "Medium on him at the table as the camera pushes in: he looks down on ended and holds still on earlier, the doubt settling.",
+       "what_it_adds_beyond_the_words": "A promise that already failed once, read in a man going quiet and looking away, so the history reads as a reason for doubt rather than a date.",
+       "action": {
+        "who": "engineer-patel",
+        "verb": "looks down and goes still",
+        "peak_s": 30.19,
+        "peak_word": "ended"
+       },
+       "characters": [
+        {
+         "cast_id": "engineer-patel",
+         "acts_on_words": "ended tests",
+         "verb": "looks down and holds",
+         "objective": "Work out what is on his porch and whether he wants it there.",
+         "obstacle": "All he has is a small doorbell feed at night and no one to ask.",
+         "entrance": "E1",
+         "pose_card_meaning": "think, skeptical",
+         "pose_swaps": [
+          {
+           "at_word": "ended",
+           "at_s": 30.19,
+           "to": "look:down"
+          }
+         ],
+         "reacts_to": "the news that Amazon's last robot test ended"
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "move": "push-in, landing on ended",
+        "motivated_by": "The camera presses in on the turn of the sentence."
+       },
+       "carry_into_next_cut": "Cut in to a close on the same face, on the axis, as the old robot is named.",
+       "transition": "cut in on axis",
+       "sound": [],
+       "view": "kitchen-table:medium:engineer-patel",
+       "caption_chunk": "Amazon ended tests of an earlier robot,"
+      }
+     ]
+    },
+    {
+     "line_id": "c18",
+     "text": "Scout, in 2022.",
+     "start_s": 31.86,
+     "end_s": 33.36,
+     "accent_word": "Scout",
+     "accent_word_s": 31.86,
+     "claim_ids": [
+      "c28"
+     ],
+     "shots": [
+      {
+       "shot_id": "s7-d",
+       "start_s": 31.74,
+       "duration_s": 0.87,
+       "framing": "close",
+       "what_the_viewer_sees": "Close on him: his face turns worried on Scout as the Scout tests ended in 2022 chip lands in the chip band.",
+       "what_it_adds_beyond_the_words": "The earlier machine's name landing on a face that just heard the pitch, a short hard close, so the precedent is personal before it is dated.",
+       "action": {
+        "who": "engineer-patel",
+        "verb": "turns worried",
+        "peak_s": 31.86,
+        "peak_word": "Scout"
+       },
+       "characters": [
+        {
+         "cast_id": "engineer-patel",
+         "acts_on_words": "Scout",
+         "verb": "turns worried",
+         "objective": "Work out what is on his porch and whether he wants it there.",
+         "obstacle": "All he has is a small doorbell feed at night and no one to ask.",
+         "entrance": "E1",
+         "pose_card_meaning": "device, worried",
+         "pose_swaps": [
+          {
+           "at_word": "Scout",
+           "at_s": 31.86,
+           "to": "expr:worried"
+          }
+         ],
+         "reacts_to": "the earlier robot's name"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "chip-scout",
+         "carries_words": "Scout, in 2022",
+         "text_on_screen": "Scout tests ended in 2022"
+        }
+       ],
+       "camera": {
+        "move": "hold, close",
+        "motivated_by": "A short close needs no move, the face does the work."
+       },
+       "carry_into_next_cut": "Cut out to the medium on the same man as he sits back.",
+       "transition": "cut out on axis",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "paper photo slide",
+         "file": "assets/sfx/paper_photo_slide.wav",
+         "at_s": 31.86,
+         "why": "A photo slide on Scout files the earlier robot away as history."
+        }
+       ],
+       "view": "kitchen-table:close:engineer-patel",
+       "caption_chunk": "Scout,"
+      },
+      {
+       "shot_id": "s7-e",
+       "start_s": 32.61,
+       "duration_s": 1.61,
+       "framing": "medium",
+       "what_the_viewer_sees": "Medium, pulled back: on 2022 he leans back, away from the screen in his hands.",
+       "what_it_adds_beyond_the_words": "The old year turned into a gesture: a customer pulling away from the pitch, so the setback reads as a question of trust rather than a date on a chip.",
+       "action": {
+        "who": "engineer-patel",
+        "verb": "leans back from the screen",
+        "peak_s": 32.73,
+        "peak_word": "2022"
+       },
+       "characters": [
+        {
+         "cast_id": "engineer-patel",
+         "acts_on_words": "in 2022",
+         "verb": "leans back from the table",
+         "objective": "Work out what is on his porch and whether he wants it there.",
+         "obstacle": "All he has is a small doorbell feed at night and no one to ask.",
+         "entrance": "E1",
+         "pose_card_meaning": "think, pulling back",
+         "pose_swaps": [
+          {
+           "at_word": "2022",
+           "at_s": 32.73,
+           "to": "lean-back"
+          }
+         ],
+         "reacts_to": "the year Amazon ended Scout's tests"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "chip-scout",
+         "carries_words": "in 2022",
+         "text_on_screen": "Scout tests ended in 2022"
+        }
+       ],
+       "camera": {
+        "move": "hold, medium",
+        "motivated_by": "Leaning back needs his whole upper body in frame."
+       },
+       "carry_into_next_cut": "Hard cut to the roadside: who is watching the robots now.",
+       "transition": "hard cut, topic turn",
+       "sound": [],
+       "view": "kitchen-table:medium:engineer-patel",
+       "caption_chunk": "in 2022."
+      }
+     ]
+    },
+    {
+     "line_id": "c19",
+     "text": "Safety Ambassadors watch the robots.",
+     "start_s": 34.34,
+     "end_s": 36.32,
+     "accent_word": "watch",
+     "accent_word_s": 35.32,
+     "claim_ids": [
+      "c13"
+     ],
+     "shots": [
+      {
+       "shot_id": "s8-0",
+       "start_s": 34.22,
+       "duration_s": 0.98,
+       "framing": "wide",
+       "what_the_viewer_sees": "A road at the city's edge: a woman stands on site at its shoulder, empty handed, looks down on Safety as the camera dollies in, and nods on Ambassadors.",
+       "what_it_adds_beyond_the_words": "The supervision set in a real place: one person on foot at the side of a road, within sight of the work, so close supervision means a human standing by the machine.",
+       "action": {
+        "who": "lineworker-cole",
+        "verb": "looks down, then nods",
+        "peak_s": 34.34,
+        "peak_word": "Safety"
+       },
+       "characters": [
+        {
+         "cast_id": "lineworker-cole",
+         "acts_on_words": "Safety Ambassadors",
+         "verb": "looks down and nods",
+         "objective": "Keep the test robot safe and moving on a real street.",
+         "obstacle": "The robot works down the road, out of arm's reach, and she has to keep it in sight on foot.",
+         "entrance": "E1",
+         "pose_card_meaning": "stand, on duty",
+         "pose_swaps": [
+          {
+           "at_word": "Safety",
+           "at_s": 34.34,
+           "to": "look:down"
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "chip-watch",
+         "carries_words": "Safety Ambassadors watch",
+         "text_on_screen": "Safety Ambassadors watch"
+        }
+       ],
+       "camera": {
+        "move": "dolly-in, landing on Ambassadors",
+        "motivated_by": "The camera travels from the road to the person the voice is naming."
+       },
+       "carry_into_next_cut": "Cut in on the same axis to her medium, her look still down the road.",
+       "transition": "cut in on axis",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "sensor heartbeat",
+         "file": "assets/sfx/sensor_heartbeat.wav",
+         "at_s": 34.34,
+         "why": "A steady pulse marks her watch over the work on site."
+        }
+       ],
+       "view": "hill-country-road:wide:lineworker-cole",
+       "caption_chunk": "Safety Ambassadors"
+      },
+      {
+       "shot_id": "s8-a",
+       "start_s": 35.2,
+       "duration_s": 1.34,
+       "framing": "medium",
+       "what_the_viewer_sees": "Medium on her: on watch she turns her head and looks left down the road where the robot works, and nods on robots.",
+       "what_it_adds_beyond_the_words": "Her eyeline points the viewer at the work she is there for, a person keeping a machine in sight on foot, not a screen in an office.",
+       "action": {
+        "who": "lineworker-cole",
+        "verb": "follows the robot down the road with her eyes",
+        "peak_s": 35.32,
+        "peak_word": "watch"
+       },
+       "characters": [
+        {
+         "cast_id": "lineworker-cole",
+         "acts_on_words": "watch the robots",
+         "verb": "tracks down the road and nods",
+         "objective": "Keep the test robot safe and moving on a real street.",
+         "obstacle": "The robot works down the road, out of arm's reach, and she has to keep it in sight on foot.",
+         "entrance": "E1",
+         "pose_card_meaning": "stand, watching",
+         "pose_swaps": [
+          {
+           "at_word": "watch",
+           "at_s": 35.32,
+           "to": "look:left"
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "move": "hold, medium",
+        "motivated_by": "Her eyeline down the road is the action."
+       },
+       "carry_into_next_cut": "Her look down the road holds into the close on her face.",
+       "transition": "cut in on her",
+       "sound": [],
+       "view": "hill-country-road:medium:lineworker-cole",
+       "caption_chunk": "watch the robots."
+      }
+     ]
+    },
+    {
+     "line_id": "c20",
+     "text": "Amazon hasn't said how many,",
+     "start_s": 36.66,
+     "end_s": 38.2,
+     "accent_word": "many",
+     "accent_word_s": 37.79,
+     "claim_ids": [
+      "c19"
+     ],
+     "shots": [
+      {
+       "shot_id": "s8-b",
+       "start_s": 36.54,
+       "duration_s": 1.97,
+       "framing": "close",
+       "what_the_viewer_sees": "Close on her: she looks down the road again on Amazon, then shrugs on many.",
+       "what_it_adds_beyond_the_words": "Even the person doing the watching can't give a fleet size, her shrug turning an undisclosed number into an open question with a face on it.",
+       "action": {
+        "who": "lineworker-cole",
+        "verb": "shrugs",
+        "peak_s": 37.79,
+        "peak_word": "many"
+       },
+       "characters": [
+        {
+         "cast_id": "lineworker-cole",
+         "acts_on_words": "how many",
+         "verb": "looks down the road, shrugs",
+         "objective": "Keep the test robot safe and moving on a real street.",
+         "obstacle": "Nobody has said how many robots are out there.",
+         "entrance": "E1",
+         "pose_card_meaning": "stand, unsure",
+         "pose_swaps": [
+          {
+           "at_word": "many",
+           "at_s": 37.79,
+           "to": "shrug"
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "move": "hold, close",
+        "motivated_by": "The shrug is small and needs a close frame."
+       },
+       "carry_into_next_cut": "Hard cut back to the customer, who answers the opt-out with a call.",
+       "transition": "hard cut, reaction",
+       "sound": [],
+       "view": "hill-country-road:close:lineworker-cole",
+       "caption_chunk": "Amazon hasn't said how many,"
+      }
+     ]
+    },
+    {
+     "line_id": "c21",
+     "text": "and customers can opt out.",
+     "start_s": 38.2,
+     "end_s": 39.76,
+     "accent_word": "opt",
+     "accent_word_s": 39.1,
+     "claim_ids": [
+      "c16"
+     ],
+     "shots": [
+      {
+       "shot_id": "s8-c",
+       "start_s": 38.51,
+       "duration_s": 1.69,
+       "framing": "medium",
+       "what_the_viewer_sees": "He raises the painted device on customers, his face turns to talking on opt as he speaks into it, and he nods on out. The Opt out via customer service chip sits in the chip band.",
+       "what_it_adds_beyond_the_words": "The opt-out as an act a customer actually takes, a phone call from a kitchen table, so a viewer sees the route out and that it takes one call.",
+       "action": {
+        "who": "engineer-patel",
+        "verb": "starts talking into the device",
+        "peak_s": 39.1,
+        "peak_word": "opt"
+       },
+       "characters": [
+        {
+         "cast_id": "engineer-patel",
+         "acts_on_words": "customers can opt out",
+         "verb": "raises the device and talks into it",
+         "objective": "Decide for himself whether a robot comes to his door.",
+         "obstacle": "The only way out is a call to customer service.",
+         "entrance": "E1",
+         "pose_card_meaning": "device, deciding",
+         "pose_swaps": [
+          {
+           "at_word": "customers",
+           "at_s": 38.63,
+           "to": "raise"
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "chip-opt",
+         "carries_words": "opt out",
+         "text_on_screen": "Opt out via customer service"
+        }
+       ],
+       "camera": {
+        "move": "hold, medium",
+        "motivated_by": "The device rising needs his whole arm in frame."
+       },
+       "carry_into_next_cut": "He lowers the phone, and the camera widens to the whole kitchen.",
+       "transition": "cut, widening",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "review stamp",
+         "file": "assets/sfx/review_stamp.wav",
+         "at_s": 39.1,
+         "why": "A stamp sound on opt makes the choice register."
+        }
+       ],
+       "view": "kitchen-table:medium:engineer-patel",
+       "caption_chunk": "and customers can opt out."
+      }
+     ]
+    }
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "beat_id": "b6",
+   "summary": "With the doubts and the limits on the table, the test comes down to one question, whether a driver plus a robot beats a driver alone, left open on the doormat.",
+   "lines": [
+    {
+     "line_id": "c22",
+     "text": "Now it has to prove one thing.",
+     "start_s": 40.32,
+     "end_s": 42.3,
+     "accent_word": "prove",
+     "accent_word_s": 41.25,
+     "claim_ids": [
+      "c26",
+      "c11"
+     ],
+     "shots": [
+      {
+       "shot_id": "s9-a",
+       "start_s": 40.2,
+       "duration_s": 1.18,
+       "framing": "wide",
+       "what_the_viewer_sees": "The whole kitchen at night, the man alone at the table, the dark window behind; he looks down on Now and leans back on prove as the camera dollies in.",
+       "what_it_adds_beyond_the_words": "Scale and solitude: one customer in a big dark room after all the arguments, so the open question rests on a single person's front door.",
+       "action": {
+        "who": "engineer-patel",
+        "verb": "leans back in his chair",
+        "peak_s": 41.25,
+        "peak_word": "prove"
+       },
+       "characters": [
+        {
+         "cast_id": "engineer-patel",
+         "acts_on_words": "prove",
+         "verb": "leans back and weighs it",
+         "objective": "Decide whether the robot is worth it.",
+         "obstacle": "The test hasn't proven anything yet.",
+         "entrance": "E1",
+         "pose_card_meaning": "think, weighing",
+         "pose_swaps": [
+          {
+           "at_word": "prove",
+           "at_s": 41.25,
+           "to": "lean-back"
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "move": "dolly-in, landing on prove",
+        "motivated_by": "The camera closes on him as the sentence turns to the stakes."
+       },
+       "carry_into_next_cut": "Cut in on his face, same axis.",
+       "transition": "cut in on axis",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "dominoes click",
+         "file": "assets/sfx/dominoes_click.wav",
+         "at_s": 40.14,
+         "why": "A soft click as he leans back marks the turn to the test."
+        }
+       ],
+       "view": "kitchen-table:wide:engineer-patel",
+       "caption_chunk": "Now it has to prove"
+      },
+      {
+       "shot_id": "s9-a2",
+       "start_s": 41.38,
+       "duration_s": 0.94,
+       "framing": "close",
+       "what_the_viewer_sees": "Close on his face: he looks down on one and a small smile on thing.",
+       "what_it_adds_beyond_the_words": "His expression narrows the whole story to a single measurable result, a hopeful but unconvinced customer, so the test has a judge.",
+       "action": {
+        "who": "engineer-patel",
+        "verb": "looks down, a small smile",
+        "peak_s": 41.5,
+        "peak_word": "one"
+       },
+       "characters": [
+        {
+         "cast_id": "engineer-patel",
+         "acts_on_words": "one thing",
+         "verb": "looks down and half smiles",
+         "objective": "Decide whether the robot is worth it.",
+         "obstacle": "The test hasn't proven anything yet.",
+         "entrance": "E1",
+         "pose_card_meaning": "think, hopeful",
+         "pose_swaps": [
+          {
+           "at_word": "thing",
+           "at_s": 41.82,
+           "to": "expr:smile"
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "move": "hold, close",
+        "motivated_by": "The smile is small and needs a close frame."
+       },
+       "carry_into_next_cut": "Hard cut to the roadside, the person whose watching tests the answer.",
+       "transition": "hard cut, topic turn",
+       "sound": [],
+       "view": "kitchen-table:close:engineer-patel",
+       "caption_chunk": "one thing."
+      }
+     ]
+    },
+    {
+     "line_id": "c23",
+     "text": "Is a driver plus a",
+     "start_s": 42.44,
+     "end_s": 43.81,
+     "accent_word": "plus",
+     "accent_word_s": 43.35,
+     "claim_ids": [
+      "c11"
+     ],
+     "shots": [
+      {
+       "shot_id": "s9-b",
+       "start_s": 42.32,
+       "duration_s": 1.37,
+       "framing": "reverse",
+       "what_the_viewer_sees": "The reverse angle from the window side of the kitchen: he turns his head and looks left toward his front door on driver, and nods once on plus as the camera pushes in.",
+       "what_it_adds_beyond_the_words": "The question put to the one person it is asked for, a homeowner looking toward the door where the answer will be delivered, so the comparison lands on a real porch.",
+       "action": {
+        "who": "engineer-patel",
+        "verb": "looks toward his front door",
+        "peak_s": 43.35,
+        "peak_word": "plus"
+       },
+       "characters": [
+        {
+         "cast_id": "engineer-patel",
+         "acts_on_words": "driver",
+         "verb": "looks toward his front door",
+         "objective": "Weigh the question for his own porch.",
+         "obstacle": "The answer is not in yet.",
+         "entrance": "E1",
+         "pose_card_meaning": "think, weighing",
+         "pose_swaps": [
+          {
+           "at_word": "driver",
+           "at_s": 43.06,
+           "to": "look:left"
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "move": "push-in, landing on plus",
+        "motivated_by": "The camera closes on him as the comparison is set up."
+       },
+       "carry_into_next_cut": "His look toward the front door cuts to the doorbell feed of that door, closing the loop.",
+       "transition": "cut on eyeline",
+       "sound": [],
+       "view": "kitchen-table:reverse:engineer-patel",
+       "caption_chunk": "Is a driver plus a"
+      }
+     ]
+    },
+    {
+     "line_id": "c24",
+     "text": "robot faster than a driver alone?",
+     "start_s": 43.81,
+     "end_s": 45.64,
+     "accent_word": "alone",
+     "accent_word_s": 45.23,
+     "claim_ids": [
+      "c11",
+      "c26"
+     ],
+     "shots": [
+      {
+       "shot_id": "s9-c",
+       "start_s": 43.69,
+       "duration_s": 2.85,
+       "framing": "detail, fisheye doorbell feed",
+       "what_the_viewer_sees": "Back in the doorbell feed of frame 0, changed: the robot stands on the landing with the kraft box on its back, crouches and sets the box on the doormat on driver, then rolls down the steps, speeding up, and its last wheel leaves frame on alone, the box by itself in the lit porch.",
+       "what_it_adds_beyond_the_words": "The ending state of the package: delivered and unattended at the same door the film opened on, while the machine heads back to the van, so the question is left on a real doormat.",
+       "action": {
+        "who": "the robot",
+        "verb": "rolls down the steps and out of frame",
+        "peak_s": 45.23,
+        "peak_word": "alone"
+       },
+       "characters": [
+        {
+         "cast_id": "rivr-robot",
+         "acts_on_words": "robot faster",
+         "verb": "sets the box on the mat, then rolls down the steps and out",
+         "objective": "Get back to the van fast enough to beat a driver alone.",
+         "obstacle": "Stairs going down and a driver who could have walked it.",
+         "entrance": "E1"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "kraft-box",
+         "carries_words": "alone",
+         "text_on_screen": "no text, the box set on the mat on driver and left alone (throughline last state)"
+        }
+       ],
+       "camera": {
+        "move": "locked doorbell lens, the robot leaves it",
+        "motivated_by": "The same fixed camera as frame 0, so the change in the porch is the move."
+       },
+       "carry_into_next_cut": "The empty porch stair loops to frame 0, where the robot is climbing those same steps.",
+       "transition": "loop to frame 0",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "carton roller place",
+         "file": "assets/sfx/carton_roller_place.wav",
+         "at_s": 44.93,
+         "why": "The carton landing on the mat on driver marks the delivery made."
+        }
+       ],
+       "view": "doormat",
+       "caption_chunk": "robot faster than a driver alone?"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "thinking_music",
+  "in_at_frame": 0,
+  "ending": "The track's own phrase ending is placed on the last frame under the doormat shot, never a fade of a sustained section.",
+  "edits_on_downbeats": true
+ },
+ "ending": {
+  "last_line_id": "c24",
+  "loops_to_frame_0": "The last frame is the doorbell feed of the same porch with the box alone and the stairs empty; frame 0 is that feed with the robot climbing those stairs, so the loop replays the delivery."
+ },
+ "length_s": 46.54,
+ "room": {
+  "rounds": [
+   {
+    "notes": [
+     {
+      "role": "naive_viewer",
+      "at": "2.5s",
+      "rubric": "H3",
+      "note": "The voice says the robot is climbing porch steps on four legs as the picture cuts to a man in a kitchen; the title band covered the robot, so muted at 3s the climb and the stakes were unclear."
+     },
+     {
+      "role": "naive_viewer",
+      "at": "4.4s",
+      "rubric": "P5",
+      "note": "Amazon and Rivr's robot are named over the hoodie man reading a tablet from 4.4s to 8.3s; the robot is not on screen and the man is never named."
+     },
+     {
+      "role": "naive_viewer",
+      "at": "16.5s",
+      "rubric": "P7",
+      "note": "The driver sorting the next stop plays over a split panel with no visible driver; muted, it is unclear who the robot frees up."
+     },
+     {
+      "role": "naive_viewer",
+      "at": "30.6s",
+      "rubric": "P5",
+      "note": "Amazon ending the Scout tests in 2022 plays over a tiny figure of the same man in a kitchen; Scout never appears and nothing shows a test ending."
+     },
+     {
+      "role": "naive_viewer",
+      "at": "34.3s",
+      "rubric": "P7",
+      "note": "The Safety Ambassador stands alone on a rural road looking at a device with no robot in frame; muted, it is unclear she is watching robots."
+     },
+     {
+      "role": "naive_viewer",
+      "at": "42.4s",
+      "rubric": "H5",
+      "note": "The closing question compares a driver plus a robot against a driver alone, but the picture is only stairs and a box; no driver face is in that frame."
+     },
+     {
+      "role": "critic_a",
+      "at": "0.00s, s1-a frame 0",
+      "rubric": "H1",
+      "note": "Frame 0 shows the hook band typing in and covering the top of the robot, with the empty doormat filling the lower half. Push the feed in so the robot fills a third of the frame under the band."
+     },
+     {
+      "role": "critic_a",
+      "at": "0.00 to 3.00s, s1-a",
+      "rubric": "H3",
+      "note": "By 3.0s a muted viewer sees no package on the robot because the band hides it, and the Austin chip arrives only at 3.25s. Draw the kraft box visible from frame 0."
+     },
+     {
+      "role": "critic_a",
+      "at": "9.06 to 10.90s, s2-c",
+      "rubric": "P3",
+      "note": "Nothing moves while the voice says the robot rolls; the diagram robot sits still and the shot cuts before the roll. Roll it from 'flat' with the wheels spinning, peaking on 'rolls'."
+     },
+     {
+      "role": "critic_a",
+      "at": "21.07 to 25.80s, s6-b",
+      "rubric": "R1",
+      "note": "A 4.73s locked hold on the simulator grid, over the 4.0s limit. Push in on the clean try and land on 'real' as the REAL DELIVERIES panel rises."
+     },
+     {
+      "role": "critic_a",
+      "at": "29.70 to 43.69s, s7-c to s9-b",
+      "rubric": "R9",
+      "note": "The robot is off screen for 14 seconds and the man shakes his head three times in six seconds; add concrete pictures in the middle and cut the repeated head shakes."
+     },
+     {
+      "role": "critic_a",
+      "at": "29.73 to 31.87s, s7-c",
+      "rubric": "C10",
+      "note": "The wide kitchen shot makes the man a tiny figure and his head shake is invisible at phone size. Make it a closer framing where the action reads."
+     },
+     {
+      "role": "critic_b",
+      "at": "s4-b, 16.11 to 19.14s",
+      "rubric": "C3",
+      "note": "The robot slides into the split frame on a timer, the box set-down misses 'next', and the arm swings on a sine loop. Start the robot at the door, tie the set-down to 'next stop' and one shelf lift to 'sorts'."
+     },
+     {
+      "role": "critic_b",
+      "at": "shot_plan cast cues, all stage shots",
+      "rubric": "C4",
+      "note": "Stage shots carry three or four cues each, some on filler words like 'it', 'has', 'the' and 'could'; that reads as timed swaps. Keep cues on content words."
+     },
+     {
+      "role": "critic_b",
+      "at": "engineer-patel, s1-b to s9-a2",
+      "rubric": "C2",
+      "note": "The man is named as customers only at 38.2s yet is on screen from 2.22s, and s2-c cuts before its roll peaks on 'rolls'. Run the legs shot through 'rolls' and ground his reactions in the feed."
+     },
+     {
+      "role": "critic_b",
+      "at": "lineworker-cole, s8-0, s8-a, s9-b",
+      "rubric": "C1",
+      "note": "On 'Safety Ambassadors watch the robots' she reads a tablet on an empty road, so the verb watch has no object. Put her look on the work, down the road."
+     },
+     {
+      "role": "critic_b",
+      "at": "s1-a, s3-a, s9-c, s2-c",
+      "rubric": "P4",
+      "note": "The hook band, the FRONT DOOR feed label and three texts in s2-c carry no spoken words; A WHEEL ON EACH duplicates the chip. Cut the extra stencil and settle the porch geography."
+     },
+     {
+      "role": "critic_b",
+      "at": "beats b1 and b5 link_to_next",
+      "rubric": "S2",
+      "note": "b1 to b2 is labelled THEREFORE but naming Amazon does not follow from the climb, and b6's summary claims the Ambassadors answer the skeptics. Label the links honestly and drop the unsupported 'So'."
+     },
+     {
+      "role": "fact_checker",
+      "at": "25.68 to 28.1s, s7-a chip",
+      "rubric": "fact",
+      "note": "The chip SKEPTICS SAY SLOWER DRIVERS drops 'could' from c26 and states a possible effect as fact. Change it to 'May slow drivers, skeptics say'."
+     },
+     {
+      "role": "fact_checker",
+      "at": "28.14 to 29.6s, s7-b",
+      "rubric": "fact",
+      "note": "The robot shoves the floor stack and the parcels topple; no source says the robot moves packages. Redraw as the robot parked taking floor space with the kraft box squeezed in the stack."
+     },
+     {
+      "role": "fact_checker",
+      "at": "20.96 to 25.7s, s6-b",
+      "rubric": "fact",
+      "note": "Every simulator cell is drawn as a staircase, which puts the cut stairs claim back. Replace the stair profiles with plain ground and keep the tumbles and the one clean try."
+     },
+     {
+      "role": "fact_checker",
+      "at": "34.22 to 36.5s, s8-0 and s8-a",
+      "rubric": "fact",
+      "note": "The Ambassador alone on a roadside watching a device suggests remote monitoring, which no source says; c13 says close supervision. Show her on site watching the work, never holding a controller."
+     }
+    ],
+    "responses": [
+     {
+      "note": 1,
+      "decision": "accept",
+      "reason": "The robot is now lower and larger in the feed with the box riding its back, clear of the band from frame 0."
+     },
+     {
+      "note": 2,
+      "decision": "counter",
+      "reason": "The robot's body plan is drawn on the very next phrase at 7.5s; the reaction shots stay because the man is the 'you' of the hook, whose porch it is."
+     },
+     {
+      "note": 3,
+      "decision": "accept",
+      "reason": "The driver's arm now lifts a box onto the next stop's shelf on 'sorts', and the robot sets this stop's box down on 'next stop'."
+     },
+     {
+      "note": 4,
+      "decision": "counter",
+      "reason": "Coded drawings are at the one third ceiling; the Scout tests ended in 2022 chip names it on screen and the man's worried face carries it."
+     },
+     {
+      "note": 5,
+      "decision": "accept",
+      "reason": "She no longer reads a device; she stands on site and looks down the road at the work on 'watch'."
+     },
+     {
+      "note": 6,
+      "decision": "counter",
+      "reason": "The driver's hands carry one side of the comparison in the bay and split shots; the payoff returns to the opening frame as the loop the playbook asks for."
+     },
+     {
+      "note": 7,
+      "decision": "accept",
+      "reason": "The feed is pushed in and the robot now fills the lower frame under the band; the band itself is shared engine chrome this episode cannot change."
+     },
+     {
+      "note": 8,
+      "decision": "accept",
+      "reason": "The kraft box rides visibly on the robot's back from frame 0; the chip timing is the engine's and stays."
+     },
+     {
+      "note": 9,
+      "decision": "accept",
+      "reason": "The diagram robot now rolls from 'flat' with spinning wheels and the roll peaks on 'rolls'."
+     },
+     {
+      "note": 10,
+      "decision": "accept",
+      "reason": "A push in on the clean try now lands on 'real' as the REAL DELIVERIES panel rises, splitting the hold."
+     },
+     {
+      "note": 11,
+      "decision": "accept",
+      "reason": "The head shakes are cut to one; s7-c now looks down, s7-d turns worried and s7-e sits back, three different actions."
+     },
+     {
+      "note": 12,
+      "decision": "accept",
+      "reason": "s7-c is now a medium push in that lands on 'ended', so the action reads at phone size."
+     },
+     {
+      "note": 13,
+      "decision": "accept",
+      "reason": "The robot starts at the door, the set-down is tied to 'next stop' and the shelf lift to 'sorts'; the sine loop is gone."
+     },
+     {
+      "note": 14,
+      "decision": "accept",
+      "reason": "Every cue on a filler word is removed; the remaining cues sit on content words to keep the acting check alive."
+     },
+     {
+      "note": 15,
+      "decision": "counter",
+      "reason": "The on-screen hook asks about your porch steps, which casts him as the homeowner, and every reaction before c21 is tied to the doorbell feed in his hand; the legs shot now runs through 'rolls' as asked."
+     },
+     {
+      "note": 16,
+      "decision": "accept",
+      "reason": "Her look now lands down the road on 'watch' and she holds no device."
+     },
+     {
+      "note": 17,
+      "decision": "counter",
+      "reason": "The FRONT DOOR tag names the camera's place, with the camera at the door looking down the steps; the duplicate A WHEEL ON EACH stencil is cut."
+     },
+     {
+      "note": 18,
+      "decision": "accept",
+      "reason": "Relabelled: the climb and the body plan are now one beat, linked BUT to the step-up; the skeptics, Scout, the Ambassadors and the opt out are one beat of doubts and limits, so no summary claims the Ambassadors answer the skeptics."
+     },
+     {
+      "note": 19,
+      "decision": "accept",
+      "reason": "The chip now reads May slow drivers, skeptics say."
+     },
+     {
+      "note": 20,
+      "decision": "accept",
+      "reason": "The robot now rolls in and parks, the boxes pack tight and the kraft box is outlined; no shove and no topple."
+     },
+     {
+      "note": 21,
+      "decision": "accept",
+      "reason": "The simulator cells now show rough plain ground with no stairs; the tumbles and one clean try remain."
+     },
+     {
+      "note": 22,
+      "decision": "accept",
+      "reason": "She now stands on site with no device and looks down the road at the work, never holding a controller."
+     }
+    ],
+    "judge": {
+     "items": {
+      "H1 frame 0 finished and meaningful (hard)": {
+       "yes": true,
+       "evidence": "Frame 0.00 s: the doorbell feed with the blue robot mid climb on the stairs, kraft box on its back; reads at a glance. The hook band is typing (WHO) but the picture under it is complete."
+      },
+      "H2 music at frame 0, first word by 0.3 s (hard)": {
+       "yes": true,
+       "evidence": "stem_music.wav first 0.2 s mean -17 dB, fade_in_s 0.167 (5 frames) in mix.json; first word In starts 0.18 s in words.json."
+      },
+      "H3 stake in words and picture by 3.0 s (hard)": {
+       "yes": true,
+       "evidence": "By 2.34 s the voice has said In Austin, a delivery is climbing porch steps and frames 0.0 to 2.2 s show the robot carrying a box up a porch under WHO JUST CLIMBED YOUR PORCH STEPS. A muted viewer can say a delivery robot is climbing a home's steps. Passes narrowly: four (3.24 s) and the Austin chip (about 3.3 s) land after 3.0 s."
+      },
+      "S2 no two AND THEN links in a row (hard)": {
+       "yes": true,
+       "evidence": "link_to_next is BUT, THEREFORE, BUT, BUT, THEREFORE, null. No AND THEN label. The b4 to b5 THEREFORE reads as and-then (see the scored link item), but it is only one, not two in a row."
+      },
+      "P1 every phrase has a shot and every shot a phrase (hard)": {
+       "yes": true,
+       "evidence": "Lines c1 to c24 each carry at least one shot, and every shot sits under a line."
+      },
+      "P2 key action within 0.5 s of accent word (hard)": {
+       "yes": true,
+       "evidence": "Each line has a shot whose peak_s matches its accent_word_s, e.g. s3-a 12.78 on steps and s7-d 31.86 on Scout. Animatic gap: s4-a's planned peak (robot rolls out the rear door on door, 15.97 s) never plays. Frames 15.50 and 15.97 show it still parked in the bay. The meaning arrives with the cut to the split at about 16.1 s, within 0.5 s, so this is not a hard fail."
+      },
+      "P4 every on-screen element names its words (hard)": {
+       "yes": true,
+       "evidence": "Every props_and_labels entry names carries_words. The hook band and the FRONT DOOR tag are tied to the hook and the c1 phrase, and the duplicate stencil was cut."
+      },
+      "P7 sound-off test (hard)": {
+       "yes": true,
+       "evidence": "Muted, the chips AMAZON SAYS SMALL-SCALE TEST, DRIVER STAYS IN THE VAN and MAY SLOW DRIVERS, SKEPTICS SAY, plus the robot, van and split pictures, tell a viewer what changed and who it touches. Passes, but only just (see the scored sound-off item)."
+      },
+      "C1 verb, objective, obstacle on every appearance (hard)": {
+       "yes": true,
+       "evidence": "Every characters[] entry has acts_on_words, verb, objective, obstacle and entrance filled. Whether they make sense together is scored below."
+      },
+      "C2 character is the subject or visibly reacting to it (hard)": {
+       "yes": false,
+       "evidence": "s9-b, 42.32 to 43.69 s, line c23 Is a driver plus a. lineworker-cole is neither the driver nor the robot and has nothing to react to: frames 42.60 and 43.50 show an empty country road with no van, driver or robot in frame. The plan's own adds field admits she looks toward a van that isn't in frame. Her role is a Safety Ambassador (c13, safety monitoring), not the person who measures speed."
+      },
+      "C4 pose holds until new information, no timed swaps (hard)": {
+       "yes": true,
+       "evidence": "pose_swaps sit on content words: four, testing, boxy, learns, Skeptics, ended, Scout, 2022, Safety, watch, many, customers, prove, thing, driver. The filler-word cues were removed. s3-b's swap on At (10.98 s) is the weakest, but At opens the new curb information."
+      },
+      "M1 no linear easing on position, scale or rotation (hard)": {
+       "yes": false,
+       "evidence": "video-engine/src/daily/episodes/2026-12-16/PorchLegsFilm.tsx lines 341 to 343, s6-b simulator grid at 20.96 to 25.68 s: climb = clamp01(u / 0.35) and dx = 50 * fall drive the tumbling robot copies' translate with no easing. That is linear interpolation on a character's position."
+      },
+      "A1 -14 LUFS plus or minus 1, true peak at or below -1 dBTP (hard)": {
+       "yes": true,
+       "evidence": "ffmpeg ebur128 on roughcut.mp4: I -14.2 LUFS, true peak -1.7 dBFS."
+      },
+      "A2 music in from frame 0, fade at most 6 frames (hard)": {
+       "yes": true,
+       "evidence": "mix.json music_bus fade_in_s 0.167 (5 frames at 30 fps). Bed audible at 0.0 s."
+      },
+      "A3 voice 12 to 15 LU over music, never under 9 in a 3 s window (hard)": {
+       "yes": false,
+       "evidence": "Short-term (3 s) ebur128 of stem_voice.wav against stem_music.wav, in windows where the voice speaks at least 1.5 s: median 7.4 LU and minimum 0.1 LU at 36.6 s. The gap stays under 3 LU from about 34.0 to 43.0 s (e.g. 34.5 s 1.1 LU, 40.5 s 0.8 LU, 42.5 s 0.1 LU) and under 9 LU over most of the film. Around 36 s the sfx bus is silent, so this is the music bed itself. The stems sum to mix.wav to within 2e-5 RMS. mix.json's voice_over_music_db 15.11 does not describe the shipped stems."
+      },
+      "A5 at most three sources while voice speaks (hard)": {
+       "yes": true,
+       "evidence": "sfx_events.json has 18 one-second effects, none overlapping another while the voice speaks. 12.78 and 13.70 overlap only in the 13.58 to 13.82 voice gap."
+      },
+      "A7 effect within 1 frame of its visual event (hard)": {
+       "yes": false,
+       "evidence": "s4-a carton roller place fires at 13.70 s to mark the box landing on the robot's back, but frames 13.75 to 14.50 show the box still in the reaching arm. It settles on the robot at about 14.6 s, roughly 27 frames late. Also library_open at 19.08 s (a page opening) and screen_door at 44.93 s have no matching visual event: no page or book in s6-a, and no screen door in the s9-c feed."
+      },
+      "A9 last 2 s hold the track's real ending (hard)": {
+       "yes": true,
+       "evidence": "scripts/mix.py music_bus backtimes the bed so the track's last loud sample (music_bed.wav decays to -180 dB by 194.1 s of 195.9 s) lands on the cut's last frame. This is not a fade of a sustained section."
+      },
+      "T1 captions word for word, first word to last, within 2 frames (hard)": {
+       "yes": true,
+       "evidence": "captions.json cues c1 0.18 s to c24 45.64 s come from recognizer word times and match vo_script.txt word for word. Rendered pages track the words in frames 0.50 to 45.60."
+      },
+      "T2 at most 20 cps, 2 lines, 0.5 s per chunk (hard)": {
+       "yes": false,
+       "evidence": "captions.json cue c10 'while the driver sorts the' is 26 characters over 16.23 to 17.44 s, which is 21.5 characters a second, over the 20 cps limit. Cues c9 (44 chars), c13 (41) and c14 (40) can't fit 2 lines of about 20 characters as written. The renderer re-pages them."
+      },
+      "T4 all text inside x 120 to 900, y 240 to 1248 (hard)": {
+       "yes": false,
+       "evidence": "Measured on the 540x960 animatic and doubled to 1080x1920. The hook band text WHO JUST CLIMBED YOUR PORCH STEPS spans x 76 to 740 and starts at y 236 (frame 1.50 s). The source chips (AMAZON SAYS SMALL-SCALE TEST, frame 4.70 s) start at x 78. Both sit left of the x 120 safe line, and the hook text also crosses y 240."
+      },
+      "T5 text at least 48 px, captions 60 to 72, contrast 4.5 (hard)": {
+       "yes": true,
+       "evidence": "The chip stencil cap height is about 40 px at 1080 (font about 55 px). Captions are white on a dark plate at about 60 px. The FRONT DOOR feed tag is the smallest text, near the floor but readable."
+      },
+      "L1 last line is the payoff, cut on it, no outro (hard)": {
+       "yes": true,
+       "evidence": "The last word, alone?, ends at 45.64 s and the cut ends at 46.57 s on the doorbell feed with the box alone on the mat. No card, no follow line, no fade to black."
+      },
+      "Detector 1 visuals picked for the words, landing within 0.5 s (hard)": {
+       "yes": true,
+       "evidence": "Each shot names its words and its peak sits on the accent word in the plan. The s4-a miss is covered by the cut to the split on door (see P2)."
+      },
+      "Detector 2 character doing nothing the words describe (hard)": {
+       "yes": false,
+       "evidence": "s9-b, 42.32 to 43.69 s: lineworker-cole looks down an empty road while the voice says Is a driver plus a. She does nothing the words describe, and no driver or robot is in frame. It is the same failure as C2."
+      },
+      "Detector 4 frozen shots (hard)": {
+       "yes": true,
+       "evidence": "Frames two apart, 135x240 grayscale: no 1 s window has a median absolute frame difference under 0.27 (lowest at 26.0 s, 30.5 s and 38.0 s). No still run reaches 30 frames."
+      },
+      "Detector 9 scenes are cards, not causes (hard)": {
+       "yes": true,
+       "evidence": "Five of six links are labelled BUT or THEREFORE and most read causally: climb BUT stairs, THEREFORE step up, THEREFORE the van handoff. Not most and-then."
+      },
+      "Fact flags open (hard)": {
+       "yes": true,
+       "evidence": "runs/2026-12-16/fact_check.json: signed, open_flags 0. All four room fact notes (19 to 22) were accepted and are visible in the cut: the May slow drivers chip at 25.3 s, the robot parked without shoving at 28.3 s, flat rough ground in the simulator at 22.0 s, and no device in the Ambassador's hands at 34.0 s. No open flag."
+      },
+      "Hook: passes all four hook-test questions (8)": {
+       "yes": true,
+       "evidence": "Frames 0, 15, 45, 90 (0.0, 0.5, 1.5, 3.0 s) and the first 3 s of script. Q1: a delivery robot is climbing someone's porch steps in Austin. Q2: a machine, not a person, may soon bring Austin packages to your own door. Q3: who or what is this, and why is it on the steps? Q4: frame 0 shows a big blue robot carrying a box, in motion."
+      },
+      "Hook: concrete noun in the hook line (3)": {
+       "yes": true,
+       "evidence": "c1 to c3 'In Austin, a delivery is climbing porch steps on four legs' names porch steps, legs and Austin."
+      },
+      "Hook: question answered at the named second (3)": {
+       "yes": true,
+       "evidence": "hook_answered_at_s 6.39: robot is spoken at about 6.4 s in c5 'a boxy robot from Rivr' (boxy 6.02 s). The picture at that second is the man reading a tablet. The drawn robot only returns at 7.51 s."
+      },
+      "Hook: first visual change by 1.5 s (3)": {
+       "yes": false,
+       "evidence": "The shot list's first cut is s1-a to s1-b at 2.22 s. 0.0 to 2.22 s is one locked doorbell shot. The robot moves inside it, but no visual change (cut, reveal or new element beyond the typing band) lands by 1.5 s."
+      },
+      "Hook: nothing off-hook in the first 3 s (3)": {
+       "yes": true,
+       "evidence": "0 to 3 s holds only the feed, the robot and box, the hook band, the FRONT DOOR tag and, from 2.22 s, the startled homeowner. All of it is on the hook."
+      },
+      "Story: every link BUT or THEREFORE (5)": {
+       "yes": false,
+       "evidence": "b4 to b5 is labelled THEREFORE, but the skeptics, Scout, the Ambassadors and the opt-out do not follow from Rivr learning in simulators. b5's own summary is a list joined by and (skeptics, Scout, ambassadors, opt-out), so it is and-then under a THEREFORE label."
+      },
+      "Story: stake line present (3)": {
+       "yes": true,
+       "evidence": "c15 to c16 'Skeptics say it could slow efficient drivers and eat van space' and c23 to c24 'Is a driver plus a robot faster than a driver alone?' name who gains or loses: drivers and the delivery itself."
+      },
+      "Story: one new fact per sentence (3)": {
+       "yes": false,
+       "evidence": "vo_script.txt sentence 8, 'Now it has to prove one thing.', is a preview line with no new fact (S4). Sentence 7, 'Amazon hasn't said how many, and customers can opt out.', carries two facts."
+      },
+      "Story: key idea chose among three metaphors (4)": {
+       "yes": false,
+       "evidence": "Neither scene_plan.json nor brief.json records three visual metaphor candidates for the key idea (the van and door handoff) or a written reason for the pick. 'metaphor' appears 0 times."
+      },
+      "Picture and words: every shot adds something beyond its words (6)": {
+       "yes": false,
+       "evidence": "s9-b (42.32 to 43.69 s) shows neither the driver nor the robot of 'a driver plus a robot'. s2-a and s2-b (4.38 to 7.51 s) put 'Amazon is testing it, a boxy robot from Rivr' on a face reading the back of a tablet, so the named robot is off screen. The plan says phone, the render shows a tablet."
+      },
+      "Picture and words: no line over 3 s without a change (4)": {
+       "yes": true,
+       "evidence": "The longest lines are c8 (2.60 s), c9 (2.41 s) and c13 (2.13 s). No line runs past 3 s, and every shot holds live motion."
+      },
+      "Picture and words: one signal per key word (3)": {
+       "yes": false,
+       "evidence": "Several signals fire at once. On four (3.24 s): the surprised pose swap, the servo sfx, the push-in and the Austin chip arriving about 3.3 s. On Scout (31.86 s): the worried pose swap, the Scout chip landing and the paper photo slide sfx, all on the same word."
+      },
+      "Picture and words: adjacent pairs carry meaning (4)": {
+       "yes": false,
+       "evidence": "s9-a2 to s9-b (41.38 to 43.69 s): a smiling homeowner cut to a hard-hatted woman on an empty road. The plan's stated meaning, her watching produces the answer, is not supported by c13 (Ambassadors monitor safety), so the pair means nothing that is true. s8-c to s9-a is the same man, medium to wide, with nothing the two say together."
+      },
+      "Picture and words: sound-off test passes with ease (3)": {
+       "yes": false,
+       "evidence": "Muted, 34.2 to 38.5 s is a woman in a lineworker hard hat and tool belt on an empty Hill Country road. No robot is ever in her frames, so 'watch the robots' rests on the chip. At 38.5 to 39.8 s the opt-out reads as a man talking at a tablet held at his chest: the plan's phone to the ear never happens. The driver is a disembodied tube arm from the frame edge (13.75 to 18.6 s)."
+      },
+      "Characters: verb, objective and obstacle make sense together (5)": {
+       "yes": false,
+       "evidence": "s2-c: rivr-robot's verb is 'holds its stance while each wheel is ringed', effectively an idle, with obstacle 'Porch stairs' on a flat diagram. s4-b: rivr-robot acts_on_words 'while'. s7-a to s7-e: engineer-patel keeps 'All he has is a small doorbell feed' as his obstacle while he reacts to skeptics and Scout. s8-c: the verb 'raises the phone to his ear' is not performed at 38.8 or 39.5 s."
+      },
+      "Characters: entrances E1 to E6 that fit their use (3)": {
+       "yes": true,
+       "evidence": "Every appearance is E1, already mid-action. Frames confirm no slide-ins: the man is seated and in pose from each cut, and the woman is on her mark at 34.0 s."
+      },
+      "Characters: recurring character used only for its job (3)": {
+       "yes": false,
+       "evidence": "cast casts engineer-patel, an engineer, as a homeowner and lineworker-cole as an Amazon Safety Ambassador. She wears a lineworker's hard hat, hi-vis vest and tool belt (frames 34.0 to 43.5 s), a costume for a job she doesn't have here. Library characters are used outside their cards' jobs."
+      },
+      "Characters: moving holds, one focal motion at a time (4)": {
+       "yes": false,
+       "evidence": "C11 breaks on four (3.24 s): the pose swap, the push-in landing and the Austin chip entrance fall within 6 frames. On Scout (31.86 s), the pose swap and the chip landing coincide. The box on the climbing robot bobs on a perpetual sine (PorchLegsFilm.tsx box={4 * Math.sin(t * 5)}, and 2 * Math.sin(t * 4) in s2-c)."
+      },
+      "Cuts and motion: shot lengths vary, with one named payoff hold (4)": {
+       "yes": false,
+       "evidence": "Shot lengths vary (0.87 s to 4.72 s), but no shot is named as the payoff hold (R3). s9-c, the payoff, runs 2.85 s with no hold field or note."
+      },
+      "Cuts and motion: at least half of cuts carry something (4)": {
+       "yes": true,
+       "evidence": "Of 23 cuts, about 15 name an eyeline, action, face or on-axis anchor in carry_into_next_cut, and 5 more are named topic turns. Frames bear out the eyeline cuts (man looks down, cut to feed at 12.13 s)."
+      },
+      "Cuts and motion: at most 1 in 4 shots ambient-only (4)": {
+       "yes": true,
+       "evidence": "No shot is drift-only. Every shot has a person or the robot acting, or diagram elements moving on words."
+      },
+      "Cuts and motion: J or L cuts at scene changes (3)": {
+       "yes": false,
+       "evidence": "The scene changes at 28.14 s (kitchen to van), 29.58 s (van to kitchen), 34.22 s (kitchen to road), 38.51 s (road to kitchen), 42.32 s (kitchen to road) and 43.69 s (road to feed) have no sound leading or carrying over. Only 4.38, 19.14, 25.68 and 40.20 s have an sfx lead of 2 frames or more."
+      },
+      "Sound: effects 4 to 8 per 45 s, each with a reason (4)": {
+       "yes": false,
+       "evidence": "sfx_events.json has 18 effects in 46.57 s, more than twice the 4 to 8 range. Its 'what' fields are stale against the plan, e.g. s6-snd1 'opens his laptop and it types HOW IT LEARNS' for a shot with no laptop."
+      },
+      "Sound: music edits on downbeats and a real ending (3)": {
+       "yes": false,
+       "evidence": "The real ending lands (A9 yes). The film still enters the 196 s track at a point set by sample count (backtimed), with no BPM in plan.music and no beat grid, so the plan's edits_on_downbeats true is unverified."
+      },
+      "Sound: pace 160 to 185 wpm with a pause before the payoff (3)": {
+       "yes": false,
+       "evidence": "133 words over 0.18 to 45.64 s is 175.5 wpm, in range. The pause before the payoff line c22 (39.76 to 40.32 s) is 0.56 s, shorter than the gaps after 2022 (0.98 s), deliveries (0.72 s) and van (0.70 s). No long pause before the payoff."
+      },
+      "Ending: loops to frame 0 (3)": {
+       "yes": true,
+       "evidence": "The last frame, 46.40 s, is the same FRONT DOOR doorbell feed and stairs as frame 0, now with the box alone on the mat and the stairs empty. Frame 0 has the robot climbing those steps with that box."
+      },
+      "Ending: length within L3 (2)": {
+       "yes": false,
+       "evidence": "length_s 46.54 is outside the 20 to 35 s default. The 45 to 60 s band needs a measured 3 s hold of 70% or more, and the plan cites none."
+      }
+     },
+     "score": 38,
+     "hard_fails": [
+      "C2: s9-b 42.32 to 43.69 s, lineworker-cole on 'Is a driver plus a' with no driver or robot to react to",
+      "Detector 2: same shot, character doing nothing the words describe",
+      "M1: PorchLegsFilm.tsx lines 341 to 343, simulator tries translate linearly",
+      "A3: voice over music under 9 LU, median 7.4 LU, down to 0.1 LU at 36.6 s",
+      "A7: carton place sfx at 13.70 s, box lands about 14.6 s; library_open 19.08 s and screen_door 44.93 s have no visual event",
+      "T2: caption cue c10 at 21.5 characters a second",
+      "T4: hook band text from x 76 and y 236, chips from x 78 (1080 scale), outside x 120 to 900"
+     ]
+    }
+   },
+   {
+    "notes": [
+     {
+      "role": "critic_b",
+      "at": "s9-c, 43.69 to 45.64s (sfx at 44.93s)",
+      "rubric": "A7",
+      "note": "The carton set-down sound plays at 44.93s but the box has been on the mat since the cut, and the robot vanishes mid frame instead of rolling out. Open on the robot with the box, set it down at 44.93s and roll it off frame on 'alone'."
+     },
+     {
+      "role": "critic_b",
+      "at": "scene_plan c23 s9-b characters, storyboard s9-mat emotion",
+      "rubric": "C1",
+      "note": "The plan still lists lineworker-cole in s9-b and the s9-mat event still names the Ambassador; engineer-patel now plays the shot with no C1 fields. Write his acts_on_words, verb, objective and obstacle for 'driver' and match the c24 robot verb to the drawn exit."
+     },
+     {
+      "role": "critic_b",
+      "at": "shot_plan cues s1-b, s2-b, s8-0, s8-a, s9-a, s9-a2",
+      "rubric": "C6",
+      "note": "Shot plan cues carry two to four actions per sentence while the scene plan lists one swap; in c19 the cue on 'watch' repeats a look already held since 'Safety'. Cut to one swap per sentence and put c19's change on 'watch'."
+     },
+     {
+      "role": "critic_b",
+      "at": "s8-a, 35.20 to 36.54s",
+      "rubric": "C2",
+      "note": "She looks off frame but the road behind her is empty, so 'watch the robots' has nothing to watch. Draw the blue robot small in the far road layer where her eyeline lands, or cut to the robot from her position."
+     }
+    ],
+    "responses": [
+     {
+      "note": 1,
+      "decision": "accept",
+      "reason": "s9-c now opens on the robot on the landing with the box on its back; it crouches and sets the box on the mat on 'driver' and rolls down the steps, speeding up, out of frame on 'alone'."
+     },
+     {
+      "note": 2,
+      "decision": "accept",
+      "reason": "The plan's s9-b entry is rewritten for engineer-patel looking toward his front door on 'driver', the s9-mat event now describes the set-down and exit, and the c24 robot verb matches the drawn exit."
+     },
+     {
+      "note": 3,
+      "decision": "counter",
+      "reason": "The extra cues are moving holds, nods and looks rather than pose swaps, and the measured acting check on the cut fails without them, as the December 11th film proved; c19 now changes on 'watch' (look down on 'Safety', look left on 'watch')."
+     },
+     {
+      "note": 4,
+      "decision": "counter",
+      "reason": "The stage sets are painted plates that cannot carry a coded robot, and coded shots already sit at the one third ceiling; her eyeline down the road on 'watch' carries on site supervision, which is what the fact check required."
+     }
+    ]
+   },
+   {
+    "notes": [
+     {
+      "role": "critic_a",
+      "at": "7.51 to 10.86s, s2-c and s2-c-cont",
+      "rubric": "R1",
+      "note": "The diagram robot stays nearly centred and only drifts about 40 px by 10.8s, so nothing rolls on 'flat' or peaks on 'rolls'. Drive it across the ground line from 9.06s at full speed by 10.46s with visible wheel spin."
+     },
+     {
+      "role": "critic_a",
+      "at": "29.58 to 43.69s, s7-c through s9-b",
+      "rubric": "R9",
+      "note": "The robot is off screen for 14.1s; s7-c to s7-e read as one held chin-in-hand pose and s7-e's sit-back never happens because he stands. Put the robot in that stretch or cut from her eyeline to the robot."
+     },
+     {
+      "role": "critic_a",
+      "at": "38.51 to 40.20s, s8-c",
+      "rubric": "P2",
+      "note": "The planned phone-to-ear on 'opt' never plays; he holds the tablet at his chest, and the SAFETY AMBASSADORS WATCH chip overlaps his first frames. Draw a real opt-out action landing on 39.10."
+     },
+     {
+      "role": "critic_a",
+      "at": "0.00s, s1-a frame 0",
+      "rubric": "H1",
+      "note": "Frame 0 is still an inset card with navy margins, the robot about a fifth of the frame height and the empty mat larger than it. Scale the feed to full width so the robot and box fill a third of the frame."
+     }
+    ],
+    "responses": [
+     {
+      "note": 1,
+      "decision": "accept",
+      "reason": "The diagram robot now starts at the left on 'On' and rolls about 480 px across the ground line with spinning wheels, arriving on 'rolls'."
+     },
+     {
+      "note": 2,
+      "decision": "counter",
+      "reason": "Coded drawings sit at the one third ceiling and the painted sets cannot carry the robot; the stretch is the film's test, carried by the skeptics, Scout and supervision labels on faces, and the robot returns for the payoff."
+     },
+     {
+      "note": 3,
+      "decision": "counter",
+      "reason": "The library has no phone-to-ear pose and the phone prop renders blank on this set; his raise on 'customers' and talking face on 'opt' carry the action, and the chip timing is shared engine chrome."
+     },
+     {
+      "note": 4,
+      "decision": "accept",
+      "reason": "The feed card is now full width and the hook robot is larger and lower, with the box riding on its back from frame 0."
+     }
+    ],
+    "judge": {
+     "items": {
+      "H1 frame 0 finished and meaningful (hard)": {
+       "yes": true,
+       "evidence": "Round 3 animatic, frame 0.00 s: the doorbell feed now runs full width, with the blue robot large and mid climb and the kraft box on its back, under the hook band as it starts to type. It reads in a glance."
+      },
+      "H2 music at frame 0, first word by 0.3 s (hard)": {
+       "yes": true,
+       "evidence": "stem_music.wav first 0.2 s mean -17 dB, fade_in_s 0.167 (5 frames) in mix.json; first word In starts 0.18 s in words.json."
+      },
+      "H3 stake in words and picture by 3.0 s (hard)": {
+       "yes": true,
+       "evidence": "By 2.34 s the voice has said In Austin, a delivery is climbing porch steps and frames 0.0 to 2.2 s show the robot carrying a box up a porch under WHO JUST CLIMBED YOUR PORCH STEPS. A muted viewer can say a delivery robot is climbing a home's steps. Passes narrowly: four (3.24 s) and the Austin chip (about 3.3 s) land after 3.0 s."
+      },
+      "S2 no two AND THEN links in a row (hard)": {
+       "yes": true,
+       "evidence": "link_to_next is BUT, THEREFORE, BUT, BUT, THEREFORE, null. No AND THEN label. The b4 to b5 THEREFORE reads as and-then (see the scored link item), but it is only one, not two in a row."
+      },
+      "P1 every phrase has a shot and every shot a phrase (hard)": {
+       "yes": true,
+       "evidence": "Lines c1 to c24 each carry at least one shot, and every shot sits under a line."
+      },
+      "P2 key action within 0.5 s of accent word (hard)": {
+       "yes": true,
+       "evidence": "Plan: each line's shot peak_s sits on its accent_word_s. Animatic: s4-a now rolls the robot out of the rear door on 'door' (15.97 s, robot at the left edge), and s2-c rolls across the ground line by 'rolls' (10.50 s). s9-c's planned peak, the last wheel leaving the frame on 'alone' (45.23 s), plays late: the robot is still on the steps at 45.60 and 46.00 s and is gone only by 46.50 s. The box is alone on the mat from about 45.2 s, though, so the line's meaning lands on the word."
+      },
+      "P4 every on-screen element names its words (hard)": {
+       "yes": true,
+       "evidence": "Every props_and_labels entry names carries_words. The hook band and the FRONT DOOR tag are tied to the hook and the c1 phrase, and the duplicate stencil was cut."
+      },
+      "P7 sound-off test (hard)": {
+       "yes": true,
+       "evidence": "Muted, the chips AMAZON SAYS SMALL-SCALE TEST, DRIVER STAYS IN THE VAN and MAY SLOW DRIVERS, SKEPTICS SAY, plus the robot, van and split pictures, tell a viewer what changed and who it touches. Passes, but only just (see the scored sound-off item)."
+      },
+      "C1 verb, objective, obstacle on every appearance (hard)": {
+       "yes": true,
+       "evidence": "Every characters[] entry has acts_on_words, verb, objective, obstacle and entrance filled. Whether they make sense together is scored below."
+      },
+      "C2 character is the subject or visibly reacting to it (hard)": {
+       "yes": true,
+       "evidence": "s9-b (42.32 to 43.69 s) is now engineer-patel, the homeowner, hand at his chin. On 'driver' he turns toward his front door (frames 42.60 to 43.50 s), reacting to the question about his own delivery. The Ambassador is out of the shot. The other appearances are as in round 1."
+      },
+      "C4 pose holds until new information, no timed swaps (hard)": {
+       "yes": true,
+       "evidence": "pose_swaps sit on content words: four, testing, boxy, learns, Skeptics, ended, Scout, 2022, Safety, watch, many, customers, prove, thing, driver. The filler-word cues were removed. s3-b's swap on At (10.98 s) is the weakest, but At opens the new curb information."
+      },
+      "M1 no linear easing on position, scale or rotation (hard)": {
+       "yes": true,
+       "evidence": "PorchLegsFilm.tsx lines 349 to 354: the simulator tries now use eased fall and climb (ease(clamp01(...))). The remaining raw clamp01 values feed ease(), Math.sin or opacity, or are unused (spill is 0 in 'crowded'). The doormat exit at line 228 runs c = 4.6 * u * u, an accelerating exit, which M2 asks for. No linear position, scale or rotation is left."
+      },
+      "A1 -14 LUFS plus or minus 1, true peak at or below -1 dBTP (hard)": {
+       "yes": true,
+       "evidence": "ffmpeg ebur128 on the round 3 roughcut.mp4: I -14.2 LUFS, true peak -1.7 dBFS."
+      },
+      "A2 music in from frame 0, fade at most 6 frames (hard)": {
+       "yes": true,
+       "evidence": "mix.json music_bus fade_in_s 0.167 (5 frames at 30 fps). Bed audible at 0.0 s."
+      },
+      "A3 voice 12 to 15 LU over music, never under 9 in a 3 s window (hard)": {
+       "yes": false,
+       "evidence": "Not fixed. On the round 3 stems (stem_voice.wav against stem_music.wav, 06:48), 3 s short-term ebur128 in windows where the voice speaks at least 1.5 s gives a median of 7.4 LU and a minimum of 0.0 LU at 42.4 s. 288 of 428 windows are under 9 LU. mix.json still claims voice_over_music_db 15.09, which the shipped stems don't show."
+      },
+      "A5 at most three sources while voice speaks (hard)": {
+       "yes": true,
+       "evidence": "sfx_events.json has 18 one-second effects, none overlapping another while the voice speaks. 12.78 and 13.70 overlap only in the 13.58 to 13.82 voice gap."
+      },
+      "A7 effect within 1 frame of its visual event (hard)": {
+       "yes": false,
+       "evidence": "Two effects miss their events by more than 2 frames.\n- carton_roller_place at 13.70 s: the box is still in the hand at 13.95 s and sits on the robot only at about 14.10 s, roughly 12 frames late.\n- The new s9-c set-down effect, carton_roller_place at 44.93 s: the box is still on the robot's back at 44.90 and 45.00 s, sliding at 45.10 s and on the mat at 45.20 s, roughly 7 frames late.\n\nlibrary_open at 19.08 s also still has no page or book on screen."
+      },
+      "A9 last 2 s hold the track's real ending (hard)": {
+       "yes": true,
+       "evidence": "scripts/mix.py music_bus backtimes the bed so the track's last loud sample (music_bed.wav decays to -180 dB by 194.1 s of 195.9 s) lands on the cut's last frame. This is not a fade of a sustained section."
+      },
+      "T1 captions word for word, first word to last, within 2 frames (hard)": {
+       "yes": true,
+       "evidence": "captions.json is unchanged since 05:43 and still matches vo_script.txt word for word from 0.18 to 45.64 s. The round 3 frames track the spoken words."
+      },
+      "T2 at most 20 cps, 2 lines, 0.5 s per chunk (hard)": {
+       "yes": false,
+       "evidence": "Not fixed. captions.json is unchanged, and cue c10 'while the driver sorts the' still runs 26 characters over 1.21 s, 21.5 characters a second. Cues c9 (44 chars), c13 (41) and c14 (40) still can't fit 2 lines of about 20."
+      },
+      "T4 all text inside x 120 to 900, y 240 to 1248 (hard)": {
+       "yes": false,
+       "evidence": "Not fixed. Round 3 frame 1.50 s: the hook band text starts at x 76 and y 236 (1080 scale). Frame 4.70 s: the AMAZON SAYS SMALL-SCALE TEST chip starts at x 78. Both sit outside the x 120 safe line."
+      },
+      "T5 text at least 48 px, captions 60 to 72, contrast 4.5 (hard)": {
+       "yes": true,
+       "evidence": "The chip stencil cap height is about 40 px at 1080 (font about 55 px). Captions are white on a dark plate at about 60 px. The FRONT DOOR feed tag is the smallest text, near the floor but readable."
+      },
+      "L1 last line is the payoff, cut on it, no outro (hard)": {
+       "yes": true,
+       "evidence": "The last word, alone?, ends at 45.64 s and the cut ends at 46.57 s on the doorbell feed with the box alone on the mat. No card, no follow line, no fade to black."
+      },
+      "Detector 1 visuals picked for the words, landing within 0.5 s (hard)": {
+       "yes": true,
+       "evidence": "Each shot names its words and its peak sits on the accent word in the plan. The s4-a miss is covered by the cut to the split on door (see P2)."
+      },
+      "Detector 2 character doing nothing the words describe (hard)": {
+       "yes": true,
+       "evidence": "s9-b now shows the homeowner weighing the driver plus robot question and looking toward his door. No character remains whose only action is entering, sliding or idling."
+      },
+      "Detector 4 frozen shots (hard)": {
+       "yes": true,
+       "evidence": "Round 3 cut, frames two apart at 135x240: the lowest 1 s window median difference is 0.27 (26.0 s). No frozen second."
+      },
+      "Detector 9 scenes are cards, not causes (hard)": {
+       "yes": true,
+       "evidence": "Five of six links are labelled BUT or THEREFORE and most read causally: climb BUT stairs, THEREFORE step up, THEREFORE the van handoff. Not most and-then."
+      },
+      "Fact flags open (hard)": {
+       "yes": true,
+       "evidence": "runs/2026-12-16/fact_check.json: signed, open_flags 0. All four room fact notes (19 to 22) were accepted and are visible in the cut: the May slow drivers chip at 25.3 s, the robot parked without shoving at 28.3 s, flat rough ground in the simulator at 22.0 s, and no device in the Ambassador's hands at 34.0 s. No open flag."
+      },
+      "Hook: passes all four hook-test questions (8)": {
+       "yes": true,
+       "evidence": "Frames 0, 15, 45, 90 (0.0, 0.5, 1.5, 3.0 s) and the first 3 s of script. Q1: a delivery robot is climbing someone's porch steps in Austin. Q2: a machine, not a person, may soon bring Austin packages to your own door. Q3: who or what is this, and why is it on the steps? Q4: frame 0 shows a big blue robot carrying a box, in motion."
+      },
+      "Hook: concrete noun in the hook line (3)": {
+       "yes": true,
+       "evidence": "c1 to c3 'In Austin, a delivery is climbing porch steps on four legs' names porch steps, legs and Austin."
+      },
+      "Hook: question answered at the named second (3)": {
+       "yes": true,
+       "evidence": "hook_answered_at_s 6.39: robot is spoken at about 6.4 s in c5 'a boxy robot from Rivr' (boxy 6.02 s). The picture at that second is the man reading a tablet. The drawn robot only returns at 7.51 s."
+      },
+      "Hook: first visual change by 1.5 s (3)": {
+       "yes": false,
+       "evidence": "Unchanged. The first cut is still s1-a to s1-b at 2.22 s, with one locked feed shot from 0.0 to 2.22 s."
+      },
+      "Hook: nothing off-hook in the first 3 s (3)": {
+       "yes": true,
+       "evidence": "0 to 3 s holds only the feed, the robot and box, the hook band, the FRONT DOOR tag and, from 2.22 s, the startled homeowner. All of it is on the hook."
+      },
+      "Story: every link BUT or THEREFORE (5)": {
+       "yes": false,
+       "evidence": "b4 to b5 is labelled THEREFORE, but the skeptics, Scout, the Ambassadors and the opt-out do not follow from Rivr learning in simulators. b5's own summary is a list joined by and (skeptics, Scout, ambassadors, opt-out), so it is and-then under a THEREFORE label."
+      },
+      "Story: stake line present (3)": {
+       "yes": true,
+       "evidence": "c15 to c16 'Skeptics say it could slow efficient drivers and eat van space' and c23 to c24 'Is a driver plus a robot faster than a driver alone?' name who gains or loses: drivers and the delivery itself."
+      },
+      "Story: one new fact per sentence (3)": {
+       "yes": false,
+       "evidence": "vo_script.txt sentence 8, 'Now it has to prove one thing.', is a preview line with no new fact (S4). Sentence 7, 'Amazon hasn't said how many, and customers can opt out.', carries two facts."
+      },
+      "Story: key idea chose among three metaphors (4)": {
+       "yes": false,
+       "evidence": "Neither scene_plan.json nor brief.json records three visual metaphor candidates for the key idea (the van and door handoff) or a written reason for the pick. 'metaphor' appears 0 times."
+      },
+      "Picture and words: every shot adds something beyond its words (6)": {
+       "yes": false,
+       "evidence": "s9-b is fixed. s2-a and s2-b (4.38 to 7.51 s) still play 'Amazon is testing it, a boxy robot from Rivr' over a man squinting at the back of a tablet (frames 4.70, 5.50 and 6.30 s). The robot the sentence is about is off screen, so the picture doesn't share the sentence's subject (P5)."
+      },
+      "Picture and words: no line over 3 s without a change (4)": {
+       "yes": true,
+       "evidence": "The longest lines are c8 (2.60 s), c9 (2.41 s) and c13 (2.13 s). No line runs past 3 s, and every shot holds live motion."
+      },
+      "Picture and words: one signal per key word (3)": {
+       "yes": false,
+       "evidence": "Several signals fire at once. On four (3.24 s): the surprised pose swap, the servo sfx, the push-in and the Austin chip arriving about 3.3 s. On Scout (31.86 s): the worried pose swap, the Scout chip landing and the paper photo slide sfx, all on the same word."
+      },
+      "Picture and words: adjacent pairs carry meaning (4)": {
+       "yes": true,
+       "evidence": "Each pair can now be stated. Feed robot then startled homeowner (cause and reaction). Van handoff then split (cause, then simultaneity). Simulator then worried face (claim then doubt). Opt-out call then the wide lonely kitchen (his choice, then the open question). Close smile then reverse look to the door, then the door feed (question, then where it is answered). The round 1 failure, s9-a2 to s9-b, is now the same homeowner looking to his door."
+      },
+      "Picture and words: sound-off test passes with ease (3)": {
+       "yes": false,
+       "evidence": "Muted, 34.0 to 38.0 s is still a woman in a lineworker's hard hat and tool belt on an empty road, with no robot ever in her frames, so 'watch the robots' rests on the chip. The driver is still a disembodied tube arm from the frame edge (13.80 to 18.20 s). The opt-out (38.80 to 39.50 s) is a man talking at a tablet held at his chest."
+      },
+      "Characters: verb, objective and obstacle make sense together (5)": {
+       "yes": false,
+       "evidence": "Still unchanged. s2-c: rivr-robot's verb 'holds its stance while each wheel is ringed' with obstacle 'Porch stairs' on a flat diagram. s4-b: rivr-robot acts_on_words 'while'. s7-a to s7-e: engineer-patel keeps the 'small doorbell feed' obstacle while reacting to skeptics and Scout."
+      },
+      "Characters: entrances E1 to E6 that fit their use (3)": {
+       "yes": true,
+       "evidence": "Every appearance is E1, already mid-action. Frames confirm no slide-ins: the man is seated and in pose from each cut, and the woman is on her mark at 34.0 s."
+      },
+      "Characters: recurring character used only for its job (3)": {
+       "yes": false,
+       "evidence": "cast casts engineer-patel, an engineer, as a homeowner and lineworker-cole as an Amazon Safety Ambassador. She wears a lineworker's hard hat, hi-vis vest and tool belt (frames 34.0 to 43.5 s), a costume for a job she doesn't have here. Library characters are used outside their cards' jobs."
+      },
+      "Characters: moving holds, one focal motion at a time (4)": {
+       "yes": false,
+       "evidence": "C11 still breaks. On 'four' (3.24 s) the surprised pose swap, the push-in landing and the Austin chip entrance (frame 3.30 s) fall within 6 frames. On 'Scout' (31.86 s) the worried swap and the Scout chip land together. The perpetual box bob is gone (line 194 now follows the climb)."
+      },
+      "Cuts and motion: shot lengths vary, with one named payoff hold (4)": {
+       "yes": false,
+       "evidence": "Shot lengths vary (0.87 s to 4.72 s), but no shot is named as the payoff hold (R3). s9-c, the payoff, runs 2.85 s with no hold field or note."
+      },
+      "Cuts and motion: at least half of cuts carry something (4)": {
+       "yes": true,
+       "evidence": "Of 23 cuts, about 15 name an eyeline, action, face or on-axis anchor in carry_into_next_cut, and 5 more are named topic turns. Frames bear out the eyeline cuts (man looks down, cut to feed at 12.13 s)."
+      },
+      "Cuts and motion: at most 1 in 4 shots ambient-only (4)": {
+       "yes": true,
+       "evidence": "No shot is drift-only. Every shot has a person or the robot acting, or diagram elements moving on words."
+      },
+      "Cuts and motion: J or L cuts at scene changes (3)": {
+       "yes": false,
+       "evidence": "The scene changes at 28.14 s (kitchen to van), 29.58 s (van to kitchen), 34.22 s (kitchen to road), 38.51 s (road to kitchen), 42.32 s (kitchen to road) and 43.69 s (road to feed) have no sound leading or carrying over. Only 4.38, 19.14, 25.68 and 40.20 s have an sfx lead of 2 frames or more."
+      },
+      "Sound: effects 4 to 8 per 45 s, each with a reason (4)": {
+       "yes": false,
+       "evidence": "sfx_events.json (06:48) still has 18 effects in 46.57 s, against the 4 to 8 per 45 s range."
+      },
+      "Sound: music edits on downbeats and a real ending (3)": {
+       "yes": false,
+       "evidence": "The real ending lands (A9 yes). The film still enters the 196 s track at a point set by sample count (backtimed), with no BPM in plan.music and no beat grid, so the plan's edits_on_downbeats true is unverified."
+      },
+      "Sound: pace 160 to 185 wpm with a pause before the payoff (3)": {
+       "yes": false,
+       "evidence": "133 words over 0.18 to 45.64 s is 175.5 wpm, in range. The pause before the payoff line c22 (39.76 to 40.32 s) is 0.56 s, shorter than the gaps after 2022 (0.98 s), deliveries (0.72 s) and van (0.70 s). No long pause before the payoff."
+      },
+      "Ending: loops to frame 0 (3)": {
+       "yes": true,
+       "evidence": "The last frame, 46.40 s, is the same FRONT DOOR doorbell feed and stairs as frame 0, now with the box alone on the mat and the stairs empty. Frame 0 has the robot climbing those steps with that box."
+      },
+      "Ending: length within L3 (2)": {
+       "yes": false,
+       "evidence": "length_s 46.54 is outside the 20 to 35 s default. The 45 to 60 s band needs a measured 3 s hold of 70% or more, and the plan cites none."
+      }
+     },
+     "score": 42,
+     "hard_fails": [
+      "A3: voice over music under 9 LU in 288 of 428 speaking windows, median 7.4 LU, minimum 0.0 LU at 42.4 s",
+      "A7: carton sfx at 13.70 s (box lands about 14.10 s) and 44.93 s (box on the mat about 45.20 s); library_open at 19.08 s has no visual event",
+      "T2: caption cue c10 at 21.5 characters a second",
+      "T4: hook band text from x 76 and y 236, chips from x 78 (1080 scale), outside x 120 to 900"
+     ]
+    },
+    "moderator": {
+     "ended": "cap",
+     "by": "moderator",
+     "released_round": 3,
+     "summary": "Three rounds merged 30 notes and the director accepted the four fact flags plus most staging notes (hook frame, robot on screen, Ambassador staging, simulator stairs removed), lifting the judge from 38 to 42. The judge's hard fails A3, A7, T2 and T4 stand on the record for the mix, sound sync, caption rate and safe area checks to refuse until fixed in the cut."
+    }
+   }
+  ],
+  "playbook_sha256": "1a772b63904c3d802adaea0d3a99ccd95d5894c8ce00dbf2cece3191f4f71186",
+  "approval": {
+   "ruling": "cap",
+   "by": "moderator",
+   "plan_sha256": "2038991bdbec94ee9c990a613276b3587e2391e91677ea1e70e2753bad46f8b2"
+  }
+ }
+}
