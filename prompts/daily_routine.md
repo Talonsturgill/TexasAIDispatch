@@ -81,6 +81,12 @@ and the Bash timeout at its 600000 ms maximum:
 Repeat that same command only if the job is still running. Never check it in between, and do other
 work that doesn't depend on it while it runs.
 
+**An agent is waited on by its own call.** Spawn every agent in the foreground, several in one
+message where the routine says so: the Agent call itself blocks until each returns, for one read of
+the session instead of a `sleep` and `ls` every few minutes (the December 17th run made 21 such
+checks on agents it had started in the background, each re-reading 340,000 to 590,000 tokens).
+Never set `run_in_background` on an Agent call, except the deliverer in Phase 7.
+
 ## THE RETIRED LANE. NEVER RUN IT
 
 These belong to the old machine. A daily run never calls them, never reads their state, and never
@@ -869,6 +875,35 @@ a run renders a frame. Never call the renderer by hand.
 
 ## PHASE 7: DELIVER
 
+**One deliverer agent does this phase, not this session (2026-12-17).** By Phase 7 this session
+carries 500,000 to 590,000 tokens, and every call re-reads all of it: on December 17th the 47 calls
+of this phase cost $5.99 here (measured), for steps that are commands and checks. Delivery needs
+none of what you remember about making the film; it needs the files. So:
+
+1. Write `out/dispatch/post.txt` (below) and the per-platform captions in `runs/<date>/captions/`
+   as `prompts/social_delivery.md` describes, because the copy is the one part that needs the film
+   in your head. Write `out/dispatch/deliver_brief.json` with the edition date, the county, the
+   film's title, the panel median and rounds, how many work orders the loop fixed, the view loop
+   line, and anything that broke with the fix you made.
+2. Run `rm -f out/dispatch/delivered.md`, so a file left by an earlier run can't end the wait. Then
+   spawn ONE `general-purpose` agent with `model: opus`, `effort: medium` and
+   `run_in_background: true`, told: read `out/dispatch/deliver_brief.json`, then this section of
+   `prompts/daily_routine.md` from step 1 below through FEED RECONCILIATION, and
+   `prompts/social_delivery.md`, and carry out steps 1 to 9 exactly as written, from this checkout.
+   It is part of this session, with this session's tools and connectors, so it posts with `L post`
+   and makes the Gmail draft itself; it never hands any of it on. When it finishes it writes
+   `out/dispatch/delivered.md`, the nine-line report THE LAST MESSAGE describes, and replies with
+   the same nine lines. Waiting on checks and on the feed belongs to it, inside commands.
+3. Wait for it in ONE command at a time with the Bash timeout at 600000 ms:
+   `timeout 590 bash -c 'until [ -s out/dispatch/delivered.md ]; do sleep 30; done'; cat out/dispatch/delivered.md 2>/dev/null | head -12`.
+   Repeat only while the file is missing. Each wait is one read of this session, and a wait of ten
+   minutes keeps its one-hour cache warm where a wait past an hour would re-pay all of it.
+4. When it is there, check it against the steps: the film merged and public, every destination's
+   result, the draft id, the feed PR. A step it reports failed and that you can finish with one
+   command, finish. Then end with THE LAST MESSAGE, taken from `out/dispatch/delivered.md`.
+
+The paragraph on `post.txt` just below is yours. The numbered steps after it are the deliverer's.
+
 Write `out/dispatch/post.txt`, the social caption: a hook line a stranger would stop for, two or
 three sentences on what happened and why it is worth a minute. Keep it URL-free, including
 bare domains and short links. A website CTA may go only in the optional first comment under
@@ -912,7 +947,7 @@ Then, in this order. Each step is one command or one tool call.
    command with a long timeout. Commit with `TXDOCKET_ACTOR=dispatch git commit`, push with
    `scripts/shared/push.sh claude/dispatch-<date>`, and open a ready pull request. Do NOT wait for
    its checks here. They take about 50 minutes. Carry on with steps 6 to 8.
-6. Social. ALWAYS post, from THIS session, with `L post` (`scripts/film_post.py`). It posts the merged
+6. Social. ALWAYS post, from THIS session (the deliverer agent is part of it), with `L post` (`scripts/film_post.py`). It posts the merged
    film to every platform with the copy in `runs/<date>/captions/` (write it there first, one file per
    platform as `social_delivery.md` describes, `post.txt` is the fallback) and then posts any released
    film from the last three days that an earlier run sealed and never posted. A hand-started session
@@ -1009,7 +1044,8 @@ on an already-shipped wake, finish those outstanding deliveries first and then r
 
 ## THE LAST MESSAGE
 
-After Phase 7's last step, and only then, end with at most nine lines: the title, the film's public URL,
+After Phase 7's last step, and only then, end with at most nine lines (the deliverer writes them to
+`out/dispatch/delivered.md`, and this session ends with them): the title, the film's public URL,
 the panel median and rounds, how many work orders the loop fixed, each social
 destination's result, the Docket feed pull request's state, the draft id, the view loop line from
 `prompts/view_loop.md`, and anything that broke with the one-line fix you made. If `scripts/lean.py` itself had a bug, you fixed it on the run
