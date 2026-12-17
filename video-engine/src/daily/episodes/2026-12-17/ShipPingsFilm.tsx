@@ -1,6 +1,7 @@
 import React from 'react';
 import type {FilmRenderProps} from '../../../modern/types';
 import {Txt, clamp01, ease, hash01, lerp, mix, pop, rgba, jolt, usePaint, type Paint} from '../2026-12-07/parts';
+import {PovHands} from '../../pov';
 
 /**
  * ship-pings-1217 (December 17th, 2026): "The ship between the pings". At the Port of Corpus Christi the
@@ -253,31 +254,11 @@ const Tablet: React.FC<{P: Paint; t: number; children: React.ReactNode; title?: 
   };
 
 
-/** The staffer's hands holding the tablet from below: dark brown skin, the rust cardigan's cuffs. `tap` lifts the right thumb onto the glass. */
-const Hands: React.FC<{P: Paint; y: number; tap?: number}> = ({P, y, tap = 0}) => {
+/** The staffer's own forearms and hands on the tablet (daily/pov.tsx): dark brown skin, the rust cardigan. */
+const StafferHands: React.FC<{P: Paint; y0: number; h: number; tap?: number}> = ({P, y0, h, tap = 0}) => {
   const {p} = P;
-  const skin = mix('#6b4430', p.shade, 0.12);
-  const skinDk = mix(skin, p.ink, 0.3);
-  const cuff = mix('#a8502c', p.shade, 0.25);
-  const cuffDk = mix(cuff, p.shade, 0.45);
-  // y is the tablet's bottom edge; forearms rise from the frame's bottom corners, hands grip the bezel corners
-  const arm = (side: 1 | -1, thumbUp: number) => {
-    const X = (x: number) => (side === 1 ? x : 1080 - x);
-    return (
-      <g>
-        <path d={`M${X(-80)} 1960 L${X(170)} 1960 L${X(190)} ${y + 40} L${X(40)} ${y + 10} Z`} fill={cuff} stroke={p.ink} strokeWidth={5} />
-        <path d={`M${X(120)} 1960 L${X(170)} 1960 L${X(190)} ${y + 40} L${X(160)} ${y + 34} Z`} fill={cuffDk} />
-        <path d={`M${X(30)} ${y + 20} L${X(196)} ${y + 46}`} stroke={p.ink} strokeWidth={5} />
-        <path d={`M${X(36)} ${y + 18} C ${X(20)} ${y - 40}, ${X(60)} ${y - 70}, ${X(120)} ${y - 60} C ${X(180)} ${y - 50}, ${X(200)} ${y - 10}, ${X(194)} ${y + 40} Z`}
-          fill={skin} stroke={p.ink} strokeWidth={5} />
-        <g transform={`translate(${X(120)} ${y - 58 - 22 * thumbUp})`}>
-          <path d={`M0 0 C ${side * 20} -26, ${side * 60} -30, ${side * 80} -12 C ${side * 88} -2, ${side * 70} 10, ${side * 50} 10 Z`} fill={skin} stroke={p.ink} strokeWidth={5} />
-          <path d={`M${side * 62} -14 l ${side * 12} 5`} stroke={skinDk} strokeWidth={4} />
-        </g>
-      </g>
-    );
-  };
-  return <g>{arm(1, 0)}{arm(-1, tap)}</g>;
+  return <PovHands grip={{left: 4, right: 1076, top: y0 - 26, bottom: y0 + h + 26}} tap={tap} id="staffer"
+    skin={mix('#6b4430', p.shade, 0.12)} sleeve={mix('#a8502c', p.shade, 0.25)} ink={p.ink} />;
 };
 
 /** Dusk over the bay, behind the tablet: sky, the far refinery line and the flares, the water. */
@@ -388,6 +369,7 @@ export const ShipPingsFilm: React.FC<FilmRenderProps> = ({board, shot, shot_s}) 
                 <Hull P={P} u={ud} grey={frozen} s={1.6} />
               </g>
             </Tablet>
+            <StafferHands P={P} y0={700} h={380} tap={clamp01((t - tF) / 0.25)} />
           </g>
         </g>,
       );
@@ -644,6 +626,7 @@ export const ShipPingsFilm: React.FC<FilmRenderProps> = ({board, shot, shot_s}) 
               })()}
             </g>
           </Tablet>
+          <StafferHands P={P} y0={700} h={380} tap={landed ? clamp01((t - tP) / 0.25) : 0} />
         </g>,
       );
     }

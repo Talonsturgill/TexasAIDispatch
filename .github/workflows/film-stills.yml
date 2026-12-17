@@ -1,0 +1,96 @@
+name: film-stills
+
+# Renders stills of a shipped film's board through the engine on this branch and through the engine
+# on main, side by side, and uploads both as the `film-stills` artifact. A change to how the stage,
+# the type or the episode views draw is then judged on real frames of a real film, before and after,
+# not only on numbers. Stills only: no model, no voice, no paid call.
+
+on:
+  pull_request:
+    paths:
+      - video-engine/src/stage/**
+      - video-engine/src/look3/**
+      - video-engine/src/daily/**
+      - .github/workflows/film-stills.yml
+  workflow_dispatch:
+    inputs:
+      run:
+        description: The run folder whose storyboard is rendered (runs/<date>)
+        default: runs/2026-12-17
+      frames:
+        description: Frames to render, space separated
+        default: "27 110 168 396 522 654 837 1221 1365"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: film-stills-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  stills:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      RUN: ${{ inputs.run || 'runs/2026-12-17' }}
+      FRAMES: ${{ inputs.frames || '27 110 168 396 522 654 837 1221 1365' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the engine and restore the painted library
+        run: |
+          cd video-engine
+          npm ci --no-audit --no-fund
+          cd ..
+          python3 scripts/library.py --fetch
+      - name: Render the stills, after and before
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/film-stills"
+          mkdir -p "$out"
+          board="$GITHUB_WORKSPACE/$RUN/storyboard.json"
+          # one bundle and one browser per engine, the Daily composition lean.py renders films with
+          cat > video-engine/.film-stills.mjs <<'EOF'
+          import {bundle} from '@remotion/bundler';
+          import {openBrowser, renderStill, selectComposition} from '@remotion/renderer';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const [board, folder, frames] = process.argv.slice(2);
+          const inputProps = JSON.parse(fs.readFileSync(board, 'utf8'));
+          const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), publicDir: path.resolve('public')});
+          const browser = await openBrowser('chrome', {chromeMode: 'headless-shell', chromiumOptions: {gl: 'angle'}});
+          const common = {serveUrl, puppeteerInstance: browser, chromiumOptions: {gl: 'angle'}, logLevel: 'error', timeoutInMilliseconds: 120000};
+          try {
+            const composition = await selectComposition({...common, id: 'Daily', inputProps});
+            fs.mkdirSync(folder, {recursive: true});
+            for (const f of frames.split(/\s+/).filter(Boolean)) {
+              const name = `${path.basename(folder)}-f${String(f).padStart(5, '0')}`;
+              const output = path.join(folder, `${name}.png`);
+              await renderStill({...common, composition, inputProps, frame: Number(f), output, imageFormat: 'png'});
+              // the same frame small, into the log, for a reviewer whose network cannot reach artifact storage
+              const small = path.join(folder, `${name}.jpg`);
+              await renderStill({...common, composition, inputProps, frame: Number(f), output: small, imageFormat: 'jpeg',
+                jpegQuality: 82, scale: 0.4});
+              const b64 = fs.readFileSync(small).toString('base64');
+              for (let i = 0, k = 0; i < b64.length; i += 6000, k++) console.log(`STILL ${name} ${k} ${b64.slice(i, i + 6000)}`);
+              console.log(output);
+            }
+          } finally { await browser.close({silent: true}); }
+          EOF
+          (cd video-engine && node .film-stills.mjs "$board" "$out/after" "$FRAMES")
+          git fetch -q --depth=1 origin main
+          git checkout FETCH_HEAD -- video-engine/src
+          (cd video-engine && node .film-stills.mjs "$board" "$out/before" "$FRAMES")
+          git checkout HEAD -- video-engine/src
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: film-stills
+          path: ${{ runner.temp }}/film-stills/
+          retention-days: 14

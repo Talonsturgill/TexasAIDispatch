@@ -883,6 +883,34 @@ export const drawPuppet = (rig: Rig, c: Controls, place: Placement, tex: (src: s
   return calls;
 };
 
+/**
+ * The head's box this frame, in the piece's pixels (December 17th, 2026), for keeping type off a person:
+ * `face` is the landmark oval (brow to chin, cheek to cheek) and `head` adds the hair, from the
+ * painting's top edge over the head down to the chin, a third of a face wider on each side for hair, a
+ * headwrap or a hat. Both ride the head's turn, nod and the breath, as the face is drawn.
+ */
+export const headBox = (rig: Rig, c: Controls): {head: {x0: number; y0: number; x1: number; y1: number};
+  face: {x0: number; y0: number; x1: number; y1: number}} => {
+  const none = rig.arms.map(() => 0);
+  const at = (x: number, y: number, z = 0) => deformPoint(rig, c, x, y, z, 1, none, none);
+  if (!rig.face) {
+    const [nx, ny] = at(rig.nose[0], rig.nose[1]);
+    const r = rig.faceW > 0 ? rig.faceW / 2 : rig.W * 0.08;
+    const face = {x0: nx - r, x1: nx + r, y0: ny - r * 1.2, y1: ny + r * 1.1};
+    return {face, head: {x0: face.x0 - r * 0.66, x1: face.x1 + r * 0.66, y0: Math.min(face.y0 - r * 0.6, at(rig.pivot[0], rig.top)[1]), y1: face.y1}};
+  }
+  const f = rig.face;
+  const pts = OVAL.map((i) => at(f[i * 3], f[i * 3 + 1], f[i * 3 + 2]));
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const face = {x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys)};
+  const w = face.x1 - face.x0;
+  const top = at(rig.pivot[0], rig.top)[1];
+  // a body painting's top edge may be a raised hand, not the hair: the hair (a wrap, a puff) sits within
+  // about a face's height above the brow
+  const hair = rig.kind === 'face' ? top : Math.max(top, face.y0 - (face.y1 - face.y0) * 1.1);
+  return {face, head: {x0: face.x0 - w / 3, x1: face.x1 + w / 3, y0: Math.min(face.y0, hair), y1: face.y1}};
+};
+
 /** Where a named point of the piece is this frame (in the piece's pixels), for props and eyelines. */
 export const locate = (rig: Rig, c: Controls, what: 'head' | 'eyes' | 'mouth' | 'wrist-left' | 'wrist-right' | 'feet' | 'top'): [number, number] => {
   const F = (i: number): [number, number] => rig.face ? [rig.face[i * 3], rig.face[i * 3 + 1]] : rig.nose;

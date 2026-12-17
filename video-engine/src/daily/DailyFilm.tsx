@@ -25,7 +25,8 @@ import {HOOK_V3_HOLD, TypeHookV3} from '../look3/TypeHook';
 import {CaptionBarV3} from '../look3/CaptionBar';
 import {CreditsCardV3} from '../look3/Credits';
 import {PaintedShot, paintedPlate, type PaintedShotSpec} from '../look3/Painted';
-import {StageFilm} from '../stage/StageFilm';
+import {StageFilm, stageShotAt} from '../stage/StageFilm';
+import {stageHeadsOver} from '../stage/layout';
 import type {StageSpec} from '../stage/StageShot';
 
 /**
@@ -376,6 +377,18 @@ const DailyFilmV3: React.FC<DispatchProps> = (props) => {
   const camFilter = studio
     ? (sw.blur > 0.5 ? `url(#${blurId})` : undefined)
     : (cam.blur > 0.2 ? `blur(${cam.blur.toFixed(2)}px)` : undefined);
+  // the label goes beside the heads this stage shot shows, never over a face or hair (stage/layout.ts)
+  const stageVoice = {env: (board as {stage_env?: number[]}).stage_env, accents: (board as {stage_accents?: number[]}).stage_accents};
+  const stageHeadsNow = staged && stageShots.length
+    ? stageHeadsOver(stageShots[stageShotAt(stageShots, time)], (board.words ?? []) as never, stageVoice)
+    : undefined;
+  // and where it could stand in the scene's other shots, so a close with no room beside the head can hold it
+  const plateElsewhere = staged
+    ? shots.filter((s) => s !== shot && s.scene_id === scene.id).map((s) => {
+      const st = (s as {stage?: StageSpec}).stage;
+      return {end: s.start_s + s.duration_s, heads: st ? stageHeadsOver(st, (board.words ?? []) as never, stageVoice) : []};
+    })
+    : undefined;
   const hook = String(board.hook ?? '');
   const wallBg = `linear-gradient(170deg, ${art.palette.paper} 0%, ${mixHex(art.palette.paper, art.palette.shade, 0.1)} 100%)`;
   return (
@@ -426,7 +439,7 @@ const DailyFilmV3: React.FC<DispatchProps> = (props) => {
         </div>
       </GradeStageV3>
       <PlateV3 scene={scene} time={time} fps={fps} beats={studio ? beats : undefined}
-        holdUntil={hook.trim() ? HOOK_V3_HOLD + 0.1 : 0} />
+        holdUntil={hook.trim() ? HOOK_V3_HOLD + 0.1 : 0} heads={stageHeadsNow} elsewhere={plateElsewhere} />
       <TypeHookV3 text={hook} time={time} fps={fps} />
       <CaptionBarV3 cues={board.captions ?? []} words={board.words ?? []} />
     </div>

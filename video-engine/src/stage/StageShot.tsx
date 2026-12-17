@@ -1,12 +1,13 @@
 import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {cancelRender, continueRender, delayRender, staticFile} from 'remotion';
-import {frameCamera, type Move, moveCamera} from './camera';
-import {blockSet, eyesOf, type Look, lookFrame, mppOf, pieceFor, scaleOf, type StagePerformer} from './coverage';
+import {type Move} from './camera';
+import {type Look, pieceFor, type StagePerformer} from './coverage';
 import {type DrawCall, imageNow, loadImage, renderer, shadowImage, softSampler, type Tex} from './gl';
-import {perform, type Word} from './perform';
+import {type Word} from './perform';
+import {controlsOf, shownIn, stageLayout, toWorldOf} from './layout';
 import {drawProp, type PropSpec} from './props';
-import {buildRig, CAVITY, drawPuppet, EXPRESSIONS, hasPiece, locate, type Rig} from './puppet';
-import {type Camera, coverFrame, defocus, FRAME_H, FRAME_W, place, type Place, project, projectPlate, restCamera} from './set';
+import {CAVITY, drawPuppet, EXPRESSIONS, hasPiece, locate} from './puppet';
+import {type Camera, defocus, FRAME_H, FRAME_W, type Place, project, projectPlate} from './set';
 
 /**
  * THE STAGE SHOT (December 9th, 2026). One shot of the shot plan, drawn: the painted room as a depth
@@ -80,81 +81,11 @@ const lightOf = (pl: Place, glow = 0) => {
   return {tint, wrap: [a[0] * 1.3, a[1] * 1.3, a[2] * 1.3, 0.55] as [number, number, number, number]};
 };
 
-type Placed = {perf: StagePerformer; rig: Rig; mark: [number, number]; faces: 'left' | 'right'; flip: boolean; near?: boolean};
-
-/** Unproject a frame point at a camera depth (the camera's small heading ignored). */
-const unproject = (cam: Camera, u: number, v: number, z: number): [number, number, number] =>
-  [cam.x + ((u - cam.cu) * A * z) / cam.f, cam.y + ((cam.cv - v) * z) / cam.f, cam.z + z];
-
 export const stageFrame = (spec: StageSpec, t: number, words: Word[]): {calls: DrawCall[]; cam: Camera} => {
-  const pl = place(spec.place);
-  const blocking = blockSet(pl, spec.cast);
-  const marks = spec.cast.map((p, i) => {
-    let m = blocking[i].mark;
-    if (p.walk_to && p.walk_t) {
-      const k = clamp((t - p.walk_t[0]) / Math.max(0.1, p.walk_t[1] - p.walk_t[0]), 0, 1);
-      const e = k * k * (3 - 2 * k);
-      m = [m[0] + (p.walk_to[0] - m[0]) * e, m[1] + (p.walk_to[1] - m[1]) * e];
-    }
-    return m;
-  });
-  const look = spec.look;
-  const subjIdx = spec.cast.findIndex((p) => p.char === spec.subject);
-  const subjProp = (spec.props ?? []).find((q) => q.id === spec.subject || q.kind === spec.subject);
-
-  // the people this look shows, each in the painting that reads at this size
-  const placed: Placed[] = spec.cast.map((p, i) => {
-    const rig = buildRig(pieceFor(p, look, i === subjIdx));
-    const faces = blocking[i].faces;
-    const flip = (faces === 'right' && rig.yaw < -0.1) || (faces === 'left' && rig.yaw > 0.1);
-    return {perf: p, rig, mark: marks[i], faces, flip};
-  });
-
-  // the subject's point and the frame built on it
-  let at: [number, number, number];
-  let size: number | undefined;
-  let facing: 'left' | 'right' = 'right';
-  if (subjProp) {
-    const pf = drawProp(subjProp, t);
-    const base = subjProp.at ?? [0, pl.floorY, 4];
-    const fo = pf.focus ?? {at: [0.5, 0.5] as [number, number], size_m: pf.size_m};
-    // the focus point of the prop's picture, in the world
-    const left = base[0] + pf.shift[0] - pf.size_m[0] * pf.anchor[0];
-    const top = base[1] + pf.shift[1] + pf.size_m[1] * pf.anchor[1];
-    at = [left + fo.at[0] * pf.size_m[0], top - fo.at[1] * pf.size_m[1], base[2] + pf.shift[2]];
-    if (subjProp.held_by) {
-      const holder = placed.find((q) => q.perf.char === subjProp.held_by);
-      if (holder) at = [holder.mark[0], pl.floorY + scaleOf(holder.perf.char).eyeUp * 0.72, holder.mark[1]];
-    }
-    // fill the frame's height unless the width would spill: a portrait frame is narrow
-    size = Math.max(fo.size_m[1], fo.size_m[0] * 1.38);
-  } else if (subjIdx >= 0) {
-    at = eyesOf(pl, spec.cast[subjIdx].char, marks[subjIdx]);
-    facing = placed[subjIdx].faces;
-  } else {
-    // no subject: the middle of the set
-    const xs = marks.map((m) => m[0]), zs = marks.map((m) => m[1]);
-    at = [xs.reduce((a, b) => a + b, 0) / Math.max(1, xs.length), pl.floorY + 1.5, zs.reduce((a, b) => a + b, 0) / Math.max(1, zs.length)];
-  }
-  if (look === 'two' && subjIdx < 0) facing = 'right';
-  const faceH = subjIdx >= 0 ? scaleOf(spec.cast[subjIdx].char).faceM * 1.25 : 0.26;
-  if (look === 'two') {
-    // a portrait frame is narrow: hold everyone across it, with a little air
-    const xs = marks.map((m) => m[0]);
-    const spread = xs.length ? Math.max(...xs) - Math.min(...xs) : 0;
-    size = Math.max(2.0, (spread + 1.1) * (FRAME_H / FRAME_W) * 0.92);
-    at = [(Math.max(...xs) + Math.min(...xs)) / 2, at[1], at[2]];
-  }
-  let base: Camera;
-  let pivot: [number, number] = [0.5, 0.45];
-  if (look === 'wide') {
-    base = coverFrame(pl, {...restCamera(pl), mirror: !!spec.mirror, aperture: 0.12, focus: at[2]});
-  } else {
-    const fr = lookFrame(look, at, facing, {size_m: size, mirror: spec.mirror || look === 'reverse', faceH_m: faceH});
-    base = frameCamera(pl, fr);
-    pivot = [fr.u, fr.v];
-  }
-  const cam = moveCamera(pl, base, spec.camera ?? {move: 'hold'}, t, spec.t0, spec.t1, at, pivot);
+  // the geometry (camera, marks, paintings, the fitted face frames) is stage/layout.ts, shared with the
+  // film's type so a label is placed against the heads this shot really shows
+  const layout = stageLayout(spec, t);
+  const {pl, cam, at, placed} = layout;
 
   const r = renderer();
   r.beginFrame();
@@ -182,71 +113,16 @@ export const stageFrame = (spec: StageSpec, t: number, words: Word[]): {calls: D
     });
   }
 
-  // over the shoulder: the other person, near the lens, dark and soft at the frame's edge
-  if (look === 'ots' && spec.over) {
-    const oi = spec.cast.findIndex((p) => p.char === spec.over);
-    if (oi >= 0) {
-      const p = placed[oi];
-      p.rig = buildRig(`${p.perf.char}--face-neutral`);
-      p.flip = (p.faces === 'right' && p.rig.yaw < -0.1) || (p.faces === 'left' && p.rig.yaw > 0.1);
-      p.near = true;
-    }
-  }
-
   const light = lightOf(pl);
   type Item = {z: number; draw: () => void};
   const items: Item[] = [];
   const ppm = (z: number) => (cam.f * FRAME_H) / Math.max(0.05, z);   // frame pixels per metre at depth z
 
   for (const p of placed) {
-    const isSubj = p.perf.char === spec.subject;
-    // a close look shows only its subject (and the shoulder in an ots); a body look shows everyone
-    if ((look === 'close' || look === 'ots') && !isSubj && !p.near) continue;
-    if (p.rig.kind === 'face' && !isSubj && !p.near) continue;
-    const s = scaleOf(p.perf.char);
-    const mpp = mppOf(p.rig);
-    const fs = p.flip ? -1 : 1;
-    let toWorld: (x: number, y: number) => [number, number, number];
-    let depth: number;
-    if (p.near) {
-      // the shoulder sits a third of the way to the subject, at the frame's edge opposite the subject
-      const d = Math.hypot(at[0] - cam.x, at[2] - cam.z);
-      const zc = d * 0.36;
-      const u = p.faces === 'right' ? 0.08 : 0.92;
-      const w = unproject(cam, u, 0.7, zc);
-      const nose = p.rig.nose;
-      toWorld = (x, y) => [w[0] + (x - nose[0]) * mpp * fs, w[1] + (nose[1] - y) * mpp, w[2]];
-      depth = zc;
-    } else if (p.rig.kind === 'face') {
-      const nose = p.rig.nose;
-      const ny = pl.floorY + s.noseUp;
-      toWorld = (x, y) => [p.mark[0] + (x - nose[0]) * mpp * fs, ny + (nose[1] - y) * mpp, p.mark[1]];
-      depth = project(cam, [p.mark[0], ny, p.mark[1]])[2];
-    } else {
-      const [fx, fy] = p.rig.feet;
-      toWorld = (x, y) => [p.mark[0] + (x - fx) * mpp * fs, pl.floorY + (fy - y) * mpp, p.mark[1]];
-      depth = project(cam, [p.mark[0], pl.floorY + 1, p.mark[1]])[2];
-    }
+    if (!shownIn(spec, p)) continue;
+    const {toWorld, depth} = toWorldOf(p, pl, cam, at);
     if (depth < 0.15) continue;
-    // where they look: toward the set's other people by default, or a cue's target
-    const others = placed.filter((q) => q !== p);
-    const restLook = others.length
-      ? clamp(Math.sign(others[0].mark[0] - p.mark[0]) * 0.75, -0.75, 0.75)
-      : (p.faces === 'right' ? 0.5 : -0.5);
-    const cues = (p.perf.cues ?? []).map((c) => {
-      const m = c.do.match(/^look:(.+)$/);
-      if (!m) return c;
-      const target = m[1];
-      const who = placed.find((q) => q.perf.char === target);
-      const prop = (spec.props ?? []).find((q) => q.id === target || q.kind === target);
-      const tx = who ? who.mark[0] : prop ? (prop.at?.[0] ?? p.mark[0]) : null;
-      if (tx === null) return c;
-      const dir = clamp((tx - p.mark[0]) * 0.9, -1, 1);
-      return {...c, do: `look:${(Math.abs(dir) < 0.15 ? Math.sign(dir || 1) * 0.15 : dir).toFixed(3)}`};
-    });
-    const controls = perform({char: p.perf.char, says: p.perf.speaks ?? [], cues, rest_look: restLook,
-      painted_yaw: p.rig.yaw, flip: p.flip, expr: (p.perf.expr as never) ?? 'neutral', env: spec.env, env_t0: spec.env_t0,
-      accents: spec.accents}, words, t);
+    const controls = controlsOf(spec, layout, p, words, t);
     const place2 = (x: number, y: number): [number, number] => {
       const sp = project(cam, toWorld(x, y));
       return [sp[0], sp[1]];

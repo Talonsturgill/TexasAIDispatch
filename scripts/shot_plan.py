@@ -87,7 +87,8 @@ def norm(w: str) -> str:
 
 def catalog() -> dict:
     """What the stage can draw: places, and each character's poses (from the checked-in landmarks)."""
-    places = set(json.loads((STAGE / "places.json").read_text())["places"])
+    geo = json.loads((STAGE / "places.json").read_text())["places"]
+    places = set(geo)
     lm = json.loads((STAGE / "landmarks.json").read_text())
     pieces = lm["pieces"] if isinstance(lm, dict) and "pieces" in lm else lm
     poses: dict[str, set[str]] = {}
@@ -95,7 +96,31 @@ def catalog() -> dict:
         char, _, pose = pid.partition("--")
         if pose and not pose.startswith("face-"):
             poses.setdefault(char, set()).add(pose)
-    return {"places": places, "poses": poses}
+    lib = json.loads((REPO / "config" / "library.json").read_text())
+    plates = {str(i.get("id")) for i in lib.get("items") or [] if isinstance(i, dict)}
+    return {"places": places, "poses": poses, "geo": geo, "plates": plates}
+
+
+# A FACE LOOK AGAINST THE BACK WALL IS A VOID. The stage frames a close at the subject's eye line, so
+# what stands behind the face is the little of the painting within a few metres of them. Against the
+# back wall of an interior that is a smear of one colour (the "purple curtain" of December 17th, 2026);
+# the engine widens the lens to find the room, and near the wall nothing wider is there. Same numbers
+# as video-engine/src/stage/set.ts place(): the floor meets the back wall eye_m below the eye.
+F0 = 1.2
+WALL_CLEAR = 0.14
+
+
+def near_ground_z(geo: dict) -> float:
+    """Where the painted ground starts: the bottom of the painting, eye_m below the painter's eye. A
+    person stood nearer has no painting under them, and on a high eye (9 m over Houston) the lens can
+    only stay on the painting by zooming until their face falls under the captions."""
+    return float(geo["eye_m"]) * F0 / max(0.02, 1 - float(geo["vp"][1]))
+
+
+def back_wall_z(geo: dict) -> float | None:
+    if geo.get("kind") != "interior" or not geo.get("back"):
+        return None
+    return float(geo["eye_m"]) * F0 / max(0.02, float(geo["back"][3]) - float(geo["vp"][1]))
 
 
 # ------------------------------------------------------------------ scaffold
@@ -196,6 +221,10 @@ def problems(plan: dict | None, out: Path, words: list[dict], limits: dict | Non
             out_p.append(f"{tag}: look {look!r} is not one of {', '.join(LOOKS)}")
         if s.get("place") not in cat["places"]:
             out_p.append(f"{tag}: place {s.get('place')!r} is not a stage set ({', '.join(sorted(cat['places']))})")
+        elif f"{s.get('place')}--bg" not in cat["plates"]:
+            out_p.append(f"{tag}: place {s.get('place')!r} has no painted plate ({s.get('place')}--bg in "
+                         "config/library.json). Without it the stage draws a blank backdrop. Paint the plate or "
+                         "use a place that has one")
         move = (s.get("camera") or {}).get("move", "hold")
         if move not in MOVES:
             out_p.append(f"{tag}: camera move {move!r} is not one of {', '.join(MOVES)}")
@@ -247,6 +276,26 @@ def problems(plan: dict | None, out: Path, words: list[dict], limits: dict | Non
             c = chars[subj]
             if not (c.get("speaks") or c.get("cues") or c.get("walk_to")):
                 out_p.append(f"{tag}: the {look} is on {subj}, who does nothing in it. Give them the line or an action")
+        geo = cat["geo"].get(s.get("place")) or {}
+        if geo:
+            edge = near_ground_z(geo)
+            for ch, c in chars.items():
+                for at in (c.get("mark"), c.get("walk_to")):
+                    if isinstance(at, list) and len(at) > 1 and float(at[1]) < edge:
+                        out_p.append(f"{tag}: {ch} stands at z {float(at[1]):g} m, in front of the painted ground of "
+                                     f"{s.get('place')}, which starts at z {edge:.1f}. Nothing is painted under them. "
+                                     f"Move the mark back past z {edge:.1f}")
+                        break
+        wall = back_wall_z(geo)
+        if wall and look in ("close", "medium", "ots", "reverse", "two"):
+            near = [subj] if look != "two" else list(chars)
+            for ch in near:
+                for at in ((chars.get(ch) or {}).get("mark"), (chars.get(ch) or {}).get("walk_to")):
+                    if isinstance(at, list) and len(at) > 1 and float(at[1]) > wall * (1 - WALL_CLEAR):
+                        out_p.append(f"{tag}: {ch} stands at z {float(at[1]):g} m, within {wall - float(at[1]):.1f} m "
+                                     f"of the back wall of {s.get('place')} (z {wall:.1f}). A {look} there frames a "
+                                     f"blank smear of wall. Move the mark forward of z {wall * (1 - WALL_CLEAR):.1f}")
+                        break
         if look in ("close", "medium", "ots", "reverse") and subj and subj not in chars:
             out_p.append(f"{tag}: subject {subj!r} is not in the shot's cast")
         if look == "insert" and not any(p.get("id", p.get("kind")) == subj or p.get("kind") == subj
@@ -503,6 +552,24 @@ def selftest() -> int:
         ok("no purpose, a still frame, a jumped line and a word never said are each refused",
            sum(any(k in p for p in got) for k in ("no purpose", "nothing in the frame acts", "jumps the line",
                                                  "'tomorrow' is not in the voice")) == 4, got)
+        wall = json.loads(json.dumps(plan))
+        wall["lines"][0]["shots"][0]["cast"][0]["mark"] = [-0.9, 26.5]
+        got = problems(wall, out, words)
+        ok("a close against the back wall of an interior (a blank backdrop) is refused",
+           any("back wall" in p for p in got), got)
+        front = json.loads(json.dumps(plan))
+        front["lines"][0]["shots"][0]["cast"][0]["mark"] = [-0.9, 1.5]
+        got = problems(front, out, words)
+        ok("a mark in front of the painted ground is refused", any("in front of the painted ground" in p for p in got), got)
+        bare = json.loads(json.dumps(plan))
+        real = catalog
+        try:
+            globals()["catalog"] = lambda: {**real(), "plates": real()["plates"] - {"er-hallway--bg"}}
+            got = problems(bare, out, words)
+        finally:
+            globals()["catalog"] = real
+        ok("a place with no painted plate is refused, not drawn as a blank backdrop",
+           any("no painted plate" in p for p in got), got)
         thrice = json.loads(json.dumps(plan))
         same = thrice["lines"][0]["shots"][0]
         thrice["lines"][0]["shots"] = [{**same, "id": f"a{i}"} for i in range(3)]
