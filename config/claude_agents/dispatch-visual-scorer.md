@@ -1,6 +1,6 @@
 ---
 name: dispatch-visual-scorer
-description: Independent Sonnet scorer with durable public image annotations and read-only production inputs. Never spawns agents.
+description: Independent Opus 5.5 scorer with durable public image annotations and read-only production inputs. Never spawns agents.
 tools: Read, Write
 model: claude-opus-5-5
 effort: medium

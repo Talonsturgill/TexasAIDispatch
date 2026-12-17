@@ -246,6 +246,11 @@ Below, `L <command>` is short for `bash scripts/run_with_env.sh python3 scripts/
 1. `git fetch origin main`, then `git checkout -B claude/dispatch-<date> origin/main`. The date is
    `date -u +%F`, the day the scheduler fired, so the edition carries the date it is published on.
    Set the git identity from CLAUDE.md.
+1b. THE MODEL LOCK (owner, December 9th and 17th, 2026: never Fable, Sonnet or Haiku; everything
+   on Opus 5.5 at medium). Run `python3 scripts/model_pin.py --fix && python3 scripts/model_pin.py`.
+   If it still prints a red line, spawn no agent this run until it is green, and say so in the run
+   report. Never pass a `model` other than `opus`, or any `effort` other than `medium`, on an Agent
+   call, and never change a model setting. `scripts/model_guard.py` denies any Agent call that does.
 2. If `runs/<date>/lean.json` is already on main, today shipped. Do not remake it. Only finish
    whatever of Phase 7 is missing: `L post --date <date>` (it posts only what the social state branch
    has no claim for), then the draft, then run FEED RECONCILIATION below before ending. This includes older released Daily films, never unfinished older productions.
