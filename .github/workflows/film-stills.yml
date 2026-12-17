@@ -55,22 +55,32 @@ jobs:
           out="$RUNNER_TEMP/film-stills"
           mkdir -p "$out"
           board="$GITHUB_WORKSPACE/$RUN/storyboard.json"
-          spec() {
-            python3 - "$board" "$1" "$FRAMES" <<'EOF'
-          import json, sys
-          board, folder, frames = sys.argv[1], sys.argv[2], sys.argv[3].split()
-          print(json.dumps({"jobs": [{"kind": "still", "props": board, "frame": int(f),
-                                      "output": f"{folder}/f{int(f):05d}.png"} for f in frames]}))
+          # one bundle and one browser per engine, the Daily composition lean.py renders films with
+          cat > video-engine/.film-stills.mjs <<'EOF'
+          import {bundle} from '@remotion/bundler';
+          import {openBrowser, renderStill, selectComposition} from '@remotion/renderer';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const [board, folder, frames] = process.argv.slice(2);
+          const inputProps = JSON.parse(fs.readFileSync(board, 'utf8'));
+          const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), publicDir: path.resolve('public')});
+          const browser = await openBrowser('chrome', {chromeMode: 'headless-shell', chromiumOptions: {gl: 'angle'}});
+          const common = {serveUrl, puppeteerInstance: browser, chromiumOptions: {gl: 'angle'}, logLevel: 'error', timeoutInMilliseconds: 120000};
+          try {
+            const composition = await selectComposition({...common, id: 'Daily', inputProps});
+            fs.mkdirSync(folder, {recursive: true});
+            for (const f of frames.split(/\s+/).filter(Boolean)) {
+              const output = path.join(folder, `f${String(f).padStart(5, '0')}.png`);
+              await renderStill({...common, composition, inputProps, frame: Number(f), output, imageFormat: 'png'});
+              console.log(output);
+            }
+          } finally { await browser.close({silent: true}); }
           EOF
-          }
-          spec "$out/after" > "$RUNNER_TEMP/after.json"
-          (cd video-engine && node scripts/render-batch.mjs "$RUNNER_TEMP/after.json")
+          (cd video-engine && node .film-stills.mjs "$board" "$out/after" "$FRAMES")
           git fetch -q --depth=1 origin main
-          git checkout FETCH_HEAD -- video-engine/src video-engine/scripts
-          spec "$out/before" > "$RUNNER_TEMP/before.json"
-          (cd video-engine && node scripts/render-batch.mjs "$RUNNER_TEMP/before.json")
-          git checkout HEAD -- video-engine/src video-engine/scripts
-          ls -la "$out"/*
+          git checkout FETCH_HEAD -- video-engine/src
+          (cd video-engine && node .film-stills.mjs "$board" "$out/before" "$FRAMES")
+          git checkout HEAD -- video-engine/src
       - uses: actions/upload-artifact@v4
         if: always()
         with:
