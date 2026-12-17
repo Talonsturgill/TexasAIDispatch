@@ -70,8 +70,15 @@ jobs:
             const composition = await selectComposition({...common, id: 'Daily', inputProps});
             fs.mkdirSync(folder, {recursive: true});
             for (const f of frames.split(/\s+/).filter(Boolean)) {
-              const output = path.join(folder, `f${String(f).padStart(5, '0')}.png`);
+              const name = `${path.basename(folder)}-f${String(f).padStart(5, '0')}`;
+              const output = path.join(folder, `${name}.png`);
               await renderStill({...common, composition, inputProps, frame: Number(f), output, imageFormat: 'png'});
+              // the same frame small, into the log, for a reviewer whose network cannot reach artifact storage
+              const small = path.join(folder, `${name}.jpg`);
+              await renderStill({...common, composition, inputProps, frame: Number(f), output: small, imageFormat: 'jpeg',
+                jpegQuality: 82, scale: 0.4});
+              const b64 = fs.readFileSync(small).toString('base64');
+              for (let i = 0, k = 0; i < b64.length; i += 6000, k++) console.log(`STILL ${name} ${k} ${b64.slice(i, i + 6000)}`);
               console.log(output);
             }
           } finally { await browser.close({silent: true}); }
