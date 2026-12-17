@@ -110,6 +110,13 @@ F0 = 1.2
 WALL_CLEAR = 0.14
 
 
+def near_ground_z(geo: dict) -> float:
+    """Where the painted ground starts: the bottom of the painting, eye_m below the painter's eye. A
+    person stood nearer has no painting under them, and on a high eye (9 m over Houston) the lens can
+    only stay on the painting by zooming until their face falls under the captions."""
+    return float(geo["eye_m"]) * F0 / max(0.02, 1 - float(geo["vp"][1]))
+
+
 def back_wall_z(geo: dict) -> float | None:
     if geo.get("kind") != "interior" or not geo.get("back"):
         return None
@@ -269,7 +276,17 @@ def problems(plan: dict | None, out: Path, words: list[dict], limits: dict | Non
             c = chars[subj]
             if not (c.get("speaks") or c.get("cues") or c.get("walk_to")):
                 out_p.append(f"{tag}: the {look} is on {subj}, who does nothing in it. Give them the line or an action")
-        wall = back_wall_z(cat["geo"].get(s.get("place")) or {})
+        geo = cat["geo"].get(s.get("place")) or {}
+        if geo:
+            edge = near_ground_z(geo)
+            for ch, c in chars.items():
+                for at in (c.get("mark"), c.get("walk_to")):
+                    if isinstance(at, list) and len(at) > 1 and float(at[1]) < edge:
+                        out_p.append(f"{tag}: {ch} stands at z {float(at[1]):g} m, in front of the painted ground of "
+                                     f"{s.get('place')}, which starts at z {edge:.1f}. Nothing is painted under them. "
+                                     f"Move the mark back past z {edge:.1f}")
+                        break
+        wall = back_wall_z(geo)
         if wall and look in ("close", "medium", "ots", "reverse", "two"):
             near = [subj] if look != "two" else list(chars)
             for ch in near:
@@ -540,6 +557,10 @@ def selftest() -> int:
         got = problems(wall, out, words)
         ok("a close against the back wall of an interior (a blank backdrop) is refused",
            any("back wall" in p for p in got), got)
+        front = json.loads(json.dumps(plan))
+        front["lines"][0]["shots"][0]["cast"][0]["mark"] = [-0.9, 1.5]
+        got = problems(front, out, words)
+        ok("a mark in front of the painted ground is refused", any("in front of the painted ground" in p for p in got), got)
         bare = json.loads(json.dumps(plan))
         real = catalog
         try:

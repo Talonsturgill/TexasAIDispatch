@@ -187,66 +187,67 @@ const REST: Controls = restControls();
 const fittedCamera = (spec: StageSpecLike, pl: Place, placed: Placed[], at: [number, number, number],
   facing: 'left' | 'right', size: number | undefined, faceH: number, subjIdx: number) => {
   const look = spec.look;
-  let fr = lookFrame(look, at, facing, {size_m: size, mirror: spec.mirror || look === 'reverse', faceH_m: faceH});
+  const fr0 = lookFrame(look, at, facing, {size_m: size, mirror: spec.mirror || look === 'reverse', faceH_m: faceH});
+  const fits = subjIdx >= 0 && FACE_LOOKS.includes(look);
+  const subj = fits ? placed[subjIdx] : null;
+  const samples = 9;
+  const lo = LABEL_BAND_BOTTOM + TYPE_GAP, hi = CAPTION_TOP - TYPE_GAP;
+  const fitAt = (rise: number | undefined) => {
+    let fr = rise === undefined ? fr0 : {...fr0, rise};
+    const build = () => ({base: frameCamera(pl, fr), pivot: [fr.u, fr.v] as [number, number]});
+    let {base, pivot} = build();
+    let fill0 = fr.fill;
+    const worst = (who: Placed) => {
+      let top = Infinity, chin = -Infinity, faceTall = 0;
+      for (let i = 0; i < samples; i++) {
+        const t = spec.t0 + ((spec.t1 - spec.t0) * i) / (samples - 1);
+        const cam = moveCamera(pl, base, spec.camera ?? {move: 'hold'}, t, spec.t0, spec.t1, at, pivot);
+        const {toWorld} = toWorldOf(who, pl, cam, at);
+        const h = headOnFrame(who, REST, toWorld, cam);
+        top = Math.min(top, h.head.y0);
+        chin = Math.max(chin, h.chin);
+        faceTall = Math.max(faceTall, h.face.y1 - h.face.y0);
+      }
+      // a nod and an open jaw move the chin by up to about a sixth of the face
+      return {top, chin: chin + faceTall * 0.16};
+    };
+    const fitBands = (who: Placed) => {
+      for (let it = 0; it < 14; it++) {
+        const w = worst(who);
+        const overChin = w.chin - hi, underTop = lo - w.top;
+        if (overChin <= 0.5 && underTop <= 0.5) break;
+        const span = w.chin - w.top;
+        if (span > hi - lo || (overChin > 0 && underTop > 0)) {
+          // the head is taller than the room between the bands: hold a smaller face, centred in the room
+          const k = clamp(((hi - lo) / Math.max(1, span)) * 0.98, 0.5, 0.98);
+          fr = {...fr, fill: Math.max(fill0 * 0.45, fr.fill * k)};
+        } else if (overChin > 0) {
+          fr = {...fr, v: fr.v - (overChin + 2) / FRAME_H};
+        } else {
+          fr = {...fr, v: fr.v + (underTop + 2) / FRAME_H};
+        }
+        ({base, pivot} = build());
+      }
+    };
+    // a frame that would show a spot of the painting magnified widens until the place is behind the people
+    const voidAt = () => [spec.t0, spec.t1].some((t) =>
+      isVoid(backdropSpan({pl, cam: moveCamera(pl, base, spec.camera ?? {move: 'hold'}, t, spec.t0, spec.t1, at, pivot), at, placed})));
+    for (let widen = 0; widen < 7; widen++) {
+      if (subj) fitBands(subj);
+      if (look === 'insert' || !voidAt()) break;
+      fill0 *= 0.8;
+      fr = {...fr, fill: fr.fill * 0.8};
+      ({base, pivot} = build());
+    }
+    return {base, pivot, fr};
+  };
   // An operator shoots a face from its own height. The painter's eye can stand metres up (4 m on the
   // refinery quay), and a lens that high looks down on the face: the ground behind the head fills the
   // frame as a blurred void, and any travel toward the subject slides the face down the frame. So a
   // face look's camera stands at the subject's eye line, and the place's skyline is behind the head.
-  if (subjIdx >= 0 && EYE_LINE_LOOKS.includes(look)) fr = {...fr, rise: at[1]};
-  const build = () => {
-    const base = frameCamera(pl, fr);
-    const pivot: [number, number] = [fr.u, fr.v];
-    return {base, pivot};
-  };
-  let {base, pivot} = build();
-  const fits = subjIdx >= 0 && FACE_LOOKS.includes(look);
-  const subj = fits ? placed[subjIdx] : null;
-  let fill0 = fr.fill;
-  const samples = 9;
-  const worst = (who: Placed) => {
-    let top = Infinity, chin = -Infinity, faceTall = 0;
-    for (let i = 0; i < samples; i++) {
-      const t = spec.t0 + ((spec.t1 - spec.t0) * i) / (samples - 1);
-      const cam = moveCamera(pl, base, spec.camera ?? {move: 'hold'}, t, spec.t0, spec.t1, at, pivot);
-      const {toWorld} = toWorldOf(who, pl, cam, at);
-      const h = headOnFrame(who, REST, toWorld, cam);
-      top = Math.min(top, h.head.y0);
-      chin = Math.max(chin, h.chin);
-      faceTall = Math.max(faceTall, h.face.y1 - h.face.y0);
-    }
-    // a nod and an open jaw move the chin by up to about a sixth of the face
-    return {top, chin: chin + faceTall * 0.16};
-  };
-  const lo = LABEL_BAND_BOTTOM + TYPE_GAP, hi = CAPTION_TOP - TYPE_GAP;
-  const fitBands = (who: Placed) => {
-    for (let it = 0; it < 14; it++) {
-      const w = worst(who);
-      const overChin = w.chin - hi, underTop = lo - w.top;
-      if (overChin <= 0.5 && underTop <= 0.5) break;
-      const span = w.chin - w.top;
-      if (span > hi - lo || (overChin > 0 && underTop > 0)) {
-        // the head is taller than the room between the bands: hold a smaller face, centred in the room
-        const k = clamp(((hi - lo) / Math.max(1, span)) * 0.98, 0.5, 0.98);
-        fr = {...fr, fill: Math.max(fill0 * 0.45, fr.fill * k)};
-      } else if (overChin > 0) {
-        fr = {...fr, v: fr.v - (overChin + 2) / FRAME_H};
-      } else {
-        fr = {...fr, v: fr.v + (underTop + 2) / FRAME_H};
-      }
-      ({base, pivot} = build());
-    }
-  };
-  // a frame that would show a spot of the painting magnified widens until the place is behind the people
-  const voidAt = () => [spec.t0, spec.t1].some((t) =>
-    isVoid(backdropSpan({pl, cam: moveCamera(pl, base, spec.camera ?? {move: 'hold'}, t, spec.t0, spec.t1, at, pivot), at, placed})));
-  for (let widen = 0; widen < 7; widen++) {
-    if (subj) fitBands(subj);
-    if (look === 'insert' || !voidAt()) break;
-    fill0 *= 0.8;
-    fr = {...fr, fill: fr.fill * 0.8};
-    ({base, pivot} = build());
-  }
-  return {base, pivot, fr};
+  // (A mark nearer than the painted ground's near edge has no painting under it at any height; the
+  // shot plan refuses it, scripts/shot_plan.py.)
+  return fitAt(subjIdx >= 0 && EYE_LINE_LOOKS.includes(look) ? at[1] : undefined);
 };
 
 const camCache = new Map<string, {base: Camera; pivot: [number, number]}>();
