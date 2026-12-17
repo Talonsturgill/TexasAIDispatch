@@ -365,7 +365,9 @@ The judge scores twice. Once on the scene plan and animatic (gate to final rende
 
 ### Hard fails
 
-Any one blocks. H1, H2, H3, S2, P1, P2, P4, P7, C1, C2, C4, M1, A1, A2, A3, A5, A7, A9, T1, T2, T4, T5, L1, detector items 1, 2, 4 and 9, and any open fact flag.
+Any one blocks. H1, H2, H3, S2, P1, P2, P4, P7, C1, C2, C4, M1, A1, A2, A3, A5, A7, A9, T1, T2, T4, T5, L1, F1, detector items 1, 2, 4 and 9, and any open fact flag.
+
+**F1. Faces whole.** Every person's face in every frame looks drawn by hand and alive. A torn, sliced or stair-stepped cheek, jaw or hairline, a doubled or smeared eye, eyes or a face gone blurry against the sharp art around them, or features that slide off the head is a hard fail, scored against `humans_not_deformed`. Check each face in the full-size frames, never from the contact sheet alone. The owner, December 17th, 2026, on a film LinkedIn flagged as AI: "their eyes are hella blurry, their face is like blurred... it's almost like creepy."
 
 ### Scored items (100 points)
 

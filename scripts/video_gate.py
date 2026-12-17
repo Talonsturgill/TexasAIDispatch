@@ -614,15 +614,16 @@ def watch_frames(video: Path, out_dir: Path, manifest: dict | None = None, n: in
     paths = []
     for t in times:
         p = out_dir / f"t{t:06.2f}.jpg"
+        # half size, not a thumbnail: a torn cheek or a smeared eye (hard fail F1) does not show at 360 wide
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1",
-                        "-vf", "scale=360:640", str(p)])
+                        "-vf", "scale=720:1280", "-q:v", "3", str(p)])
         if p.is_file():
             paths.append(str(p))
     cols = 6
     rows = math.ceil(len(paths) / cols)
     sheet = Image.new("RGB", (cols * 360, rows * 640), "black")
     for i, p in enumerate(paths):
-        sheet.paste(Image.open(p), ((i % cols) * 360, (i // cols) * 640))
+        sheet.paste(Image.open(p).resize((360, 640)), ((i % cols) * 360, (i // cols) * 640))
     sheet.save(out_dir / "sheet.jpg", quality=80)
     return paths
 

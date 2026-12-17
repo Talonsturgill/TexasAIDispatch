@@ -172,7 +172,9 @@ export const perform = (p: Performer, words: Word[], t: number, fps = 30): Contr
   const headTarget = a.from + (a.v - a.from) * headK;
   const downEyes = a.fromDown + (a.down - a.fromDown) * eyeK, downHead = a.fromDown + (a.down - a.fromDown) * headK;
   // screen attention -1..1 is about 30 degrees; the painting is already turned by its own yaw
-  const paintedDeg = p.painted_yaw * 38;
+  // in the screen's terms: a mirrored painting is turned the other way on screen (unturning it the
+  // painting's own way sent flipped heads further into profile, where the face tore)
+  const paintedDeg = p.painted_yaw * 38 * flipSign;
   let yaw = clamp(headTarget * 30 * 0.7 - paintedDeg * 0.5, -16, 16);
   let pitch = downHead * 9;
   let roll = 0;
