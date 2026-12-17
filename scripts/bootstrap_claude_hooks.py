@@ -1,7 +1,15 @@
 """Register the Dispatch capture hook at the cloud session's primary workspace.
 
-Multi-repository sessions start above the repository checkouts. Only hook registration is
-merged; model, effort, environment, permissions and unrelated hooks are preserved. Run again
+Multi-repository sessions start above the repository checkouts, so the checkout's own
+.claude/settings.json never loads there. Only hook registration is merged, plus (prelaunch only)
+the checkout's autoCompactWindow and its Agent model guard; model, effort, environment,
+permissions and unrelated hooks are preserved.
+
+Why the compaction window, 2026-12-17: #456 set autoCompactWindow 400000 in the checkout's
+settings, but the film session starts in /home/user and read none of it. Its main context ran
+from 81K to 573K tokens with no compaction (the host default threshold there is 784K), about
+$24 of the $64 night by estimate. The deck session, which starts inside its repository,
+compacted at about 300K as intended. Run again
 from the restored production checkout so the handler uses that checkout's ledger and inputs.
 This does not authorize a capture or simulate a host event.
 """
@@ -30,6 +38,15 @@ def write_json(path, data):
             temporary.replace(path)
         finally:
             temporary.unlink(missing_ok=True)
+
+
+def compact_window(repo):
+    """The checkout's own autoCompactWindow, or None when it is absent or unusable."""
+    try:
+        value = json.loads((Path(repo) / '.claude/settings.json').read_text()).get('autoCompactWindow')
+    except (OSError, ValueError, AttributeError):
+        return None
+    return value if isinstance(value, int) and not isinstance(value, bool) and 100000 <= value <= 1000000 else None
 
 
 def bootstrap(workspace, repo=None, prelaunch_router=False):
@@ -88,7 +105,20 @@ def bootstrap(workspace, repo=None, prelaunch_router=False):
     visual_guard_registration = previous.get('visual_guard_registration') if previous else None
     visual_write_registration = previous.get('visual_write_registration') if previous else None
     completion_registrations = previous.get('completion_registrations', {}) if previous else {}
+    model_registration = previous.get('model_registration') if previous else None
     if prelaunch_router:
+        window = compact_window(repo)
+        if window:
+            current['autoCompactWindow'] = window
+        model_handler = repo / 'scripts/model_guard.py'
+        if model_registration:
+            entries[:] = [entry for entry in entries if entry != model_registration]
+            model_registration = None
+        if model_handler.is_file():
+            model_registration = {'matcher': 'Agent|Task', 'hooks': [{'type': 'command', 'command':
+                'python3 %s' % shlex.quote(str(model_handler))}]}
+            if model_registration not in entries:
+                entries.append(model_registration)
         stops = hooks.setdefault('Stop', [])
         if not isinstance(stops, list):
             raise ValueError('existing Stop entries must be an array')
@@ -166,9 +196,12 @@ def bootstrap(workspace, repo=None, prelaunch_router=False):
         saved['visual_write_registration'] = visual_write_registration
     if completion_registrations:
         saved['completion_registrations'] = completion_registrations
+    if model_registration:
+        saved['model_registration'] = model_registration
     write_json(record, saved)
     return {'ok': True, 'workspace': str(workspace), 'active_checkout': str(repo),
             'capture_handler': str(handler), 'capture_authorized': False,
+            'auto_compact_window': current.get('autoCompactWindow'),
             'live_hook_observed': False}
 
 

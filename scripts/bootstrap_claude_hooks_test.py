@@ -210,6 +210,38 @@ class BootstrapTests(unittest.TestCase):
             boot.bootstrap(self.workspace, self.repo, prelaunch_router=True)
         self.assertEqual(before, self.target.read_bytes())
 
+    def test_prelaunch_mirrors_checkout_compact_window_and_model_guard(self):
+        # The film session starts above the checkout, so the checkout's own settings never load.
+        for name in ('cloud_capture_hook.py', 'routine_continuation.py', 'image_read_receipt.py',
+                     'claude_session_start.py', 'visual_observations.py', 'model_guard.py'):
+            (self.repo / 'scripts' / name).write_text('# fixture\n')
+        (self.repo / '.claude').mkdir()
+        (self.repo / '.claude/settings.json').write_text(json.dumps({'autoCompactWindow': 400000}))
+        result = boot.bootstrap(self.workspace, self.repo, prelaunch_router=True)
+        before = self.target.read_bytes()
+        boot.bootstrap(self.workspace, self.repo, prelaunch_router=True)
+        self.assertEqual(before, self.target.read_bytes())
+        settings = self.load()
+        self.assertEqual(settings['autoCompactWindow'], 400000)
+        self.assertEqual(result['auto_compact_window'], 400000)
+        guards = [e for e in settings['hooks']['PreToolUse'] if e.get('matcher') == 'Agent|Task']
+        self.assertEqual(len(guards), 1)
+        self.assertIn('model_guard.py', guards[0]['hooks'][0]['command'])
+        self.assertIn(self.foreign, settings['hooks']['PreToolUse'])
+        for key in ('model', 'effortLevel', 'env', 'permissions'):
+            self.assertEqual(settings[key], self.settings[key])
+        # An unusable window in the checkout leaves the primary settings window alone.
+        (self.repo / '.claude/settings.json').write_text(json.dumps({'autoCompactWindow': 'big'}))
+        boot.bootstrap(self.workspace, self.repo, prelaunch_router=True)
+        self.assertEqual(self.load()['autoCompactWindow'], 400000)
+        self.assertIsNone(boot.compact_window(self.workspace / 'missing'))
+
+    def test_hook_only_bootstrap_never_sets_a_compact_window(self):
+        (self.repo / '.claude').mkdir()
+        (self.repo / '.claude/settings.json').write_text(json.dumps({'autoCompactWindow': 400000}))
+        boot.bootstrap(self.workspace, self.repo)
+        self.assertNotIn('autoCompactWindow', self.load())
+
 
 if __name__ == '__main__':
     unittest.main()
