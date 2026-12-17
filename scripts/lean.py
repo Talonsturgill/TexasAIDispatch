@@ -2129,32 +2129,10 @@ def panel_said_ship() -> bool:
     return bool(card) and card.get("verdict") == "ship" and card.get("release") in ("panel_pass", "round_cap")
 
 
-def caption_rate_is_rounding(video: Path, why: str) -> bool:
-    """True when a captions_readable refusal is only float rounding: every cue it could name reads at no
-    more than 20 characters a second once its times are held to the millisecond they were written at.
-    Playbook T2 allows "no more than 20"; a cue the bridge holds to the next word at exactly 20 a second
-    (33 characters over 1.65 s) computes as 20.000000000000018 and was refused (December 17th edition).
-    Any other caption problem (too many lines, outside the safe area, a cue really over 20) still refuses."""
-    if "characters a second" not in str(why) or "lines" in str(why) or "safe" in str(why):
-        return False
-    try:
-        caps = read(Path(str(video) + ".render.json")).get("captions") or []
-    except (OSError, ValueError):
-        return False
-    vg = _video_gate()
-    for c in caps:
-        secs = round(float(c["end"]) - float(c["start"]), 3)
-        if secs <= 0 or round(len(str(c.get("text", "")).replace("\n", "")) / secs, 6) > vg.CAPTION_CPS_MAX:
-            return False
-    return True
-
-
 def gate(video: Path, kind: str = "main") -> dict:
     gate_env()
     vg = _video_gate()
     res = vg.check(video, kind=kind, plan_check=room_plan_check)
-    res["problems"] = [(k, w) for k, w in res["problems"] if not (k == "captions_readable" and caption_rate_is_rounding(video, w))]
-    res["ok"] = not res["problems"]
     if panel_said_ship():
         # Once the panel says SHIP the cut ships (owner, December 9th). Its reviewer must still have watched this
         # exact file against this plan, and the review's score stays on the record, but it no longer refuses.
