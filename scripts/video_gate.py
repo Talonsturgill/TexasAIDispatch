@@ -527,7 +527,9 @@ def check(video: Path, kind: str = "main", manifest: dict | None = None, review:
         bad = []
         for c in caps or []:
             secs = max(0.01, float(c["end"]) - float(c["start"]))
-            cps = len(str(c.get("text", "")).replace("\n", "")) / secs
+            # rounded to the microsecond: 33 characters over 1.65 s is 20 a second, which the float division
+            # gives as 20.000000000000018 and refused a cue T2 allows (December 17th edition)
+            cps = round(len(str(c.get("text", "")).replace("\n", "")) / secs, 6)
             nlines = int(c.get("lines", str(c.get("text", "")).count("\n") + 1))
             if cps > CAPTION_CPS_MAX:
                 bad.append(f"{c.get('text', '')[:24]!r} at {cps:.0f} characters a second")
