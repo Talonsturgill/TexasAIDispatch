@@ -26,14 +26,13 @@ What is now true:
   API that is truly down halts a run, and the runbook lists which.
 - **The rough cut comes first.** The whole film exists before any scene is polished, so the run
   can only improve a film it already has.
-- **Five review rounds, and the film ships inside them** (owner, December 9th, 2026: *"It should
-  only have five review rounds. It is required to get the video out in five review rounds ... And
-  there's no option for failure."*). The panel grades against the bar in
+- **Three review rounds at most, and the film ships inside them** (owner, December 9th, 2026: *"there's
+  no option for failure."*; December 10th: engines pass in one or two rounds, three at most ever). The panel grades against the bar in
   `config/dispatch_rubric.yaml`. Every defect a judge names, every hard fail and every `lean.py
   check` blocker is a work order in `out/dispatch/work_orders.json`, and each round fixes EVERY
-  open order, so the film clears the bar inside five rounds. `round_cap` in
-  `config/lean_routine.json` is 5 and `lean.py` enforces it: a sixth round is refused and the round
-  five cut ships. There is no hold, skip, fail or endless loop. The bar is never moved and a score
+  open order. `round_cap` in `config/lean_routine.json` is 3 (owner, December 10th, 2026: "three at
+  most ever", review no more than ten percent of a run) and `lean.py` enforces it: a fourth round is
+  refused, a round that can't beat an earlier clean cut ends the loop, and the best clean cut ships. There is no hold, skip, fail or endless loop. The bar is never moved and a score
   is never rewritten. A day is never skipped.
 - **The film is planned on paper to the sibling's density before anything is drawn** (owner,
   November 12th, 2026: *"bring the Texas video automation up to speed"*). A writers room pitches

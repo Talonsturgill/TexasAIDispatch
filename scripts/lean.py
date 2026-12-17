@@ -2519,16 +2519,18 @@ def add_orders(book: dict, round_no: int, kind: str, items: list[str]) -> list[d
 
 
 def round_cap() -> int:
-    """Five review rounds (owner, December 9th, 2026). Read from config/lean_routine.json, never above five."""
-    return max(1, min(5, int(cfg()["panel"].get("round_cap", 5))))
+    """Three review rounds at most (owner, December 10th, 2026: engines pass in one or two rounds, "three
+    at most ever", and review costs no more than ten percent of a run). Read from config/lean_routine.json,
+    never above three."""
+    return max(1, min(3, int(cfg()["panel"].get("round_cap", 3))))
 
 
 def grade_round(card: dict, book: dict, scores: list[float], film_hash: str, defects: list[str],
                 hard_fails: list[str], need: float, cap: int = 5) -> dict:
     """One panel round. Pure: updates the report card and the work orders and returns the round.
-    THE CAP (owner, December 9th, 2026): the editing loop has five rounds to clear the bar, and the
+    THE CAP (owner, December 9th and 10th, 2026): the editing loop has three rounds to clear the bar, and the
     run's definition of done is the film shipping inside them. The round that reaches the cap ships,
-    whatever its score; a hard fail found there is fixed on that cut and then it ships. A sixth round
+    whatever its score; a hard fail found there is fixed on that cut and then it ships. A fourth round
     is refused, so a run can never grade without end again."""
     if card["rounds"] and card["rounds"][-1]["film_sha256"] == film_hash:
         raise Problem("this exact film was already graded. A new round grades a new cut.")
@@ -2549,7 +2551,16 @@ def grade_round(card: dict, book: dict, scores: list[float], film_hash: str, def
     entry = {"round": number, "scores": sorted(scores), "median": median, "film_sha256": film_hash,
              "hard_fails": hard_fails, "defects": defects, "graded_at": now()}
     card["rounds"].append(entry)
-    at_cap = number >= cap and not passed
+    # A ROUND THAT CAN'T RAISE THE SCORE ENDS THE LOOP (2026-12-17). The December 16th film graded five
+    # rounds at medians 5.9, 5.6, 5.9, 5.9 and 5.8: no round after the first ever beat it, and the four
+    # extra rounds were most of the run's review spend. When a cut scores no higher than an earlier clean
+    # cut, more rounds of the same fixes will not lift it, so the best clean cut ships now. Quality comes
+    # from the engine's first draft, and the record shows the shortfall honestly.
+    earlier = [r["median"] for r in card["rounds"][:-1] if not r.get("hard_fails")]
+    no_gain = number >= 2 and not passed and bool(earlier) and median <= max(earlier)
+    at_cap = (number >= cap or no_gain) and not passed
+    if at_cap and no_gain and number < cap:
+        entry["ended_early"] = "no gain over an earlier clean cut"
     # At the cap the BEST-SCORING cut ships (owner, December 9th, 2026: "by round five the best cut
     # ships"): the highest median of any round that had no hard fail, or this round's cut, latest on a
     # tie. A later fix that scored lower never replaces a better cut. `lean.py panel` puts it back.
@@ -2728,7 +2739,7 @@ def cmd_deliver(a) -> int:
                       "scorers, then lean.py panel --scores a,b,c")
     if not capped and (not card.get("passed") or card.get("release") != "panel_pass"
                        or last["median"] < bar() or last["hard_fails"]):
-        raise Problem("this cut has not cleared the bar and the five rounds are not used up: fix every work "
+        raise Problem("this cut has not cleared the bar and the review rounds are not used up: fix every work "
                       "order, cut again and grade again.")
     left = open_orders(load_orders(), ("hard_fail", "check") if capped else ("defect", "hard_fail", "check"))
     if left:
@@ -3197,7 +3208,7 @@ def cmd_no_exit(a) -> int:
     print(f"lean no-exit: {date} IS NOT DELIVERED. Next thing owed: {todo}."
           + (f" {len(left)} work order(s) open: {', '.join(o['id'] for o in left)}." if left else "")
           + f" Panel round {len(card.get('rounds', []))} of {round_cap()}. There is no stop state short of a "
-          "delivered film. Each round fixes every open work order; at round five the cut ships. Out of time, "
+          "delivered film. Each round fixes every open work order; at the last round the best cut ships. Out of time, "
           "context or budget means simpler scenes done well, never a skipped day. Carry on.")
     return 1
 
@@ -3343,40 +3354,61 @@ def cmd_selftest(a) -> int:
        [w for a, b in spans for w in said[a:b]] == said and len(spans) == 2, spans)
     ok("the bar is read from the rubric", bar() > 0)
     ok("the config parses", cfg()["panel"]["judges"] >= 1)
-    ok("the round cap is five", round_cap() == 5 and cfg()["panel"].get("round_cap") == 5, cfg()["panel"])
-    # The editing loop: five rounds, every defect a work order, and the fifth round's cut ships.
+    ok("the round cap is three", round_cap() == 3 and cfg()["panel"].get("round_cap") == 3, cfg()["panel"])
+    # A round that can't beat an earlier clean cut ends the loop, and the best clean cut ships.
+    ng, nb = {"date": "2030-01-01", "rounds": []}, {"orders": []}
+    for n, m in enumerate([5.9, 5.6], 1):
+        grade_round(ng, nb, [m, m, m], "%064x" % (500 + n), [f"defect {n}"], [], 7.0, 3)
+        for o in open_orders(nb):
+            o.update(status="fixed", fix="redrew it")
+    ok("a second round that scores lower ends the loop and the first cut ships",
+       ng["verdict"] == "ship" and ng["ship_round"] == 1 and len(ng["rounds"]) == 2, ng)
+    up, ub = {"date": "2030-01-01", "rounds": []}, {"orders": []}
+    for n, m in enumerate([5.9, 6.4], 1):
+        grade_round(up, ub, [m, m, m], "%064x" % (600 + n), [f"defect {n}"], [], 7.0, 3)
+        for o in open_orders(ub):
+            o.update(status="fixed", fix="redrew it")
+    ok("a round that raises the score earns the next round", up["verdict"] == "revise", up.get("verdict"))
+    hfo, hfb = {"date": "2030-01-01", "rounds": []}, {"orders": []}
+    for n, m in enumerate([6.5, 5.0], 1):
+        grade_round(hfo, hfb, [m, m, m], "%064x" % (700 + n), [f"defect {n}"], ["typo at 3s"] if n == 1 else [], 7.0, 3)
+        for o in open_orders(hfb):
+            o.update(status="fixed", fix="redrew it")
+    ok("a cut with a hard fail is never the score a later round has to beat", hfo["verdict"] == "revise", hfo.get("verdict"))
+    # The editing loop: three rounds, every defect a work order, and the third round's cut ships.
     card, book, need = {"date": "2030-01-01", "rounds": []}, {"orders": []}, 7.0
     for n in range(1, 9):
         try:
-            grade_round(card, book, [6.0, 6.0, 6.5], "%064x" % n, [f"defect {n} at 3s: the nurse stands still"], [], need, 5)
+            m = 6.0 + n / 10
+            grade_round(card, book, [m, m, m + 0.5], "%064x" % n, [f"defect {n} at 3s: the nurse stands still"], [], need, 3)
         except Problem:
             break
         for o in open_orders(book):
             o.update(status="fixed", fix="redrew it")
-    ok("the loop stops at five rounds and the fifth cut ships",
-       len(card["rounds"]) == 5 and card["verdict"] == "ship" and card["release"] == "round_cap", card.get("verdict"))
-    ok("the fifth cut ships when it scored best", card.get("ship_round") == 5 and card["ship_sha256"] == "%064x" % 5)
+    ok("the loop stops at three rounds and the third cut ships",
+       len(card["rounds"]) == 3 and card["verdict"] == "ship" and card["release"] == "round_cap", card.get("verdict"))
+    ok("the third cut ships when it scored best", card.get("ship_round") == 3 and card["ship_sha256"] == "%064x" % 3)
     best, bb = {"date": "2030-01-01", "rounds": []}, {"orders": []}
-    for n, m in enumerate([5.0, 6.2, 5.8, 5.5, 5.9], 1):
-        grade_round(best, bb, [m, m, m], "%064x" % (300 + n), [f"defect {n}"], ["typo at 3s"] if n == 3 else [], need, 5)
+    for n, m in enumerate([5.0, 6.2, 5.8], 1):
+        grade_round(best, bb, [m, m, m], "%064x" % (300 + n), [f"defect {n}"], ["typo at 3s"] if n == 3 else [], need, 3)
         for o in open_orders(bb):
             o.update(status="fixed", fix="redrew it")
     ok("at the cap the best-scoring cut ships, not the last one",
        best["ship_round"] == 2 and best["ship_sha256"] == "%064x" % 302 and best["median"] == 6.2
        and best["verdict"] == "ship" and best["release"] == "round_cap", best)
     try:
-        grade_round(best, bb, [9, 9, 9], "%064x" % 399, [], [], need, 5)
-        sixth = True
+        grade_round(best, bb, [9, 9, 9], "%064x" % 399, [], [], need, 3)
+        fourth = True
     except Problem:
-        sixth = False
-    ok("no sixth round after the best cut is chosen", not sixth)
+        fourth = False
+    ok("no fourth round after the best cut is chosen", not fourth)
     hf, hb2 = {"date": "2030-01-01", "rounds": []}, {"orders": []}
-    for n, m in enumerate([6.5, 5.0, 5.0, 5.0, 5.1], 1):
-        grade_round(hf, hb2, [m, m, m], "%064x" % (400 + n), [f"defect {n}"], ["typo at 3s"] if n == 1 else [], need, 5)
+    for n, m in enumerate([6.5, 5.0, 5.1], 1):
+        grade_round(hf, hb2, [m, m, m], "%064x" % (400 + n), [f"defect {n}"], ["typo at 3s"] if n == 1 else [], need, 3)
         for o in open_orders(hb2):
             o.update(status="fixed", fix="redrew it")
-    ok("a round with a hard fail is never the best cut", hf["ship_round"] == 5, hf.get("ship_round"))
-    ok("every defect of rounds one to four became a work order", len([o for o in book["orders"] if o["kind"] == "defect"]) == 4)
+    ok("a round with a hard fail is never the best cut", hf["ship_round"] == 3, hf.get("ship_round"))
+    ok("every defect of rounds one and two became a work order", len([o for o in book["orders"] if o["kind"] == "defect"]) == 2)
     ok("a defect named again points at the fix that did not work",
        book["orders"][-1].get("repeat_of") and "did not work" in book["orders"][-1].get("instruction", ""))
     card, book = {"date": "2030-01-01", "rounds": []}, {"orders": []}
@@ -3402,14 +3434,15 @@ def cmd_selftest(a) -> int:
     ok("a hard fail before the cap goes back for a fix, whatever the score", hard["verdict"] == "revise")
     last = {"date": "x", "rounds": []}
     hb = {"orders": []}
-    for n in range(1, 6):
-        grade_round(last, hb, [6, 6, 6], "%064x" % (200 + n), ["flat map"], ["typo at 12s"] if n == 5 else [], need, 5)
+    for n in range(1, 4):
+        m = 6 + n / 10
+        grade_round(last, hb, [m, m, m], "%064x" % (200 + n), ["flat map"], ["typo at 12s"] if n == 3 else [], need, 3)
         for o in open_orders(hb, ("defect",)):
             o.update(status="fixed", fix="redrew it")
-        if n < 5:
+        if n < 3:
             for o in open_orders(hb):
                 o.update(status="fixed", fix="redrew it")
-    ok("a hard fail in round five is fixed on that cut and it ships, with no sixth round",
+    ok("a hard fail in round three is fixed on that cut and it ships, with no fourth round",
        last["verdict"] == "ship" and last["release"] == "round_cap" and len(open_orders(hb, ("hard_fail",))) == 1)
     if a.render:
         work = REPO / "out" / "selftest"
