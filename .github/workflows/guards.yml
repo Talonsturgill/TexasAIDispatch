@@ -922,6 +922,7 @@ jobs:
           cd video-engine
           node tests/modern_film.mjs
           node tests/place_stage.mjs
+          node tests/face_integrity.mjs
           npx remotion still Dispatch "$RUNNER_TEMP/modern-cold-shot.png" --props="$fixture_board" --frame=210 --scale=.25
           python3 tests/modern_art_pixels.py "$RUNNER_TEMP/modern-cold-shot.png" ../experiments/modern-film-2026-10-07/failed-cold-shot.png
           # The region has to SHOW. Every shot of the October 7th film is rendered on the stage with

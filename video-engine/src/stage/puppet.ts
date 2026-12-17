@@ -43,6 +43,8 @@ export type Controls = {
   armL: [number, number]; armR: [number, number];
   /** whole-body lean (degrees) and lift (fraction of height) */
   lean: number; lift: number;
+  /** how much of the face's own motion (expression, mouth, lids) plays, 0..1; the face governor sets it */
+  faceScale?: number;
 };
 
 export const restControls = (): Controls => ({head: {yaw: 0, pitch: 0, roll: 0}, gaze: [0, 0], blink: 0,
@@ -109,6 +111,9 @@ export type Rig = {
   faceDraw: {index: Uint32Array; skin: Uint32Array; mouth: Uint32Array; n: number; kind: Float32Array; map: Int32Array; map2: Int32Array; rim: Float32Array; mouthMask: Float32Array;
     wHead: Float32Array; z: Float32Array; armUp: Float32Array[]; armLo: Float32Array[]};
   pivot: [number, number, number]; faceW: number; faceH: number;
+  /** the head's depth at a point of the piece, where that point is this frame (a smooth field: a feature
+   * the expression moves takes the depth of where it went, so a squeezed triangle cannot turn steep) */
+  depthAt: (x: number, y: number) => number;
   arms: {shoulder: Bone; elbow: Bone; wrist: Bone; side: 1 | -1;
     /** the painting holds this arm down at the side (a raised or bent one gestures smaller) */
     hanging: boolean}[];   // [frame-left arm, frame-right arm]
@@ -121,7 +126,10 @@ export type Rig = {
     /** the eye's width in this painting's texture coordinates, across and down */
     eyeUV: [number, number];
     /** the face triangles this painting can lend without a fold, with and without the mouth's inside */
-    index: Uint32Array; skinIndex: Uint32Array}>>;
+    index: Uint32Array; skinIndex: Uint32Array;
+    /** how far the borrowed picture must be stretched to sit on this face (p90 of each triangle's
+     * long-over-short axis), over the skin and over the mouth */
+    stretch: number; stretchMouth: number}>>;
   base: Expr;
 };
 
@@ -147,6 +155,32 @@ const segDist = (p: [number, number], a: Bone, b: Bone) => {
   return Math.hypot(p[0] - (a.px + t * dx), p[1] - (a.py + t * dy));
 };
 
+/** The depth dome's slope at the face's rim, and the nose's rise and spread (shares of the face's width).
+ * The skin folds once tan(turn) passes 1 / (steepest slope), so these keep it whole to about 35 degrees. */
+const DOME_SLOPE = 1.0, NOSE_RISE = 0.1, NOSE_SPREAD = 0.14;
+/** A borrowed face is laid over this one only if it needs at most this much stretch: the same person's
+ * close-ups borrow from each other at 1.3 to 3.5, a frontal close-up pasted on a turned body's face needs
+ * 4 to 20 and lands its eyes and nose doubled. The mouth alone is small and only shows open, so it may
+ * stretch further before its lips double. */
+export const MAX_BORROW_STRETCH = 3.6, MAX_MOUTH_STRETCH = 5.0;
+
+/** Long axis over short axis of the affine map taking triangle (a, b, c) onto (p, q, r). */
+const triStretch = (a: number[], b: number[], c: number[], p: number[], q: number[], r: number[]) => {
+  const e1 = [b[0] - a[0], b[1] - a[1]], e2 = [c[0] - a[0], c[1] - a[1]];
+  const f1 = [q[0] - p[0], q[1] - p[1]], f2 = [r[0] - p[0], r[1] - p[1]];
+  const det = e1[0] * e2[1] - e2[0] * e1[1];
+  if (Math.abs(det) < 1e-9) return NaN;
+  const i0 = e2[1] / det, i1 = -e2[0] / det, i2 = -e1[1] / det, i3 = e1[0] / det;
+  const A = f1[0] * i0 + f2[0] * i2, B = f1[0] * i1 + f2[0] * i3, C = f1[1] * i0 + f2[1] * i2, D = f1[1] * i1 + f2[1] * i3;
+  const s1 = A * A + B * B + C * C + D * D, s2 = Math.sqrt((A * A + B * B - C * C - D * D) ** 2 + 4 * (A * C + B * D) ** 2);
+  return Math.sqrt((s1 + s2) / 2) / Math.max(1e-9, Math.sqrt(Math.max(0, (s1 - s2) / 2)));
+};
+const p90 = (v: number[]) => {
+  if (!v.length) return 1;
+  const s = [...v].sort((x, y) => x - y);
+  return s[Math.floor(0.9 * (s.length - 1))];
+};
+
 export const buildRig = (id: string): Rig => {
   const have = rigs.get(id);
   if (have) return have;
@@ -166,6 +200,23 @@ export const buildRig = (id: string): Rig => {
   const chin = F(152);
   const headC = face ? OVAL.reduce((a, i) => [a[0] + F(i)[0] / OVAL.length, a[1] + F(i)[1] / OVAL.length], [0, 0]) : [W / 2, H * 0.1];
   const pivot: [number, number, number] = [chin[0], chin[1] + 0.4 * faceH, -0.55 * faceW];
+  // the depth the head turns about. The detector's own depth runs nearly edge-on at the cheeks, the jaw
+  // and the nostrils' sides, so even a few degrees of turn folded those triangles over and tore the face
+  // (Dec 17: a sliced cheek and a doubled eye). A smooth dome over the face's outline with a soft nose
+  // has a bounded slope, so the turn never folds the skin inside the range a performer uses.
+  const zAt = (() => {
+    if (!face) return (_p: [number, number]) => 0;
+    const xs = OVAL.map((i) => F(i)[0]), ys = OVAL.map((i) => F(i)[1]);
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    const ax = Math.max(1, (Math.max(...xs) - Math.min(...xs)) / 2), ay = Math.max(1, (Math.max(...ys) - Math.min(...ys)) / 2);
+    const D = 0.5 * DOME_SLOPE * Math.min(ax, ay);            // the dome's slope at its rim is DOME_SLOPE
+    const nz = F(1), nA = NOSE_RISE * faceW, nS = NOSE_SPREAD * faceW;
+    return (p: [number, number]) => {
+      const u = (p[0] - cx) / ax, v = (p[1] - cy) / ay;
+      const dn = ((p[0] - nz[0]) ** 2 + (p[1] - nz[1]) ** 2) / (nS * nS);
+      return D * Math.max(0, 1 - u * u - v * v) + nA * Math.exp(-dn / 2);
+    };
+  })();
 
   const J = (n: string): Bone | null => {
     const j = rec.pose?.[n];
@@ -327,7 +378,7 @@ export const buildRig = (id: string): Rig => {
         if (fall > 0) { exprIdx[k * 3] = OVAL[best]; exprW[k * 3] = fall; }
       }
     }
-    const w = weightsAt(p, zf);
+    const w = weightsAt(p, zf === null ? null : zAt(p));
     gHead[k] = w.wHead; gz[k] = w.z;
     w.up.forEach((v, a) => { gUp[a][k] = v; });
     w.lo.forEach((v, a) => { gLo[a][k] = v; });
@@ -335,8 +386,7 @@ export const buildRig = (id: string): Rig => {
   const fHead = new Float32Array(fn), fz = new Float32Array(fn);
   const fUp = arms.map(() => new Float32Array(fn)), fLo = arms.map(() => new Float32Array(fn));
   for (let k = 0; k < fn; k++) {
-    const i = map[k], j = map2[k];
-    const w = weightsAt(FP(k), face ? (face[i * 3 + 2] + face[j * 3 + 2]) / 2 : 0);
+    const w = weightsAt(FP(k), face ? zAt(FP(k)) : 0);
     fHead[k] = w.wHead; fz[k] = w.z;
     w.up.forEach((v, a) => { fUp[a][k] = v; });
     w.lo.forEach((v, a) => { fLo[a][k] = v; });
@@ -349,7 +399,7 @@ export const buildRig = (id: string): Rig => {
     faceDraw: {index: new Uint32Array(tris), skin: new Uint32Array(mouthFrom < 0 ? tris : tris.slice(0, mouthFrom)),
       mouth: new Uint32Array(mouthFrom < 0 ? [] : tris.slice(mouthFrom)), n: fn, kind: new Float32Array(kinds), map: new Int32Array(map), map2: new Int32Array(map2), rim, mouthMask,
       wHead: fHead, z: fz, armUp: fUp, armLo: fLo},
-    pivot, faceW, faceH, arms, cropped: rec.kind === 'pose' && Math.max(rec.pose?.ankle_l?.[2] ?? 0, rec.pose?.ankle_r?.[2] ?? 0) < 0.5,
+    pivot, faceW, faceH, depthAt: (x, y) => zAt([x, y]), arms, cropped: rec.kind === 'pose' && Math.max(rec.pose?.ankle_l?.[2] ?? 0, rec.pose?.ankle_r?.[2] ?? 0) < 0.5,
     top: bb[1] * H, bottom: bb[3] * H, feet: [((bb[0] + bb[2]) / 2) * W, bb[3] * H],
     nose: face ? F(1) : [W / 2, H * 0.1], yaw: rec.yaw ?? 0,
     skin: (rec.skin ?? [200, 160, 130]) as [number, number, number],
@@ -397,8 +447,19 @@ export const buildRig = (id: string): Rig => {
           if (!isMouth) keepSkin.push(fi[q], fi[q + 1], fi[q + 2]);
         }
       }
+      // how far each of its triangles is stretched onto ours: a frontal face pasted onto a turned one
+      // smears its features (Dec 17: a doubled eye, a smeared mouth)
+      const skinS: number[] = [], mouthS: number[] = [];
+      const skin = rig.faceDraw.skin;
+      for (let q = 0; q < skin.length; q += 3) {
+        const a = skin[q], b = skin[q + 1], c = skin[q + 2];
+        if (Math.min(rim[a], rim[b], rim[c]) < 0.5) continue;
+        const k = triStretch(theirsP(a), theirsP(b), theirsP(c), mineP(a), mineP(b), mineP(c));
+        if (!Number.isFinite(k)) continue;
+        if (Math.min(mouthMask[a], mouthMask[b], mouthMask[c]) > 0.5) mouthS.push(k); else skinS.push(k);
+      }
       rig.targets[e] = {shape, src: fileOf(sid), gain, gainMouth, uvs, eyeUV: [ew / s.w, ew / s.h], index: new Uint32Array(keep),
-        skinIndex: new Uint32Array(keepSkin)};
+        skinIndex: new Uint32Array(keepSkin), stretch: e === rig.base ? 1 : p90(skinS), stretchMouth: e === rig.base ? 1 : p90(mouthS)};
     }
   }
   rigs.set(id, rig);
@@ -406,6 +467,44 @@ export const buildRig = (id: string): Rig => {
 };
 
 const rad = Math.PI / 180;
+/** How much of the lid's drop the skin above it follows, the first ring and the second */
+const RING1_FOLLOW = 0.5, RING2_FOLLOW = 0.15;
+
+/** A borrowed shape is another painting's detector points: round the eyes' corners, the nostrils and the
+ * jaw it can push a small triangle through its neighbour, which tears the face pass there (talking
+ * folded up to 0.8% of a face, most of it at the eyes' corners). Pull only those points back toward
+ * the painting's own until nothing is turned over; the rest of the expression plays in full. */
+const meshSignCache = new Map<string, Int8Array>();
+const untangle = (rig: Rig, off: Float32Array) => {
+  const f = rig.face!;
+  const T = LM.triangles;
+  let rs = meshSignCache.get(rig.id);
+  if (!rs) {
+    rs = new Int8Array(T.length);
+    const tiny = SLIVER * rig.faceW * rig.faceW;
+    T.forEach(([a, b, d], t) => {
+      const ar = (f[b * 3] - f[a * 3]) * (f[d * 3 + 1] - f[a * 3 + 1]) - (f[d * 3] - f[a * 3]) * (f[b * 3 + 1] - f[a * 3 + 1]);
+      rs![t] = Math.abs(ar) < tiny ? 0 : (Math.sign(ar) as -1 | 1);
+    });
+    meshSignCache.set(rig.id, rs);
+  }
+  const hit = new Uint8Array(478);
+  for (let it = 0; it < 24; it++) {
+    hit.fill(0);
+    let any = false;
+    for (let t = 0; t < T.length; t++) {
+      if (!rs[t]) continue;
+      const [a, b, d] = T[t];
+      const ax = f[a * 3] + off[a * 2], ay = f[a * 3 + 1] + off[a * 2 + 1];
+      const ar = (f[b * 3] + off[b * 2] - ax) * (f[d * 3 + 1] + off[d * 2 + 1] - ay) - (f[d * 3] + off[d * 2] - ax) * (f[b * 3 + 1] + off[b * 2 + 1] - ay);
+      if (Math.sign(ar) !== rs[t]) { hit[a] = hit[b] = hit[d] = 1; any = true; }
+    }
+    if (!any) return;
+    for (let i = 0; i < 478; i++) if (hit[i]) { off[i * 2] *= 0.7; off[i * 2 + 1] *= 0.7; }
+  }
+  // still tangled after the pulls: those points keep the painting's own place
+  for (let i = 0; i < 478; i++) if (hit[i]) { off[i * 2] = 0; off[i * 2 + 1] = 0; }
+};
 
 /** The face's points this frame, before the head and arms move them: the expression, the mouth, the
  * lids and the eyes, as offsets in the piece's pixels. */
@@ -461,14 +560,22 @@ const faceOffsets = (rig: Rig, c: Controls): Float32Array => {
         drop.push(dy);
       }
       const mean = drop.reduce((s, v) => s + v, 0) / Math.max(1, drop.length);
-      for (const i of RING1_U[e]) off[i * 2 + 1] += mean * 0.42 * c.blink;
-      for (const i of RING2_U[e]) off[i * 2 + 1] += mean * 0.12 * c.blink;
+      // each point of the skin above follows the lid point under it (the lid drops least at the corners:
+      // a ring point following the whole lid's mean dropped past the lid there and folded the skin)
+      RING1_U[e].forEach((i, k) => { off[i * 2 + 1] += (drop[k] ?? mean) * RING1_FOLLOW * c.blink; });
+      RING2_U[e].forEach((i, k) => { off[i * 2 + 1] += (drop[k] ?? mean) * RING2_FOLLOW * c.blink; });
       for (const i of IRIS[e]) off[i * 2 + 1] += mean * 0.25 * c.blink;
     }
   }
+  untangle(rig, off);
+  const fs = c.faceScale ?? 1;
+  if (fs < 1) for (let i = 0; i < off.length; i++) off[i] *= Math.max(0, fs);
   return off;
 };
 
+/** A face triangle smaller than this share of the face's width squared is a sliver: it has no side to
+ * turn over, and drawing it either way shows nothing. */
+const SLIVER = 2e-5;
 /** Which way each face triangle turns at rest, in the piece's own pixels. */
 const signCache = new Map<string, Map<string, number>>();
 const restSigns = (rig: Rig) => {
@@ -481,7 +588,9 @@ const restSigns = (rig: Rig) => {
     const a = fd.index[q], b = fd.index[q + 1], c = fd.index[q + 2];
     const [ax, ay] = P(a), [bx, by] = P(b), [cx, cy] = P(c);
     const ar = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);
-    m.set(`${a},${b},${c}`, Math.abs(ar) < 1e-3 ? 0 : Math.sign(ar));
+    // the eye openings' own triangles close to a line on a blink: drawn either way they show the lash line
+    const opening = fd.kind[a] > 0 || fd.kind[b] > 0 || fd.kind[c] > 0 || a >= 478 || b >= 478 || c >= 478;
+    m.set(`${a},${b},${c}`, opening || Math.abs(ar) < SLIVER * rig.faceW * rig.faceW ? 0 : Math.sign(ar));
   }
   signCache.set(rig.id, m);
   return m;
@@ -581,6 +690,56 @@ const deformPoint = (rig: Rig, c: Controls, x: number, y: number, z: number, wHe
   return [px, py];
 };
 
+/** How much of the face this frame is turned over relative to the painting, as a share of the face's
+ * box (a fold tears the face: the face pass leaves it out and the coarse body grid shows through with
+ * its own eye and lips). A lid closing to a line turns over nothing that shows. */
+export const faceFolds = (rig: Rig, c: Controls): number => {
+  if (!rig.face) return 0;
+  const off = faceOffsets(rig, c);
+  const fd = rig.faceDraw, f = rig.face;
+  const up = rig.arms.map(() => 0), lo = rig.arms.map(() => 0);
+  const P = new Float32Array(fd.n * 2);
+  for (let k = 0; k < fd.n; k++) {
+    const i = fd.map[k], j = fd.map2[k];
+    const x = (f[i * 3] + off[i * 2] + f[j * 3] + off[j * 2]) / 2, y = (f[i * 3 + 1] + off[i * 2 + 1] + f[j * 3 + 1] + off[j * 2 + 1]) / 2;
+    for (let a = 0; a < rig.arms.length; a++) { up[a] = fd.armUp[a][k]; lo[a] = fd.armLo[a][k]; }
+    const p = deformPoint(rig, c, x, y, rig.depthAt(x, y), fd.wHead[k], up, lo);
+    P[k * 2] = p[0]; P[k * 2 + 1] = p[1];
+  }
+  const rest = restSigns(rig);
+  let n = 0;
+  for (let q = 0; q < fd.skin.length; q += 3) {
+    const a = fd.skin[q], b = fd.skin[q + 1], d = fd.skin[q + 2];
+    const rs = rest.get(`${a},${b},${d}`) ?? 0;
+    if (rs === 0) continue;
+    const ar = (P[b * 2] - P[a * 2]) * (P[d * 2 + 1] - P[a * 2 + 1]) - (P[d * 2] - P[a * 2]) * (P[b * 2 + 1] - P[a * 2 + 1]);
+    if (Math.sign(ar) !== rs) n += Math.abs(ar) / 2;
+  }
+  return n / (rig.faceW * rig.faceH);
+};
+/** The most of the face that may be turned over in a frame: a hundredth of a percent, under a pixel on
+ * any shot the stage frames */
+export const FOLD_LIMIT = 1e-4;
+
+/** The largest share of the head's turn and of the face's own motion that keeps every skin triangle
+ * the right way round. A whole face is never traded for motion: past the fold the motion gives. */
+export const governFace = (rig: Rig, c: Controls): Controls => {
+  if (!rig.face || faceFolds(rig, c) <= FOLD_LIMIT) return c;
+  const at = (head: number, fs: number): Controls => ({...c, faceScale: (c.faceScale ?? 1) * fs,
+    head: {yaw: c.head.yaw * head, pitch: c.head.pitch * head, roll: c.head.roll}});
+  // the largest s in [0, 1] with ok(s), given ok(0)
+  const most = (ok: (s: number) => boolean) => {
+    if (ok(1)) return 1;
+    let lo = 0, hi = 1;
+    for (let it = 0; it < 8; it++) { const m = (lo + hi) / 2; if (ok(m)) lo = m; else hi = m; }
+    return lo;
+  };
+  // the face's own motion first, with the head still (a still face never folds), then the turn on top
+  const fs = most((s) => faceFolds(rig, at(0, s)) <= FOLD_LIMIT);
+  const hs = most((s) => faceFolds(rig, at(s, fs)) <= FOLD_LIMIT);
+  return at(hs, fs);
+};
+
 export type Placement = (x: number, y: number) => [number, number];
 /** Reads a painting's blurred colour at texture coordinates (0..1); null until the picture is loaded. */
 export type Sampler = (src: string) => ((u: number, v: number) => [number, number, number]) | null;
@@ -611,6 +770,7 @@ export const drawPuppet = (rig: Rig, c: Controls, place: Placement, tex: (src: s
     flip: boolean; sample?: Sampler}): DrawCall[] => {
   const base = tex(rig.src);
   if (!base) return [];
+  if (!(globalThis as {STAGE_DEBUG?: string[]}).STAGE_DEBUG?.includes('no-govern')) c = governFace(rig, c);
   const off = ((globalThis as {STAGE_DEBUG?: string[]}).STAGE_DEBUG ?? []).includes('no-offsets')
     ? new Float32Array(478 * 2) : faceOffsets(rig, c);
   const g = rig.grid;
@@ -626,7 +786,7 @@ export const drawPuppet = (rig: Rig, c: Controls, place: Placement, tex: (src: s
       y += off[i * 2 + 1] * w;
     }
     for (let a = 0; a < rig.arms.length; a++) { up[a] = g.armUp[a][k]; lo[a] = g.armLo[a][k]; }
-    const p = deformPoint(rig, c, x, y, g.z[k], g.wHead[k], up, lo);
+    const p = deformPoint(rig, c, x, y, g.wHead[k] > 1e-4 ? rig.depthAt(x, y) : 0, g.wHead[k], up, lo);
     const s = place(p[0], p[1]);
     pos[k * 2] = s[0]; pos[k * 2 + 1] = s[1];
   }
@@ -642,7 +802,7 @@ export const drawPuppet = (rig: Rig, c: Controls, place: Placement, tex: (src: s
     const x = (rig.face[i * 3] + off[i * 2] + rig.face[j * 3] + off[j * 2]) / 2;
     const y = (rig.face[i * 3 + 1] + off[i * 2 + 1] + rig.face[j * 3 + 1] + off[j * 2 + 1]) / 2;
     for (let a = 0; a < rig.arms.length; a++) { up[a] = fd.armUp[a][k]; lo[a] = fd.armLo[a][k]; }
-    const p = deformPoint(rig, c, x, y, fd.z[k], fd.wHead[k], up, lo);
+    const p = deformPoint(rig, c, x, y, rig.depthAt(x, y), fd.wHead[k], up, lo);
     const s = place(p[0], p[1]);
     fpos[k * 2] = s[0]; fpos[k * 2 + 1] = s[1];
   }
@@ -709,14 +869,16 @@ export const drawPuppet = (rig: Rig, c: Controls, place: Placement, tex: (src: s
   if (dbg.includes('no-overlay')) return calls;
   // the expression we are leaving and the one we are going to
   const tA = rig.targets[c.exprA], tB = rig.targets[c.exprB];
-  if (tA && c.exprA !== rig.base && c.exprMix < 0.999) faceCall(tA.src, tA.uvs, (k) => fd.rim[k], tA.gain, tA.eyeUV, tA.skinIndex);
-  if (tB && c.exprB !== rig.base && c.exprMix > 0.001) faceCall(tB.src, tB.uvs, (k) => fd.rim[k] * c.exprMix, tB.gain, tB.eyeUV, tB.skinIndex);
+  const fits = (t: {stretch: number} | undefined) => !!t && t.stretch <= MAX_BORROW_STRETCH;
+  const fitsMouth = (t: {stretchMouth: number} | undefined) => !!t && t.stretchMouth <= MAX_MOUTH_STRETCH;
+  if (tA && fits(tA) && c.exprA !== rig.base && c.exprMix < 0.999) faceCall(tA.src, tA.uvs, (k) => fd.rim[k], tA.gain, tA.eyeUV, tA.skinIndex);
+  if (tB && fits(tB) && c.exprB !== rig.base && c.exprMix > 0.001) faceCall(tB.src, tB.uvs, (k) => fd.rim[k] * c.exprMix, tB.gain, tB.eyeUV, tB.skinIndex);
   // the mouth: the talking face's open mouth (rounder from the surprised face), over the lips and the jaw
   if (c.open > 0.02) {
     const tk = rig.targets.talking, sp = rig.targets.surprised;
     const strength = Math.min(1, c.open * 2.4);
-    if (tk) faceCall(tk.src, tk.uvs, (k) => fd.mouthMask[k] * fd.rim[k] * strength * (1 - c.round), tk.gainMouth, tk.eyeUV, tk.index);
-    if (sp && c.round > 0.02) faceCall(sp.src, sp.uvs, (k) => fd.mouthMask[k] * fd.rim[k] * strength * c.round, sp.gainMouth, sp.eyeUV, sp.index);
+    if (tk && fitsMouth(tk)) faceCall(tk.src, tk.uvs, (k) => fd.mouthMask[k] * fd.rim[k] * strength * (1 - c.round), tk.gainMouth, tk.eyeUV, tk.index);
+    if (sp && fitsMouth(sp) && c.round > 0.02) faceCall(sp.src, sp.uvs, (k) => fd.mouthMask[k] * fd.rim[k] * strength * c.round, sp.gainMouth, sp.eyeUV, sp.index);
   }
   return calls;
 };
