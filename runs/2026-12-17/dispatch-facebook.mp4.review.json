@@ -1,0 +1,366 @@
+{
+ "video": "out/dispatch/film.mp4",
+ "kind": "main",
+ "video_sha256": "ef521d26d16c1da9d42d2fcdfe4f4da98b954fbae06e98f92094598809aa88fb",
+ "plan_sha256": "d1e6dd0e0f7d257a043f6befeb4b5aa2fcd0c99f9b8e2929db4a96ca5ee9d573",
+ "score": 49,
+ "hard_fails": [
+  "H1",
+  "P4",
+  "A9",
+  "T2",
+  "T4",
+  "T5"
+ ],
+ "verdict": "hold",
+ "rubric_source": "docs/video/PLAYBOOK.md section 8 (sha256 1a772b63904c3d802adaea0d3a99ccd95d5894c8ce00dbf2cece3191f4f71186)",
+ "items": {
+  "characters_act_the_words": {
+   "yes": true,
+   "evidence": "Banks raises the tablet on 'ship channel' and startles on 'stale' (3 to 6.1 s). Pham raises her tablet on 'about' (9.3 s), and video_gate finds motion on all 41 planned beats."
+  },
+  "no_slideshow_feel": {
+   "yes": true,
+   "evidence": "still_share 0.0, motion_mean 15.96. The token drains, the ghost hull glides (19.72 s) and the report snaps on (24.65 s), so the map views act, not drift."
+  },
+  "frames_look_right": {
+   "yes": false,
+   "evidence": "Hook band types 'THE|' at frame 0, the chip left edge sits near x 96 with about 20 px credits (9.3 s), and Pham's face mesh still tears at 9.3, 30.9 and 36.5 s."
+  },
+  "look_not_flat": {
+   "yes": true,
+   "evidence": "Staffers are lit 3D figures with warm rim light against refinery bokeh (4.35 s, 22.59 s), and the map views stack sky, ship, tablet and water layers."
+  },
+  "humans_not_deformed": {
+   "yes": false,
+   "evidence": "Round 2 cut still tears Pham's face: full-res crops at 9.30 s, 30.90 s and 36.50 s show a sliced left cheek, a doubled left eye and a stair-stepped hair edge across her brow. The forearm discs from frame 0 are gone."
+  },
+  "reels_readable_pace": {
+   "yes": false,
+   "evidence": "Caption 'Predicting where ships will cross' runs at 20 characters a second (37.89 s), and in 0 to 3 s the typed band, caption and tag compete."
+  },
+  "illustrated_not_template": {
+   "yes": false,
+   "evidence": "Every Pham close stands in front of a purple stage curtain (9.3, 13.2, 30.9, 36.5 s), not the Coastal Bend, and the same tag chip template carries every fact."
+  }
+ },
+ "rubric": {
+  "hard_fails": {
+   "H1": {
+    "yes": false,
+    "evidence": "Frame 0 (judge3/f0.00) still shows the shared hook band typing 'THE|' over the twin. The forearms are gone, but a title card element is still finishing at frame 0."
+   },
+   "H2": {
+    "yes": true,
+    "evidence": "First word at 0.18 s. Music start_db -17.6 at frame 0."
+   },
+   "H3": {
+    "yes": true,
+    "evidence": "By 1.42 s the tanker slides while its token sits grey under LAST REPORT, and line 1 names the Corpus Christi ship channel."
+   },
+   "S2": {
+    "yes": true,
+    "evidence": "Plan links b1 BUT, b2 THEREFORE, b3 BUT, b4 THEREFORE, b5 BUT. No two AND THEN in a row."
+   },
+   "P1": {
+    "yes": true,
+    "evidence": "Every line c1 to c22 has a shot, and captions run 0.18 to 45.5 s with script_accuracy 1.0."
+   },
+   "P2": {
+    "yes": true,
+    "evidence": "video_gate measured motion on every planned beat within the -0.25 to 1.0 s window, no characters_act_the_words refusal."
+   },
+   "P4": {
+    "yes": false,
+    "evidence": "Chips outlive their shots onto shots that list no label: 'ABOUT TWO MINUTES' over s2-a at 7.25 s, 'OPTICS, A 3D TWIN' over s3-b at 13.20 s, 'PRACTICE INCIDENT' over s7-c at 30.90 s, 'WITHIN 1,000 FEET' over s8-c at 36.50 s (props [])."
+   },
+   "P7": {
+    "yes": true,
+    "evidence": "Muted, 0 to 1.4 s shows the ship moving while its token freezes, and 19.72 s shows the ghost hull gliding ahead of it."
+   },
+   "C1": {
+    "yes": true,
+    "evidence": "Every character entry in the plan carries acts_on_words, verb, objective and obstacle."
+   },
+   "C2": {
+    "yes": true,
+    "evidence": "Both staffers look at their tablets or react to the line's subject in every sampled close."
+   },
+   "C4": {
+    "yes": true,
+    "evidence": "Round 2 cut: the staffers raise and shake the tablet on their accent words (Banks on 'channel' 3.0 s, Pham on 'about' 9.3 s), one swap per sentence, and no pose plays off its word."
+   },
+   "M1": {
+    "yes": true,
+    "evidence": "No hitch or linear snap seen across 46 sampled frames, and the room's round 2 check found no linear move."
+   },
+   "A1": {
+    "yes": true,
+    "evidence": "Integrated -14.2 LUFS, true peak -1.9 dBTP on the re-cut."
+   },
+   "A2": {
+    "yes": true,
+    "evidence": "Music stem present from frame 0, fade_in 0.167 s (5 frames)."
+   },
+   "A3": {
+    "yes": true,
+    "evidence": "Voice over music 13.7 dB, lowest 3 s window 10.4 dB, above the 9 dB floor."
+   },
+   "A5": {
+    "yes": true,
+    "evidence": "Voice, one music bed and single effects only. No overlapping effects in sfx_events.json."
+   },
+   "A7": {
+    "yes": true,
+    "evidence": "video_gate finds no unplanned hits in this mix, and the 15 effects sit on their planned events."
+   },
+   "A9": {
+    "yes": false,
+    "evidence": "Re-cut unchanged here: the music stem still matches the Lyria beat's 43.45 s at stem 43.5 s (correlation 0.87), so the film ends at 46.4 s of a 65.8 s track, mid-track, not on its real ending."
+   },
+   "T1": {
+    "yes": true,
+    "evidence": "Captions are forced-aligned, script_accuracy 1.0, first caption at 0.18 s with the first word."
+   },
+   "T2": {
+    "yes": false,
+    "evidence": "video_gate captions_readable: 'Predicting where ships will cross' is 33 characters in 1.65 s (37.89 to 39.54 s), 20 characters a second, flagged at the limit."
+   },
+   "T4": {
+    "yes": false,
+    "evidence": "The hook band's top edge sits near y 190 of 1920 (f0.00, f3.00), above the 240 floor, and chip left edges sit near x 96 (f9.30, f13.20, f36.50), left of 120."
+   },
+   "T5": {
+    "yes": false,
+    "evidence": "Chip credits 'PER BUSINESS INSIDER' (9.3 s) and 'PER GOVTECH' (36.5 s) are about 20 px tall on a 1920 frame, under 48 px."
+   },
+   "L1": {
+    "yes": true,
+    "evidence": "Line 22 'the map keeps the tanker moving' plays over s10-b to 46.4 s, no outro card, no follow line."
+   },
+   "detector_1": {
+    "yes": true,
+    "evidence": "Each shot names its line, and the sampled frames show the map or the staffer on the words spoken over them."
+   },
+   "detector_2": {
+    "yes": true,
+    "evidence": "In every sampled frame each staffer looks at her tablet or the subject, though the wides at 10.8 s and 42 s come close to idling."
+   },
+   "detector_4": {
+    "yes": true,
+    "evidence": "still_share 0.0 and motion_mean 15.96 across the cut. No frozen stretch over 1 s."
+   },
+   "detector_9": {
+    "yes": true,
+    "evidence": "Five of five links read BUT or THEREFORE, only b4 to b5 is weak."
+   },
+   "fact_flags": {
+    "yes": true,
+    "evidence": "No fact flag open. Chips cite Business Insider and GovTech as the plan's claims do."
+   }
+  },
+  "scored": {
+   "hook_test_four_questions(8)": {
+    "yes": false,
+    "points": 0,
+    "evidence": "Q2 and Q4 fail. Frame 0 (f0.00) is the typing band 'THE|' over the tanker and tablet, and nothing in 0 to 3 s says who loses from a stale dot. At 3.0 s the frame is two staffers in a wide under the title band."
+   },
+   "hook_concrete_noun(3)": {
+    "yes": true,
+    "points": 3,
+    "evidence": "Line 1 'A tanker slides down the Corpus Christi ship channel' names the tanker drawn on the channel at 0 to 1.5 s."
+   },
+   "hook_answered_at_named_second(3)": {
+    "yes": true,
+    "points": 3,
+    "evidence": "hook_answered_at_s 17.72 lands on 'predicts' (caption 'ship movements predicts' at 16.42 s frame) and the ghost hull glides at 19.72 s."
+   },
+   "first_visual_change_by_1_5s(3)": {
+    "yes": true,
+    "points": 3,
+    "evidence": "The tanker's token drains grey and the chip flips OPTICS LIVE to LAST REPORT by 1.42 s (t001.42 vs f0.00)."
+   },
+   "nothing_off_hook_first_3s(3)": {
+    "yes": true,
+    "points": 3,
+    "evidence": "Tanker, token, channel caption and the two staffers with tablets all carry lines 1 and 2 in 0 to 3 s."
+   },
+   "story_every_link_but_or_therefore(5)": {
+    "yes": false,
+    "points": 0,
+    "evidence": "b4 to b5 is a relabel. 'The same map runs drills' at 27.04 s is a second feature, not caused by the report landing."
+   },
+   "story_stake_line(3)": {
+    "yes": false,
+    "points": 0,
+    "evidence": "No line names who gains or loses. 'staff see' at 33.02 s is the only person in the voice."
+   },
+   "story_one_new_fact_per_sentence(3)": {
+    "yes": true,
+    "points": 3,
+    "evidence": "Each sentence adds one fact: two minute interval, OPTICS, a year of training, guess, report lands, drills, 1,000 feet, crossings next."
+   },
+   "story_three_metaphors(4)": {
+    "yes": false,
+    "points": 0,
+    "evidence": "The plan records no three visual metaphor candidates and no reason for the pick (round 3 judge, unchanged)."
+   },
+   "pw_every_shot_adds(6)": {
+    "yes": false,
+    "points": 0,
+    "evidence": "The wide at 41.9 to 43.8 s ('For now, between pings') shows two staffers standing on a blurred industrial backdrop holding tablets, adding nothing to the words. Same wide at 10.8 to 12 s on 'So the port's map' never shows the map."
+   },
+   "pw_no_line_over_3s_without_change(4)": {
+    "yes": true,
+    "points": 4,
+    "evidence": "Longest line runs 2.84 s, and the sheet shows a picture change at least every 2 s."
+   },
+   "pw_one_signal_per_key_word(3)": {
+    "yes": false,
+    "points": 0,
+    "evidence": "On 'OPTICS' (12.08 s) the caption highlight, the chip 'OPTICS, A 3D TWIN OF THE PORT' and the pose raise land together, and 15 effects in 46 s add more."
+   },
+   "pw_adjacent_pairs_mean(4)": {
+    "yes": true,
+    "points": 4,
+    "evidence": "s4-c ghost glides (19.72 s) then 'it's a guess' head-on-hand (21.75 s), and report lands (24.65 s) then her smile (25.87 s) carry cause."
+   },
+   "pw_sound_off_with_ease(3)": {
+    "yes": false,
+    "points": 0,
+    "evidence": "Muted, 27 to 41 s is a woman looking down at a tablet under PRACTICE INCIDENT and WITHIN 1,000 FEET chips. Drills and assets read only through text."
+   },
+   "char_verb_objective_obstacle(5)": {
+    "yes": true,
+    "points": 5,
+    "evidence": "Plan entries pair sensibly, e.g. s3-a raise on OPTICS to see the port live against reports minutes apart."
+   },
+   "char_entrances_fit(3)": {
+    "yes": true,
+    "points": 3,
+    "evidence": "All character entrances are E1, mid-action, with no slide-ins on any sampled frame."
+   },
+   "char_recurring_only_for_job(3)": {
+    "yes": false,
+    "points": 0,
+    "evidence": "Library cards teacher-banks and commissioner-pham are recast as port staff, outside their card jobs."
+   },
+   "char_moving_holds_one_focal(4)": {
+    "yes": true,
+    "points": 4,
+    "evidence": "Holds breathe and blink (still_share 0.0, motion_mean 15.96) and no frame shows two characters swapping at once."
+   },
+   "cuts_lengths_vary_payoff_hold(4)": {
+    "yes": false,
+    "points": 0,
+    "evidence": "Payoff s10-b runs about 2.7 s, shorter than s1-d at 2.84 s, so there is no named long payoff hold."
+   },
+   "cuts_half_carry(4)": {
+    "yes": true,
+    "points": 4,
+    "evidence": "Map views and reaction closes share the tanker token and eyeline down to the tablet across most cuts (e.g. 19.72 to 21.75 s, 24.66 to 25.87 s)."
+   },
+   "cuts_ambient_max_one_in_four(4)": {
+    "yes": true,
+    "points": 4,
+    "evidence": "Every map view has the token or ring acting and every close has a pose or eyeline change, so ambient-only shots are under one in four."
+   },
+   "cuts_j_or_l_at_scene_changes(3)": {
+    "yes": true,
+    "points": 3,
+    "evidence": "The voice runs across scene cuts mid-sentence (e.g. 'Corpus Christi / ship channel' over the 2.3 s cut) and effects lead the picture."
+   },
+   "sound_effects_4_to_8_per_45s(4)": {
+    "yes": false,
+    "points": 0,
+    "evidence": "sfx_events.json now lists 17 effects in 46.4 s, over twice the 8 per 45 s ceiling."
+   },
+   "sound_downbeats_real_ending(3)": {
+    "yes": false,
+    "points": 0,
+    "evidence": "The stem is the Lyria beat's 0 to 46.4 s of a 65.8 s track (cross-correlation: stem 43.5 s matches beat 43.45 s), so the film ends mid-track."
+   },
+   "sound_pace_and_payoff_pause(3)": {
+    "yes": false,
+    "points": 0,
+    "evidence": "Pace is 167 to 183 wpm, inside the range, but the gap before the payoff line at 41.86 s is only 0.36 s, shorter than the 0.81 s gap before line 20."
+   },
+   "ending_loops_to_frame_0(3)": {
+    "yes": true,
+    "points": 3,
+    "evidence": "The last frame f46.30 is the s1-o composition again: tanker over the tablet, token solid green under OPTICS REPORT IN."
+   },
+   "ending_length_within_L3(2)": {
+    "yes": false,
+    "points": 0,
+    "evidence": "46.4 s is over the 20 to 35 s default, and no 70% 3 s hold figure is on record to permit 45 to 60 s."
+   }
+  }
+ },
+ "frames_seen": [
+  "out/dispatch/watch/t001.42.jpg",
+  "out/dispatch/watch/t001.45.jpg",
+  "out/dispatch/watch/t002.31.jpg",
+  "out/dispatch/watch/t003.16.jpg",
+  "out/dispatch/watch/t004.35.jpg",
+  "out/dispatch/watch/t004.38.jpg",
+  "out/dispatch/watch/t006.52.jpg",
+  "out/dispatch/watch/t007.25.jpg",
+  "out/dispatch/watch/t008.39.jpg",
+  "out/dispatch/watch/t009.35.jpg",
+  "out/dispatch/watch/t010.15.jpg",
+  "out/dispatch/watch/t010.48.jpg",
+  "out/dispatch/watch/t012.48.jpg",
+  "out/dispatch/watch/t013.05.jpg",
+  "out/dispatch/watch/t013.08.jpg",
+  "out/dispatch/watch/t013.54.jpg",
+  "out/dispatch/watch/t015.95.jpg",
+  "out/dispatch/watch/t016.42.jpg",
+  "out/dispatch/watch/t018.12.jpg",
+  "out/dispatch/watch/t018.85.jpg",
+  "out/dispatch/watch/t019.72.jpg",
+  "out/dispatch/watch/t021.75.jpg",
+  "out/dispatch/watch/t022.59.jpg",
+  "out/dispatch/watch/t024.65.jpg",
+  "out/dispatch/watch/t024.66.jpg",
+  "out/dispatch/watch/t025.87.jpg",
+  "out/dispatch/watch/t026.42.jpg",
+  "out/dispatch/watch/t027.55.jpg",
+  "out/dispatch/watch/t028.89.jpg",
+  "out/dispatch/watch/t029.37.jpg",
+  "out/dispatch/watch/t030.45.jpg",
+  "out/dispatch/watch/t031.07.jpg",
+  "out/dispatch/watch/t032.42.jpg",
+  "out/dispatch/watch/t033.35.jpg",
+  "out/dispatch/watch/t034.10.jpg",
+  "out/dispatch/watch/t035.39.jpg",
+  "out/dispatch/watch/t036.25.jpg",
+  "out/dispatch/watch/t036.63.jpg",
+  "out/dispatch/watch/t039.15.jpg",
+  "out/dispatch/watch/t039.50.jpg",
+  "out/dispatch/watch/t040.78.jpg",
+  "out/dispatch/watch/t042.05.jpg",
+  "out/dispatch/watch/t042.69.jpg",
+  "out/dispatch/watch/t043.72.jpg",
+  "out/dispatch/watch/t044.95.jpg",
+  "out/dispatch/watch/t045.50.jpg",
+  "out/dispatch/tmp/judge3/f0.00.jpg",
+  "out/dispatch/tmp/judge3/f3.00.jpg",
+  "out/dispatch/tmp/judge3/f46.30.jpg",
+  "out/dispatch/tmp/judge3/f9.30.jpg",
+  "out/dispatch/tmp/judge3/faces.jpg",
+  "out/dispatch/tmp/judge3/wide.jpg",
+  "out/dispatch/tmp/judge3/z13.20.jpg",
+  "out/dispatch/tmp/judge3/z28.00.jpg",
+  "out/dispatch/tmp/judge3/z30.90.jpg",
+  "out/dispatch/tmp/judge3/z36.50.jpg",
+  "out/dispatch/tmp/judge3/z9.30.jpg",
+  "out/dispatch/tmp/judge3/zz.jpg",
+  "out/dispatch/tmp/judge3/zz30.90.jpg",
+  "out/dispatch/tmp/judge3/zz36.50.jpg",
+  "out/dispatch/tmp/judge3/zz9.30.jpg"
+ ],
+ "judge": "film-judge subagent, claude-opus-5-5. No other model family was available in this session, so the judge shares the director's family.",
+ "pairwise": "A = film.mp4, B = film-pinterest.mp4, judged A vs B and B vs A on the round 2 frames. The picture is identical. A keeps A9 (music stops 46.4 s into a 65.8 s Lyria beat), and A9 doesn't apply to B, which has no music. Both score 49 and neither ships.",
+ "reviewed_at": "2026-12-17, round 2 cut rendered 07:50"
+}

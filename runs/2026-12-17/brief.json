@@ -1,0 +1,374 @@
+{
+ "film_id": "texas-2026-12-17",
+ "date": "2026-12-17",
+ "edition": "ship-pings-1217",
+ "title": "The ship between the pings",
+ "playbook": {
+  "path": "docs/video/PLAYBOOK.md",
+  "sha256": "1a772b63904c3d802adaea0d3a99ccd95d5894c8ce00dbf2cece3191f4f71186"
+ },
+ "proposition": "At the Port of Corpus Christi, ships report their position only about every two minutes when moving, so the port's 3D twin OPTICS uses an AI model trained on about a year of the port's own ship movements to draw where each ship is in between, and the live map staff watch is partly a prediction until the next report lands.",
+ "proposition_claims": [
+  "c2",
+  "c3",
+  "c5",
+  "c6",
+  "c12"
+ ],
+ "viewer": "A Texan in a phone feed, sound on or off, who has watched a delivery or rideshare dot jump on an app and assumes a live map shows where things really are. They should leave knowing that the port's map of its ships is partly a guess between transponder reports, that an AI trained on the port's own traffic makes the guess, that the same map runs practice incidents and shows every asset within a thousand feet in an emergency, and that warning ships before they cross is only hoped for.",
+ "stake": "The people who coordinate port traffic and the port's police and security (c1, c16, c17) act on where the map says a ship is. Between reports that position is a prediction (c5). In an emergency they see every port asset within 1,000 feet (c15). The script names the users in line 8 ('staff') and the limit in lines 5 and 9 (S3).",
+ "payoff_frame": "Over the shoulder of the port staffer on the caliche quay at dusk, the tanker sliding down the channel behind her, and on her tablet's 3D twin the tanker's dashed green ghost hull gliding with the real ship between pings, on 'moving' at 43.91 s. Same staffer, tablet and tanker framing as frame 0, where the dot froze, so the last frame loops to the first (L1, L2) and the throughline dot ends in its last state.",
+ "hook_question": "Why did the tanker's dot on the port's map freeze while the real ship kept moving?",
+ "hook_answer": {
+  "first_answer_s": 6.66,
+  "first_answer_words": "Ships report their position only about every two minutes",
+  "first_answer_claims": [
+   "c5"
+  ],
+  "answered_at_s": 16.48,
+  "answered_words": "An AI model trained on about a year of this port's ship movements predicts where each ship is",
+  "answered_claims": [
+   "c5",
+   "c6"
+  ],
+  "answer": "Ships report position only intermittently, about every two minutes moving (c5), so OPTICS predicts each ship's position between reports with an AI model trained on about a year of the port's ship movement data (c5, c6). The board's hook 'The ship moved. Why didn't the map?' is the same question in two sentences."
+ },
+ "mandatories": [
+  {
+   "id": "m1",
+   "rule": "H1 H2 H3 H4 H8",
+   "text": "Frame 0 is the finished hook image: the staffer on the quay, the tanker sliding past in the channel behind her, and the tanker's solid green dot on her tablet's twin. The first voice word starts at 0.22 s, inside H2's 0.3 s, with music under frame 0. Tanker (0.54 s) and Corpus Christi ship channel (2.69 s) are in voice and picture by 3.0 s. A visual change lands by 1.5 s. The dot freezes grey on 'froze' at 5.47 s."
+  },
+  {
+   "id": "m2",
+   "rule": "H5, P2",
+   "text": "The hook is answered in picture as well as voice: the draining sweep ring around the frozen dot on 'two minutes' (8.69 s), and the dashed ghost hull gliding ahead of the frozen dot on 'predicts' (16.48 s)."
+  },
+  {
+   "id": "m3",
+   "rule": "claims cautions, P4, P5",
+   "text": "Crossing and collision warning is PLANNED (c10b 'would hopefully', 'could'). Line 9 is drawn only as an empty dashed alert outline on the twin, never a working alert, never a ship's bridge or crew receiving a warning (c1, ship crews do not use OPTICS). The $1 million grant (c10) is neither said nor printed."
+  },
+  {
+   "id": "m4",
+   "rule": "claims cautions, P4",
+   "text": "Practice incidents (line 7) are generic marked events at realistic dock locations (c8). Never draw or name a fire or any specific generated emergency. If a type must read, use only chemical spill, trespassing or vehicle collision (c7). Each drill is labelled as practice so it never reads as a real incident."
+  },
+  {
+   "id": "m5",
+   "rule": "claims cautions, P4",
+   "text": "Keep 'about' on every interval (c5, c6). Print only what the claims hold: OPTICS (c3), about 2 min (c5), about 1 year (c6, c7), 1,000 ft (c15). The four minute at-rest and six minute intervals, tonnage (c12, c12b), rankings (c14, c14b), 50 square miles (c14c) and August 2024 (c9) are not in the script and are never printed. No date implies December 2026 news. Sources run January to May 2025."
+  },
+  {
+   "id": "m6",
+   "rule": "H6, P4",
+   "text": "No Google Earth, Unity, Esri or port logo. The twin looks 'a bit like Google Earth' (c2), so draw it as an original 3D map of the channel, never a flat nautical chart and never a copied interface. The Acceleration Agency (c4) is not named on screen."
+  },
+  {
+   "id": "m7",
+   "rule": "law two of drawing Texas, C1, C7, C8",
+   "text": "The staffer is a library stand-in from the cast, never named, never labelled as Darrell Keach (c11) or any real person. She acts with her hands on the line (raises the tablet, taps the dot, watches the ring) and keeps one role id. She is a worker who coordinates port traffic or a dispatch officer (c1, c16), never a ship's crew member. No hat costume on her."
+  },
+  {
+   "id": "m8",
+   "rule": "law one of drawing Texas",
+   "text": "Place is the Corpus Christi Ship Channel on the Coastal Bend: flat Gulf light, water, docks, caliche quay. Nueces County has no claim, so it is never printed or said. No Hill Country limestone, Panhandle or West Texas cues. Refinery stacks are background place only, never a stated fact."
+  },
+  {
+   "id": "m9",
+   "rule": "S2, section 7 detector",
+   "text": "Beat links follow the script: the dot froze BUT ships only report about every two minutes (line 2), THEREFORE OPTICS predicts (lines 3, 4 'So'), BUT it is a guess (line 5), THEREFORE the dot snaps when the report lands (line 6). Lines 7 and 8 must not read as two AND THEN cards: the drill incident on the dock carries its amber 1,000 foot ring into line 8 (drills practice the emergency, THEREFORE staff see every asset). Line 9 is a BUT (not yet), line 10 a THEREFORE ('For now')."
+  },
+  {
+   "id": "m10",
+   "rule": "S6, P5",
+   "text": "'Map', 'model', 'guess' and 'drills' each get a concrete image: the twin on the tablet, the ghost hull, the dashed outline wavering before the snap, the marked practice incident. The model is shown only through where it puts the hull, never as a brain, a robot or a chat window."
+  }
+ ],
+ "length_s": 45.0,
+ "length_note": "The locked voice runs 0.22 s to 44.34 s (out/dispatch/words.json, 121 words) and vo.wav is 44.52 s, so the film is about 45 s with the tail, cut on 'moving'. That is inside the band in config/lean_routine.json (seconds_min to seconds_max), which overrides L3's 20 to 35 s default. Against L3's 45 to 60 s condition, sentence starts land at [0.22, 6.66, 9.54, 12.78, 19.74, 22.0, 25.98, 31.84, 36.62, 40.48], a mean of 4.47 s apart. The longest stretch is 6.96 s (12.78 to 19.74), split inside by 'predicts' at 16.48 s, and line 1 turns at 3.3 s ('On the port's map'). L3's 3 s hold is not measured. The voice is locked and audio is never time-stretched.",
+ "locked": {
+  "script": "out/dispatch/vo_script.txt",
+  "script_sha256": "6d44257fad304341c5abdfabab4162243aef136b96fc5b95d8cd07b3441068c6",
+  "words": "out/dispatch/words.json",
+  "voice": "out/dispatch/vo.wav"
+ },
+ "script_trace": [
+  {
+   "line": 1,
+   "start_s": 0.22,
+   "text": "A tanker slides down the Corpus Christi ship channel. On the port's map, its dot just froze.",
+   "claims": [
+    "c12",
+    "c14",
+    "c2",
+    "c5"
+   ],
+   "note": "Corpus Christi Ship Channel c12. 'The port's map' is OPTICS, a 3D twin that looks a bit like Google Earth (c2, c3). The dot freezing is the gap between position reports of c5. 'Tanker' is inferred from the port's crude oil exports (c12, c14), see trace_gaps."
+  },
+  {
+   "line": 2,
+   "start_s": 6.66,
+   "text": "Ships report their position only about every two minutes.",
+   "claims": [
+    "c5"
+   ],
+   "note": "c5 gives about every two minutes for a moving ship and about every four at rest. The line speaks of the moving tanker. Keep 'about'."
+  },
+  {
+   "line": 3,
+   "start_s": 9.54,
+   "text": "So the port's map, OPTICS, doesn't wait.",
+   "claims": [
+    "c3",
+    "c5"
+   ],
+   "note": "OPTICS named c3. 'Doesn't wait' is c5's prediction between updates."
+  },
+  {
+   "line": 4,
+   "start_s": 12.78,
+   "text": "An AI model trained on about a year of this port's ship movements predicts where each ship is between reports.",
+   "claims": [
+    "c5",
+    "c6"
+   ],
+   "note": "AI model trained on about a year of Port of Corpus Christi ship movement data, predicting position, c5 and c6."
+  },
+  {
+   "line": 5,
+   "start_s": 19.74,
+   "text": "Until then, it's a guess.",
+   "claims": [
+    "c5"
+   ],
+   "note": "The predicted position of c5 stands until the next report. Our wording, see trace_gaps."
+  },
+  {
+   "line": 6,
+   "start_s": 22.0,
+   "text": "When the report lands, the dot snaps to the real ship.",
+   "claims": [
+    "c5",
+    "c13"
+   ],
+   "note": "The next intermittent report of c5 replaces the prediction. Real time and near real time views, c13. 'Snaps' is our picture of it, see trace_gaps."
+  },
+  {
+   "line": 7,
+   "start_s": 25.98,
+   "text": "The same map runs drills, built by a language model from a year of real port police incidents.",
+   "claims": [
+    "c7",
+    "c8",
+    "c17"
+   ],
+   "note": "LLM trained on a year of actual police security incidents to generate synthetic events, c7. Hypothetical events for testing and training at realistic locations, c8. Port police and security departments, c17."
+  },
+  {
+   "line": 8,
+   "start_s": 31.84,
+   "text": "In an emergency, staff see every asset within a thousand feet.",
+   "claims": [
+    "c15",
+    "c15b",
+    "c16"
+   ],
+   "note": "Georeference every port asset within 1,000 feet in an emergency, c15 and c15b. Staff are field personnel and dispatch officers, c16."
+  },
+  {
+   "line": 9,
+   "start_s": 36.62,
+   "text": "Warning ships before they cross is what the port hopes to add next.",
+   "claims": [
+    "c10b",
+    "c10",
+    "c1"
+   ],
+   "note": "Planned, never in use. 'Would hopefully include vessel-crossing predictions that could anticipate and prevent collisions', c10b. Second $1 million DHS grant to expand crossing prediction, c10 (not said or printed). Ship crews do not use OPTICS, c1, see trace_gaps."
+  },
+  {
+   "line": 10,
+   "start_s": 40.48,
+   "text": "For now, between pings, the map keeps the tanker moving.",
+   "claims": [
+    "c5",
+    "c6"
+   ],
+   "note": "Callback to line 1. The model's prediction between reports, c5 and c6."
+  }
+ ],
+ "trace_gaps": [
+  "Line 1 'tanker': no claim names a tanker in the channel. It is inferred from the port's crude oil exports (c12, c14). The picture draws a generic tanker with no name, flag or company.",
+  "Line 1 'its dot just froze' and line 6 'snaps': no quote describes the display freezing or snapping. They picture c5's intermittent reports and between-update prediction.",
+  "Line 2 'about every two minutes': c5's figure for moving ships. At rest it is about every four minutes, and transitions stretch to about six. The line is true of the moving tanker only.",
+  "Line 5 'it's a guess': our plain word for c5's 'predict'.",
+  "Line 8 'staff': c15 says authorities. c16 names port field personnel and dispatch officers as users.",
+  "Line 9 'warning ships before they cross': c10b says vessel-crossing predictions that could anticipate and prevent collisions. No source says ships themselves would be warned, and c1 says crews might only eventually be aided. Draw it as a planned alert on the twin for port staff."
+ ],
+ "sources": [
+  "https://insider.govtech.com/texas/news/corpus-christi-uses-genai-video-game-engine-for-digital-twin",
+  "https://portofcc.com/business/crude-oil/",
+  "https://portofcc.com/port-of-corpus-christi-customers-close-2024-with-record-numbers/",
+  "https://unity.com/resources/port-corpus-christi",
+  "https://www.aol.com/massive-seaport-texas-using-ai-134550580.html",
+  "https://www.govtech.com/artificial-intelligence/texas-ports-digital-twin-enables-real-time-activity-display",
+  "https://www.route-fifty.com/emerging-tech/2025/01/digital-twin-helps-texas-port-track-operations-plan-ahead/402515/"
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "OPTICS is used only by workers who coordinate port traffic.",
+   "source": "https://www.aol.com/massive-seaport-texas-using-ai-134550580.html",
+   "quote": "OPTICS, which is used only by workers coordinating port traffic, might eventually aid the crews of ships coming into the port, Keach said.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c2",
+   "text": "OPTICS looks a bit like Google Earth but shows up-to-date information on the port's operations.",
+   "source": "https://www.aol.com/massive-seaport-texas-using-ai-134550580.html",
+   "quote": "The result looks a bit like Google Earth but shows up-to-date information on the port's operations.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c3",
+   "text": "OPTICS stands for Overall Port Tactical Information Computer System and is built on the Unity 3D engine as a 3D digital twin of the port.",
+   "source": "https://www.route-fifty.com/emerging-tech/2025/01/digital-twin-helps-texas-port-track-operations-plan-ahead/402515/",
+   "quote": "Called the Overall Port Tactical Information Computer System, known as OPTICS, the solution combines geographic information system, 3D gaming, computer-aided dispatch and weather technologies to provide a “single pane of glass” ... OPTICS is built on the Unity 3D engine , which creates a 3D digital twin — a virtual replica — of the port using real-world data.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c4",
+   "text": "OPTICS was built by The Acceleration Agency, an Esri partner, using the Unity game engine and Esri's ArcGIS Maps SDK for Unity.",
+   "source": "https://www.govtech.com/artificial-intelligence/texas-ports-digital-twin-enables-real-time-activity-display",
+   "quote": "OPTICS was built by Esri partner The Acceleration Agency using the Unity game engine and Esri’s ArcGIS Maps Software Development Kit for Unity.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c5",
+   "text": "Ship transponders report position only intermittently, about every four minutes at rest and about every two minutes moving, so OPTICS uses an AI model to predict where a ship is between updates.",
+   "source": "https://www.aol.com/massive-seaport-texas-using-ai-134550580.html",
+   "quote": "But it isn't a real-time system — ships report their position intermittently every few seconds or minutes. ... \"When ships are at rest, we get updates about every four minutes. When they're moving, we can get updates about every two minutes.\" ... The transition can extend the interval between updates to about six minutes. ... OPTICS uses an AI model — trained on about a year of ship movement data from the Port of Corpus Christi — to predict a ship's position .",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c6",
+   "text": "The AI model was trained on about a year of the port's ship movement data.",
+   "source": "https://www.aol.com/massive-seaport-texas-using-ai-134550580.html",
+   "quote": "OPTICS uses an AI model — trained on about a year of ship movement data from the Port of Corpus Christi — to predict a ship's position .",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c7",
+   "text": "The Acceleration Agency trained a large language model on about a year of real police security incidents to generate synthetic training events.",
+   "source": "https://www.aol.com/massive-seaport-texas-using-ai-134550580.html",
+   "quote": "\"What we did was take basically a year's worth of actual security incidents from the police department, like chemical spills, trespassing, vehicle collisions, and trained an LLM to generate synthetic events based on that history,\" Long explained.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c8",
+   "text": "OPTICS can display hypothetical incident events for testing and training, generated at realistic locations based on past incident data.",
+   "source": "https://www.aol.com/massive-seaport-texas-using-ai-134550580.html",
+   "quote": "OPTICS can display a series of hypothetical incident events for testing and training purposes. These events are generated at realistic locations based on past incident data.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c9",
+   "text": "With a FEMA Port Security grant the port stood OPTICS up in August 2024 after nine months of work.",
+   "source": "https://www.route-fifty.com/emerging-tech/2025/01/digital-twin-helps-texas-port-track-operations-plan-ahead/402515/",
+   "quote": "Using funding from a Federal Emergency Management Agency Port Security grant, the port stood OPTICS up in August 2024, after just nine months of work.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c10",
+   "text": "The port was awarded a second $1 million DHS grant, which Keach said will be used to expand the system's vessel crossing prediction capabilities.",
+   "source": "https://www.govtech.com/artificial-intelligence/texas-ports-digital-twin-enables-real-time-activity-display",
+   "quote": "The port has been awarded a second grant worth $1 million through the Department of Homeland Security, which Keach said will be used to build a direct integration with the port's Esri’s enterprise geodatabase GeoPORT, expand the system’s vessel crossing prediction capabilities and add simulation capabilities for training purposes.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c10b",
+   "text": "Keach said the next development cycle would hopefully include vessel-crossing predictions that could anticipate and prevent collisions.",
+   "source": "https://www.aol.com/massive-seaport-texas-using-ai-134550580.html",
+   "quote": "Keach said OPTICS' next development cycle would hopefully include vessel-crossing predictions that could anticipate and prevent collisions.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c11",
+   "text": "Darrell Keach is the business systems manager at the Port of Corpus Christi.",
+   "source": "https://www.aol.com/massive-seaport-texas-using-ai-134550580.html",
+   "quote": "Darrell Keach, the business systems manager at the Port of Corpus Christi, told Business Insider.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c12",
+   "text": "The port and its customers moved 206.5 million tons through the ship channel in 2024, including 130.5 million tons of crude oil.",
+   "source": "https://portofcc.com/port-of-corpus-christi-customers-close-2024-with-record-numbers/",
+   "quote": "The Port of Corpus Christi and its customers moved 206.5 million tons through the Corpus Christi Ship Channel in 2024 ... For the year, crude oil shipments increased 3.5 percent over 2023 to 130.5 million tons",
+   "source_type": "primary_official"
+  },
+  {
+   "id": "c12b",
+   "text": "Business Insider: 2024 was a record year with more than 200 million tons of shipments, 130 million of them crude oil.",
+   "source": "https://www.aol.com/massive-seaport-texas-using-ai-134550580.html",
+   "quote": "2024 was a record year , with the port recording more than 200 million tons of shipments, 130 million of which were crude oil.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c13",
+   "text": "Officials can view the port in real time, near real time with about a two minute delay, and a future state.",
+   "source": "https://www.route-fifty.com/emerging-tech/2025/01/digital-twin-helps-texas-port-track-operations-plan-ahead/402515/",
+   "quote": "Officials can use OPTICS to monitor the port in several ways: real time, near real time — about a two-minute delay — and future state.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c14",
+   "text": "The port calls itself the number one U.S. crude oil export gateway.",
+   "source": "https://portofcc.com/business/crude-oil/",
+   "quote": "Discover the #1 U.S. crude oil export gateway.",
+   "source_type": "primary_official"
+  },
+  {
+   "id": "c14b",
+   "text": "It is the country's third largest port by tonnage and exports more U.S. crude oil than any other domestic port.",
+   "source": "https://www.aol.com/massive-seaport-texas-using-ai-134550580.html",
+   "quote": "It's the country's third-largest port by tonnage, and it exports more US crude oil than any other domestic port.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c14c",
+   "text": "The digital twin covers 50 square miles of the port's area of responsibility and shows AIS data from hundreds of vessels.",
+   "source": "https://unity.com/resources/port-corpus-christi",
+   "quote": "The active digital twin covers 50 square miles of the Port’s area of responsibility ... Using AIS, real-time data is displayed from hundreds of vessels in the port area",
+   "source_type": "company"
+  },
+  {
+   "id": "c15",
+   "text": "Authorities click a vessel in OPTICS to see its location, judge whether it can pass nearby ships, find how to contact it, and in an emergency georeference every port asset within 1,000 feet.",
+   "source": "https://insider.govtech.com/texas/news/corpus-christi-uses-genai-video-game-engine-for-digital-twin",
+   "quote": "Authorities viewing the system can click on a vessel present in the port to view its location, assess its ability to successfully navigate by other nearby ships, find information needed to contact the vessel directly and, in the event of an emergency, georeference every port asset within 1,000 feet, including emergency services.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c15b",
+   "text": "Keach: he immediately knows a vessel is within 1,000 feet of where an incident is happening.",
+   "source": "https://www.route-fifty.com/emerging-tech/2025/01/digital-twin-helps-texas-port-track-operations-plan-ahead/402515/",
+   "quote": "I immediately know that this vessel is within 1,000 feet of where this incident is happening",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c16",
+   "text": "Port staff reach OPTICS both as personnel in the field on mobile devices and as dispatch officers at desktop computers.",
+   "source": "https://unity.com/resources/port-corpus-christi",
+   "quote": "personnel in the field working on mobile devices and dispatch officers stationed at desktop computers.",
+   "source_type": "company"
+  },
+  {
+   "id": "c17",
+   "text": "The port's police and security departments use it to track, manage and secure the port's infrastructure.",
+   "source": "https://unity.com/resources/port-corpus-christi",
+   "quote": "how the port's police and security departments track, manage, and secure its infrastructure.",
+   "source_type": "company"
+  }
+ ]
+}

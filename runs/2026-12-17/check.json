@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-17",
+  "checked_at": "2026-12-17T07:59:52+00:00",
+  "hard": [],
+  "soft": [
+    "dedupe: DUP: overlaps 2026-12-01 \"On a 200 acre South Texas farm, a Texas A&M AgriLife team tu\" on ['christi', 'corpus']. Those are SUBJECT tokens, not channel words, so this is the same story.",
+    "these views are used more than twice, which reads as the same frame again: refinery-coast:close:teacher-banks x5, refinery-coast:medium:commissioner-pham x4, refinery-coast:medium:teacher-banks x4, refinery-coast:two:teacher-banks x3",
+    "the opening is quiet: the picture moves 2.92 in seconds 1 to 3 (aim for 3.0 or more). Give the first shot an action that runs through the hook"
+  ],
+  "facts": {
+    "duration_s": 46.4,
+    "lufs": -14.2,
+    "peak_dbfs": -1.9,
+    "sound_motion": {
+      "passed": true,
+      "sound": {
+        "duration_s": 46.4,
+        "music_expected": true,
+        "speech_from": "words.json",
+        "opening_db": -18.1,
+        "first_sound_s": 0.0,
+        "speech_s": 40.82,
+        "speech_share": 0.88,
+        "pauses": 9,
+        "voice_to_music_db": 22.8,
+        "clash_share": 0.0,
+        "voice_db": -17.1,
+        "clipped_share": 0.0
+      },
+      "motion": {
+        "seconds_checked": 46.3,
+        "cuts": 22,
+        "transition_s": 1.4,
+        "acting_share": 0.714,
+        "slide_share": 0.279,
+        "still_share": 0.007,
+        "acting_shot_share": 0.904
+      }
+    },
+    "gate": {
+      "ok": true,
+      "facts": {
+        "seconds": 46.4,
+        "lane": "film",
+        "kind": "main",
+        "lufs": -14.2,
+        "true_peak": -1.9,
+        "lufs_target": -14.0,
+        "start_db": -17.7,
+        "first_word_s": 0.18,
+        "speech_share": 0.89,
+        "voice_over_music_db": 13.7,
+        "voice_floor_db": 10.4,
+        "mix_residual_db": -44.3,
+        "duck_depth_db": 7.5,
+        "script_check": "final mix transcribed",
+        "script_accuracy": 0.992,
+        "transcript": "A tanker slides down the Corpus Christi ship channel. On the port's map, its last report is already going stale. Moving ships report their position only about every two minutes. So the port's map, Optix, doesn't wait. An AI model trained on about a year of this port's ship movements predicts where each ship is between reports. Until then, it's a guess. When the next report lands, the map has the real position again. The same map runs drills built by a language model from a year of real port police incidents. In an emergency, staff see every asset within a thousand feet. Predicting where ships will cross is what the port hopes to add next. For now, between pings, the map keeps the tanker moving.",
+        "still_share": 0.0,
+        "motion_mean": 16.14,
+        "open_motion": 6.93
+      }
+    },
+    "gate_pinterest": {
+      "ok": true
+    }
+  },
+  "film_sha256": "ef521d26d16c1da9d42d2fcdfe4f4da98b954fbae06e98f92094598809aa88fb"
+}
