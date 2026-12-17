@@ -71,6 +71,16 @@ list of decisions for the owner, or because a phase finished. Put status notes i
 as your next tool call. Wait on a background job inside a command, never by ending the turn. The
 run ends in one place: after Phase 7's last step, with the short report in THE LAST MESSAGE below.
 
+**WAIT IN ONE CALL, NEVER BY POLLING (2026-12-17).** Every tool call re-reads the whole session,
+which runs past 350,000 tokens by the cut, so each check costs money whether or not anything
+changed. The December 16th film spent 4.1 of its 5.4 hours waiting on renders, much of it in short
+sleep, `ls` and `tail` checks, and its main session was $38 of the night's $83. So start a long job
+(a render, a voice batch, a frames pass) with `run_in_background`, then wait for it with ONE command
+and the Bash timeout at its 600000 ms maximum:
+`timeout 590 bash -c 'while kill -0 <pid> 2>/dev/null; do sleep 20; done'; tail -5 <its log>`.
+Repeat that same command only if the job is still running. Never check it in between, and do other
+work that doesn't depend on it while it runs.
+
 ## THE RETIRED LANE. NEVER RUN IT
 
 These belong to the old machine. A daily run never calls them, never reads their state, and never
@@ -780,8 +790,8 @@ a run renders a frame. Never call the renderer by hand.
 ## PHASE 6: THE CUT, THE CHECK, THE PANEL
 
 1. `L cut` renders and mixes the final film, `out/dispatch/film.mp4`. A 50 second film takes five
-   to fifteen minutes to render. Run it in the background and wait on it inside a command. Never
-   start a second one while it runs. `L cut --draft` takes about two minutes and is the one to use
+   to fifteen minutes to render. Run it in the background and wait on it with the one-call wait in
+   HOW A TURN ENDS, never with short checks. Never start a second one while it runs. `L cut --draft` takes about two minutes and is the one to use
    while improving.
    A final cut needs the sealed plan from Phase 4B. It masters the sound to -14 LUFS with the true
    peak under -1 dBTP, music from frame 0 and the voice 12 to 15 dB over it (playbook A1 to A4),
