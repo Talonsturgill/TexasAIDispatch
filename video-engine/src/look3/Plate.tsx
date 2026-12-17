@@ -293,16 +293,82 @@ export const PlateFace: React.FC<FaceProps> = ({style, main, source, palette: pa
   }
 };
 
-// --------------------------------------------------------------------------- in the film
+// --------------------------------------------------------------------------- clear of the people
+/** A box on the 1080x1920 frame, px. */
+export type FrameBox = {x0: number; y0: number; x1: number; y1: number};
+/** The caption bar's highest top edge (look3/CaptionBar.tsx, two lines over the 1234 bottom). */
+export const PLATE_FLOOR = 1064 - 16;
+const PLATE_GAP = 24;
+
+/** The plate's size on the frame, from the same layout PlateFace sets (lines, leading, padding). */
+export const plateSize = (style: PlateStyle, main: string, source?: string, maxW = PLATE_MAX_W): {w: number; h: number} => {
+  const face = PLATE_FACE[style];
+  const claim = face.uppercase ? main.toUpperCase() : main;
+  const src = source ? (face.uppercase ? source.toUpperCase() : source) : undefined;
+  const big = style === 'stencil' || style === 'sign' ? [50, 44, 38] : style === 'index' ? [44, 40, 36] : [40, 36, 32];
+  const padX = style === 'tag' ? 92 : style === 'tape' ? 44 : 30;
+  const inner = maxW - padX * 2;
+  const {lines, size} = fitLines(claim, inner, big, face.widthScale, face.tracking, face.mono);
+  const srcSize = Math.round(size * 0.58);
+  const srcLines = src ? wrapFace(src, inner, srcSize, face.widthScale, face.tracking * 0.6, style !== 'receipt', face.mono).slice(0, 2) : [];
+  const lead = Math.round(size * 1.18), srcLead = Math.round(srcSize * 1.3);
+  const h = lines.length * lead + (srcLines.length ? srcLines.length * srcLead + (style === 'receipt' ? 18 : 6) : 0);
+  const textW = Math.max(...lines.map((l) => measureFace(l, size, face.widthScale, face.tracking, true, face.mono)),
+    ...srcLines.map((l) => 28 + measureFace(l, srcSize, face.widthScale, face.tracking * 0.6, style !== 'receipt', face.mono)));
+  // padding per surface, as PlateFace draws it (the tag's eyelet side is the wider one), plus its shadow
+  const w = textW + (style === 'tag' ? padX + (padX - 46) : style === 'ledger' ? padX * 2 + 26 : padX * 2) + 8;
+  return {w: Math.min(maxW, w), h: h + (style === 'stencil' ? 41 : style === 'tag' ? 34 : 34) + 8};
+};
+
+const overlap = (a: FrameBox, b: FrameBox) =>
+  Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+
 /**
- * THE PLATE IN THE BAND. Finds the active label exactly as ChipV2 does (the latest labelled event of
- * the scene that has started), snaps its entrance to the beat grid when one is given, and holds
- * every plate back until `holdUntil` so the hook owns the opening frames alone.
+ * WHERE THE PLATE GOES (December 17th, 2026). The plate's home is the band at the top left (x 56, y 262).
+ * On a stage shot it is placed against the heads the shot shows (stage/layout.ts stageHeads, read off the
+ * rigs' own landmarks): home when it is clear of every head, else the band's right side, else beside a
+ * head at its own height, else under the chin at shoulder level, else above the hair. Every place keeps
+ * the plate on the frame and above the caption bar. On December 17th the plate sat on Banks's headwrap
+ * at s1-c, s1-d, s5-a and s9-b because it only ever had one place.
  */
-export const PlateV3: React.FC<{scene: SceneLike; time: number; fps: number; beats?: number[]; holdUntil?: number;
-  art?: ArtV3}> = ({scene, time, fps, beats, holdUntil = 0, art}) => {
-  const ctx = useArtV3();
-  const a = art ?? ctx ?? DEFAULT_ART;
+export const placePlate = (size: {w: number; h: number}, heads: {head: FrameBox; face: FrameBox}[], style: PlateStyle):
+  {x: number; y: number; clear: boolean} => {
+  const left = PLATE_X + (style === 'tag' ? 40 : 0);
+  const right = 1080 - 56;
+  const {w, h} = size;
+  const box = (x: number, y: number): FrameBox => ({x0: x - (style === 'tag' ? 40 : 0), y0: y, x1: x + w, y1: y + h});
+  const pad = (b: FrameBox, m: number): FrameBox => ({x0: b.x0 - m, y0: b.y0 - m, x1: b.x1 + m, y1: b.y1 + m});
+  const cands: [number, number][] = [[left, PLATE_Y], [right - w, PLATE_Y]];
+  for (const hd of heads) {
+    const mid = (hd.head.y0 + hd.face.y1) / 2 - h / 2;
+    cands.push([hd.head.x0 - PLATE_GAP - w, mid], [hd.head.x1 + PLATE_GAP, mid]);
+  }
+  const chin = Math.max(0, ...heads.map((hd) => hd.face.y1));
+  const top = Math.min(1920, ...heads.map((hd) => hd.head.y0));
+  cands.push([left, chin + PLATE_GAP], [right - w, chin + PLATE_GAP], [left, top - PLATE_GAP - h], [right - w, top - PLATE_GAP - h]);
+  const onFrame = ([x, y]: [number, number]) => x >= left - 0.5 && x + w <= right + 0.5 && y >= 200 && y + h <= PLATE_FLOOR;
+  const fit = (c: [number, number]): [number, number] => [Math.min(right - w, Math.max(left, c[0])),
+    Math.min(PLATE_FLOOR - h, Math.max(200, c[1]))];
+  for (const c0 of cands) {
+    const c = fit(c0);
+    if (!onFrame(c)) continue;
+    const b = box(c[0], c[1]);
+    if (heads.every((hd) => overlap(b, pad(hd.head, 16)) === 0)) return {x: c[0], y: c[1], clear: true};
+  }
+  // no clear place: the one that covers the least face, then the least hair
+  let best = fit(cands[0]), score = Infinity;
+  for (const c0 of cands) {
+    const c = fit(c0);
+    const b = box(c[0], c[1]);
+    const sc = heads.reduce((a, hd) => a + overlap(b, hd.face) * 100 + overlap(b, hd.head), 0);
+    if (sc < score) { score = sc; best = c; }
+  }
+  return {x: best[0], y: best[1], clear: false};
+};
+
+/** The label on screen at `time`: the latest labelled event of the scene that has landed. */
+export const plateAt = (scene: SceneLike, time: number, beats?: number[], holdUntil = 0):
+  {main: string; source?: string; land: number} | null => {
   const events = ((scene.visual_events ?? []) as LabelledEvent[]).filter((e) => (e.label ?? '').trim())
     .map((e) => {
       const at = scene.start_s + e.at_s;
@@ -311,10 +377,27 @@ export const PlateV3: React.FC<{scene: SceneLike; time: number; fps: number; bea
   const live = events.filter((x) => x.land <= time + 1e-6);
   if (!live.length) return null;
   const {e: event, land} = live[live.length - 1];
-  const {main, source} = splitSource(String(event.label));
+  return {...splitSource(String(event.label)), land};
+};
+
+// --------------------------------------------------------------------------- in the film
+/**
+ * THE PLATE IN THE BAND. Finds the active label exactly as ChipV2 does (the latest labelled event of
+ * the scene that has started), snaps its entrance to the beat grid when one is given, and holds
+ * every plate back until `holdUntil` so the hook owns the opening frames alone.
+ */
+export const PlateV3: React.FC<{scene: SceneLike; time: number; fps: number; beats?: number[]; holdUntil?: number;
+  art?: ArtV3; heads?: {head: FrameBox; face: FrameBox}[]}> = ({scene, time, fps, beats, holdUntil = 0, art, heads}) => {
+  const ctx = useArtV3();
+  const a = art ?? ctx ?? DEFAULT_ART;
+  const label = plateAt(scene, time, beats, holdUntil);
+  if (!label) return null;
+  const {main, source, land} = label;
   const p = clamp01(((time - land) * fps) / PLATE_IN_FRAMES);
+  const at = heads && heads.length ? placePlate(plateSize(a.plate, main, source), heads, a.plate)
+    : {x: PLATE_X + (a.plate === 'tag' ? 40 : 0), y: PLATE_Y};
   return (
-    <div aria-label="Label" style={{position: 'absolute', left: PLATE_X + (a.plate === 'tag' ? 40 : 0), top: PLATE_Y,
+    <div aria-label="Label" style={{position: 'absolute', left: at.x, top: at.y,
       maxWidth: PLATE_MAX_W}}>
       <PlateFace style={a.plate} main={main} source={source} palette={a.palette} p={p} />
     </div>

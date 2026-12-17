@@ -180,18 +180,66 @@ export const projectPlate = (pl: Place, cam: Camera) => {
     bottom: FRAME_H - botWorst}, bounds: {minX, maxX, minY, maxY}};
 };
 
+/**
+ * The point of the painting a frame point sees (December 17th, 2026): the ray through (fu, fv) followed
+ * from the lens into the painting's room, read back by the painter's camera. Null when it meets nothing.
+ * u and v run past 0 and 1 where the ray lands on the apron or beyond it.
+ */
+export const plateUV = (pl: Place, cam: Camera, fu: number, fv: number): [number, number] | null => {
+  // the ray in camera space, then undo roll, pitch and yaw (the inverse of project)
+  let x = ((fu - cam.cu) * A) / cam.f, y = (cam.cv - fv) / cam.f, z = 1;
+  const cr = Math.cos(cam.roll * rad), sr = Math.sin(cam.roll * rad);
+  [x, y] = [x * cr + y * sr, -x * sr + y * cr];
+  const cp = Math.cos(-cam.pitch * rad), sp = Math.sin(-cam.pitch * rad);
+  [y, z] = [y * cp + z * sp, -y * sp + z * cp];
+  const cy = Math.cos(-cam.yaw * rad), sy = Math.sin(-cam.yaw * rad);
+  [x, z] = [x * cy - z * sy, x * sy + z * cy];
+  // a mirrored plate is the room read right to left: follow the ray in the painting's own room
+  const m = cam.mirror ? -1 : 1;
+  const ox = cam.x * m, dx = x * m;
+  let s = Infinity;
+  const hit = (p0: number, d: number, plane: number) => {
+    if (!Number.isFinite(plane) || Math.abs(d) < 1e-9) return;
+    const k = (plane - p0) / d;
+    if (k > 1e-4) s = Math.min(s, k);
+  };
+  hit(cam.z, z, pl.backZ);
+  if (y < 0) hit(cam.y, y, pl.floorY);
+  if (y > 0) hit(cam.y, y, pl.ceilY);
+  if (dx < 0) hit(ox, dx, pl.leftX);
+  if (dx > 0) hit(ox, dx, pl.rightX);
+  if (!Number.isFinite(s)) return null;
+  const wx = ox + s * dx, wy = cam.y + s * y, wz = cam.z + s * z;
+  if (wz < 0.05) return null;
+  return [pl.vp[0] + (wx * F0) / (A * wz), pl.vp[1] - (wy * F0) / wz];
+};
+
+/** Does the drawn plate (the painting and its mirrored apron) cover this frame point? */
+const covered = (pl: Place, cam: Camera, fu: number, fv: number) => {
+  const q = plateUV(pl, cam, fu, fv);
+  return !!q && q[0] >= -APRON_U + 0.004 && q[0] <= 1 + APRON_U - 0.004 && q[1] >= -APRON_V + 0.004 && q[1] <= 1 + APRON_V - 0.004;
+};
+
 /** Grow the lens until the painting covers the whole frame (never show past its edge). The zoom is
- * about `pivot` (frame fractions), the subject, so the composition holds. */
+ * about `pivot` (frame fractions), the subject, so the composition holds.
+ *
+ * December 17th, 2026: coverage is read by following the frame's own edge rays into the room. It was read
+ * off the plate mesh's projected border, and a border vertex beside or behind the lens projects anywhere,
+ * so a camera standing near the painting's front edge read a gap that was not there and zoomed the lens
+ * up to two hundred times: a close-up of one spot of the painting, the void the judges kept calling a
+ * blurred curtain. */
 export const coverFrame = (pl: Place, cam: Camera, pivot: [number, number] = [0.5, 0.5]): Camera => {
   let c = {...cam};
   const pu = Math.min(0.7, Math.max(0.3, pivot[0])), pv = Math.min(0.7, Math.max(0.3, pivot[1]));
-  for (let i = 0; i < 8; i++) {
-    const {gaps} = projectPlate(pl, c);
-    const need = Math.max(gaps.left / (pu * FRAME_W), gaps.right / ((1 - pu) * FRAME_W),
-      gaps.top / (pv * FRAME_H), gaps.bottom / ((1 - pv) * FRAME_H));
-    if (need <= 0.0004) break;
-    const k = Math.min(1.35, 1 + need + 0.004);
-    c = {...c, f: c.f * k, cu: pu + (c.cu - pu) * k, cv: pv + (c.cv - pv) * k};
+  const edge: [number, number][] = [];
+  for (let i = 0; i <= 8; i++) {
+    const k = i / 8;
+    edge.push([k, 0], [k, 1], [0, k], [1, k]);
+  }
+  const zoom = (k: number) => ({...c, f: c.f * k, cu: pu + (c.cu - pu) * k, cv: pv + (c.cv - pv) * k});
+  for (let i = 0; i < 60; i++) {
+    if (edge.every(([u, v]) => covered(pl, c, u, v))) break;
+    c = zoom(1.03);
   }
   return c;
 };

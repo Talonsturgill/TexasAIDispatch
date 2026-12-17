@@ -28,6 +28,13 @@ check below is a real defect that compiled cleanly.
   do not look alike. Two regions with the same vegetation or ground colour is that
   law broken in the one place it is checkable.
 
+  A HAND-ROLLED POV ARM. The Dec 17 film held its tablet in two flat orange tubes that
+  ended in mitten blobs, with no wrist, no fingers and no body behind them. A held
+  object sits in a rig's hand, and a first-person forearm comes from daily/pov.tsx
+  (PovHands), which draws a sleeved, jointed arm from an off-frame shoulder to a hand
+  with a thumb and four fingers. An episode that declares its own Hands, Forearm or
+  Arms component without going through PovHands is refused.
+
     engine_lint.py            check the engine
     engine_lint.py --self-test
 
@@ -190,6 +197,43 @@ def check_palettes(root: Path) -> list[str]:
     return problems
 
 
+# A FIRST-PERSON ARM IS DRAWN ONCE. Films from this date on hold things in PovHands.
+POV_FROM = "2026-12-17"
+POV_NAME = re.compile(
+    r"^(?:export\s+)?(?:const|function)\s+(\w*(?:Hands?|Forearms?|PovArms|OperatorArms))\b", re.M)
+TOP_DECL = re.compile(r"^(?:export\s+)?(?:const|function|let|type|interface|class)\s", re.M)
+
+
+def pov_arms(text: str) -> list[tuple[int, str]]:
+    """Components named like hands or forearms whose body does not go through PovHands."""
+    out = []
+    for m in POV_NAME.finditer(text):
+        nxt = TOP_DECL.search(text, m.end())
+        body = text[m.end(): nxt.start() if nxt else len(text)]
+        if not re.search(r"<PovHands\b|\bpovArms\s*\(", body):
+            out.append((text[:m.start()].count("\n") + 1, m.group(1)))
+    return out
+
+
+def check_pov(root: Path) -> list[str]:
+    eps = root / "daily" / "episodes"
+    problems = []
+    if not eps.exists():
+        return problems
+    for d in sorted(eps.iterdir()):
+        if not (d.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", d.name) and d.name >= POV_FROM):
+            continue
+        for f in sorted(d.rglob("*.tsx")):
+            t = strip_comments(f.read_text(encoding="utf-8"))
+            for line, name in pov_arms(t):
+                problems.append(
+                    f"{d.name}/{f.name}:{line}: {name} draws its own first-person arms. Hand-rolled "
+                    f"arms shipped as flat tubes ending in mitten blobs with no wrist or fingers. "
+                    f"Render <PovHands> from daily/pov.tsx, which draws a sleeved arm from an "
+                    f"off-frame shoulder to a hand with a thumb and four fingers.")
+    return problems
+
+
 def self_test() -> int:
     import tempfile
     failures = 0
@@ -263,8 +307,28 @@ def self_test() -> int:
             "};\n", encoding="utf-8")
         ok("...and distinct greens pass", check_palettes(root) == [])
 
+        # THE MITTEN ARMS THAT SHIPPED ON DEC 17, replayed.
+        ep = root / "daily" / "episodes" / "2026-12-17"
+        ep.mkdir(parents=True)
+        mitt = ("const Hands: React.FC<{y: number}> = ({y}) => {\n"
+                "  const arm = (side) => <path d={`M0 1960 L170 1960 L190 ${y} Z`} />;\n"
+                "  return <g>{arm(1)}{arm(-1)}</g>;\n};\nconst Dusk = () => <g />;\n")
+        (ep / "Film.tsx").write_text(mitt, encoding="utf-8")
+        ok("hand-rolled mitten arms in a current film are CAUGHT",
+           any("PovHands" in p for p in check_pov(root)))
+        (ep / "Film.tsx").write_text(
+            "const StafferHands = ({P}) => <PovHands grip={g} skin={s} sleeve={v} ink={i} />;\n"
+            "const Dusk = () => <g />;\n", encoding="utf-8")
+        ok("...while arms drawn through PovHands pass", check_pov(root) == [])
+        (ep / "Film.tsx").write_text("// const Hands = the old mitten arms, gone\n", encoding="utf-8")
+        ok("...and a comment naming Hands is not a violation", check_pov(root) == [])
+        old = root / "daily" / "episodes" / "2026-12-16"
+        old.mkdir(parents=True)
+        (old / "Film.tsx").write_text(mitt, encoding="utf-8")
+        ok("...and a film made before the rule is left alone", check_pov(root) == [])
+
     # the shipped engine
-    live = check_files(LIB) + check_palettes(LIB) + check_metre(LIB)
+    live = check_files(LIB) + check_palettes(LIB) + check_metre(LIB) + check_pov(LIB)
     ok("the shipped engine is clean", live == [], str(live[:3]))
 
     if failures:
@@ -284,7 +348,7 @@ def main() -> int:
     if not LIB.exists():
         print(f"engine_lint: {LIB} does not exist", file=sys.stderr)
         return 2
-    problems = check_files(LIB) + check_palettes(LIB) + check_metre(LIB)
+    problems = check_files(LIB) + check_palettes(LIB) + check_metre(LIB) + check_pov(LIB)
     if not problems:
         n = len(list(LIB.rglob("*.tsx")))
         print(f"engine lint: clean, {n} engine source(s)")
