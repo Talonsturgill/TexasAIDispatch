@@ -56,26 +56,28 @@ export const povArms = (g: Grip, tap = 0): PovArm[] => {
     // on a slant up and out to its hand, never a post standing at the frame's edge
     const shoulder: Pt = [cx + side * 260 * Math.max(0.8, k), FRAME_H + 620];
     const elbow: Pt = [cx + side * Math.max(devW * 0.24, 150 * k), Math.max(FRAME_H + 140, g.bottom + 640 * k)];
-    // the wrist sits under the corner, a little in from it: the palm's heel takes the corner
-    const wrist: Pt = [corner[0] - side * 70 * k, g.bottom + 88 * k];
+    // the wrist sits under the corner, a little in from it: the heel of the hand takes the corner
+    const wrist: Pt = [corner[0] - side * 64 * k, g.bottom + 104 * k];
     const inward = -side;
     const X = (dx: number) => corner[0] + inward * dx * k;
     const Y = (dy: number) => g.bottom + dy * k;
-    // the back of the hand, outer edge first: up the device's side, over the corner, along the bottom
-    // edge inward, and down to the wrist's inner side
+    // what the lens sees of a hand gripping a device: the palm and fingers are behind it, so the hand on
+    // this side of it is the heel under the bottom edge, the hand's outer edge up the device's side, and
+    // the mound at the thumb's root on the bezel. Outer edge first, round to the wrist's inner side.
     const palm: Pt[] = [
-      [wrist[0] - inward * 50 * k, wrist[1] + 4 * k], [X(-22), Y(36)], [X(-24), Y(-44)], [X(30), Y(-58)],
-      [X(118), Y(-30)], [X(150), Y(10)], [wrist[0] + inward * 50 * k, wrist[1] + 8 * k],
+      [wrist[0] - inward * 54 * k, wrist[1] + 10 * k], [X(-30), Y(40)], [X(-28), Y(-96)], [X(-12), Y(-178)],
+      [X(26), Y(-168)], [X(48), Y(-112)], [X(96), Y(-60)], [X(150), Y(-6)], [X(140), Y(48)],
+      [wrist[0] + inward * 56 * k, wrist[1] + 14 * k],
     ];
-    // the thumb lies over the bezel from the hand's upper inner edge, angled up and in; a tap lifts it
-    const base: Pt = [X(104), Y(-34)];
-    const knuckle: Pt = [base[0] + inward * 40 * k, base[1] - 48 * k];
+    // the thumb lies over the bezel from that mound, up and in, in two joints; a tap lifts the right one
+    const base: Pt = [X(70), Y(-74)];
     const reach = side > 0 ? tap : 0;
-    const tip: Pt = [knuckle[0] + inward * (26 + 26 * reach) * k, knuckle[1] - (40 + 22 * reach) * k];
-    // four fingertips curl round the outer side edge, stepping up it
-    const fingertips: Pt[] = [0, 1, 2, 3].map((i) => [corner[0] - inward * 14 * k, g.bottom - (84 + i * 50) * k]);
-    return {side, shoulder, elbow, wrist, wElbow: 176 * k, wWrist: 96 * k, cuffAt: 0.62, palm,
-      thumb: {base, knuckle, tip, width: 64 * k}, fingertips};
+    const knuckle: Pt = [base[0] + inward * 54 * k, base[1] - 50 * k];
+    const tip: Pt = [knuckle[0] + inward * (50 + 18 * reach) * k, knuckle[1] - (44 + 26 * reach) * k];
+    // four fingertips curl round the device's outer edge, stepping up it
+    const fingertips: Pt[] = [0, 1, 2, 3].map((i) => [corner[0] + inward * 10 * k, g.bottom - (70 + i * 44) * k]);
+    return {side, shoulder, elbow, wrist, wElbow: 176 * k, wWrist: 104 * k, cuffAt: 0.5, palm,
+      thumb: {base, knuckle, tip, width: 58 * k}, fingertips};
   });
 };
 
@@ -155,30 +157,32 @@ export const PovHands: React.FC<{grip: Grip; skin?: string; sleeve?: string; ink
               {/* the sleeve over it, then its cuff */}
               <path data-part="sleeve" d={limb([a.elbow[0], a.elbow[1] + 120], cuffP, a.wElbow + 18, wCuff + 14)}
                 fill={`url(#${id}-sl${a.side})`} stroke={ink} strokeWidth={5} />
-              {[0.3, 0.55].map((q) => {
-                const c = along([a.elbow[0], a.elbow[1] + 120], cuffP, q);
-                return <path key={q} d={`M${c[0] - wCuff * 0.32} ${c[1] + 8} q ${wCuff * 0.3} -${wCuff * 0.16} ${wCuff * 0.62} -4`}
-                  stroke={slDk} strokeWidth={4} fill="none" opacity={0.7} />;
-              })}
               <path data-part="cuff" d={limb(along(a.elbow, a.wrist, a.cuffAt - 0.05), cuffP, wCuff + 18, wCuff + 14)}
                 fill={cuff} stroke={ink} strokeWidth={5} />
+              {/* four fingertips curled round the device's outer edge, behind the hand's edge */}
+              {a.fingertips.map((f, i) => (
+                <g key={i} data-part="finger">
+                  <path d={`M${f[0] - a.side * 30} ${f[1]} L${f[0] + a.side * 6} ${f[1]}`} stroke={line} strokeWidth={42}
+                    strokeLinecap="round" fill="none" />
+                  <path d={`M${f[0] - a.side * 30} ${f[1]} L${f[0] + a.side * 6} ${f[1]}`} stroke={skin} strokeWidth={34}
+                    strokeLinecap="round" fill="none" />
+                </g>
+              ))}
               {/* the palm, its heel under the device's corner */}
               <path data-part="palm" d={smooth(a.palm)}
                 fill={`url(#${id}-sk${a.side})`} stroke={line} strokeWidth={4} strokeLinejoin="round" />
-              {/* four fingertips curled round the device's outer edge, each with a knuckle crease */}
-              {a.fingertips.map((f, i) => (
-                <g key={i} data-part="finger">
-                  <rect x={f[0] - 22} y={f[1] - 20} width={44} height={40} rx={19} fill={skin} stroke={line} strokeWidth={4} />
-                  <path d={`M${f[0] - 10 * a.side} ${f[1] - 12} q ${-8 * a.side} 12 0 24`} stroke={skinDk} strokeWidth={3} fill="none" />
-                </g>
-              ))}
-              {/* the thumb over the bezel: two joints and a nail */}
+              {/* the thumb over the bezel: two joints, rounded, a crease and a nail */}
               <g data-part="thumb">
-                <path d={limb(a.thumb.base, a.thumb.knuckle, tw, tw * 0.9)} fill={skin} stroke={line} strokeWidth={4} />
-                <path d={limb(a.thumb.knuckle, a.thumb.tip, tw * 0.9, tw * 0.78)} fill={skinLt} stroke={line} strokeWidth={4} />
-                <ellipse cx={lerp(a.thumb.knuckle[0], a.thumb.tip[0], 0.72)} cy={lerp(a.thumb.knuckle[1], a.thumb.tip[1], 0.72)}
-                  rx={tw * 0.26} ry={tw * 0.2} fill={mixHex(skin, '#f3d9c8', 0.55)} stroke={skinDk} strokeWidth={2} />
-                <path d={`M${a.thumb.knuckle[0] - tw * 0.3} ${a.thumb.knuckle[1]} q ${tw * 0.3} -6 ${tw * 0.6} 0`} stroke={skinDk}
+                <path d={`M${a.thumb.base.join(' ')} L${a.thumb.knuckle.join(' ')} L${a.thumb.tip.join(' ')}`} stroke={line}
+                  strokeWidth={tw + 8} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                <path d={`M${a.thumb.base.join(' ')} L${a.thumb.knuckle.join(' ')}`} stroke={skin} strokeWidth={tw}
+                  strokeLinecap="round" fill="none" />
+                <path d={`M${a.thumb.knuckle.join(' ')} L${a.thumb.tip.join(' ')}`} stroke={skinLt} strokeWidth={tw * 0.88}
+                  strokeLinecap="round" fill="none" />
+                <ellipse cx={lerp(a.thumb.knuckle[0], a.thumb.tip[0], 0.78)} cy={lerp(a.thumb.knuckle[1], a.thumb.tip[1], 0.78)}
+                  rx={tw * 0.24} ry={tw * 0.3} fill={mixHex(skin, '#f3d9c8', 0.5)} stroke={skinDk} strokeWidth={2}
+                  transform={`rotate(${(Math.atan2(a.thumb.tip[1] - a.thumb.knuckle[1], a.thumb.tip[0] - a.thumb.knuckle[0]) * 180) / Math.PI + 90} ${lerp(a.thumb.knuckle[0], a.thumb.tip[0], 0.78)} ${lerp(a.thumb.knuckle[1], a.thumb.tip[1], 0.78)})`} />
+                <path d={`M${a.thumb.knuckle[0] - tw * 0.28} ${a.thumb.knuckle[1] + 4} q ${tw * 0.28} -8 ${tw * 0.56} 0`} stroke={skinDk}
                   strokeWidth={3} fill="none" />
               </g>
             </g>

@@ -92,6 +92,9 @@ try {
           const column = {x0: h.head.x0, x1: h.head.x1, y0: -1e4, y1: h.head.y1};
           assert.equal(overlap(box, column), 0, `${sh.id} at ${t.toFixed(2)} s: the tag ${JSON.stringify(box)} is on or above ${h.char}'s head ${JSON.stringify(h.head)}`);
         }
+        // narrowed to fit beside a head, it still carries every word
+        assert.ok(at.maxW >= P.PLATE_MAX_W || P.plateFits(style, at.main, at.source, at.maxW),
+          `${sh.id}: the tag narrowed to ${at.maxW} px drops words of ${JSON.stringify(at.main)}`);
         tags++;
         shownIn.add(sh.scene_id);
       }

@@ -76,7 +76,8 @@ const fitLines = (s: string, maxW: number, sizes: number[], scale: number, track
     if (lines.length <= 2) return {lines, size};
   }
   const size = sizes[sizes.length - 1];
-  return {lines: wrapFace(s, maxW, size, scale, tracking, true, mono).slice(0, 3), size};
+  // a plate narrowed to stand beside a head (placePlate) may take a fourth short line, never lose a word
+  return {lines: wrapFace(s, maxW, size, scale, tracking, true, mono).slice(0, 4), size};
 };
 
 // --------------------------------------------------------------------------- the face
@@ -333,6 +334,26 @@ const overlap = (a: FrameBox, b: FrameBox) =>
  * s1-d, s5-a and s9-b because it only ever had one place.
  */
 export const PLATE_WIDTHS = [PLATE_MAX_W, 600, 480, 380, 320];
+/** Does the whole label fit a plate this wide? PlateFace keeps at most four lines of claim and two of
+ * source, so a plate narrowed to fit beside a head must not be so narrow that it drops words. */
+export const plateFits = (style: PlateStyle, main: string, source: string | undefined, maxW: number) => {
+  const face = PLATE_FACE[style];
+  const claim = face.uppercase ? main.toUpperCase() : main;
+  const src = source ? (face.uppercase ? source.toUpperCase() : source) : undefined;
+  const big = style === 'stencil' || style === 'sign' ? [50, 44, 38] : style === 'index' ? [44, 40, 36] : [40, 36, 32];
+  const padX = style === 'tag' ? 92 : style === 'tape' ? 44 : 30;
+  const inner = maxW - padX * 2;
+  const size = big[big.length - 1];
+  const all = wrapFace(claim, inner, size, face.widthScale, face.tracking, true, face.mono);
+  const too = (ls: string[], sz: number, tr: number, bold: boolean) =>
+    ls.some((l) => measureFace(l, sz, face.widthScale, tr, bold, face.mono) > inner + 0.5);
+  if (all.length > 4 || too(all, size, face.tracking, true)) return false;
+  if (!src) return true;
+  const srcSize = Math.round(size * 0.58);
+  const srcLines = wrapFace(src, inner, srcSize, face.widthScale, face.tracking * 0.6, style !== 'receipt', face.mono);
+  return srcLines.length <= 2;
+};
+
 export const placePlate = (size: {w: number; h: number}, heads: {head: FrameBox; face: FrameBox}[], style: PlateStyle):
   {x: number; y: number; clear: boolean} => {
   // the tag's eyelet and string hang 40 px left of its card
@@ -378,6 +399,7 @@ export const platePlacement = (style: PlateStyle, main: string, source: string |
   heads: {head: FrameBox; face: FrameBox}[]): {x: number; y: number; clear: boolean; maxW: number; w: number; h: number} => {
   let first: {x: number; y: number; clear: boolean; maxW: number; w: number; h: number} | null = null;
   for (const maxW of PLATE_WIDTHS) {
+    if (maxW < PLATE_MAX_W && !plateFits(style, main, source, maxW)) continue;
     const size = plateSize(style, main, source, maxW);
     const at = {...placePlate(size, heads, style), maxW, ...size};
     if (at.clear) return at;
