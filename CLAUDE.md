@@ -312,3 +312,11 @@ and sound effects at the film's usual gap (`lean.lyria_mix`), takes the MacLeod 
 (no `music_bed.wav`), keeps the voice-only mix for Pinterest, and records the beat in
 `out/dispatch/music_lyria.json` so a re-cut keeps the same beat. The shipped board's music reads
 `"played": "lyria"`, so the rotation never counts its unplayed track. `lean_facebook_test.py` holds this.
+
+## The caption gate is the Docket's, byte for byte (December 17th, 2026)
+
+`scripts/caption_gate.py` is copied from TexasAIDocket byte for byte, so every caption rule the
+Docket adds gates the film the same day. The December 16th film opened on a question on X, Bluesky,
+Telegram and Pinterest because this copy had fallen behind the Docket's. Never edit it here: change the
+Docket's file, then copy it over. `scripts/docket_shared_check.py` and `.github/workflows/docket-shared.yml`
+(every pull request, `main`, and each morning before the film) go red the moment the two differ.

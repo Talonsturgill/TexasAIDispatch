@@ -1,0 +1,40 @@
+name: docket-shared
+
+# scripts/caption_gate.py is carried byte for byte from TexasAIDocket, so a caption rule added
+# there gates the film here too (December 16th, 2026: the film opened on a question the Docket's
+# gate had refused since December 11th). The morning schedule runs before the film, so a Docket
+# change that was not copied turns this red the same day, not on the next Dispatch pull request.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  byte-for-byte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # The full checkout is minutes of media; this job needs two files. The first run used the
+      # whole tree and a full Docket clone and ran out a five minute limit (December 17th, 2026).
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/caption_gate.py
+            scripts/docket_shared_check.py
+          sparse-checkout-cone-mode: false
+      - name: Self-test (a stale copy must go red)
+        run: python3 scripts/docket_shared_check.py --self-test
+      - name: Shared files match TexasAIDocket main
+        run: |
+          mkdir -p "$RUNNER_TEMP/TexasAIDocket/scripts"
+          curl --fail --silent --show-error --retry 3 --max-time 60 \
+            -o "$RUNNER_TEMP/TexasAIDocket/scripts/caption_gate.py" \
+            https://raw.githubusercontent.com/Talonsturgill/TexasAIDocket/main/scripts/caption_gate.py
+          python3 scripts/docket_shared_check.py --docket "$RUNNER_TEMP/TexasAIDocket"
