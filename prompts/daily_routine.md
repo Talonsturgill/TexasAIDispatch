@@ -316,7 +316,13 @@ center siting are the Docket's.
    film came from in the PR body.
 6. **The seven day story rule (owner, December 7th, 2026, binding).** His words: "We should not be
    covering the same story two days in a row ever... we shouldn't even talk about the same thing in
-   a week... unless something is massive." Before the fact-check, run
+   a week... unless something is massive." Before the fact-check, run the film's own 30 day memory
+   first, `bash scripts/run_with_env.sh python3 scripts/dedupe.py check --entities "<the story's names and places, comma separated>" --today <date>`.
+   Exit 1 prints the earlier film it overlaps. When that film told the same story (same agency or
+   company, same tool), drop this story and take the next candidate now, before any agent is spent
+   on it. On December 17th, 2026 a Dallas story that had run on November 21st was found only after
+   its fact-check, four pitchers and its art director had run, about $2.50 and five minutes of the
+   main session thrown away. An overlap on a place name alone is not the same story. Then run
    `bash scripts/run_with_env.sh python3 scripts/story_guard.py check --edition-id <date> --exclude-deck-date <date> --text "<the picked story in two or three sentences, with its names and place>"`.
    It reads every Texas post in the last seven days (Docket decks, velocity posts, one-offs, this
    film), published or scheduled, and judges each platform on its own (owner, December 8th, 2026:
