@@ -267,6 +267,13 @@ Below, `L <command>` is short for `bash scripts/run_with_env.sh python3 scripts/
    If it still prints a red line, spawn no agent this run until it is green, and say so in the run
    report. Never pass a `model` other than `opus`, or any `effort` other than `medium`, on an Agent
    call, and never change a model setting. `scripts/model_guard.py` denies any Agent call that does.
+1c. THE START-FOLDER SETTINGS (2026-12-17). This session starts in `/home/user`, above the
+   checkout, so the checkout's `.claude/settings.json` (the 400K compaction window and the model
+   guard) never loads by itself; on December 17th the main session reached 594K tokens with no
+   compaction. Startup copies both into `/home/user/.claude/settings.json`. Check it:
+   `python3 scripts/bootstrap_claude_hooks.py --workspace /home/user --check`. On NOT LOADED, run
+   `bash scripts/run_with_env.sh python3 /opt/texas-dispatch-tools/scripts/bootstrap_claude_hooks.py --workspace /home/user --prelaunch-router`
+   and check again. Put the check's last line in the run report as `Settings:`, word for word.
 2. If `runs/<date>/lean.json` is already on main, today shipped. Do not remake it. Only finish
    whatever of Phase 7 is missing: `L post --date <date>` (it posts only what the social state branch
    has no claim for), then the draft, then run FEED RECONCILIATION below before ending. This includes older released Daily films, never unfinished older productions.

@@ -236,6 +236,23 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(self.load()['autoCompactWindow'], 400000)
         self.assertIsNone(boot.compact_window(self.workspace / 'missing'))
 
+    def test_check_reports_whether_the_start_folder_holds_window_and_guard(self):
+        (self.repo / '.claude').mkdir()
+        (self.repo / '.claude/settings.json').write_text(json.dumps({'autoCompactWindow': 400000}))
+        before = self.target.read_bytes()
+        result = boot.check(self.workspace, self.repo)
+        self.assertFalse(result['ok'])
+        self.assertIn('NOT LOADED', result['line'])
+        self.assertEqual(before, self.target.read_bytes())  # read only
+        for name in ('cloud_capture_hook.py', 'routine_continuation.py', 'image_read_receipt.py',
+                     'claude_session_start.py', 'visual_observations.py', 'model_guard.py'):
+            (self.repo / 'scripts' / name).write_text('# fixture\n')
+        boot.bootstrap(self.workspace, self.repo, prelaunch_router=True)
+        result = boot.check(self.workspace, self.repo)
+        self.assertTrue(result['ok'], result['line'])
+        self.assertEqual((result['auto_compact_window'], result['model_guard']), (400000, True))
+        self.assertFalse(boot.check(self.workspace / 'missing', self.repo)['ok'])
+
     def test_hook_only_bootstrap_never_sets_a_compact_window(self):
         (self.repo / '.claude').mkdir()
         (self.repo / '.claude/settings.json').write_text(json.dumps({'autoCompactWindow': 400000}))
