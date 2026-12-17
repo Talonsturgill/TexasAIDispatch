@@ -378,9 +378,16 @@ const DailyFilmV3: React.FC<DispatchProps> = (props) => {
     ? (sw.blur > 0.5 ? `url(#${blurId})` : undefined)
     : (cam.blur > 0.2 ? `blur(${cam.blur.toFixed(2)}px)` : undefined);
   // the label goes beside the heads this stage shot shows, never over a face or hair (stage/layout.ts)
+  const stageVoice = {env: (board as {stage_env?: number[]}).stage_env, accents: (board as {stage_accents?: number[]}).stage_accents};
   const stageHeadsNow = staged && stageShots.length
-    ? stageHeadsOver(stageShots[stageShotAt(stageShots, time)], (board.words ?? []) as never,
-      {env: (board as {stage_env?: number[]}).stage_env, accents: (board as {stage_accents?: number[]}).stage_accents})
+    ? stageHeadsOver(stageShots[stageShotAt(stageShots, time)], (board.words ?? []) as never, stageVoice)
+    : undefined;
+  // and where it could stand in the scene's other shots, so a close with no room beside the head can hold it
+  const plateElsewhere = staged
+    ? shots.filter((s) => s !== shot && s.scene_id === scene.id).map((s) => {
+      const st = (s as {stage?: StageSpec}).stage;
+      return {end: s.start_s + s.duration_s, heads: st ? stageHeadsOver(st, (board.words ?? []) as never, stageVoice) : []};
+    })
     : undefined;
   const hook = String(board.hook ?? '');
   const wallBg = `linear-gradient(170deg, ${art.palette.paper} 0%, ${mixHex(art.palette.paper, art.palette.shade, 0.1)} 100%)`;
@@ -432,7 +439,7 @@ const DailyFilmV3: React.FC<DispatchProps> = (props) => {
         </div>
       </GradeStageV3>
       <PlateV3 scene={scene} time={time} fps={fps} beats={studio ? beats : undefined}
-        holdUntil={hook.trim() ? HOOK_V3_HOLD + 0.1 : 0} heads={stageHeadsNow} />
+        holdUntil={hook.trim() ? HOOK_V3_HOLD + 0.1 : 0} heads={stageHeadsNow} elsewhere={plateElsewhere} />
       <TypeHookV3 text={hook} time={time} fps={fps} />
       <CaptionBarV3 cues={board.captions ?? []} words={board.words ?? []} />
     </div>

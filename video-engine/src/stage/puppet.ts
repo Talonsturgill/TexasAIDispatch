@@ -905,8 +905,9 @@ export const headBox = (rig: Rig, c: Controls): {head: {x0: number; y0: number; 
   const face = {x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys)};
   const w = face.x1 - face.x0;
   const top = at(rig.pivot[0], rig.top)[1];
-  // a body painting's top edge may be a raised hand, not the hair: the hair sits within a face's height
-  const hair = rig.kind === 'face' ? top : Math.max(top, face.y0 - (face.y1 - face.y0) * 0.75);
+  // a body painting's top edge may be a raised hand, not the hair: the hair (a wrap, a puff) sits within
+  // about a face's height above the brow
+  const hair = rig.kind === 'face' ? top : Math.max(top, face.y0 - (face.y1 - face.y0) * 1.1);
   return {face, head: {x0: face.x0 - w / 3, x1: face.x1 + w / 3, y0: Math.min(face.y0, hair), y1: face.y1}};
 };
 

@@ -52,8 +52,10 @@ export const povArms = (g: Grip, tap = 0): PovArm[] => {
   const cx = (g.left + g.right) / 2;
   return ([-1, 1] as const).map((side) => {
     const corner: Pt = [side < 0 ? g.left : g.right, g.bottom];
-    const shoulder: Pt = [cx + side * 300 * Math.max(0.8, k), FRAME_H + 560];
-    const elbow: Pt = [cx + side * Math.max(devW * 0.5 + 90 * k, 330 * k), Math.max(FRAME_H + 70, g.bottom + 560 * k)];
+    // the elbows are tucked in by the body, under the lens: each forearm rises out of the frame's bottom
+    // on a slant up and out to its hand, never a post standing at the frame's edge
+    const shoulder: Pt = [cx + side * 260 * Math.max(0.8, k), FRAME_H + 620];
+    const elbow: Pt = [cx + side * Math.max(devW * 0.24, 150 * k), Math.max(FRAME_H + 140, g.bottom + 640 * k)];
     // the wrist sits under the corner, a little in from it: the palm's heel takes the corner
     const wrist: Pt = [corner[0] - side * 70 * k, g.bottom + 88 * k];
     const inward = -side;

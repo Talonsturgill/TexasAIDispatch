@@ -41,7 +41,7 @@ export type Placed = {perf: StagePerformer; rig: Rig; mark: [number, number]; fa
   near?: boolean};
 
 export type Box = {x0: number; y0: number; x1: number; y1: number};
-export type HeadOnFrame = {char: string; subject: boolean;
+export type HeadOnFrame = {char: string; subject: boolean; edge?: number | null;
   /** hair top to chin, ear to ear, with the hair's spread */
   head: Box;
   /** the face alone: brow to chin, the oval's sides */
@@ -176,6 +176,18 @@ const headOnFrame = (p: Placed, c: Controls, toWorld: (x: number, y: number) => 
   return {head, face, chin: face.y1};
 };
 
+/** Where a painting's cut bottom edge lands on the frame: its highest point, across the canvas. */
+const cutEdgeOnFrame = (p: Placed, toWorld: (x: number, y: number) => [number, number, number], cam: Camera) => {
+  const r = p.rig;
+  let y = Infinity;
+  for (const k of [0.15, 0.5, 0.85]) y = Math.min(y, project(cam, toWorld(r.W * k, r.bottom))[1]);
+  return y;
+};
+/** The lane a narrow label takes beside a head: its card, its eyelet and the gaps (look3/Plate.tsx). */
+export const LABEL_LANE = 340 + 40 + 20 + 24;
+/** The cut edge stays this far under the frame's bottom. */
+export const EDGE_BELOW = FRAME_H + 8;
+
 const REST: Controls = restControls();
 
 /**
@@ -197,8 +209,12 @@ const fittedCamera = (spec: StageSpecLike, pl: Place, placed: Placed[], at: [num
     const build = () => ({base: frameCamera(pl, fr), pivot: [fr.u, fr.v] as [number, number]});
     let {base, pivot} = build();
     let fill0 = fr.fill;
+    // A bust (a face painting) or a body painted off at the knees has a cut edge where the canvas stops.
+    // That edge is never in frame: on December 17th, 2026 the first fitted closes floated Banks's bust
+    // in the air with a straight cut across her chest. Its lowest point stays under the frame.
+    const edged = !!subj && (subj.rig.kind === 'face' || subj.rig.cropped);
     const worst = (who: Placed) => {
-      let top = Infinity, chin = -Infinity, faceTall = 0;
+      let top = Infinity, chin = -Infinity, faceTall = 0, edge = Infinity, x0 = Infinity, x1 = -Infinity;
       for (let i = 0; i < samples; i++) {
         const t = spec.t0 + ((spec.t1 - spec.t0) * i) / (samples - 1);
         const cam = moveCamera(pl, base, spec.camera ?? {move: 'hold'}, t, spec.t0, spec.t1, at, pivot);
@@ -207,9 +223,36 @@ const fittedCamera = (spec: StageSpecLike, pl: Place, placed: Placed[], at: [num
         top = Math.min(top, h.head.y0);
         chin = Math.max(chin, h.chin);
         faceTall = Math.max(faceTall, h.face.y1 - h.face.y0);
+        if (edged) edge = Math.min(edge, cutEdgeOnFrame(who, toWorld, cam));
+        x0 = Math.min(x0, h.head.x0);
+        x1 = Math.max(x1, h.head.x1);
       }
       // a nod and an open jaw move the chin by up to about a sixth of the face
-      return {top, chin: chin + faceTall * 0.16};
+      return {top, chin: chin + faceTall * 0.16, edge, x0, x1};
+    };
+    const fitEdge = (who: Placed) => {
+      // the chin above the captions and the cut edge below the frame: hold the face as large as that
+      // takes, cropping the crown before showing the cut (a close-up cropped at the hair is a close-up)
+      for (let it = 0; it < 24; it++) {
+        const w = worst(who);
+        const overChin = w.chin - hi, short = EDGE_BELOW - w.edge;
+        if (overChin <= 0.5 && short <= 0.5) {
+          // room to spare below: bring a cropped crown back into frame, as far as the edge allows
+          const back = Math.min(lo - w.top, w.edge - EDGE_BELOW, hi - w.chin);
+          if (back > 2) { fr = {...fr, v: fr.v + back / FRAME_H}; ({base, pivot} = build()); continue; }
+          break;
+        }
+        if (overChin > 0.5) {
+          fr = {...fr, v: fr.v - (overChin + 1) / FRAME_H};
+        } else if (hi - w.chin > 2) {
+          fr = {...fr, v: fr.v + Math.min(short, hi - w.chin - 1) / FRAME_H};
+        } else {
+          // the chin is at the captions and the edge still shows: a closer lens, about the chin
+          const k = clamp((EDGE_BELOW - w.chin) / Math.max(1, w.edge - w.chin), 1.01, 1.6);
+          fr = {...fr, fill: Math.min(fill0 * 4, fr.fill * k)};
+        }
+        ({base, pivot} = build());
+      }
     };
     const fitBands = (who: Placed) => {
       for (let it = 0; it < 14; it++) {
@@ -229,12 +272,26 @@ const fittedCamera = (spec: StageSpecLike, pl: Place, placed: Placed[], at: [num
         ({base, pivot} = build());
       }
     };
+    // LOOK ROOM THAT HOLDS A LABEL. The space the face looks into is where the scene's label stands
+    // (look3/Plate.tsx placePlate), so a face look keeps a lane of it, as wide as a narrow plate, clear of
+    // the head over the whole move, when the head is small enough to leave one.
+    const leadRoom = (who: Placed) => {
+      const w = worst(who);
+      const lane = LABEL_LANE;
+      const dx = facing === 'right' ? Math.min(0, FRAME_W - 24 - lane - w.x1) : Math.max(0, 24 + lane - w.x0);
+      const fitIn = facing === 'right' ? Math.max(dx, 24 - w.x0) : Math.min(dx, FRAME_W - 24 - w.x1);
+      const move = clamp(fitIn, -0.12 * FRAME_W, 0.12 * FRAME_W);
+      if (Math.abs(move) < 2) return;
+      fr = {...fr, u: fr.u + move / FRAME_W};
+      ({base, pivot} = build());
+    };
     // a frame that would show a spot of the painting magnified widens until the place is behind the people
     const voidAt = () => [spec.t0, spec.t1].some((t) =>
       isVoid(backdropSpan({pl, cam: moveCamera(pl, base, spec.camera ?? {move: 'hold'}, t, spec.t0, spec.t1, at, pivot), at, placed})));
     for (let widen = 0; widen < 7; widen++) {
-      if (subj) fitBands(subj);
-      if (look === 'insert' || !voidAt()) break;
+      if (subj) (edged ? fitEdge : fitBands)(subj);
+      if (subj) leadRoom(subj);
+      if (look === 'insert' || edged || !voidAt()) break;
       fill0 *= 0.8;
       fr = {...fr, fill: fr.fill * 0.8};
       ({base, pivot} = build());
@@ -315,7 +372,9 @@ export const stageHeads = (spec: StageSpecLike, t: number, words: Word[] = []): 
     if (depth < 0.15) continue;
     const c = controlsOf(spec, layout, p, words, t);
     const h = headOnFrame(p, c, toWorld, layout.cam);
-    out.push({char: p.perf.char, subject: p.perf.char === spec.subject, ...h});
+    // the cut bottom edge of a bust or a body painted off at the knees, where it lands (null: feet on the floor)
+    const edge = p.rig.kind === 'face' || p.rig.cropped ? cutEdgeOnFrame(p, toWorld, layout.cam) : null;
+    out.push({char: p.perf.char, subject: p.perf.char === spec.subject, ...h, edge});
   }
   return out;
 };

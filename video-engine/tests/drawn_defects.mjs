@@ -54,11 +54,15 @@ try {
   const staged = board.shots.filter((s) => s.stage);
   assert.ok(staged.length >= 10, `the December 17th board has ${staged.length} stage shots`);
   let tags = 0, closes = 0, worstChin = 0;
+  const shownIn = new Set();
   for (const sh of staged) {
     const spec = sh.stage;
     const scene = board.scenes.find((s) => s.id === sh.scene_id);
     const live = {...spec, env: spec.env ?? voice.env, env_t0: spec.env ? spec.env_t0 : 0, accents: spec.accents ?? voice.accents};
     const heads = L.stageHeadsOver(spec, board.words, voice);
+    // the scene's other shots, as DailyFilm hands them to the plate
+    const elsewhere = board.shots.filter((s) => s !== sh && s.scene_id === sh.scene_id)
+      .map((s) => ({end: s.start_s + s.duration_s, heads: s.stage ? L.stageHeadsOver(s.stage, board.words, voice) : []}));
     for (let i = 0; i <= 10; i++) {
       const t = spec.t0 + (spec.t1 - spec.t0) * i / 10 - (i === 10 ? 1e-3 : 0);
       const now = L.stageHeads(live, t, board.words);
@@ -67,24 +71,29 @@ try {
         for (const h of now.filter((x) => x.subject)) {
           worstChin = Math.max(worstChin, h.chin);
           assert.ok(h.chin <= L.CAPTION_TOP, `${sh.id} ${spec.look} at ${t.toFixed(2)} s: ${h.char}'s chin at y ${h.chin.toFixed(0)} is under the captions (top ${L.CAPTION_TOP})`);
-          assert.ok(h.head.y0 >= 0, `${sh.id} at ${t.toFixed(2)} s: ${h.char}'s head is cut by the top of the frame`);
+          // a bust's cut edge never shows: a close crops the crown before it floats the chest in the air
+          if (h.edge != null) {
+            assert.ok(h.edge >= 1920, `${sh.id} ${spec.look} at ${t.toFixed(2)} s: ${h.char}'s painting ends at y ${h.edge.toFixed(0)}, a cut edge in frame`);
+          } else {
+            assert.ok(h.head.y0 >= 0, `${sh.id} at ${t.toFixed(2)} s: ${h.char}'s head is cut by the top of the frame`);
+          }
           closes++;
         }
       }
       // every head the shot draws is whole on the board (no person cut to dodge a fault)
       assert.ok(now.length >= 1 || spec.look === 'insert', `${sh.id} at ${t.toFixed(2)} s draws nobody`);
-      // the tag, wherever it lands, covers no head and no face
-      const lab = P.plateAt(scene, t, undefined, 3.2);
-      if (lab) {
-        const size = P.plateSize(style, lab.main, lab.source);
-        const at = P.placePlate(size, heads, style);
-        const box = {x0: at.x - 40, y0: at.y, x1: at.x + size.w, y1: at.y + size.h};
+      // the tag, wherever it shows, covers no head and no face, and does not sit on the hair above one
+      const at = P.plateOnFrame(style, scene, t, undefined, 3.2, heads, elsewhere);
+      if (at) {
+        const box = {x0: at.x - 40, y0: at.y, x1: at.x + at.w, y1: at.y + at.h};
         assert.ok(box.x0 >= 0 && box.x1 <= 1080 && box.y0 >= 0 && box.y1 <= L.CAPTION_TOP,
           `${sh.id}: the tag ${JSON.stringify(box)} leaves the frame or meets the captions`);
         for (const h of now) {
-          assert.equal(overlap(box, h.head), 0, `${sh.id} at ${t.toFixed(2)} s: the tag covers ${h.char}'s head ${JSON.stringify(h.head)}`);
+          const column = {x0: h.head.x0, x1: h.head.x1, y0: -1e4, y1: h.head.y1};
+          assert.equal(overlap(box, column), 0, `${sh.id} at ${t.toFixed(2)} s: the tag ${JSON.stringify(box)} is on or above ${h.char}'s head ${JSON.stringify(h.head)}`);
         }
         tags++;
+        shownIn.add(sh.scene_id);
       }
     }
     // the backdrop is the place, never a smear of one colour
@@ -96,6 +105,13 @@ try {
     }
   }
   assert.ok(tags > 0 && closes > 0, 'the December 17th board was not exercised');
+  // no label is lost to keep it off a face: every labelled scene shows its tag on some stage frame or wall view
+  for (const sc of board.scenes) {
+    const labelled = (sc.visual_events ?? []).some((e) => String(e.label ?? '').trim());
+    const stagedHere = staged.some((s) => s.scene_id === sc.id);
+    const wallHere = board.shots.some((s) => s.scene_id === sc.id && !s.stage);
+    if (labelled && stagedHere && !wallHere) assert.ok(shownIn.has(sc.id), `scene ${sc.id}'s label never shows`);
+  }
 
   // the old fixed tag spot is what landed on the hair: replay it, so this test is known to see the fault
   {
@@ -135,6 +151,7 @@ try {
         if (L.FACE_LOOKS.includes(look)) {
           for (const h of L.stageHeads(spec, 1.5, []).filter((x) => x.subject)) {
             assert.ok(h.chin <= L.CAPTION_TOP, `${id} ${look} at z ${z}: the chin at y ${h.chin.toFixed(0)} is under the captions`);
+            assert.ok(h.edge == null || h.edge >= 1920, `${id} ${look} at z ${z}: the painting's cut edge is in frame at y ${h.edge?.toFixed(0)}`);
           }
         }
         swept++;
