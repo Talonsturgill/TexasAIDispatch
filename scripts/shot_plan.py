@@ -280,6 +280,20 @@ def problems(plan: dict | None, out: Path, words: list[dict], limits: dict | Non
         views = {(s.get("place"), s.get("look"), s.get("subject"), s.get("episode_view")) for _, s in shots}
         if len(views) < int(limits.get("views_min", 0)):
             out_p.append(f"{len(views)} distinct looks (place, look, subject); this film needs at least {limits['views_min']}")
+        # A view may appear twice (lean.py plan_problems holds board films to this). A stage film returns
+        # from plan_problems before that rule, so until December 17th, 2026 nothing held a stage film to it:
+        # that night's film cut five closes of one face and four mediums of each person on one quay, and
+        # both judges' first note was "the same picture held". The returns are planned out here, before
+        # anything is rendered or judged.
+        uses: dict[tuple, int] = {}
+        for _, s in shots:
+            key = (s.get("episode_view"),) if s.get("episode_view") else (s.get("place"), s.get("look"), s.get("subject"))
+            uses[key] = uses.get(key, 0) + 1
+        again = sorted(f"{' '.join(str(k) for k in key if k)} x{n}" for key, n in uses.items() if n > 2)
+        if again:
+            out_p.append("a view (place, look, subject) may appear twice. These appear more: " + ", ".join(again)
+                         + ". Give a return a new picture: another look (wide, two, ots, reverse, insert), "
+                         "another subject, or another place")
         looks = {s.get("look") for _, s in shots}
         if len(shots) >= 6 and len(looks) < 3:
             out_p.append("the film uses fewer than three kinds of look. Cover a scene: wide to set it, closer for faces, "
@@ -489,6 +503,14 @@ def selftest() -> int:
         ok("no purpose, a still frame, a jumped line and a word never said are each refused",
            sum(any(k in p for p in got) for k in ("no purpose", "nothing in the frame acts", "jumps the line",
                                                  "'tomorrow' is not in the voice")) == 4, got)
+        thrice = json.loads(json.dumps(plan))
+        same = thrice["lines"][0]["shots"][0]
+        thrice["lines"][0]["shots"] = [{**same, "id": f"a{i}"} for i in range(3)]
+        got = problems(thrice, out, words, {"shots_min": 0, "views_min": 0})
+        ok("a stage view used three times is refused, twice is not",
+           any("may appear twice" in p and "x3" in p for p in got)
+           and not any("may appear twice" in p for p in problems(plan, out, words, {"shots_min": 0, "views_min": 0})),
+           got)
         stale = json.loads(json.dumps(plan))
         stale["voice"]["vo_sha256"] = "0" * 64
         stale["written_at"] = "2000-01-01T00:00:00Z"

@@ -669,7 +669,10 @@ while they are said. Fill each line's `shots`:
 - **Cover the scene.** Set the room wide once, then go closer: medium, close, an insert on the thing,
   a reverse or an over-the-shoulder for the other side. At least three kinds of look in a film, the
   shot and view floors of `config/lean_routine.json` (`shots_min`, `views_min`), and a new look
-  inside a scene before a new place.
+  inside a scene before a new place. **A view (place, look, subject) appears at most twice**: a third
+  close of the same face or a third medium of the same person on the same set is refused before render.
+  Plan the returns as new pictures (a wide, a two, an over-the-shoulder, a reverse, an insert on the
+  thing, another place), because a judged round spent on "the same picture held" is the costliest fix.
 - **Screen direction holds.** In one place an actor keeps their side and facing from shot to shot.
   To cross the line, cut through a `reverse`, or set `crosses_line` with the reason.
 - **The camera moves with a reason**: `push-in` that lands on the key word, `truck` to follow,
