@@ -7,7 +7,16 @@
     "`attribution: false` needs v2.1.281, and an older CLI skips this whole file over it.",
     "NO FABLE, EVER (owner, 2026-12-09 and 2026-12-17). availableModels, the two env pins and",
     "the Agent|Task model_guard hook hold every session and agent on claude-opus-5-5 at medium.",
-    "scripts/model_pin.py fails CI if any of them, or any agent file, drifts."
+    "scripts/model_pin.py fails CI if any of them, or any agent file, drifts.",
+    "COMPACT NEAR 400K (owner goal 2026-12-16: 'get through a week of posting without hitting my",
+    "weekly limits' by 'making the systems more efficient'). Every model call re-reads the whole",
+    "context, and a scheduled cloud run defaults to a 1M auto-compact window (Claude Code docs,",
+    "model-config, 'Sessions that run past 400K by default'), where an interactive session gets",
+    "`auto`, the 400K window Anthropic tunes for cost and performance. The Dec 16 film run's main",
+    "session averaged about 391K tokens over 354 calls and cost $38 of the run's $83 (measured).",
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW and autoCompactWindow put the run on that 400K window, so it",
+    "compacts near 367K. The run's state is on disk (lean_run.json and each step's own files), so it",
+    "loses nothing it needs. It changes no output and stops nothing."
   ],
   "attribution": {
     "commit": "",
@@ -16,12 +25,14 @@
   },
   "model": "claude-opus-5-5",
   "effortLevel": "medium",
+  "autoCompactWindow": 400000,
   "availableModels": [
     "claude-opus-5-5"
   ],
   "env": {
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5"
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5",
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "400000"
   },
   "ultracode": false,
   "hooks": {
