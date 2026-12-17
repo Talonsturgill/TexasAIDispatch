@@ -205,11 +205,43 @@ def bootstrap(workspace, repo=None, prelaunch_router=False):
             'live_hook_observed': False}
 
 
+def check(workspace, repo=None):
+    """What the start folder's settings hold against the checkout's own, read only.
+
+    Logged by the film run's first commands (2026-12-17), so each night's record shows whether
+    the 400K compaction window and the Opus model guard were in the settings the session reads.
+    """
+    repo = Path(repo or REPO).resolve()
+    target = Path(workspace).resolve() / '.claude/settings.json'
+    try:
+        current = json.loads(target.read_text())
+    except (OSError, ValueError):
+        current = {}
+    if not isinstance(current, dict):
+        current = {}
+    hooks = current.get('hooks') if isinstance(current.get('hooks'), dict) else {}
+    pre = hooks.get('PreToolUse') if isinstance(hooks.get('PreToolUse'), list) else []
+    guard = any(isinstance(e, dict) and e.get('matcher') == 'Agent|Task' and
+                any('model_guard.py' in str(h.get('command', '')) for h in e.get('hooks', [])
+                    if isinstance(h, dict)) for e in pre)
+    wanted, window = compact_window(repo), current.get('autoCompactWindow')
+    ok = bool(guard) and wanted is not None and window == wanted
+    line = 'start-folder settings %s: compact window %s (checkout %s), model guard %s, %s' % (
+        target, window, wanted, 'registered' if guard else 'missing', 'OK' if ok else 'NOT LOADED')
+    return {'ok': ok, 'settings': str(target), 'auto_compact_window': window,
+            'checkout_window': wanted, 'model_guard': guard, 'line': line}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workspace', type=Path, required=True)
     parser.add_argument('--prelaunch-router', action='store_true', help='environment setup only, before Claude launches')
+    parser.add_argument('--check', action='store_true', help='read only: print whether the start folder holds the window and guard')
     args = parser.parse_args(argv)
+    if args.check:
+        result = check(args.workspace)
+        print(result['line'])
+        return 0 if result['ok'] else 1
     try:
         print(json.dumps(bootstrap(args.workspace, prelaunch_router=args.prelaunch_router)))
     except (OSError, ValueError, TypeError) as exc:
