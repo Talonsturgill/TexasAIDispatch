@@ -19,12 +19,22 @@ permissions:
 jobs:
   byte-for-byte:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
+      # The full checkout is minutes of media; this job needs two files. The first run used the
+      # whole tree and a full Docket clone and ran out a five minute limit (December 17th, 2026).
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/caption_gate.py
+            scripts/docket_shared_check.py
+          sparse-checkout-cone-mode: false
       - name: Self-test (a stale copy must go red)
         run: python3 scripts/docket_shared_check.py --self-test
       - name: Shared files match TexasAIDocket main
         run: |
-          git clone --quiet --depth 1 https://github.com/Talonsturgill/TexasAIDocket.git "$RUNNER_TEMP/TexasAIDocket"
+          mkdir -p "$RUNNER_TEMP/TexasAIDocket/scripts"
+          curl --fail --silent --show-error --retry 3 --max-time 60 \
+            -o "$RUNNER_TEMP/TexasAIDocket/scripts/caption_gate.py" \
+            https://raw.githubusercontent.com/Talonsturgill/TexasAIDocket/main/scripts/caption_gate.py
           python3 scripts/docket_shared_check.py --docket "$RUNNER_TEMP/TexasAIDocket"
