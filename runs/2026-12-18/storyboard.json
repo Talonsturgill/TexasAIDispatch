@@ -1,0 +1,4453 @@
+{
+  "date": "2026-12-18",
+  "title": "The last step is human",
+  "topic": "At the Tormes Solar project near Barry in Navarro County, Terabase's Terafab line builds solar tables in the field with robots, an AI inspection and a digital twin, and a crew still sets every table on its posts.",
+  "tone": "win",
+  "hook": "Why is a factory parked in a field?",
+  "beat": "energy-build",
+  "episode": "solar-line-1218",
+  "entities": [
+    "Matrix Renewables",
+    "Terabase Energy",
+    "Terafab",
+    "Tormes Solar",
+    "Navarro County",
+    "Barry"
+  ],
+  "treatment": {
+    "logline": "On black clay near Barry, a factory came to the field and turns out a solar table about every two minutes, and the last step is still a crew member's two hands.",
+    "cold_open": "Grey December dawn over flat black farmland. A rover comes out of the mist carrying a finished glass table and stops at a crew member's boots while she pulls on her orange gloves.",
+    "turn": "Terabase is already building robots for her step, and its own chief executive says outdoor robotics is hard.",
+    "button": "For now the last step is human. She sets the table on its posts and looks down a finished row to the horizon while the ask lands."
+  },
+  "hero": {
+    "name": "the yellow bracket",
+    "why": "the AI-assisted inspection drawn as yellow corner brackets that close over each glass table and turn into a tick that lights its slot on the site twin; no film has drawn it"
+  },
+  "art": {
+    "world": "open Blackland Prairie farmland about two miles southeast of Barry in Navarro County at a grey December dawn, mist lying on black clay, a field assembly line parked beside long rows of steel tracker posts, power lines crossing the flat horizon",
+    "palette": {
+      "paper": "#ece7dc",
+      "ink": "#201d1a",
+      "accent": "#e8b21c",
+      "accent2": "#e2662c",
+      "shade": "#5b6470",
+      "sky": "#c9cbc6",
+      "ground": "#3b352f"
+    },
+    "palette_jobs": {
+      "accent": "the machine's judgement and nothing else: the inspection bracket closing on each table, its tick, the tick lighting that table's slot on the site twin, the rover's path to the row",
+      "accent2": "the human step: the crew's hi-vis vest, her gloves, the hands that lift the table off the rover and set it on the posts"
+    },
+    "plate": "blueprint",
+    "type": "grotesk",
+    "light": "dawn",
+    "texture": "paper",
+    "lead": {
+      "name": "the yellow bracket",
+      "is": "the AI-assisted inspection's square of yellow corner brackets that closes over each finished glass table on the line and turns into a tick that lights the table's place on the digital twin of the site",
+      "stands_for": "the AI-assisted inspection and the MES with its digital twin"
+    },
+    "signature_shot": "out of the mist a rover rolls toward camera carrying one ticked glass table and stops at the crew member's boots on black clay, gloved orange hands reach for it, and behind them a row of finished tables runs to the horizon"
+  },
+  "ask": "Which job on your crew would you hand to a robot first?",
+  "throughline": {
+    "object": "one solar table",
+    "states": [
+      {
+        "scene_id": "s1",
+        "state": "riding a rover out of the mist, already ticked"
+      },
+      {
+        "scene_id": "s3",
+        "state": "a bare steel tube getting its glass panels"
+      },
+      {
+        "scene_id": "s4",
+        "state": "boxed by the yellow bracket and ticked"
+      },
+      {
+        "scene_id": "s5",
+        "state": "loaded on a rover headed for its row"
+      },
+      {
+        "scene_id": "s7",
+        "state": "lifted off by orange gloves and set on its posts"
+      },
+      {
+        "scene_id": "s10",
+        "state": "one table in a finished row that runs to the horizon"
+      }
+    ]
+  },
+  "fingerprint": {
+    "pov": "the crew's eye level on black clay, then inside the line",
+    "layout": "a horizon low in the frame with long rows converging",
+    "hero_treatment": "yellow corner brackets that close and tick",
+    "palette": "grey dawn and black clay with one yellow and one hi-vis orange"
+  },
+  "music": {
+    "track": "wholesome"
+  },
+  "wall_views": [
+    "open",
+    "line",
+    "inspect",
+    "twin",
+    "rover",
+    "cycle",
+    "forecast",
+    "next",
+    "row"
+  ],
+  "credits": "TEXAS AI DOCKET\nSOURCES\npv magazine USA, November 12th\nCleanTechnica, December 16th\npv Tech\nTerabase Energy\nMatrix Renewables\nILLUSTRATION\nOriginal authored drawings\nMUSIC\n\"Wholesome\" by Kevin MacLeod (incompetech.com) - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) - trimmed and synced to picture",
+  "scenes": [
+    {
+      "id": "s1",
+      "county": "Navarro",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": false,
+      "vo": "Near Barry, in Navarro County, the factory came to the field.",
+      "vo_claims": [
+        "c18",
+        "c1"
+      ],
+      "visual_events": [
+        {
+          "id": "s1-rover",
+          "at": 0.0,
+          "duration_s": 1.6,
+          "sound": "brush_truck_roll",
+          "label": "Near Barry, Navarro County",
+          "draw": {
+            "subject": "a rover",
+            "action": "rolls out of the mist carrying a glass table and stops at orange gloved hands that reach for it",
+            "emotion": "she braces, then grips the frame"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s1-factory",
+          "at_phrase": "the factory came",
+          "duration_s": 1.4,
+          "draw": {
+            "subject": "the field line",
+            "action": "stands revealed in the open field as the mist lifts",
+            "emotion": "the neighbor at the fence shades his eyes"
+          },
+          "sound": "diesel_idle",
+          "at_s": 2.35
+        }
+      ],
+      "start_s": 0.0,
+      "duration_s": 4.635,
+      "planes": []
+    },
+    {
+      "id": "s2",
+      "county": "Navarro",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": false,
+      "vo": "It's Terafab, building part of a 457 megawatt solar farm.",
+      "vo_claims": [
+        "c2",
+        "c1"
+      ],
+      "visual_events": [
+        {
+          "id": "s2-name",
+          "at_phrase": "Terafab",
+          "duration_s": 1.2,
+          "label": "TERAFAB V2",
+          "draw": {
+            "subject": "the crew member",
+            "action": "points at the line as its name lands",
+            "emotion": "curious"
+          },
+          "sound": "field_marker",
+          "at_s": 0.66
+        },
+        {
+          "id": "s2-part",
+          "at_phrase": "part of a 457",
+          "duration_s": 1.6,
+          "label": "PV MAGAZINE SAYS 457 MW",
+          "draw": {
+            "subject": "the site plan",
+            "action": "fills one block in yellow out of the whole farm, so only part is the line's"
+          },
+          "sound": "route_marker",
+          "at_s": 1.935
+        }
+      ],
+      "start_s": 4.635,
+      "duration_s": 5.625,
+      "planes": []
+    },
+    {
+      "id": "s3",
+      "county": "Navarro",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": true,
+      "vo": "Torque tubes roll in. Robots mount the glass panels onto them.",
+      "vo_claims": [
+        "c3",
+        "c24"
+      ],
+      "visual_events": [
+        {
+          "id": "s3-tube",
+          "at_phrase": "Torque tubes",
+          "duration_s": 1.2,
+          "label": "TUBE IN",
+          "draw": {
+            "subject": "a bare steel torque tube",
+            "action": "slides onto the line"
+          },
+          "sound": "freight_roll",
+          "at_s": 0.18
+        },
+        {
+          "id": "s3-arms",
+          "at_phrase": "Robots mount",
+          "duration_s": 1.6,
+          "sound": "robot_servo",
+          "label": "ROBOTS MOUNT GLASS",
+          "draw": {
+            "subject": "robot arms",
+            "action": "swing dark glass panels down onto the tube one after another"
+          },
+          "at_s": 2.04
+        }
+      ],
+      "start_s": 10.26,
+      "duration_s": 4.38,
+      "planes": []
+    },
+    {
+      "id": "s4",
+      "county": "Navarro",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": true,
+      "vo": "An AI-assisted inspection checks each table. A digital twin of the site helps coordinate the line.",
+      "vo_claims": [
+        "c7",
+        "c23"
+      ],
+      "visual_events": [
+        {
+          "id": "s4-bracket",
+          "at_phrase": "AI-assisted inspection",
+          "duration_s": 1.6,
+          "sound": "proof_gate_clamp",
+          "label": "AI-ASSISTED CHECK",
+          "draw": {
+            "subject": "the yellow bracket",
+            "action": "closes over the finished table and turns into a tick"
+          },
+          "at_s": 0.755
+        },
+        {
+          "id": "s4-twin",
+          "at_phrase": "digital twin",
+          "duration_s": 1.8,
+          "label": "DIGITAL TWIN OF THE SITE",
+          "draw": {
+            "subject": "the site twin",
+            "action": "lights the ticked table's slot in its grid of rows"
+          },
+          "sound": "sensor_heartbeat",
+          "at_s": 3.83
+        }
+      ],
+      "start_s": 14.64,
+      "duration_s": 6.96,
+      "planes": []
+    },
+    {
+      "id": "s5",
+      "county": "Navarro",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": false,
+      "vo": "Robots load it onto a rover.",
+      "vo_claims": [
+        "c5"
+      ],
+      "visual_events": [
+        {
+          "id": "s5-load",
+          "at_phrase": "Robots load",
+          "duration_s": 1.2,
+          "draw": {
+            "subject": "the robot",
+            "action": "sets the ticked table down onto the rover's bed"
+          },
+          "sound": "carton_roller_place",
+          "at_s": 0.18
+        },
+        {
+          "id": "s5-go",
+          "at_phrase": "onto a rover",
+          "duration_s": 1.53,
+          "sound": "brush_truck_roll",
+          "label": "ROVER",
+          "draw": {
+            "subject": "the rover",
+            "action": "pulls away across the black clay along a yellow path toward her row",
+            "emotion": "at the row end she waves it in"
+          },
+          "at_s": 1.07
+        }
+      ],
+      "start_s": 21.6,
+      "duration_s": 2.6,
+      "planes": []
+    },
+    {
+      "id": "s6",
+      "county": "Navarro",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": false,
+      "vo": "Terabase says one comes off the line about every two minutes.",
+      "vo_claims": [
+        "c4"
+      ],
+      "visual_events": [
+        {
+          "id": "s6-clock",
+          "at_phrase": "about every two minutes",
+          "duration_s": 1.99,
+          "sound": "freight_count",
+          "label": "TERABASE SAYS TWO MINUTES",
+          "draw": {
+            "subject": "a stopwatch hand",
+            "action": "sweeps two minutes while a table drops into a growing row"
+          },
+          "at_s": 2.09
+        }
+      ],
+      "start_s": 24.2,
+      "duration_s": 4.08,
+      "planes": []
+    },
+    {
+      "id": "s7",
+      "county": "Navarro",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": false,
+      "vo": "At the rows, the crew unloads it and sets it on its supports.",
+      "vo_claims": [
+        "c6"
+      ],
+      "visual_events": [
+        {
+          "id": "s7-unload",
+          "at_phrase": "crew unloads it",
+          "duration_s": 1.4,
+          "sound": "ceramic_handoff",
+          "label": "THE CREW SETS IT",
+          "draw": {
+            "subject": "orange-gloved hands",
+            "action": "lift the table off the rover",
+            "emotion": "she strains, then steadies"
+          },
+          "at_s": 1.7
+        },
+        {
+          "id": "s7-set",
+          "at_phrase": "sets it on its supports",
+          "duration_s": 1.4,
+          "draw": {
+            "subject": "the crew member",
+            "action": "seats the table on the posts and pats the frame",
+            "emotion": "satisfied"
+          },
+          "sound": "roof_fastener_turn",
+          "at_s": 2.82
+        }
+      ],
+      "start_s": 28.28,
+      "duration_s": 4.74,
+      "planes": []
+    },
+    {
+      "id": "s8",
+      "county": "Navarro",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": false,
+      "vo": "Industry members at a Barcelona summit expect 45 to 75 percent automation by 2030. That could mean drastic job cuts.",
+      "vo_claims": [
+        "c11"
+      ],
+      "visual_events": [
+        {
+          "id": "s8-worry",
+          "at_phrase": "Industry members",
+          "duration_s": 1.2,
+          "draw": {
+            "subject": "the neighbor",
+            "action": "turns from the fence and frowns down the row",
+            "emotion": "worried"
+          },
+          "sound": "decision_stop",
+          "at_s": 0.18
+        },
+        {
+          "id": "s8-bars",
+          "at_phrase": "45 to 75 percent",
+          "duration_s": 2.0,
+          "sound": "warning_bloom",
+          "label": "PV TECH SAYS 45% TO 75%",
+          "draw": {
+            "subject": "an industry forecast bar on a plain plate",
+            "action": "fills from 45 to 75 percent beside the year 2030, marked as the whole industry, not this site"
+          },
+          "at_s": 3.2
+        },
+        {
+          "id": "s8-cuts",
+          "at_phrase": "drastic job cuts",
+          "duration_s": 1.2,
+          "draw": {
+            "subject": "the crew member",
+            "action": "stops and looks at her gloves",
+            "emotion": "worried"
+          },
+          "sound": "causal_break",
+          "at_s": 7.07
+        }
+      ],
+      "start_s": 33.02,
+      "duration_s": 8.94,
+      "planes": []
+    },
+    {
+      "id": "s9",
+      "county": "Navarro",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": false,
+      "vo": "Terabase is developing robots for that step, and admits outdoor robotics is hard.",
+      "vo_claims": [
+        "c16",
+        "c22"
+      ],
+      "visual_events": [
+        {
+          "id": "s9-ghost",
+          "at_phrase": "developing robots",
+          "duration_s": 1.6,
+          "label": "NEXT STEP IN DEVELOPMENT",
+          "draw": {
+            "subject": "an empty dashed outline",
+            "action": "draws itself where her hands hold the table, the step still open"
+          },
+          "sound": "derivation_unfold",
+          "at_s": 1.02
+        },
+        {
+          "id": "s9-hard",
+          "at_phrase": "outdoor robotics is hard",
+          "duration_s": 1.6,
+          "draw": {
+            "subject": "the rover",
+            "action": "crawls slowly over rough black clay as mist drifts across the rows",
+            "emotion": "the neighbor at the fence nods"
+          },
+          "sound": "blue_norther",
+          "at_s": 3.41
+        }
+      ],
+      "start_s": 41.96,
+      "duration_s": 5.38,
+      "planes": []
+    },
+    {
+      "id": "s10",
+      "county": "Navarro",
+      "region": "blackland",
+      "interior": false,
+      "mechanism": false,
+      "vo": "For now, the last step is human. Which job on your crew would you hand to a robot first?",
+      "vo_claims": [
+        "c6",
+        "c16"
+      ],
+      "visual_events": [
+        {
+          "id": "s10-row",
+          "at_phrase": "last step is human",
+          "duration_s": 1.8,
+          "draw": {
+            "subject": "the crew member",
+            "action": "stands gloves off beside the table she set and looks down the finished row to the horizon",
+            "emotion": "proud"
+          },
+          "sound": "field_marker",
+          "at_s": 1.45
+        },
+        {
+          "id": "s10-ask",
+          "at_phrase": "Which job",
+          "duration_s": 2.0,
+          "sound": "pencil_scratch",
+          "label": "YOUR CREW, YOUR CALL",
+          "draw": {
+            "subject": "the next rover",
+            "action": "rolls out of the mist toward her again",
+            "emotion": "she smiles and pulls her gloves tight"
+          },
+          "at_s": 3.34
+        }
+      ],
+      "start_s": 47.34,
+      "duration_s": 7.3,
+      "planes": []
+    }
+  ],
+  "stage_env": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.718,
+    0.964,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.791,
+    0.616,
+    0.0,
+    0.923,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.974,
+    0.81,
+    0.742,
+    0.622,
+    0.487,
+    0.253,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.248,
+    0.32,
+    0.724,
+    0.85,
+    0.89,
+    0.832,
+    0.863,
+    0.781,
+    0.533,
+    0.317,
+    0.907,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.978,
+    0.343,
+    0.001,
+    0.513,
+    0.446,
+    0.759,
+    0.905,
+    0.867,
+    0.916,
+    0.866,
+    0.874,
+    0.783,
+    0.735,
+    0.778,
+    0.56,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.899,
+    0.964,
+    0.259,
+    0.104,
+    0.046,
+    0.036,
+    0.044,
+    0.867,
+    0.923,
+    0.776,
+    0.798,
+    0.22,
+    0.087,
+    0.331,
+    0.734,
+    0.964,
+    0.811,
+    0.777,
+    0.658,
+    0.438,
+    0.0,
+    0.028,
+    0.336,
+    0.295,
+    0.791,
+    0.944,
+    0.878,
+    0.852,
+    0.783,
+    0.705,
+    0.918,
+    0.473,
+    0.73,
+    0.726,
+    0.228,
+    0.083,
+    0.026,
+    0.0,
+    0.0,
+    0.217,
+    0.904,
+    0.831,
+    0.786,
+    0.743,
+    0.71,
+    0.471,
+    0.253,
+    0.263,
+    0.0,
+    0.097,
+    0.016,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.94,
+    0.523,
+    0.155,
+    0.613,
+    0.204,
+    0.0,
+    0.377,
+    0.442,
+    0.458,
+    0.958,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.983,
+    0.41,
+    0.272,
+    0.139,
+    0.727,
+    1.0,
+    0.865,
+    0.638,
+    0.535,
+    0.662,
+    0.379,
+    0.067,
+    0.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.911,
+    0.706,
+    1.0,
+    0.957,
+    0.878,
+    0.806,
+    0.0,
+    0.383,
+    0.3,
+    0.665,
+    1.0,
+    1.0,
+    1.0,
+    0.94,
+    0.897,
+    0.496,
+    0.896,
+    0.855,
+    0.184,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.136,
+    0.886,
+    0.864,
+    0.956,
+    1.0,
+    0.916,
+    0.237,
+    0.322,
+    0.395,
+    0.928,
+    0.965,
+    0.915,
+    0.567,
+    0.945,
+    0.762,
+    0.522,
+    0.122,
+    0.038,
+    0.0,
+    0.432,
+    0.978,
+    0.642,
+    0.0,
+    0.0,
+    0.694,
+    0.792,
+    0.642,
+    0.624,
+    0.54,
+    0.571,
+    0.915,
+    0.993,
+    0.876,
+    0.624,
+    0.942,
+    0.91,
+    0.94,
+    0.945,
+    0.872,
+    0.883,
+    0.902,
+    0.928,
+    0.947,
+    0.957,
+    0.96,
+    0.566,
+    0.526,
+    0.964,
+    0.893,
+    0.676,
+    0.944,
+    0.962,
+    0.77,
+    0.641,
+    0.182,
+    0.0,
+    0.494,
+    0.631,
+    0.617,
+    0.453,
+    0.974,
+    0.916,
+    0.801,
+    0.702,
+    0.875,
+    0.692,
+    0.163,
+    0.012,
+    0.034,
+    0.647,
+    0.754,
+    0.487,
+    0.517,
+    0.32,
+    0.31,
+    0.355,
+    0.037,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.289,
+    0.493,
+    0.567,
+    0.947,
+    1.0,
+    1.0,
+    0.704,
+    0.0,
+    0.05,
+    0.0,
+    0.482,
+    0.427,
+    0.871,
+    0.945,
+    0.805,
+    0.706,
+    0.509,
+    0.531,
+    0.372,
+    0.168,
+    0.0,
+    0.872,
+    1.0,
+    1.0,
+    1.0,
+    0.906,
+    0.786,
+    0.732,
+    0.886,
+    0.824,
+    0.707,
+    0.415,
+    0.062,
+    0.118,
+    0.055,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.3,
+    0.585,
+    0.922,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.603,
+    0.836,
+    1.0,
+    0.978,
+    0.502,
+    0.304,
+    0.208,
+    0.0,
+    0.427,
+    0.214,
+    0.651,
+    0.918,
+    0.958,
+    0.986,
+    0.918,
+    0.384,
+    0.154,
+    0.966,
+    0.814,
+    0.393,
+    0.574,
+    1.0,
+    1.0,
+    0.957,
+    0.891,
+    0.759,
+    0.547,
+    0.288,
+    0.0,
+    0.38,
+    0.793,
+    0.951,
+    0.901,
+    0.875,
+    0.94,
+    0.988,
+    0.87,
+    0.462,
+    0.697,
+    0.813,
+    0.669,
+    0.683,
+    0.489,
+    0.367,
+    0.365,
+    0.354,
+    0.125,
+    0.551,
+    0.233,
+    0.04,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.199,
+    0.735,
+    0.805,
+    0.716,
+    0.0,
+    0.0,
+    0.0,
+    0.999,
+    0.965,
+    0.925,
+    0.843,
+    0.975,
+    0.966,
+    0.931,
+    0.963,
+    0.948,
+    0.966,
+    0.958,
+    0.91,
+    0.697,
+    0.631,
+    0.565,
+    0.596,
+    0.995,
+    0.803,
+    0.554,
+    0.0,
+    0.357,
+    0.972,
+    0.648,
+    0.911,
+    0.778,
+    0.828,
+    0.608,
+    0.51,
+    0.528,
+    0.194,
+    0.0,
+    0.896,
+    0.894,
+    0.795,
+    0.314,
+    0.249,
+    0.694,
+    0.552,
+    0.719,
+    0.72,
+    0.615,
+    0.533,
+    0.0,
+    0.411,
+    0.604,
+    0.59,
+    0.541,
+    0.96,
+    0.775,
+    0.0,
+    0.257,
+    0.456,
+    0.572,
+    0.883,
+    0.775,
+    0.419,
+    0.316,
+    0.453,
+    0.0,
+    0.397,
+    0.22,
+    0.825,
+    0.888,
+    0.79,
+    0.633,
+    0.409,
+    0.754,
+    0.631,
+    0.216,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.003,
+    0.034,
+    0.0,
+    0.0,
+    0.343,
+    0.85,
+    0.87,
+    0.57,
+    0.138,
+    0.467,
+    1.0,
+    1.0,
+    0.894,
+    0.758,
+    0.856,
+    0.809,
+    1.0,
+    1.0,
+    0.874,
+    0.481,
+    0.0,
+    0.236,
+    0.307,
+    0.149,
+    0.0,
+    0.841,
+    0.903,
+    0.934,
+    0.931,
+    0.85,
+    0.983,
+    0.72,
+    0.282,
+    0.146,
+    0.777,
+    0.575,
+    0.533,
+    0.544,
+    0.517,
+    0.502,
+    0.879,
+    0.723,
+    0.715,
+    0.44,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.211,
+    0.484,
+    1.0,
+    0.683,
+    0.219,
+    0.416,
+    0.337,
+    0.189,
+    0.624,
+    0.566,
+    0.808,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.887,
+    0.527,
+    0.789,
+    0.796,
+    0.719,
+    0.499,
+    0.0,
+    0.0,
+    0.463,
+    0.789,
+    0.491,
+    0.578,
+    0.796,
+    0.775,
+    0.679,
+    0.597,
+    0.525,
+    0.336,
+    0.282,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.41,
+    0.772,
+    0.958,
+    1.0,
+    1.0,
+    1.0,
+    0.882,
+    0.694,
+    1.0,
+    0.938,
+    0.808,
+    0.83,
+    0.526,
+    0.155,
+    0.464,
+    0.35,
+    0.433,
+    0.599,
+    0.73,
+    0.999,
+    1.0,
+    1.0,
+    1.0,
+    0.904,
+    0.891,
+    0.813,
+    1.0,
+    0.971,
+    0.981,
+    0.899,
+    0.612,
+    0.668,
+    0.734,
+    0.884,
+    1.0,
+    0.966,
+    0.771,
+    0.568,
+    0.695,
+    0.995,
+    1.0,
+    0.99,
+    0.919,
+    0.565,
+    0.176,
+    0.607,
+    0.695,
+    0.518,
+    0.113,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.254,
+    0.416,
+    0.409,
+    0.938,
+    0.874,
+    0.881,
+    0.974,
+    0.965,
+    0.726,
+    0.978,
+    0.993,
+    0.903,
+    0.721,
+    0.492,
+    0.544,
+    0.554,
+    0.592,
+    0.721,
+    1.0,
+    0.941,
+    0.623,
+    0.301,
+    0.578,
+    0.746,
+    0.687,
+    0.928,
+    1.0,
+    0.976,
+    0.924,
+    0.833,
+    0.831,
+    0.565,
+    0.687,
+    0.806,
+    0.937,
+    0.85,
+    0.722,
+    0.66,
+    0.997,
+    0.895,
+    0.702,
+    0.224,
+    0.003,
+    0.585,
+    0.975,
+    0.867,
+    0.602,
+    0.715,
+    0.889,
+    0.75,
+    0.766,
+    0.83,
+    0.905,
+    0.85,
+    0.689,
+    0.428,
+    0.0,
+    0.73,
+    0.38,
+    0.798,
+    0.93,
+    0.923,
+    0.437,
+    0.0,
+    0.0,
+    0.0,
+    0.382,
+    0.859,
+    0.845,
+    0.605,
+    0.49,
+    0.794,
+    0.97,
+    0.721,
+    0.365,
+    0.0,
+    0.0,
+    0.0,
+    0.438,
+    0.39,
+    0.373,
+    0.207,
+    0.776,
+    0.841,
+    0.782,
+    0.809,
+    0.821,
+    0.802,
+    0.904,
+    0.891,
+    0.746,
+    0.436,
+    0.32,
+    0.08,
+    0.0,
+    0.298,
+    0.572,
+    0.532,
+    0.398,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.08,
+    0.721,
+    0.083,
+    0.0,
+    0.905,
+    0.79,
+    0.585,
+    0.566,
+    0.871,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.894,
+    0.81,
+    0.834,
+    0.688,
+    0.414,
+    0.466,
+    0.115,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.763,
+    0.821,
+    0.0,
+    0.356,
+    0.338,
+    0.353,
+    0.243,
+    0.826,
+    1.0,
+    1.0,
+    0.89,
+    0.875,
+    0.669,
+    0.427,
+    0.871,
+    0.959,
+    0.906,
+    0.824,
+    0.78,
+    0.648,
+    0.904,
+    1.0,
+    1.0,
+    0.994,
+    0.894,
+    0.848,
+    0.308,
+    0.481,
+    0.749,
+    0.413,
+    0.017,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.482,
+    0.569,
+    0.232,
+    0.452,
+    0.527,
+    0.474,
+    0.469,
+    0.863,
+    0.779,
+    0.0,
+    0.268,
+    0.635,
+    1.0,
+    0.811,
+    0.97,
+    0.835,
+    0.874,
+    0.848,
+    0.533,
+    0.196,
+    0.499,
+    0.427,
+    0.44,
+    0.613,
+    0.0,
+    0.0,
+    0.17,
+    0.357,
+    0.149,
+    0.884,
+    0.801,
+    0.25,
+    0.0,
+    0.0,
+    0.294,
+    0.568,
+    0.444,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.158,
+    1.0,
+    1.0,
+    1.0,
+    0.852,
+    1.0,
+    0.719,
+    0.598,
+    0.0,
+    0.238,
+    0.983,
+    0.949,
+    0.912,
+    0.932,
+    0.946,
+    0.941,
+    0.779,
+    0.76,
+    0.905,
+    0.988,
+    0.941,
+    0.564,
+    0.776,
+    1.0,
+    0.915,
+    0.942,
+    0.498,
+    0.0,
+    0.096,
+    0.986,
+    1.0,
+    0.856,
+    0.707,
+    0.551,
+    0.559,
+    0.922,
+    1.0,
+    0.877,
+    0.983,
+    0.985,
+    0.9,
+    0.888,
+    0.883,
+    0.738,
+    0.424,
+    0.532,
+    0.575,
+    0.557,
+    0.876,
+    0.911,
+    0.842,
+    0.931,
+    0.964,
+    0.68,
+    0.0,
+    0.0,
+    0.0,
+    0.488,
+    0.0,
+    0.411,
+    0.581,
+    0.305,
+    0.0,
+    0.89,
+    0.827,
+    0.0,
+    0.204,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.514,
+    0.948,
+    0.858,
+    0.816,
+    0.768,
+    0.89,
+    0.608,
+    0.342,
+    0.0,
+    0.0,
+    0.0,
+    0.874,
+    0.939,
+    0.757,
+    0.833,
+    0.853,
+    0.849,
+    0.368,
+    0.0,
+    0.468,
+    0.629,
+    0.383,
+    0.483,
+    0.437,
+    0.407,
+    0.414,
+    0.532,
+    0.886,
+    0.911,
+    0.686,
+    0.498,
+    0.803,
+    0.759,
+    0.71,
+    0.716,
+    0.367,
+    0.0,
+    0.0,
+    0.0,
+    0.84,
+    0.828,
+    0.853,
+    0.855,
+    0.739,
+    0.0,
+    0.0,
+    0.368,
+    0.801,
+    0.526,
+    0.491,
+    0.494,
+    0.91,
+    0.803,
+    0.577,
+    0.0,
+    0.0,
+    0.916,
+    0.836,
+    0.912,
+    0.751,
+    0.871,
+    0.715,
+    0.753,
+    0.838,
+    0.726,
+    0.656,
+    0.414,
+    0.669,
+    0.567,
+    0.67,
+    0.657,
+    0.419,
+    0.779,
+    0.702,
+    0.558,
+    0.0,
+    0.481,
+    0.32,
+    0.353,
+    0.822,
+    0.904,
+    0.768,
+    0.64,
+    0.211,
+    0.0,
+    0.0,
+    0.0,
+    0.731,
+    0.888,
+    0.705,
+    0.615,
+    0.197,
+    0.347,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.395,
+    0.695,
+    0.631,
+    0.255,
+    0.213,
+    0.952,
+    0.742,
+    0.625,
+    0.827,
+    0.823,
+    0.826,
+    0.807,
+    0.653,
+    0.361,
+    0.238,
+    0.357,
+    0.47,
+    0.517,
+    0.762,
+    0.983,
+    0.971,
+    0.859,
+    0.76,
+    0.648,
+    0.548,
+    0.442,
+    0.0,
+    0.861,
+    0.453,
+    0.0,
+    0.0,
+    0.42,
+    0.736,
+    0.967,
+    0.874,
+    0.693,
+    0.801,
+    0.355,
+    0.227,
+    0.349,
+    0.322,
+    0.516,
+    0.36,
+    0.011,
+    0.0,
+    0.276,
+    0.591,
+    0.157,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.4,
+    0.439,
+    0.95,
+    0.989,
+    0.928,
+    0.978,
+    0.933,
+    0.746,
+    1.0,
+    0.928,
+    0.893,
+    0.659,
+    0.597,
+    0.315,
+    0.0,
+    0.865,
+    0.9,
+    0.535,
+    0.129,
+    0.949,
+    0.765,
+    0.443,
+    0.138,
+    0.391,
+    0.976,
+    0.841,
+    0.707,
+    0.901,
+    0.982,
+    0.161,
+    0.664,
+    0.833,
+    0.653,
+    0.649,
+    0.467,
+    0.716,
+    0.935,
+    0.912,
+    0.524,
+    0.398,
+    0.836,
+    0.653,
+    0.387,
+    0.129,
+    0.367,
+    0.451,
+    0.134,
+    0.341,
+    0.864,
+    0.539,
+    0.846,
+    0.473,
+    0.057,
+    0.0,
+    0.567,
+    0.633,
+    0.521,
+    0.206,
+    0.885,
+    0.737,
+    0.081,
+    0.282,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.525,
+    0.786,
+    0.854,
+    0.85,
+    0.605,
+    0.544,
+    0.817,
+    0.951,
+    1.0,
+    0.823,
+    0.0,
+    0.44,
+    0.558,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.374,
+    0.642,
+    0.768,
+    0.64,
+    0.0,
+    0.0,
+    0.769,
+    0.983,
+    0.825,
+    0.904,
+    0.787,
+    0.876,
+    0.987,
+    0.932,
+    0.667,
+    0.346,
+    0.578,
+    0.637,
+    0.594,
+    0.743,
+    0.68,
+    0.725,
+    0.43,
+    0.086,
+    0.329,
+    0.323,
+    0.185,
+    0.568,
+    0.439,
+    0.344,
+    0.383,
+    0.221,
+    0.175,
+    0.285,
+    0.294,
+    0.31,
+    0.832,
+    1.0,
+    0.875,
+    0.456,
+    0.0,
+    0.0,
+    0.307,
+    0.312,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.11,
+    0.852,
+    0.922,
+    0.815,
+    0.862,
+    0.855,
+    0.784,
+    0.772,
+    0.785,
+    0.795,
+    0.782,
+    0.693,
+    0.408,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.888,
+    0.945,
+    0.702,
+    0.685,
+    0.654,
+    0.701,
+    0.793,
+    0.843,
+    0.826,
+    0.754,
+    0.363,
+    0.504,
+    0.566,
+    0.0,
+    0.803,
+    0.911,
+    0.786,
+    0.0,
+    0.231,
+    0.048,
+    0.0,
+    0.544,
+    0.408,
+    0.418,
+    0.0,
+    0.0,
+    0.008,
+    0.027,
+    0.0,
+    0.711,
+    0.912,
+    0.729,
+    0.594,
+    0.296,
+    0.079,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.352,
+    0.687,
+    0.794,
+    0.864,
+    0.616,
+    0.0,
+    0.435,
+    0.437,
+    0.0,
+    0.36,
+    0.692,
+    0.9,
+    0.655,
+    0.726,
+    0.854,
+    0.745,
+    0.834,
+    1.0,
+    0.965,
+    0.924,
+    0.913,
+    0.727,
+    0.713,
+    0.959,
+    0.937,
+    0.947,
+    1.0,
+    0.664,
+    0.0,
+    0.254,
+    0.32,
+    0.263,
+    0.527,
+    0.713,
+    0.352,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.584,
+    0.763,
+    0.606,
+    0.412,
+    0.635,
+    0.799,
+    0.927,
+    0.865,
+    0.738,
+    0.562,
+    0.734,
+    0.867,
+    0.832,
+    0.794,
+    0.644,
+    0.456,
+    0.217,
+    0.692,
+    0.879,
+    0.956,
+    0.84,
+    0.592,
+    0.724,
+    0.981,
+    0.933,
+    0.803,
+    0.371,
+    0.481,
+    0.829,
+    0.807,
+    0.472,
+    0.0,
+    0.0,
+    0.035,
+    0.022,
+    0.022,
+    0.801,
+    0.823,
+    0.352,
+    0.0,
+    0.121,
+    0.437,
+    0.616,
+    0.561,
+    0.36,
+    0.09,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "stage_accents": [
+    0.26,
+    1.385,
+    2.89,
+    5.295,
+    6.1,
+    6.57,
+    8.69,
+    10.44,
+    11.22,
+    12.3,
+    12.77,
+    13.19,
+    15.395,
+    16.14,
+    16.66,
+    18.47,
+    19.68,
+    21.78,
+    22.28,
+    23.07,
+    24.38,
+    24.87,
+    25.46,
+    29.05,
+    29.98,
+    33.2,
+    33.65,
+    34.34,
+    37.5,
+    40.09,
+    42.14,
+    42.98,
+    44.99,
+    46.51,
+    51.57
+  ],
+  "motion": "off",
+  "shots": [
+    {
+      "id": "s1-o",
+      "scene_id": "s1",
+      "framing": "detail",
+      "view": "open",
+      "cast": [],
+      "purpose": "the cold open: a rover rolls out of the dawn mist with a ticked glass table and stops on black clay",
+      "line": "c1",
+      "transition": "cut",
+      "start_s": 0.0,
+      "duration_s": 2.23
+    },
+    {
+      "id": "s1-a",
+      "scene_id": "s1",
+      "framing": "medium",
+      "view": "datacenter-exterior:reverse:lineworker-cole",
+      "cast": [
+        "lineworker-cole"
+      ],
+      "purpose": "the crew member walks out toward the field line across the prairie, the factory standing where a field should be",
+      "line": "c2",
+      "transition": "cut",
+      "start_s": 2.23,
+      "duration_s": 2.44,
+      "stage": {
+        "place": "datacenter-exterior",
+        "look": "reverse",
+        "t0": 2.23,
+        "t1": 4.67,
+        "camera": {
+          "move": "dolly-in",
+          "land_s": 3.94
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "walk",
+            "mark": [
+              -0.6,
+              40.0
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 2.89,
+                "do": "look:right"
+              },
+              {
+                "t": 3.94,
+                "do": "nod"
+              },
+              {
+                "t": 3.29,
+                "do": "gesture"
+              },
+              {
+                "t": 3.54,
+                "do": "nod"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s2-a",
+      "scene_id": "s2",
+      "framing": "medium",
+      "view": "datacenter-exterior:medium:lineworker-cole",
+      "cast": [
+        "lineworker-cole"
+      ],
+      "purpose": "she points the viewer at the line as its name lands, so the name belongs to a machine we can see",
+      "line": "c3",
+      "transition": "cut",
+      "start_s": 4.67,
+      "duration_s": 1.31,
+      "stage": {
+        "place": "datacenter-exterior",
+        "look": "medium",
+        "t0": 4.67,
+        "t1": 5.98,
+        "camera": {
+          "move": "push-in",
+          "land_s": 5.295
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "present",
+            "mark": [
+              -0.6,
+              40.0
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 5.295,
+                "do": "point"
+              },
+              {
+                "t": 4.79,
+                "do": "gesture"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s1-b",
+      "scene_id": "s2",
+      "framing": "medium",
+      "view": "datacenter-exterior:medium:rancher-hale",
+      "cast": [
+        "rancher-hale"
+      ],
+      "purpose": "the neighbouring farmer at the fence shades his eyes at the size of the build next to his land",
+      "line": "c4",
+      "transition": "cut",
+      "start_s": 5.98,
+      "duration_s": 2.59,
+      "stage": {
+        "place": "datacenter-exterior",
+        "look": "medium",
+        "t0": 5.98,
+        "t1": 8.57,
+        "camera": {
+          "move": "lock"
+        },
+        "cast": [
+          {
+            "char": "rancher-hale",
+            "pose": "stand",
+            "mark": [
+              0.7,
+              40.0
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 6.1,
+                "do": "raise"
+              },
+              {
+                "t": 6.57,
+                "do": "look:left"
+              },
+              {
+                "t": 6.79,
+                "do": "look:down"
+              },
+              {
+                "t": 6.95,
+                "do": "open"
+              },
+              {
+                "t": 8.35,
+                "do": "beat"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "rancher-hale"
+      }
+    },
+    {
+      "id": "s2-b",
+      "scene_id": "s2",
+      "framing": "wide",
+      "view": "datacenter-exterior:two:lineworker-cole",
+      "cast": [
+        "lineworker-cole",
+        "rancher-hale"
+      ],
+      "purpose": "the two of them take in the scale together, her explaining, him nodding, so the number lands on people",
+      "line": "c4",
+      "transition": "cut",
+      "start_s": 8.57,
+      "duration_s": 1.75,
+      "stage": {
+        "place": "datacenter-exterior",
+        "look": "two",
+        "t0": 8.57,
+        "t1": 10.32,
+        "camera": {
+          "move": "lock"
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "present",
+            "mark": [
+              -0.6,
+              40.0
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 8.69,
+                "do": "gesture"
+              },
+              {
+                "t": 9.4,
+                "do": "look:right"
+              },
+              {
+                "t": 8.945,
+                "do": "gesture"
+              }
+            ]
+          },
+          {
+            "char": "rancher-hale",
+            "pose": "stand",
+            "mark": [
+              0.7,
+              41.5
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 8.945,
+                "do": "nod"
+              },
+              {
+                "t": 9.4,
+                "do": "look:left"
+              },
+              {
+                "t": 8.69,
+                "do": "look:down"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s3-a",
+      "scene_id": "s3",
+      "framing": "detail",
+      "view": "line",
+      "cast": [],
+      "purpose": "inside the line: a bare torque tube slides in on rollers, then robot arms swing dark glass panels down onto it one after another",
+      "line": "c5",
+      "transition": "cut",
+      "start_s": 10.32,
+      "duration_s": 3.04
+    },
+    {
+      "id": "s3-c",
+      "scene_id": "s3",
+      "framing": "medium",
+      "view": "datacenter-exterior:reverse:lineworker-cole",
+      "cast": [
+        "lineworker-cole"
+      ],
+      "purpose": "she watches the arms work, her head following the panels down, the human eye on the machine",
+      "line": "c6",
+      "transition": "cut",
+      "start_s": 13.36,
+      "duration_s": 1.32,
+      "stage": {
+        "place": "datacenter-exterior",
+        "look": "reverse",
+        "t0": 13.36,
+        "t1": 14.68,
+        "camera": {
+          "move": "lock"
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "stand",
+            "mark": [
+              -0.6,
+              40.0
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 13.48,
+                "do": "look:right"
+              },
+              {
+                "t": 13.78,
+                "do": "nod"
+              },
+              {
+                "t": 14.03,
+                "do": "gesture"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s4-a",
+      "scene_id": "s4",
+      "framing": "detail",
+      "view": "inspect",
+      "cast": [],
+      "purpose": "the yellow bracket closes over the finished table and turns into a tick, the AI-assisted check drawn as what it does",
+      "line": "c7",
+      "transition": "cut",
+      "start_s": 14.68,
+      "duration_s": 3.18
+    },
+    {
+      "id": "s4-b",
+      "scene_id": "s4",
+      "framing": "medium",
+      "view": "datacenter-exterior:ots:lineworker-cole",
+      "cast": [
+        "lineworker-cole"
+      ],
+      "purpose": "over her shoulder toward the line as the checked table moves on, and she nods it through",
+      "line": "c8",
+      "transition": "cut",
+      "start_s": 17.86,
+      "duration_s": 1.41,
+      "stage": {
+        "place": "datacenter-exterior",
+        "look": "ots",
+        "t0": 17.86,
+        "t1": 19.27,
+        "camera": {
+          "move": "lock"
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "stand",
+            "mark": [
+              -0.6,
+              40.0
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 18.47,
+                "do": "nod"
+              },
+              {
+                "t": 18.81,
+                "do": "look:right"
+              },
+              {
+                "t": 17.98,
+                "do": "gesture"
+              },
+              {
+                "t": 19.06,
+                "do": "nod"
+              },
+              {
+                "t": 19.2,
+                "do": "explain"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s4-c",
+      "scene_id": "s4",
+      "framing": "detail",
+      "view": "twin",
+      "cast": [],
+      "purpose": "the site twin, a grid of rows, lights the ticked table slot by slot as the line is coordinated",
+      "line": "c9",
+      "transition": "cut",
+      "start_s": 19.27,
+      "duration_s": 1.04
+    },
+    {
+      "id": "s4-d",
+      "scene_id": "s4",
+      "framing": "medium",
+      "view": "datacenter-exterior:reverse:rancher-hale",
+      "cast": [
+        "rancher-hale"
+      ],
+      "purpose": "the farmer at the fence takes in the whole site the twin is laying out",
+      "line": "c9",
+      "transition": "cut",
+      "start_s": 20.31,
+      "duration_s": 1.35,
+      "stage": {
+        "place": "datacenter-exterior",
+        "look": "reverse",
+        "t0": 20.31,
+        "t1": 21.66,
+        "camera": {
+          "move": "lock"
+        },
+        "cast": [
+          {
+            "char": "rancher-hale",
+            "pose": "stand",
+            "mark": [
+              0.7,
+              40.0
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 20.43,
+                "do": "look:left"
+              },
+              {
+                "t": 20.68,
+                "do": "raise"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "rancher-hale"
+      }
+    },
+    {
+      "id": "s5-a",
+      "scene_id": "s5",
+      "framing": "detail",
+      "view": "rover",
+      "cast": [],
+      "purpose": "a robot arm sets the ticked table on the rover bed and the rover pulls away on a yellow path",
+      "line": "c10",
+      "transition": "cut",
+      "start_s": 21.66,
+      "duration_s": 2.6
+    },
+    {
+      "id": "s5-b",
+      "scene_id": "s6",
+      "framing": "medium",
+      "view": "datacenter-exterior:medium:lineworker-cole",
+      "cast": [
+        "lineworker-cole"
+      ],
+      "purpose": "at the row end she raises a glove and waves the rover in, the person the machine is driving toward",
+      "line": "c11",
+      "transition": "cut",
+      "start_s": 24.26,
+      "duration_s": 1.46,
+      "stage": {
+        "place": "datacenter-exterior",
+        "look": "medium",
+        "t0": 24.26,
+        "t1": 25.72,
+        "camera": {
+          "move": "lock"
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "stand",
+            "mark": [
+              -0.6,
+              40.0
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 24.87,
+                "do": "look:right"
+              },
+              {
+                "t": 25.46,
+                "do": "raise"
+              },
+              {
+                "t": 27.36,
+                "do": "expr:smile"
+              },
+              {
+                "t": 24.38,
+                "do": "gesture"
+              },
+              {
+                "t": 25.19,
+                "do": "nod"
+              },
+              {
+                "t": 25.67,
+                "do": "explain"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s6-a",
+      "scene_id": "s6",
+      "framing": "detail",
+      "view": "cycle",
+      "cast": [],
+      "purpose": "a stopwatch hand sweeps two minutes while one table drops into a growing row, the cycle made physical",
+      "line": "c12",
+      "transition": "cut",
+      "start_s": 25.72,
+      "duration_s": 1.16
+    },
+    {
+      "id": "s6-b",
+      "scene_id": "s6",
+      "framing": "close",
+      "view": "datacenter-exterior:close:rancher-hale",
+      "cast": [
+        "rancher-hale"
+      ],
+      "purpose": "the farmer reacts to the pace, eyebrows up, the number landing on a face",
+      "line": "c12",
+      "transition": "cut",
+      "start_s": 26.88,
+      "duration_s": 1.46,
+      "stage": {
+        "place": "datacenter-exterior",
+        "look": "close",
+        "t0": 26.88,
+        "t1": 28.34,
+        "camera": {
+          "move": "push-in",
+          "land_s": 27.36
+        },
+        "cast": [
+          {
+            "char": "rancher-hale",
+            "pose": "stand",
+            "mark": [
+              0.7,
+              40.0
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 27.0,
+                "do": "expr:surprised"
+              },
+              {
+                "t": 27.36,
+                "do": "shake"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "rancher-hale"
+      }
+    },
+    {
+      "id": "s7-o",
+      "scene_id": "s7",
+      "framing": "detail",
+      "view": "rover",
+      "cast": [],
+      "purpose": "the rover arrives at the end of a half built row and stops beside the empty posts, waiting for people",
+      "line": "c13",
+      "transition": "cut",
+      "start_s": 28.34,
+      "duration_s": 1.08
+    },
+    {
+      "id": "s7-a",
+      "scene_id": "s7",
+      "framing": "wide",
+      "view": "datacenter-exterior:two:lineworker-cole",
+      "cast": [
+        "rancher-hale",
+        "lineworker-cole"
+      ],
+      "purpose": "she steps in and takes the weight of the table off the rover while the farmer looks on, the human step starting",
+      "line": "c14",
+      "transition": "cut",
+      "start_s": 29.42,
+      "duration_s": 1.56,
+      "stage": {
+        "place": "datacenter-exterior",
+        "look": "two",
+        "t0": 29.42,
+        "t1": 30.98,
+        "camera": {
+          "move": "lock"
+        },
+        "cast": [
+          {
+            "char": "rancher-hale",
+            "pose": "stand",
+            "mark": [
+              0.7,
+              41.5
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 29.98,
+                "do": "look:left"
+              },
+              {
+                "t": 29.54,
+                "do": "look:down"
+              },
+              {
+                "t": 30.275,
+                "do": "open"
+              },
+              {
+                "t": 30.625,
+                "do": "beat"
+              },
+              {
+                "t": 30.89,
+                "do": "gesture"
+              }
+            ]
+          },
+          {
+            "char": "lineworker-cole",
+            "pose": "present",
+            "mark": [
+              -0.6,
+              40.0
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 30.275,
+                "do": "hold-up"
+              },
+              {
+                "t": 29.98,
+                "do": "look:down"
+              },
+              {
+                "t": 29.54,
+                "do": "gesture"
+              },
+              {
+                "t": 30.625,
+                "do": "nod"
+              },
+              {
+                "t": 30.89,
+                "do": "explain"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s7-b",
+      "scene_id": "s7",
+      "framing": "close",
+      "view": "datacenter-exterior:close:lineworker-cole",
+      "cast": [
+        "lineworker-cole"
+      ],
+      "purpose": "close on her as the table seats, effort turning to satisfaction",
+      "line": "c15",
+      "transition": "cut",
+      "start_s": 30.98,
+      "duration_s": 2.1,
+      "stage": {
+        "place": "datacenter-exterior",
+        "look": "close",
+        "t0": 30.98,
+        "t1": 33.08,
+        "camera": {
+          "move": "push-in",
+          "land_s": 31.81
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "present",
+            "mark": [
+              -0.6,
+              40.0
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 31.1,
+                "do": "lean-in"
+              },
+              {
+                "t": 31.81,
+                "do": "expr:smile"
+              },
+              {
+                "t": 31.29,
+                "do": "gesture"
+              },
+              {
+                "t": 31.41,
+                "do": "nod"
+              },
+              {
+                "t": 31.54,
+                "do": "explain"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s8-a",
+      "scene_id": "s8",
+      "framing": "wide",
+      "view": "main-street:two:rancher-hale",
+      "cast": [
+        "lineworker-cole",
+        "rancher-hale"
+      ],
+      "purpose": "back in town on the square, the farmer turns to her with the worry, the town side of the story",
+      "line": "c16",
+      "transition": "cut",
+      "start_s": 33.08,
+      "duration_s": 3.02,
+      "stage": {
+        "place": "main-street",
+        "look": "two",
+        "t0": 33.08,
+        "t1": 36.1,
+        "camera": {
+          "move": "lock"
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "stand",
+            "mark": [
+              -0.7,
+              6.0
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 34.34,
+                "do": "look:right"
+              },
+              {
+                "t": 33.2,
+                "do": "gesture"
+              },
+              {
+                "t": 33.65,
+                "do": "nod"
+              },
+              {
+                "t": 33.88,
+                "do": "explain"
+              },
+              {
+                "t": 34.07,
+                "do": "look:down"
+              },
+              {
+                "t": 34.72,
+                "do": "open"
+              },
+              {
+                "t": 35.13,
+                "do": "beat"
+              }
+            ]
+          },
+          {
+            "char": "rancher-hale",
+            "pose": "stand",
+            "mark": [
+              0.7,
+              6.4
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 33.2,
+                "do": "turn"
+              },
+              {
+                "t": 33.65,
+                "do": "expr:worried"
+              },
+              {
+                "t": 33.88,
+                "do": "look:down"
+              },
+              {
+                "t": 34.07,
+                "do": "open"
+              },
+              {
+                "t": 34.34,
+                "do": "beat"
+              },
+              {
+                "t": 34.72,
+                "do": "gesture"
+              },
+              {
+                "t": 35.13,
+                "do": "nod"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "rancher-hale"
+      }
+    },
+    {
+      "id": "s8-b",
+      "scene_id": "s8",
+      "framing": "detail",
+      "view": "forecast",
+      "cast": [],
+      "purpose": "a plain industry plate: the Barcelona forecast bar fills from 45 to 75 percent toward 2030, marked as the whole industry and not this site",
+      "line": "c17",
+      "transition": "cut",
+      "start_s": 36.1,
+      "duration_s": 1.28
+    },
+    {
+      "id": "s8-c",
+      "scene_id": "s8",
+      "framing": "medium",
+      "view": "main-street:medium:rancher-hale",
+      "cast": [
+        "rancher-hale"
+      ],
+      "purpose": "the farmer reads the forecast and looks down, the number becoming a worry on a face",
+      "line": "c17",
+      "transition": "cut",
+      "start_s": 37.38,
+      "duration_s": 1.74,
+      "stage": {
+        "place": "main-street",
+        "look": "medium",
+        "t0": 37.38,
+        "t1": 39.12,
+        "camera": {
+          "move": "lock"
+        },
+        "cast": [
+          {
+            "char": "rancher-hale",
+            "pose": "stand",
+            "mark": [
+              0.7,
+              6.0
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 37.5,
+                "do": "look:down"
+              },
+              {
+                "t": 38.31,
+                "do": "shake"
+              },
+              {
+                "t": 37.94,
+                "do": "look:down"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "rancher-hale"
+      }
+    },
+    {
+      "id": "s8-d",
+      "scene_id": "s8",
+      "framing": "close",
+      "view": "main-street:close:rancher-hale",
+      "cast": [
+        "rancher-hale"
+      ],
+      "purpose": "he shakes his head at the words job cuts",
+      "line": "c18",
+      "transition": "cut",
+      "start_s": 39.12,
+      "duration_s": 1.58,
+      "stage": {
+        "place": "main-street",
+        "look": "close",
+        "t0": 39.12,
+        "t1": 40.7,
+        "camera": {
+          "move": "lock"
+        },
+        "cast": [
+          {
+            "char": "rancher-hale",
+            "pose": "stand",
+            "mark": [
+              0.7,
+              6.0
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 40.09,
+                "do": "shake"
+              },
+              {
+                "t": 39.75,
+                "do": "expr:worried"
+              },
+              {
+                "t": 39.24,
+                "do": "look:down"
+              },
+              {
+                "t": 39.61,
+                "do": "open"
+              },
+              {
+                "t": 40.51,
+                "do": "beat"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "rancher-hale"
+      }
+    },
+    {
+      "id": "s8-e",
+      "scene_id": "s8",
+      "framing": "close",
+      "view": "main-street:close:lineworker-cole",
+      "cast": [
+        "lineworker-cole"
+      ],
+      "purpose": "she looks down at her own gloves, the job in question being hers",
+      "line": "c18",
+      "transition": "cut",
+      "start_s": 40.7,
+      "duration_s": 1.32,
+      "stage": {
+        "place": "main-street",
+        "look": "close",
+        "t0": 40.7,
+        "t1": 42.02,
+        "camera": {
+          "move": "lock"
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "stand",
+            "mark": [
+              -0.5,
+              6.0
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 40.82,
+                "do": "expr:worried"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s9-a",
+      "scene_id": "s9",
+      "framing": "detail",
+      "view": "next",
+      "cast": [],
+      "purpose": "an empty dashed outline draws itself where the crew holds the table on its posts, the step Terabase is developing robots for",
+      "line": "c19",
+      "transition": "cut",
+      "start_s": 42.02,
+      "duration_s": 2.41
+    },
+    {
+      "id": "s9-d",
+      "scene_id": "s9",
+      "framing": "close",
+      "view": "datacenter-exterior:close:rancher-hale",
+      "cast": [
+        "rancher-hale"
+      ],
+      "purpose": "the farmer looks from the outline to her hands, weighing it",
+      "line": "c20",
+      "transition": "cut",
+      "start_s": 44.43,
+      "duration_s": 0.82,
+      "stage": {
+        "place": "datacenter-exterior",
+        "look": "close",
+        "t0": 44.43,
+        "t1": 45.25,
+        "camera": {
+          "move": "lock"
+        },
+        "cast": [
+          {
+            "char": "rancher-hale",
+            "pose": "stand",
+            "mark": [
+              0.7,
+              40.0
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 44.55,
+                "do": "look:down"
+              },
+              {
+                "t": 44.99,
+                "do": "shake"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "rancher-hale"
+      }
+    },
+    {
+      "id": "s9-b",
+      "scene_id": "s9",
+      "framing": "medium",
+      "view": "datacenter-exterior:reverse:rancher-hale",
+      "cast": [
+        "rancher-hale"
+      ],
+      "purpose": "the farmer leans in with the other side of it, a wry look at the clay",
+      "line": "c20",
+      "transition": "cut",
+      "start_s": 45.25,
+      "duration_s": 2.15,
+      "stage": {
+        "place": "datacenter-exterior",
+        "look": "reverse",
+        "t0": 45.25,
+        "t1": 47.4,
+        "camera": {
+          "move": "lock"
+        },
+        "cast": [
+          {
+            "char": "rancher-hale",
+            "pose": "stand",
+            "mark": [
+              0.7,
+              40.0
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 45.37,
+                "do": "lean-in"
+              },
+              {
+                "t": 46.51,
+                "do": "expr:smile"
+              },
+              {
+                "t": 45.86,
+                "do": "look:down"
+              },
+              {
+                "t": 46.21,
+                "do": "open"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "rancher-hale"
+      }
+    },
+    {
+      "id": "s10-b",
+      "scene_id": "s10",
+      "framing": "wide",
+      "view": "main-street:wide:lineworker-cole",
+      "cast": [
+        "lineworker-cole",
+        "rancher-hale"
+      ],
+      "purpose": "back in town the two of them stand on the square at dawn, the people the line still needs",
+      "line": "c21",
+      "transition": "cut",
+      "start_s": 47.4,
+      "duration_s": 1.5,
+      "stage": {
+        "place": "main-street",
+        "look": "wide",
+        "t0": 47.4,
+        "t1": 48.9,
+        "camera": {
+          "move": "lock"
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "stand",
+            "mark": [
+              -0.6,
+              6.0
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 47.96,
+                "do": "look:right"
+              },
+              {
+                "t": 48.79,
+                "do": "nod"
+              },
+              {
+                "t": 47.52,
+                "do": "gesture"
+              },
+              {
+                "t": 48.38,
+                "do": "nod"
+              }
+            ]
+          },
+          {
+            "char": "rancher-hale",
+            "pose": "stand",
+            "mark": [
+              0.35,
+              6.4
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 47.52,
+                "do": "look:left"
+              },
+              {
+                "t": 48.79,
+                "do": "nod"
+              },
+              {
+                "t": 47.96,
+                "do": "look:down"
+              },
+              {
+                "t": 48.38,
+                "do": "open"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s10-e",
+      "scene_id": "s10",
+      "framing": "close",
+      "view": "main-street:close:lineworker-cole",
+      "cast": [
+        "lineworker-cole"
+      ],
+      "purpose": "close on her as the words land on her job, a half smile",
+      "line": "c21",
+      "transition": "cut",
+      "start_s": 48.9,
+      "duration_s": 1.66,
+      "stage": {
+        "place": "main-street",
+        "look": "close",
+        "t0": 48.9,
+        "t1": 50.56,
+        "camera": {
+          "move": "lock"
+        },
+        "cast": [
+          {
+            "char": "lineworker-cole",
+            "pose": "stand",
+            "mark": [
+              -0.5,
+              6.0
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 49.02,
+                "do": "look:right"
+              },
+              {
+                "t": 49.51,
+                "do": "expr:smile"
+              },
+              {
+                "t": 49.24,
+                "do": "gesture"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "lineworker-cole"
+      }
+    },
+    {
+      "id": "s10-c",
+      "scene_id": "s10",
+      "framing": "medium",
+      "view": "main-street:medium:rancher-hale",
+      "cast": [
+        "rancher-hale"
+      ],
+      "purpose": "the farmer puts the question to us with an open hand",
+      "line": "c22",
+      "transition": "cut",
+      "start_s": 50.56,
+      "duration_s": 1.6,
+      "stage": {
+        "place": "main-street",
+        "look": "medium",
+        "t0": 50.56,
+        "t1": 52.16,
+        "camera": {
+          "move": "lock"
+        },
+        "cast": [
+          {
+            "char": "rancher-hale",
+            "pose": "present",
+            "mark": [
+              0.7,
+              6.0
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 51.13,
+                "do": "open"
+              },
+              {
+                "t": 51.83,
+                "do": "expr:smile"
+              },
+              {
+                "t": 50.68,
+                "do": "look:down"
+              },
+              {
+                "t": 51.35,
+                "do": "open"
+              },
+              {
+                "t": 51.57,
+                "do": "beat"
+              },
+              {
+                "t": 52.08,
+                "do": "gesture"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "rancher-hale"
+      }
+    },
+    {
+      "id": "s10-a",
+      "scene_id": "s10",
+      "framing": "detail",
+      "view": "row",
+      "cast": [],
+      "purpose": "the payoff and the loop: the crew lets go of the table they set at the end of a finished row, and the next rover comes out of the mist toward them, the first frame again",
+      "line": "c23",
+      "transition": "cut",
+      "start_s": 52.16,
+      "duration_s": 2.48
+    }
+  ],
+  "runtime_s": 54.64,
+  "captions": [
+    {
+      "id": "c1",
+      "start": 0.26,
+      "end": 2.35,
+      "text": "Near Barry, in Navarro County,"
+    },
+    {
+      "id": "c2",
+      "start": 2.35,
+      "end": 4.79,
+      "text": "the factory came to the field."
+    },
+    {
+      "id": "c3",
+      "start": 4.79,
+      "end": 6.79,
+      "text": "It's Terafab, building part"
+    },
+    {
+      "id": "c4",
+      "start": 6.79,
+      "end": 9.94,
+      "text": "of a 457 megawatt solar farm."
+    },
+    {
+      "id": "c5",
+      "start": 10.44,
+      "end": 12.3,
+      "text": "Torque tubes roll in."
+    },
+    {
+      "id": "c6",
+      "start": 12.3,
+      "end": 13.48,
+      "text": "Robots mount the glass"
+    },
+    {
+      "id": "c7",
+      "start": 13.48,
+      "end": 14.8,
+      "text": "panels onto them."
+    },
+    {
+      "id": "c8",
+      "start": 14.8,
+      "end": 16.66,
+      "text": "An AI-assisted inspection"
+    },
+    {
+      "id": "c9",
+      "start": 16.66,
+      "end": 17.98,
+      "text": "checks each table."
+    },
+    {
+      "id": "c10",
+      "start": 17.98,
+      "end": 19.68,
+      "text": "A digital twin of the site"
+    },
+    {
+      "id": "c11",
+      "start": 19.68,
+      "end": 21.14,
+      "text": "helps coordinate the line."
+    },
+    {
+      "id": "c12",
+      "start": 21.78,
+      "end": 23.5,
+      "text": "Robots load it onto a rover."
+    },
+    {
+      "id": "c13",
+      "start": 24.38,
+      "end": 25.84,
+      "text": "Terabase says one comes off"
+    },
+    {
+      "id": "c14",
+      "start": 25.84,
+      "end": 27.88,
+      "text": "the line about every two minutes."
+    },
+    {
+      "id": "c15",
+      "start": 28.46,
+      "end": 30.89,
+      "text": "At the rows, the crew unloads it"
+    },
+    {
+      "id": "c16",
+      "start": 30.89,
+      "end": 32.32,
+      "text": "and sets it on its supports."
+    },
+    {
+      "id": "c17",
+      "start": 33.2,
+      "end": 34.34,
+      "text": "Industry members at a"
+    },
+    {
+      "id": "c18",
+      "start": 34.34,
+      "end": 35.66,
+      "text": "Barcelona summit expect"
+    },
+    {
+      "id": "c19",
+      "start": 36.22,
+      "end": 39.24,
+      "text": "45 to 75 percent automation by 2030."
+    },
+    {
+      "id": "c20",
+      "start": 39.24,
+      "end": 41.28,
+      "text": "That could mean drastic job cuts."
+    },
+    {
+      "id": "c21",
+      "start": 42.14,
+      "end": 43.7,
+      "text": "Terabase is developing robots"
+    },
+    {
+      "id": "c22",
+      "start": 43.7,
+      "end": 44.55,
+      "text": "for that step,"
+    },
+    {
+      "id": "c23",
+      "start": 44.55,
+      "end": 47.02,
+      "text": "and admits outdoor robotics is hard."
+    },
+    {
+      "id": "c24",
+      "start": 47.52,
+      "end": 50.0,
+      "text": "For now, the last step is human."
+    },
+    {
+      "id": "c25",
+      "start": 50.68,
+      "end": 52.65,
+      "text": "Which job on your crew would you hand"
+    },
+    {
+      "id": "c26",
+      "start": 52.65,
+      "end": 53.74,
+      "text": "to a robot first?"
+    }
+  ],
+  "credits_s": 0.0,
+  "look": "v3",
+  "paint": false,
+  "stage": true,
+  "words": [
+    {
+      "word": "Near",
+      "start": 0.26,
+      "end": 0.63
+    },
+    {
+      "word": "Barry,",
+      "start": 0.63,
+      "end": 1.03
+    },
+    {
+      "word": "in",
+      "start": 1.03,
+      "end": 1.385
+    },
+    {
+      "word": "Navarro",
+      "start": 1.385,
+      "end": 1.785
+    },
+    {
+      "word": "County,",
+      "start": 1.785,
+      "end": 2.35
+    },
+    {
+      "word": "the",
+      "start": 2.35,
+      "end": 2.89
+    },
+    {
+      "word": "factory",
+      "start": 2.89,
+      "end": 3.29
+    },
+    {
+      "word": "came",
+      "start": 3.29,
+      "end": 3.54
+    },
+    {
+      "word": "to",
+      "start": 3.54,
+      "end": 3.67
+    },
+    {
+      "word": "the",
+      "start": 3.67,
+      "end": 3.94
+    },
+    {
+      "word": "field.",
+      "start": 3.94,
+      "end": 4.48
+    },
+    {
+      "word": "It's",
+      "start": 4.79,
+      "end": 5.295
+    },
+    {
+      "word": "Terafab,",
+      "start": 5.295,
+      "end": 5.8
+    },
+    {
+      "word": "building",
+      "start": 6.1,
+      "end": 6.57
+    },
+    {
+      "word": "part",
+      "start": 6.57,
+      "end": 6.79
+    },
+    {
+      "word": "of",
+      "start": 6.79,
+      "end": 6.95
+    },
+    {
+      "word": "a",
+      "start": 6.95,
+      "end": 7.36
+    },
+    {
+      "word": "457",
+      "start": 8.35,
+      "end": 8.69
+    },
+    {
+      "word": "megawatt",
+      "start": 8.69,
+      "end": 8.945
+    },
+    {
+      "word": "solar",
+      "start": 8.945,
+      "end": 9.4
+    },
+    {
+      "word": "farm.",
+      "start": 9.4,
+      "end": 9.94
+    },
+    {
+      "word": "Torque",
+      "start": 10.44,
+      "end": 10.91
+    },
+    {
+      "word": "tubes",
+      "start": 10.91,
+      "end": 11.22
+    },
+    {
+      "word": "roll",
+      "start": 11.22,
+      "end": 11.5
+    },
+    {
+      "word": "in.",
+      "start": 11.5,
+      "end": 11.94
+    },
+    {
+      "word": "Robots",
+      "start": 12.3,
+      "end": 12.77
+    },
+    {
+      "word": "mount",
+      "start": 12.77,
+      "end": 13.0
+    },
+    {
+      "word": "the",
+      "start": 13.0,
+      "end": 13.19
+    },
+    {
+      "word": "glass",
+      "start": 13.19,
+      "end": 13.48
+    },
+    {
+      "word": "panels",
+      "start": 13.48,
+      "end": 13.78
+    },
+    {
+      "word": "onto",
+      "start": 13.78,
+      "end": 14.03
+    },
+    {
+      "word": "them.",
+      "start": 14.03,
+      "end": 14.48
+    },
+    {
+      "word": "An",
+      "start": 14.8,
+      "end": 15.395
+    },
+    {
+      "word": "AI-assisted",
+      "start": 15.395,
+      "end": 15.99
+    },
+    {
+      "word": "inspection",
+      "start": 16.14,
+      "end": 16.66
+    },
+    {
+      "word": "checks",
+      "start": 16.66,
+      "end": 16.97
+    },
+    {
+      "word": "each",
+      "start": 16.97,
+      "end": 17.27
+    },
+    {
+      "word": "table.",
+      "start": 17.27,
+      "end": 17.78
+    },
+    {
+      "word": "A",
+      "start": 17.98,
+      "end": 18.47
+    },
+    {
+      "word": "digital",
+      "start": 18.47,
+      "end": 18.81
+    },
+    {
+      "word": "twin",
+      "start": 18.81,
+      "end": 19.06
+    },
+    {
+      "word": "of",
+      "start": 19.06,
+      "end": 19.2
+    },
+    {
+      "word": "the",
+      "start": 19.2,
+      "end": 19.39
+    },
+    {
+      "word": "site",
+      "start": 19.39,
+      "end": 19.68
+    },
+    {
+      "word": "helps",
+      "start": 19.68,
+      "end": 20.08
+    },
+    {
+      "word": "coordinate",
+      "start": 20.08,
+      "end": 20.43
+    },
+    {
+      "word": "the",
+      "start": 20.43,
+      "end": 20.68
+    },
+    {
+      "word": "line.",
+      "start": 20.68,
+      "end": 21.14
+    },
+    {
+      "word": "Robots",
+      "start": 21.78,
+      "end": 22.28
+    },
+    {
+      "word": "load",
+      "start": 22.28,
+      "end": 22.52
+    },
+    {
+      "word": "it",
+      "start": 22.52,
+      "end": 22.67
+    },
+    {
+      "word": "onto",
+      "start": 22.67,
+      "end": 22.86
+    },
+    {
+      "word": "a",
+      "start": 22.86,
+      "end": 23.07
+    },
+    {
+      "word": "rover.",
+      "start": 23.07,
+      "end": 23.5
+    },
+    {
+      "word": "Terabase",
+      "start": 24.38,
+      "end": 24.87
+    },
+    {
+      "word": "says",
+      "start": 24.87,
+      "end": 25.19
+    },
+    {
+      "word": "one",
+      "start": 25.19,
+      "end": 25.46
+    },
+    {
+      "word": "comes",
+      "start": 25.46,
+      "end": 25.67
+    },
+    {
+      "word": "off",
+      "start": 25.67,
+      "end": 25.84
+    },
+    {
+      "word": "the",
+      "start": 25.84,
+      "end": 26.04
+    },
+    {
+      "word": "line",
+      "start": 26.04,
+      "end": 26.29
+    },
+    {
+      "word": "about",
+      "start": 26.29,
+      "end": 26.63
+    },
+    {
+      "word": "every",
+      "start": 26.63,
+      "end": 27.0
+    },
+    {
+      "word": "two",
+      "start": 27.0,
+      "end": 27.36
+    },
+    {
+      "word": "minutes.",
+      "start": 27.36,
+      "end": 27.88
+    },
+    {
+      "word": "At",
+      "start": 28.46,
+      "end": 28.85
+    },
+    {
+      "word": "the",
+      "start": 28.85,
+      "end": 29.05
+    },
+    {
+      "word": "rows,",
+      "start": 29.05,
+      "end": 29.5
+    },
+    {
+      "word": "the",
+      "start": 29.54,
+      "end": 29.98
+    },
+    {
+      "word": "crew",
+      "start": 29.98,
+      "end": 30.275
+    },
+    {
+      "word": "unloads",
+      "start": 30.275,
+      "end": 30.625
+    },
+    {
+      "word": "it",
+      "start": 30.625,
+      "end": 30.89
+    },
+    {
+      "word": "and",
+      "start": 30.89,
+      "end": 31.1
+    },
+    {
+      "word": "sets",
+      "start": 31.1,
+      "end": 31.29
+    },
+    {
+      "word": "it",
+      "start": 31.29,
+      "end": 31.41
+    },
+    {
+      "word": "on",
+      "start": 31.41,
+      "end": 31.54
+    },
+    {
+      "word": "its",
+      "start": 31.54,
+      "end": 31.81
+    },
+    {
+      "word": "supports.",
+      "start": 31.81,
+      "end": 32.32
+    },
+    {
+      "word": "Industry",
+      "start": 33.2,
+      "end": 33.65
+    },
+    {
+      "word": "members",
+      "start": 33.65,
+      "end": 33.88
+    },
+    {
+      "word": "at",
+      "start": 33.88,
+      "end": 34.07
+    },
+    {
+      "word": "a",
+      "start": 34.07,
+      "end": 34.34
+    },
+    {
+      "word": "Barcelona",
+      "start": 34.34,
+      "end": 34.72
+    },
+    {
+      "word": "summit",
+      "start": 34.72,
+      "end": 35.13
+    },
+    {
+      "word": "expect",
+      "start": 35.13,
+      "end": 35.66
+    },
+    {
+      "word": "45",
+      "start": 36.22,
+      "end": 36.56
+    },
+    {
+      "word": "to",
+      "start": 36.56,
+      "end": 36.6
+    },
+    {
+      "word": "75",
+      "start": 36.6,
+      "end": 36.64
+    },
+    {
+      "word": "percent",
+      "start": 36.64,
+      "end": 36.98
+    },
+    {
+      "word": "automation",
+      "start": 37.5,
+      "end": 37.94
+    },
+    {
+      "word": "by",
+      "start": 37.94,
+      "end": 38.31
+    },
+    {
+      "word": "2030.",
+      "start": 38.31,
+      "end": 38.88
+    },
+    {
+      "word": "That",
+      "start": 39.24,
+      "end": 39.61
+    },
+    {
+      "word": "could",
+      "start": 39.61,
+      "end": 39.75
+    },
+    {
+      "word": "mean",
+      "start": 39.75,
+      "end": 40.09
+    },
+    {
+      "word": "drastic",
+      "start": 40.09,
+      "end": 40.51
+    },
+    {
+      "word": "job",
+      "start": 40.51,
+      "end": 40.82
+    },
+    {
+      "word": "cuts.",
+      "start": 40.82,
+      "end": 41.28
+    },
+    {
+      "word": "Terabase",
+      "start": 42.14,
+      "end": 42.61
+    },
+    {
+      "word": "is",
+      "start": 42.61,
+      "end": 42.98
+    },
+    {
+      "word": "developing",
+      "start": 42.98,
+      "end": 43.4
+    },
+    {
+      "word": "robots",
+      "start": 43.4,
+      "end": 43.7
+    },
+    {
+      "word": "for",
+      "start": 43.7,
+      "end": 43.88
+    },
+    {
+      "word": "that",
+      "start": 43.88,
+      "end": 44.1
+    },
+    {
+      "word": "step,",
+      "start": 44.1,
+      "end": 44.55
+    },
+    {
+      "word": "and",
+      "start": 44.55,
+      "end": 44.99
+    },
+    {
+      "word": "admits",
+      "start": 44.99,
+      "end": 45.37
+    },
+    {
+      "word": "outdoor",
+      "start": 45.37,
+      "end": 45.86
+    },
+    {
+      "word": "robotics",
+      "start": 45.86,
+      "end": 46.21
+    },
+    {
+      "word": "is",
+      "start": 46.21,
+      "end": 46.51
+    },
+    {
+      "word": "hard.",
+      "start": 46.51,
+      "end": 47.02
+    },
+    {
+      "word": "For",
+      "start": 47.52,
+      "end": 47.96
+    },
+    {
+      "word": "now,",
+      "start": 47.96,
+      "end": 48.38
+    },
+    {
+      "word": "the",
+      "start": 48.38,
+      "end": 48.79
+    },
+    {
+      "word": "last",
+      "start": 48.79,
+      "end": 49.02
+    },
+    {
+      "word": "step",
+      "start": 49.02,
+      "end": 49.24
+    },
+    {
+      "word": "is",
+      "start": 49.24,
+      "end": 49.51
+    },
+    {
+      "word": "human.",
+      "start": 49.51,
+      "end": 50.0
+    },
+    {
+      "word": "Which",
+      "start": 50.68,
+      "end": 51.13
+    },
+    {
+      "word": "job",
+      "start": 51.13,
+      "end": 51.35
+    },
+    {
+      "word": "on",
+      "start": 51.35,
+      "end": 51.57
+    },
+    {
+      "word": "your",
+      "start": 51.57,
+      "end": 51.83
+    },
+    {
+      "word": "crew",
+      "start": 51.83,
+      "end": 52.08
+    },
+    {
+      "word": "would",
+      "start": 52.08,
+      "end": 52.28
+    },
+    {
+      "word": "you",
+      "start": 52.28,
+      "end": 52.46
+    },
+    {
+      "word": "hand",
+      "start": 52.46,
+      "end": 52.65
+    },
+    {
+      "word": "to",
+      "start": 52.65,
+      "end": 52.79
+    },
+    {
+      "word": "a",
+      "start": 52.79,
+      "end": 52.98
+    },
+    {
+      "word": "robot",
+      "start": 52.98,
+      "end": 53.32
+    },
+    {
+      "word": "first?",
+      "start": 53.32,
+      "end": 53.74
+    }
+  ],
+  "beats": [
+    0.279,
+    0.766,
+    1.231,
+    1.695,
+    2.159,
+    2.624,
+    3.088,
+    3.553,
+    4.04,
+    4.505,
+    4.969,
+    5.433,
+    5.898,
+    6.362,
+    6.827,
+    7.314,
+    7.779,
+    8.243,
+    8.707,
+    9.172,
+    9.636,
+    10.124,
+    10.588,
+    11.076,
+    11.54,
+    12.005,
+    12.469,
+    12.934,
+    13.398,
+    13.862,
+    14.327,
+    14.814,
+    15.279,
+    15.743,
+    16.208,
+    16.672,
+    17.16,
+    17.624,
+    18.065,
+    18.553,
+    19.017,
+    19.505,
+    19.969,
+    20.434,
+    20.898,
+    21.362,
+    21.827,
+    22.314,
+    22.779,
+    23.243,
+    23.708,
+    24.172,
+    24.636,
+    25.101,
+    25.565,
+    26.053,
+    26.494,
+    26.982,
+    27.446,
+    27.887,
+    28.352,
+    28.816,
+    29.28,
+    29.768,
+    30.232,
+    30.697,
+    31.161,
+    31.626,
+    32.09,
+    32.554,
+    33.065,
+    33.506,
+    33.971,
+    34.435,
+    34.9,
+    35.364,
+    35.828,
+    36.293,
+    36.78,
+    37.245,
+    37.709,
+    38.174,
+    38.638,
+    39.102,
+    39.567,
+    40.031,
+    40.519,
+    40.983,
+    41.448,
+    41.912,
+    42.376,
+    42.841,
+    43.305,
+    43.77,
+    44.257,
+    44.722,
+    45.186,
+    45.65,
+    46.115,
+    46.579,
+    47.044,
+    47.531,
+    47.996,
+    48.46,
+    48.924,
+    49.389,
+    49.853,
+    50.318,
+    50.782,
+    51.27,
+    51.734,
+    52.198,
+    52.663,
+    53.127,
+    53.592,
+    54.056,
+    54.52
+  ],
+  "timed_at": "2026-12-18T07:41:22+00:00",
+  "run_id": "2026-12-18"
+}

@@ -1221,7 +1221,10 @@ def fit_cues(cues: list[dict], words: list[dict], voice: str) -> list[dict]:
                 unit = 1        # inside a name: "the Army / and Air Force", "Texas / Tech"
             fast = 1 if len(txt) / max(0.3, end - start) > CUE_CPS_MAX else 0
             loose = 0 if j == n or re.search(r"[,;:]$", toks[j - 1]) or norm(toks[j]) in _JOINS else 1
-            return (unfit, short, unit, fast, loose, 1, len(txt) ** 2)
+            # fast outranks unit: the video gate refuses a cue over 20 characters a second (T2, hard), and a
+            # break inside a unit is a soft T3 note. With unit first, the December 18th edition's "Industry members
+            # at a Barcelona" read at 20.7 a second and both cuts were refused.
+            return (unfit, short, fast, unit, loose, 1, len(txt) ** 2)
 
         best: list = [None] * (n + 1)
         best[0] = ((0,) * 7, [])

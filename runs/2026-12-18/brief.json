@@ -1,0 +1,431 @@
+{
+ "film_id": "texas-2026-12-18",
+ "date": "2026-12-18",
+ "edition": "solar-line-1218",
+ "title": "The last step is human",
+ "playbook": {
+  "path": "docs/video/PLAYBOOK.md",
+  "sha256": "61e15ec3ba676c65ae4b34a522455bad687fd19c1cd5f43f6326bd0ae9b32965"
+ },
+ "proposition": "Near Barry in Navarro County, Terabase's Terafab line builds solar tables in the open field with robot arms, an AI-assisted inspection and a digital twin, and sends them out on rovers about every two minutes by its own count, but on that part of the 457 megawatt farm a crew still sets every table on its supports, the industry expects automation to cut jobs, and the robots for that last step are still being built.",
+ "proposition_claims": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7",
+  "c11",
+  "c16",
+  "c18"
+ ],
+ "viewer": "A Texan in a phone feed, sound on or off, who knows a solar farm as rows of panels seen from a highway and assumes either that people bolt every panel by hand or that robots already do all of it. Some work construction or know someone who does, and hear 'automation' as a threat to a crew's paycheck. They should leave knowing that on part of one Navarro County farm a field factory assembles the tables and an AI checks each one, that the speed figure is the company's own, that a person still sets every table down, that the industry expects drastic job cuts to come with automation, and that even the company says the outdoor step is hard.",
+ "stake": "The crew who unload and set each table (c6) are the ones the industry's forecast of 45% to 75% automation by 2030 and possible drastic job cuts is about (c11), and Terabase is developing robots for their step (c16). The script names them in line 7 ('the crew'), line 8 ('job cuts') and line 10 ('the last step is human', 'your crew') (S3).",
+ "payoff_frame": "The same crew member from frame 0, her orange gloves on the frame of the glass table she has just set on its posts, looking down a finished row of tables across flat black Blackland clay to the horizon, on 'human' at 52.33 s, held as the one long hold (R3) through the ask. The next rover is rolling out of the mist toward her as at frame 0, so the last frame loops to the first (L1, L2) and the throughline table ends in its last state, set by hand in a finished row.",
+ "hook_question": "Why is a factory parked in a field near Barry?",
+ "hook_answered_at_s": 12.38,
+ "timing_status": "PROVISIONAL. out/dispatch/vo_script.txt was edited at 05:32:52 UTC, after vo.wav (05:23:38) and words.json (05:24:17) were made, and lines 3, 4, 8 and 9 now differ from the recorded take. Every second in this brief is read from that pre-edit take and must be re-read from the new words.json once the edited script is voiced.",
+ "hook_answer": {
+  "first_answer_s": 4.87,
+  "first_answer_words": "It's Terafab, building part of a 457 megawatt solar farm",
+  "first_answer_claims": [
+   "c2",
+   "c1"
+  ],
+  "answered_at_s": 12.38,
+  "answered_words": "Torque tubes roll in. Robots mount the glass panels onto them",
+  "answered_claims": [
+   "c3",
+   "c24"
+  ],
+  "answer": "The field line is Terafab, which builds part of the 457 MW Tormes Solar farm (c1, c2) by assembling solar tables on site, robots mounting glass panels onto steel torque tubes (c3, c24). The board's hook 'Why is a factory parked in a field?' is the same question."
+ },
+ "mandatories": [
+  {
+   "id": "m1",
+   "rule": "H1 H2 H3 H4 H7 H8",
+   "text": "Frame 0 is the finished hook image, already moving: the rover carrying a finished glass table toward the crew member's orange gloves on black clay, the field line behind. The first voice word must start by 0.3 s (H2). The pre-edit take started at 0.34 s, so the re-voice is checked against it. Place is in voice by 1.99 s ('Barry', 'Navarro County'); 'factory' lands at 3.06 s, so the stake H3 needs by 3.0 s is the crew member whose step the film is about, in picture from frame 0, plus the place tag. A visual change by 1.5 s. Nothing in the first 3 s is off the hook."
+  },
+  {
+   "id": "m2",
+   "rule": "H5, P2, P5",
+   "text": "The hook is answered in picture as well as voice: the field line named on 'Terafab' (5.35 s) and robot arms laying glass onto a steel tube on 'glass panels' (about 13.5 s on the pre-edit take). The AI inspection is the board's hero, the yellow bracket closing over the table on 'checks' (17.02 s), shown as what it does to the table, never as a brain, a chat window or a face on a machine."
+  },
+  {
+   "id": "m3",
+   "rule": "claims cautions, P4",
+   "text": "Terafab covers only PART of Tormes (c2). No picture or label suggests robots build the whole 457 MW farm. 457 MW is DC (c18), print it only as '457 MW' or '457 MWdc', attributed. Tormes and Matrix Renewables are not said, so if printed they come only from c1 and c2."
+  },
+  {
+   "id": "m4",
+   "rule": "claims cautions, P4",
+   "text": "About two minutes is Terabase's own figure for continuous operation (c4), attributed on screen as Terabase's and printed as the quote spells it ('TWO MINUTES', with 'about'). Never printed or said: 20 MW per week (c8), doubled labor productivity (c12), four hour setup (c13), 450 jobs (c19), 40 MW or Arizona (c17), First Solar, Nextpower or Solv Energy (c14, c15), 24/7 (c20). No date implies the summit or the CEO quote is this week's news."
+  },
+  {
+   "id": "m5",
+   "rule": "claims cautions, P4, P7",
+   "text": "The rovers are autonomous vehicles (c5): no driver in a cab, no remote, no joystick, never 'remote controlled'. Full autonomy is an expectation with no timeline (c21), so nothing claims it is fully driverless today beyond c5's label. No picture shows a Terafab machine failing, stuck or broken at Tormes; 'outdoor robotics is hard' (c22) is the CEO's general statement and is drawn as the difficulty of the outdoor step, never as a reported incident."
+  },
+  {
+   "id": "m6",
+   "rule": "claims cautions, P4, the Dec 16 modal lesson",
+   "text": "Line 8 keeps c11's modal in voice ('which could mean drastic job cuts', source 'which could result in'). The picture and any label keep it too: any job cuts text reads 'COULD' and is marked as the whole solar industry at a Barcelona summit, never Tormes, never this crew losing a job. 45% to 75% and 2030 print as c11 has them. The crew member reacts to the forecast, she is never shown fired, walking off or replaced."
+  },
+  {
+   "id": "m7",
+   "rule": "claims cautions, C1, C2, P7",
+   "text": "Workers still unload and set every table (c6). People do that work with their hands on line 7 ('unloads' 30.97 s, 'sets' 31.89 s) and on the payoff. The robots for that step (c16) are in development, drawn as not yet real (a plan, an outline), never working beside her. Line 9 must not reuse November 14th's dashed blueprint arm mirroring her pose (see m10)."
+  },
+  {
+   "id": "m8",
+   "rule": "law one of drawing Texas",
+   "text": "Place is the Blackland Prairie near Barry, Navarro County: flat black clay farmland, open sky, power lines, rows of steel tracker posts. No Hill Country limestone, no West Texas desert or mesquite scrub, no Panhandle, no coast. The Barcelona summit is never drawn as a place in Texas, and no Spanish landmark is drawn."
+  },
+  {
+   "id": "m9",
+   "rule": "law two of drawing Texas, C1, C7, C8, F1",
+   "text": "The crew member is one library person with one role id for the whole film, unnamed, in hi-vis and orange gloves, a construction worker and never a costume. The neighbor at the fence, if kept, is a role the voice must earn (C2) and gets a verb on 'worry'. Matt Campbell is never drawn as a likeness. Every face whole and alive at full size (F1)."
+  },
+  {
+   "id": "m10",
+   "rule": "TEXAS_STANDARD section 3 items 1 and 7, REPEAT risk",
+   "text": "November 14th, 2026 shipped this same project and turn ('Who sets it down', runs/2026-11-14/). It is 34 days back, outside the 30 day rule, so it may run, but it may not look like that film: no rover with a face, no gantry robot with a face, no dashed blueprint robot arm mirroring her moves, no tilting-to-the-sun button. Today's new matter is the industry worry (c11) and the CEO's own doubt (c22), and they get the film's re-engagement beat near the middle (R9)."
+  },
+  {
+   "id": "m11",
+   "rule": "S2, section 7 item 9",
+   "text": "Beat links follow the script: a factory came to the field (1) THEREFORE it builds tables there (2 to 4) THEREFORE rovers carry them out fast (5, 6) BUT a crew still sets each one (7) BUT the industry expects job cuts (8) BUT the robots for that step are hard (9) THEREFORE for now the last step is human (10). Lines 3 to 6 are a process run and must read as one table moving down the line (the throughline), never four AND THEN cards."
+  },
+  {
+   "id": "m12",
+   "rule": "P3, R1, TEXAS_STANDARD section 3 item 1",
+   "text": "Line 8 is the longest stretch (8.27 s on the pre-edit take, and the edit makes it longer with 'Industry members' and 'which could mean'). It needs a new picture on 'Barcelona', on '45' and on 'drastic job cuts' so nothing holds past 3 s. 'Digital twin', 'automation' and 'AI-assisted inspection' each get a concrete image (S6)."
+  }
+ ],
+ "length_s": 57.0,
+ "length_note": "The recorded take runs 0.34 s to 56.36 s (out/dispatch/words.json, 141 words) and vo.wav is 56.52 s, but it voices the pre-edit script. The edited lines 3, 4, 8 and 9 add words ('Software with a digital twin of the site coordinates the line', 'Industry members', 'which could mean'), so the re-voiced film will run about 57 s or more with the tail, cut on 'first?'. That is OVER the band in config/lean_routine.json (seconds_min to seconds_max, which overrides L3's 20 to 35 s default) by about 3 s, and inside L3's 45 to 60 s range only under its 4 to 5 s new-fact condition. On the pre-edit take sentence starts landed at [0.34, 4.87, 10.68, 12.38, 15.14, 18.34, 22.36, 26.21, 30.12, 34.0, 35.72, 43.99, 46.58, 50.52, 53.52], a mean of 3.8 s apart, longest 8.27 s (line 8). Pace was 151 words a minute, under A11's 160 to 185. Audio is never time-stretched, so bringing it into the band means trimming the script before the re-voice. That is the run's call. length_s is the brief's estimate and gets set from the new words.json. L3's 3 s hold is not measured.",
+ "locked": {
+  "script": "out/dispatch/vo_script.txt",
+  "script_sha256": "0ffcf0e5f62bb112b693904321d5c1fdb96696dfc517e0c539db58c5d1656acf",
+  "voice_matches_script": false,
+  "voice_note": "vo.wav and words.json predate the script edit, so they need a re-voice of lines 3, 4, 8 and 9",
+  "words": "out/dispatch/words.json",
+  "voice": "out/dispatch/vo.wav"
+ },
+ "script_trace": [
+  {
+   "line": 1,
+   "start_s_provisional": 0.34,
+   "timing": "text matches the take, time from the pre-edit take",
+   "text": "Near Barry, in Navarro County, the factory came to the field.",
+   "claims": [
+    "c18",
+    "c1",
+    "c3"
+   ],
+   "note": "Barry, about two miles away, c18. Navarro County c1 and c18. 'The factory' is the site assembly line of c3 and the manufacturing execution system of c7, our word for it, see trace_gaps."
+  },
+  {
+   "line": 2,
+   "start_s_provisional": 4.87,
+   "timing": "text matches the take, time from the pre-edit take",
+   "text": "It's Terafab, building part of a 457 megawatt solar farm.",
+   "claims": [
+    "c2",
+    "c1",
+    "c18"
+   ],
+   "note": "Terafab V2 on PART of Tormes, c2 (caution: never the whole farm). 457 MW is the DC rating, c1 and c18. The farm is Tormes Solar, not named in voice."
+  },
+  {
+   "line": 3,
+   "start_s_provisional": 10.68,
+   "timing": "text changed after the take, re-voice",
+   "text": "Torque tubes roll in. Robots mount the glass panels onto them.",
+   "claims": [
+    "c3",
+    "c24"
+   ],
+   "note": "Robotic equipment mounts the modules onto tracker torque tubes, c3. Heavy glass solar panels, c24. 'Roll in' is our picture word, see trace_gaps."
+  },
+  {
+   "line": 4,
+   "start_s_provisional": 15.14,
+   "timing": "text changed after the take, re-voice",
+   "text": "An AI-assisted inspection checks the finished table. Software with a digital twin of the site coordinates the line.",
+   "claims": [
+    "c7",
+    "c23"
+   ],
+   "note": "AI-assisted quality inspection, and an MES that coordinates assembly operations with a digital twin of the project site, c7. Its MES uses AI, c23. 'Table' for assembly, see trace_gaps."
+  },
+  {
+   "line": 5,
+   "start_s_provisional": 22.36,
+   "timing": "text matches the take, time from the pre-edit take",
+   "text": "Robots load it on a rover that carries it to the rows.",
+   "claims": [
+    "c5"
+   ],
+   "note": "After inspection robots load completed assemblies onto autonomous vehicles called rovers, c5. Never remote controlled (caution, c21)."
+  },
+  {
+   "line": 6,
+   "start_s_provisional": 26.21,
+   "timing": "text matches the take, time from the pre-edit take",
+   "text": "Terabase says one comes off the line about every two minutes.",
+   "claims": [
+    "c4"
+   ],
+   "note": "About two minutes per assembly, c4. Terabase's own claim for continuous operation, attributed in voice ('Terabase says'), never a measured Tormes result (caution)."
+  },
+  {
+   "line": 7,
+   "start_s_provisional": 30.12,
+   "timing": "text matches the take, time from the pre-edit take",
+   "text": "Then the crew unloads it and sets it on its supports.",
+   "claims": [
+    "c6"
+   ],
+   "note": "Workers unload the assemblies and install them onto prepositioned tracker supports, c6. Show people doing it (caution)."
+  },
+  {
+   "line": 8,
+   "start_s_provisional": 34.0,
+   "timing": "text changed after the take, re-voice",
+   "text": "The worry is fair. Industry members at a Barcelona summit expect 45 to 75 percent automation by 2030, which could mean drastic job cuts.",
+   "claims": [
+    "c11"
+   ],
+   "note": "Industry members at the Solar Quality Summit in Barcelona expected 45% to 75% automation by 2030, which could result in drastic job cuts, c11. The voice keeps the modal. Industry in general, never about Tormes (caution). 'The worry is fair' is the show's take."
+  },
+  {
+   "line": 9,
+   "start_s_provisional": 43.99,
+   "timing": "text changed after the take, re-voice",
+   "text": "Terabase is building robots for that step too. Even Terabase says outdoor robotics is hard.",
+   "claims": [
+    "c16",
+    "c22"
+   ],
+   "note": "Developing additional robotics to automate the final step in a future version, c16. Terabase's CEO Matt Campbell, 'It's hard to do outdoor robotics', c22."
+  },
+  {
+   "line": 10,
+   "start_s_provisional": 50.52,
+   "timing": "text matches the take, time from the pre-edit take",
+   "text": "For now, the last step is human. Which job on your crew would you hand to a robot first?",
+   "claims": [
+    "c6",
+    "c16"
+   ],
+   "note": "Workers still set every table, c6, until the future version of c16. The question is the ask, no fact."
+  }
+ ],
+ "trace_gaps": [
+  "Line 1 'the factory': no quote calls Terafab a factory. It is our word for c3's 'site assembly line' and c7's manufacturing execution system. 'Came to the field' pictures assembly on site.",
+  "Line 3 'roll in': no quote says how the torque tubes reach the line. Draw them arriving at the line, never as a sourced delivery method. That the tubes are steel is in c24's claim text and the November 14th run's fetched Terabase quote ('steel torque tubes', runs/2026-11-14/claims.json c17), not in today's c24 quote.",
+  "Lines 4, 5, 7 'table' and 'it': the sources say assembly. pv magazine also says 'assembled PV tables' (runs/2026-11-14/claims.json c6, same article as c2).",
+  "Line 4 'coordinates the line': c7 says the MES coordinates assembly operations with a digital twin of the project site. The same article also lists material flows, quality inspections and transportation (runs/2026-11-14/claims.json c19).",
+  "Line 5 'carries it to the rows': today's c5 quote stops at 'known as rovers'. The same article goes on 'which transport them to designated locations in the solar field' (runs/2026-11-14/claims.json c5).",
+  "Line 8 'expect': c11 says industry members 'said they expected'. The summit was the Solar Quality Summit, which pv-tech dated as 'last month' with no month the claims hold, so no date is printed.",
+  "Line 8 'The worry is fair' and line 10 'the last step is human' are the show's take, not sourced facts.",
+  "Line 9 'Even Terabase says': c22's quote is the CEO's own sentence. The claim text names him as Matt Campbell, Terabase's CEO, in pv magazine on April 3rd, 2026. 'Building robots for that step' is c16's 'developing additional robotics'."
+ ],
+ "sources": [
+  "https://cleantechnica.com/2026/12/16/ai-robots-solar-farms-fast-construction-worker-safety/",
+  "https://pv-magazine-usa.com/2026/11/12/spanish-ipp-deploys-automated-solar-installation-platform-at-457-mw-texas-project/",
+  "https://www.prnewswire.com/news-releases/matrix-renewables-and-solv-energy-break-ground-on-457mwdc-tormes-solar-project-in-navarro-county-texas-302784392.html",
+  "https://www.pv-magazine.com/2026/04/03/terabase-energy-advances-automated-pv-construction-with-robotics-ai-tools/",
+  "https://www.pv-tech.org/terabase-completes-testing-terafab-v2-technology-ready-commercial-sales/",
+  "https://www.terabase.energy/resources/terabase-energys-next-generation-terafab-completes-field-testing-ready-for-deployment"
+ ],
+ "cautions": [
+  "Two minutes per assembly, 20 MW per week and doubled labor productivity are Terabase's own claims, for continuous operation, not measured results at Tormes.",
+  "Terafab covers only part of Tormes. Never suggest robots build the whole 457 MW.",
+  "Never call the rovers remote-controlled. Full autonomy is still an expectation with no timeline.",
+  "Workers still unload and set every table. Show people doing that work.",
+  "450 jobs is construction overall, never jobs saved or lost.",
+  "The job cuts forecast is from a Barcelona summit about solar automation in general, not about Tormes.",
+  "457 MW is the DC rating."
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Matrix Renewables' Tormes Solar project is 457 MW and sits in Navarro County, Texas.",
+   "source": "https://pv-magazine-usa.com/2026/11/12/spanish-ipp-deploys-automated-solar-installation-platform-at-457-mw-texas-project/",
+   "quote": "Spain-based independent power producer (IPP) Matrix Renewables is deploying Terafab V2, ... at part of its 457 MW Tormes Solar project in Navarro County, Texas.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c2",
+   "text": "Matrix is using Terabase Energy's Terafab V2 on part of the Tormes project.",
+   "source": "https://pv-magazine-usa.com/2026/11/12/spanish-ipp-deploys-automated-solar-installation-platform-at-457-mw-texas-project/",
+   "quote": "Matrix Renewables is using Terabase Energy's Terafab V2 automated construction platform at part of its 457 MW Tormes Solar project",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c3",
+   "text": "On the site assembly line, robotic equipment mounts the modules onto tracker torque tubes.",
+   "source": "https://pv-magazine-usa.com/2026/11/12/spanish-ipp-deploys-automated-solar-installation-platform-at-457-mw-texas-project/",
+   "quote": "robotic equipment mounts the modules onto tracker torque tubes.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c4",
+   "text": "Terabase cites a production cycle of about two minutes per assembly.",
+   "source": "https://pv-magazine-usa.com/2026/11/12/spanish-ipp-deploys-automated-solar-installation-platform-at-457-mw-texas-project/",
+   "quote": "a production cycle of approximately two minutes per assembly",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c5",
+   "text": "After inspection, robots load the finished assemblies onto autonomous vehicles called rovers.",
+   "source": "https://pv-magazine-usa.com/2026/11/12/spanish-ipp-deploys-automated-solar-installation-platform-at-457-mw-texas-project/",
+   "quote": "Following inspection, robotic equipment loads the completed assemblies onto autonomous vehicles, known as rovers,",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c6",
+   "text": "Workers still unload the assemblies and set them onto tracker supports.",
+   "source": "https://pv-magazine-usa.com/2026/11/12/spanish-ipp-deploys-automated-solar-installation-platform-at-457-mw-texas-project/",
+   "quote": "Workers then unload the assemblies and install them onto prepositioned tracker supports.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c7",
+   "text": "Terafab V2 uses AI-assisted quality inspection, a manufacturing execution system and a digital twin of the site.",
+   "source": "https://pv-magazine-usa.com/2026/11/12/spanish-ipp-deploys-automated-solar-installation-platform-at-457-mw-texas-project/",
+   "quote": "combines robotic assembly, AI-assisted quality inspection and autonomous vehicles ... incorporates a manufacturing execution system (MES) to coordinate assembly operations ... with a digital twin of the project site ... AI-assisted tools support workflow optimization and the coordination of automated equipment.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c8",
+   "text": "Terabase says each line could reach around 20 MW per week under continuous operation.",
+   "source": "https://pv-magazine-usa.com/2026/11/12/spanish-ipp-deploys-automated-solar-installation-platform-at-457-mw-texas-project/",
+   "quote": "each line could achieve an output of around 20 MW per week under continuous operating conditions.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c10",
+   "text": "Terabase pitches Terafab against workforce shortages, schedule risk, rising costs and extreme heat.",
+   "source": "https://www.terabase.energy/resources/terabase-energys-next-generation-terafab-completes-field-testing-ready-for-deployment",
+   "quote": "exposing projects to workforce shortages, schedule risk, and rising costs ... improving jobsite safety and enabling sustained operations in extreme heat",
+   "source_type": "company"
+  },
+  {
+   "id": "c11",
+   "text": "Industry members at a Barcelona summit expected 45% to 75% automation by 2030 and said it could bring drastic job cuts.",
+   "source": "https://www.pv-tech.org/terabase-completes-testing-terafab-v2-technology-ready-commercial-sales/",
+   "quote": "At the Solar Quality Summit in Barcelona last month, industry members said they expected their operations to be between 45% and 75% automated by 2030, which could result in drastic job cuts over the next five years.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c12",
+   "text": "Terabase claims its approach can double labor productivity, with output depending on site conditions.",
+   "source": "https://pv-magazine-usa.com/2026/11/12/spanish-ipp-deploys-automated-solar-installation-platform-at-457-mw-texas-project/",
+   "quote": "The company claims its automated construction approach can double labor productivity compared with conventional utility-scale PV installation methods ... Actual output depends on project configuration, equipment utilization and site conditions.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c13",
+   "text": "The Terafab line can be moved and set up in about four hours.",
+   "source": "https://pv-magazine-usa.com/2026/11/12/spanish-ipp-deploys-automated-solar-installation-platform-at-457-mw-texas-project/",
+   "quote": "can be moved and set up in approximately four hours",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c14",
+   "text": "Terafab V2 is currently optimized for First Solar Series 7 modules and Nextpower trackers.",
+   "source": "https://pv-magazine-usa.com/2026/11/12/spanish-ipp-deploys-automated-solar-installation-platform-at-457-mw-texas-project/",
+   "quote": "It is currently optimized for First Solar Series 7 modules and Nextpower trackers",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c15",
+   "text": "Solv Energy, based in California, is the engineering, procurement and construction contractor.",
+   "source": "https://pv-magazine-usa.com/2026/11/12/spanish-ipp-deploys-automated-solar-installation-platform-at-457-mw-texas-project/",
+   "quote": "California-based Solv Energy is serving as an engineering, procurement and construction (EPC) contractor on the project.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c16",
+   "text": "Terabase is developing more robotics to automate the final installation step in a future version.",
+   "source": "https://pv-magazine-usa.com/2026/11/12/spanish-ipp-deploys-automated-solar-installation-platform-at-457-mw-texas-project/",
+   "quote": "Terabase has said it is developing additional robotics to automate this step in a future version of the platform.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c17",
+   "text": "The first-generation Terafab installed about 40 MW, including 17 MW of a 225 MW project in Arizona.",
+   "source": "https://pv-magazine-usa.com/2026/11/12/spanish-ipp-deploys-automated-solar-installation-platform-at-457-mw-texas-project/",
+   "quote": "Terabase said the first-generation Terafab platform had been used to install approximately 40 MW ... using the system to build 17 MW of a 225 MW solar project in Arizona",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c18",
+   "text": "Tormes is 457MWdc, about two miles southeast of Barry, built by TPG Rise-backed Matrix Renewables.",
+   "source": "https://www.prnewswire.com/news-releases/matrix-renewables-and-solv-energy-break-ground-on-457mwdc-tormes-solar-project-in-navarro-county-texas-302784392.html",
+   "quote": "will be a 457MWdc photovoltaic solar facility ... located in Navarro County, approximately two miles southeast of Barry ... Matrix Renewables, the TPG Rise-backed global renewable platform",
+   "source_type": "company"
+  },
+  {
+   "id": "c19",
+   "text": "Construction of Tormes is expected to support about 450 jobs, after a groundbreaking on May 19.",
+   "source": "https://www.prnewswire.com/news-releases/matrix-renewables-and-solv-energy-break-ground-on-457mwdc-tormes-solar-project-in-navarro-county-texas-302784392.html",
+   "quote": "support approximately 450 jobs ... on May 19",
+   "source_type": "company"
+  },
+  {
+   "id": "c20",
+   "text": "Matrix calls the Tormes deployment a proof of concept for around-the-clock automated solar construction.",
+   "source": "https://cleantechnica.com/2026/12/16/ai-robots-solar-farms-fast-construction-worker-safety/",
+   "quote": "The deployment at Tormes Solar represents a pioneering proof of concept for 24/7 automated solar construction,",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c21",
+   "text": "Terabase expects its rovers to run fully autonomously soon but gave no timeline.",
+   "source": "https://www.pv-tech.org/terabase-completes-testing-terafab-v2-technology-ready-commercial-sales/",
+   "quote": "The company also said that it expects its rovers to be able to operate \"fully autonomously soon\" but did not provide further details of this timeline.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c22",
+   "text": "Terabase's CEO Matt Campbell said outdoor robotics is hard.",
+   "source": "https://www.pv-magazine.com/2026/04/03/terabase-energy-advances-automated-pv-construction-with-robotics-ai-tools/",
+   "quote": "It's hard to do outdoor robotics.",
+   "source_type": "journalism"
+  },
+  {
+   "id": "c23",
+   "text": "Terabase describes Terafab V2 as a physical AI system whose MES uses AI to run the build.",
+   "source": "https://www.terabase.energy/resources/terabase-energys-next-generation-terafab-completes-field-testing-ready-for-deployment",
+   "quote": "Terafab V2 is a physical AI system that uses advanced robotics ... Terafab's Manufacturing Execution System (MES) uses AI",
+   "source_type": "company"
+  },
+  {
+   "id": "c24",
+   "text": "Terafab removes manual lifting of heavy glass solar panels and steel.",
+   "source": "https://www.terabase.energy/resources/terabase-energys-next-generation-terafab-completes-field-testing-ready-for-deployment",
+   "quote": "heavy glass solar panels",
+   "source_type": "company"
+  }
+ ],
+ "claims_used_in_script": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7",
+  "c11",
+  "c16",
+  "c18",
+  "c22",
+  "c23",
+  "c24"
+ ]
+}
