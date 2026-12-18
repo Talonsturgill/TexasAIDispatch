@@ -1,0 +1,231 @@
+{
+ "video": "out/dispatch/film.mp4",
+ "kind": "main",
+ "video_sha256": "85fd2fe1a352bb482176abeb3d7323b4bc06a4f38986e4a7342d5e9df1925502",
+ "plan_sha256": "87d803b866d404d189dcd872321545f4741ad35873e85b8e94d1c2026267f266",
+ "score": 51,
+ "verdict": "hold",
+ "hard_fails": [
+  "H1: frame 0 (re-extracted, r3_f0.jpg) is still the title banner typing 'Why|' with a cursor, not a finished image",
+  "H3: by 3.0s the words are only 'Near Barry, in Navarro County, the factory came to the field', with no who, number or consequence; the stake (job cuts) first lands at 39.28s",
+  "T4: every yellow label still starts at x=58 on the 1080 frame, left of the 120 safe edge (re-measured at 37.12s; also t008.54 'PV MAGAZINE SAYS 457 MW', t026.69, t043.38, t053.38)",
+  "T5: the forecast note 'Not this site' is set at 46 px (coordinator's figure, seen at t037.00), under the 48 px floor; render.json still has text [], so the gate can't measure labels",
+  "detector-1: c6 'Robots mount the glass panels onto them' (t013.88) is still cole standing under a 'ROBOTS MOUNT GLASS' tag, with no arm and no glass; c20 'outdoor robotics is hard' (t045.77) is the rancher standing, with no rover and no ruts",
+  "detector-2 / C2: c14 'the crew unloads it' in 3D (t029.45, t030.67, direct frame at 30.20s) is cole and the rancher standing with no rover and no table, hands on hips; c15 'sets it on its supports' (t031.50) is a face close-up. The drawn s7-o (t029.04) now puts the crew at the rover's edges, but the 3D shot that follows contradicts it"
+ ],
+ "items": {
+  "characters_act_the_words": {
+   "yes": false,
+   "evidence": "Only the drawn s7-o improved: at t029.04 the crew grip the rover table. The 3D crew shot s7-a (t029.45, t030.67) still shows two people standing with no table, s7-b (t031.50) is a face, and s3-c (t013.88) shows no robot or glass."
+  },
+  "no_slideshow_feel": {
+   "yes": false,
+   "evidence": "The cut still alternates posed 3D characters standing on a purple plane with flat grey diagrams under one yellow tag style (t008.54, t013.88, t045.77, t051.53). 21 of 30 cuts are 'cut on action', many on actions that don't render."
+  },
+  "frames_look_right": {
+   "yes": false,
+   "evidence": "Labels collide with things: the forecast tag's leader line cuts through 'SOLAR' (t037.00), 'THE CREW SETS IT' sits across cole's chest (t030.67), 'ROBOTS MOUNT GLASS' crosses her shoulder (t013.88), and 'YOUR CREW, YOUR CALL' covers the rancher's hand (t051.53). Labels still start at x=58."
+  },
+  "look_not_flat": {
+   "yes": false,
+   "evidence": "Lit 3D sunset shots (t003.29, t045.77) alternate with flat, unlit grey vector diagrams for about half the film (t011.62, t017.06, t022.68, t043.38, t053.38), so there are two idioms and no shared light."
+  },
+  "humans_not_deformed": {
+   "yes": false,
+   "evidence": "Faces are whole and sharp (t031.50, t040.49, t049.42), so F1 is clear. Bodies are not: cole's right hand at her hip is a shredded, torn shape at t013.88, and the rancher's shirt and arm balloon into a malformed torso at t051.53."
+  },
+  "reels_readable_pace": {
+   "yes": true,
+   "evidence": "Captions are 2 lines at 64 px, one phrase per chunk with the spoken word underlined, and inside the caption band (t003.29, t026.69, t045.77). They stay readable at the 146 wpm read."
+  },
+  "illustrated_not_template": {
+   "yes": false,
+   "evidence": "Every field shot reuses one sunset plate of desert hills and mesas over a purple plane (t008.54, t030.67, t045.77), not flat Blackland Prairie black clay, which breaks the first law for Navarro County. Every diagram uses the same top-left yellow tag."
+  }
+ },
+ "frames_seen": [
+  "out/dispatch/watch/sheet.jpg",
+  "out/dispatch/watch/t008.54.jpg",
+  "out/dispatch/watch/t013.88.jpg",
+  "out/dispatch/watch/t026.69.jpg",
+  "out/dispatch/watch/t029.04.jpg",
+  "out/dispatch/watch/t029.45.jpg",
+  "out/dispatch/watch/t030.67.jpg",
+  "out/dispatch/watch/t031.50.jpg",
+  "out/dispatch/watch/t037.00.jpg",
+  "out/dispatch/watch/t043.38.jpg",
+  "out/dispatch/watch/t045.77.jpg",
+  "out/dispatch/watch/t051.53.jpg",
+  "out/dispatch/watch/t053.38.jpg",
+  "/tmp/claude-0/-home-user/72288bdf-28e7-59aa-8695-48ee74d1856f/scratchpad/r3_f0.jpg",
+  "/tmp/claude-0/-home-user/72288bdf-28e7-59aa-8695-48ee74d1856f/scratchpad/r3_c3712.png",
+  "/tmp/claude-0/-home-user/72288bdf-28e7-59aa-8695-48ee74d1856f/scratchpad/r3_t30.20.jpg"
+ ],
+ "rubric_source": "docs/video/PLAYBOOK.md section 8 (sha256 61e15ec3ba676c65ae4b34a522455bad687fd19c1cd5f43f6326bd0ae9b32965), hard fails list and scored items",
+ "scored_items": [
+  {
+   "item": "hook test four questions",
+   "points": 8,
+   "yes": false,
+   "evidence": "Q2 fails: nothing in 0 to 3s names a stake for a Texan"
+  },
+  {
+   "item": "concrete noun in hook line",
+   "points": 3,
+   "yes": true,
+   "evidence": "'Navarro County', 'factory', 'field' in c1 to c2"
+  },
+  {
+   "item": "question answered at named second",
+   "points": 3,
+   "yes": true,
+   "evidence": "hook_answered_at_s 12.83, 'Robots mount the glass panels' at 12.36"
+  },
+  {
+   "item": "first visual change by 1.5s",
+   "points": 3,
+   "yes": true,
+   "evidence": "title types on and rover moves, open_motion 6.74"
+  },
+  {
+   "item": "nothing off-hook in first 3s",
+   "points": 3,
+   "yes": true,
+   "evidence": "title, rover, crew and cole all serve the hook"
+  },
+  {
+   "item": "every link BUT or THEREFORE",
+   "points": 5,
+   "yes": true,
+   "evidence": "b1 to b6 links THEREFORE, THEREFORE, BUT, BUT, BUT, THEREFORE"
+  },
+  {
+   "item": "stake line present",
+   "points": 3,
+   "yes": true,
+   "evidence": "c18 'That could mean drastic job cuts.'"
+  },
+  {
+   "item": "one new fact per sentence",
+   "points": 3,
+   "yes": true,
+   "evidence": "script read, no preview lines"
+  },
+  {
+   "item": "key idea three metaphors",
+   "points": 4,
+   "yes": true,
+   "evidence": "key_idea_metaphors has 3 candidates, chosen and why"
+  },
+  {
+   "item": "every shot adds beyond its words",
+   "points": 6,
+   "yes": false,
+   "evidence": "t013.94, t029.51, t031.55, t045.82 show standing people under the words, not the act"
+  },
+  {
+   "item": "no line over 3s without change",
+   "points": 4,
+   "yes": true,
+   "evidence": "longest shot 3.22s (s4-a)"
+  },
+  {
+   "item": "one signal per key word",
+   "points": 3,
+   "yes": false,
+   "evidence": "karaoke underline + tag pop + point on the same word, e.g. 'Terafab' at 5.35s (t005.70)"
+  },
+  {
+   "item": "adjacent pairs carry meaning",
+   "points": 4,
+   "yes": true,
+   "evidence": "stopwatch then rancher brows (t026.69 to t027.46), forecast plate then worried face (t037.12 to t040.55)"
+  },
+  {
+   "item": "sound-off passes with ease",
+   "points": 3,
+   "yes": false,
+   "evidence": "muted, the human last step is only small drawn figures at 29.04s and a tag; the 3D shots show standing"
+  },
+  {
+   "item": "verb, objective, obstacle make sense",
+   "points": 5,
+   "yes": false,
+   "evidence": "the listed verbs (lifts, seats, leans) are not performed in the cut"
+  },
+  {
+   "item": "entrances E1 to E6 fit",
+   "points": 3,
+   "yes": true,
+   "evidence": "all E1, characters already in frame mid-shot"
+  },
+  {
+   "item": "recurring character used only for job",
+   "points": 3,
+   "yes": false,
+   "evidence": "cole's card job is 'the human last step', but in 3D she never sets a table; she points, nods and stands"
+  },
+  {
+   "item": "moving holds, one focal motion",
+   "points": 4,
+   "yes": false,
+   "evidence": "C11: point, TERAFAB V2 tag and caption highlight all peak on 'Terafab' at 5.35s"
+  },
+  {
+   "item": "shot lengths vary with named payoff hold",
+   "points": 4,
+   "yes": false,
+   "evidence": "payoff hold s10-a 2.47s is shorter than s4-a 3.22s and s3-a 3.05s; plan concedes it"
+  },
+  {
+   "item": "half of cuts carry something",
+   "points": 4,
+   "yes": true,
+   "evidence": "plan carry_into_next_cut names eyeline, held anchor, match or sound bridge on 26 of 30"
+  },
+  {
+   "item": "at most 1 in 4 ambient-only",
+   "points": 4,
+   "yes": false,
+   "evidence": "about 8 of 30 shots are a standing figure under drift (s1-b, s3-c, s5-b, s7-a, s8-a, s9-b, s10-b, s10-e)"
+  },
+  {
+   "item": "J or L cuts at scene changes",
+   "points": 3,
+   "yes": true,
+   "evidence": "mockingbird and wind lead by 0.2s at the 4 scene changes (32.94, 41.87, 47.24, 52.01)"
+  },
+  {
+   "item": "effects 4 to 8 per 45s with reason",
+   "points": 4,
+   "yes": false,
+   "evidence": "20 sfx events in 54.7s (mix.json), 16.5 per 45s"
+  },
+  {
+   "item": "music edits on downbeats and real ending",
+   "points": 3,
+   "yes": true,
+   "evidence": "mix.json: bed backtimed to end on the last frame, fade-in 0.167s"
+  },
+  {
+   "item": "voice pace 160 to 185 with payoff pause",
+   "points": 3,
+   "yes": false,
+   "evidence": "130 words over 0.26 to 53.74s = 146 wpm; pause before c21 is 0.50s"
+  },
+  {
+   "item": "loops to frame 0",
+   "points": 3,
+   "yes": true,
+   "evidence": "t053.42 rover and back-view crew in the flat idiom echo frame 0"
+  },
+  {
+   "item": "length within L3",
+   "points": 2,
+   "yes": false,
+   "evidence": "54.67s, over 35s default with no 3s-hold data at 70%"
+  }
+ ],
+ "judge_note": "Round 3. WARNING: out/dispatch/watch/ and watch-pinterest/ mix 49 fresh frames (07:51) with 46 stale frames from a 06:28 render, because watch_frames never clears the folder and the beat times shifted. The sheet includes the stale ones. This review uses only fresh frames and direct extracts from this file. Rounds 1 and 2 opened some stale frames (t013.94, t029.51, t031.55, t037.12, t043.43, t045.82, t051.57, t053.42). The fresh frames of those shots confirm the same defects. What changed: the source now sits inside the label, so the em-dash sublines are gone (t026.69, t037.00, t043.38); the forecast note reads 'Not this site'; the drawn crew grip the rover table (t029.04); cole looks worried on 'cuts' (t041.22). No hard fail or scored item flipped, so the score is unchanged. Judge is on the same model family as the director, since no other is available. Main and Pinterest compared in both orders: all 95 frames are pixel-identical.",
+ "round": 3
+}
