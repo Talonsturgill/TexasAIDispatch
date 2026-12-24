@@ -1,0 +1,3544 @@
+{
+  "date": "2026-12-24",
+  "title": "The lie in the report",
+  "topic": "In Hays County, eight sheriff's deputies tried Axon's Draft One, which turns body camera audio into a draft report that hides a planted absurd sentence so the deputy has to read it, and after the district attorney's office raised concerns the report writer was dropped.",
+  "tone": "explainer",
+  "hook": "Somewhere in this report is a lie.",
+  "beat": "public-safety",
+  "episode": "report-lie-1224",
+  "entities": [
+    "Hays County Sheriff's Office",
+    "Axon",
+    "Draft One",
+    "Hays County",
+    "San Marcos",
+    "Kyle"
+  ],
+  "treatment": {
+    "logline": "The software that writes a Hays County deputy's report hides a lie in it on purpose, and the fight was over who should write the first draft.",
+    "cold_open": "Night inside a patrol car. A gloved hand clicks the body camera into its dock, cyan text pours down the dash laptop, and one sentence flares pink.",
+    "turn": "The prosecutor's worry is memory, not reading, and after the DA's concerns Draft One is dropped.",
+    "button": "The same laptop, a blank page, gloved hands typing the first line, and the camera pulls back to a pencil wizard on a sticky note on the dash."
+  },
+  "hero": {
+    "name": "the self-writing report",
+    "why": "the draft fills itself from body camera audio, leaves blanks and hides one absurd sentence; no film has drawn a document that sets its own trap"
+  },
+  "art": {
+    "world": "Hays County in Central Texas, between San Marcos and Kyle, on a night during the sheriff's office's three-month Draft One trial, inside a parked patrol car lit only by the dash laptop, then by day in the old courthouse's commissioners courtroom in September",
+    "palette": {
+      "paper": "#efe9dc",
+      "ink": "#141a24",
+      "accent": "#e5397b",
+      "accent2": "#7cc6d4",
+      "shade": "#3c4660",
+      "sky": "#1d2638",
+      "ground": "#2a2a30"
+    },
+    "palette_jobs": {
+      "accent": "the planted lie and nothing else: the sentence that flares, the suspicious wizard, the gloved finger that catches it, the pencil wizard on the sticky note",
+      "accent2": "the machine's draft: the laptop glow, the waveform, the transcript and the report text pouring in"
+    },
+    "plate": "index",
+    "type": "serif",
+    "light": "night",
+    "texture": "grain",
+    "lead": {
+      "name": "the self-writing report",
+      "is": "the draft police report on the patrol car's dash laptop that fills itself in from body camera audio, leaves blanks for the deputy, and hides one absurd sentence on purpose",
+      "stands_for": "Axon Draft One, shown only by what pours onto the page, the blanks it leaves and the lie it plants"
+    },
+    "signature_shot": "in the dark car the cyan draft pours down the laptop, one line about a victim with superpowers and a suspicious wizard flares pink and reflects in the windshield, and a gloved fingertip lands on it"
+  },
+  "ask": "Who should write the first draft of a police report, the deputy or software?",
+  "throughline": {
+    "object": "the report on the dash laptop",
+    "states": [
+      {
+        "scene_id": "s1",
+        "state": "streaming machine text with one line flaring pink"
+      },
+      {
+        "scene_id": "s3",
+        "state": "a draft with blank boxes"
+      },
+      {
+        "scene_id": "s6",
+        "state": "the wizard line struck through and the draft signed"
+      },
+      {
+        "scene_id": "s8",
+        "state": "stamped DROPPED"
+      },
+      {
+        "scene_id": "s10",
+        "state": "a blank page typed by hand"
+      }
+    ]
+  },
+  "fingerprint": {
+    "pov": "the deputy's shoulder in a dark patrol car, then the courtroom floor",
+    "layout": "a glowing screen low in a dark frame",
+    "hero_treatment": "a page that types itself and flares one pink line",
+    "palette": "night navy with laptop cyan and one hot pink"
+  },
+  "music": {
+    "track": "thinking_music"
+  },
+  "wall_views": [
+    "car",
+    "dock",
+    "draft",
+    "clock",
+    "lie",
+    "sign",
+    "memory",
+    "dropped",
+    "blank"
+  ],
+  "credits": "TEXAS AI DOCKET\nSOURCES\nKUT, September 30th\nCommunity Impact\nFox 7 Austin\nCBS Austin\nAxon\nSpectrum News\nILLUSTRATION\nOriginal authored drawings\nMUSIC\n\"Thinking Music\" by Kevin MacLeod (incompetech.com) - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) - trimmed and synced to picture",
+  "scenes": [
+    {
+      "id": "s1",
+      "county": "Hays",
+      "region": "hill_country",
+      "interior": true,
+      "mechanism": false,
+      "vo": "Somewhere in this report is a lie, planted on purpose.",
+      "vo_claims": [
+        "c7",
+        "c8"
+      ],
+      "visual_events": [
+        {
+          "id": "s1-dock",
+          "at": 0.0,
+          "duration_s": 1.2,
+          "sound": "seatbelt_latch",
+          "draw": {
+            "subject": "a gloved hand",
+            "action": "clicks the body camera into its dash dock as cyan text starts pouring down the laptop",
+            "emotion": "tired shoulders slump"
+          },
+          "at_s": 0.0
+        },
+        {
+          "id": "s1-flare",
+          "at_phrase": "a lie",
+          "duration_s": 1.4,
+          "sound": "warning_bloom",
+          "draw": {
+            "subject": "one sentence",
+            "action": "flares pink in the middle of the pouring draft and reflects in the windshield"
+          },
+          "at_s": 1.72
+        }
+      ],
+      "start_s": 0.0,
+      "duration_s": 4.18,
+      "planes": []
+    },
+    {
+      "id": "s2",
+      "county": "Hays",
+      "region": "hill_country",
+      "interior": true,
+      "mechanism": false,
+      "vo": "Eight Hays County deputies tried Axon's Draft One for three months.",
+      "vo_claims": [
+        "c1",
+        "c2"
+      ],
+      "visual_events": [
+        {
+          "id": "s2-eight",
+          "at_phrase": "Eight Hays County",
+          "duration_s": 1.6,
+          "label": "EIGHT DEPUTIES · PER KUT",
+          "draw": {
+            "subject": "eight dash laptops",
+            "action": "light up one after another across a dark lot of patrol cars"
+          },
+          "sound": "field_marker",
+          "at_s": 0.18
+        },
+        {
+          "id": "s2-months",
+          "at_phrase": "three months",
+          "duration_s": 0.88,
+          "label": "3-MONTH TRIAL",
+          "draw": {
+            "subject": "a trial calendar",
+            "action": "flips three month pages on the dash"
+          },
+          "sound": "paper_photo_slide",
+          "at_s": 3.87
+        }
+      ],
+      "start_s": 4.18,
+      "duration_s": 4.75,
+      "planes": []
+    },
+    {
+      "id": "s3",
+      "county": "Hays",
+      "region": "hill_country",
+      "interior": true,
+      "mechanism": true,
+      "vo": "Plug in the body camera. The AI transcribes it, asks a few questions, and writes the draft.",
+      "vo_claims": [
+        "c3",
+        "c4"
+      ],
+      "visual_events": [
+        {
+          "id": "s3-audio",
+          "at_phrase": "Plug in",
+          "duration_s": 1.4,
+          "sound": "protocol_upload",
+          "label": "BODY CAMERA AUDIO",
+          "draw": {
+            "subject": "the docked camera",
+            "action": "sends a cyan waveform rising into the laptop"
+          },
+          "at_s": 0.05
+        },
+        {
+          "id": "s3-questions",
+          "at_phrase": "asks a few questions",
+          "duration_s": 1.5,
+          "sound": "offer_card",
+          "label": "A FEW QUESTIONS",
+          "draw": {
+            "subject": "question cards",
+            "action": "drop in, incident type, severity, arrest made, and a gloved finger taps each"
+          },
+          "at_s": 3.21
+        },
+        {
+          "id": "s3-draft",
+          "at_phrase": "writes the draft",
+          "duration_s": 1.18,
+          "sound": "document_parse",
+          "label": "DRAFT REPORT",
+          "draw": {
+            "subject": "the report",
+            "action": "assembles itself line by line with blank boxes left open"
+          },
+          "at_s": 4.87
+        }
+      ],
+      "start_s": 8.93,
+      "duration_s": 6.05,
+      "planes": []
+    },
+    {
+      "id": "s5",
+      "county": "Hays",
+      "region": "hill_country",
+      "interior": true,
+      "mechanism": false,
+      "vo": "One example? The victim gained superpowers and was trying to find a suspicious wizard.",
+      "vo_claims": [
+        "c7"
+      ],
+      "visual_events": [
+        {
+          "id": "s5-zoom",
+          "at_phrase": "One example",
+          "duration_s": 1.2,
+          "draw": {
+            "subject": "the pink line",
+            "action": "reflects across the windshield, seen from outside the car, with the deputy's silhouette behind it"
+          },
+          "sound": "camera_reacquire",
+          "at_s": 0.18
+        },
+        {
+          "id": "s5-wizard",
+          "at_phrase": "a suspicious wizard",
+          "duration_s": 1.46,
+          "sound": "pencil_scratch",
+          "draw": {
+            "subject": "the words suspicious wizard",
+            "action": "pulse pink while a gloved fingertip lands on them"
+          },
+          "at_s": 4.27
+        }
+      ],
+      "start_s": 14.98,
+      "duration_s": 5.73,
+      "planes": []
+    },
+    {
+      "id": "s6",
+      "county": "Hays",
+      "region": "hill_country",
+      "interior": true,
+      "mechanism": false,
+      "vo": "It's there so deputies read. Cut it, fill the blanks, sign.",
+      "vo_claims": [
+        "c8",
+        "c5",
+        "c6"
+      ],
+      "visual_events": [
+        {
+          "id": "s6-read",
+          "at_phrase": "read",
+          "duration_s": 0.8,
+          "sound": "paper_photo_slide",
+          "draw": {
+            "subject": "the commissioner",
+            "action": "nods as the page is read"
+          },
+          "at_s": 1.73
+        },
+        {
+          "id": "s6-cut",
+          "at_phrase": "Cut it",
+          "duration_s": 1.0,
+          "sound": "pencil_scratch",
+          "label": "READ IT CAREFULLY",
+          "draw": {
+            "subject": "a gloved finger",
+            "action": "strikes the wizard line through, seen from overhead"
+          },
+          "at_s": 2.47
+        },
+        {
+          "id": "s6-sign",
+          "at_phrase": "sign",
+          "duration_s": 0.88,
+          "sound": "seatbelt_latch",
+          "draw": {
+            "subject": "the blanks",
+            "action": "fill and a signature scrawls across the foot of the report, seen from the back seat over her shoulder"
+          },
+          "at_s": 4.29
+        }
+      ],
+      "start_s": 20.71,
+      "duration_s": 5.17,
+      "planes": []
+    },
+    {
+      "id": "s4",
+      "county": "Hays",
+      "region": "hill_country",
+      "interior": true,
+      "mechanism": false,
+      "vo": "It saved one deputy 20 to 30 minutes a report on straightforward calls.",
+      "vo_claims": [
+        "c10",
+        "c9"
+      ],
+      "visual_events": [
+        {
+          "id": "s4-clock",
+          "at_phrase": "20 to 30 minutes",
+          "duration_s": 1.8,
+          "sound": "freight_count",
+          "label": "20 TO 30 MINUTES · PER KUT",
+          "draw": {
+            "subject": "the dash clock",
+            "action": "peels a wedge of 20 to 30 minutes off its face"
+          },
+          "at_s": 1.61
+        },
+        {
+          "id": "s4-street",
+          "at_phrase": "straightforward calls",
+          "duration_s": 1.4,
+          "draw": {
+            "subject": "the patrol car",
+            "action": "turns its headlights on and pulls out of the lot",
+            "emotion": "her gloved hand grips the wheel"
+          },
+          "sound": "diesel_idle",
+          "at_s": 3.5
+        }
+      ],
+      "start_s": 25.88,
+      "duration_s": 4.92,
+      "planes": []
+    },
+    {
+      "id": "s7",
+      "county": "Hays",
+      "region": "hill_country",
+      "interior": true,
+      "mechanism": false,
+      "vo": "Still, a prosecutor would rather deputies write it themselves. A machine's first draft could affect how well they retain details.",
+      "vo_claims": [
+        "c11",
+        "c12"
+      ],
+      "visual_events": [
+        {
+          "id": "s7-rather",
+          "at_phrase": "prosecutor",
+          "duration_s": 1.0,
+          "sound": "courthouse_bell",
+          "label": "THE PROSECUTOR",
+          "draw": {
+            "subject": "the prosecutor",
+            "action": "leans forward at the courtroom rail and opens his hands",
+            "emotion": "flat, unconvinced"
+          },
+          "at_s": 1.13
+        },
+        {
+          "id": "s7-memory",
+          "at_phrase": "affect",
+          "duration_s": 1.8,
+          "sound": "observation_trace",
+          "label": "HIS WORRY · PER KUT",
+          "draw": {
+            "subject": "the prosecutor",
+            "action": "taps his temple, then looks down at a printed draft in his other hand",
+            "emotion": "worried"
+          },
+          "at_s": 5.32
+        }
+      ],
+      "start_s": 30.8,
+      "duration_s": 7.54,
+      "planes": []
+    },
+    {
+      "id": "s8",
+      "county": "Hays",
+      "region": "hill_country",
+      "interior": true,
+      "mechanism": false,
+      "vo": "After the district attorney's office raised concerns, Draft One was dropped.",
+      "vo_claims": [
+        "c14",
+        "c19",
+        "c21"
+      ],
+      "visual_events": [
+        {
+          "id": "s8-nod",
+          "at_phrase": "raised concerns",
+          "duration_s": 1.0,
+          "draw": {
+            "subject": "the prosecutor",
+            "action": "nods once, settled",
+            "emotion": "settled"
+          },
+          "sound": "pencil_scratch",
+          "at_s": 1.72
+        },
+        {
+          "id": "s8-stamp",
+          "at_phrase": "was dropped",
+          "duration_s": 0.87,
+          "sound": "review_stamp",
+          "label": "DROPPED · PER FOX 7",
+          "draw": {
+            "subject": "a stamp",
+            "action": "slams DROPPED across the Draft One card"
+          },
+          "at_s": 3.45
+        }
+      ],
+      "start_s": 38.34,
+      "duration_s": 4.32,
+      "planes": []
+    },
+    {
+      "id": "s10",
+      "county": "Hays",
+      "region": "hill_country",
+      "interior": true,
+      "mechanism": false,
+      "vo": "For now, the first draft is the deputy's again.",
+      "vo_claims": [
+        "c2",
+        "c14",
+        "c19",
+        "c21"
+      ],
+      "visual_events": [
+        {
+          "id": "s10-type",
+          "duration_s": 1.6,
+          "sound": "pencil_scratch",
+          "label": "THE DEPUTY'S DRAFT",
+          "draw": {
+            "subject": "gloved hands",
+            "action": "type the first line on a blank page"
+          },
+          "at_phrase": "now",
+          "at_s": 0.55
+        },
+        {
+          "id": "s10-wizard",
+          "at_phrase": "is the",
+          "duration_s": 1.4,
+          "draw": {
+            "subject": "the camera",
+            "action": "pulls back from the dash to a pencil wizard doodle on a sticky note"
+          },
+          "sound": "paper_photo_slide",
+          "at_s": 1.73
+        }
+      ],
+      "start_s": 42.66,
+      "duration_s": 3.72,
+      "planes": []
+    }
+  ],
+  "stage_env": [
+    0.0,
+    0.0,
+    0.152,
+    0.51,
+    0.623,
+    0.657,
+    0.958,
+    1.0,
+    1.0,
+    1.0,
+    0.965,
+    1.0,
+    0.994,
+    0.965,
+    0.96,
+    0.929,
+    0.977,
+    0.983,
+    0.916,
+    0.976,
+    1.0,
+    1.0,
+    0.802,
+    0.439,
+    0.451,
+    0.258,
+    0.72,
+    0.904,
+    0.508,
+    0.0,
+    0.284,
+    0.248,
+    0.22,
+    0.758,
+    0.996,
+    1.0,
+    0.963,
+    0.831,
+    0.392,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.763,
+    1.0,
+    0.878,
+    0.54,
+    0.812,
+    0.878,
+    0.631,
+    0.548,
+    0.618,
+    0.705,
+    0.788,
+    0.827,
+    0.867,
+    0.787,
+    0.681,
+    0.717,
+    0.685,
+    0.436,
+    0.346,
+    0.186,
+    0.022,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.253,
+    0.198,
+    0.813,
+    0.926,
+    0.819,
+    0.839,
+    0.733,
+    0.0,
+    0.808,
+    1.0,
+    0.683,
+    0.974,
+    0.926,
+    0.934,
+    0.874,
+    0.701,
+    0.074,
+    0.0,
+    0.339,
+    0.344,
+    0.747,
+    0.901,
+    0.795,
+    0.0,
+    0.0,
+    0.525,
+    0.303,
+    0.0,
+    0.289,
+    0.365,
+    0.399,
+    0.342,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.074,
+    0.124,
+    0.017,
+    0.008,
+    0.0,
+    0.0,
+    0.0,
+    0.57,
+    1.0,
+    1.0,
+    0.895,
+    0.877,
+    0.826,
+    0.385,
+    0.027,
+    0.163,
+    0.288,
+    0.575,
+    0.969,
+    0.984,
+    0.988,
+    0.882,
+    0.726,
+    0.382,
+    0.451,
+    0.0,
+    0.468,
+    0.35,
+    0.824,
+    0.939,
+    0.893,
+    0.958,
+    0.925,
+    0.853,
+    0.784,
+    0.666,
+    0.393,
+    0.563,
+    0.961,
+    0.913,
+    0.7,
+    0.0,
+    0.19,
+    0.7,
+    0.676,
+    0.366,
+    0.621,
+    0.602,
+    0.514,
+    0.44,
+    0.349,
+    0.445,
+    0.0,
+    0.305,
+    0.463,
+    0.51,
+    0.802,
+    0.9,
+    0.831,
+    0.831,
+    0.877,
+    0.579,
+    0.076,
+    0.0,
+    0.297,
+    0.92,
+    0.856,
+    0.826,
+    0.334,
+    0.0,
+    0.426,
+    0.431,
+    0.426,
+    0.88,
+    0.931,
+    0.858,
+    0.842,
+    0.91,
+    0.842,
+    0.348,
+    0.318,
+    0.0,
+    0.0,
+    0.298,
+    0.815,
+    0.943,
+    0.895,
+    0.818,
+    0.776,
+    0.606,
+    0.0,
+    0.0,
+    0.26,
+    0.209,
+    0.538,
+    0.522,
+    0.578,
+    0.79,
+    0.849,
+    0.887,
+    0.742,
+    0.603,
+    0.386,
+    0.326,
+    0.23,
+    0.0,
+    0.046,
+    0.272,
+    0.714,
+    0.429,
+    0.0,
+    0.0,
+    0.2,
+    0.26,
+    0.0,
+    0.796,
+    0.931,
+    0.939,
+    0.921,
+    0.925,
+    0.896,
+    0.819,
+    0.739,
+    0.675,
+    0.35,
+    0.0,
+    0.0,
+    0.273,
+    0.314,
+    0.233,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.349,
+    0.184,
+    0.875,
+    1.0,
+    1.0,
+    0.807,
+    0.623,
+    0.963,
+    1.0,
+    0.964,
+    0.953,
+    0.935,
+    0.824,
+    0.491,
+    0.325,
+    0.939,
+    0.995,
+    0.948,
+    0.862,
+    0.612,
+    0.635,
+    0.182,
+    0.223,
+    0.327,
+    0.62,
+    0.689,
+    0.561,
+    0.375,
+    0.0,
+    0.224,
+    0.336,
+    0.034,
+    0.131,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.098,
+    0.64,
+    0.876,
+    0.944,
+    1.0,
+    1.0,
+    1.0,
+    0.991,
+    0.951,
+    0.916,
+    0.926,
+    0.91,
+    0.922,
+    0.869,
+    0.782,
+    0.252,
+    0.267,
+    0.502,
+    0.512,
+    0.756,
+    0.614,
+    0.487,
+    0.338,
+    0.187,
+    0.513,
+    0.387,
+    0.0,
+    0.125,
+    0.909,
+    0.991,
+    0.923,
+    0.895,
+    0.886,
+    0.614,
+    0.59,
+    0.692,
+    0.942,
+    1.0,
+    0.35,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.106,
+    0.958,
+    1.0,
+    0.947,
+    0.641,
+    0.431,
+    0.12,
+    0.086,
+    0.324,
+    0.456,
+    0.886,
+    0.23,
+    0.005,
+    0.28,
+    0.672,
+    0.645,
+    0.0,
+    0.0,
+    0.367,
+    0.229,
+    1.0,
+    0.884,
+    0.719,
+    0.332,
+    0.447,
+    0.0,
+    0.469,
+    0.828,
+    0.797,
+    0.787,
+    0.82,
+    0.492,
+    0.295,
+    0.0,
+    0.0,
+    0.067,
+    0.01,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.875,
+    0.766,
+    0.688,
+    0.565,
+    0.504,
+    0.83,
+    0.897,
+    0.839,
+    0.713,
+    0.234,
+    0.118,
+    0.376,
+    0.145,
+    0.0,
+    0.712,
+    0.586,
+    0.277,
+    0.463,
+    0.748,
+    0.859,
+    0.758,
+    0.669,
+    0.518,
+    0.0,
+    0.192,
+    0.0,
+    0.179,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.778,
+    0.948,
+    1.0,
+    1.0,
+    0.963,
+    1.0,
+    1.0,
+    0.957,
+    0.836,
+    0.494,
+    0.908,
+    0.932,
+    0.859,
+    0.854,
+    0.567,
+    0.0,
+    0.839,
+    0.795,
+    0.743,
+    0.659,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.604,
+    0.719,
+    1.0,
+    0.928,
+    0.502,
+    0.425,
+    1.0,
+    1.0,
+    0.424,
+    0.0,
+    0.0,
+    0.386,
+    1.0,
+    0.993,
+    1.0,
+    1.0,
+    0.617,
+    0.542,
+    1.0,
+    0.98,
+    0.945,
+    0.937,
+    0.926,
+    0.857,
+    0.729,
+    0.387,
+    0.52,
+    0.471,
+    0.425,
+    0.609,
+    1.0,
+    0.815,
+    0.0,
+    0.504,
+    0.997,
+    0.808,
+    0.0,
+    0.519,
+    0.502,
+    0.641,
+    0.729,
+    0.673,
+    0.682,
+    0.311,
+    0.57,
+    0.322,
+    0.0,
+    0.091,
+    0.22,
+    0.21,
+    0.214,
+    0.0,
+    0.0,
+    0.06,
+    0.408,
+    0.876,
+    1.0,
+    0.877,
+    0.538,
+    0.754,
+    0.483,
+    0.0,
+    0.284,
+    0.405,
+    0.37,
+    0.919,
+    0.819,
+    0.863,
+    0.9,
+    0.835,
+    0.42,
+    0.727,
+    0.422,
+    0.0,
+    0.077,
+    0.861,
+    0.942,
+    0.952,
+    0.962,
+    0.893,
+    0.548,
+    0.705,
+    0.363,
+    0.438,
+    0.665,
+    0.656,
+    0.421,
+    0.491,
+    0.296,
+    0.0,
+    0.583,
+    0.997,
+    0.722,
+    0.576,
+    0.513,
+    0.787,
+    0.489,
+    0.435,
+    0.183,
+    0.52,
+    0.527,
+    0.665,
+    0.981,
+    1.0,
+    0.839,
+    0.512,
+    0.554,
+    0.386,
+    0.048,
+    0.0,
+    0.0,
+    0.237,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.108,
+    0.139,
+    0.122,
+    0.003,
+    0.0,
+    0.0,
+    0.0,
+    0.177,
+    1.0,
+    0.574,
+    0.235,
+    0.386,
+    0.154,
+    0.723,
+    0.788,
+    0.697,
+    1.0,
+    0.968,
+    0.922,
+    0.793,
+    0.804,
+    0.72,
+    0.55,
+    0.369,
+    0.477,
+    0.497,
+    0.854,
+    0.918,
+    0.735,
+    0.465,
+    0.038,
+    0.797,
+    0.976,
+    0.785,
+    0.061,
+    0.079,
+    0.419,
+    0.838,
+    0.633,
+    0.586,
+    0.687,
+    0.697,
+    0.502,
+    0.224,
+    0.0,
+    0.0,
+    0.295,
+    0.482,
+    0.601,
+    0.817,
+    0.92,
+    0.797,
+    0.64,
+    0.474,
+    0.102,
+    0.103,
+    0.0,
+    0.311,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.587,
+    0.428,
+    0.762,
+    0.945,
+    0.836,
+    0.598,
+    0.878,
+    0.696,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.861,
+    1.0,
+    0.92,
+    0.693,
+    0.43,
+    0.595,
+    0.746,
+    0.33,
+    0.399,
+    0.696,
+    0.967,
+    1.0,
+    0.971,
+    0.939,
+    0.773,
+    0.466,
+    0.406,
+    0.347,
+    0.441,
+    0.191,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.289,
+    0.408,
+    0.492,
+    0.745,
+    0.886,
+    0.677,
+    0.515,
+    0.279,
+    0.014,
+    0.046,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.062,
+    0.074,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.93,
+    0.88,
+    0.0,
+    0.371,
+    0.551,
+    0.412,
+    0.968,
+    0.938,
+    0.844,
+    0.853,
+    0.528,
+    0.265,
+    0.548,
+    0.711,
+    0.634,
+    0.932,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.97,
+    0.789,
+    0.959,
+    0.801,
+    0.35,
+    0.165,
+    0.234,
+    0.689,
+    0.439,
+    0.503,
+    0.696,
+    0.507,
+    0.0,
+    0.0,
+    0.327,
+    0.532,
+    0.275,
+    0.001,
+    0.861,
+    0.908,
+    1.0,
+    1.0,
+    1.0,
+    0.971,
+    0.733,
+    0.812,
+    0.95,
+    0.382,
+    0.0,
+    0.0,
+    0.853,
+    1.0,
+    0.909,
+    0.764,
+    0.653,
+    0.763,
+    0.843,
+    0.957,
+    0.936,
+    0.995,
+    0.895,
+    0.956,
+    0.874,
+    0.0,
+    0.388,
+    0.455,
+    0.84,
+    0.57,
+    0.61,
+    0.779,
+    0.677,
+    0.0,
+    0.0,
+    0.365,
+    0.097,
+    0.427,
+    1.0,
+    1.0,
+    1.0,
+    0.928,
+    0.336,
+    0.757,
+    0.642,
+    0.597,
+    0.579,
+    0.41,
+    0.433,
+    0.517,
+    0.585,
+    0.0,
+    0.272,
+    0.846,
+    0.887,
+    0.746,
+    0.259,
+    0.043,
+    0.0,
+    0.0,
+    0.7,
+    1.0,
+    0.949,
+    0.76,
+    0.476,
+    0.589,
+    0.772,
+    0.557,
+    0.004,
+    0.0,
+    0.559,
+    0.347,
+    0.389,
+    0.965,
+    0.956,
+    0.831,
+    0.583,
+    0.359,
+    0.0,
+    0.0,
+    0.28,
+    0.337,
+    0.026,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.013,
+    0.058,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.029,
+    0.433,
+    0.471,
+    0.205,
+    1.0,
+    1.0,
+    1.0,
+    0.895,
+    0.862,
+    0.764,
+    0.357,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.847,
+    0.596,
+    0.0,
+    0.321,
+    0.605,
+    0.328,
+    1.0,
+    0.968,
+    0.983,
+    0.857,
+    0.358,
+    0.46,
+    0.543,
+    0.627,
+    0.0,
+    0.079,
+    0.13,
+    0.687,
+    0.752,
+    0.581,
+    0.769,
+    0.846,
+    0.776,
+    0.552,
+    0.523,
+    0.882,
+    0.89,
+    0.499,
+    0.707,
+    0.682,
+    0.903,
+    0.728,
+    0.887,
+    0.941,
+    0.863,
+    0.909,
+    0.848,
+    0.696,
+    0.278,
+    0.998,
+    0.941,
+    0.574,
+    0.0,
+    0.397,
+    0.744,
+    0.802,
+    0.762,
+    0.836,
+    0.821,
+    0.632,
+    0.498,
+    0.42,
+    0.473,
+    0.979,
+    0.954,
+    0.906,
+    0.742,
+    0.77,
+    0.822,
+    0.0,
+    0.0,
+    0.262,
+    0.608,
+    0.61,
+    0.319,
+    0.404,
+    0.487,
+    0.559,
+    0.413,
+    1.0,
+    0.813,
+    0.686,
+    0.44,
+    0.051,
+    0.036,
+    0.0,
+    0.0,
+    0.318,
+    0.281,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.118,
+    0.773,
+    1.0,
+    1.0,
+    1.0,
+    0.605,
+    0.506,
+    0.625,
+    0.814,
+    1.0,
+    0.966,
+    0.971,
+    0.971,
+    0.84,
+    0.41,
+    0.375,
+    0.0,
+    0.0,
+    0.793,
+    0.955,
+    0.883,
+    0.62,
+    0.421,
+    0.451,
+    0.143,
+    0.0,
+    0.378,
+    0.658,
+    0.912,
+    0.98,
+    0.893,
+    0.87,
+    0.705,
+    0.583,
+    0.259,
+    0.223,
+    0.0,
+    0.123,
+    0.0,
+    0.445,
+    0.708,
+    0.825,
+    0.819,
+    0.192,
+    0.045,
+    0.021,
+    0.581,
+    0.983,
+    0.721,
+    0.0,
+    0.0,
+    0.495,
+    0.495,
+    0.503,
+    0.922,
+    0.93,
+    0.646,
+    0.483,
+    0.904,
+    0.934,
+    0.815,
+    0.715,
+    0.377,
+    0.414,
+    0.805,
+    0.654,
+    0.598,
+    0.45,
+    0.774,
+    0.309,
+    0.0,
+    0.466,
+    0.302,
+    0.431,
+    0.794,
+    0.755,
+    0.66,
+    0.623,
+    0.396,
+    0.0,
+    0.607,
+    0.73,
+    0.77,
+    0.558,
+    0.0,
+    0.4,
+    0.154,
+    0.499,
+    0.346,
+    0.227,
+    0.0,
+    0.0,
+    0.0,
+    0.197,
+    0.407,
+    0.09,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.029,
+    0.052,
+    0.048,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.705,
+    0.302,
+    0.478,
+    1.0,
+    1.0,
+    0.828,
+    0.968,
+    0.625,
+    0.463,
+    0.997,
+    0.927,
+    0.306,
+    0.0,
+    0.225,
+    0.835,
+    0.714,
+    0.0,
+    0.229,
+    0.843,
+    0.359,
+    0.389,
+    0.532,
+    0.628,
+    0.906,
+    0.906,
+    0.869,
+    0.895,
+    0.869,
+    0.547,
+    0.705,
+    0.903,
+    0.814,
+    0.642,
+    0.0,
+    0.121,
+    0.806,
+    0.589,
+    0.477,
+    0.221,
+    0.598,
+    0.882,
+    0.859,
+    0.795,
+    0.776,
+    0.472,
+    0.32,
+    0.0,
+    0.351,
+    0.398,
+    0.746,
+    0.568,
+    0.347,
+    0.501,
+    0.552,
+    0.855,
+    0.928,
+    0.855,
+    0.892,
+    0.746,
+    0.754,
+    0.83,
+    0.637,
+    0.449,
+    0.46,
+    0.077,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.453,
+    0.83,
+    1.0,
+    0.909,
+    0.919,
+    0.829,
+    0.226,
+    0.001,
+    0.161,
+    0.644,
+    0.795,
+    0.862,
+    0.851,
+    0.876,
+    0.883,
+    0.903,
+    0.802,
+    0.618,
+    0.698,
+    0.584,
+    0.439,
+    0.305,
+    0.0,
+    0.279,
+    0.692,
+    0.721,
+    0.621,
+    0.494,
+    0.337,
+    0.0,
+    0.0,
+    0.064,
+    0.444,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.309,
+    0.879,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.991,
+    0.963,
+    0.937,
+    0.831,
+    0.758,
+    0.537,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.89,
+    0.588,
+    0.0,
+    0.324,
+    1.0,
+    0.895,
+    0.597,
+    0.275,
+    0.36,
+    0.0,
+    0.256,
+    0.814,
+    0.837,
+    0.778,
+    0.739,
+    0.676,
+    0.437,
+    0.01,
+    0.0,
+    0.663,
+    0.726,
+    0.451,
+    0.117,
+    0.0,
+    0.752,
+    0.592,
+    0.161,
+    0.887,
+    0.797,
+    0.568,
+    0.0,
+    0.279,
+    0.716,
+    0.608,
+    0.334,
+    0.425,
+    0.336,
+    0.235,
+    0.263,
+    0.443,
+    0.039,
+    0.237,
+    0.458,
+    0.377,
+    0.145,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "stage_accents": [
+    0.3,
+    1.02,
+    2.58,
+    4.36,
+    5.19,
+    8.98,
+    11.225,
+    12.14,
+    16.81,
+    17.605,
+    19.52,
+    19.94,
+    20.89,
+    21.365,
+    23.99,
+    24.455,
+    28.26,
+    28.73,
+    29.38,
+    30.98,
+    32.63,
+    33.81,
+    34.895,
+    35.55,
+    36.12,
+    38.52,
+    39.46,
+    40.53,
+    41.13
+  ],
+  "motion": "off",
+  "shots": [
+    {
+      "id": "s1-a",
+      "scene_id": "s1",
+      "framing": "detail",
+      "view": "car",
+      "cast": [],
+      "purpose": "the hook as a picture: a gloved hand docks the body camera and the self-writing draft pours down the dash laptop until one line flares pink",
+      "line": "c1",
+      "transition": "cut",
+      "start_s": 0.0,
+      "duration_s": 4.24
+    },
+    {
+      "id": "s2-a",
+      "scene_id": "s2",
+      "framing": "wide",
+      "view": "commissioners-court:wide:commissioner-pham",
+      "cast": [
+        "commissioner-pham"
+      ],
+      "purpose": "the county's own courtroom sets where this was weighed, with a commissioner turning to a sample draft on a monitor",
+      "line": "c3",
+      "transition": "cut",
+      "start_s": 4.24,
+      "duration_s": 2.2,
+      "stage": {
+        "place": "commissioners-court",
+        "look": "wide",
+        "t0": 4.24,
+        "t1": 6.44,
+        "camera": {
+          "move": "dolly-in",
+          "land_s": 5.62
+        },
+        "cast": [
+          {
+            "char": "commissioner-pham",
+            "pose": "present",
+            "mark": [
+              0.15,
+              7.2
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 4.36,
+                "do": "gesture",
+                "hold": 0.8
+              },
+              {
+                "t": 4.82,
+                "do": "turn"
+              },
+              {
+                "t": 5.62,
+                "do": "look:monitor"
+              },
+              {
+                "t": 6.06,
+                "do": "point"
+              }
+            ]
+          }
+        ],
+        "props": [
+          {
+            "kind": "monitor",
+            "at": [
+              -0.1,
+              -1.55,
+              5.2
+            ],
+            "lines": [
+              "HAYS COUNTY SHERIFF'S OFFICE",
+              "DRAFT ONE TRIAL"
+            ],
+            "label": "DRAFT REPORT",
+            "cues": [
+              {
+                "t": 5.19,
+                "do": "type:1"
+              },
+              {
+                "t": 6.06,
+                "do": "type:2"
+              }
+            ]
+          }
+        ],
+        "transition_in": "cut",
+        "subject": "commissioner-pham"
+      }
+    },
+    {
+      "id": "s2-b",
+      "scene_id": "s2",
+      "framing": "detail",
+      "view": "commissioners-court:insert:monitor",
+      "cast": [],
+      "purpose": "names the product on the screen so the viewer can read what was tried and for how long",
+      "line": "c4",
+      "transition": "cut",
+      "start_s": 6.44,
+      "duration_s": 2.42,
+      "stage": {
+        "place": "commissioners-court",
+        "look": "insert",
+        "t0": 6.44,
+        "t1": 8.86,
+        "camera": {
+          "move": "push-in",
+          "land_s": 7.4
+        },
+        "cast": [],
+        "props": [
+          {
+            "kind": "monitor",
+            "at": [
+              -0.1,
+              -1.55,
+              5.2
+            ],
+            "lines": [
+              "AXON DRAFT ONE",
+              "TRIAL 3 MONTHS"
+            ],
+            "label": "DRAFT REPORT",
+            "cues": [
+              {
+                "t": 6.56,
+                "do": "type:1"
+              },
+              {
+                "t": 8.38,
+                "do": "type:2"
+              }
+            ]
+          }
+        ],
+        "transition_in": "cut",
+        "subject": "monitor"
+      }
+    },
+    {
+      "id": "s3-a",
+      "scene_id": "s3",
+      "framing": "detail",
+      "view": "draft",
+      "cast": [],
+      "purpose": "the mechanism in three steps, body camera audio into transcript, a few questions, then a draft with blanks, each clicking in on its phrase",
+      "line": "c5",
+      "transition": "cut",
+      "start_s": 8.86,
+      "duration_s": 6.18
+    },
+    {
+      "id": "s5-a",
+      "scene_id": "s5",
+      "framing": "close",
+      "view": "commissioners-court:close:commissioner-pham",
+      "cast": [
+        "commissioner-pham"
+      ],
+      "purpose": "the commissioner leans to the sample draft, the question on her face before we see the line",
+      "line": "c8",
+      "transition": "cut",
+      "start_s": 15.04,
+      "duration_s": 1.2,
+      "stage": {
+        "place": "commissioners-court",
+        "look": "close",
+        "t0": 15.04,
+        "t1": 16.24,
+        "camera": {
+          "move": "push-in",
+          "land_s": 15.68
+        },
+        "cast": [
+          {
+            "char": "commissioner-pham",
+            "pose": "think",
+            "mark": [
+              0.7,
+              8.5
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 15.16,
+                "do": "lean-in"
+              },
+              {
+                "t": 15.68,
+                "do": "expr:surprised"
+              },
+              {
+                "t": 15.68,
+                "do": "react"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "commissioner-pham"
+      }
+    },
+    {
+      "id": "s5-b",
+      "scene_id": "s5",
+      "framing": "detail",
+      "view": "commissioners-court:insert:monitor",
+      "cast": [],
+      "purpose": "the absurd sentence typing onto the screen, so the viewer reads the planted lie themselves",
+      "line": "c9",
+      "transition": "cut",
+      "start_s": 16.24,
+      "duration_s": 2.34,
+      "stage": {
+        "place": "commissioners-court",
+        "look": "insert",
+        "t0": 16.24,
+        "t1": 18.58,
+        "camera": {
+          "move": "push-in",
+          "land_s": 16.81
+        },
+        "cast": [],
+        "props": [
+          {
+            "kind": "monitor",
+            "at": [
+              -0.1,
+              -1.55,
+              5.2
+            ],
+            "lines": [
+              "The victim gained",
+              "SUPERPOWERS"
+            ],
+            "label": "DRAFT REPORT",
+            "cues": [
+              {
+                "t": 16.36,
+                "do": "type:1"
+              },
+              {
+                "t": 17.605,
+                "do": "type:2"
+              }
+            ]
+          }
+        ],
+        "transition_in": "cut",
+        "subject": "monitor"
+      }
+    },
+    {
+      "id": "s5-c",
+      "scene_id": "s5",
+      "framing": "medium",
+      "view": "commissioners-court:ots:commissioner-pham",
+      "cast": [
+        "commissioner-pham"
+      ],
+      "purpose": "a solo close of the commissioner as the planted line reads on, her eyes widening at the absurd sentence",
+      "line": "c10",
+      "transition": "cut",
+      "start_s": 18.58,
+      "duration_s": 0.82,
+      "stage": {
+        "place": "commissioners-court",
+        "look": "ots",
+        "t0": 18.58,
+        "t1": 19.4,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "commissioner-pham",
+            "pose": "think",
+            "mark": [
+              0.7,
+              8.5
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 18.7,
+                "do": "lean-in"
+              },
+              {
+                "t": 19.08,
+                "do": "expr:surprised"
+              },
+              {
+                "t": 19.94,
+                "do": "react"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "commissioner-pham"
+      }
+    },
+    {
+      "id": "s5-d",
+      "scene_id": "s5",
+      "framing": "detail",
+      "view": "lie",
+      "cast": [],
+      "purpose": "the signature shot, the pink wizard line reflected in the dark windshield as a gloved fingertip lands on it",
+      "line": "c10",
+      "transition": "cut",
+      "start_s": 19.4,
+      "duration_s": 1.37
+    },
+    {
+      "id": "s6-a",
+      "scene_id": "s6",
+      "framing": "medium",
+      "view": "commissioners-court:medium:commissioner-pham",
+      "cast": [
+        "commissioner-pham"
+      ],
+      "purpose": "the commissioner raises a hand on there and nods on read, the reason the line is planted",
+      "line": "c11",
+      "transition": "cut",
+      "start_s": 20.77,
+      "duration_s": 2.29,
+      "stage": {
+        "place": "commissioners-court",
+        "look": "medium",
+        "t0": 20.77,
+        "t1": 23.06,
+        "camera": {
+          "move": "truck-left",
+          "land_s": 22.44
+        },
+        "cast": [
+          {
+            "char": "commissioner-pham",
+            "pose": "present",
+            "mark": [
+              0.7,
+              8.5
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 22.44,
+                "do": "nod"
+              },
+              {
+                "t": 20.89,
+                "do": "explain",
+                "hold": 0.8
+              },
+              {
+                "t": 21.365,
+                "do": "raise"
+              },
+              {
+                "t": 22.02,
+                "do": "point"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "commissioner-pham"
+      }
+    },
+    {
+      "id": "s6-b",
+      "scene_id": "s6",
+      "framing": "detail",
+      "view": "sign",
+      "cast": [],
+      "purpose": "the human steps drawn as hands doing them, strike the lie, fill the blanks, sign",
+      "line": "c12",
+      "transition": "cut",
+      "start_s": 23.06,
+      "duration_s": 2.88
+    },
+    {
+      "id": "s4-a",
+      "scene_id": "s4",
+      "framing": "medium",
+      "view": "commissioners-court:medium:commissioner-pham",
+      "cast": [
+        "commissioner-pham"
+      ],
+      "purpose": "the commissioner, listening, lifts a hand on the time one deputy said she saved",
+      "line": "c13",
+      "transition": "cut",
+      "start_s": 25.94,
+      "duration_s": 1.94,
+      "stage": {
+        "place": "commissioners-court",
+        "look": "medium",
+        "t0": 25.94,
+        "t1": 27.88,
+        "camera": {
+          "move": "push-in",
+          "land_s": 27.12
+        },
+        "cast": [
+          {
+            "char": "commissioner-pham",
+            "pose": "present",
+            "mark": [
+              0.3,
+              8.2
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 26.52,
+                "do": "raise"
+              },
+              {
+                "t": 26.81,
+                "do": "gesture",
+                "hold": 0.7
+              },
+              {
+                "t": 27.12,
+                "do": "expr:smile"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "commissioner-pham"
+      }
+    },
+    {
+      "id": "s4-b",
+      "scene_id": "s4",
+      "framing": "detail",
+      "view": "clock",
+      "cast": [],
+      "purpose": "the number made physical, a wedge of twenty to thirty minutes peels off the dash clock and the patrol car pulls out",
+      "line": "c14",
+      "transition": "cut",
+      "start_s": 27.88,
+      "duration_s": 2.98
+    },
+    {
+      "id": "s7-a",
+      "scene_id": "s7",
+      "framing": "medium",
+      "view": "commissioners-court:medium:rep-wright",
+      "cast": [
+        "rep-wright"
+      ],
+      "purpose": "the prosecutor in the courtroom, his face turning worried on Still",
+      "line": "c15",
+      "transition": "cut",
+      "start_s": 30.86,
+      "duration_s": 1.65,
+      "stage": {
+        "place": "commissioners-court",
+        "look": "medium",
+        "t0": 30.86,
+        "t1": 32.51,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "rep-wright",
+            "pose": "stand",
+            "mark": [
+              -1.3,
+              6.5
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 30.98,
+                "do": "expr:worried"
+              },
+              {
+                "t": 30.98,
+                "do": "lean-in"
+              },
+              {
+                "t": 31.93,
+                "do": "explain",
+                "hold": 0.9
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "rep-wright"
+      }
+    },
+    {
+      "id": "s7-b",
+      "scene_id": "s7",
+      "framing": "close",
+      "view": "commissioners-court:close:rep-wright",
+      "cast": [
+        "rep-wright"
+      ],
+      "purpose": "his face as he says what he would rather, shaking his head on writing it themselves",
+      "line": "c16",
+      "transition": "cut",
+      "start_s": 32.51,
+      "duration_s": 1.77,
+      "stage": {
+        "place": "commissioners-court",
+        "look": "close",
+        "t0": 32.51,
+        "t1": 34.28,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "rep-wright",
+            "pose": "think",
+            "mark": [
+              -1.3,
+              6.5
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 32.63,
+                "do": "shake"
+              },
+              {
+                "t": 32.97,
+                "do": "gesture",
+                "hold": 0.8
+              },
+              {
+                "t": 33.81,
+                "do": "nod"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "rep-wright"
+      }
+    },
+    {
+      "id": "s7-c",
+      "scene_id": "s7",
+      "framing": "medium",
+      "view": "commissioners-court:reverse:commissioner-pham",
+      "cast": [
+        "commissioner-pham"
+      ],
+      "purpose": "the reverse on the commissioner as the worry lands on her, her face turning worried",
+      "line": "c17",
+      "transition": "cut",
+      "start_s": 34.28,
+      "duration_s": 1.72,
+      "stage": {
+        "place": "commissioners-court",
+        "look": "reverse",
+        "t0": 34.28,
+        "t1": 36.0,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "commissioner-pham",
+            "pose": "stand",
+            "mark": [
+              0.7,
+              8.5
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 34.4,
+                "do": "look:rep-wright"
+              },
+              {
+                "t": 34.895,
+                "do": "expr:worried"
+              },
+              {
+                "t": 35.215,
+                "do": "shrug"
+              },
+              {
+                "t": 35.87,
+                "do": "react"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "commissioner-pham"
+      }
+    },
+    {
+      "id": "s7-d",
+      "scene_id": "s7",
+      "framing": "wide",
+      "view": "commissioners-court:two:rep-wright",
+      "cast": [
+        "rep-wright",
+        "commissioner-pham"
+      ],
+      "purpose": "the prosecutor and the commissioner in one frame, his face worried on well, a nod on details",
+      "line": "c18",
+      "transition": "cut",
+      "start_s": 36.0,
+      "duration_s": 2.4,
+      "stage": {
+        "place": "commissioners-court",
+        "look": "two",
+        "t0": 36.0,
+        "t1": 38.4,
+        "camera": {
+          "move": "hold"
+        },
+        "cast": [
+          {
+            "char": "rep-wright",
+            "pose": "think",
+            "mark": [
+              -1.0,
+              7.0
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 37.41,
+                "do": "nod"
+              },
+              {
+                "t": 36.12,
+                "do": "explain",
+                "hold": 0.8
+              },
+              {
+                "t": 36.57,
+                "do": "expr:worried"
+              },
+              {
+                "t": 36.99,
+                "do": "gesture"
+              }
+            ]
+          },
+          {
+            "char": "commissioner-pham",
+            "pose": "stand",
+            "mark": [
+              0.0,
+              7.6
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 37.41,
+                "do": "expr:worried"
+              },
+              {
+                "t": 36.36,
+                "do": "nod"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "rep-wright"
+      }
+    },
+    {
+      "id": "s8-a",
+      "scene_id": "s8",
+      "framing": "wide",
+      "view": "commissioners-court:wide:rep-wright",
+      "cast": [
+        "rep-wright",
+        "commissioner-pham"
+      ],
+      "purpose": "the whole courtroom as the prosecutor walks across the room on the district attorney's office",
+      "line": "c19",
+      "transition": "cut",
+      "start_s": 38.4,
+      "duration_s": 0.94,
+      "stage": {
+        "place": "commissioners-court",
+        "look": "wide",
+        "t0": 38.4,
+        "t1": 39.34,
+        "camera": {
+          "move": "pull-out"
+        },
+        "cast": [
+          {
+            "char": "rep-wright",
+            "pose": "walk",
+            "mark": [
+              -1.0,
+              7.0
+            ],
+            "faces": "right",
+            "walk_to": [
+              -0.4,
+              7.4
+            ],
+            "walk_t": [
+              38.52,
+              39.09
+            ],
+            "cues": [
+              {
+                "t": 38.52,
+                "do": "walk"
+              }
+            ]
+          },
+          {
+            "char": "commissioner-pham",
+            "pose": "stand",
+            "mark": [
+              0.7,
+              8.5
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 38.52,
+                "do": "turn"
+              },
+              {
+                "t": 39.13,
+                "do": "look:rep-wright"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "rep-wright"
+      }
+    },
+    {
+      "id": "s8-b",
+      "scene_id": "s8",
+      "framing": "medium",
+      "view": "commissioners-court:medium:rep-wright",
+      "cast": [
+        "rep-wright"
+      ],
+      "purpose": "the prosecutor, worried, nods on concerns",
+      "line": "c20",
+      "transition": "cut",
+      "start_s": 39.34,
+      "duration_s": 1.67,
+      "stage": {
+        "place": "commissioners-court",
+        "look": "medium",
+        "t0": 39.34,
+        "t1": 41.01,
+        "camera": {
+          "move": "truck-right",
+          "land_s": 40.53
+        },
+        "cast": [
+          {
+            "char": "rep-wright",
+            "pose": "stand",
+            "mark": [
+              -0.4,
+              7.4
+            ],
+            "faces": "right",
+            "cues": [
+              {
+                "t": 39.46,
+                "do": "expr:worried"
+              },
+              {
+                "t": 40.53,
+                "do": "nod"
+              },
+              {
+                "t": 39.78,
+                "do": "explain",
+                "hold": 0.8
+              },
+              {
+                "t": 40.06,
+                "do": "raise"
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "rep-wright"
+      }
+    },
+    {
+      "id": "s8-c",
+      "scene_id": "s8",
+      "framing": "detail",
+      "view": "dropped",
+      "cast": [],
+      "purpose": "the turn as one physical act, a stamp slams DROPPED across the Draft One card",
+      "line": "c21",
+      "transition": "cut",
+      "start_s": 41.01,
+      "duration_s": 1.65
+    },
+    {
+      "id": "s10-a",
+      "scene_id": "s10",
+      "framing": "close",
+      "view": "commissioners-court:close:commissioner-pham",
+      "cast": [
+        "commissioner-pham"
+      ],
+      "purpose": "the commissioner nods and takes in that Draft One is off the list",
+      "line": "c22",
+      "transition": "cut",
+      "start_s": 42.66,
+      "duration_s": 0.79,
+      "stage": {
+        "place": "commissioners-court",
+        "look": "close",
+        "t0": 42.66,
+        "t1": 43.45,
+        "camera": {
+          "move": "pull-out"
+        },
+        "cast": [
+          {
+            "char": "commissioner-pham",
+            "pose": "stand",
+            "mark": [
+              0.7,
+              8.5
+            ],
+            "faces": "left",
+            "cues": [
+              {
+                "t": 42.78,
+                "do": "nod"
+              },
+              {
+                "t": 43.21,
+                "do": "expr:neutral"
+              },
+              {
+                "t": 43.21,
+                "do": "gesture",
+                "hold": 0.6
+              }
+            ]
+          }
+        ],
+        "props": [],
+        "transition_in": "cut",
+        "subject": "commissioner-pham"
+      }
+    },
+    {
+      "id": "s10-b",
+      "scene_id": "s10",
+      "framing": "detail",
+      "view": "blank",
+      "cast": [],
+      "purpose": "the button echoes the open, the same dash laptop now a blank page typed by gloved hands, pulling back to a pencil wizard on a sticky note",
+      "line": "c23",
+      "transition": "cut",
+      "start_s": 43.45,
+      "duration_s": 2.93
+    }
+  ],
+  "runtime_s": 46.38,
+  "captions": [
+    {
+      "id": "c1",
+      "start": 0.3,
+      "end": 2.58,
+      "text": "Somewhere in this report is a lie,"
+    },
+    {
+      "id": "c2",
+      "start": 2.58,
+      "end": 3.9,
+      "text": "planted on purpose."
+    },
+    {
+      "id": "c3",
+      "start": 4.36,
+      "end": 6.56,
+      "text": "Eight Hays County deputies tried"
+    },
+    {
+      "id": "c4",
+      "start": 6.56,
+      "end": 8.98,
+      "text": "Axon's Draft One for three months."
+    },
+    {
+      "id": "c5",
+      "start": 8.98,
+      "end": 10.41,
+      "text": "Plug in the body camera."
+    },
+    {
+      "id": "c6",
+      "start": 10.41,
+      "end": 12.14,
+      "text": "The AI transcribes it,"
+    },
+    {
+      "id": "c7",
+      "start": 12.14,
+      "end": 13.4,
+      "text": "asks a few questions,"
+    },
+    {
+      "id": "c8",
+      "start": 13.4,
+      "end": 14.76,
+      "text": "and writes the draft."
+    },
+    {
+      "id": "c9",
+      "start": 15.16,
+      "end": 16.36,
+      "text": "One example?"
+    },
+    {
+      "id": "c10",
+      "start": 16.36,
+      "end": 17.13,
+      "text": "The victim"
+    },
+    {
+      "id": "c11",
+      "start": 17.13,
+      "end": 18.9,
+      "text": "gained superpowers and was trying"
+    },
+    {
+      "id": "c12",
+      "start": 18.9,
+      "end": 20.48,
+      "text": "to find a suspicious wizard."
+    },
+    {
+      "id": "c13",
+      "start": 20.89,
+      "end": 23.18,
+      "text": "It's there so deputies read."
+    },
+    {
+      "id": "c14",
+      "start": 23.18,
+      "end": 25.64,
+      "text": "Cut it, fill the blanks, sign."
+    },
+    {
+      "id": "c15",
+      "start": 26.06,
+      "end": 27.49,
+      "text": "It saved one deputy"
+    },
+    {
+      "id": "c16",
+      "start": 27.49,
+      "end": 29.01,
+      "text": "20 to 30 minutes a report"
+    },
+    {
+      "id": "c17",
+      "start": 29.01,
+      "end": 30.5,
+      "text": "on straightforward calls."
+    },
+    {
+      "id": "c18",
+      "start": 30.98,
+      "end": 31.49,
+      "text": "Still,"
+    },
+    {
+      "id": "c19",
+      "start": 31.49,
+      "end": 33.32,
+      "text": "a prosecutor would rather deputies"
+    },
+    {
+      "id": "c20",
+      "start": 33.32,
+      "end": 34.4,
+      "text": "write it themselves."
+    },
+    {
+      "id": "c21",
+      "start": 34.4,
+      "end": 36.36,
+      "text": "A machine's first draft could affect"
+    },
+    {
+      "id": "c22",
+      "start": 36.36,
+      "end": 37.98,
+      "text": "how well they retain details."
+    },
+    {
+      "id": "c23",
+      "start": 38.31,
+      "end": 39.78,
+      "text": "After the district attorney's"
+    },
+    {
+      "id": "c24",
+      "start": 39.78,
+      "end": 41.13,
+      "text": "office raised concerns,"
+    },
+    {
+      "id": "c25",
+      "start": 41.13,
+      "end": 42.78,
+      "text": "Draft One was dropped."
+    },
+    {
+      "id": "c26",
+      "start": 42.78,
+      "end": 43.57,
+      "text": "For now,"
+    },
+    {
+      "id": "c27",
+      "start": 43.57,
+      "end": 45.48,
+      "text": "the first draft is the deputy's again."
+    }
+  ],
+  "credits_s": 0.0,
+  "look": "v3",
+  "paint": false,
+  "stage": true,
+  "words": [
+    {
+      "word": "Somewhere",
+      "start": 0.3,
+      "end": 0.58
+    },
+    {
+      "word": "in",
+      "start": 0.58,
+      "end": 0.74
+    },
+    {
+      "word": "this",
+      "start": 0.74,
+      "end": 1.02
+    },
+    {
+      "word": "report",
+      "start": 1.02,
+      "end": 1.44
+    },
+    {
+      "word": "is",
+      "start": 1.44,
+      "end": 1.72
+    },
+    {
+      "word": "a",
+      "start": 1.72,
+      "end": 1.96
+    },
+    {
+      "word": "lie,",
+      "start": 1.96,
+      "end": 2.44
+    },
+    {
+      "word": "planted",
+      "start": 2.58,
+      "end": 3.03
+    },
+    {
+      "word": "on",
+      "start": 3.03,
+      "end": 3.37
+    },
+    {
+      "word": "purpose.",
+      "start": 3.37,
+      "end": 3.9
+    },
+    {
+      "word": "Eight",
+      "start": 4.36,
+      "end": 4.82
+    },
+    {
+      "word": "Hays",
+      "start": 4.82,
+      "end": 5.19
+    },
+    {
+      "word": "County",
+      "start": 5.19,
+      "end": 5.62
+    },
+    {
+      "word": "deputies",
+      "start": 5.62,
+      "end": 6.06
+    },
+    {
+      "word": "tried",
+      "start": 6.06,
+      "end": 6.56
+    },
+    {
+      "word": "Axon's",
+      "start": 6.56,
+      "end": 7.01
+    },
+    {
+      "word": "Draft",
+      "start": 7.01,
+      "end": 7.4
+    },
+    {
+      "word": "One",
+      "start": 7.4,
+      "end": 7.75
+    },
+    {
+      "word": "for",
+      "start": 7.75,
+      "end": 8.05
+    },
+    {
+      "word": "three",
+      "start": 8.05,
+      "end": 8.38
+    },
+    {
+      "word": "months.",
+      "start": 8.38,
+      "end": 8.88
+    },
+    {
+      "word": "Plug",
+      "start": 8.98,
+      "end": 9.38
+    },
+    {
+      "word": "in",
+      "start": 9.38,
+      "end": 9.52
+    },
+    {
+      "word": "the",
+      "start": 9.52,
+      "end": 9.69
+    },
+    {
+      "word": "body",
+      "start": 9.69,
+      "end": 9.97
+    },
+    {
+      "word": "camera.",
+      "start": 9.97,
+      "end": 10.41
+    },
+    {
+      "word": "The",
+      "start": 10.41,
+      "end": 10.82
+    },
+    {
+      "word": "AI",
+      "start": 10.82,
+      "end": 11.225
+    },
+    {
+      "word": "transcribes",
+      "start": 11.225,
+      "end": 11.705
+    },
+    {
+      "word": "it,",
+      "start": 11.705,
+      "end": 12.14
+    },
+    {
+      "word": "asks",
+      "start": 12.14,
+      "end": 12.46
+    },
+    {
+      "word": "a",
+      "start": 12.46,
+      "end": 12.63
+    },
+    {
+      "word": "few",
+      "start": 12.63,
+      "end": 12.91
+    },
+    {
+      "word": "questions,",
+      "start": 12.91,
+      "end": 13.4
+    },
+    {
+      "word": "and",
+      "start": 13.4,
+      "end": 13.8
+    },
+    {
+      "word": "writes",
+      "start": 13.8,
+      "end": 14.02
+    },
+    {
+      "word": "the",
+      "start": 14.02,
+      "end": 14.28
+    },
+    {
+      "word": "draft.",
+      "start": 14.28,
+      "end": 14.76
+    },
+    {
+      "word": "One",
+      "start": 15.16,
+      "end": 15.68
+    },
+    {
+      "word": "example?",
+      "start": 15.68,
+      "end": 16.2
+    },
+    {
+      "word": "The",
+      "start": 16.36,
+      "end": 16.81
+    },
+    {
+      "word": "victim",
+      "start": 16.81,
+      "end": 17.13
+    },
+    {
+      "word": "gained",
+      "start": 17.13,
+      "end": 17.605
+    },
+    {
+      "word": "superpowers",
+      "start": 17.605,
+      "end": 18.175
+    },
+    {
+      "word": "and",
+      "start": 18.175,
+      "end": 18.52
+    },
+    {
+      "word": "was",
+      "start": 18.52,
+      "end": 18.7
+    },
+    {
+      "word": "trying",
+      "start": 18.7,
+      "end": 18.9
+    },
+    {
+      "word": "to",
+      "start": 18.9,
+      "end": 19.08
+    },
+    {
+      "word": "find",
+      "start": 19.08,
+      "end": 19.25
+    },
+    {
+      "word": "a",
+      "start": 19.25,
+      "end": 19.52
+    },
+    {
+      "word": "suspicious",
+      "start": 19.52,
+      "end": 19.94
+    },
+    {
+      "word": "wizard.",
+      "start": 19.94,
+      "end": 20.48
+    },
+    {
+      "word": "It's",
+      "start": 20.89,
+      "end": 21.365
+    },
+    {
+      "word": "there",
+      "start": 21.365,
+      "end": 21.67
+    },
+    {
+      "word": "so",
+      "start": 21.67,
+      "end": 22.02
+    },
+    {
+      "word": "deputies",
+      "start": 22.02,
+      "end": 22.44
+    },
+    {
+      "word": "read.",
+      "start": 22.44,
+      "end": 22.98
+    },
+    {
+      "word": "Cut",
+      "start": 23.18,
+      "end": 23.65
+    },
+    {
+      "word": "it,",
+      "start": 23.65,
+      "end": 23.99
+    },
+    {
+      "word": "fill",
+      "start": 23.99,
+      "end": 24.26
+    },
+    {
+      "word": "the",
+      "start": 24.26,
+      "end": 24.455
+    },
+    {
+      "word": "blanks,",
+      "start": 24.455,
+      "end": 24.89
+    },
+    {
+      "word": "sign.",
+      "start": 25.0,
+      "end": 25.64
+    },
+    {
+      "word": "It",
+      "start": 26.06,
+      "end": 26.52
+    },
+    {
+      "word": "saved",
+      "start": 26.52,
+      "end": 26.81
+    },
+    {
+      "word": "one",
+      "start": 26.81,
+      "end": 27.12
+    },
+    {
+      "word": "deputy",
+      "start": 27.12,
+      "end": 27.49
+    },
+    {
+      "word": "20",
+      "start": 27.49,
+      "end": 27.78
+    },
+    {
+      "word": "to",
+      "start": 27.78,
+      "end": 28.0
+    },
+    {
+      "word": "30",
+      "start": 28.0,
+      "end": 28.26
+    },
+    {
+      "word": "minutes",
+      "start": 28.26,
+      "end": 28.47
+    },
+    {
+      "word": "a",
+      "start": 28.47,
+      "end": 28.73
+    },
+    {
+      "word": "report",
+      "start": 28.73,
+      "end": 29.01
+    },
+    {
+      "word": "on",
+      "start": 29.01,
+      "end": 29.38
+    },
+    {
+      "word": "straightforward",
+      "start": 29.38,
+      "end": 29.91
+    },
+    {
+      "word": "calls.",
+      "start": 29.91,
+      "end": 30.5
+    },
+    {
+      "word": "Still,",
+      "start": 30.98,
+      "end": 31.49
+    },
+    {
+      "word": "a",
+      "start": 31.49,
+      "end": 31.93
+    },
+    {
+      "word": "prosecutor",
+      "start": 31.93,
+      "end": 32.34
+    },
+    {
+      "word": "would",
+      "start": 32.34,
+      "end": 32.63
+    },
+    {
+      "word": "rather",
+      "start": 32.63,
+      "end": 32.97
+    },
+    {
+      "word": "deputies",
+      "start": 32.97,
+      "end": 33.32
+    },
+    {
+      "word": "write",
+      "start": 33.32,
+      "end": 33.53
+    },
+    {
+      "word": "it",
+      "start": 33.53,
+      "end": 33.81
+    },
+    {
+      "word": "themselves.",
+      "start": 33.81,
+      "end": 34.34
+    },
+    {
+      "word": "A",
+      "start": 34.4,
+      "end": 34.895
+    },
+    {
+      "word": "machine's",
+      "start": 34.895,
+      "end": 35.215
+    },
+    {
+      "word": "first",
+      "start": 35.215,
+      "end": 35.55
+    },
+    {
+      "word": "draft",
+      "start": 35.55,
+      "end": 35.87
+    },
+    {
+      "word": "could",
+      "start": 35.87,
+      "end": 36.12
+    },
+    {
+      "word": "affect",
+      "start": 36.12,
+      "end": 36.36
+    },
+    {
+      "word": "how",
+      "start": 36.36,
+      "end": 36.57
+    },
+    {
+      "word": "well",
+      "start": 36.57,
+      "end": 36.74
+    },
+    {
+      "word": "they",
+      "start": 36.74,
+      "end": 36.99
+    },
+    {
+      "word": "retain",
+      "start": 36.99,
+      "end": 37.41
+    },
+    {
+      "word": "details.",
+      "start": 37.41,
+      "end": 37.98
+    },
+    {
+      "word": "After",
+      "start": 38.52,
+      "end": 38.92
+    },
+    {
+      "word": "the",
+      "start": 38.92,
+      "end": 39.13
+    },
+    {
+      "word": "district",
+      "start": 39.13,
+      "end": 39.46
+    },
+    {
+      "word": "attorney's",
+      "start": 39.46,
+      "end": 39.78
+    },
+    {
+      "word": "office",
+      "start": 39.78,
+      "end": 40.06
+    },
+    {
+      "word": "raised",
+      "start": 40.06,
+      "end": 40.53
+    },
+    {
+      "word": "concerns,",
+      "start": 40.53,
+      "end": 41.13
+    },
+    {
+      "word": "Draft",
+      "start": 41.13,
+      "end": 41.55
+    },
+    {
+      "word": "One",
+      "start": 41.55,
+      "end": 41.79
+    },
+    {
+      "word": "was",
+      "start": 41.79,
+      "end": 42.06
+    },
+    {
+      "word": "dropped.",
+      "start": 42.06,
+      "end": 42.54
+    },
+    {
+      "word": "For",
+      "start": 42.78,
+      "end": 43.21
+    },
+    {
+      "word": "now,",
+      "start": 43.21,
+      "end": 43.57
+    },
+    {
+      "word": "the",
+      "start": 43.57,
+      "end": 43.92
+    },
+    {
+      "word": "first",
+      "start": 43.92,
+      "end": 44.16
+    },
+    {
+      "word": "draft",
+      "start": 44.16,
+      "end": 44.39
+    },
+    {
+      "word": "is",
+      "start": 44.39,
+      "end": 44.56
+    },
+    {
+      "word": "the",
+      "start": 44.56,
+      "end": 44.79
+    },
+    {
+      "word": "deputy's",
+      "start": 44.79,
+      "end": 45.1
+    },
+    {
+      "word": "again.",
+      "start": 45.1,
+      "end": 45.48
+    }
+  ],
+  "beats": [],
+  "timed_at": "2026-12-24T09:07:06+00:00",
+  "run_id": "2026-12-24"
+}

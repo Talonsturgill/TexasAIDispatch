@@ -53,6 +53,7 @@ import {SkinSortsFilm} from './episodes/2026-12-11/SkinSortsFilm';
 import {PorchLegsFilm} from './episodes/2026-12-16/PorchLegsFilm';
 import {ShipPingsFilm} from './episodes/2026-12-17/ShipPingsFilm';
 import {SolarLineFilm} from './episodes/2026-12-18/SolarLineFilm';
+import {ReportLieFilm} from './episodes/2026-12-24/ReportLieFilm';
 import {KeepingTrapFilm} from './episodes/2026-12-03/KeepingTrapFilm';
 import {LeakReviewFilm} from '../modern/episodes/2026-10-21/LeakReviewFilm';
 
@@ -149,4 +150,5 @@ export const dailyEpisodes: Record<string, React.FC<FilmRenderProps>> = {
   'porch-legs-1216': PorchLegsFilm,
   'ship-pings-1217': ShipPingsFilm,
   'solar-line-1218': SolarLineFilm,
+  'report-lie-1224': ReportLieFilm,
 };

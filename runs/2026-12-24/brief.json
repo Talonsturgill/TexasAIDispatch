@@ -1,0 +1,369 @@
+{
+ "film_id": "texas-2026-12-24",
+ "date": "2026-12-24",
+ "edition": "report-lie-1224",
+ "title": "The lie in the report",
+ "playbook": {
+  "path": "docs/video/PLAYBOOK.md",
+  "sha256": "61e15ec3ba676c65ae4b34a522455bad687fd19c1cd5f43f6326bd0ae9b32965"
+ },
+ "proposition": "In Hays County, eight sheriff's deputies spent three months trying Axon's Draft One, which turns body camera audio into a draft report and, by a deputy's account, slips in an absurd sentence so the deputy has to read every line, and though one deputy says it saved her 20 to 30 minutes a report, the prosecutor's office worried a machine's first draft could cost officers the details, and after its concerns the report writer was dropped, for now.",
+ "proposition_claims": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c7",
+  "c8",
+  "c10",
+  "c12",
+  "c19",
+  "c23"
+ ],
+ "viewer": "A Texan in a phone feed, sound on or off, who has seen body camera footage on the news and assumes a police report is something an officer types from memory. Some have been in a report, as a victim, a witness or a driver. They should leave knowing that in Hays County a tool wrote first drafts from body camera audio, that it planted a nonsense line to make deputies read, that the time saved is one deputy's own account, that the prosecutor's worry was about memory and not typing, and that the tool was dropped after the DA's office raised concerns, possibly not for good.",
+ "stake": "The deputy who signs the report (c6) and everyone named in one. The time she gets back is c10, and what a machine's first draft could cost is how well officers retain details (c12), which the DA's office acted on (c19). The script names the gain in line 6 ('saved one deputy 20 to 30 minutes') and the loss in line 7 ('retain details') (S3).",
+ "payoff_frame": "The same dark patrol car and dash laptop as frame 0, now a blank page with the deputy's own gloved hands typing its first line on 'deputy's again' at 44.08 s in the take, held as the one long hold (R3) through the ask. The pencil wizard on a sticky note at the edge of the dash is the planted line from frame 0 come back in her own hand, so the last frame loops to the first (L1, L2) and the throughline report ends in its last state, typed by hand.",
+ "hook_question": "Why would software plant a lie in a police report?",
+ "hook_answered_at_s": 22.26,
+ "hook_answer": {
+  "first_answer_s": 19.9,
+  "first_answer_words": "a suspicious wizard",
+  "first_answer_claims": [
+   "c7"
+  ],
+  "answered_at_s": 22.26,
+  "answered_words": "It's there so deputies read",
+  "answered_claims": [
+   "c8"
+  ],
+  "answer": "The absurd sentence is an intentional insertion to make sure officers read and edit the AI draft carefully (c8), shown by Garcia's wizard example (c7). Times are word starts in out/dispatch/words.json ('wizard' 19.9 s, 'read' 22.26 s)."
+ },
+ "timing_status": "LOCKED. out/dispatch/vo_script.txt was written before vo.wav and words.json on the morning of the run, and the 116 aligned words match the script. Every second here is a word start in words.json on vo.wav. If the cut adds a voice lead, shift every time by it.",
+ "mandatories": [
+  {
+   "id": "m1",
+   "rule": "H1 H2 H3 H4 H7 H8",
+   "text": "Frame 0 is the finished hook image, already moving. The deputy's gloved hand clicks the body camera into the dash dock in the dark car while cyan draft text pours down the laptop. H2 needs the first word by 0.3 s and the take's 'Somewhere' starts at 0.44 s, so the cut must start the voice early enough (voice lead) or the run names the miss. 'lie' lands at 2.11 s and 'planted' at 2.58 s, but 'Hays County' only at 4.93 s, so the who H3 needs by 3.0 s comes from picture. A deputy in a Hays County patrol car, sheriff's markings plain, and the pink planted line flaring on 'lie'. A visual change by 1.5 s. Nothing in the first 3 s is off the hook."
+  },
+  {
+   "id": "m2",
+   "rule": "H5, P2, P5, R9",
+   "text": "The hook is answered in picture as well as voice. The pink line is read out and pulses on 'suspicious wizard' (19.44 s), and the deputy's finger strikes it through on 'Cut' (22.82 s), so the purpose (c8) is shown as what the deputy does to the page. The wizard reveal is the middle re-engagement beat (R9) after the take's one real pause (0.54 s before 'One example'). The 4 to 8 s beat is 'Eight' (4.46 s) with the eight laptops lighting."
+  },
+  {
+   "id": "m3",
+   "rule": "claims cautions, P4",
+   "text": "The planted sentence is Deputy Jonathan Garcia's account to KUT (c7), and he closes it with 'or something like that'. Any label on it is attributed to KUT or a deputy, never to Axon, and nothing says the exact wizard sentence appears in every report. The wizard text on screen reads only as the quote has it."
+  },
+  {
+   "id": "m4",
+   "rule": "claims cautions, P4",
+   "text": "20 to 30 minutes is Deputy Lindsey Henry's own account, on straightforward calls, per report (c10). Print it as '20 TO 30 MINUTES' with attribution (the board's 'PER KUT'), never as an average, a county figure or a total. The deputy who drives off on 'straightforward calls' may picture c9's 'get back on the street' and is a woman because c10 says 'saved her'."
+  },
+  {
+   "id": "m5",
+   "rule": "claims cautions, P4, P7",
+   "text": "Draft One was dropped from the Axon package after the DA's office raised concerns (c19). No picture shows a vote on Draft One, a gavel on it, a commissioners' tally or a contract being signed or rejected. The 3 to 2 vote (c15, c16) moved the broader package's money and is never said, printed or drawn. The board's DROPPED stamp lands on a Draft One card and is attributed to Fox 7."
+  },
+  {
+   "id": "m6",
+   "rule": "claims cautions, P4",
+   "text": "Never said or printed, because the script does not state them. The $4.5 million over ten years (c13), the 3 to 2 vote and its names (c15, c16), Becerra's and Cohen's words (c17, c18), the sheriff's 16 to 18 products (c20), the court approval step (c21), Kyle police (c22), Chief Deputy Bailey and the other Axon tools (c14). Axon's name is printed only as voiced in line 2. No Axon logo before the payoff (H6)."
+  },
+  {
+   "id": "m7",
+   "rule": "claims cautions, C1, C2, F1",
+   "text": "The prosecutor is first assistant district attorney Gregg Cox (c11, c12), unnamed in voice and never drawn as a likeness. He acts on 'prosecutor' and 'retain details' and his worry is memory, drawn as details slipping from what he holds, never as a judge, a verdict or a courtroom ruling. Line 7 keeps the modal ('could affect'), and no label turns it into a finding."
+  },
+  {
+   "id": "m8",
+   "rule": "law one of drawing Texas",
+   "text": "Place is Hays County in Central Texas (c1, c2), the eastern Hill Country edge. Night scenes are a sheriff's patrol car, and any window view is live oak and limestone edge country, never West Texas desert, Panhandle flats, piney woods or coast. San Marcos and Kyle are board entities with no claim placing the trial there, so neither is printed. A courtroom or courthouse is a picture setting for the prosecutor, never a sourced location of the decision."
+  },
+  {
+   "id": "m9",
+   "rule": "law two of drawing Texas, C1, C7, C8, F1",
+   "text": "The deputy is one library person with one role id for the whole film, unnamed, a sheriff's deputy in uniform and never a costume, and carries the throughline report from the dark car (frame 0) to her own typed page (payoff). The eight deputies on 'Eight' are a mix of the cast, never eight copies of her. Every face whole and alive at full size (F1)."
+  },
+  {
+   "id": "m10",
+   "rule": "S4, S6, P4, slideshow detector 1 and 10",
+   "text": "'The AI' in line 3 is shown only by what it does to the page (the waveform rising, question cards, lines assembling with blank boxes), never as a brain, a robot, a chat window or a face on the laptop. The three questions on screen are only c4's (incident type, severity, whether an arrest was made)."
+  },
+  {
+   "id": "m11",
+   "rule": "S2, section 7 item 9",
+   "text": "Beat links follow the script. A report hides a planted lie (1) THEREFORE who and what (2) THEREFORE how the draft is made (3) BUT it plants nonsense (4) THEREFORE the deputy must read, cut and sign (5) THEREFORE it saves time (6) BUT the prosecutor worries about memory (7) THEREFORE it was dropped (8) THEREFORE the first draft is the deputy's again (9). Line 3 is one process run on the one report, never three AND THEN cards."
+  },
+  {
+   "id": "m12",
+   "rule": "P3, R1, R4",
+   "text": "Line 7 is the longest stretch (30.36 s to 37.96 s, 7.6 s in the take). It needs a new picture on 'prosecutor', on 'first draft' and on 'retain details' so nothing holds past 3 s. Lines 1, 2, 4 and 6 each run 4 to 5 s and need at least two pictures each."
+  }
+ ],
+ "length_s": 45.7,
+ "length_note": "The take runs 0.44 s to 44.74 s (out/dispatch/words.json, 116 words, method recognizer_word_times) and vo.wav is 44.84 s. The mix (out/dispatch/mix.json) is 45.667 s. That is inside the band in config/lean_routine.json (seconds_min to seconds_max), which overrides L3's 20 to 35 s default, and inside L3's 45 to 60 s range only under its new fact every 4 to 5 s condition. Sentence starts land at [0.44, 4.46, 9.16, 10.49, 14.98, 16.22, 21.0, 22.82, 25.58, 30.36, 33.76, 37.96, 42.04], a mean of 3.47 s apart, longest 4.78 s, so the condition holds. Pace is 157 words a minute, a little under A11's 160 to 185. The longest pause is 0.66 s before line 8, and the pause before the payoff line is only 0.42 s, short of A11's long pause, which the cut can't add without re-voicing. Audio is never time-stretched. L3's 3 s hold is not measured.",
+ "locked": {
+  "script": "out/dispatch/vo_script.txt",
+  "script_sha256": "ffea3bab04ff8886fc952b026cc215910b6017f6b6fe64a98b524bd87b3b2383",
+  "voice_matches_script": true,
+  "words": "out/dispatch/words.json",
+  "words_sha256": "3f2826ec02561a38a1114feda78d46511449e3b99098ba58776769ad2e6ac38f",
+  "voice": "out/dispatch/vo.wav",
+  "voice_sha256": "ecdbedc185765c586b4aeb1f4e9968c6d6901c9d4c5de7b5af8db31b1ce12c27",
+  "claims": "out/dispatch/claims.json",
+  "claims_sha256": "d0613261a8faf9284d76c131eefe2b56866e3f1a4c1731e56036d2576c0ba790"
+ },
+ "script_trace": [
+  {
+   "line": 1,
+   "start_s": 0.44,
+   "text": "Somewhere in this report is a lie, planted on purpose.",
+   "claims": [
+    "c7",
+    "c8"
+   ],
+   "note": "The planted line is c7 (Deputy Jonathan Garcia's description to KUT) and its purpose is c8 ('intentional insertions'). 'Lie' is the show's word for an intentional absurd insertion, see trace_gaps."
+  },
+  {
+   "line": 2,
+   "start_s": 4.46,
+   "text": "Eight Hays County deputies tried Axon's Draft One for three months.",
+   "claims": [
+    "c1",
+    "c2"
+   ],
+   "note": "Eight deputies demoed Draft One, c1. The Sheriff's Office tested it for three months in a trial period, c2. 'Tried' joins the two, see trace_gaps."
+  },
+  {
+   "line": 3,
+   "start_s": 9.16,
+   "text": "Plug in the body camera. The AI transcribes it, asks a few questions, and writes the draft.",
+   "claims": [
+    "c4",
+    "c3"
+   ],
+   "note": "Plug in, upload, transcribe, a few questions (incident type, severity, arrest), c4. Audio to transcript to report narrative, in Axon CEO Rick Smith's words, c3."
+  },
+  {
+   "line": 4,
+   "start_s": 14.98,
+   "text": "One example? The victim gained superpowers and was trying to find a suspicious wizard.",
+   "claims": [
+    "c7"
+   ],
+   "note": "Garcia's own example, which he closes with 'or something like that', c7. Attributed to Garcia and KUT, never to Axon's page (caution)."
+  },
+  {
+   "line": 5,
+   "start_s": 21.0,
+   "text": "It's there so deputies read. Cut it, fill the blanks, sign.",
+   "claims": [
+    "c8",
+    "c5",
+    "c6"
+   ],
+   "note": "Purpose of the insertions, c8. Read, fill in missing information, remove what doesn't belong, c5 (KUT). Review, fill in the blanks, sign off on accuracy, c6 (Axon's page)."
+  },
+  {
+   "line": 6,
+   "start_s": 25.58,
+   "text": "It saved one deputy 20 to 30 minutes a report on straightforward calls.",
+   "claims": [
+    "c10"
+   ],
+   "note": "Deputy Lindsey Henry's own account, on straightforward calls, per report, c10 (caution). Never a measured or county figure."
+  },
+  {
+   "line": 7,
+   "start_s": 30.36,
+   "text": "Still, a prosecutor would rather deputies write it themselves. A machine's first draft could affect how well they retain details.",
+   "claims": [
+    "c11",
+    "c12"
+   ],
+   "note": "First assistant district attorney Gregg Cox, c11 and c12, unnamed in voice. The voice keeps c12's modal ('could affect')."
+  },
+  {
+   "line": 8,
+   "start_s": 37.96,
+   "text": "After the district attorney's office raised concerns, Draft One was dropped.",
+   "claims": [
+    "c19"
+   ],
+   "note": "The report writing tool was scrapped from the package after the DA's office's concerns, c19 (Fox 7). Dropped from the list, never voted down (caution)."
+  },
+  {
+   "line": 9,
+   "start_s": 42.04,
+   "text": "For now, the first draft is the deputy's again.",
+   "claims": [
+    "c19",
+    "c23"
+   ],
+   "note": "Dropped, c19. 'For now' is held by c23, Spectrum News reporting the program may be revisited. The line is the show's take on c19, see trace_gaps."
+  }
+ ],
+ "trace_gaps": [
+  "Line 1 'a lie'. No source calls the insertion a lie. KUT calls it 'intentional insertions' (c8) and the example is absurd rather than false about a real person. 'Lie' is the show's word.",
+  "Line 2 'tried'. c1 says eight deputies demoed Draft One and c2 says the office tested it for three months. No quote says all eight used it for all three months, so no label says so.",
+  "Line 3 'The AI transcribes it'. c4 says the system uploads and transcribes. 'Writes the draft' is c3's 'reformat that information into the form of a police report narrative'.",
+  "Line 5 'Cut it'. c5 says remove anything that doesn't belong. That this means the planted line is c8's purpose, our joining.",
+  "Line 7 'a prosecutor'. The claims name Gregg Cox as first assistant district attorney (c11 text). The c11 quote itself says 'he'.",
+  "Line 9 'the first draft is the deputy's again' is the show's take on c19. 'For now' rests on c23, which says the program may be revisited.",
+  "Picture only. c9 ('get back on the street') backs the board's patrol car pulling out on 'straightforward calls' and is not voiced."
+ ],
+ "sources": [
+  "https://spectrumlocalnews.com/tx/austin/news/2026/09/22/hays-county-ai-program",
+  "https://www.axon.com/products/draft-one",
+  "https://www.fox7austin.com/news/hays-county-votes-against-law-enforcement-technology-contract",
+  "https://www.kut.org/crime-justice/2026-09-30/police-ai-hays-county-san-marcos-kyle-district-attorney"
+ ],
+ "cautions": [
+  "The 3 to 2 vote was not a vote against Draft One. Draft One had already been dropped after DA concerns. The vote moved the broader Axon package funding to two corrections officers.",
+  "No contract was ever voted on. $4.5 million over ten years is what the expanded contract would have cost.",
+  "20 to 30 minutes is Deputy Henry's own account, on straightforward calls, per report.",
+  "The planted absurd sentence is attributed to Deputy Garcia and KUT, not Axon's page.",
+  "Ruben Becerra is the County Judge, not a commissioner."
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Eight Hays County sheriff's deputies demoed Axon's Draft One.",
+   "source": "https://www.kut.org/crime-justice/2026-09-30/police-ai-hays-county-san-marcos-kyle-district-attorney",
+   "quote": "Eight deputies demoed Draft One for the Hays County Sheriff’s department.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c2",
+   "text": "The Hays County Sheriff's Office tested Draft One for three months during a trial period, and keeping it would have required the county to pay for it.",
+   "source": "https://www.kut.org/crime-justice/2026-09-30/police-ai-hays-county-san-marcos-kyle-district-attorney",
+   "quote": "The Hays County Sheriff's Office tested Draft One for 3 months during a trial period, but to keep using it, the county would have to pay for it.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c3",
+   "text": "Axon CEO Rick Smith said Draft One takes body camera audio, turns it into a transcript and reformats it into a police report narrative.",
+   "source": "https://www.kut.org/crime-justice/2026-09-30/police-ai-hays-county-san-marcos-kyle-district-attorney",
+   "quote": "“Draft One is an AI tool that takes the audio from a body camera,” Smith said. “We turn that into a transcript, and then from that transcript, we reformat that information into the form of a police report narrative.”",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c4",
+   "text": "A deputy plugs in the body camera, the system uploads and transcribes the video and asks a few questions such as incident type, severity and whether an arrest was made.",
+   "source": "https://www.kut.org/crime-justice/2026-09-30/police-ai-hays-county-san-marcos-kyle-district-attorney",
+   "quote": "To use the software, all deputies have to do is plug in their body camera. Then the system uploads and transcribes the video of the incident and prompts the officer to answer a few questions. They’re asked to do things like identify the type and severity of the incident and whether an arrest was made.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c5",
+   "text": "Officers must read the draft, fill in missing information and remove anything that doesn't belong before filing.",
+   "source": "https://www.kut.org/crime-justice/2026-09-30/police-ai-hays-county-san-marcos-kyle-district-attorney",
+   "quote": "Officers have to read through the draft, fill in missing information and remove anything that doesn't belong.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c6",
+   "text": "Axon's own page says officers must review, fill in the blanks and sign off on each report's accuracy before submitting.",
+   "source": "https://www.axon.com/products/draft-one",
+   "quote": "Officers must review their reports, fill in the blanks, and sign off on the accuracy of each report before submitting.",
+   "source_type": "company",
+   "use": "script"
+  },
+  {
+   "id": "c7",
+   "text": "As a safeguard, the software deliberately inserts absurd false sentences so officers have to read the draft carefully, as Deputy Jonathan Garcia described it.",
+   "source": "https://www.kut.org/crime-justice/2026-09-30/police-ai-hays-county-san-marcos-kyle-district-attorney",
+   "quote": "“You'll get a sentence in there after the details of the incident that says, ‘The victim gained superpowers and was then, you know, trying to find a suspicious wizard,’ or something like that,” said Jonathan Garcia, one of the Hays County deputies who demoed the software.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c8",
+   "text": "The purpose of the intentional insertions is to make sure officers read and edit the AI draft carefully.",
+   "source": "https://www.kut.org/crime-justice/2026-09-30/police-ai-hays-county-san-marcos-kyle-district-attorney",
+   "quote": "The goal of these intentional insertions is to make sure that officers are reading and editing the AI draft carefully",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c9",
+   "text": "Deputy Lindsey Henry said it let deputies write reports quicker and get back on the street.",
+   "source": "https://www.kut.org/crime-justice/2026-09-30/police-ai-hays-county-san-marcos-kyle-district-attorney",
+   "quote": "“It created the ability to write reports quicker and get back on the street,” Deputy Lindsey Henry said.",
+   "source_type": "journalism",
+   "use": "picture only"
+  },
+  {
+   "id": "c10",
+   "text": "For straightforward calls, Henry said the software saved her 20 to 30 minutes per report.",
+   "source": "https://www.kut.org/crime-justice/2026-09-30/police-ai-hays-county-san-marcos-kyle-district-attorney",
+   "quote": "For straightforward calls, Henry said the software saved her 20 to 30 minutes per report.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c11",
+   "text": "First assistant district attorney Gregg Cox said he would rather officers write detailed reports themselves.",
+   "source": "https://www.kut.org/crime-justice/2026-09-30/police-ai-hays-county-san-marcos-kyle-district-attorney",
+   "quote": "“I would much rather have them write a detailed report themselves based on what they observed,” he said.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c12",
+   "text": "Cox worries AI first drafts could affect how well officers retain the details of an incident.",
+   "source": "https://www.kut.org/crime-justice/2026-09-30/police-ai-hays-county-san-marcos-kyle-district-attorney",
+   "quote": "Cox worries that relying on AI to create the first draft could affect how well officers retain the details of an incident.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c19",
+   "text": "The AI report writing tool was dropped from the package after concerns from the district attorney's office.",
+   "source": "https://www.fox7austin.com/news/hays-county-votes-against-law-enforcement-technology-contract",
+   "quote": "An AI report writing tool was scrapped from the list after concerns from the DA's office.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c23",
+   "text": "Spectrum News reported the AI program may be revisited.",
+   "source": "https://spectrumlocalnews.com/tx/austin/news/2026/09/22/hays-county-ai-program",
+   "quote": "Although the department could not secure the AI program now, Spectrum News learned it may be revisited, despite what opposing residents and current county leaders have to say.",
+   "source_type": "journalism",
+   "use": "script"
+  }
+ ],
+ "claims_used_in_script": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7",
+  "c8",
+  "c10",
+  "c11",
+  "c12",
+  "c19",
+  "c23"
+ ],
+ "claims_never_stated": [
+  "c13",
+  "c14",
+  "c15",
+  "c16",
+  "c17",
+  "c18",
+  "c20",
+  "c21",
+  "c22"
+ ]
+}
