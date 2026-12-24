@@ -1909,6 +1909,46 @@ def mixlib_rate(audio: Path, mixlib) -> int:
     return 48000
 
 
+def tame_hits_in_short_pauses(bus, under, rate: int, words: list, pause_s: float = 0.7,
+                              jump_db: float = 10.0, keep_db: float = 0.0):
+    """Pull down a hit in the bed that lands alone in a short pause between two words.
+
+    A beat with a break in it can go near silent and then hit, inside a pause of half a second. Nothing
+    covers it there, so it plays as loud as the voice and video_gate.py hears a stray hit (December 23rd,
+    2026 edition, a Lyria beat at 20.90 s). In a pause under pause_s, a 25 ms window of the bed more than
+    jump_db over that pause's own median is held to keep_db over it, so the bed stays down through the
+    pause as it was under the words. Returns (bus, pauses changed) or None."""
+    import numpy as np
+    n = len(bus)
+    u = np.pad(under[:n], (0, max(0, n - len(under))))
+    bed = bus - u
+    gain = np.ones(n)
+    win = max(1, int(0.025 * rate))
+    changed = []
+    for prev, nxt in zip(words, words[1:]):
+        a, b = float(prev["end"]), float(nxt["start"])
+        if not 0.15 <= b - a < pause_s:
+            continue
+        starts = list(range(int(a * rate), min(n, int(b * rate)) - win + 1, win))
+        if len(starts) < 4:
+            continue
+        level = np.array([float(np.sqrt(np.mean(bed[j:j + win] ** 2))) for j in starts]) + 1e-9
+        med = float(np.median(level))
+        if level.max() <= med * 10 ** (jump_db / 20):
+            continue
+        cap = med * 10 ** (keep_db / 20)
+        for j, lv in zip(starts, level):
+            if lv > cap:
+                gain[j:j + win] = cap / lv
+        changed.append([round(a, 3), round(b, 3)])
+    if not changed:
+        return None
+    k = max(3, int(0.02 * rate))                    # 20 ms ramps into each held window, so no step is heard
+    lo = np.array([gain[max(0, i - k):i + k].min() for i in range(0, n, k)])
+    smooth = np.interp(np.arange(n), np.arange(0, n, k), lo)
+    return bed * np.minimum(gain, smooth) + u, changed
+
+
 def master_film(audio: Path, bed, music: dict) -> dict:
     """Lay the bed (or none) under mix.py's voice and sound effects and master the film.
 
@@ -1927,6 +1967,10 @@ def master_film(audio: Path, bed, music: dict) -> dict:
     meter = film_meter(rate)
     spans = voice_spans(words)
     bus, bus_report = mixlib.music_bus(voice, bed, under, rate, spans)
+    if bed is not None:
+        tamed = tame_hits_in_short_pauses(bus, under, rate, words)
+        if tamed is not None:
+            bus, bus_report["short_pause_hits_tamed"] = tamed
     v, m, master = mixlib.master_parts(voice, bus, rate, measure=meter)
     if bed is not None:
         # The limiter takes more off the voice's peaks than off the steady bed, so a 3 s stretch can
