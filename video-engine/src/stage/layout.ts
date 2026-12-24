@@ -1,5 +1,5 @@
 import {frameCamera, type Move, moveCamera} from './camera';
-import {blockSet, eyesOf, type Look, lookFrame, mppOf, pieceFor, scaleOf, type StagePerformer} from './coverage';
+import {blockSet, eyesOf, type Look, lookFrame, mppOf, paintingAt, scaleOf, type StagePerformer} from './coverage';
 import {perform, type Word} from './perform';
 import {drawProp, type PropSpec} from './props';
 import {buildRig, type Controls, headBox, restControls, type Rig} from './puppet';
@@ -70,10 +70,10 @@ const marksAt = (spec: StageSpecLike, pl: Place, t: number) => {
 };
 
 /** The people a look shows, each in the painting that reads at this size. */
-const placePeople = (spec: StageSpecLike, blocking: ReturnType<typeof blockSet>, marks: [number, number][]): Placed[] => {
+const placePeople = (spec: StageSpecLike, blocking: ReturnType<typeof blockSet>, marks: [number, number][], t: number): Placed[] => {
   const subjIdx = spec.cast.findIndex((p) => p.char === spec.subject);
   const placed = spec.cast.map((p, i) => {
-    const rig = buildRig(pieceFor(p, spec.look, i === subjIdx));
+    const rig = buildRig(paintingAt(p, spec.look, i === subjIdx, spec, t));
     const faces = blocking[i].faces;
     const flip = (faces === 'right' && rig.yaw < -0.1) || (faces === 'left' && rig.yaw > 0.1);
     return {perf: p, rig, mark: marks[i], faces, flip} as Placed;
@@ -196,13 +196,22 @@ const REST: Controls = restControls();
  * sampled moment of the move, the subject's hair stays under the label band and the chin, with room for
  * an open jaw and a nod, stays above the caption band.
  */
-const fittedCamera = (spec: StageSpecLike, pl: Place, placed: Placed[], at: [number, number, number],
+const fittedCamera = (spec: StageSpecLike, pl: Place, placedAt: (t: number) => Placed[], at: [number, number, number],
   facing: 'left' | 'right', size: number | undefined, faceH: number, subjIdx: number) => {
   const look = spec.look;
   const fr0 = lookFrame(look, at, facing, {size_m: size, mirror: spec.mirror || look === 'reverse', faceH_m: faceH});
   const fits = subjIdx >= 0 && FACE_LOOKS.includes(look);
+  // enough moments that a painting worn for half a second is fitted too
+  const samples = Math.max(9, Math.ceil((spec.t1 - spec.t0) / 0.25) + 1);
+  // the paintings this shot wears, opening first: the frame holds every one of them
+  const placed = placedAt(spec.t0);
   const subj = fits ? placed[subjIdx] : null;
-  const samples = 9;
+  const wears = new Map<number, Placed[]>();
+  const wornAt = (i: number) => {
+    if (!wears.has(i)) wears.set(i, placedAt(spec.t0 + ((spec.t1 - spec.t0) * i) / (samples - 1)));
+    return wears.get(i)!;
+  };
+  const worn = subj ? Array.from({length: samples}, (_, i) => wornAt(i)[subjIdx].rig) : [];
   const lo = LABEL_BAND_BOTTOM + TYPE_GAP, hi = CAPTION_TOP - TYPE_GAP;
   const fitAt = (rise: number | undefined) => {
     let fr = rise === undefined ? fr0 : {...fr0, rise};
@@ -212,11 +221,12 @@ const fittedCamera = (spec: StageSpecLike, pl: Place, placed: Placed[], at: [num
     // A bust (a face painting) or a body painted off at the knees has a cut edge where the canvas stops.
     // That edge is never in frame: on December 17th, 2026 the first fitted closes floated Banks's bust
     // in the air with a straight cut across her chest. Its lowest point stays under the frame.
-    const edged = !!subj && (subj.rig.kind === 'face' || subj.rig.cropped);
-    const worst = (who: Placed) => {
+    const edged = !!subj && worn.some((rig) => rig.kind === 'face' || rig.cropped);
+    const worst = (subject: Placed) => {
       let top = Infinity, chin = -Infinity, faceTall = 0, edge = Infinity, x0 = Infinity, x1 = -Infinity;
       for (let i = 0; i < samples; i++) {
         const t = spec.t0 + ((spec.t1 - spec.t0) * i) / (samples - 1);
+        const who = wornAt(i)[placed.indexOf(subject)];
         const cam = moveCamera(pl, base, spec.camera ?? {move: 'hold'}, t, spec.t0, spec.t1, at, pivot);
         const {toWorld} = toWorldOf(who, pl, cam, at);
         const h = headOnFrame(who, REST, toWorld, cam);
@@ -227,7 +237,7 @@ const fittedCamera = (spec: StageSpecLike, pl: Place, placed: Placed[], at: [num
         x0 = Math.min(x0, h.head.x0);
         x1 = Math.max(x1, h.head.x1);
       }
-      // a nod and an open jaw move the chin by up to about a sixth of the face
+      // room for a nod, a lean and another painting of the same face
       return {top, chin: chin + faceTall * 0.16, edge, x0, x1};
     };
     const fitEdge = (who: Placed) => {
@@ -309,7 +319,7 @@ const fittedCamera = (spec: StageSpecLike, pl: Place, placed: Placed[], at: [num
 
 const camCache = new Map<string, {base: Camera; pivot: [number, number]}>();
 const camKey = (spec: StageSpecLike) => JSON.stringify([spec.place, spec.look, spec.subject, spec.over, spec.mirror,
-  spec.cast.map((c) => [c.char, c.pose, c.mark, c.faces, c.walk_to, c.walk_t, c.expr]), spec.camera, spec.t0, spec.t1,
+  spec.cast.map((c) => [c.char, c.pose, c.mark, c.faces, c.walk_to, c.walk_t, c.expr, c.cues]), spec.camera, spec.t0, spec.t1,
   (spec.props ?? []).map((p) => [p.kind, p.id, p.at, p.held_by])]);
 
 export type Layout = {pl: Place; cam: Camera; at: [number, number, number]; placed: Placed[]};
@@ -318,8 +328,9 @@ export type Layout = {pl: Place; cam: Camera; at: [number, number, number]; plac
 export const stageLayout = (spec: StageSpecLike, t: number): Layout => {
   const pl = place(spec.place);
   const {blocking, marks} = marksAt(spec, pl, t);
-  const placed = placePeople(spec, blocking, marks);
+  const placed = placePeople(spec, blocking, marks, t);
   const {at, size, facing, faceH, subjIdx} = subjectOf(spec, pl, placed, marks, t);
+  // the frame is fitted once, on every painting the shot wears, so a change of painting never moves it
   let base: Camera;
   let pivot: [number, number] = [0.5, 0.45];
   if (spec.look === 'wide') {
@@ -331,7 +342,7 @@ export const stageLayout = (spec: StageSpecLike, t: number): Layout => {
     const have = key ? camCache.get(key) : undefined;
     if (have) ({base, pivot} = have);
     else {
-      ({base, pivot} = fittedCamera(spec, pl, placed, at, facing, size, faceH, subjIdx));
+      ({base, pivot} = fittedCamera(spec, pl, (s) => placePeople(spec, blocking, marks, s), at, facing, size, faceH, subjIdx));
       if (key) camCache.set(key, {base, pivot});
     }
   }
@@ -339,38 +350,19 @@ export const stageLayout = (spec: StageSpecLike, t: number): Layout => {
   return {pl, cam, at, placed};
 };
 
-/** The controls a performer plays this frame (stage/perform.ts), with cue targets resolved to directions. */
-export const controlsOf = (spec: StageSpecLike, layout: Layout, p: Placed, words: Word[], t: number): Controls => {
-  const {placed} = layout;
-  const others = placed.filter((q) => q !== p);
-  const restLook = others.length
-    ? clamp(Math.sign(others[0].mark[0] - p.mark[0]) * 0.75, -0.75, 0.75)
-    : (p.faces === 'right' ? 0.5 : -0.5);
-  const cues = (p.perf.cues ?? []).map((c) => {
-    const m = c.do.match(/^look:(.+)$/);
-    if (!m) return c;
-    const target = m[1];
-    const who = placed.find((q) => q.perf.char === target);
-    const prop = (spec.props ?? []).find((q) => q.id === target || q.kind === target);
-    const tx = who ? who.mark[0] : prop ? (prop.at?.[0] ?? p.mark[0]) : null;
-    if (tx === null) return c;
-    const dir = clamp((tx - p.mark[0]) * 0.9, -1, 1);
-    return {...c, do: `look:${(Math.abs(dir) < 0.15 ? Math.sign(dir || 1) * 0.15 : dir).toFixed(3)}`};
-  });
-  return perform({char: p.perf.char, says: p.perf.speaks ?? [], cues, rest_look: restLook,
-    painted_yaw: p.rig.yaw, flip: p.flip, expr: (p.perf.expr as never) ?? 'neutral', env: spec.env, env_t0: spec.env_t0,
-    accents: spec.accents}, words, t);
-};
+/** How a performer's painting is carried this frame (stage/perform.ts). */
+export const controlsOf = (p: Placed, t: number): Controls =>
+  perform({char: p.perf.char, cues: p.perf.cues ?? [], facing: p.faces === 'right' ? 1 : -1, flip: p.flip}, t);
 
 /** Every head the shot shows at film second t, in frame pixels, for placing type clear of them. */
-export const stageHeads = (spec: StageSpecLike, t: number, words: Word[] = []): HeadOnFrame[] => {
+export const stageHeads = (spec: StageSpecLike, t: number): HeadOnFrame[] => {
   const layout = stageLayout(spec, t);
   const out: HeadOnFrame[] = [];
   for (const p of layout.placed) {
     if (!shownIn(spec, p)) continue;
     const {toWorld, depth} = toWorldOf(p, layout.pl, layout.cam, layout.at);
     if (depth < 0.15) continue;
-    const c = controlsOf(spec, layout, p, words, t);
+    const c = controlsOf(p, t);
     const h = headOnFrame(p, c, toWorld, layout.cam);
     // the cut bottom edge of a bust or a body painted off at the knees, where it lands (null: feet on the floor)
     const edge = p.rig.kind === 'face' || p.rig.cropped ? cutEdgeOnFrame(p, toWorld, layout.cam) : null;
@@ -423,7 +415,7 @@ export const stageHeadsOver = (shot: StageSpecLike, words: Word[] = [], voice: {
   const n = 9;
   for (let i = 0; i < n; i++) {
     const t = spec.t0 + ((spec.t1 - spec.t0) * i) / (n - 1) - (i === n - 1 ? 1e-3 : 0);
-    for (const h of stageHeads(spec, t, words)) {
+    for (const h of stageHeads(spec, t)) {
       const o = by.get(h.char);
       if (!o) { by.set(h.char, {...h, head: {...h.head}, face: {...h.face}}); continue; }
       for (const k of ['head', 'face'] as const) {

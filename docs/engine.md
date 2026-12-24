@@ -22,16 +22,16 @@ These are the findings the code is built on. Each one names where it lives.
 3. **Nothing on screen without a job** (law 3). Every shot carries a `purpose`: what it shows that the
    words need. `lean.py check --plan` refuses an empty, thin or word-for-word purpose.
 4. **Characters act, they don't appear** (law 4; Hooks: gesturing, reacting characters help, idle ones
-   don't). A frame where nobody speaks, gestures, nods, looks or walks on a word, and no prop acts, is
+   don't). A frame where nobody gestures, nods, leans, changes face or walks on a word, and no prop acts, is
    refused at plan time. A close or medium whose subject does nothing is refused.
 5. **Motion inside the frame, not drift over it** (law 8; Ken Burns on "mindless, anxious movement").
-   The puppets move their parts; the camera moves only with a reason (a push that lands on the word,
+   Coded drawings and props act; the camera moves only with a reason (a push that lands on the word,
    a truck that follows, a dolly into a reveal). The backstop measures this on the cut (section 4).
-6. **The twelve principles that survive on cut-out puppets** (research C and F, Thomas and Johnston):
-   anticipation before a gesture, overshoot and follow-through after it, a hold, an eased return;
-   slow in and slow out on every move (M1, M2); arcs (M3); moving holds (breathing, blinks every 2.6 to
-   4.8 s, saccades) so a still character is never a still picture; eyes lead the head; a nod on the
-   stressed word. Code: `video-engine/src/stage/perform.ts`.
+6. **A painting is never bent** (December 24th, 2026). The first stage warped each flat painting to turn a
+   head, bend an arm, blink and speak. A painting has no other side to turn to, so it tore: a split lip,
+   mismatched eyes, smeared blinks, a jacket pulled like dough, and a viewer who asked if the AI was
+   possessed. People now move as one piece (breath, sway, lean, dip, hop, all eased) and change to another
+   finished painting on the word (playbook C4 to C6). Code: `perform.ts`, `coverage.ts` paintingAt.
 7. **Coverage, not new places** (R4: more angles inside one scene raise arousal and memory; unrelated
    jumps hurt it). A scene is shot wide to set the geography, then medium, close, insert, reverse and
    over-the-shoulder. Screen direction holds across cuts (detector item 8, the 180 degree rule): the plan
@@ -66,15 +66,11 @@ made before the voice, or for another voice (hashes of vo.wav and words.json), i
 
 - **Landmarks** (`landmarks.json`, made by `scripts/rig_landmarks.py` from the painted library, no image
   model): per piece, the 478-point face mesh and the body's joints, the skin colour, the triangles.
-- **Puppet** (`puppet.ts`): one WebGL mesh per painted piece. The head turns in 3D about a pivot behind
-  the chin, the jaw opens, the arms bend at shoulder and elbow with linear blend skinning, the chest
-  breathes, the body leans about the feet. Expressions and mouth shapes are borrowed from the same
-  character's other face paintings (talking, smile, surprised, worried), fitted onto this face, graded
-  to its light vertex by vertex, and laid over the lips only, with a dark cavity behind an open mouth.
-  Eyes look by sliding the eye texture inside the lids.
-- **Performance** (`perform.ts`): the mouth from syllables times the voice's loudness, on twos with a
-  one-frame lead; blinks, saccades and breathing always; gestures on cues with anticipation, overshoot,
-  hold and return; nods on accents; `look:X` and `expr:X` cues.
+- **Person** (`puppet.ts`): one whole painting on one rectangle, carried by one turn, one even scale and one
+  lift. The landmarks only place it, frame it and keep type off its face. `tests/face_integrity.mjs`
+  fails if any two points of a person move relative to each other, or a second painting is laid on top.
+- **Performance** (`perform.ts`): breath and sway always, and cues that lean, dip, hop or walk the whole figure.
+  `coverage.ts` paintingAt picks the painting: `present` from the first gesture, the face named by `expr:X`.
 - **Set** (`set.ts`, `places.json`): each painted place as a box with depth ("tour into the picture"),
   read through a shift lens, so a camera can push, truck, pan, tilt, crane and arc with real parallax.
   Depth of field is drawn in four bands; rack focus moves the plane.
@@ -94,7 +90,9 @@ The build side makes the film act; the sound and motion check (owner, December 9
 it did, in `lean.py check` and again before any Texas post. On the cut (270 x 480 grey, 10 fps, caption
 and chip rows masked) it measures each 32 px block's shift by phase correlation, fits the camera, and
 explains every pixel by the best of a few rigid moves (the camera, its own, its neighbours', none). A
-pan, zoom, parallax layer or sliding cutout is explained; a mouth, a blink, an arm or typed text is not.
+pan, zoom, parallax layer or sliding cutout is explained; a coded drawing acting or typed text is not. People's
+whole paintings are mostly explained, so shots of people with no acting prop fill at most a quarter of a
+film (`shot_plan.PEOPLE_ONLY_MAX`) and coded drawings carry it.
 A frame acts when over 3 percent of a block's pixels stay unexplained by more than 14 grey levels in at
 least two blocks. The film passes with at least half its frames acting and 70 percent of its shot time
 in acting shots. Measured December 9th: the December 8th film (slide rig) acts in 64 percent of frames
@@ -104,8 +102,6 @@ sample acts in 67 percent of frames and all of its shot time. Its work orders ar
 
 ## 5. What is not settled
 
-- Mouth shapes: two painted shapes (closed, talking) plus a rounded one from the surprised face. Four
-  would read better on close-ups (research F 3.1).
 - Walks carry the painted walk pose across the floor; there is no walk cycle yet.
 - Lyria and sound: foley on actions is still chosen by hand in the board's beats, not from the plan.
 - The plates that are outpainted composites (exam-room, taqueria) are poor sets for coverage.

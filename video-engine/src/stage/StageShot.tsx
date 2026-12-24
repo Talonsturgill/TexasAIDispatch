@@ -2,16 +2,16 @@ import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {cancelRender, continueRender, delayRender, staticFile} from 'remotion';
 import {type Move} from './camera';
 import {type Look, pieceFor, type StagePerformer} from './coverage';
-import {type DrawCall, imageNow, loadImage, renderer, shadowImage, softSampler, type Tex} from './gl';
+import {type DrawCall, imageNow, loadImage, renderer, shadowImage, type Tex} from './gl';
 import {type Word} from './perform';
 import {controlsOf, shownIn, stageLayout, toWorldOf} from './layout';
 import {drawProp, type PropSpec} from './props';
-import {CAVITY, drawPuppet, EXPRESSIONS, hasPiece, locate} from './puppet';
+import {drawPuppet, EXPRESSIONS, handOf, hasPiece} from './puppet';
 import {type Camera, defocus, FRAME_H, FRAME_W, type Place, project, projectPlate} from './set';
 
 /**
  * THE STAGE SHOT (December 9th, 2026). One shot of the shot plan, drawn: the painted room as a depth
- * mesh under a real camera, the set's people as rigged puppets standing on its floor, the props acting,
+ * mesh under a real camera, the set's people as whole paintings standing on its floor, the props acting,
  * each at its own depth and focus, all in one WebGL pass per frame.
  *
  * The spec comes from the shot plan (scripts/lean.py plan, then time): a look at a blocked set, a
@@ -49,25 +49,14 @@ export const stageSources = (spec: StageSpec): string[] => {
       const id = pieceFor(p, look, p.char === spec.subject);
       if (hasPiece(id)) out.add(`library/${id}.png`);
     }
-    if (hasPiece(`${p.char}--${p.pose ?? 'stand'}`)) out.add(`library/${p.char}--${p.pose ?? 'stand'}.png`);
+    // every body painting they can change to on a word (coverage.ts paintingAt), and what stands in for one
+    for (const b of [p.pose ?? 'stand', 'present', 'stand', 'walk', 'device', 'think']) if (hasPiece(`${p.char}--${b}`)) out.add(`library/${p.char}--${b}.png`);
     for (const e of EXPRESSIONS) if (hasPiece(`${p.char}--face-${e}`)) out.add(`library/${p.char}--face-${e}.png`);
   }
   return [...out];
 };
 
-let cavity: HTMLCanvasElement | null = null;
-const cavityCanvas = () => {
-  if (cavity) return cavity;
-  cavity = document.createElement('canvas');
-  cavity.width = cavity.height = 8;
-  const g = cavity.getContext('2d')!;
-  g.fillStyle = '#3b1416';
-  g.fillRect(0, 0, 8, 8);
-  return cavity;
-};
-
 const texOf = (src: string): Tex | null => {
-  if (src === CAVITY) return renderer().texture(CAVITY, cavityCanvas());
   const img = imageNow(staticFile(src));
   return img ? renderer().texture(src, img) : null;
 };
@@ -122,7 +111,7 @@ export const stageFrame = (spec: StageSpec, t: number, words: Word[]): {calls: D
     if (!shownIn(spec, p)) continue;
     const {toWorld, depth} = toWorldOf(p, pl, cam, at);
     if (depth < 0.15) continue;
-    const controls = controlsOf(spec, layout, p, words, t);
+    const controls = controlsOf(p, t);
     const place2 = (x: number, y: number): [number, number] => {
       const sp = project(cam, toWorld(x, y));
       return [sp[0], sp[1]];
@@ -141,12 +130,12 @@ export const stageFrame = (spec: StageSpec, t: number, words: Word[]): {calls: D
           alpha: new Float32Array([0.8, 0.8, 0.8, 0.8]), index: new Uint32Array([0, 1, 2, 0, 2, 3]), blur});
       }
       calls.push(...drawPuppet(rig, controls, place2, (src) => texOf(src),
-        {tint, wrap: p.near ? [0, 0, 0, 0] : light.wrap, blur, flip: p.flip, sample: (src) => softSampler(staticFile(src))}));
+        {tint, wrap: p.near ? [0, 0, 0, 0] : light.wrap, blur}));
     }});
     // props held by this performer ride on their hand
     for (const prop of (spec.props ?? []).filter((q) => q.held_by === p.perf.char)) {
       if (rig.kind === 'face') continue;
-      const hand = locate(rig, controls, p.faces === 'right' ? (p.flip ? 'wrist-left' : 'wrist-right') : (p.flip ? 'wrist-right' : 'wrist-left'));
+      const hand = handOf(rig, controls, p.faces === 'right' ? (p.flip ? 'left' : 'right') : (p.flip ? 'right' : 'left'));
       const hw = toWorld(hand[0], hand[1]);
       items.push({z: depth - 0.05, draw: () => drawPropAt(prop, [hw[0], hw[1] + 0.02, hw[2] - 0.08], 0.5)});
     }

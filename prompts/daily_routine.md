@@ -372,9 +372,10 @@ from the library ... We have coding capabilities. You can code video."* And: *"I
 be like movable."* The Texas library (`scripts/library.py`, `config/library.json`) is ten recurring
 Texans, each as a sheet, five full-body poses and five faces, and sixteen Texas places, each a painted
 backdrop and a foreground layer, all painted once in a feature-animation style. People and layers are
-transparent cutouts. From December 10th the film ACTS them in code on the stage (THE STAGE, below):
-rigged puppets that talk, blink, look, nod and gesture on the words, on painted sets shot with a real
-lens. The old slide rig (`look3/Rig.tsx`: whole pictures sliding in and swapping pose on a timer) is
+transparent cutouts. From December 24th, 2026 a person on the stage is a WHOLE PAINTING (THE STAGE, below):
+moved, leaned and scaled as one piece, and changed for another finished painting of them on a word. They
+are never bent, warped or lip-synced. The old slide rig (`look3/Rig.tsx`: whole pictures sliding in and
+swapping pose on a timer) is
 removed, and a shot that names `rig` is refused.
 
 **NO VIDEO GENERATION, EVER.** No step of this routine calls a video model. Fresh per-film
@@ -387,8 +388,10 @@ mechanism, ask, variety). What the library changes:
 - **The story is a small human story** told by the library's cast. Cast a library person in each
   human role ("the ER doctor" is `dr-reyes`) and keep the casting all film. Pick the places that
   fit the county's world. People in the news are role characters, never a real likeness.
-- **Faces carry the cut.** At least half the shots hold a person, and the face acts with the words
-  (a close-up that speaks the line, an `expr:worried` cue on the word that worries her).
+- **Code carries the film, people punctuate it** (December 24th, 2026). Coded drawings and acting props
+  are the movement. Shots of library people with no prop acting beside them fill at most a quarter of
+  the film (`L check --plan` refuses more), each one for a reaction or a gesture that the words need
+  (a close-up whose `expr:worried` lands on the word that worries her).
 - **Cut every two or three seconds**: at least eighteen shots. The same backdrop with another
   framing, actor or pose is a new shot.
 - **Everything that is not a person or a place is drawn in code**: icons, maps, county shapes, the
@@ -418,10 +421,12 @@ From `look.stage_from` in `config/lean_routine.json` (2026-12-10) every film is 
 4. **`L time`** puts the plan's shots on the clock as stage shots, every cue on its word.
 5. The cut, the check (its sound and motion check is THE ACTING CHECK), the editing loop (Phase 6) and delivery.
 
-The stage (`video-engine/src/stage/`): every library person is a rigged puppet cut from their own
-paintings (face mesh and joints in `landmarks.json`): head turns and nods, eyes that look, blinks,
-breathing, arms that gesture with anticipation and follow-through, a mouth driven by the voice's
-syllables and loudness, expressions borrowed from their own face paintings. Every library place is a
+The stage (`video-engine/src/stage/`): every library person is one of their own finished paintings, drawn
+whole. They breathe, sway, lean, dip on a nod and hop on a start as one piece; a gesture cue changes them to
+their `present` painting on the word and an `expr:` cue changes a close-up's face painting. **Never warp,
+mesh, bend, blend or lip-sync a painting, and never draw a blink over one.** That is what the owner saw on
+December 24th, 2026: *"their eyes pop out of place, their face gets distorted ... I had somebody comment and
+ask if the AI was possessed."* `video-engine/tests/face_integrity.mjs` holds it. Every library place is a
 set with depth, shot through a lens that can push, pull, dolly, truck, pan, tilt, crane, arc and rack
 focus, with real parallax. Props act on words: a phone that rings, a monitor cart that types or rings
 out a call, a stretcher that rolls, a chart that fills, a map that draws its route. Looks: wide, two,
@@ -430,10 +435,10 @@ lens), focus (rack out and in), dip (a jump in time).
 
 **THE ACTING CHECK** is the motion half of the sound and motion check (`scripts/sound_motion_check.py`,
 inside `L check`, and again before anything posts). It measures the cut: change inside characters and
-objects that no rigid move explains (a mouth, a blink, an arm, typed text), against whole pictures
+objects that no rigid move explains (a coded drawing acting, a prop, typed text), against whole pictures
 sliding, panning or zooming. A film that fails it gets work orders naming its dead stretches by time.
-**A refused film is rebuilt the same day, never skipped:** give those shots a speaker, a gesture or look
-on a word, or a prop that acts, `L time`, `L cut`, `L check`.
+**A refused film is rebuilt the same day, never skipped:** turn those shots into coded drawings that act
+the words out, or give them a prop that acts on a word, `L time`, `L cut`, `L check`.
 
 ## PHASE 3: THE WRITERS ROOM AND THE BOARD
 
@@ -651,20 +656,19 @@ while they are said. Fill each line's `shots`:
      "look": "close", "place": "er-hallway", "subject": "teacher-banks",
      "camera": {"move": "push-in", "land_on": "language"}, "transition_in": "cut",
      "cast": [{"char": "teacher-banks", "pose": "present", "mark": [-0.95, 4.6], "faces": "right",
-               "speaks": true, "cues": [{"on": "own", "do": "gesture", "hold": 0.9}, {"on": "language", "do": "nod"}]},
+               "cues": [{"on": "own", "do": "gesture", "hold": 0.9}, {"on": "language", "do": "nod"}]},
               {"char": "dr-reyes", "pose": "stand", "mark": [0.0, 4.9], "faces": "left"}],
      "props": [{"kind": "monitor", "at": [-0.5, -1.55, 4.3], "lines": ["ES: ...", "EN: ..."],
                 "cues": [{"on": "writes", "do": "type:1"}]}]}
 
 - `on` is the word the cut lands just before (a line's first shot may leave it out). Every cue, every
-  `land_on` and every `speaks` phrase names words of the voice (`"her#2"` for the second "her").
+  `land_on` names words of the voice (`"her#2"` for the second "her").
 - **`purpose` on every shot**: what this shot shows that the words need. Not the words again. A shot
   without one is refused, and a shot you can't write one for is cut.
-- **Something acts in every frame**, on a word: a person speaks (`speaks`: true for the line's words
-  in the shot, or a phrase), gestures (`gesture`, `point`, `raise`, `open`, `shrug`), nods or shakes,
-  looks (`look:<char>`, `look:monitor`, `look:down`), changes face (`expr:worried`, `expr:smile`,
-  `expr:surprised`, `expr:talking`), walks (`walk_to`), or a prop acts (`ring`, `answer`, `type:N`,
-  `roll`). A close or medium whose subject does nothing is refused. People appear when the line calls
+- **Something acts in every frame**, on a word: a coded drawing acts the words out, a prop acts (`ring`,
+  `answer`, `type:N`, `roll`), or a person changes painting (`gesture`, `point`, `raise`, `open`, or
+  `expr:worried`, `expr:smile`, `expr:surprised` in a close-up), nods, shakes, leans or walks (`walk_to`).
+  One change of painting a shot. `speaks` is refused: nobody mouths the narrator. A close or medium whose subject does nothing is refused. People appear when the line calls
   for them to act, not to fill the frame.
 - **Cover the scene.** Set the room wide once, then go closer: medium, close, an insert on the thing,
   a reverse or an over-the-shoulder for the other side. At least three kinds of look in a film, the
@@ -682,7 +686,8 @@ while they are said. Fill each line's `shots`:
 - **Joins come out of the action**: `cut` on a gesture, `wipe` behind someone crossing the lens,
   `focus` to rack out and in, `dip` for a jump in time. Never a whip over an empty frame.
 - The mechanism, a document or a diagram is a coded shot: `{"id": ..., "on": ..., "purpose": ...,
-  "episode_view": "<a wall view>"}`, drawn by the day's episode. At most a third of the shots.
+  "episode_view": "<a wall view>"}`, drawn by the day's episode. These carry the film's movement, so most
+  of the film is these and acting props. There is no cap on them.
 
 Then `L check --plan` (exit 1 is the list of fixes). Spawn the board critic once more, told to read
 `prompts/daily/board_critic.md` and answer item 13 on the plan only, and make its top three fixes.
@@ -837,7 +842,7 @@ a run renders a frame. Never call the renderer by hand.
    `L check` also runs the sound and motion check (`scripts/sound_motion_check.py`, owner,
    December 9th, 2026), the same one the publish helper runs before every Texas video posts. It
    watches and listens to the rendered film: music in from the first frame and ducked under the
-   voice with no clash, a clear voice, and motion INSIDE the picture (mouths, blinks, arms, props
+   voice with no clash, a clear voice, and motion INSIDE the picture (coded drawings acting, typed text, props
    acting), not pictures pushed, panned, zoomed or slid. A failure is a blocker that comes back as
    work orders naming the seconds to rebuild. Rebuild those shots or re-mix, `L cut`, `L check`
    again. A film that fails it is remade the same day, never posted.
