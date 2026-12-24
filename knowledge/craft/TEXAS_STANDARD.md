@@ -178,36 +178,36 @@ film against each of them first, and a repeat of one is the first defect they ra
 
 <!-- standards:findings:start (written by scripts/standards.py build, do not edit by hand) -->
 
-Built from the panel record of 30 shipped films in `runs/*/report_card.json`.
-0 of the 30 cleared the bar on the panel's own score. The median final score was 6.5. Every film below the bar shipped at the round cap with these defects still in it, so the first cut has to arrive without them.
+Built from the panel record of 31 shipped films in `runs/*/report_card.json`.
+0 of the 31 cleared the bar on the panel's own score. The median final score was 6.4. Every film below the bar shipped at the round cap with these defects still in it, so the first cut has to arrive without them.
 
-### 1. The same picture held or repeated (reads as a slideshow)
+### 1. People pose instead of acting
+
+- **How often:** named in 97 panel rounds across 29 films, most recently 2026-12-17, 2026-12-18, 2026-12-24. Still in the shipped cut of 18 films.
+- **Plan it out:** Before a shot is drawn, write the verb each person in it performs on the spoken line, with their hands, and change pose and emotion ON the beat. A person with no verb is cut from the shot or given one.
+- **Judges, 2026-12-18:** "REPEAT people pose: Hale hands on hips in about 8 shots and both stand apart on main street. Fix: one hand verb per shot on the stressed word"
+- **Judges, 2026-12-24:** "Idle poses: raised palm in s6-a and s4-a, chin hand in s7-d and s8-a, and acting share is 0.685"
+
+### 2. On-screen type collides, wraps or hides
+
+- **How often:** named in 70 panel rounds across 29 films, most recently 2026-12-17, 2026-12-18, 2026-12-24. Still in the shipped cut of 9 films.
+- **Plan it out:** Place every label and heading against the caption band, the chip and the faces at phone size before the render. A string that wraps is rewritten shorter, never shrunk.
+- **Judges, 2026-12-18:** "Source sub-lines unreadable at phone size: PER PV TECH (s8-b, s8-c), PER TERABASE (s6-a, s9-a) and 'Barcelona summit · not this site' (s8-b) are a few pixels tall. Fix: print the source inside the label at label size and"
+- **Judges, 2026-12-24:** "The PER KUT and PER FOX 7 source sub-lines under the chips are unreadable at phone size"
+
+### 3. The same picture held or repeated (reads as a slideshow)
 
 - **How often:** named in 106 panel rounds across 29 films, most recently 2026-12-16, 2026-12-17, 2026-12-18. Still in the shipped cut of 20 films.
 - **Plan it out:** Every sentence gets a new picture. No view twice in a row, and no composition held past three seconds unless something in it travels across the frame.
 - **Judges, 2026-12-17:** "REPEAT same picture held (judge A): stage views repeat, close banks x5, medium pham x4, medium banks x4, two-shot x3, the same two women against one blurred void. Fix: at most 2 stage shots per person, give the time to t"
 - **Judges, 2026-12-18:** "REPEAT line never shown: s7-b 'sets it on its supports' and much of s4 and s8-a play on faces and two-shots"
 
-### 2. People pose instead of acting
-
-- **How often:** named in 95 panel rounds across 28 films, most recently 2026-12-16, 2026-12-17, 2026-12-18. Still in the shipped cut of 17 films.
-- **Plan it out:** Before a shot is drawn, write the verb each person in it performs on the spoken line, with their hands, and change pose and emotion ON the beat. A person with no verb is cut from the shot or given one.
-- **Judges, 2026-12-17:** "REPEAT people pose (judge A): every person holds the device pose and looks down"
-- **Judges, 2026-12-18:** "REPEAT people pose: Hale hands on hips in about 8 shots and both stand apart on main street. Fix: one hand verb per shot on the stressed word"
-
-### 3. On-screen type collides, wraps or hides
-
-- **How often:** named in 68 panel rounds across 28 films, most recently 2026-12-16, 2026-12-17, 2026-12-18. Still in the shipped cut of 8 films.
-- **Plan it out:** Place every label and heading against the caption band, the chip and the faces at phone size before the render. A string that wraps is rewritten shorter, never shrunk.
-- **Judges, 2026-12-17:** "REPEAT type (judge A): the place tag sits over her headwrap at s1-c and s1-d and the title band crops pham's head in s1-a. Fix: tags beside the head, lower the two-shot"
-- **Judges, 2026-12-18:** "Source sub-lines unreadable at phone size: PER PV TECH (s8-b, s8-c), PER TERABASE (s6-a, s9-a) and 'Barcelona summit · not this site' (s8-b) are a few pixels tall. Fix: print the source inside the label at label size and"
-
 ### 4. Picture or words that the claims don't support
 
-- **How often:** named in 40 panel rounds across 24 films, most recently 2026-12-16, 2026-12-17, 2026-12-18. Still in the shipped cut of 2 films.
+- **How often:** named in 42 panel rounds across 25 films, most recently 2026-12-17, 2026-12-18, 2026-12-24. Still in the shipped cut of 3 films.
 - **Plan it out:** Every number, date, name and place on screen or in the voice traces to a claim quote, and every map puts the place where it really is.
-- **Judges, 2026-12-17:** "Picture contradicts words (judge C): at 25.0 s s6-b plays real position again under OPTICS PREDICTED with a dashed ghost. Fix: land the solid dot and REPORT IN before "real""
 - **Judges, 2026-12-18:** "s6-a stopwatch prints running numerals (1:08) that no claim quote holds; c4 says only about two minutes per assembly. Fix: no numerals on the dial, the hand sweeps a full turn under the TWO MINUTES EACH label"
+- **Judges, 2026-12-24:** "Place: generic night road and blown-out court windows, with no Hays County landmark"
 
 ### 5. The line is never shown, only said or printed
 
@@ -225,17 +225,17 @@ Built from the panel record of 30 shipped films in `runs/*/report_card.json`.
 
 ### 7. The ending has no payoff
 
-- **How often:** named in 28 panel rounds across 16 films, most recently 2026-12-16, 2026-12-17, 2026-12-18. Still in the shipped cut of 5 films.
+- **How often:** named in 30 panel rounds across 17 films, most recently 2026-12-17, 2026-12-18, 2026-12-24. Still in the shipped cut of 5 films.
 - **Plan it out:** Plan the button, the throughline object's last state, on the board and look for it in the last frame.
-- **Judges, 2026-12-17:** "Ending (judge A): no question for the comments on the last frame and the ghost hull at s10-b is small. Fix: push in on the hull as the ping lands and add the question"
 - **Judges, 2026-12-18:** "REPEAT weak ending: s10-a workers small and nothing being set. Fix: push in on the table seating as the next rover arrives"
+- **Judges, 2026-12-24:** "Ending: the sticky-note wizard in s10-b can't be read. Fix: make it larger as the question lands"
 
 ### 8. A person cropped or a shot opening empty
 
-- **How often:** named in 28 panel rounds across 15 films, most recently 2026-12-16, 2026-12-17, 2026-12-18. Still in the shipped cut of 6 films.
+- **How often:** named in 29 panel rounds across 16 films, most recently 2026-12-17, 2026-12-18, 2026-12-24. Still in the shipped cut of 7 films.
 - **Plan it out:** People are on stage from a shot's first frame and fully inside it, never cut by the edge.
-- **Judges, 2026-12-17:** "REPEAT type (judge A): the place tag sits over her headwrap at s1-c and s1-d and the title band crops pham's head in s1-a. Fix: tags beside the head, lower the two-shot"
 - **Judges, 2026-12-18:** "REPEAT person cropped: Hale cut by the right edge in s10-b. Fix: reframe the wide"
+- **Judges, 2026-12-24:** "s6-a crops Pham at the right edge and s8-b crops the prosecutor at the left"
 
 ### 9. The subject reads tiny or flat
 
@@ -279,3 +279,6 @@ has come back three times, move its rule up into section 2.
 - 2026-12-18: the coded share cap of a third forced face shots onto lines about machines ('robots mount', 'sets it on its supports'); pick lines for stage shots where a person's face is the point, and give machine lines to coded shots from the start.
 - 2026-12-18: the fact check re-voiced the film for 'steel', 'tracks every table' and 'expect job cuts'; write the source's own words (torque tubes, helps coordinate, could mean) into the first script.
 - 2026-12-18: the first take ran 62.5 s on 142 words; keep a stage film's script near 130 words so the take lands under 55 s.
+- 2026-12-24: the library has no deputy, so one commissioner carried 9 of 20 shots and the deputy's lines, and she had led the December 17th film; check the cast for the story's working role (deputy, officer) and the last film's lead before the voice, and plan the role inside a coded drawing when the library has no figure for it.
+- 2026-12-24: hand-drawn arms were refused by engine lint and the PovHands that replaced them read as a second idiom beside the 3D cast; plan first-person hands only on coded shots, never beside stage people.
+- 2026-12-24: the round 1 hard fail was an FM 150 numeral no claim carried; check every road name and number on a set or label against the claims file before the stills.
