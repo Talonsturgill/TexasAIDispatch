@@ -1,5 +1,5 @@
 import {type Frame} from './camera';
-import {buildRig, hasPiece, type Rig} from './puppet';
+import {buildRig, EXPRESSIONS, hasPiece, type Rig} from './puppet';
 import {F0, FRAME_H, FRAME_W, type Place, project, restCamera} from './set';
 
 /**
@@ -57,6 +57,37 @@ export const pieceFor = (p: StagePerformer, look: Look, isSubject: boolean): str
   return want;
 };
 
+/** Gestures a painting already holds: the person changes to their `present` painting on the word. */
+const GESTURES = ['gesture', 'explain', 'raise', 'hold-up', 'show', 'open', 'welcome'];
+const isGesture = (what: string) => GESTURES.includes(what) || what.startsWith('point');
+/** A change of painting this close to a cut is made at the cut (a pop just after one reads as a glitch),
+ * and none is made with less than this left in the shot. */
+export const SWAP_CLEAR_S = 0.4;
+
+/**
+ * The finished painting a person wears at film second t (December 24th, 2026). A close look changes face
+ * on an `expr:` cue. A body look changes once a shot, to the `present` painting on the first gesture, and
+ * holds it. Always one whole painting, never two mixed. With `t` left out, the shot's first painting.
+ */
+export const paintingAt = (p: StagePerformer, look: Look, isSubject: boolean, shot: {t0: number; t1: number}, t = shot.t0): string => {
+  const due = (at: number) => (at < shot.t0 + SWAP_CLEAR_S ? t >= shot.t0 - 1e-6 && at > shot.t0 - 1.5
+    : at <= shot.t1 - SWAP_CLEAR_S && t >= at - 1e-6);
+  const cues = [...(p.cues ?? [])].sort((a, b) => a.t - b.t);
+  const first = pieceFor(p, look, isSubject);
+  if (buildRig(first).kind === 'face') {
+    let face = first;
+    for (const q of cues) {
+      if (!q.do.startsWith('expr:') || !due(q.t)) continue;
+      const e = q.do.slice(5);
+      const id = `${p.char}--face-${e}`;
+      if (e !== 'talking' && (EXPRESSIONS as readonly string[]).includes(e) && hasPiece(id)) face = id;
+    }
+    return face;
+  }
+  if (p.walk_to) return first;
+  return cues.some((q) => isGesture(q.do) && due(q.t)) ? pieceFor({...p, pose: 'present'}, look, isSubject) : first;
+};
+
 /** Metres per pixel of a piece, calibrated from the person's standing painting: the standing body is
  * HEIGHT_M tall, and every other painting's face is the same size as that body's face. */
 const scales = new Map<string, {mpp: number; faceM: number; noseUp: number; eyeUp: number}>();
@@ -77,7 +108,10 @@ export const scaleOf = (char: string) => {
 /** The piece's own metres per pixel. */
 export const mppOf = (rig: Rig) => {
   const s = scaleOf(rig.char);
-  return rig.kind === 'face' ? s.faceM / Math.max(1, rig.faceW) : s.mpp;
+  if (rig.kind === 'face') return s.faceM / Math.max(1, rig.faceW);
+  // The body paintings were not all painted at one size (Wright's `present` is 84% of his `stand`), so each
+  // full-length one is its own HEIGHT_M tall: a person who changes painting on a word never shrinks.
+  return rig.cropped ? s.mpp : HEIGHT_M / Math.max(1, rig.bottom - rig.top);
 };
 
 /** Default marks: spread the people over the floor the painter's own camera sees, a little in. */

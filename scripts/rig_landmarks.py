@@ -4,10 +4,10 @@
 WHY (owner, December 9th, 2026). "that's not coding at all ... You're literally making a fucking
 slideshow ... Our moat is the coding ability." The library (scripts/library.py) paints each Texan once
 as five full-body poses and five head-and-shoulders faces. The old rig slid those whole pictures on
-and swapped them on a timer. The stage rig (video-engine/src/stage/) instead cuts each picture into a
-moving puppet in code: a head that turns and nods on its neck, eyelids that blink, eyes that look,
-a jaw and lips that speak the voice, arms that gesture at the elbow and shoulder. To do that it needs
-to know where those parts are on each painting. This script finds them once and writes them to
+and swapped them on a timer. The stage (video-engine/src/stage/) places, scales and frames
+each painting by these points. From December 9th to 24th, 2026 it also bent the paintings by them, which
+tore faces, and that is gone for good (puppet.ts says why): they are for measuring only. The stage needs to
+know where those parts are on each painting. This script finds them once and writes them to
 video-engine/src/stage/landmarks.json, which is checked in. Nothing is painted and no image or video
 model is called. Two small local detectors read the pixels: MediaPipe Face Mesh (478 points with
 depth, irises included) and MediaPipe Pose (33 joints).

@@ -14,7 +14,7 @@ WHAT IT IS
 config/library.json lists every piece: ten recurring Texans (a reference sheet, five full-body poses
 and five faces each) and sixteen Texas places (a backdrop and a foreground layer each). Poses, faces
 and foreground layers are painted on chroma green and keyed to transparent PNG cutouts, so the film
-(video-engine/src/stage, rigged from scripts/rig_landmarks.py) acts people on the places as puppets.
+(video-engine/src/stage, placed by scripts/rig_landmarks.py) stands people on the places as whole paintings.
 No video model is ever called. Icons, maps, county shapes and lower thirds are drawn in code.
 
 Every picture lands in video-engine/public/library/ with catalog.json, and is pushed to the

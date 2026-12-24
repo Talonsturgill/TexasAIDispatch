@@ -261,7 +261,7 @@ def look_v3(board: dict) -> bool:
 
 
 def stage_on(board: dict) -> bool:
-    """The stage (video-engine/src/stage, December 9th, 2026): rigged puppets on painted sets, planned
+    """The stage (video-engine/src/stage, December 9th, 2026): people as whole paintings on painted sets, planned
     shot by shot against the locked voice. On for every board dated on or after look.stage_from, or one
     that says `"stage": true`."""
     if board.get("stage") is not None:
@@ -1542,7 +1542,7 @@ def timed_board(board: dict, words: list[dict], cues: list[dict]) -> tuple[dict,
     out["look"] = look_name(board)
     # the painted look (look3/Painted.tsx) draws a shot's `plate` in place of the code drawing
     out["paint"] = any(str(x.get("plate") or "") for x in flat_shots)
-    # the stage (video-engine/src/stage): rigged puppets on painted sets
+    # the stage (video-engine/src/stage): whole paintings on painted sets
     out["stage"] = any(isinstance(x.get("stage"), dict) for x in flat_shots)
     # look v2 lights each word as it is said (src/look/Captions.tsx), from the forced alignment's own times
     out["words"] = [{"word": str(w.get("word", "")), "start": round(float(w["start"]), 3), "end": round(float(w["end"]), 3)}
@@ -2422,6 +2422,9 @@ def film_problems(date: str) -> tuple[list[str], list[str], dict]:
         verdict = sound_motion_check.cached(film, OUT / "words.json" if (OUT / "words.json").is_file() else None)
         facts["sound_motion"] = {"passed": verdict["passed"], "sound": verdict["sound"],
                                  "motion": {k: v for k, v in verdict["motion"].items() if k != "dead_shots"}}
+        # The check's file is pinned byte for byte in the Docket, and its slideshow orders still ask for mouths,
+        # blinks and head turns. A painting is never warped (stage/puppet.ts), so say what does fix it here.
+        verdict["work_orders"] = [stage_order(o) for o in verdict["work_orders"]]
         for problem, order in zip(verdict["problems"], verdict["work_orders"]):
             hard.append(f"sound and motion check: {problem}. Work order: {order}")
         for order in verdict["work_orders"][len(verdict["problems"]):]:
@@ -2429,6 +2432,15 @@ def film_problems(date: str) -> tuple[list[str], list[str], dict]:
     except Exception as exc:   # an unreadable film is never posted, so it is never delivered either
         hard.append(f"the sound and motion check could not read the film ({str(exc)[:200]}). Run `lean.py cut` again.")
     return hard, soft, facts
+
+
+def stage_order(order: str) -> str:
+    """A motion work order in terms the stage can act on: code moves, a painted person is never warped."""
+    if not order.startswith("motion: rebuild"):
+        return order
+    span = re.search(r"rebuild ([\d.]+ to [\d.]+ s)", order)
+    return (f"motion: rebuild {span.group(1) if span else 'the dead shots'} as a coded drawing (episode_view) that acts "
+            "the words out, or give the shot a prop that acts on a word. Never warp, blink or lip-sync a painted person")
 
 
 def source_problems() -> list[str]:

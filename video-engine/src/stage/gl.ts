@@ -273,29 +273,6 @@ export const loadImage = (src: string): Promise<HTMLImageElement> => {
 };
 export const imageNow = (src: string): HTMLImageElement | undefined => loaded.get(src);
 
-/** A small blurred copy of a loaded image, read on the CPU: soft colour at texture coordinates. */
-const samplers = new Map<string, (u: number, v: number) => [number, number, number]>();
-export const softSampler = (src: string): ((u: number, v: number) => [number, number, number]) | null => {
-  const have = samplers.get(src);
-  if (have) return have;
-  const img = loaded.get(src);
-  if (!img) return null;
-  const w = 72, h = Math.max(8, Math.round((72 * img.naturalHeight) / Math.max(1, img.naturalWidth)));
-  const c = document.createElement('canvas');
-  c.width = w; c.height = h;
-  const g = c.getContext('2d', {willReadFrequently: true})!;
-  g.filter = 'blur(1.5px)';
-  g.drawImage(img, 0, 0, w, h);
-  const d = g.getImageData(0, 0, w, h).data;
-  const f = (u: number, v: number): [number, number, number] => {
-    const x = Math.min(w - 1, Math.max(0, Math.round(u * (w - 1)))), y = Math.min(h - 1, Math.max(0, Math.round(v * (h - 1))));
-    const i = (y * w + x) * 4;
-    return [d[i], d[i + 1], d[i + 2]];
-  };
-  samplers.set(src, f);
-  return f;
-};
-
 /** A soft round shadow, drawn once, for contact shadows under feet and props. */
 let shadowCanvas: HTMLCanvasElement | null = null;
 export const shadowImage = (): HTMLCanvasElement => {

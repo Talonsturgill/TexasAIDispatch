@@ -243,7 +243,7 @@ Each rule is checkable on the plan, the animatic or the final render. "Hard" mea
 | C6 | At most one pose swap per sentence, two if the sentence turns on "but" or "instead" | Count | Hooks `[S]`. The count is `[R]` |
 | C7 | Each brand has one recurring character with one fixed job, used on the beat that fits that job and nowhere else | Character card | Recurring characters scored 3.8 vs 2.7 stars for celebrity ads in System1's Super Bowl testing `[S Advertising Week]`. Dream Chase's fixed pair `[S own read]` |
 | C8 | Every recurring character has a card. Its role, three words of personality, what each pose means, banned uses. Pose choices cite the card | Card exists and is cited | Model sheets `[S]` |
-| C9 | A held character is never frozen. Breath 0.5 to 1.5% scale on a 2 to 4s period, a blink every 3 to 5s, no perpetual bobbing | Render | Moving holds `[S]` |
+| C9 | A held character is never frozen. Breath 0.5 to 1.5% scale on a 2 to 4s period, a blink every 3 to 5s on a person drawn in code (never on a library painting, which is never warped or drawn over), no perpetual bobbing | Render | Moving holds `[S]` |
 | C10 | The silhouette reads at phone size. The character fills at least 35% of frame height in its key shot | Render | `[R]` from staging principles |
 | C11 | One focal motion at a time. A pose swap, a camera push peak and a text entrance never peak within 6 frames of each other | Timeline | Material choreography, "Too much animation ... is distracting" `[S]` |
 

@@ -23,19 +23,20 @@ A SHOT in the plan:
      "camera": {"move": "push-in", "land_on": "language"},
      "transition_in": "cut",                    cut | wipe | focus | dip
      "cast": [{"char": "teacher-banks", "pose": "present", "mark": [-0.95, 4.6], "faces": "right",
-               "speaks": true,                  true: mouths the line's words in this shot, or "a phrase"
                "cues": [{"on": "own", "do": "nod"}, {"on": "language", "do": "gesture", "hold": 0.9}]},
               {"char": "dr-reyes", "pose": "stand", "mark": [0.0, 4.9], "faces": "left"}],
      "props": [{"kind": "monitor", "at": [-0.5, -1.55, 4.3], "lines": ["..."], "cues": [{"on": "writes", "do": "type:1"}]}]}
 
 A shot may instead be a CODED DRAWING the day's episode draws (the mechanism, a document, a map
-diagram): {"id": "s4-m", "on": "sorts", "purpose": "...", "episode_view": "mechanism-sort"}. At most a
-third of the shots, and the view goes in the board's `wall_views`.
+diagram): {"id": "s4-m", "on": "sorts", "purpose": "...", "episode_view": "mechanism-sort"}. The view goes
+in the board's `wall_views`. Coded drawings and acting props carry the film. A library person is a whole
+painting that is never bent or warped (video-engine/src/stage/puppet.ts), so shots of people with no prop
+acting beside them fill at most PEOPLE_ONLY_MAX of the film.
 
 WHAT IS REFUSED (each with its fix): a plan made before the voice, or for another voice; a shot with
 no purpose (or one that only repeats the words); a look, place, move, pose or cue word that does not
-exist; a shot where nothing inside the frame acts (no one speaks, gestures, looks, walks, and no prop
-acts) since that is a slide with a camera move on it; a close or medium whose subject does nothing;
+exist; a shot where nothing inside the frame acts (no one gestures, leans, changes face or walks, and no
+prop acts) since that is a slide with a camera move on it; a close or medium whose subject does nothing;
 an actor who crosses the line between two shots in the same place without saying so; too few shots
 or views for the film's length.
 """
@@ -65,8 +66,12 @@ ACTS = ("gesture", "explain", "beat", "point", "raise", "hold-up", "show", "open
         "shake", "lean-in", "lean", "lean-back", "turn", "react", "startle", "walk")
 PROP_KINDS = ("phone", "monitor", "stretcher", "chart", "map")
 PROP_ACTS = ("ring", "answer", "light", "type", "roll", "fill", "draw", "show", "shake")
+# December 24th, 2026: people were warped to look alive and shipped distorted. Whole paintings do not move
+# inside themselves, and the sound and motion check needs 70 percent of shot time in shots that act.
+# Measured on that day's film, coded shots act in 68 to 100 percent of their frames and warped people in
+# 29 to 63, so the coded shots and the props are what carry it.
+PEOPLE_ONLY_MAX = 0.25
 LEAD_S = 0.12          # a cut lands just before its word, so the picture is there when the word is
-SPAN_GAP_S = 0.35      # a speaker's mouth closes across a pause longer than this
 
 
 class PlanProblem(Exception):
@@ -251,10 +256,11 @@ def problems(plan: dict | None, out: Path, words: list[dict], limits: dict | Non
                     refs.append(q["on"])
                 else:
                     out_p.append(f"{tag}: {ch} cue {verb!r} names no word (`on`). Actions land on the words")
-            if c.get("speaks") or cues or c.get("walk_to"):
+            if c.get("speaks"):
+                out_p.append(f"{tag}: {ch} `speaks`. Nobody mouths the narrator's words: a painted mouth cannot open "
+                             "without tearing the face. Drop `speaks` and give them a cue on a word")
+            if cues or c.get("walk_to"):
                 acting += 1
-            if isinstance(c.get("speaks"), str):
-                refs.append(c["speaks"])
         for p in s.get("props") or []:
             if p.get("kind") not in PROP_KINDS:
                 out_p.append(f"{tag}: prop {p.get('kind')!r} is not one of {', '.join(PROP_KINDS)}")
@@ -269,13 +275,13 @@ def problems(plan: dict | None, out: Path, words: list[dict], limits: dict | Non
             if _word_index(words, str(ref), lo, hi) < 0:
                 out_p.append(f"{tag}: the word {ref!r} is not in the voice")
         if not acting:
-            out_p.append(f"{tag}: nothing in the frame acts. Someone speaks, gestures, nods, looks or walks on a word, "
+            out_p.append(f"{tag}: nothing in the frame acts. Someone gestures, nods, leans, changes face or walks on a word, "
                          "or a prop acts on a word. A picture with only a camera move on it is a slide")
         subj = s.get("subject")
         if look in ("close", "medium", "ots", "reverse") and subj in chars:
             c = chars[subj]
-            if not (c.get("speaks") or c.get("cues") or c.get("walk_to")):
-                out_p.append(f"{tag}: the {look} is on {subj}, who does nothing in it. Give them the line or an action")
+            if not (c.get("cues") or c.get("walk_to")):
+                out_p.append(f"{tag}: the {look} is on {subj}, who does nothing in it. Give them an action on a word")
         geo = cat["geo"].get(s.get("place")) or {}
         if geo:
             edge = near_ground_z(geo)
@@ -319,11 +325,13 @@ def problems(plan: dict | None, out: Path, words: list[dict], limits: dict | Non
                 out_p.append(f"{tag}: {' and '.join(shared_c)} swap sides from the shot before. Keep their marks, "
                              "or cut through a reverse")
         prev = s
-    coded = [s for _, s in shots if s.get("episode_view")]
-    if shots and len(coded) * 3 > len(shots):
-        out_p.append(f"{len(coded)} of {len(shots)} shots are coded drawings (episode_view). At most a third: the film is "
-                     "people acting on the stage, with the mechanism and documents drawn in code between them")
     if limits and shots:
+        share, alone = people_only(plan, words)
+        if share > PEOPLE_ONLY_MAX:
+            out_p.append(f"{share:.0%} of the film is library people with no prop acting beside them ({', '.join(alone)}). "
+                         f"At most {PEOPLE_ONLY_MAX:.0%}: they are whole paintings, so the film's movement comes from code. "
+                         "Turn some into coded drawings (episode_view) that act the words out, or give the shot a prop that "
+                         "acts on a word")
         if len(shots) < int(limits.get("shots_min", 0)):
             out_p.append(f"{len(shots)} shots; this film needs at least {limits['shots_min']}")
         views = {(s.get("place"), s.get("look"), s.get("subject"), s.get("episode_view")) for _, s in shots}
@@ -350,10 +358,32 @@ def problems(plan: dict | None, out: Path, words: list[dict], limits: dict | Non
     return out_p
 
 
+def people_only(plan: dict, words: list[dict]) -> tuple[float, list[str]]:
+    """The share of the film's time in stage shots where no prop acts, and those shots' ids."""
+    starts = []
+    for ln in plan.get("lines") or []:
+        lo, hi = _line_span(words, ln)
+        for s in ln.get("shots") or []:
+            i = _word_index(words, str(s["on"]), lo, hi) if s.get("on") else lo
+            starts.append((float(words[i if i >= 0 else lo]["start"]), s))
+    if not starts or not words:
+        return 0.0, []
+    starts.sort(key=lambda x: x[0])
+    end = float(words[-1]["end"])
+    total = max(0.1, end - starts[0][0])
+    spent, ids = 0.0, []
+    for n, (t0, s) in enumerate(starts):
+        if s.get("episode_view") or any(p.get("cues") for p in s.get("props") or []):
+            continue
+        spent += (starts[n + 1][0] if n + 1 < len(starts) else end) - t0
+        ids.append(str(s.get("id")))
+    return spent / total, ids
+
+
 # ------------------------------------------------------------------ merge onto the clock
 
 def envelope(vo: Path, lead_s: float, fps: int = 30) -> list[float]:
-    """The voice's loudness per film frame (0 to 1), film-relative, for the mouths."""
+    """The voice's loudness per film frame (0 to 1), film-relative."""
     with wave.open(str(vo)) as w:
         rate, n, ch, width = w.getframerate(), w.getnframes(), w.getnchannels(), w.getsampwidth()
         raw = w.readframes(n)
@@ -387,19 +417,6 @@ def accents(words: list[dict], env: list[float], fps: int = 30) -> list[float]:
         if not out or t - out[-1] >= 0.4:
             out.append(t)
     return out
-
-
-def _spans(words: list[dict], lo: int, hi: int, t0: float, t1: float) -> list[dict]:
-    spans: list[dict] = []
-    for w in words[lo:hi]:
-        s, e = float(w["start"]), float(w["end"])
-        if e <= t0 or s >= t1:
-            continue
-        if spans and s - spans[-1]["end"] <= SPAN_GAP_S:
-            spans[-1]["end"] = round(e, 3)
-        else:
-            spans.append({"start": round(s, 3), "end": round(e, 3)})
-    return spans
 
 
 def stage_shots(plan: dict, words: list[dict], scenes: list[dict], story_end: float) -> list[dict]:
@@ -443,12 +460,6 @@ def stage_shots(plan: dict, words: list[dict], scenes: list[dict], story_end: fl
             p["cues"] = [{"t": at(q["on"], float(q.get("offset_s", 0))), "do": q["do"],
                           **({"hold": float(q["hold"])} if q.get("hold") is not None else {})}
                          for q in c.get("cues") or []]
-            if c.get("speaks") is True:
-                p["speaks"] = _spans(words, lo, hi, t0, t1)
-            elif isinstance(c.get("speaks"), str):
-                i = _word_index(words, c["speaks"], lo, hi)
-                j = i + len(c["speaks"].split())
-                p["speaks"] = _spans(words, i, j, 0, 1e9)
             if c.get("walk_t") is None and c.get("walk_to"):
                 p["walk_t"] = [round(t0 + 0.2, 3), round(t1 - 0.2, 3)]
             cast.append(p)
@@ -480,7 +491,7 @@ def acting_notes(shots: list[dict]) -> list[str]:
         st = x.get("stage") or {}
         parts = 0
         for c in st.get("cast") or []:
-            parts += len(c.get("cues") or []) + len(c.get("speaks") or []) + (1 if c.get("walk_to") else 0)
+            parts += len(c.get("cues") or []) + (1 if c.get("walk_to") else 0)
         for p in st.get("props") or []:
             parts += len(p.get("cues") or [])
         if parts == 0:
@@ -526,7 +537,7 @@ def selftest() -> int:
         plan["lines"][0]["shots"] = [{"id": "a", "purpose": "we see her say it in her own words",
                                       "look": "close", "place": "er-hallway", "subject": "teacher-banks",
                                       "camera": {"move": "push-in", "land_on": "language"},
-                                      "cast": [{**banks, "speaks": True, "cues": [{"on": "own", "do": "nod"}]}, reyes]}]
+                                      "cast": [{**banks, "cues": [{"on": "own", "do": "nod"}]}, reyes]}]
         plan["lines"][1]["shots"] = [{"id": "b", "on": "writes", "purpose": "the screen types her words in English",
                                       "look": "insert", "place": "er-hallway", "subject": "monitor",
                                       "props": [{"kind": "monitor", "id": "monitor", "lines": ["x", "y"],
@@ -540,9 +551,17 @@ def selftest() -> int:
            shots[1]["start_s"] == round(words[7]["start"] - LEAD_S, 3)
            and shots[0]["stage"]["cast"][0]["cues"][0]["t"] == words[4]["start"]
            and shots[0]["stage"]["camera"]["land_s"] == words[5]["start"], shots)
-        ok("a speaker mouths exactly the words said in their shot",
-           shots[0]["stage"]["cast"][0]["speaks"] == [{"start": words[0]["start"], "end": words[5]["end"]}],
-           shots[0]["stage"]["cast"][0])
+        mouthed = json.loads(json.dumps(plan))
+        mouthed["lines"][0]["shots"][0]["cast"][0]["speaks"] = True
+        got = problems(mouthed, out, words)
+        ok("a painted person who mouths the words is refused", any("Nobody mouths" in p for p in got), got)
+        got = problems(plan, out, words, {"shots_min": 0, "views_min": 0})
+        ok("a film mostly of painted people is refused", any("no prop acting beside them (a)" in p for p in got), got)
+        drawn = json.loads(json.dumps(plan))
+        drawn["lines"][0]["shots"] = [{"id": "a", "purpose": "the draft writes itself with a planted line",
+                                       "episode_view": "draft"}]
+        got = problems(drawn, out, words, {"shots_min": 0, "views_min": 0})
+        ok("a film carried by coded drawings passes, with no cap on them", got == [], got)
         bad = json.loads(json.dumps(plan))
         bad["lines"][0]["shots"][0]["purpose"] = ""
         bad["lines"][1]["shots"][0]["props"][0]["cues"] = []
