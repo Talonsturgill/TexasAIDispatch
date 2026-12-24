@@ -798,6 +798,9 @@ def lead_s() -> float:
     want = float(cfg()["film"]["voice_lead_s"])
     if not (OUT / "vo.wav").is_file():
         return want
+    head = read(OUT / HEAD_FILE) if (OUT / HEAD_FILE).is_file() else {}
+    if head.get("vo_sha256") == sha(OUT / "vo.wav"):
+        return float(head["lead_s"])      # a take whose silent head was cut (silent_head_cut)
     import numpy as np
     x, rate = _mixlib().read_wav(OUT / "vo.wav")
     win = max(1, int(0.01 * rate))
@@ -1051,6 +1054,45 @@ def align() -> None:
             tolerant_align(work)
     for name in ("words.json", "captions.json"):
         shutil.copyfile(work / name, OUT / name)
+    if not _trimmed_head:
+        cut = silent_head_cut(read(OUT / "words.json")["words"])
+        if cut:
+            _trimmed_head.append(cut)
+            print(f"lean: the take opened on {cut:.2f} s of room tone, so the first word missed 0.3 s (playbook H2). "
+                  "That silence is cut from the head of the take (no stretch) and the voice is aligned again.")
+            align()
+
+
+# THE FIRST WORD BY 0.3 S (December 24th edition). lead_s() places the take so its first SOUND lands at
+# voice_lead_s. A take that opened on a quarter second of room tone and a soft sibilant got no lead, and its
+# first aligned WORD still landed at 0.44 s, so the video gate refused both cuts. The cure cuts only the
+# room tone at the head of the take (measured, never a stretch, never a spoken sound) and records the lead
+# that puts the first aligned word near FIRST_WORD_AIM_S, which lead_s() then uses for that exact take.
+FIRST_WORD_AIM_S = 0.22
+HEAD_FILE = "voice_head.json"
+_trimmed_head: list[float] = []
+
+
+def silent_head_cut(words: list[dict]) -> float:
+    """Cut the room tone the take opens on when the first aligned word lands after 0.28 s, and record the
+    lead for the trimmed take. Returns the seconds cut, 0.0 when nothing needs cutting."""
+    if not words or float(words[0].get("start", 0.0)) <= 0.28:
+        return 0.0
+    import numpy as np
+    mixlib = _mixlib()
+    x, rate = mixlib.read_wav(OUT / "vo.wav")
+    win = max(1, int(0.01 * rate))
+    k = len(x) // win
+    level = 20 * np.log10(np.sqrt((x[:k * win].reshape(k, win) ** 2).mean(axis=1)) + 1e-9)
+    loud = np.where(level > -45.0)[0]
+    cut = round((float(loud[0] * win / rate) if len(loud) else 0.0) - 0.02, 3)
+    if cut < 0.02:
+        return 0.0
+    take_word = float(words[0]["start"]) - lead_s() - cut
+    mixlib.write_wav(OUT / "vo.wav", x[int(round(cut * rate)):], rate)
+    write(OUT / HEAD_FILE, {"vo_sha256": sha(OUT / "vo.wav"), "cut_s": cut,
+                            "lead_s": round(max(0.0, FIRST_WORD_AIM_S - take_word), 3)})
+    return cut
 
 
 def match_times(tokens: list[str], heard: list[dict]) -> list[float]:
@@ -1224,7 +1266,10 @@ def fit_cues(cues: list[dict], words: list[dict], voice: str) -> list[dict]:
             # fast outranks unit: the video gate refuses a cue over 20 characters a second (T2, hard), and a
             # break inside a unit is a soft T3 note. With unit first, the December 18th edition's "Industry members
             # at a Barcelona" read at 20.7 a second and both cuts were refused.
-            return (unfit, short, fast, unit, loose, 1, len(txt) ** 2)
+            # fast outranks short too (December 24th edition): the gate refuses a cue over 20 a second and does
+            # not measure length, so "rather deputies write it themselves." at 21 a second refused both cuts
+            # while a split with one cue under half a second was there to take.
+            return (unfit, fast, short, unit, loose, 1, len(txt) ** 2)
 
         best: list = [None] * (n + 1)
         best[0] = ((0,) * 7, [])
@@ -1254,7 +1299,21 @@ def fit_cues(cues: list[dict], words: list[dict], voice: str) -> list[dict]:
             need = c["start"] + len(c["text"]) / CUE_CPS_MAX
             if c["end"] < need:
                 c["end"] = round(min(need, nxt - 0.04 if nxt - c["end"] >= CUE_BRIDGE_S else nxt), 3)
+    # T2, the other side (December 24th edition): a cue still over 20 characters a second that opens after a
+    # pause comes up in that pause, at most CUE_LEAD_MAX_S before its first word and never over the cue
+    # before it. "After the district attorney's" read at 23 a second after 0.54 s of silence, and every split
+    # of that sentence was over 20, so the video gate refused both cuts. Its end stays on the aligned words.
+    for i, c in enumerate(out):
+        secs = c["end"] - c["start"]
+        if secs <= 0 or len(c["text"]) / secs <= CUE_CPS_MAX:
+            continue
+        floor = out[i - 1]["end"] if i else 0.0
+        want = c["end"] - len(c["text"]) / CUE_CPS_MAX - 0.02
+        c["start"] = round(max(want, floor, c["start"] - CUE_LEAD_MAX_S), 3)
     return out
+
+
+CUE_LEAD_MAX_S = 0.6
 
 
 CUE_MIN_S = 0.5          # playbook T2: no caption shorter than half a second
