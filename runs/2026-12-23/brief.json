@@ -1,0 +1,541 @@
+{
+ "film_id": "texas-2026-12-23",
+ "date": "2026-12-23",
+ "edition": "cold-stun-1223",
+ "title": "Five days before the cold",
+ "playbook": {
+  "path": "docs/video/PLAYBOOK.md",
+  "sha256": "57393817bee598a7e861991b38b21ef834e28f5ae21213f71279b0a6e303c1ea"
+ },
+ "proposition": "A Texas A&M-Corpus Christi lab's AI predicts the Laguna Madre's water temperature up to five days ahead, which can't warm the water or save a turtle by itself but gives the people with the nets time to get ready.",
+ "proposition_claims": [
+  "c1",
+  "c5",
+  "c6",
+  "c18",
+  "c23",
+  "c31"
+ ],
+ "viewer": "A Texan in a phone feed, sound on or off, who likes sea turtles and may have seen freeze rescue pictures, but thinks of a cold stun as something volunteers react to once turtles wash up. They think of AI as a chatbot and don't know a lab forecasts the lagoon's water. They should leave knowing why shallow water turns cold fast, that cold stops a green turtle from swimming, that the forecast buys people up to five days, and that people still do the rescuing.",
+ "stake": "Threatened green sea turtles lose the ability to swim and can be hit by boats (line 3, c13, c21). Line 8 gives the cost, only 32 percent found alive in 2021 (c30). Line 9 names who gains the time, the people with the nets (S3).",
+ "payoff_frame": "On a clear, warmer day the dip net hangs empty and dripping, large in front, while the turtle from frame 0 strokes away through green water and the rescuer watches it go, landing on 'the nets' at 49.03 to 49.46 s. The turtle that stalled in the opening is swimming again, so the last frame loops to the first (L2).",
+ "hook_question": "Why is this sea turtle about to stop swimming, and can anyone see it coming in time?",
+ "hook_answered_at_s": 23.86,
+ "hook_answer": {
+  "why_answered_at_s": 11.12,
+  "why_words": "a green sea turtle can't swim",
+  "why_claims": [
+   "c13"
+  ],
+  "answered_at_s": 23.86,
+  "answered_words": "up to five days ahead",
+  "answered_claims": [
+   "c6",
+   "c7"
+  ]
+ },
+ "timing_status": "Final. Every second is read from out/dispatch/words.json, aligned to the locked take, and the script text matches it word for word.",
+ "mandatories": [
+  {
+   "id": "m1",
+   "rule": "H1 H2 H3 H4 H7 H8 T6",
+   "text": "Frame 0 is the turtle already mid stroke, with music playing. The first word starts at 0.22 s, inside H2. The cold must visibly stop the stroke on 'stop swimming' (1.72 to 2.09 s), so the stake is in words and picture before 3.0 s. A first visual change lands by 1.5 s and nothing in the first 3 s is off the hook."
+  },
+  {
+   "id": "m2",
+   "rule": "fact flag, P4",
+   "text": "Always 'up to five days', in voice and on any label. Never 'five days' alone, never 'exactly', never 'always'. The film title is not printed as a claim of a fixed lead time."
+  },
+  {
+   "id": "m3",
+   "rule": "fact flag, P4",
+   "text": "'More than 1,300' is the institute's claim that the response HELPED rescue that many (c25). Any label carries the institute's name. Never say or show that the AI alone rescued them. NOAA's separate count of at least 1,126 live turtles (c26) is never added, averaged, swapped in or shown beside it."
+  },
+  {
+   "id": "m4",
+   "rule": "fact flag, S6",
+   "text": "The forecast is decision-support guidance (c31). Draw it as a range with a middle line, never as a certainty, a verdict or an all clear. No readable temperature, date or percentage on the chart beyond the 50 mark and claimed text."
+  },
+  {
+   "id": "m5",
+   "rule": "fact flag",
+   "text": "Nothing implies a cold stun is happening, forecast or expected this week. No 'today', 'now' or 'this week' label, no current date on the chart or phone. The cold scenes read as how it works, or as January 2026."
+  },
+  {
+   "id": "m6",
+   "rule": "fact flag, P8",
+   "text": "February 2021 shows how deadly a cold stun can be. It never implies the forecast failed, was missed, was ignored or did not exist then, so the cobalt forecast line and the forecaster stay out of the 2021 picture. The 32 is a share of the cold-stunned turtles found, and 100 shells with 32 green is a percentage drawing, never a count of real turtles."
+  },
+  {
+   "id": "m7",
+   "rule": "fact flag",
+   "text": "Green sea turtles are 'threatened' or 'protected' (c15), never 'endangered', in voice, labels, captions or copy. c25's source quote uses the other word, so that part of the quote is never printed."
+  },
+  {
+   "id": "m8",
+   "rule": "fact flag, C1, C2, C7, C8, F1",
+   "text": "The forecaster and both rescuers are unnamed roles. Never a likeness of Dr. Philippe Tissot or Dr. Miranda White, and neither name goes near a figure. Library role ids (forecaster-cantu, rescuer-garza, rescuer-tran) never appear on screen. One role is one design all film, and every face is whole at full size."
+  },
+  {
+   "id": "m9",
+   "rule": "C1, C2, P7, TEXAS_STANDARD section 3 items 1 and 6",
+   "text": "People do the saving with their hands. The rescuer readies, scoops and lifts, the forecaster traces and calls. No hands on hips, no detached arm. The AI is only its forecast line and what people do about it, never a robot, a brain or a chat window."
+  },
+  {
+   "id": "m10",
+   "rule": "law one of drawing Texas, TEXAS_STANDARD section 3 item 4",
+   "text": "The place is the Laguna Madre on the western side of Padre Island (c35), shallow lagoon, seagrass and low horizon. No cliffs, palms, coral, open ocean surf or Hill Country rock. The lab is in Corpus Christi, Nueces County (c34). Do not label the whole lagoon as Nueces County."
+  },
+  {
+   "id": "m11",
+   "rule": "S2, R3, R9",
+   "text": "The spine is cause. A turtle stalls THEREFORE why (shallow water, a front, 50 degrees) THEREFORE a lab forecasts the water THEREFORE the alert readies nets THEREFORE rescues in January BUT a forecast warms no water THEREFORE it is the people who get the warning. The turn at 'Still' (36.48 s) is the film's reversal, and the payoff is the one long hold."
+  },
+  {
+   "id": "m12",
+   "rule": "P3, R1, T5, T6, TEXAS_STANDARD section 3 items 2 and 3",
+   "text": "No picture holds past 3 s in the long lines 3, 6 and 8. Sources sit inside the label at label size, because small PER lines were unreadable in earlier films."
+  },
+  {
+   "id": "m13",
+   "rule": "A9, L1",
+   "text": "Cut on the last line with the music's real ending. No outro card, no follow line, no fade to black."
+  }
+ ],
+ "length_s": 49.8,
+ "length_note": "The locked voice sets it (vo.wav is 49.75 s). That is inside the 40 to 54 s band in config/lean_routine.json, which overrides L3's 20 to 35 s default. The read is 124 aligned words at about 150 words a minute, under A11's 160 to 185. Audio is never time-stretched.",
+ "locked": {
+  "script": "out/dispatch/vo_script.txt",
+  "script_sha256": "4c237aca8e350516123d3ed08b17499a451e8175f928c77d90cb89b7b6b2b358",
+  "voice": "out/dispatch/vo.wav",
+  "voice_sha256": "0d16d0973648d83fdaf272b426725e87f276936c934fed67c9d2d4a90e19301c",
+  "words": "out/dispatch/words.json",
+  "voice_matches_script": true
+ },
+ "script_trace": [
+  {
+   "line": 1,
+   "start_s": 0.22,
+   "end_s": 2.64,
+   "text": "This sea turtle is about to stop swimming.",
+   "claims": [
+    "c13",
+    "c14"
+   ],
+   "note": "Cold makes sea turtles unable to swim, c13. Most found cold stunned are juvenile greens, c14. The turtle is an illustration, see trace_gaps."
+  },
+  {
+   "line": 2,
+   "start_s": 2.86,
+   "end_s": 7.56,
+   "text": "The Laguna Madre is about four feet deep, so a front can chill it fast.",
+   "claims": [
+    "c16",
+    "c5"
+   ],
+   "note": "About four feet deep on average and quick to cool, c16. Strong winter cold fronts drive the falling temperatures, c5."
+  },
+  {
+   "line": 3,
+   "start_s": 7.98,
+   "end_s": 14.08,
+   "text": "Below about 50 degrees, a green sea turtle can't swim. It floats, and boats can hit it.",
+   "claims": [
+    "c13",
+    "c14",
+    "c21"
+   ],
+   "note": "About 50 degrees Fahrenheit, unable to swim, float up, vulnerable to boat strikes, c13. Green turtles c14. Struck by passing boats, c21."
+  },
+  {
+   "line": 4,
+   "start_s": 14.24,
+   "end_s": 19.08,
+   "text": "So a Texas A&M-Corpus Christi lab trained AI to watch the water.",
+   "claims": [
+    "c1",
+    "c5",
+    "c8",
+    "c11"
+   ],
+   "note": "The Coastal Dynamics Lab at the Conrad Blucher Institute, c1. Its AI model forecasts Laguna Madre water temperature, c5. Developed at Texas A&M-Corpus Christi, c8 and c11."
+  },
+  {
+   "line": 5,
+   "start_s": 19.46,
+   "end_s": 24.38,
+   "text": "From years of readings, it predicts the lagoon's temperature up to five days ahead.",
+   "claims": [
+    "c10",
+    "c11",
+    "c6",
+    "c7"
+   ],
+   "note": "Water and air readings used as training data, c10 and c11. Up to five days ahead, c6 and c7."
+  },
+  {
+   "line": 6,
+   "start_s": 24.76,
+   "end_s": 29.96,
+   "text": "When the forecast dips under 50, the lab alerts agencies and rescuers ready nets.",
+   "claims": [
+    "c18",
+    "c13",
+    "c39",
+    "c23"
+   ],
+   "note": "Alert to local and state agencies so their teams prepare, c18. The 50 is c13, and c39's claim text puts it on the live graph. Dip nets, c23."
+  },
+  {
+   "line": 7,
+   "start_s": 30.56,
+   "end_s": 35.74,
+   "text": "In January, the institute says, that helped rescue more than 1,300 turtles.",
+   "claims": [
+    "c25"
+   ],
+   "note": "The institute's own account of January 2026, attributed in voice. 'Helped rescue more than 1,300' is the quote's wording."
+  },
+  {
+   "line": 8,
+   "start_s": 36.48,
+   "end_s": 45.44,
+   "text": "Still, a forecast warms no water. In February 2021, so many were stunned that responders found only 32 percent alive.",
+   "claims": [
+    "c31",
+    "c30",
+    "c29"
+   ],
+   "note": "Guidance and not a guarantee, c31. 32 percent found alive in 2021, c30. February 2021 and the size of the event, c29."
+  },
+  {
+   "line": 9,
+   "start_s": 46.0,
+   "end_s": 49.82,
+   "text": "The turtle never gets the warning. The people with the nets do.",
+   "claims": [
+    "c18",
+    "c23"
+   ],
+   "note": "The alert goes to agencies that prepare rescue teams, c18. Those rescuers use dip nets, c23."
+  }
+ ],
+ "trace_gaps": [
+  "Line 1: the turtle is a drawn example, not a reported animal. The present tense must not read as an event happening now (m5).",
+  "Line 2: the source says about four feet deep ON AVERAGE (c16). The voice leaves out 'on average', so a depth label should carry 'on average' if it has room.",
+  "Line 4: 'trained AI to watch the water' is plain words for a model trained on readings (c10) that forecasts water temperature (c5). The AI does not see or film the water.",
+  "Line 5: sources differ on the span, 20 years at Bird Island Basin (c10) and ten years along the coast (c11). The voice says only 'years', so no picture or label prints a number of years.",
+  "Line 6: c18 says 'below the temperature for a cold-stunning event' and gives no number. The 50 comes from c13 ('approximately 50°F') and c39, whose quote is only the threshold's name. The voice drops 'about' here, after saying it in line 3.",
+  "Line 6: no single quote says the alert makes rescuers ready nets. It joins c18 (agencies prepare their teams) with c23 (rescuers use dip nets).",
+  "Line 7: 'that' points to the forecast and alerts. The quote credits 'the collaborative response', with the predictions 'central to rescue efforts'.",
+  "Line 8 'a forecast warms no water' and line 9 'the turtle never gets the warning' are the show's own lines, not sourced facts.",
+  "Board credits print 'KRIS 6 News, December 22nd'. claims.json holds no publication date for that article, so confirm the date or drop it."
+ ],
+ "sources": [
+  "https://www.kristv.com/news/local-news/in-your-neighborhood/corpus-christi/texas-a-m-corpus-christi-researchers-use-ai-to-help-save-cold-stunned-sea-turtles",
+  "https://www.conradblucherinstitute.org/news/ai-model-helping-protect-wildlife",
+  "https://www.conradblucherinstitute.org/news/cbi-hosts-tcrc-workshop",
+  "https://sherlock-prod.tamucc.edu/flare/crps",
+  "https://www.ai2es.org/coastal/",
+  "https://www.texassaltwaterfishingmagazine.com/fishing/cold-water-prediction-using-artificial-intelligence-to-protect-sea-life-during-winter-freezes",
+  "https://www.tamucc.edu/news/2024/03/student-uses-ai-interdisciplinary-approach-to-support-marine-conservation.php",
+  "https://www.nps.gov/pais/learn/nature/cold-stunned-sea-turtles.htm",
+  "https://www.nps.gov/articles/000/significant-sea-turtle-cold-stunning-event-tied-to-climate-change-impacts-on-the-texas-coast.htm",
+  "https://texasseagrant.org/story/coastal-partners-respond-to-cold-stunned-sea-turtles-in-the-laguna-madre/",
+  "https://www.gulfspillrestoration.noaa.gov/2026/03/texas-restoration-project-aids-recent-sea-turtle-rescue",
+  "https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?address=6300+Ocean+Dr+Corpus+Christi+TX+78412&benchmark=Public_AR_Current&vintage=Current_Current&format=json",
+  "https://www.nps.gov/pais/planyourvisit/laguna-madre.htm"
+ ],
+ "cautions": [
+  "Up to five days, never a fixed five.",
+  "1,300 is the institute's 'helped rescue' claim. Never merge it with NOAA's at least 1,126 live.",
+  "The forecast is decision-support guidance.",
+  "No cold stun is implied this week.",
+  "2021 never implies the forecast failed.",
+  "Threatened or protected, never endangered.",
+  "Role characters are unnamed and never a likeness of Dr. Tissot or Dr. White."
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "The work begins at the Coastal Dynamics Lab at Texas A&M-Corpus Christi's Conrad Blucher Institute.",
+   "source": "https://www.kristv.com/news/local-news/in-your-neighborhood/corpus-christi/texas-a-m-corpus-christi-researchers-use-ai-to-help-save-cold-stunned-sea-turtles",
+   "quote": "Before a rescue mission happens, the work begins at the Coastal Dynamics Lab at Texas A&M-Corpus Christi's Conrad Blucher Institute.",
+   "source_type": "journalism",
+   "stated_in_script_lines": [
+    4
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "The lab launched an updated AI prediction model that forecasts air and water temperatures in the Laguna Madre, where rapidly falling temperatures during strong winter cold fronts can trigger cold-stunning events among sea turtles.",
+   "source": "https://www.conradblucherinstitute.org/news/ai-model-helping-protect-wildlife",
+   "quote": "CBI’s Coastal Dynamics Lab recently launched an updated AI prediction model that forecasts air and water temperatures in the Laguna Madre, where rapidly falling temperatures during strong winter cold fronts can trigger fish kills and cold-stunning events among sea turtles.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "The institute's AI models are used to predict water temperature changes in the Laguna Madre up to five days in advance.",
+   "source": "https://www.conradblucherinstitute.org/news/cbi-hosts-tcrc-workshop",
+   "quote": "Integral to TCRC’s effectiveness are the AI-powered cold stunning models developed by CBI that are used to predict water temperature changes in the Laguna Madre and Espiritu Santo Bay up to five days in advance.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": [
+    5
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "The water temperature predictions extend up to 120 hours, or five days.",
+   "source": "https://sherlock-prod.tamucc.edu/flare/crps",
+   "quote": "The water temperature predictions extend up to 120 hours, or five days, into the future.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": [
+    5
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "The AI is a shallow neural net that predicts water temperatures in the Laguna Madre, giving up to 120 hours of lead time.",
+   "source": "https://www.ai2es.org/coastal/",
+   "quote": "In collaboration with The Weather Company, students and faculty at Texas A&M — Corpus Christi have developed an AI operational prediction model (shallow neural net) to predict water temperatures in the Laguna Madre . This provides up to 120 hours lead time facilitating the decision process ahead of cold-stunning events.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": [
+    4
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "Training data for the model included water and air temperature measurements at the Bird Island Basin station and predicted air temperature from NOAA, with 20 years of data.",
+   "source": "https://www.texassaltwaterfishingmagazine.com/fishing/cold-water-prediction-using-artificial-intelligence-to-protect-sea-life-during-winter-freezes",
+   "quote": "Training data for developing the model included water and air temperature measurements at the Bird Island Basin (BIB) Station in the northern portion of the Upper Laguna Madre and predicted air temperature from NOAA. BIB has a long time series of data, 20 years, with limited data interruptions and captured numerous cold events in the study area.",
+   "source_type": "journalism",
+   "stated_in_script_lines": [
+    5
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "Using AI and ten years of air and water temperature data from monitoring stations along the Texas coast, the team developed models capable of predicting cold-stunning events in the Laguna Madre up to five days before they happen.",
+   "source": "https://www.tamucc.edu/news/2024/03/student-uses-ai-interdisciplinary-approach-to-support-marine-conservation.php",
+   "quote": "Using AI and ten years of air and water temperature data collected from monitoring stations along the Texas Coast, the AI2ES team has developed models capable of predicting cold-stunning events in the Laguna Madre up to five days before they happen.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "c13",
+   "text": "If water temperatures drop below approximately 50 degrees Fahrenheit, sea turtles become lethargic and are unable to swim. They float up to the surface and become vulnerable to boat strikes or wash ashore.",
+   "source": "https://www.nps.gov/pais/learn/nature/cold-stunned-sea-turtles.htm",
+   "quote": "If water temperatures drop below approximately 50°F (10°C), sea turtles become lethargic and are unable to swim. They float up to the surface and become vulnerable to boat strikes or wash ashore and become stranded. If not rescued quickly, these defenseless animals often die of shock, predation, or trauma due to boat strike.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": [
+    1,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "c14",
+   "text": "The majority of sea turtles found cold stunned are juvenile green sea turtles.",
+   "source": "https://www.nps.gov/pais/learn/nature/cold-stunned-sea-turtles.htm",
+   "quote": "The majority of sea turtles found cold stunned are juvenile green sea turtles.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "c16",
+   "text": "The Laguna Madre is only about four feet deep on average, so water temperatures there can drop quickly.",
+   "source": "https://www.nps.gov/articles/000/significant-sea-turtle-cold-stunning-event-tied-to-climate-change-impacts-on-the-texas-coast.htm",
+   "quote": "Because it is so shallow—only about four feet deep on average—water temperatures there can drop quickly.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": [
+    2
+   ]
+  },
+  {
+   "id": "c18",
+   "text": "If the water is projected below the temperature for a cold-stunning event, Tissot and his team will alert local and state agencies to prepare their teams for a sea turtle rescue.",
+   "source": "https://www.kristv.com/news/local-news/in-your-neighborhood/corpus-christi/texas-a-m-corpus-christi-researchers-use-ai-to-help-save-cold-stunned-sea-turtles",
+   "quote": "If it's projected below the temperature for a cold-stunning event, Tissot and his team will alert local and state agencies to prepare their teams for a sea turtle rescue.",
+   "source_type": "journalism",
+   "stated_in_script_lines": [
+    6,
+    9
+   ]
+  },
+  {
+   "id": "c21",
+   "text": "Without rescue, turtles may be unintentionally struck by passing boats.",
+   "source": "https://texasseagrant.org/story/coastal-partners-respond-to-cold-stunned-sea-turtles-in-the-laguna-madre/",
+   "quote": "Without rescue and rehabilitation, turtles may be unintentionally struck by passing boats or die after being stranded on land for prolonged periods.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": [
+    3
+   ]
+  },
+  {
+   "id": "c23",
+   "text": "Rescuers scoop floating turtles up with dip nets or lift the larger turtles onto the boat by hand.",
+   "source": "https://texasseagrant.org/story/coastal-partners-respond-to-cold-stunned-sea-turtles-in-the-laguna-madre/",
+   "quote": "When we find them floating, we gently scoop them up with dip nets or lift the larger turtles onto the boat by hand. Some of them can be extremely heavy — green sea turtles can weigh up to 350 pounds.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": [
+    6,
+    9
+   ]
+  },
+  {
+   "id": "c25",
+   "text": "The institute says its cold stunning predictions were central to rescue efforts during the January 2026 event, and that the collaborative response helped rescue more than 1,300 sea turtles.",
+   "source": "https://www.conradblucherinstitute.org/news/cbi-hosts-tcrc-workshop",
+   "quote": "CBI’s cold stunning predictions were central to rescue efforts during the January 2026 cold-stunning event. When models predicted water temperatures would drop below critical thresholds, CBI worked with the National Weather Service-Corpus Christi to share updates and TCRC members to coordinate emergency communications. The collaborative response enabled timely, targeted action that helped rescue more than 1,300 endangered sea turtles from chilly waters.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": [
+    7
+   ]
+  },
+  {
+   "id": "c29",
+   "text": "During a severe cold front in February 2021, 13,326 cold-stunned green turtles were documented in Texas.",
+   "source": "https://www.nps.gov/articles/000/significant-sea-turtle-cold-stunning-event-tied-to-climate-change-impacts-on-the-texas-coast.htm",
+   "quote": "During a severe cold front in February 2021, National Oceanic and Atmospheric Administration Sea Turtle Stranding and Salvage Network partners documented 13,326 cold-stunned green turtles in Texas.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": [
+    8
+   ]
+  },
+  {
+   "id": "c30",
+   "text": "In 2021 responders were only able to find 32 percent of the cold-stunned turtles alive.",
+   "source": "https://www.nps.gov/articles/000/significant-sea-turtle-cold-stunning-event-tied-to-climate-change-impacts-on-the-texas-coast.htm",
+   "quote": "But the number of cold-stunned turtles during 2021’s record-breaking weather event was so great that responders were only able to find 32 percent alive.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": [
+    8
+   ]
+  },
+  {
+   "id": "c31",
+   "text": "The team says its predictions should be interpreted as decision-support guidance rather than exact guarantees.",
+   "source": "https://sherlock-prod.tamucc.edu/flare/crps",
+   "quote": "Predictions should be interpreted as decision-support guidance rather than exact guarantees.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": [
+    8
+   ]
+  },
+  {
+   "id": "c39",
+   "text": "The live model graph marks 50 as the sea turtle water temperature threshold.",
+   "source": "https://sherlock-prod.tamucc.edu/flare/crps",
+   "quote": "Sea Turtle Water Temperature Threshold",
+   "source_type": "primary_official",
+   "stated_in_script_lines": [
+    6
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "The team produces probabilistic water temperature predictions using an ensemble of machine learning models.",
+   "source": "https://sherlock-prod.tamucc.edu/flare/crps",
+   "quote": "The Cool Turtle model development research team produces probabilistic water temperature predictions using an ensemble of machine learning models.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": []
+  },
+  {
+   "id": "c12",
+   "text": "The live graph shows recent temperature measurements beside the AI water temperature predictions and air temperature predictions from The Weather Company and the National Weather Service.",
+   "source": "https://sherlock-prod.tamucc.edu/flare/crps",
+   "quote": "Shows recent temperature measurements alongside central (median) AI water temperature predictions and air temperature predictions from The Weather Company (TWC) and National Weather Service National Digital Forecast Database (NWS-NDFD).",
+   "source_type": "primary_official",
+   "stated_in_script_lines": []
+  },
+  {
+   "id": "c22",
+   "text": "Padre Island National Seashore staff and volunteers search for and rescue cold stunned sea turtles by patrolling the Laguna Madre on foot and by boat.",
+   "source": "https://www.nps.gov/pais/learn/nature/cold-stunned-sea-turtles.htm",
+   "quote": "Our staff and volunteers take a leading role in proactively searching for and rescuing cold stunned sea turtles by patrolling the Laguna Madre on foot and by boat.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": []
+  },
+  {
+   "id": "c24",
+   "text": "Once area waters have risen to safe temperatures and the turtles have recovered from hypothermia, they are released back into the wild.",
+   "source": "https://www.nps.gov/pais/learn/nature/cold-stunned-sea-turtles.htm",
+   "quote": "Once area waters have risen to safe temperatures and the individual turtles have recovered from hypothermia, they are released back into the wild.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": []
+  },
+  {
+   "id": "c26",
+   "text": "NOAA says that in late January 2026 water temperatures fell to 42 degrees Fahrenheit and at least 1,126 live cold-stunned sea turtles were recovered.",
+   "source": "https://www.gulfspillrestoration.noaa.gov/2026/03/texas-restoration-project-aids-recent-sea-turtle-rescue",
+   "quote": "In late January 2026, air temperatures along the Texas coast fell to a frigid 27 degrees Fahrenheit and water temperatures to 42 degrees Fahrenheit, resulting in a large cold-stunning event. During the multi-day rescue and recovery effort, at least 1,126 live cold-stunned sea turtles were recovered.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": []
+  },
+  {
+   "id": "c34",
+   "text": "The university's Corpus Christi campus on Ocean Drive is in Nueces County.",
+   "source": "https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?address=6300+Ocean+Dr+Corpus+Christi+TX+78412&benchmark=Public_AR_Current&vintage=Current_Current&format=json",
+   "quote": "\"matchedAddress\":\"6300 OCEAN DR, CORPUS CHRISTI, TX, 78418\"",
+   "source_type": "primary_official",
+   "stated_in_script_lines": []
+  },
+  {
+   "id": "c35",
+   "text": "The Laguna Madre rests on the western side of Padre Island.",
+   "source": "https://www.nps.gov/pais/planyourvisit/laguna-madre.htm",
+   "quote": "On the western side of Padre Island rests the Laguna Madre, one of six hypersaline lagoon/bays in the world.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": []
+  },
+  {
+   "id": "c15",
+   "text": "The green sea turtle is protected as a threatened species by both the state of Texas and the federal government.",
+   "source": "https://www.nps.gov/pais/learn/nature/cold-stunned-sea-turtles.htm",
+   "quote": "The green sea turtle is protected as a threatened species by both the state of Texas and the federal government.",
+   "source_type": "primary_official",
+   "stated_in_script_lines": []
+  }
+ ],
+ "claims_used_in_script": [
+  "c1",
+  "c5",
+  "c6",
+  "c7",
+  "c8",
+  "c10",
+  "c11",
+  "c13",
+  "c14",
+  "c16",
+  "c18",
+  "c21",
+  "c23",
+  "c25",
+  "c29",
+  "c30",
+  "c31",
+  "c39"
+ ],
+ "claims_picture_or_guardrail_only": [
+  "c9",
+  "c12",
+  "c22",
+  "c24",
+  "c26",
+  "c34",
+  "c35",
+  "c15"
+ ]
+}

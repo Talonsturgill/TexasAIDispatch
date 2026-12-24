@@ -178,78 +178,78 @@ film against each of them first, and a repeat of one is the first defect they ra
 
 <!-- standards:findings:start (written by scripts/standards.py build, do not edit by hand) -->
 
-Built from the panel record of 31 shipped films in `runs/*/report_card.json`.
-0 of the 31 cleared the bar on the panel's own score. The median final score was 6.4. Every film below the bar shipped at the round cap with these defects still in it, so the first cut has to arrive without them.
+Built from the panel record of 32 shipped films in `runs/*/report_card.json`.
+1 of the 32 cleared the bar on the panel's own score. The median final score was 6.5. Every film below the bar shipped at the round cap with these defects still in it, so the first cut has to arrive without them.
 
 ### 1. People pose instead of acting
 
-- **How often:** named in 97 panel rounds across 29 films, most recently 2026-12-17, 2026-12-18, 2026-12-24. Still in the shipped cut of 18 films.
+- **How often:** named in 99 panel rounds across 30 films, most recently 2026-12-18, 2026-12-23, 2026-12-24. Still in the shipped cut of 19 films.
 - **Plan it out:** Before a shot is drawn, write the verb each person in it performs on the spoken line, with their hands, and change pose and emotion ON the beat. A person with no verb is cut from the shot or given one.
-- **Judges, 2026-12-18:** "REPEAT people pose: Hale hands on hips in about 8 shots and both stand apart on main street. Fix: one hand verb per shot on the stressed word"
+- **Judges, 2026-12-23:** "REPEAT people pose: Tran scowls or goes blank on 'helped rescue' in s7-b, and the same scowl recurs on Garza in s2-a, s3-a and s6-c. Fix: relief from the first frame for Tran, concentration then alarm at 50 for Garza, he"
 - **Judges, 2026-12-24:** "Idle poses: raised palm in s6-a and s4-a, chin hand in s7-d and s8-a, and acting share is 0.685"
 
 ### 2. On-screen type collides, wraps or hides
 
-- **How often:** named in 70 panel rounds across 29 films, most recently 2026-12-17, 2026-12-18, 2026-12-24. Still in the shipped cut of 9 films.
+- **How often:** named in 72 panel rounds across 30 films, most recently 2026-12-18, 2026-12-23, 2026-12-24. Still in the shipped cut of 10 films.
 - **Plan it out:** Place every label and heading against the caption band, the chip and the faces at phone size before the render. A string that wraps is rewritten shorter, never shrunk.
-- **Judges, 2026-12-18:** "Source sub-lines unreadable at phone size: PER PV TECH (s8-b, s8-c), PER TERABASE (s6-a, s9-a) and 'Barcelona summit · not this site' (s8-b) are a few pixels tall. Fix: print the source inside the label at label size and"
+- **Judges, 2026-12-23:** "REPEAT caption hides the subject: s1-a (0 to 3 s) the caption box covers the turtle's shell, flippers and head and repeats the hook line, and at 47.6 s the caption covers the turtle's head. Fix: raise or scale the turtle"
 - **Judges, 2026-12-24:** "The PER KUT and PER FOX 7 source sub-lines under the chips are unreadable at phone size"
 
 ### 3. The same picture held or repeated (reads as a slideshow)
 
-- **How often:** named in 106 panel rounds across 29 films, most recently 2026-12-16, 2026-12-17, 2026-12-18. Still in the shipped cut of 20 films.
+- **How often:** named in 108 panel rounds across 30 films, most recently 2026-12-17, 2026-12-18, 2026-12-23. Still in the shipped cut of 21 films.
 - **Plan it out:** Every sentence gets a new picture. No view twice in a row, and no composition held past three seconds unless something in it travels across the frame.
-- **Judges, 2026-12-17:** "REPEAT same picture held (judge A): stage views repeat, close banks x5, medium pham x4, medium banks x4, two-shot x3, the same two women against one blurred void. Fix: at most 2 stage shots per person, give the time to t"
 - **Judges, 2026-12-18:** "REPEAT line never shown: s7-b 'sets it on its supports' and much of s4 and s8-a play on faces and two-shots"
+- **Judges, 2026-12-23:** "REPEAT broken figures: s3-a (9.1 s) Garza's near arm ends in an open stub at the shoulder and she holds an empty raised fist. s4-a (15.6 s) Cantu's coat outline is open and his arm hangs like a tube. s6-c (28 to 31 s) sh"
 
 ### 4. Picture or words that the claims don't support
 
-- **How often:** named in 42 panel rounds across 25 films, most recently 2026-12-17, 2026-12-18, 2026-12-24. Still in the shipped cut of 3 films.
+- **How often:** named in 44 panel rounds across 26 films, most recently 2026-12-18, 2026-12-23, 2026-12-24. Still in the shipped cut of 4 films.
 - **Plan it out:** Every number, date, name and place on screen or in the voice traces to a claim quote, and every map puts the place where it really is.
-- **Judges, 2026-12-18:** "s6-a stopwatch prints running numerals (1:08) that no claim quote holds; c4 says only about two minutes per assembly. Fix: no numerals on the dial, the hand sweeps a full turn under the TWO MINUTES EACH label"
+- **Judges, 2026-12-23:** "REPEAT line contradicted: at 6 to 9 s the 4 FEET bracket is about as tall as the standing rescuer. Fix: cut water depth to about two thirds of her height"
 - **Judges, 2026-12-24:** "Place: generic night road and blown-out court windows, with no Hays County landmark"
 
 ### 5. The line is never shown, only said or printed
 
-- **How often:** named in 45 panel rounds across 23 films, most recently 2026-12-16, 2026-12-17, 2026-12-18. Still in the shipped cut of 6 films.
+- **How often:** named in 47 panel rounds across 24 films, most recently 2026-12-17, 2026-12-18, 2026-12-23. Still in the shipped cut of 7 films.
 - **Plan it out:** Each scene's picture is the thing its line says, happening. Not a printed word for it and not an unrelated character sliding in.
-- **Judges, 2026-12-17:** "REPEAT line never shown (judge A): s1-c, s3-b, s7-a and s9-b play on faces over blank tablets. Fix: put the twin on her tablet screen or cut these lines to the map plates"
 - **Judges, 2026-12-18:** "REPEAT line never shown: s7-b 'sets it on its supports' and much of s4 and s8-a play on faces and two-shots"
+- **Judges, 2026-12-23:** "REPEAT line not shown: s4-b (18.3 s) says 'trained AI to forecast' over a gauge and a plain chart of past readings, and s5 names A SET OF AI MODELS but never shows learning. Fix: on 'AI' run past readings into a model li"
 
 ### 6. Floating arms, bodiless heads, broken figures
 
-- **How often:** named in 45 panel rounds across 22 films, most recently 2026-12-16, 2026-12-17, 2026-12-18. Still in the shipped cut of 6 films.
+- **How often:** named in 46 panel rounds across 23 films, most recently 2026-12-17, 2026-12-18, 2026-12-23. Still in the shipped cut of 7 films.
 - **Plan it out:** Anything held sits in the hand at the rig's hand anchor (figureHandsV3 on an older v3 board). Every arm joins a body, every body has a whole figure, and everything standing casts a shadow.
-- **Judges, 2026-12-17:** "REPEAT floating part (judge A): at s1-o and s10-b the tablet is held by flat orange tubes ending in mitten blobs with no body. Fix: over the shoulder with hands drawn on the rig"
 - **Judges, 2026-12-18:** "REPEAT floating parts and two idioms: the flat crew in s1-o and s10-a raise ball hands off the table beside a 3D cast"
+- **Judges, 2026-12-23:** "REPEAT floating arms: s9-a (46.8 to 47.6 s) two bodiless sleeves drop in from the top edge beside the hull. Fix: show the rescuer's head and shoulders leaning over the gunwale, or cut the arms"
 
 ### 7. The ending has no payoff
 
-- **How often:** named in 30 panel rounds across 17 films, most recently 2026-12-17, 2026-12-18, 2026-12-24. Still in the shipped cut of 5 films.
+- **How often:** named in 32 panel rounds across 18 films, most recently 2026-12-18, 2026-12-23, 2026-12-24. Still in the shipped cut of 6 films.
 - **Plan it out:** Plan the button, the throughline object's last state, on the board and look for it in the last frame.
-- **Judges, 2026-12-18:** "REPEAT weak ending: s10-a workers small and nothing being set. Fix: push in on the table seating as the next rover arrives"
+- **Judges, 2026-12-23:** "Ending: the question lands inside a 2.56 s shot (s9-b). Fix: bring it in by 49.2 s and hold it past the last word"
 - **Judges, 2026-12-24:** "Ending: the sticky-note wizard in s10-b can't be read. Fix: make it larger as the question lands"
 
 ### 8. A person cropped or a shot opening empty
 
-- **How often:** named in 29 panel rounds across 16 films, most recently 2026-12-17, 2026-12-18, 2026-12-24. Still in the shipped cut of 7 films.
+- **How often:** named in 30 panel rounds across 17 films, most recently 2026-12-18, 2026-12-23, 2026-12-24. Still in the shipped cut of 7 films.
 - **Plan it out:** People are on stage from a shot's first frame and fully inside it, never cut by the edge.
-- **Judges, 2026-12-18:** "REPEAT person cropped: Hale cut by the right edge in s10-b. Fix: reframe the wide"
+- **Judges, 2026-12-23:** "REPEAT line not shown: in s6 on 'dips to cold-stun levels' the water past the 50 F crossing stays green and both turtles look healthy until about 27.9 s, the cold column is a sliver with its turtle cropped right, and day"
 - **Judges, 2026-12-24:** "s6-a crops Pham at the right edge and s8-b crops the prosecutor at the left"
 
 ### 9. The subject reads tiny or flat
 
-- **How often:** named in 16 panel rounds across 12 films, most recently 2026-12-11, 2026-12-16, 2026-12-18. Still in the shipped cut of 1 film.
+- **How often:** named in 18 panel rounds across 13 films, most recently 2026-12-16, 2026-12-18, 2026-12-23. Still in the shipped cut of 2 films.
 - **Plan it out:** The thing the line is about is big in the frame and drawn with weight, never a small icon on an empty plain.
-- **Judges, 2026-12-16:** "s6-b: the simulated robots are tiny thin outlines. Fix: fewer, bigger cells, one tumbling"
 - **Judges, 2026-12-18:** "Hook: frame 1 is a title band over a small flat rover and tiny workers, nothing snaps. Fix: open big and close as the rover stops at the crew's boots"
+- **Judges, 2026-12-23:** "REPEAT same picture: s8-b and s8-d reuse one wall, grid and towel layout with tiny shells. The wall chart and desk return in s4-a, s5-a, s5-b, s5-c and s6-b, and s5-b shows the fan twice. The waterline split over the sam"
 
 ### 10. A person changes identity between shots
 
-- **How often:** named in 3 panel rounds across 3 films, most recently 2026-12-08, 2026-12-09, 2026-12-16. Still in the shipped cut of 0 films.
+- **How often:** named in 4 panel rounds across 4 films, most recently 2026-12-09, 2026-12-16, 2026-12-23. Still in the shipped cut of 1 film.
 - **Plan it out:** One person is one role id and one spec for the whole film. Check each returning person against the first shot they appear in.
-- **Judges, 2026-12-09:** "A4, all scenes: no Lubbock, the window blown out to white. Fix: High Plains cotton stubble and a flat horizon through the window and Texas Tech identity in the room"
 - **Judges, 2026-12-16:** "REPEAT same picture held: 11 to 15 shots are engineer-patel in the same hoodie at the same kitchen table, and he was December 9th's lead. Fix: cut the kitchen to a few shots and give the time to robot and van shots, or c"
+- **Judges, 2026-12-23:** "Place: the lab has no Corpus Christi identity. Fix: a wall map of Padre Island and the Laguna Madre in s4-a, or the bayfront in the window"
 
 <!-- standards:findings:end -->
 
@@ -282,3 +282,10 @@ has come back three times, move its rule up into section 2.
 - 2026-12-24: the library has no deputy, so one commissioner carried 9 of 20 shots and the deputy's lines, and she had led the December 17th film; check the cast for the story's working role (deputy, officer) and the last film's lead before the voice, and plan the role inside a coded drawing when the library has no figure for it.
 - 2026-12-24: hand-drawn arms were refused by engine lint and the PovHands that replaced them read as a second idiom beside the 3D cast; plan first-person hands only on coded shots, never beside stage people.
 - 2026-12-24: the round 1 hard fail was an FM 150 numeral no claim carried; check every road name and number on a set or label against the claims file before the stills.
+- 2026-12-23: the round 1 hard fail was thermometer numerals (70, 60, 40) no claim carried; when a gauge or scale is planned, print only the sourced number and leave every other tick bare.
+- 2026-12-23: the board's ask never reached the last frame and the ending was marked weak; plan the ask as type on the closing shot in the board, with its hold time, before the scenes are drawn.
+- 2026-12-23: the bottom third was blank fill in most coded shots; give every coded shot a named foreground (desk, seabed, deck, gunwale) in the shot plan.
+- 2026-12-23: the lagoon read as pasture because the water was flat green; write the place's water colour, chop and shoreline into the scene plan for any coast or lagoon story before the first still.
+- 2026-12-23: people held one stiff profile through whole scenes; write a lean, bend, pull or kneel on a stressed word for each coded person before the voice is final.
+- 2026-12-23: a hand drawn behind or across the object it holds broke the figure; plan carry shots with the object in front of the body and a hand under each side.
+- 2026-12-23: the picture for 'dips to cold-stun levels' and 'warms no water' came late or ran out early; mark the exact word each state change lands on in the shot plan.
