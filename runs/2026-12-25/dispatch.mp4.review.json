@@ -1,0 +1,282 @@
+{
+ "video": "out/dispatch/film.mp4",
+ "kind": "main",
+ "video_sha256": "fba19977f061d2c5a39aab795d364f89159a80940fd70b9e21880a9769e6d81f",
+ "plan_sha256": "9d0ae4817398c51244134b16f88a5e1234e53bd983f8e1c9f916836f0aec90a7",
+ "score": 67,
+ "verdict": "hold",
+ "hard_fails": [
+  "H1: frame 0 (t 0.00) is a mostly empty hook title plate reading only 'WHY' with an orange cursor. The edge strip is gone and the picture below is finished, but the third title line is not set at 0.5 s",
+  "T4: the hook title starts at x 76 (t0.00 to about 3.1), left of 120. The ask no longer drives this: its text stays at x 128 at 46.69 s and 118 at 48.1 s, 2 px short at the very end",
+  "T5: chip labels are about 40 px (cap height about 28 px, t004.52) and the PER INNOVATION WORKS and PER HERMES VISION lines about 22 px (t004.52, t024.33, t034.64), under 48 px",
+  "A7: the route motor is written for the orange line running weed to weed, but the line draws from 27.53 s and is essentially complete by 28.75 s, while the sound starts at 28.81 s, about 38 frames after its event. It lands on the SPRAY ROUTE chip swap instead"
+ ],
+ "items": {
+  "characters_act_the_words": {
+   "yes": true,
+   "evidence": "Cone on 'thistles' (t006.68), glove beside the patch on 'her bluebonnets' (t009.03), shared stoop on 'this work' (t015.65), thistle photo raised on 'Hermes' (t017.81), paper ranch set down on 'one' (37.8 s), tag flipped on 'study' (39.05 s), mask lowered on 'never' (46.5 s). Weakest: no valve on 'cut' (34.0 s)."
+  },
+  "no_slideshow_feel": {
+   "yes": true,
+   "evidence": "24 shots in 48.2 s with subjects acting inside the frame: thistle buckles (t007.53), grey spray crosses the field (t011.77), rings land one by one (t024.33, t025.61), flowers bloom stalk by stalk (t044.20). Still share is 0.0."
+  },
+  "frames_look_right": {
+   "yes": true,
+   "evidence": "No dark strip on any edge: all 1,446 frames measured, only the map's own drawn border touches the bottom for one frame at 43.03 s. The masked head is fully visible below the title from 2.07 to 3.6 s, and Wilkinson (16.85 to 18.4 s) and Salazar (25.75 to 27.4 s) stand on drawn legs with shadows. Frame 0's title still reads only 'WHY', counted under H1."
+  },
+  "look_not_flat": {
+   "yes": true,
+   "evidence": "Near grass, figures, lopsided live oaks, cedar, limestone and a rolling rise under a hazy sun give depth (t007.53, t014.68, 17.3 s), and blue is held back until t044.20. The map shots stay plain and the lower third is often empty ground."
+  },
+  "humans_not_deformed": {
+   "yes": false,
+   "evidence": "Faces are drawn whole, so F1 passes, and Salazar's face is clear at 27.02 and 27.3 s. But the tractor driver's arms still cross his chest like straps (10.54 s), Boone's forearm still crosses his cheek at 33.5 to 34.0 s, and Salazar's crosses her chin from about 27.34 s and one eye at 27.43 s just before the cut."
+  },
+  "reels_readable_pace": {
+   "yes": true,
+   "evidence": "Captions are 64 px, one or two lines, x 120 to 900 and bottom at y 1240 (render.json), word-timed with the spoken word marked (t006.68, t033.01), at 163 wpm. Small chips are scored under T5."
+  },
+  "illustrated_not_template": {
+   "yes": true,
+   "evidence": "Drawn for this story: the masked woman stepping past pale flowers (t001.51), the boom over a field (t010.54), a match card tried on plants (t022.59), a ringed map with one bare patch (t025.61), an empty comparison tag (39.8 s). The top-left chip repeats throughout."
+  }
+ },
+ "frames_seen": [
+  "out/dispatch/tmp/judge5/f00.00.png",
+  "out/dispatch/tmp/judge5/f02.80.png",
+  "out/dispatch/tmp/judge5/f10.54.png",
+  "out/dispatch/tmp/judge5/f17.41.png",
+  "out/dispatch/tmp/judge5/f27.02.png",
+  "out/dispatch/tmp/judge5/f27.45.png",
+  "out/dispatch/tmp/judge5/f27.62.png",
+  "out/dispatch/tmp/judge5/f27.90.png",
+  "out/dispatch/tmp/judge5/f28.30.png",
+  "out/dispatch/tmp/judge5/f28.70.png",
+  "out/dispatch/tmp/judge5/f28.85.png",
+  "out/dispatch/tmp/judge5/f29.10.png",
+  "out/dispatch/tmp/judge5/f29.45.png",
+  "out/dispatch/tmp/judge5/f33.50.png",
+  "out/dispatch/tmp/judge5/f39.05.png",
+  "out/dispatch/tmp/judge5/f46.69.png"
+ ],
+ "rubric_source": "docs/video/PLAYBOOK.md section 8 (sha256 57393817bee598a7e861991b38b21ef834e28f5ae21213f71279b0a6e303c1ea)",
+ "scored_items": [
+  {
+   "area": "Hook",
+   "item": "passes all four hook-test questions",
+   "points": 8,
+   "yes": false,
+   "evidence": "Question 2 fails: by 3.0 s nothing says what is lost (bluebonnets come at 9.26 s), and frame 0 shows only 'WHY' (t0.00)"
+  },
+  {
+   "area": "Hook",
+   "item": "concrete noun in the hook line",
+   "points": 3,
+   "yes": true,
+   "evidence": "'WHY WEAR A RESPIRATOR FOR FLOWERS?' holds respirator and flowers, both drawn on screen (t001.51)"
+  },
+  {
+   "area": "Hook",
+   "item": "question answered at the named second",
+   "points": 3,
+   "yes": true,
+   "evidence": "Plan names 10.57 s. 'protecting' at 8.63, 'spraying' at 10.57, with the glove round the patch at t009.03 and the boom at t010.54"
+  },
+  {
+   "area": "Hook",
+   "item": "first visual change by 1.5s",
+   "points": 3,
+   "yes": true,
+   "evidence": "the title fills in by about 0.7 s and the thistle is buckled at t001.51"
+  },
+  {
+   "area": "Hook",
+   "item": "nothing off-hook in the first 3s",
+   "points": 3,
+   "yes": true,
+   "evidence": "mask, wand, thistle, pale flowers, heat shimmer and title all serve the question (t0.00 to t3.0)"
+  },
+  {
+   "area": "Story",
+   "item": "every link BUT or THEREFORE",
+   "points": 5,
+   "yes": true,
+   "evidence": "plan b1 to b8 link BUT, THEREFORE, THEREFORE, BUT, THEREFORE, BUT, THEREFORE and the script reads that way"
+  },
+  {
+   "area": "Story",
+   "item": "stake line present",
+   "points": 3,
+   "yes": true,
+   "evidence": "'She was protecting her bluebonnets from blanket spraying, which douses a whole field' 7.98 to 12.58 s"
+  },
+  {
+   "area": "Story",
+   "item": "one new fact per sentence",
+   "points": 3,
+   "yes": false,
+   "evidence": "the first sentence (0.24 to 7.86 s) packs place, temperature, respirator, rig and task. 21.08 to 25.68 s packs identifying and marking"
+  },
+  {
+   "area": "Story",
+   "item": "key idea chosen among three metaphors",
+   "points": 4,
+   "yes": true,
+   "evidence": "plan key_idea_metaphors lists three with for and against and picks the map with one unmarked patch, which is drawn at 42.4 to 43.6 s"
+  },
+  {
+   "area": "Picture and words",
+   "item": "every shot adds something beyond its words",
+   "points": 6,
+   "yes": false,
+   "evidence": "s5-a (t031.63, t033.01) still letters INNOVATION WORKS, CASE STUDY and 50 PERCENT as the voice says them, and adds no further fact"
+  },
+  {
+   "area": "Picture and words",
+   "item": "no line over 3s without a change",
+   "points": 4,
+   "yes": true,
+   "evidence": "24 shots in 48.2 s, longest 3.18 s, and s5-b changes inside it (fill, valve, chip, tag)"
+  },
+  {
+   "area": "Picture and words",
+   "item": "one signal per key word",
+   "points": 3,
+   "yes": false,
+   "evidence": "on 'reviews' (t026.69, t027.02) the rings fill, ticks radiate, the A PERSON REVIEWS chip is still swinging in and a stamp sounds"
+  },
+  {
+   "area": "Picture and words",
+   "item": "adjacent pairs carry meaning",
+   "points": 4,
+   "yes": true,
+   "evidence": "one short cone then a full boom (t007.53, t010.54), the unmarked grass then her patch in bloom (43.0 s, t044.20), masked at frame 0 then unmasked at t046.69"
+  },
+  {
+   "area": "Picture and words",
+   "item": "sound-off passes with ease",
+   "points": 3,
+   "yes": true,
+   "evidence": "muted, blanket spray greys the whole field (t011.77), rings mark weeds and skip one patch (t025.61), the route bends round it (t028.62), the flowers survive (t044.20)"
+  },
+  {
+   "area": "Characters",
+   "item": "every appearance has verb, objective and obstacle that make sense together",
+   "points": 5,
+   "yes": true,
+   "evidence": "glove set beside the patch while the wand sprays away from it (t009.03), paper ranch set down on 'one' (37.8 s), tag flipped on 'study' (39.05 s), Boone fills, frees the hose and holds the tag (33.5 to 36.2 s). Weakest: no valve is drawn in s5-b"
+  },
+  {
+   "area": "Characters",
+   "item": "entrances E1 to E6 and fit their use",
+   "points": 3,
+   "yes": true,
+   "evidence": "people are in place and mid-action at each cut (t0.00, t013.36, t026.69), no slide-ins seen"
+  },
+  {
+   "area": "Characters",
+   "item": "recurring character used only for its job",
+   "points": 3,
+   "yes": true,
+   "evidence": "the mother guards the patch and never appears from s4-a to s7-a. Salazar only checks, Boone only sprays"
+  },
+  {
+   "area": "Characters",
+   "item": "moving holds, one focal motion at a time",
+   "points": 4,
+   "yes": false,
+   "evidence": "the review chip still enters during the tap (t026.69), and in s7-c the mask lowering, the frame push and the ask share the same second (45.9 to 46.7 s)"
+  },
+  {
+   "area": "Cuts and motion",
+   "item": "shot lengths vary, one named payoff hold",
+   "points": 4,
+   "yes": true,
+   "evidence": "1.50 to 3.18 s, with s7-c named as the hold at 2.99 s. R2 is short of twice in the first 10 s (1.66 to 2.32 s)"
+  },
+  {
+   "area": "Cuts and motion",
+   "item": "at least half of cuts carry something",
+   "points": 4,
+   "yes": true,
+   "evidence": "wand tip into s2-a, tractor direction 10.5 to 11.4 s, map onto the wall at 25.7 s, patch shape at 43.68 s, continuing action in s1 and s4"
+  },
+  {
+   "area": "Cuts and motion",
+   "item": "at most 1 in 4 shots ambient-only",
+   "points": 4,
+   "yes": true,
+   "evidence": "subjects act in nearly every shot in the half-second strip. Gate still_share is 0.0"
+  },
+  {
+   "area": "Cuts and motion",
+   "item": "J or L cuts at scene changes",
+   "points": 3,
+   "yes": false,
+   "evidence": "of six scene changes only s1 to s2 carries a sound across, about 20 dB under its peak by 7.8 s. The route motor (28.81 to about 29.7 s) crosses a cut inside scene 4 only"
+  },
+  {
+   "area": "Sound",
+   "item": "effects 4 to 8 per 45s with reasons",
+   "points": 4,
+   "yes": false,
+   "evidence": "18 effects in 48.2 s (sfx_events.json), over twice the ceiling"
+  },
+  {
+   "area": "Sound",
+   "item": "music edits on downbeats and a real ending",
+   "points": 3,
+   "yes": true,
+   "evidence": "one unedited track from frame 0. The stem's last seconds show a closing hit near 47.5 s that decays naturally to the last frame"
+  },
+  {
+   "area": "Sound",
+   "item": "voice pace 160 to 185 wpm with a pause before the payoff",
+   "points": 3,
+   "yes": true,
+   "evidence": "128 words over 47.04 s is 163 wpm, with 0.5 s of pause before 'The useful part' (40.90 to 41.40 s)"
+  },
+  {
+   "area": "Ending",
+   "item": "loops to frame 0",
+   "points": 3,
+   "yes": true,
+   "evidence": "same woman, rig, wand and patch as frame 0, now unmasked and in bloom (t48.1 against t0.00)"
+  },
+  {
+   "area": "Ending",
+   "item": "length within L3",
+   "points": 2,
+   "yes": false,
+   "evidence": "48.2 s, past the 20 to 35 s default, and no 3 s hold rate on record supports the 45 to 60 s exception"
+  }
+ ],
+ "hard_items_not_failed": {
+  "H2": "music at frame 0, first word 0.24 s",
+  "H3": "masked woman with her head visible, wand and thistle, 'one hundred ten degree' by 2.8 s and the title question. Close call, since what she protects is not named until 9.26 s",
+  "S2": "no AND THEN links in the plan",
+  "P1": "every caption phrase has a shot in the 24-shot strip",
+  "P2": "sampled actions land on their words (t006.68, t024.33, t043.68). s5-a no longer has its planned tank action, but the finger is on 50 PERCENT at 32.6 to 33.0 s",
+  "P4": "every chip names script words or their source, but AI READS THE MAP arrives at 19.86 s, about 1.2 s before 'AI' (21.08 s), A PERSON REVIEWS stays over the spray route from 27.5 to 28.8 s, and 350-ACRE RANCH is still up at 38.6 s",
+  "P7": "see sound-off item",
+  "C1": "plan fields filled",
+  "C2": "every figure is the subject or acts on it",
+  "C4": "no timed swaps seen",
+  "M1": "not provable from frames, no linear move seen",
+  "A1": "gate reads -14.2 LUFS and true peak -1.7 main, -14.2 and -1.5 Pinterest",
+  "A2": "music present from frame 0, start level -12.7 dB",
+  "A3": "voice floor 10.1 over music, mean 12.2",
+  "A5": "effect tails do not overlap at an audible level, so three sources at most",
+  "A9": "natural decay on the last hit",
+  "T1": "caption starts equal word times",
+  "T2": "longest is 39 characters over 2.53 s, about 15 a second",
+  "L1": "ends on the ask, no outro, no fade",
+  "detector-1": "none",
+  "detector-2": "none idle",
+  "detector-4": "no freeze, still share 0.0",
+  "detector-9": "causal links",
+  "open_fact_flags": "none seen. Cones at 29.1, 30.0 and 30.3 s fall over or onto a weed, and grass stays dry",
+  "F1": "faces whole. Forearms pass in front of Salazar's (27.34 to 27.45 s) and Boone's (33.5 to 34.0 s), which is occlusion, not a broken face"
+ },
+ "judge_note": "The two cuts' watch frames are byte identical, so one set was viewed and the picture scores apply to both. Sound was judged from measurements, stems and event files, not by ear. Judge is a Claude model, so no different model family was used. Frames seen are direct extracts from film.mp4 viewed for this final render, eight of them from 27.45 to 29.45 s. Evidence naming other seconds rests on frames viewed in earlier cuts; sampled extracts match the previous cut (MAE 0 to 0.0016) and the coordinator states the picture code is unchanged. A7 was passed in earlier rounds without testing this cue against the drawn line."
+}

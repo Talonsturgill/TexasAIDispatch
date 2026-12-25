@@ -1,0 +1,361 @@
+{
+ "film_id": "texas-2026-12-25",
+ "date": "2026-12-25",
+ "edition": "bare-patch-1225",
+ "title": "Where not to spray",
+ "playbook": {
+  "path": "docs/video/PLAYBOOK.md",
+  "sha256": "57393817bee598a7e861991b38b21ef834e28f5ae21213f71279b0a6e303c1ea"
+ },
+ "proposition": "After watching his mother hand-treat thistles in a respirator to save her bluebonnets from blanket spraying, Grant Wilkinson cofounded Hermes Vision, whose AI marks weeds in drone imagery so spray goes only where it is needed, and its value is knowing where not to spray.",
+ "proposition_claims": [
+  "c1",
+  "c3",
+  "c9",
+  "c11",
+  "c19",
+  "c26"
+ ],
+ "viewer": "A Texan in a phone feed, sound on or off, who has land, or family with land, or simply loves bluebonnets. They likely assume weed control means spraying the whole field or walking it by hand, and that farm AI is about doing more. They should leave knowing software can mark single weeds for a person to review, that the 50 percent cut is one ranch with no stated baseline, and with a place of their own in mind.",
+ "payoff_frame": "Her own bluebonnet patch, sprayed around by hand, in full blue spring bloom, as she kneels beside it with the rig still on her back and lifts her respirator off, her face seen for the first time, with the ask lettered and held.",
+ "hook_question": "Why wear a respirator for flowers?",
+ "hook_answered_at_s": 10.57,
+ "hook_answer": "Her bluebonnets would be lost to blanket spraying, so she treats the thistles by hand (c1). 'protecting' starts at 8.63 s and 'spraying' at 10.57 s.",
+ "mandatories": [
+  {
+   "id": "m1",
+   "rule": "H1 H2 H3 H7 H8",
+   "text": "Frame 0 is already moving, with the hook readable muted. The respirator, rig and thistle are the hook. Heat and hand work are in picture by 3.0 s, because the voice only reaches 'heat' at 2.8 s and 'respirator' at 4.46 s."
+  },
+  {
+   "id": "m2",
+   "rule": "claims cautions, P4",
+   "text": "His mother is never shown with the software, the drone or the map. No source says she uses the tool or that it has run on the family ranch. Her patch was sprayed around by hand."
+  },
+  {
+   "id": "m3",
+   "rule": "claims cautions, P4",
+   "text": "Map marks are generic weeds and are never labelled thistle. Thistle is only what his mother treated (c1). The AI identifies specific weed species (c9)."
+  },
+  {
+   "id": "m4",
+   "rule": "claims cautions, P4",
+   "text": "The 350 acre ranch (c16) is a different, unnamed ranch, never the Wilkinson ranch in words, label or drawing. In Texas is as narrow as it gets."
+  },
+  {
+   "id": "m5",
+   "rule": "claims cautions, law one of drawing Texas",
+   "text": "No county, town or 'Hill Country' is named anywhere on screen. Say west of Austin or central Texas. The board's county and region fields are engine metadata and never print."
+  },
+  {
+   "id": "m6",
+   "rule": "board palette_jobs",
+   "text": "Blue is spent only in the final spring picture. Before it the bluebonnets are pale dotted outlines and the sky is white heat."
+  },
+  {
+   "id": "m7",
+   "rule": "L1, board ask",
+   "text": "The ask 'What on your land should never be sprayed?' is lettered on the last shot and holds past the last word, which ends at 47.28 s. No outro card after it."
+  },
+  {
+   "id": "m8",
+   "rule": "claims cautions, P4",
+   "text": "The 50 percent is attributed to Innovation Works wherever it prints, never merged with the 70 percent (c23) and never credited to the King Ranch Institute field test (c15). The missing baseline is shown as missing, never filled in."
+  },
+  {
+   "id": "m9",
+   "rule": "claims cautions",
+   "text": "Hermes Vision is never called a Texas company. It started in Pittsburgh with field operations in Houston (c7)."
+  },
+  {
+   "id": "m10",
+   "rule": "look v3",
+   "text": "Every shot is a coded look v3 drawing. No stock, photo or generated clip, and no real person's likeness is claimed."
+  },
+  {
+   "id": "m11",
+   "rule": "claims cautions, P4",
+   "text": "Only what the script states may be voiced. Funding, contracts, customers, permits and the 2027 target (c17 to c23) are neither said nor printed."
+  }
+ ],
+ "length_s": 48.2,
+ "length_note": "Set by the assignment. The words run 0.24 s to 47.28 s and vo.wav measures 47.37 s, so 48.2 s leaves about 0.9 s after the last word. It is over L3's 20 to 35 s default and inside config/lean_routine.json's band. L3 allows 45 to 60 s only with a new fact every 4 to 5 s and a 3 s hold of 70 percent. Sentence starts average 4.03 s apart, but line 1 runs 7.74 s and line 2 4.98 s, and the 3 s hold is not measured. Pace is 163 words a minute, inside A11's 160 to 185.",
+ "locked": {
+  "script": "out/dispatch/vo_script.txt",
+  "script_sha256": "241df3d98125201676d14d94df2297fe4929681e5b6ee15b86980d82425c2dae",
+  "voice_matches_script": true,
+  "words": "out/dispatch/words.json",
+  "words_sha256": "b06a802eb91d78bfca3d4aa085b37b90db3c68381776e6940ebff36e4845c66e",
+  "voice": "out/dispatch/vo.wav",
+  "voice_sha256": "760f3dae8ac981879c0798f4f4a241a45a13b448e3ad11dc9aff94d64c92763f",
+  "claims": "out/dispatch/claims.json",
+  "claims_sha256": "12dc0f8d4d070e8d76faec07acd0e391c8c5db9639cf7e190ac745552e2a876f"
+ },
+ "script_trace": [
+  {
+   "line": 1,
+   "start_s": 0.24,
+   "text": "West of Austin, in one hundred ten degree heat, a woman put on a respirator and a backpack rig to treat thistles by hand.",
+   "claims": [
+    "c1",
+    "c3"
+   ],
+   "note": "Respirator, backpack rig, 110-degree heat, thistles by hand, west of Austin, c1. The woman is his mother (c1), revealed in line 3."
+  },
+  {
+   "line": 2,
+   "start_s": 7.98,
+   "text": "She was protecting her bluebonnets from blanket spraying, which douses a whole field.",
+   "claims": [
+    "c1",
+    "c24"
+   ],
+   "note": "Bluebonnets and blanket spraying, c1. Douses entire fields, c24, whose quote says 'broadcast spraying'."
+  },
+  {
+   "line": 3,
+   "start_s": 12.96,
+   "text": "Her son, Grant Wilkinson, grew up doing this work.",
+   "claims": [
+    "c1",
+    "c4",
+    "c5"
+   ],
+   "note": "Son and mother, c1. Grew up doing the work, c4 and c5."
+  },
+  {
+   "line": 4,
+   "start_s": 16.17,
+   "text": "So he cofounded Hermes Vision.",
+   "claims": [
+    "c3",
+    "c6",
+    "c19"
+   ],
+   "note": "Watching her he saw an opportunity, c3. Co-founders, c6. Cofounder of Hermes Vision, c19."
+  },
+  {
+   "line": 5,
+   "start_s": 18.68,
+   "text": "A survey drone maps the land.",
+   "claims": [
+    "c9"
+   ],
+   "note": "Survey drones map the terrain, c9."
+  },
+  {
+   "line": 6,
+   "start_s": 21.08,
+   "text": "AI identifies specific weed species and marks each unwanted plant.",
+   "claims": [
+    "c9",
+    "c11"
+   ],
+   "note": "Identifies specific weed species, c9. Every unwanted plant marked, c11 (the company's own page)."
+  },
+  {
+   "line": 7,
+   "start_s": 25.82,
+   "text": "A person reviews the map.",
+   "claims": [
+    "c12"
+   ],
+   "note": "Review the detections, c12."
+  },
+  {
+   "line": 8,
+   "start_s": 27.62,
+   "text": "Then spray goes only where it is needed.",
+   "claims": [
+    "c9"
+   ],
+   "note": "Directs spraying equipment only where treatment is needed, c9."
+  },
+  {
+   "line": 9,
+   "start_s": 30.7,
+   "text": "An Innovation Works case study reports a fifty percent cut in herbicide on one Texas ranch.",
+   "claims": [
+    "c16"
+   ],
+   "note": "50 percent reduction in herbicide use on a 350-acre ranch, c16, attributed in voice."
+  },
+  {
+   "line": 10,
+   "start_s": 36.62,
+   "text": "Still, that is one ranch, and the study does not say compared to what.",
+   "claims": [
+    "c16"
+   ],
+   "note": "One ranch and no stated baseline, c16 and the cautions."
+  },
+  {
+   "line": 11,
+   "start_s": 41.4,
+   "text": "The useful part is knowing where not to spray.",
+   "claims": [
+    "c26",
+    "c9"
+   ],
+   "note": "The show's take on c26 (spray lands only on targeted plants, protecting native plants) and c9."
+  },
+  {
+   "line": 12,
+   "start_s": 44.56,
+   "text": "So, what on your land should never be sprayed?",
+   "claims": [],
+   "note": "The ask. A question to the viewer, no fact in it."
+  }
+ ],
+ "trace_gaps": [
+  "Line 4 'So he cofounded'. c3 says he saw an opportunity while watching her. The direct 'so' is the show's joining.",
+  "Line 9 'one Texas ranch'. The c16 quote says only 'a 350-acre ranch'. Texas rests on the claims file's caution that Texas is supported, not on the quoted words.",
+  "Line 10 'the study does not say compared to what' rests on the caution that no baseline is stated. It is an absence, so no quote can carry it.",
+  "Line 11 'the useful part' is the show's take, not a source's words.",
+  "Picture only. No source says her patch bloomed after treatment. The spring picture is illustrative and carries no result claim."
+ ],
+ "cautions": [
+  "No page names a county, town or the Hill Country for the family ranch. Say west of Austin or central Texas only.",
+  "The 350 acre ranch is unnamed and is not said to be the Wilkinson ranch. Texas is supported and nothing narrower.",
+  "The 50 percent is the accelerator's case study figure with no stated baseline. The King Ranch Institute field test is a separate item and did not measure it.",
+  "No page says the software detects thistle. Thistle is only what his mother treated. The AI identifies specific weed species.",
+  "No page says his mother uses the tool or that it has run on the family ranch.",
+  "Headquarters is Pittsburgh with field operations in Houston. Do not call it a Texas company.",
+  "Up to 70 percent is a capability claim. Do not merge it with the 50 percent.",
+  "Permits still being secured are for heavy payload spraying drones. By 2027 is the wording for full commercial deployment."
+ ],
+ "sources": [
+  "https://hermesvision.io/",
+  "https://technical.ly/entrepreneurship/hermes-vision-raises-1-6m-drone-pesticide-software/",
+  "https://www.innovationworks.org/case-studies/founders-stories-hermes-vision-ai-precision-weed-control/"
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "On his family's ranch west of Austin, Grant Wilkinson saw his mother, in a full respirator and heavy backpack rig, treat thistles by hand in 110-degree heat to protect her bluebonnets from blanket spraying.",
+   "source": "https://www.innovationworks.org/case-studies/founders-stories-hermes-vision-ai-precision-weed-control/",
+   "quote": "On his family’s ranch west of Austin, Texas, Grant Wilkinson saw the problem firsthand when his mother, wearing a full respirator and heavy backpack rig, braved 110-degree heat to treat thistles by hand and protect her beloved bluebonnets from blanket spraying.",
+   "source_type": "primary_official",
+   "use": "script"
+  },
+  {
+   "id": "c3",
+   "text": "Wilkinson watched his mother spot-treat invasive weeds among the bluebonnets she wanted to keep.",
+   "source": "https://technical.ly/entrepreneurship/hermes-vision-raises-1-6m-drone-pesticide-software/",
+   "quote": "While watching his mother endure the Texas heat to spot-treat invasive weeds among her wanted bluebonnet wildflowers, Wilkinson also saw an opportunity.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c4",
+   "text": "Wilkinson says he spent many hours doing this work growing up and calls labor the most expensive part of a farm or ranch.",
+   "source": "https://technical.ly/entrepreneurship/hermes-vision-raises-1-6m-drone-pesticide-software/",
+   "quote": "“Growing up, I spent so many hours doing this, and labor is the most expensive part of a farm or a ranch,” Wilkinson said.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c5",
+   "text": "Grant Wilkinson is the CEO and grew up helping on his family's ranch in Texas.",
+   "source": "https://www.innovationworks.org/case-studies/founders-stories-hermes-vision-ai-precision-weed-control/",
+   "quote": "Grant, CEO, grew up helping on his family’s ranch in Texas.",
+   "source_type": "primary_official",
+   "use": "script"
+  },
+  {
+   "id": "c6",
+   "text": "Wilkinson developed the concept with co-founders David Seong and Aditya Pratama at Carnegie Mellon's AI Venture Studio.",
+   "source": "https://www.innovationworks.org/case-studies/founders-stories-hermes-vision-ai-precision-weed-control/",
+   "quote": "Wilkinson teamed with co-founders David Seong and Aditya Pratama to develop the concept for Hermes Vision.",
+   "source_type": "primary_official",
+   "use": "script"
+  },
+  {
+   "id": "c9",
+   "text": "Survey drones map the terrain, AI identifies specific weed species and route planning directs spraying equipment only where treatment is needed.",
+   "source": "https://www.innovationworks.org/case-studies/founders-stories-hermes-vision-ai-precision-weed-control/",
+   "quote": "Survey drones map the terrain, AI identifies specific weed species, and automated route planning directs spraying equipment only where treatment is needed.",
+   "source_type": "primary_official",
+   "use": "script"
+  },
+  {
+   "id": "c11",
+   "text": "The rancher receives a map of the land with every unwanted plant marked.",
+   "source": "https://hermesvision.io/",
+   "quote": "You receive a map of your land with every unwanted plant marked, ready to become a targeted prescription map.",
+   "source_type": "company",
+   "use": "script"
+  },
+  {
+   "id": "c12",
+   "text": "A person reviews the detections and builds the prescription map.",
+   "source": "https://hermesvision.io/",
+   "quote": "Review the detections and build a targeted prescription map.",
+   "source_type": "company",
+   "use": "script"
+  },
+  {
+   "id": "c16",
+   "text": "The accelerator's case study reports performance validated on a 350-acre ranch with a 50 percent reduction in herbicide use.",
+   "source": "https://www.innovationworks.org/case-studies/founders-stories-hermes-vision-ai-precision-weed-control/",
+   "quote": "validated performance on a 350-acre ranch with a proven 50 percent reduction in herbicide use.",
+   "source_type": "primary_official",
+   "use": "script"
+  },
+  {
+   "id": "c19",
+   "text": "The company has raised $1.6 million in pre-seed funding led by ScOp Ventures and has more than $25,000 in customer contracts, according to Wilkinson.",
+   "source": "https://technical.ly/entrepreneurship/hermes-vision-raises-1-6m-drone-pesticide-software/",
+   "quote": "Founded in February, the company has already attracted $1.6 million in pre-seed funding, led by ScOp Ventures, and more than $25,000 in customer contracts, according to Grant Wilkinson, CEO and cofounder of Hermes Vision.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c24",
+   "text": "Broadcast spraying covers entire fields to hit scattered weeds and destroys native forage, the case study says.",
+   "source": "https://www.innovationworks.org/case-studies/founders-stories-hermes-vision-ai-precision-weed-control/",
+   "quote": "Broadcast spraying douses entire fields in hazardous chemicals to hit scattered weeds, overapplying toxic herbicides and destroying vital native forage.",
+   "source_type": "primary_official",
+   "use": "script"
+  },
+  {
+   "id": "c26",
+   "text": "Wilkinson says the spray lands only on the plants being targeted, protecting native plants, grasses and trees.",
+   "source": "https://technical.ly/entrepreneurship/hermes-vision-raises-1-6m-drone-pesticide-software/",
+   "quote": "“Ultimately, things are only landing on the plants you’re actually trying to kill, protecting the native plants, the native grasses and the native trees.”",
+   "source_type": "journalism",
+   "use": "script"
+  }
+ ],
+ "claims_used_in_script": [
+  "c1",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c9",
+  "c11",
+  "c12",
+  "c16",
+  "c19",
+  "c24",
+  "c26"
+ ],
+ "claims_never_stated": [
+  "c2",
+  "c7",
+  "c8",
+  "c10",
+  "c13",
+  "c14",
+  "c15",
+  "c17",
+  "c18",
+  "c20",
+  "c21",
+  "c22",
+  "c23",
+  "c25",
+  "c27"
+ ]
+}
