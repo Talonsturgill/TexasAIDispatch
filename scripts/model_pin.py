@@ -31,6 +31,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = "claude-opus-5-5"
 EFFORT = "medium"
+# The model the owner set on the scheduled task (2026-12-26). A list without it makes Claude Code
+# replace the task's model at startup. It opens the main session only: every pin stays on MODEL.
+SESSION_MODEL = "claude-opus-5-6"
 GUARD = "scripts/model_guard.py"
 REQUIRE_LOCKS = True   # the self-test's small fixtures switch this off where they test other things
 
@@ -102,8 +105,8 @@ def check_settings(root: Path) -> list[str]:
     if "CLAUDE_CODE_EFFORT_LEVEL" in env and env["CLAUDE_CODE_EFFORT_LEVEL"] != EFFORT:
         bad.append(f".claude/settings.json env CLAUDE_CODE_EFFORT_LEVEL must be {EFFORT!r}")
     if REQUIRE_LOCKS:
-        if d.get("availableModels") != [MODEL]:
-            bad.append(f".claude/settings.json availableModels must be exactly [{MODEL!r}]")
+        if d.get("availableModels") != [MODEL, SESSION_MODEL]:
+            bad.append(f".claude/settings.json availableModels must be exactly [{MODEL!r}, {SESSION_MODEL!r}]")
         for k in ("ANTHROPIC_DEFAULT_OPUS_MODEL", "CLAUDE_CODE_SUBAGENT_MODEL"):
             if env.get(k) != MODEL:
                 bad.append(f".claude/settings.json env {k} must be {MODEL!r}")
@@ -192,7 +195,7 @@ def self_test() -> int:
         return d
 
     global REQUIRE_LOCKS
-    locked = {"model": MODEL, "effortLevel": EFFORT, "availableModels": [MODEL],
+    locked = {"model": MODEL, "effortLevel": EFFORT, "availableModels": [MODEL, SESSION_MODEL],
               "env": {"ANTHROPIC_DEFAULT_OPUS_MODEL": MODEL, "CLAUDE_CODE_SUBAGENT_MODEL": MODEL},
               "hooks": {"PreToolUse": [{"matcher": "Agent|Task", "hooks": [
                   {"type": "command", "command": f"python3 {GUARD}"}]}]}}
@@ -200,6 +203,9 @@ def self_test() -> int:
     ok("settings with all four locks pass", check(build(settings=locked)) == [])
     ok("settings with no allowlist go red", check(build(settings={
         **locked, "availableModels": ["claude-opus-5-5", "fable"]})) != [])
+    ok("a list that would knock the scheduled task off its model goes red", check(build(settings={
+        **locked, "availableModels": [MODEL]})) != [])
+    ok("the session model opens no pin", check(build(settings={**locked, "model": SESSION_MODEL})) != [])
     ok("settings with the subagent env unpinned go red", check(build(settings={
         **locked, "env": {"ANTHROPIC_DEFAULT_OPUS_MODEL": MODEL}})) != [])
     ok("settings with the Agent guard unregistered go red", check(build(settings={

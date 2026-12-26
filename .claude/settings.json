@@ -6,7 +6,10 @@
     "ignores it, so the authorship rule in CLAUDE.md still stands. The object form is on purpose.",
     "`attribution: false` needs v2.1.281, and an older CLI skips this whole file over it.",
     "NO FABLE, EVER (owner, 2026-12-09 and 2026-12-17). availableModels, the two env pins and",
-    "the Agent|Task model_guard hook hold every session and agent on claude-opus-5-5 at medium.",
+    "the Agent|Task model_guard hook hold every agent on claude-opus-5-5 at medium.",
+    "THE SCHEDULED TASK'S MODEL MAY START (owner, 2026-12-26). The Texas Videos task is set to Opus 5.6.",
+    "Claude Code replaces a startup model availableModels does not list, so the list carries both.",
+    "It opens the main session only. `model`, the env pins and every agent file stay on Opus 5.5.",
     "scripts/model_pin.py fails CI if any of them, or any agent file, drifts.",
     "COMPACT NEAR 400K (owner goal 2026-12-16: 'get through a week of posting without hitting my",
     "weekly limits' by 'making the systems more efficient'). Every model call re-reads the whole",
@@ -27,7 +30,8 @@
   "effortLevel": "medium",
   "autoCompactWindow": 400000,
   "availableModels": [
-    "claude-opus-5-5"
+    "claude-opus-5-5",
+    "claude-opus-5-6"
   ],
   "env": {
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5",
