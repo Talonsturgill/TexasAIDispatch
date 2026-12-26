@@ -53,12 +53,16 @@ LEAD_MINUTES = 20
 SPACING_MINUTES = 25
 LOOKAHEAD_DAYS = 4
 
+# Upload-Post's YouTube project has one daily upload cap
+# shared by all its customers. It resets at midnight Pacific (2 AM Central, 11 PM Alaska) and by
+# late afternoon it is spent, so evening YouTube slots were refused on December 24th and 25th, 2026
+# (youtube_project_daily_upload_limit). Every YouTube slot therefore sits early in that day.
 # Slots are local Central times (hour, minute). 'weekend' falls back to 'daily'.
 # Every platform has four slots a day: the film, the deck and up to two agency-find stories.
 WINDOWS = {
     'instagram': {'daily': [(6, 15), (7, 30), (10, 15), (11, 30)], 'confidence': 'high'},
     'facebook': {'daily': [(7, 15), (8, 30), (14, 15), (15, 30)], 'confidence': 'high'},
-    'youtube': {'daily': [(6, 30), (7, 45), (9, 0), (16, 0)], 'confidence': 'moderate'},
+    'youtube': {'daily': [(6, 30), (7, 45), (9, 0), (11, 15)], 'confidence': 'moderate'},
     'tiktok': {'daily': [(8, 15), (9, 15), (17, 0), (18, 15)], 'confidence': 'high'},
     'linkedin': {'daily': [(7, 30), (11, 30), (15, 30), (16, 45)],
                  'weekend': [(9, 0), (11, 30), (18, 0), (20, 30)], 'confidence': 'moderate'},
