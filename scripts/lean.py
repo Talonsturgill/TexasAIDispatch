@@ -1111,6 +1111,19 @@ def match_times(tokens: list[str], heard: list[dict]) -> list[float]:
         elif tag == "replace":
             lo, hi = float(heard[j1]["center"]), float(heard[j2 - 1]["center"])
             n = i2 - i1
+            if n > j2 - j1 and any(re.search(r"\d", str(h.get("text", ""))) for h in heard[j1:j2]):
+                # "34,636" is one recognized token with one centre, and five spoken words sat on it 0.04 s
+                # apart: the lit caption ran 0.9 s late and the word times left a hole the voice was
+                # speaking in (December 26th, 2026 edition). The words share the time the number is
+                # spoken in, from the word before it to the word after, by syllables.
+                sys.path.insert(0, str(REPO / "scripts"))
+                from vo_align import syllables
+                lo = min(lo, float(heard[j1 - 1]["center"]) + 0.22) if j1 else lo - 0.2
+                hi = max(hi, float(heard[j2]["center"]) - 0.22) if j2 < len(heard) else hi + 0.2
+                size = [max(1, syllables(t)) for t in tokens[i1:i2]]
+                for k in range(n):
+                    centers[i1 + k] = lo + (hi - lo) * (sum(size[:k]) + size[k] / 2) / sum(size)
+                continue
             for k in range(n):
                 centers[i1 + k] = lo + (hi - lo) * (k / (n - 1) if n > 1 else 0.5)
     known = [(i, c) for i, c in enumerate(centers) if c is not None]
@@ -1199,6 +1212,18 @@ def caption_voice(board: dict) -> str:
 
 
 def fit_cues(cues: list[dict], words: list[dict], voice: str) -> list[dict]:
+    """The fit with a small loan between neighbours first (CUE_BORROW_S), and without it when a cue is still
+    over the reading speed. The December 26th edition's "sheets", "clip" and "where" each flashed alone for a
+    fifth of a second, because the only splits under 20 characters a second missed it by 0.05 s."""
+    for loan in (0.14, 0.24):
+        lent = _fit_cues(cues, words, voice, loan)
+        if all(len(c["text"]) / max(0.05, c["end"] - c["start"]) <= CUE_CPS_MAX + 0.01
+               and c["end"] - c["start"] >= CUE_MIN_S - 0.01 for c in lent):
+            return lent
+    return _fit_cues(cues, words, voice, 0.0)
+
+
+def _fit_cues(cues: list[dict], words: list[dict], voice: str, loan: float) -> list[dict]:
     """Every cue fits the bar in two lines (playbook T2). The cues the alignment wrote are joined back into
     sentences and each sentence is broken again as a whole, every cue timed from its own aligned words: the
     fits, none shorter than half a second, no number torn from its noun, no name torn apart and no cue ending on
@@ -1261,7 +1286,7 @@ def fit_cues(cues: list[dict], words: list[dict], voice: str) -> list[dict]:
             if j < n and not unit and not re.search(r"[.!?,;:]$", toks[j - 1]) and toks[j - 1][:1].isupper() and (
                     toks[j][:1].isupper() or (norm(toks[j]) in {"and", "or", "of"} and j + 1 < n and toks[j + 1][:1].isupper())):
                 unit = 1        # inside a name: "the Army / and Air Force", "Texas / Tech"
-            fast = 1 if len(txt) / max(0.3, end - start) > CUE_CPS_MAX else 0
+            fast = 1 if len(txt) / max(0.3, end - start + loan) > CUE_CPS_MAX else 0
             loose = 0 if j == n or re.search(r"[,;:]$", toks[j - 1]) or norm(toks[j]) in _JOINS else 1
             # fast outranks unit: the video gate refuses a cue over 20 characters a second (T2, hard), and a
             # break inside a unit is a soft T3 note. With unit first, the December 18th edition's "Industry members
@@ -1310,7 +1335,25 @@ def fit_cues(cues: list[dict], words: list[dict], voice: str) -> list[dict]:
         floor = out[i - 1]["end"] if i else 0.0
         want = c["end"] - len(c["text"]) / CUE_CPS_MAX - 0.02
         c["start"] = round(max(want, floor, c["start"] - CUE_LEAD_MAX_S), 3)
+    # a cue still a hair too fast borrows from the neighbour it touches, at most CUE_BORROW_S a side and only
+    # what that neighbour can spare at its own reading speed
+    def spare(c):
+        return max(0.0, c["end"] - c["start"] - max(CUE_MIN_S, len(c["text"]) / CUE_CPS_MAX + 0.005))
+    for i, c in enumerate(out):
+        need = len(c["text"]) / CUE_CPS_MAX + 0.005 - (c["end"] - c["start"])
+        if not loan or need <= 0:
+            continue
+        if i and c["start"] - out[i - 1]["end"] < 0.01:
+            give = min(need, CUE_BORROW_S, spare(out[i - 1]))
+            out[i - 1]["end"] = c["start"] = round(c["start"] - give, 3)
+            need -= give
+        if need > 0 and i + 1 < len(out) and out[i + 1]["start"] - c["end"] < 0.01:
+            give = min(need, CUE_BORROW_S, spare(out[i + 1]))
+            out[i + 1]["start"] = c["end"] = round(c["end"] + give, 3)
     return out
+
+
+CUE_BORROW_S = 0.17
 
 
 CUE_LEAD_MAX_S = 0.6
@@ -1332,12 +1375,20 @@ _NO_END = _HOLD_NEXT | {
     "do", "does", "did", "don't", "doesn't", "didn't"}
 
 
+_NUMBER_WORDS = set("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+                    "sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety "
+                    "hundred thousand million billion percent".split())
+
+
 def splits_unit(left: str, right: str) -> bool:
     """A line break here would split a number from its noun or an article from what it names (T3)."""
     lw, rw = norm(left), norm(right)
     if not lw or not rw or re.search(r"[.!?,;:]$", left):
         return False
     number = bool(re.fullmatch(r"\d[\d,.]*%?", left.strip()))
+    # a number said in words is one unit too: "just one / hundred thirty-nine" (December 26th edition, judge, T3)
+    number = number or (all(q in _NUMBER_WORDS for q in left.lower().split("-"))
+                        and all(q in _NUMBER_WORDS for q in re.sub(r"[.!?,;:]+$", "", right.lower()).split("-")))
     quantity = lw in {"dozens", "hundreds", "thousands", "millions", "billions", "trillions"} and rw == "of"
     return lw in _HOLD_NEXT or lw == "than" or number or quantity
 

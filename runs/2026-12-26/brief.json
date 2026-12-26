@@ -1,0 +1,427 @@
+{
+ "film_id": "texas-2026-12-26",
+ "date": "2026-12-26",
+ "edition": "dog-car-1226",
+ "title": "The dog under the car",
+ "playbook": {
+  "path": "docs/video/PLAYBOOK.md",
+  "sha256": "57393817bee598a7e861991b38b21ef834e28f5ae21213f71279b0a6e303c1ea"
+ },
+ "proposition": "San Antonio is surveying its loose dogs with AI on car-window phones that can catch dogs people miss, and in the 2019 count most of the dogs people saw appeared to have owners, so part of the answer is your own gate.",
+ "proposition_claims": [
+  "c9c",
+  "c6",
+  "c6b",
+  "c2",
+  "c5",
+  "c7"
+ ],
+ "viewer": "A Texan in a phone feed, sound on or off, who has seen a loose dog on the street and may own one. They likely assume loose dogs are strays and that the city's number was a real count. They should leave knowing the 2019 figure was projected from 139 dogs, that people still check what the AI keeps, and that most dogs seen in 2019 looked owned, with their own gate in mind.",
+ "payoff_frame": "The small brown dog with its marigold edge safe inside its own yard as a hand drops the marigold latch on the gate, while a tail flicks out from under the parked car behind.",
+ "hook_question": "Can you find the dog before AI?",
+ "hook_answered_at_s": 2.94,
+ "hook_answer": "The phone finds the dog the human missed (c9c), on 'The AI didn't'. That closes the opening question early, so 'So whose dogs are these?' at 35.76 s carries the second half and is answered on 'ninety-three' at 39.06 s (c7).",
+ "mandatories": [
+  {
+   "id": "m1",
+   "rule": "H1 H2 H3 H7 H8",
+   "text": "Frame 0 is already moving, with the hook readable muted. The missed dog is in words and picture by 3.0 s. 'dog' is spoken at 1.33 s and 'AI' at 2.94 s."
+  },
+  {
+   "id": "m2",
+   "rule": "claims cautions, P4",
+   "text": "34,636 always prints with 'estimated' or 'about'. It was never a count. Estimated dogs must look different from the 139 that people saw."
+  },
+  {
+   "id": "m3",
+   "rule": "claims cautions, P4",
+   "text": "The 93 percent is of dogs observed in 2019 that appeared to have owners. Never print 'have owners' flat, never apply it to today's dogs, and never call the dogs strays."
+  },
+  {
+   "id": "m4",
+   "rule": "claims cautions, P4",
+   "text": "The 80 percent belongs to SwRI's 2024 version and is credited to SwRI wherever it prints. It is not a score for this survey. Leave out the 2.4 percent and the 13 dogs."
+  },
+  {
+   "id": "m5",
+   "rule": "claims cautions, P4",
+   "text": "No result of the new survey is stated or implied. No new count, no rise or fall, and no sign that the fieldwork or report is finished."
+  },
+  {
+   "id": "m6",
+   "rule": "claims cautions, P4",
+   "text": "The 2019 count and the later paper count are two separate efforts. Paper sheets, blank sheets and driving belong only to the later one. No source supports pencil, paper or clipboards in 2019, so the 2019 picture must not show them as fact."
+  },
+  {
+   "id": "m7",
+   "rule": "c3b, claims cautions",
+   "text": "The app keeps what it thinks is a dog, so at least one kept clip is wrong and a person catches it. Never say it keeps only clips with dogs."
+  },
+  {
+   "id": "m8",
+   "rule": "claims cautions",
+   "text": "This is a sample of areas, never a citywide census. No claim about privacy, blurring, driving speed, time of day or the number of phones or cars."
+  },
+  {
+   "id": "m9",
+   "rule": "claims cautions",
+   "text": "The dog under the car is an example the director says he was shown. No date, street or San Antonio location is printed on it."
+  },
+  {
+   "id": "m10",
+   "rule": "board palette_jobs",
+   "text": "Teal is only what the phone flags. Marigold is only belonging and is held back until the edges at the 93 percent line."
+  },
+  {
+   "id": "m11",
+   "rule": "L1 L2",
+   "text": "The last words, 'check your gate', end at 45.96 s and the film cuts on that payoff with no outro card. The tail under the car returns to join frame 0."
+  },
+  {
+   "id": "m12",
+   "rule": "board world, laws of drawing Texas",
+   "text": "San Antonio, Bexar County, under a cool overcast November sky. Small wood-frame and stucco houses. No real person's likeness, Jon Gary and Mike Koets included."
+  }
+ ],
+ "length_s": 46.86,
+ "length_note": "Set by the locked voice, 46.9 s rounded. Words run 0.14 s to 45.96 s, vo.wav measures 46.2 s and the timed storyboard runs 46.86 s. That is over L3's 20 to 35 s default and inside config/lean_routine.json's 40 to 54 s band. L3 allows 45 to 60 s only with a new fact every 4 to 5 s and a 3 s hold of 70 percent, and the hold is not measured here. Pace is 179 words a minute, inside A11's 160 to 185.",
+ "locked": {
+  "script": "out/dispatch/vo_script.txt",
+  "script_sha256": "6ec58a740e642eb2dd1a4983ac723315f9392b38f279900faf5c21ef29393de7",
+  "voice_matches_script": true,
+  "words": "out/dispatch/words.json",
+  "words_sha256": "708efedaf67a0f1db98177919ae65720a99287b027156f36a513655b88aec438",
+  "voice": "out/dispatch/vo.wav",
+  "voice_sha256": "14ff166ba0e7da4179a98e03fcf9a19b53f076cac8de1dc814a7deaa9b92d4a7",
+  "claims": "out/dispatch/claims.json",
+  "claims_sha256": "95512079911cda7031fee259600fc01d2c5059867e30acdcd071ef68083f9ca5"
+ },
+ "script_trace": [
+  {
+   "line": 1,
+   "start_s": 0.14,
+   "end_s": 2.4,
+   "text": "A human missed a dog under a car.",
+   "claims": [
+    "c9c"
+   ],
+   "note": "The human missed it and the AI picked it up, c9c. Attributed in the next sentence."
+  },
+  {
+   "line": 2,
+   "start_s": 2.4,
+   "end_s": 6.04,
+   "text": "The AI didn't, says San Antonio's animal services director.",
+   "claims": [
+    "c9c"
+   ],
+   "note": "Same quote, c9c. The speaker is Animal Care Services Director Jon Gary, unnamed in voice."
+  },
+  {
+   "line": 3,
+   "start_s": 6.12,
+   "end_s": 11.98,
+   "text": "In 2019, the city estimated about thirty-four thousand, six hundred thirty-six loose dogs.",
+   "claims": [
+    "c6"
+   ],
+   "note": "A city survey estimated 34,636 free-roaming dogs at any given time, c6."
+  },
+  {
+   "line": 4,
+   "start_s": 11.98,
+   "end_s": 15.78,
+   "text": "That was projected from just one hundred thirty-nine dogs people saw.",
+   "claims": [
+    "c6b"
+   ],
+   "note": "139 dogs observed in an initial set of surveys, c6b."
+  },
+  {
+   "line": 5,
+   "start_s": 15.86,
+   "end_s": 20.2,
+   "text": "In a later count, some sheets came back blank, from areas known for too many dogs.",
+   "claims": [
+    "c10b",
+    "c10c"
+   ],
+   "note": "Blank sheets from areas historically known for too many dogs, c10c. The later, paper effort, c10b."
+  },
+  {
+   "line": 6,
+   "start_s": 20.22,
+   "end_s": 25.14,
+   "text": "So the city hired Southwest Research Institute to count again, with phones on car windows.",
+   "claims": [
+    "c1",
+    "c2",
+    "c18"
+   ],
+   "note": "The roughly $99,000 deal with Animal Care Services, c1. Cellphones on vehicle windows, c2. 'So' rests on c18, rather than rely on incomplete information the agency is pursuing a different approach through Southwest Research Institute. 'Count again' rests on TPR's wording that the study is being conducted again."
+  },
+  {
+   "line": 7,
+   "start_s": 25.16,
+   "end_s": 30.44,
+   "text": "A neural network, trained on many images, keeps any five second clip where it thinks it sees a dog.",
+   "claims": [
+    "c3",
+    "c3b",
+    "c16",
+    "c16b"
+   ],
+   "note": "Neural network, c16b. Trained on a large number of images, c16. Five-second clips, c3. Keeps anything it thinks is a dog, c3b."
+  },
+  {
+   "line": 8,
+   "start_s": 30.44,
+   "end_s": 31.5,
+   "text": "Then people check.",
+   "claims": [
+    "c5"
+   ],
+   "note": "Human review of the clips for accuracy, c5."
+  },
+  {
+   "line": 9,
+   "start_s": 31.58,
+   "end_s": 35.54,
+   "text": "The institute says an earlier version found eighty percent of wandering dogs.",
+   "claims": [
+    "c9b"
+   ],
+   "note": "80 percent of wandering dogs, SwRI's own figure for its 2024 system, c9b."
+  },
+  {
+   "line": 10,
+   "start_s": 35.76,
+   "end_s": 37.22,
+   "text": "So whose dogs are these?",
+   "claims": [],
+   "note": "A question, no fact in it. Line 11 answers it."
+  },
+  {
+   "line": 11,
+   "start_s": 37.24,
+   "end_s": 42.2,
+   "text": "In 2019, roughly ninety-three percent of the dogs observed appeared to have owners.",
+   "claims": [
+    "c7"
+   ],
+   "note": "Roughly 93 percent of the dogs observed appeared to have owners, c7."
+  },
+  {
+   "line": 12,
+   "start_s": 42.4,
+   "end_s": 44.44,
+   "text": "New surveys were set to run through December.",
+   "claims": [
+    "c8"
+   ],
+   "note": "Surveys were scheduled through December, c8."
+  },
+  {
+   "line": 13,
+   "start_s": 44.44,
+   "end_s": 45.96,
+   "text": "For now, check your gate.",
+   "claims": [],
+   "note": "Advice to the viewer, no fact in it."
+  }
+ ],
+ "trace_gaps": [
+  "Line 3 says 'loose dogs'. The c6 quote says 'free-roaming dogs' and adds 'at any given time', which the voice drops.",
+  "Line 9 'an earlier version'. The c9b quote gives the figure for the 2024 project's approach. Calling that an earlier version of this system is the show's wording."
+ ],
+ "cautions": [
+  "No results are published in anything found. Do not state a new count, a rise or fall measured by this study, or that the fieldwork or report is finished.",
+  "All study coverage read is from October 2026 and describes plans. Say 'planned' or 'was set to' unless a newer source shows it happened.",
+  "The 80%, 2.4% and 13-dog figures are SwRI's own, from its 2024 project (March 11th to July 30th, 2024). They are not performance figures for the 2026 survey. The page does not say the two percentages came from the one-hour test, so do not join them.",
+  "The 2.4% is SwRI's rate for output videos that contain no dog. Do not call it overall error or accuracy.",
+  "34,636 is an estimate projected from 139 observed dogs. Never say 34,636 dogs were counted, although the San Antonio Current words it that way.",
+  "The 93% is of dogs observed in 2019 that appeared to have owners. It is not proof of ownership and does not describe today's dogs.",
+  "Most loose dogs in the 2019 study looked owned, so do not call them all strays. The city separates 'roaming' (owned) from 'stray'.",
+  "The study is a sample of 32 areas, not a citywide census. The areas were reused from 2019 and SwRI says they are places where unrestrained dogs are common. How they were first picked was not verified. KSAT's map caption calls them U.S. Census tracts.",
+  "The suction cup, frame tracking and nearby-human check come from the 2024 project page. Attribute them to that system, not flatly to the 2026 setup.",
+  "The app keeps clips it thinks contain a dog and is tuned permissive, so some kept clips will have no dog. Do not say it keeps only clips with dogs.",
+  "The app stores video. Do not claim that nothing else is recorded or that people are blurred, because no source addresses privacy.",
+  "Do not attribute the driving, paper sheets or blank sheets to the 2019 count. They belong to the later university effort. KSAT dates its start to September 2024, and News 4 describes attempts in 2024 and 2025. Neither produced a reliable baseline.",
+  "The volunteers in the 2019 study were joined by staff, according to an ACS spokeswoman quoted by KSAT.",
+  "Gary says other city data already shows fewer loose dogs. That is his reading of calls and pickups, not a finding of this study, and council members questioned whether progress is enough.",
+  "The more than 50,000 critical calls include aggression, cruelty and animal health calls. They are not all loose-dog calls, and bite cases are logged separately.",
+  "The c4b quote was extracted from the EurekAlert page by WebFetch, since direct download returned 403. All other quotes were read in the raw page text. The city's own release was also reachable only through WebFetch and agrees on the 32 areas, the not-a-census wording and the December fieldwork.",
+  "KSAT and TPR differ slightly on the start. TPR says the study begins at the end of October, while KSAT says most collection was planned for November."
+ ],
+ "sources": [
+  "https://news4sanantonio.com/news/investigations/san-antonios-latest-effort-to-count-roaming-dogs-uses-machine-vision",
+  "https://www.ksat.com/news/local/2026/10/28/researchers-use-cell-phones-and-ai-to-count-loose-dogs-in-san-antonio/",
+  "https://www.swri.org/what-we-do/internal-research-development/2024/automotive-transportation/city-of-san-antonio-rd-league-computer-vision-unrestrained-dog-census-10-r633004",
+  "https://www.tpr.org/science-technology/2026-10-20/san-antonio-turns-to-ai-to-study-its-roaming-dog-population"
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Southwest Research Institute is running the survey on behalf of San Antonio's Animal Care Services, in a deal worth roughly $99,000.",
+   "source": "https://www.ksat.com/news/local/2026/10/28/researchers-use-cell-phones-and-ai-to-count-loose-dogs-in-san-antonio/",
+   "quote": "SwRI is doing this as part of a roughly $99,000 deal with the city’s Animal Care Services department.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c2",
+   "text": "Researchers mount cellphones to vehicle windows and drive through the study areas while object-detection software identifies dogs.",
+   "source": "https://www.tpr.org/science-technology/2026-10-20/san-antonio-turns-to-ai-to-study-its-roaming-dog-population",
+   "quote": "For the new study, SwRI researchers will mount cellphones to vehicle windows and use object-detection software to identify dogs as they drive through the study areas.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c3",
+   "text": "The phones record five-second video clips through an app that decides whether each clip caught a dog.",
+   "source": "https://www.ksat.com/news/local/2026/10/28/researchers-use-cell-phones-and-ai-to-count-loose-dogs-in-san-antonio/",
+   "quote": "The phones will record five-second video clips through an app that will determine whether the clips have captured a dog in it or not.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c3b",
+   "text": "SwRI staff engineer Mike Koets, who leads the project, says the app is tuned to be a little permissive and brings back anything it thinks is a dog.",
+   "source": "https://www.ksat.com/news/local/2026/10/28/researchers-use-cell-phones-and-ai-to-count-loose-dogs-in-san-antonio/",
+   "quote": "We’ve kind of tuned it to be a little permissive. If it thinks it’s a dog: store that video and bring it back",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c5",
+   "text": "After the phone flags a clip, desktop software analyzes it further and people review it for accuracy.",
+   "source": "https://www.ksat.com/news/local/2026/10/28/researchers-use-cell-phones-and-ai-to-count-loose-dogs-in-san-antonio/",
+   "quote": "we do have additional tools that run on a Windows desktop to further analyze the videos, give us a better automated sense of it, and also allow human review of those to make sure they’re accurate",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c6",
+   "text": "The 2019 city survey estimated about 34,636 free-roaming dogs on San Antonio's streets at any given time.",
+   "source": "https://www.tpr.org/science-technology/2026-10-20/san-antonio-turns-to-ai-to-study-its-roaming-dog-population",
+   "quote": "In 2019, a city survey conducted by Animal Care Services estimated there are about 34,636 free-roaming dogs on San Antonio’s streets at any given time.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c6b",
+   "text": "The 2019 estimate of 34,636 was projected from 139 dogs observed in an initial set of surveys.",
+   "source": "https://www.ksat.com/news/local/2026/10/28/researchers-use-cell-phones-and-ai-to-count-loose-dogs-in-san-antonio/",
+   "quote": "From the 139 dogs that were observed in an initial set of surveys, the original study’s authors estimated there were 34,636 unrestrained dogs at any given time across the city.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c7",
+   "text": "The 2019 study found that roughly 93% of the dogs observed appeared to have owners.",
+   "source": "https://www.tpr.org/science-technology/2026-10-20/san-antonio-turns-to-ai-to-study-its-roaming-dog-population",
+   "quote": "The original study found that roughly 93% of the dogs observed appeared to have owners.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c8",
+   "text": "Surveys were scheduled to run through December, with a final report to be compiled afterward.",
+   "source": "https://www.tpr.org/science-technology/2026-10-20/san-antonio-turns-to-ai-to-study-its-roaming-dog-population",
+   "quote": "Researchers will conduct the surveys through December before compiling a final report with their findings.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c9b",
+   "text": "SwRI reported that the 2024 system accurately detected and located 80% of wandering dogs, with a 2.4% false detection rate.",
+   "source": "https://www.swri.org/what-we-do/internal-research-development/2024/automotive-transportation/city-of-san-antonio-rd-league-computer-vision-unrestrained-dog-census-10-r633004",
+   "quote": "The approach provides a false detection rate, output of videos which do not contain dogs, of 2.4%. It provides accurate detection and localization of 80% of wandering dogs.",
+   "source_type": "company",
+   "use": "script"
+  },
+  {
+   "id": "c9c",
+   "text": "Animal Care Services Director Jon Gary said the technology caught a dog under a car that a human had missed.",
+   "source": "https://news4sanantonio.com/news/investigations/san-antonios-latest-effort-to-count-roaming-dogs-uses-machine-vision",
+   "quote": "“One of the examples that they showed was a dog under a car. The human missed it,” Gary said. “But the AI technology picked that up, and so it counted.”",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c10b",
+   "text": "A later effort with UTSA and St. Mary's University had people drive through neighborhoods, count dogs and write what they saw on paper.",
+   "source": "https://news4sanantonio.com/news/investigations/san-antonios-latest-effort-to-count-roaming-dogs-uses-machine-vision",
+   "quote": "The earlier effort, conducted with UTSA and St. Mary’s University, relied on people driving through neighborhoods, counting dogs and writing their observations on paper.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c10c",
+   "text": "The city said some observation sheets in that later effort came back blank from areas historically known to have too many dogs.",
+   "source": "https://www.ksat.com/news/local/2026/10/28/researchers-use-cell-phones-and-ai-to-count-loose-dogs-in-san-antonio/",
+   "quote": "There were even instances in which observation sheets were returned blank from areas historically known to have an overpopulation of dogs.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c16",
+   "text": "Koets said the algorithms at the core of the system were trained on a large number of images.",
+   "source": "https://www.ksat.com/news/local/2026/10/28/researchers-use-cell-phones-and-ai-to-count-loose-dogs-in-san-antonio/",
+   "quote": "He explained the algorithms at the core of the system had been trained on a large number of images.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c16b",
+   "text": "Koets said the system is a neural network using simpler, earlier computer vision and not power-hungry data center AI.",
+   "source": "https://www.ksat.com/news/local/2026/10/28/researchers-use-cell-phones-and-ai-to-count-loose-dogs-in-san-antonio/",
+   "quote": "using some of the simpler, earlier AI technologies around computer vision. It is a neural network. But it’s not the kind of power-hungry, large data center AI that is so much in the news right now.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c18",
+   "text": "KSAT reported that rather than rely on incomplete information, Animal Care Services is pursuing a different approach through Southwest Research Institute.",
+   "source": "https://www.ksat.com/news/local/2026/10/28/researchers-use-cell-phones-and-ai-to-count-loose-dogs-in-san-antonio/",
+   "quote": "Rather than rely on incomplete or potentially misleading information, Animal Care Services is pursuing a different approach through Southwest Research Institute",
+   "source_type": "journalism",
+   "use": "script"
+  }
+ ],
+ "claims_used_in_script": [
+  "c1",
+  "c2",
+  "c3",
+  "c3b",
+  "c5",
+  "c6",
+  "c6b",
+  "c7",
+  "c8",
+  "c9b",
+  "c9c",
+  "c10b",
+  "c10c",
+  "c16",
+  "c16b",
+  "c18"
+ ],
+ "claims_never_stated": [
+  "c2b",
+  "c4",
+  "c4b",
+  "c8b",
+  "c9",
+  "c10",
+  "c11",
+  "c11b",
+  "c11c",
+  "c12",
+  "c13",
+  "c13b",
+  "c14",
+  "c17",
+  "c17b"
+ ]
+}
