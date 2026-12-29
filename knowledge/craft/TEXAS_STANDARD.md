@@ -178,29 +178,29 @@ film against each of them first, and a repeat of one is the first defect they ra
 
 <!-- standards:findings:start (written by scripts/standards.py build, do not edit by hand) -->
 
-Built from the panel record of 34 shipped films in `runs/*/report_card.json`.
-2 of the 34 cleared the bar on the panel's own score. The median final score was 6.5. Every film below the bar shipped at the round cap with these defects still in it, so the first cut has to arrive without them.
+Built from the panel record of 35 shipped films in `runs/*/report_card.json`.
+3 of the 35 cleared the bar on the panel's own score. The median final score was 6.5. Every film below the bar shipped at the round cap with these defects still in it, so the first cut has to arrive without them.
 
 ### 1. The same picture held or repeated (reads as a slideshow)
 
-- **How often:** named in 112 panel rounds across 32 films, most recently 2026-12-23, 2026-12-25, 2026-12-26. Still in the shipped cut of 22 films.
+- **How often:** named in 114 panel rounds across 33 films, most recently 2026-12-25, 2026-12-26, 2026-12-29. Still in the shipped cut of 23 films.
 - **Plan it out:** Every sentence gets a new picture. No view twice in a row, and no composition held past three seconds unless something in it travels across the frame.
-- **Judges, 2026-12-25:** "REPEAT arm over face: s5-b 33.3 to 34.5 s Boone's raised forearm crosses his brow and cheek. Fix: hose hand outside his head or lower the hose. s4-e 26.9 to 27.4 s Salazar's reaching arm covers her nose and mouth and has"
 - **Judges, 2026-12-26:** "Place: the same houses repeat in flat grey and the Tower of the Americas is a sliver. Enlarge the tower, add a San Antonio street detail, strengthen house colours"
+- **Judges, 2026-12-29:** "REPEAT broken figures: s6-a about 27 s his raised forearm sprouts from behind his head with no upper arm joining the shoulder"
 
 ### 2. On-screen type collides, wraps or hides
 
-- **How often:** named in 77 panel rounds across 32 films, most recently 2026-12-24, 2026-12-25, 2026-12-26. Still in the shipped cut of 12 films.
+- **How often:** named in 79 panel rounds across 33 films, most recently 2026-12-25, 2026-12-26, 2026-12-29. Still in the shipped cut of 13 films.
 - **Plan it out:** Place every label and heading against the caption band, the chip and the faces at phone size before the render. A string that wraps is rewritten shorter, never shrunk.
-- **Judges, 2026-12-25:** "REPEAT caption covers the subject: s1-a hides her knees and the thistle, s1-d her torso, s4-a the drone case, s4-e Salazar's hand. Fix: raise them"
 - **Judges, 2026-12-26:** "s8-b ending: the question is up only about 1.4 s, covers the pickup cab and sits under a stale REPORT TO FOLLOW chip. Drop the chip, put the sign in the sky, bring it in by 45.0 s"
+- **Judges, 2026-12-29:** "REPEAT captions cover the action: s5-b sketched step, s5-a pen hand, s4-c step two, s6-b robots and slat hand, s2-a feed edge. Fix: raise each 90 to 150 px"
 
 ### 3. People pose instead of acting
 
-- **How often:** named in 101 panel rounds across 31 films, most recently 2026-12-23, 2026-12-24, 2026-12-25. Still in the shipped cut of 20 films.
+- **How often:** named in 102 panel rounds across 32 films, most recently 2026-12-24, 2026-12-25, 2026-12-29. Still in the shipped cut of 21 films.
 - **Plan it out:** Before a shot is drawn, write the verb each person in it performs on the spoken line, with their hands, and change pose and emotion ON the beat. A person with no verb is cut from the shot or given one.
-- **Judges, 2026-12-24:** "Idle poses: raised palm in s6-a and s4-a, chin hand in s7-d and s8-a, and acting share is 0.685"
 - **Judges, 2026-12-25:** "REPEAT people pose: s6-b 38.6 to 41.2 s Salazar holds chin in hand with crossed forearms beside a tag that flips itself. Fix: her hand flips it, brows raised. Le is blank in s4-a. Fix: his chin follows the drone"
+- **Judges, 2026-12-29:** "REPEAT people pose: mouths and brows barely change"
 
 ### 4. Picture or words that the claims don't support
 
@@ -223,26 +223,26 @@ Built from the panel record of 34 shipped films in `runs/*/report_card.json`.
 - **Judges, 2026-12-23:** "REPEAT floating arms: s9-a (46.8 to 47.6 s) two bodiless sleeves drop in from the top edge beside the hull. Fix: show the rescuer's head and shoulders leaning over the gunwale, or cut the arms"
 - **Judges, 2026-12-25:** "Broken figures: two legless torsos hover with the shirt hem and a sliver of jeans showing. Wilkinson floats over grass in s3-c (16.8 to 18.5 s) and Salazar floats on the wall above the floor line in s4-e (25.7 to 27.5 s)"
 
-### 7. The ending has no payoff
+### 7. A person cropped or a shot opening empty
+
+- **How often:** named in 34 panel rounds across 20 films, most recently 2026-12-25, 2026-12-26, 2026-12-29. Still in the shipped cut of 8 films.
+- **Plan it out:** People are on stage from a shot's first frame and fully inside it, never cut by the edge.
+- **Judges, 2026-12-26:** "s8-b ending 44.3 to 46.9 s: the board's ask never appears and the last push crops the man and the dog. Put the ask in large type on the last shot by about 45.2 s and stop the push with man, dog, latch and tail in frame"
+- **Judges, 2026-12-29:** "Cropped subject. The tablet runs off the right edge in s1-c (3.3 to 4.8 s) and touches it in s9-a as the push ends. Fix: move it 80 px left in both"
+
+### 8. The ending has no payoff
 
 - **How often:** named in 34 panel rounds across 19 films, most recently 2026-12-23, 2026-12-24, 2026-12-26. Still in the shipped cut of 7 films.
 - **Plan it out:** Plan the button, the throughline object's last state, on the board and look for it in the last frame.
 - **Judges, 2026-12-24:** "Ending: the sticky-note wizard in s10-b can't be read. Fix: make it larger as the question lands"
 - **Judges, 2026-12-26:** "s8-b ending: the question is up only about 1.4 s, covers the pickup cab and sits under a stale REPORT TO FOLLOW chip. Drop the chip, put the sign in the sky, bring it in by 45.0 s"
 
-### 8. A person cropped or a shot opening empty
-
-- **How often:** named in 33 panel rounds across 19 films, most recently 2026-12-24, 2026-12-25, 2026-12-26. Still in the shipped cut of 8 films.
-- **Plan it out:** People are on stage from a shot's first frame and fully inside it, never cut by the edge.
-- **Judges, 2026-12-25:** "REPEAT cropped on the payoff: s7-c 46.5 to 48.2 s the respirator, her hand and boot run off the right edge. s5-b crops Boone's right side and boot. Fix: rest the mask on her knee, stop the push earlier, move Boone 80 px "
-- **Judges, 2026-12-26:** "s8-b ending 44.3 to 46.9 s: the board's ask never appears and the last push crops the man and the dog. Put the ask in large type on the last shot by about 45.2 s and stop the push with man, dog, latch and tail in frame"
-
 ### 9. The subject reads tiny or flat
 
-- **How often:** named in 20 panel rounds across 14 films, most recently 2026-12-18, 2026-12-23, 2026-12-25. Still in the shipped cut of 3 films.
+- **How often:** named in 21 panel rounds across 15 films, most recently 2026-12-23, 2026-12-25, 2026-12-29. Still in the shipped cut of 3 films.
 - **Plan it out:** The thing the line is about is big in the frame and drawn with weight, never a small icon on an empty plain.
-- **Judges, 2026-12-23:** "REPEAT same picture: s8-b and s8-d reuse one wall, grid and towel layout with tiny shells. The wall chart and desk return in s4-a, s5-a, s5-b, s5-c and s6-b, and s5-b shows the fan twice. The waterline split over the sam"
 - **Judges, 2026-12-25:** "Chips: 350-ACRE RANCH sits over the tank tag at 38.4 to 38.7 s and A PERSON REVIEWS at 27.5 s for a few frames, PER lines stay tiny, the s5-b chip overlaps the tank cap, 350-ACRE RANCH has no source. Fix: switch on the c"
+- **Judges, 2026-12-29:** "The stencil chip type is broken up by its slits at phone size, 1,600 is hard to read, and the PER WSJ and PER NAILOR lines are tiny (8 to 10 s, 14.7 to 16 s). Fix: solid lettering and the source in the main label"
 
 ### 10. A person changes identity between shots
 
@@ -304,3 +304,12 @@ has come back three times, move its rule up into section 2.
 - 2026-12-26: his shoes hovered above an offset shadow in the last shot; anchor the ground shadow to the soles in the figure's own coordinates and check it in the first still.
 - 2026-12-26: the street read as flat grey houses, and the Tower of the Americas was a sliver until round 2; choose the wall colours, the light and the size of the landmark for a San Antonio street in the scene plan.
 - 2026-12-26: source lines under the chips were unreadable at phone size; write the source into the main label when the board is written.
+- 2026-12-29: hands were round fingerless stumps in round 1 and still closed fists in the shipped cut; the film is about hands, so draw the open grip, the palm and the pointing finger and check each in a still before any scene uses them.
+- 2026-12-29: a raised forearm hid his face in round 1 and sprouted from behind his head in round 2; plan a wind-up with the shoulder, elbow and glove clear of the head and still its first, middle and last frame.
+- 2026-12-29: one bay door with the same skyline, overpass and oak came back in at least eight shots; give each room its own wall and view in the scene plan and put the door in only two or three of them.
+- 2026-12-29: captions covered the hands and the part in four shots in round 1 and five in round 2; the action in a work film happens at bench height, so set the bench line above the caption band in the shot plan.
+- 2026-12-29: the payoff weld was drawn with no welder in frame until round 2; name the machine each action needs in the shot plan.
+- 2026-12-29: drawers, lockers and cabinets filled the lower third as dead furniture; plan the push so the person fills it.
+- 2026-12-29: mouths and brows barely changed in either round; write one expression change per person per shot onto a spoken word.
+- 2026-12-29: the tablet ran off the right edge as the shot pushed in; lay out every push at its final size.
+- 2026-12-29: the slitted stencil face broke up at phone size; read a new chip face at phone size before the first cut.

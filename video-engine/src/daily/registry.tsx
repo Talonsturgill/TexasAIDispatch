@@ -56,6 +56,7 @@ import {SolarLineFilm} from './episodes/2026-12-18/SolarLineFilm';
 import {ColdStunFilm} from './episodes/2026-12-23/ColdStunFilm';
 import {BarePatchFilm} from './episodes/2026-12-25/BarePatchFilm';
 import {DogCarFilm} from './episodes/2026-12-26/DogCarFilm';
+import {HandsKnowFilm} from './episodes/2026-12-29/HandsKnowFilm';
 import {ReportLieFilm} from './episodes/2026-12-24/ReportLieFilm';
 import {KeepingTrapFilm} from './episodes/2026-12-03/KeepingTrapFilm';
 import {LeakReviewFilm} from '../modern/episodes/2026-10-21/LeakReviewFilm';
@@ -157,4 +158,5 @@ export const dailyEpisodes: Record<string, React.FC<FilmRenderProps>> = {
   'cold-stun-1223': ColdStunFilm,
   'bare-patch-1225': BarePatchFilm,
   'dog-car-1226': DogCarFilm,
+  'hands-know-1229': HandsKnowFilm,
 };

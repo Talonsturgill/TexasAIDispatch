@@ -1,0 +1,323 @@
+{
+ "video": "out/dispatch/film.mp4",
+ "kind": "main",
+ "video_sha256": "754eeb04c349dd2ff39d2798fafafd9b547ffaae9694efccbac13e79de65ee04",
+ "plan_sha256": "34ce3e2ef3c45f458ccf0368387f0267efb55857d2fa35dbc29f3ba33a41c4d1",
+ "score": 63,
+ "verdict": "hold",
+ "hard_fails": [
+  "H1: at t 0.00 the title plate reads only 'Can' and a caret, and the full title is set by about 0.75 to 1.0 s. The picture under it is complete and already moving. Unchanged. Shared engine behaviour (title types on)",
+  "T4: the hook title starts at x 74 (0.00 to about 3.1 s) and its top edge is y 237, and every chip's lettering starts at about x 88 (3.2 s on), against x 120 and y 240. Shared engine behaviour. The film's own part is fixed: the closing question now runs x 185 at 45.3 s to x 141 at 47.83 s, top edge y 283",
+  "T5: '1,600' in the chip at about 8.5 to 10.1 s is chip size, with letters about 30 px tall, against the 90 px rule for a key number. The 29 px source line is gone. Chip lettering is estimated at 44 to 50 px, at or near the 48 px floor. Shared engine behaviour (label plate)",
+  "A7: film's own and fixable. The two hits named last time are fixed, but frame by frame measurement finds two others outside 2 frames. s9-ask (field_marker, start 44.17 s) taps at 44.59, 45.15 and 45.73 s, while line one is fully up at 44.33 s, line two at 44.80 s, line three at 45.07 s and the steel is flat at 45.60 to 45.63 s, so the first tap misses by 6 frames or more and the others by about 3. s2-few (decision_stop, start 10.09 s) hits at 10.32 s, about 3 frames before the left lamp goes out (dims 10.40, out 10.43 s). Both were in the earlier cut, and the earlier review passed or underweighted them. They are quiet, about 24 dB under the voice",
+  "A9: the 65.9 s generated beat is played from its start and cut at 47.86 s with a fade. The stem is at -9 to -13 dB from 47.1 to 47.3 s and -10.4 dB at 47.6 s, then drops, and the beat's own ending (about 63 s) is never used. No real ending is heard. Shared engine behaviour (fit_bed)"
+ ],
+ "items": {
+  "characters_act_the_words": {
+   "yes": true,
+   "evidence": "The strap snaps flat at 1.16 s on 'camera', the seam is locked at 2.68 s on 'because', the screen wakes at 4.20 to 4.23 s on 'AI', the louver stops swinging at 13.50 s on 'died', the palm lands at 17.87 to 17.90 s on 'records', the pen ticks at 26.0 s on 'added', the ring closes on the button at 37.10 s on 'normally', the spark jumps at 41.73 s on 'fused' and the steel is turned over by 45.63 s, just before 'nobody'. Weak spot, at 5.80 to 6.26 s he is almost still as the machine clunks on 'parts'."
+  },
+  "no_slideshow_feel": {
+   "yes": true,
+   "evidence": "27 shots with subjects acting inside them. One part is lit as the shelves dim (9.2 s), lamps go out (10.4 and 11.03 s), the strip is cut into steps (20.6 to 22.0 s), a missing hand is drawn (24.5 to 26.0 s) and outlines fade behind walkers (29.8 to 31.0 s). The gate reads a still share of 0.0."
+  },
+  "frames_look_right": {
+   "yes": true,
+   "evidence": "No black, blank or torn frame in the 2 fps sheets of the whole cut or the enlarged frames. Weak spots are the chip over the shelves (7.5 to 9.5 s), the filmstrip passing over the step cards (21.5 to 22.3 s) and the first few frames after each cut being soft as a cut effect (19.0, 24.0, 29.5, 32.5 s)."
+  },
+  "look_not_flat": {
+   "yes": true,
+   "evidence": "Yellow, green and teal walls, red floor, blue benches and violet AI objects, with a foreground coil, slats, bollard, duct ends or mug in most shots (3.9, 5.0, 6.9, 10.8, 23.2 s). Light changes at 9.2, 10.4, 13.5 and 14.0 s. The plain drawer and locker fronts fill the lower half at 16.5 to 18.0 s and 37.8 to 39.5 s."
+  },
+  "humans_not_deformed": {
+   "yes": true,
+   "evidence": "Faces are whole and sharp in full-width crops at 0.00, 1.3, 3.9, 6.0, 6.9, 10.8, 14.2, 17.3, 18.0, 23.2, 23.8, 26.8, 29.1, 30.2, 31.8, 33.5, 35.5, 38.6, 40.0, 41.2, 42.7 and 43.6 s. Weak spots are fists that rest beside the strap and the steel, his raised arm behind his face (26.8 to 27.3 s), her crossed arms in the turn at 40.8 s and white spark strokes over her eye (42.55, 42.7 and 43.23 s)."
+  },
+  "reels_readable_pace": {
+   "yes": true,
+   "evidence": "Captions are one or two short lines with the spoken word marked, from the first word to the last. The closing question is complete by 45.07 s and holds to 47.86 s, clear of the edges. The voice is quick at about 191 words a minute, and chips are small but short."
+  },
+  "illustrated_not_template": {
+   "yes": true,
+   "evidence": "Drawn for this story, with the forehead camera view (2.1 s), a wall of odd duct parts (7.5 to 9.5 s), an unfinished louver over an empty bench (13.0 s), dashed humanoids (28.9 s) and her gloves in his camera framing at the end (44.2 s on). The top-left chip repeats throughout."
+  }
+ },
+ "frames_seen": [
+  "out/dispatch/tmp/judge2/hook.jpg",
+  "out/dispatch/tmp/judge2/faces.jpg",
+  "out/dispatch/tmp/judge2/faces2.jpg",
+  "out/dispatch/tmp/judge2/faces3.jpg",
+  "out/dispatch/tmp/judge2/faces4.jpg",
+  "out/dispatch/tmp/judge2/stand.jpg",
+  "out/dispatch/tmp/judge2/ask.jpg",
+  "out/dispatch/tmp/judge2/cut.jpg",
+  "out/dispatch/tmp/judge2/ev1.jpg",
+  "out/dispatch/tmp/judge2/ev2.jpg",
+  "out/dispatch/tmp/judge2/ev3.jpg",
+  "out/dispatch/tmp/judge2/ev4.jpg",
+  "out/dispatch/tmp/judge2/ev5.jpg",
+  "out/dispatch/tmp/judge2/softcuts.jpg",
+  "out/dispatch/tmp/judge2/s1.jpg",
+  "out/dispatch/tmp/judge2/s2.jpg",
+  "out/dispatch/tmp/judge2/s3.jpg",
+  "out/dispatch/tmp/judge2/s4.jpg",
+  "out/dispatch/tmp/judge2/chips.png",
+  "out/dispatch/tmp/judge2/all/00001.jpg",
+  "out/dispatch/tmp/judge2/all/00040.jpg",
+  "out/dispatch/tmp/judge2/all/00118.jpg",
+  "out/dispatch/tmp/judge2/all/00181.jpg",
+  "out/dispatch/tmp/judge2/all/00325.jpg",
+  "out/dispatch/tmp/judge2/all/00427.jpg",
+  "out/dispatch/tmp/judge2/all/00520.jpg",
+  "out/dispatch/tmp/judge2/all/00697.jpg",
+  "out/dispatch/tmp/judge2/all/00805.jpg",
+  "out/dispatch/tmp/judge2/all/00874.jpg",
+  "out/dispatch/tmp/judge2/all/00955.jpg",
+  "out/dispatch/tmp/judge2/all/01006.jpg",
+  "out/dispatch/tmp/judge2/all/01159.jpg",
+  "out/dispatch/tmp/judge2/all/01201.jpg",
+  "out/dispatch/tmp/judge2/all/01282.jpg",
+  "out/dispatch/tmp/judge2/all/01309.jpg",
+  "out/dispatch/tmp/judge2/all/01436.jpg"
+ ],
+ "rubric_source": "docs/video/PLAYBOOK.md section 8 (sha256 57393817bee598a7e861991b38b21ef834e28f5ae21213f71279b0a6e303c1ea)",
+ "scored_items": [
+  {
+   "area": "Hook",
+   "item": "passes all four hook-test questions",
+   "points": 8,
+   "yes": false,
+   "evidence": "Question 2 fails. By 3.0 s the words reach only 'because' and the title asks what AI can learn, but nothing says what a Texan stands to gain or lose. Questions 1, 3 and 4 pass."
+  },
+  {
+   "area": "Hook",
+   "item": "concrete noun in the hook line",
+   "points": 3,
+   "yes": true,
+   "evidence": "'This man has a camera strapped to his forehead' names the camera, and it is drawn at t0.00."
+  },
+  {
+   "area": "Hook",
+   "item": "question answered at the named second",
+   "points": 3,
+   "yes": true,
+   "evidence": "Plan names 20.09 s on 'AI'. The strip is cut between 20.57 and 20.60 s on 'turns' and the first step card is in place by about 20.8 s, within the same sentence."
+  },
+  {
+   "area": "Hook",
+   "item": "first visual change by 1.5s",
+   "points": 3,
+   "yes": true,
+   "evidence": "The strap comes down from frame 0 and snaps flat with marks at 1.16 s."
+  },
+  {
+   "area": "Hook",
+   "item": "nothing off-hook in the first 3s",
+   "points": 3,
+   "yes": true,
+   "evidence": "Man, camera, slats, gloves and title all serve the question. The duct parts on the lower shelf are his work."
+  },
+  {
+   "area": "Story",
+   "item": "every link BUT or THEREFORE",
+   "points": 5,
+   "yes": true,
+   "evidence": "Plan links b1 to b7 are BUT, THEREFORE, THEREFORE, BUT, BUT, BUT, THEREFORE, and the script reads that way."
+  },
+  {
+   "area": "Story",
+   "item": "stake line present",
+   "points": 3,
+   "yes": true,
+   "evidence": "11.78 to 16.40 s, after the man in charge of louvers died, workers spent weeks learning how to make them. 30.22 to 32.56 s names the workforce."
+  },
+  {
+   "area": "Story",
+   "item": "one new fact per sentence",
+   "points": 3,
+   "yes": false,
+   "evidence": "4.94 to 11.54 s packs his job, the company, the city, the rare products and the few who know how. 26.51 to 32.56 s packs robots and staffing."
+  },
+  {
+   "area": "Story",
+   "item": "key idea chosen among three metaphors",
+   "points": 4,
+   "yes": true,
+   "evidence": "Plan weighs two pairs of hands in one camera view, a copied brain and a torn notebook, and picks the first with a reason. It is drawn at 2.1 s and 44.1 s."
+  },
+  {
+   "area": "Picture and words",
+   "item": "every shot adds something beyond its words",
+   "points": 6,
+   "yes": true,
+   "evidence": "The screen wakes empty (4.2 s), one odd part is lit out of a full wall (9.2 s), lamps go out round the three who know (10.4 and 11.03 s), nights pass behind his wrong tries (14.0 s), the skipped step is a hand squaring the ends (25.7 s), the tablet plays to nobody (43.0 s)."
+  },
+  {
+   "area": "Picture and words",
+   "item": "no line over 3s without a change",
+   "points": 4,
+   "yes": true,
+   "evidence": "27 shots in 47.87 s. The longest, 3.72 s from 44.14 s, letters in the question and turns the steel over."
+  },
+  {
+   "area": "Picture and words",
+   "item": "one signal per key word",
+   "points": 3,
+   "yes": false,
+   "evidence": "At 43.0 to 43.3 s chip, sparks and tone stack on 'glancing'. At 33.7 s ring, tap and chip land together on 'tablet'. At 14.9 to 15.0 s the wrong try, its knock and the chip land together on 'weeks'."
+  },
+  {
+   "area": "Picture and words",
+   "item": "adjacent pairs carry meaning",
+   "points": 4,
+   "yes": true,
+   "evidence": "A wall of parts then three people under one lamp (9.5, 10.6 s), outlines then the crew walking through them (28.9, 30.0 s), the lit tablet then her eyes on the steel (41.0, 42.7 s)."
+  },
+  {
+   "area": "Picture and words",
+   "item": "sound-off passes with ease",
+   "points": 3,
+   "yes": true,
+   "evidence": "Muted, he straps on a camera, footage becomes steps, a person adds one, a welder is coached, parks the tablet and welds without it. Captions and chips carry the rest."
+  },
+  {
+   "area": "Characters",
+   "item": "every appearance has verb, objective and obstacle that make sense together",
+   "points": 5,
+   "yes": true,
+   "evidence": "He shoves the slat in (5.6 s), the young worker misses the notch (14.6 s), the reviewer stops her pen (23.7 s), two lift the louver (31.6 s), she sets the tablet down (40.6 s)."
+  },
+  {
+   "area": "Characters",
+   "item": "entrances E1 to E6 and fit their use",
+   "points": 3,
+   "yes": true,
+   "evidence": "People are mid-action at each cut. The outlines pop up from the feet at 28.5 to 28.8 s, and the crew walks across because the line is about them."
+  },
+  {
+   "area": "Characters",
+   "item": "recurring character used only for its job",
+   "points": 3,
+   "yes": true,
+   "evidence": "The laborer shows and records, the two supervisors know and coach, the reviewer only reviews, the welder only learns."
+  },
+  {
+   "area": "Characters",
+   "item": "moving holds, one focal motion at a time",
+   "points": 4,
+   "yes": false,
+   "evidence": "Chips arrive within six frames of an action at 14.9 to 15.0 s, 33.7 to 33.8 s and 43.0 to 43.2 s."
+  },
+  {
+   "area": "Cuts and motion",
+   "item": "shot lengths vary, one named payoff hold",
+   "points": 4,
+   "yes": false,
+   "evidence": "The payoff hold is named (44.14 to 47.86 s), but from 7.46 to 16.46 s shots run 1.17 to 2.25 s, under twice the shortest. The plan lists it as open."
+  },
+  {
+   "area": "Cuts and motion",
+   "item": "at least half of cuts carry something",
+   "points": 4,
+   "yes": true,
+   "evidence": "Slats into his hand (3.28 s), branch part (9.57 s), slat into the notch (15.08 s), strip into the tablet (19.97 s), outlines (29.73 s), ring on the tablet (37.72 s), spark into her glasses (42.45 s), steel (44.14 s) and more."
+  },
+  {
+   "area": "Cuts and motion",
+   "item": "at most 1 in 4 shots ambient-only",
+   "points": 4,
+   "yes": true,
+   "evidence": "None found. The wall shot (7.46 to 9.57 s) now lights one part as the rest dims. Gate still_share is 0.0."
+  },
+  {
+   "area": "Cuts and motion",
+   "item": "J or L cuts at scene changes",
+   "points": 3,
+   "yes": false,
+   "evidence": "Only 11.66 s carries a sound over a scene change. The other J cuts in the plan sit inside scenes."
+  },
+  {
+   "area": "Sound",
+   "item": "effects 4 to 8 per 45s with reasons",
+   "points": 4,
+   "yes": false,
+   "evidence": "24 effects in 47.87 s (sfx_events.json), three times the ceiling."
+  },
+  {
+   "area": "Sound",
+   "item": "music edits on downbeats and a real ending",
+   "points": 3,
+   "yes": false,
+   "evidence": "The 65.9 s beat is cut at 47.86 s with a fade while it is still at -10 dB at 47.6 s."
+  },
+  {
+   "area": "Sound",
+   "item": "voice pace 160 to 185 wpm with a pause before the payoff",
+   "points": 3,
+   "yes": false,
+   "evidence": "149 words from 0.22 to 46.96 s is about 191 wpm, and there is 0.18 s between 'screen' (44.08 s) and 'What' (44.26 s)."
+  },
+  {
+   "area": "Ending",
+   "item": "loops to frame 0",
+   "points": 3,
+   "yes": true,
+   "evidence": "The last frame is working hands and steel in his camera framing under a question, and frame 0 is him strapping that camera on under a question. The closer match is 2.1 s, not frame 0."
+  },
+  {
+   "area": "Ending",
+   "item": "length within L3",
+   "points": 2,
+   "yes": false,
+   "evidence": "47.87 s, past the 20 to 35 s default, with no 70 percent 3 s hold on record."
+  }
+ ],
+ "hard_items_not_failed": {
+  "H2": "music at frame 0, first word 0.22 s",
+  "H3": "camera, AI and his hands are in words and picture by 3.0 s. Close, since no gain or loss is named",
+  "S2": "no AND THEN links",
+  "P1": "every spoken phrase has a shot",
+  "P2": "sampled actions land within 0.3 s of their words",
+  "P4": "every chip and the closing question are named in the sealed plan",
+  "P7": "see the sound-off item",
+  "C1": "plan fields filled",
+  "C2": "every figure is the subject or acts on it",
+  "C4": "no timed swaps seen",
+  "M1": "not provable from frames, code not audited",
+  "A1": "ebur128 on this file reads -14.2 LUFS, true peak -1.6",
+  "A2": "music from frame 0",
+  "A3": "gate voice floor 10.4 dB. My own K-weighted 3 s windows over spoken words only bottom out at 9.0 LU at 32.2 to 35.2 s, right on the limit",
+  "A5": "no two effects are audible together at a meaningful level. The coaching tap file starts before the ring click ends, but its first hit is 37.79 s",
+  "T1": "captions carry the script words and light on each spoken word. The transcript's Naylor is a spelling of Nailor",
+  "T2": "two lines at most, 19.9 characters a second at most",
+  "L1": "the last line is the ask the plan names as payoff, no outro card, picture holds 0.9 s after it",
+  "detector-1": "none",
+  "detector-2": "none idle",
+  "detector-4": "no freeze",
+  "detector-9": "causal links",
+  "open_fact_flags": "plan records none open. Chips and lines were read against claims.json, not against the live source",
+  "F1": "no torn or smeared face. Whole-frame softness lasts about three to four frames after a cut and clears, a shared cut effect",
+  "A7_checked": "within about two frames: 1.16, 2.69, 4.18, 9.32, 10.97 (right lamp out 11.03), 13.49, 14.89, 17.88, 19.53, 20.58, 26.04, 27.56, 28.89, 33.70, 37.11, 40.64 and 41.73 s. Weaker, not counted: the clunk at 6.12 s has no clear visible stop, and the coaching tap at 38.35 s comes about 3 frames after the lean settles",
+  "T4_captions_and_question": "caption bottom edge stays above y 1240 and the closing question is inside x 120 to 900. Only the title and chips fail"
+ },
+ "judge_note": "Every frame was extracted from film.mp4, and the two cuts' video streams have the same hash (7c7ad1bf6259c42cbeeeea82e05f4c34), so the picture findings apply to both. Frames were seen in tiled sheets with faces and key actions enlarged. Sound was judged from measurements, stems, effect files and event times, not by ear. The judge is claude-opus-5-6. No different model family was available here. The earlier cut's file was not available, so there was no A against B comparison in either order. The main and Pinterest copies differ only in sound.",
+ "hard_fail_origin": {
+  "shared_engine": [
+   "H1",
+   "T4",
+   "T5",
+   "A9"
+  ],
+  "film_own": [
+   "A7"
+  ]
+ },
+ "fixed_since_last_review": [
+  "A7 at 40.6 s: the tablet lands at 40.63 to 40.65 s and the clamp's first hit is at 40.64 s. Its loudest hit, 40.92 s, falls as her hand takes the slats",
+  "A7 at 20.58 s: the stamp's loudest hit is 20.58 s and the strip parts between 20.57 and 20.60 s",
+  "T4 in s9-a: the closing question stays inside the safe area to the last frame",
+  "T5: the 29 px source line is gone, the credit is now in the chip's own lettering",
+  "7.46 to 9.57 s now has an acting subject, one part lit while the shelves dim (seen 9.0 to 9.4 s)"
+ ],
+ "gate_note": "plan_sha256 is the sealed plan digest that the render manifest carries. video_gate also reports that the moderator closed the plan at the cap without approving it, which stands apart from this review."
+}
