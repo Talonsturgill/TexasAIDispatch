@@ -1,0 +1,318 @@
+{
+ "video": "out/dispatch/film-pinterest.mp4",
+ "kind": "pinterest",
+ "video_sha256": "ca900b3e99466bb6a1f86cf52c5cd268441a4e361790e2904df01d5b2d34c27a",
+ "plan_sha256": "35affdd49ca3b3f1a28c039adf1dca6ebcf23c7544ffd2e27fe00bc5922db057",
+ "score": 74,
+ "verdict": "hold",
+ "hard_fails": [
+  "H1, shared engine: at 0.00 s the title plate reads only 'How' and a caret. The full title is set by about 0.80 s. The picture under it is complete and moving",
+  "T4, shared engine: the hook title starts at x 72 and y 238 and chip lettering starts at about x 101, left of the x 120 line. The film's own T4 faults from the last cut are cleared (closing question top edge y 306 to 257, SMALL ends near x 844, LARGER near x 869)",
+  "T5, shared engine: the figure 25,761 is chip size (about 22.3 to 24.2 s), far under 90 px, and the credit lines PER TEXAS A&M and PER THE STUDY are roughly 26 px, estimated from cap height. Chip lettering is estimated in the low 40s, under 48 px",
+  "P4, film's own: elements on screen that the sealed plan does not name. A Texas county map (s3-a 12.54 to 14.17 s, s8-a 43.02 to 44.83 s), windows with post oaks (s6-b 33.38 to 35.40 s, s7-c and s7-d 39.24 to 43.02 s, s9-a 47.46 to 49.93 s) and a jar (s7-b 38.05 to 39.24 s). The plan calls the s4-a window the only one in the film with trees and says anything standing in a room has its own entry with its words. The windows and map do answer the repository rule that the region shows indoors, so this is two rules in conflict and not carelessness"
+ ],
+ "items": {
+  "characters_act_the_words": {
+   "yes": true,
+   "evidence": "The ring closes at 1.00 s on 'misread', the beam slams at 3.37 s on 'called', the dog's paws land at 6.57 s on 'lymphoma', the phones flash at 19.57 s on 'two', the flood rises near 23.1 s on 'thousand', the heaps land by 38.63 s on 'mix', her cell is in the wrong pan at 40.83 s on 'wrong' and the chin is down by 48.70 s on 'dog'. Weak spot, the gloved hand at 4.0 to 5.2 s is still an open palm that never presses the tape."
+  },
+  "no_slideshow_feel": {
+   "yes": true,
+   "evidence": "27 shots with a subject acting in each. The cell teeters and drops (31.5 to 33.07 s), cells fill two pans and tip the beam (27.6 to 28.4 s), the tweezers now lift in steps (33.4 to 34.3 s). Rooms now vary in colour, though wall colour changes inside one action (1.40 to 2.53 s, 38.05 to 39.24 s)."
+  },
+  "frames_look_right": {
+   "yes": false,
+   "evidence": "No black, blank or torn frame in sheets every 0.4 s, but s4-d (21.87 to 24.28 s) has a visible drawing error. The wall screen's cream panel sits off its frame and hangs past the right edge of the bezel, plain at 22.67 and 23.67 s. Lesser spots are the chip over the top of her hair (about 43.1 s), the dashed line over her sleeve (s7-c, s7-d) and the eyepiece meeting her forehead, not her eye (12.54 to 14.17 s)."
+  },
+  "look_not_flat": {
+   "yes": true,
+   "evidence": "Aqua, cream, mint, violet and peach rooms with brass, wood and red and blue cells, objects near the lens (1.6, 12.8, 39.6, 48.0 s), light shafts and cast shadows. Post oaks in the windows add depth (34.2, 41.0, 48.4 s)."
+  },
+  "humans_not_deformed": {
+   "yes": false,
+   "evidence": "Arms jump in single frames. In s6-b her near arm goes from an elbow out to the left at 34.20 s to an arm across her chest at 34.23 s. In s4-c both labelers' arms jump to new marks between 21.77 and 21.80 s, and his elbow changes side. The five faults of the last cut are gone (s3-a shoulder, hoops, s7-c sleeve, s7-c flip, vet's elbows). No face is torn or smeared. Weak spot, her hand passes over the dog's nose and mouth at 48.33 to 48.47 s."
+  },
+  "reels_readable_pace": {
+   "yes": true,
+   "evidence": "Captions are one or two short lines with the spoken word marked, inside the safe area. The voice runs about 177 words a minute. The closing question is whole and inside the safe area from about 47.67 s to 49.93 s. Chips are small."
+  },
+  "illustrated_not_template": {
+   "yes": true,
+   "evidence": "Drawn for this story, with a big cell flagged SMALL (1.13 s), a brass balance that tips with cells (3.4 s), a flood of labeled cells (23.2 s), a clicker counting in strokes (14.4 s) and a dog's chin on her knee beside the bare pans (49.2 s)."
+  }
+ },
+ "frames_seen": [
+  "out/dispatch/watch/s0.jpg",
+  "out/dispatch/watch/s1.jpg",
+  "out/dispatch/watch/s2.jpg",
+  "out/dispatch/watch/s3.jpg",
+  "out/dispatch/watch/s4.jpg",
+  "out/dispatch/watch/s5.jpg",
+  "out/dispatch/watch/s6.jpg",
+  "out/dispatch/watch/f1.jpg",
+  "out/dispatch/watch/f2.jpg",
+  "out/dispatch/watch/f3.jpg",
+  "out/dispatch/watch/f4.jpg",
+  "out/dispatch/watch/e1.jpg",
+  "out/dispatch/watch/e2.jpg",
+  "out/dispatch/watch/e3.jpg",
+  "out/dispatch/watch/g1.jpg",
+  "out/dispatch/watch/k1.jpg",
+  "out/dispatch/watch/k2.jpg",
+  "out/dispatch/watch/k3.jpg",
+  "out/dispatch/watch-pinterest/sheet.jpg"
+ ],
+ "rubric_source": "docs/video/PLAYBOOK.md section 8 (sha256 57393817bee598a7e861991b38b21ef834e28f5ae21213f71279b0a6e303c1ea)",
+ "scored_items": [
+  {
+   "area": "Hook",
+   "item": "passes all four hook-test questions",
+   "points": 8,
+   "yes": true,
+   "evidence": "An AI got some dog cells wrong yet the title says it spots cancer. A dog owner's stake is cancer, the open question is printed, and frame 0 is one big red cell in a moving crowd."
+  },
+  {
+   "area": "Hook",
+   "item": "concrete noun in the hook line",
+   "points": 3,
+   "yes": true,
+   "evidence": "'This AI misread some dog cells' names dog cells, and they fill frame 0."
+  },
+  {
+   "area": "Hook",
+   "item": "question answered at the named second",
+   "points": 3,
+   "yes": true,
+   "evidence": "Plan names 38.6 s on 'mix'. The two heaps are in the pans by 38.63 s and the beam comes over by 39.2 s."
+  },
+  {
+   "area": "Hook",
+   "item": "first visual change by 1.5s",
+   "points": 3,
+   "yes": true,
+   "evidence": "The pen starts the ring at 0.50 s, the SMALL flag pops at 1.07 to 1.13 s and the shot cuts at 1.40 s. The plan has the pen already running at frame 0, and it is not."
+  },
+  {
+   "area": "Hook",
+   "item": "nothing off-hook in the first 3s",
+   "points": 3,
+   "yes": true,
+   "evidence": "Cells, ring, flag, pan, jar of the same cells and balance all serve the question."
+  },
+  {
+   "area": "Story",
+   "item": "every link BUT or THEREFORE",
+   "points": 5,
+   "yes": true,
+   "evidence": "Plan links b1 to b7 are BUT, THEREFORE, THEREFORE, THEREFORE, BUT, THEREFORE, BUT, and the script reads that way."
+  },
+  {
+   "area": "Story",
+   "item": "stake line present",
+   "points": 3,
+   "yes": true,
+   "evidence": "5.52 to 8.86 s, the question was lymphoma, a common cancer in dogs, over a worried owner holding her dog."
+  },
+  {
+   "area": "Story",
+   "item": "one new fact per sentence",
+   "points": 3,
+   "yes": false,
+   "evidence": "17.58 to 24.16 s packs the team, two phones, the microscope, the labeling and more than twenty-five thousand cells into one sentence."
+  },
+  {
+   "area": "Story",
+   "item": "key idea chosen among three metaphors",
+   "points": 4,
+   "yes": true,
+   "evidence": "Plan weighs a balance, a stadium crowd and a jury, and picks the balance because a mistake can be seen going in."
+  },
+  {
+   "area": "Picture and words",
+   "item": "every shot adds something beyond its words",
+   "points": 6,
+   "yes": true,
+   "evidence": "The biggest cell gets flagged SMALL (1.13 s), the tail stops with the vet's hand (8.0 s), a tired thumb on a clicker (14.4 s), she makes the mistake herself (40.83 s)."
+  },
+  {
+   "area": "Picture and words",
+   "item": "no line over 3s without a change",
+   "points": 4,
+   "yes": true,
+   "evidence": "27 shots in 49.93 s. The longest is s5-d at 2.80 s, with the pan sinking and her face changing."
+  },
+  {
+   "area": "Picture and words",
+   "item": "one signal per key word",
+   "points": 3,
+   "yes": false,
+   "evidence": "Chip, sound and action stack at 6.57 s, 19.53 s, 28.24 s and 38.5 to 38.6 s. LARGER is ring, flag, chip and sound together at 27.1 s."
+  },
+  {
+   "area": "Picture and words",
+   "item": "adjacent pairs carry meaning",
+   "points": 4,
+   "yes": true,
+   "evidence": "The wrong cell in the pan then the balance tipping right anyway (2.4, 3.4 s), one count by hand then a team with phones (17.2, 17.6 s), her testing the balance then the mostly empty rack (42.8, 43.2 s)."
+  },
+  {
+   "area": "Picture and words",
+   "item": "sound-off passes with ease",
+   "points": 3,
+   "yes": true,
+   "evidence": "Muted, a big cell is called small, a vet draws a sample, cells are counted, sorted and weighed, one is put in the wrong pan and the dashed line shows the beam did not turn. Weak spot, 'holds' over a tilted beam."
+  },
+  {
+   "area": "Characters",
+   "item": "every appearance has verb, objective and obstacle that make sense together",
+   "points": 5,
+   "yes": true,
+   "evidence": "The owner steadies the dog (5.6 s), the vet slides the needle in (9.4 s), two labelers race (20.8 s), she lifts the wrong cell to her eye (33.7 s), she shoves the rack (43.2 s)."
+  },
+  {
+   "area": "Characters",
+   "item": "entrances E1 to E6 and fit their use",
+   "points": 3,
+   "yes": true,
+   "evidence": "People are mid-action at each cut. The phones swing in from both sides on the line about aiming them (19.2 to 19.5 s)."
+  },
+  {
+   "area": "Characters",
+   "item": "recurring character used only for its job",
+   "points": 3,
+   "yes": true,
+   "evidence": "The pathologist only counts and checks, the vet only draws, the owner only holds, the labelers only photograph and label."
+  },
+  {
+   "area": "Characters",
+   "item": "moving holds, one focal motion at a time",
+   "points": 4,
+   "yes": false,
+   "evidence": "Chips arrive within 6 frames of the action at 6.57, 19.53, 28.24 and 38.5 s. The plan lists these as open."
+  },
+  {
+   "area": "Cuts and motion",
+   "item": "shot lengths vary, one named payoff hold",
+   "points": 4,
+   "yes": false,
+   "evidence": "The payoff hold is named (47.46 to 49.93 s), but from about 10 to 22 s and 28 to 38 s some ten second windows run under twice the shortest, for example 1.32 to 1.92 s and 1.98 to 2.80 s."
+  },
+  {
+   "area": "Cuts and motion",
+   "item": "at least half of cuts carry something",
+   "points": 4,
+   "yes": true,
+   "evidence": "The ringed cell (1.40 s), the falling pan (2.53 s), fingertips and lump (8.76 s), the needle (11.29 s), the lit circle (20.55 s), rolling cells (27.28 s), the wrong cell (33.38 s), the held tilt and dashed line (41.68 s) and more."
+  },
+  {
+   "area": "Cuts and motion",
+   "item": "at most 1 in 4 shots ambient-only",
+   "points": 4,
+   "yes": true,
+   "evidence": "None found. Every shot has an acting subject, and the gate's still share is 0.0."
+  },
+  {
+   "area": "Cuts and motion",
+   "item": "J or L cuts at scene changes",
+   "points": 3,
+   "yes": false,
+   "evidence": "The four split edits in the plan sit inside scenes. The plan says none sits on a scene change."
+  },
+  {
+   "area": "Sound",
+   "item": "effects 4 to 8 per 45s with reasons",
+   "points": 4,
+   "yes": false,
+   "evidence": "24 effects in 49.93 s (sfx_events.json), three times the ceiling. lean.py check asks for one per event."
+  },
+  {
+   "area": "Sound",
+   "item": "music edits on downbeats and a real ending",
+   "points": 3,
+   "yes": false,
+   "evidence": "No music by rule on this copy, so there are no edits or musical ending to credit. The rubric gives no waiver, so no points."
+  },
+  {
+   "area": "Sound",
+   "item": "voice pace 160 to 185 wpm with a pause before the payoff",
+   "points": 3,
+   "yes": true,
+   "evidence": "144 words from 0.22 to 49.02 s is about 177 wpm. The longest pause in the film, 0.40 s, sits before the closing question. It is a short one."
+  },
+  {
+   "area": "Ending",
+   "item": "loops to frame 0",
+   "points": 3,
+   "yes": true,
+   "evidence": "The closing 'Would you trust it' leads into 'This AI misread some dog cells'. The link is the line. The bare pans do not match the eyepiece view in frame 0."
+  },
+  {
+   "area": "Ending",
+   "item": "length within L3",
+   "points": 2,
+   "yes": false,
+   "evidence": "49.93 s, past the 20 to 35 s default, with no 70 percent 3 s hold on record."
+  }
+ ],
+ "hard_items_not_failed": {
+  "H2": "first word 0.22 s. No music by rule on Pinterest",
+  "H3": "the AI, the misread dog cells and the printed word cancer are all in by 3.0 s. The voice says lymphoma only at 6.57 s",
+  "S2": "no AND THEN links",
+  "P1": "every spoken phrase has a shot",
+  "P2": "sampled actions land within 0.3 s of their words",
+  "F1": "the hoop fault of the last cut is cleared",
+  "P7": "see the sound-off item",
+  "C1": "plan fields filled",
+  "C2": "every figure is the subject or acts on it",
+  "C4": "no timed swaps seen",
+  "M1": "not provable from frames, code not audited line by line",
+  "A1": "ebur128 on this file reads -14.2 LUFS, true peak -1.5",
+  "A2": "not applicable, voice only by rule",
+  "A3": "not applicable, no music",
+  "A5": "no more than voice, and one effect at a time by the measured ends",
+  "T1": "captions carry the script words and light on each. The take's transcript reads 'It's still called' where the script says 'It still called' at 2.65 s, which may be a mishearing and is worth one listen",
+  "T2": "two lines at most",
+  "L1": "the last line is the ask, no outro card, picture holds 0.9 s after it",
+  "detector-1": "none",
+  "detector-2": "none idle",
+  "detector-4": "no freeze",
+  "detector-9": "causal links",
+  "open_fact_flags": "none open. Chips and lines were read against claims.json, not the live source",
+  "A7_checked": "within about two frames, checked against this cut's frames at the listed cues: 0.98, 1.56, 3.36, 4.17, 6.57, 9.44, 11.73, 13.95, 19.54, 20.61, 21.75, 23.11, 24.38, 26.82, 27.07 (on the LARGER flag, the ring itself closes late), 28.24, 30.09, 31.91, 32.47, 33.05, 36.46, 38.59, 40.86, 43.88, 46.34 and 48.71 s. The sound file and its times are unchanged from the last cut, so cues at 0.98 and 21.75 s rest on that check",
+  "A9": "not applicable, no music to end. The copy is digital silence from about 49.2 s"
+ },
+ "hard_fail_origin": {
+  "shared_engine": [
+   "H1",
+   "T4",
+   "T5"
+  ],
+  "film_own": [
+   "P4"
+  ]
+ },
+ "film_own_work": [
+  "humans, s6-b 34.20 to 34.23 s: near arm flips in one frame. No nearBend is set, and her hip moves right with lean while the hand target stays at x 230. Fix nearBend and move the hand target with the body",
+  "humans, s4-c 21.77 to 21.80 s: both labelers' arms jump to the next mark. Ease each hand between marks over 4 to 6 frames and fix both bends. This was in the last cut too and was missed in the round 1 review",
+  "frames, s4-d 21.87 to 24.28 s: the screen panel is x 796, width 400, inside a bezel x 770, width 400, so it runs 26 units past the bezel. Set the panel width to about 348",
+  "P4, s3-a, s6-b, s7-b, s7-c, s7-d, s8-a, s9-a: map, windows and jar are not in the sealed plan. Drop the jar and map. For the windows, the owner of the rules has to say whether the region rule or P4 wins",
+  "weak A7, s5-b 27.07 to 27.17 s: the hit peaks at 27.075 s, the LARGER flag starts at 27.10 s and the red ring closes at 27.17 s, nearly 3 frames late. Close the ring 0.06 to 0.09 s sooner",
+  "weak, s9-a 48.33 to 48.47 s: her hand crosses the dog's nose and mouth. Arc it above the muzzle",
+  "weak, s9-a 48.07 s: the swaying beam snaps level in one frame. Settle it over 2 to 3 frames",
+  "weak, s1-d 4.0 to 5.2 s: the glove is an open palm that never presses. Bend the fingers on the tape",
+  "weak, s1-a 0.00 to 0.47 s: the plan has the pen drawing at frame 0 and it is absent",
+  "weak, s3-a 12.54 to 14.17 s: move the eyepiece down to her eye",
+  "weak, s7-c and s7-d: draw the dashed line behind her sleeve"
+ ],
+ "last_cut_faults_cleared": [
+  "s3-a far arm joins the shoulder (12.67, 13.33, 14.00 s)",
+  "hoops hang beside the neck in s5-d and s8-a, off the cheek",
+  "s7-c face clear from 39.33 s, elbow smooth 40.60 to 41.57 s",
+  "closing question inside the safe area, though it still drifts about 50 px with the camera",
+  "SMALL and LARGER flags inside x 900 and off the caption",
+  "s5-b pale ring closes and SMALL is full at 26.80 to 26.83 s, on the first lock",
+  "s2-c no elbow flip from 8.93 to 9.57 s"
+ ],
+ "judge_note": "Both cuts' video streams have the same hash (MD5 832706a69d6235985d93790fa201021f), so the picture findings apply to both. Frames were seen in sheets every 0.4 s, frame by frame at most sound cues, with faces enlarged. Sound was judged from measurements, stems and effect files, not by ear. The judge is claude-opus-5-6. No different model family was available here. This is the second review by the same judge. The earlier cut's file was replaced, so A against B in both orders was not run, and what changed is judged against round 1 notes. Voice floor, pace and effect count carry over from round 1 because mix.wav is byte-identical. The main and Pinterest copies differ only in sound.",
+ "gate_note": "plan_sha256 is the sealed plan digest the render manifest carries. The moderator closed the plan at the cap without approving it, which video_gate reports apart from this review."
+}

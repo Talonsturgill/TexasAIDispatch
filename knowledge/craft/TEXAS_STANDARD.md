@@ -178,29 +178,29 @@ film against each of them first, and a repeat of one is the first defect they ra
 
 <!-- standards:findings:start (written by scripts/standards.py build, do not edit by hand) -->
 
-Built from the panel record of 35 shipped films in `runs/*/report_card.json`.
-3 of the 35 cleared the bar on the panel's own score. The median final score was 6.5. Every film below the bar shipped at the round cap with these defects still in it, so the first cut has to arrive without them.
+Built from the panel record of 36 shipped films in `runs/*/report_card.json`.
+4 of the 36 cleared the bar on the panel's own score. The median final score was 6.5. Every film below the bar shipped at the round cap with these defects still in it, so the first cut has to arrive without them.
 
 ### 1. The same picture held or repeated (reads as a slideshow)
 
-- **How often:** named in 114 panel rounds across 33 films, most recently 2026-12-25, 2026-12-26, 2026-12-29. Still in the shipped cut of 23 films.
+- **How often:** named in 115 panel rounds across 34 films, most recently 2026-12-26, 2026-12-29, 2026-12-30. Still in the shipped cut of 24 films.
 - **Plan it out:** Every sentence gets a new picture. No view twice in a row, and no composition held past three seconds unless something in it travels across the frame.
-- **Judges, 2026-12-26:** "Place: the same houses repeat in flat grey and the Tower of the Americas is a sliver. Enlarge the tower, add a San Antonio street detail, strengthen house colours"
 - **Judges, 2026-12-29:** "REPEAT broken figures: s6-a about 27 s his raised forearm sprouts from behind his head with no upper arm joining the shoulder"
+- **Judges, 2026-12-30:** "Place: College Station is one repeated oak window, a wall map and a chip, and s2-a to s2-c is a blank cream room. Add a campus or vet college detail outside the s4-a window and a window in the exam room"
 
 ### 2. On-screen type collides, wraps or hides
 
-- **How often:** named in 79 panel rounds across 33 films, most recently 2026-12-25, 2026-12-26, 2026-12-29. Still in the shipped cut of 13 films.
+- **How often:** named in 81 panel rounds across 34 films, most recently 2026-12-26, 2026-12-29, 2026-12-30. Still in the shipped cut of 14 films.
 - **Plan it out:** Place every label and heading against the caption band, the chip and the faces at phone size before the render. A string that wraps is rewritten shorter, never shrunk.
-- **Judges, 2026-12-26:** "s8-b ending: the question is up only about 1.4 s, covers the pickup cab and sits under a stale REPORT TO FOLLOW chip. Drop the chip, put the sign in the sky, bring it in by 45.0 s"
 - **Judges, 2026-12-29:** "REPEAT captions cover the action: s5-b sketched step, s5-a pen hand, s4-c step two, s6-b robots and slat hand, s2-a feed edge. Fix: raise each 90 to 150 px"
+- **Judges, 2026-12-30:** "Place: College Station is one repeated oak window, a wall map and a chip, and s2-a to s2-c is a blank cream room. Add a campus or vet college detail outside the s4-a window and a window in the exam room"
 
 ### 3. People pose instead of acting
 
-- **How often:** named in 102 panel rounds across 32 films, most recently 2026-12-24, 2026-12-25, 2026-12-29. Still in the shipped cut of 21 films.
+- **How often:** named in 103 panel rounds across 33 films, most recently 2026-12-25, 2026-12-29, 2026-12-30. Still in the shipped cut of 22 films.
 - **Plan it out:** Before a shot is drawn, write the verb each person in it performs on the spoken line, with their hands, and change pose and emotion ON the beat. A person with no verb is cut from the shot or given one.
-- **Judges, 2026-12-25:** "REPEAT people pose: s6-b 38.6 to 41.2 s Salazar holds chin in hand with crossed forearms beside a tag that flips itself. Fix: her hand flips it, brows raised. Le is blank in s4-a. Fix: his chin follows the drone"
 - **Judges, 2026-12-29:** "REPEAT people pose: mouths and brows barely change"
+- **Judges, 2026-12-30:** "Broken figures: coat shoulders show unoutlined patches in s5-d, s6-b, s7-c, s8-a, and s5-d and s8-a share one stiff frontal pose with closed fists. Close the outlines and open the hands over the rim"
 
 ### 4. Picture or words that the claims don't support
 
@@ -209,19 +209,19 @@ Built from the panel record of 35 shipped films in `runs/*/report_card.json`.
 - **Judges, 2026-12-24:** "Place: generic night road and blown-out court windows, with no Hays County landmark"
 - **Judges, 2026-12-25:** "Picture contradicts the line, s7-a 41.3 to 43.5 s: the orange spray route runs across the bare patch on 'where not to spray'. Fix: bend the route fully clear of the patch from the first frame"
 
-### 5. The line is never shown, only said or printed
+### 5. Floating arms, bodiless heads, broken figures
+
+- **How often:** named in 50 panel rounds across 25 films, most recently 2026-12-23, 2026-12-25, 2026-12-30. Still in the shipped cut of 8 films.
+- **Plan it out:** Anything held sits in the hand at the rig's hand anchor (figureHandsV3 on an older v3 board). Every arm joins a body, every body has a whole figure, and everything standing casts a shadow.
+- **Judges, 2026-12-25:** "Broken figures: two legless torsos hover with the shirt hem and a sliver of jeans showing. Wilkinson floats over grass in s3-c (16.8 to 18.5 s) and Salazar floats on the wall above the floor line in s4-e (25.7 to 27.5 s)"
+- **Judges, 2026-12-30:** "Broken arms: her sleeve crosses her face like a pipe in s7-c and the elbow flips, arms are square brackets in s5-d, the far arm floats off the shoulder in s3-a, shoulder seams are torn in s2-c, s6-b and s9-a"
+
+### 6. The line is never shown, only said or printed
 
 - **How often:** named in 48 panel rounds across 25 films, most recently 2026-12-18, 2026-12-23, 2026-12-25. Still in the shipped cut of 7 films.
 - **Plan it out:** Each scene's picture is the thing its line says, happening. Not a printed word for it and not an unrelated character sliding in.
 - **Judges, 2026-12-23:** "REPEAT line not shown: s4-b (18.3 s) says 'trained AI to forecast' over a gauge and a plain chart of past readings, and s5 names A SET OF AI MODELS but never shows learning. Fix: on 'AI' run past readings into a model li"
 - **Judges, 2026-12-25:** "Line not shown: 'So he cofounded' 16.2 to 16.8 s plays over weeding and the s3 photo is nearly blank. Fix: cut on 'So' and draw thistles in the photo"
-
-### 6. Floating arms, bodiless heads, broken figures
-
-- **How often:** named in 49 panel rounds across 24 films, most recently 2026-12-18, 2026-12-23, 2026-12-25. Still in the shipped cut of 8 films.
-- **Plan it out:** Anything held sits in the hand at the rig's hand anchor (figureHandsV3 on an older v3 board). Every arm joins a body, every body has a whole figure, and everything standing casts a shadow.
-- **Judges, 2026-12-23:** "REPEAT floating arms: s9-a (46.8 to 47.6 s) two bodiless sleeves drop in from the top edge beside the hull. Fix: show the rescuer's head and shoulders leaning over the gunwale, or cut the arms"
-- **Judges, 2026-12-25:** "Broken figures: two legless torsos hover with the shirt hem and a sliver of jeans showing. Wilkinson floats over grass in s3-c (16.8 to 18.5 s) and Salazar floats on the wall above the floor line in s4-e (25.7 to 27.5 s)"
 
 ### 7. A person cropped or a shot opening empty
 
@@ -239,10 +239,10 @@ Built from the panel record of 35 shipped films in `runs/*/report_card.json`.
 
 ### 9. The subject reads tiny or flat
 
-- **How often:** named in 21 panel rounds across 15 films, most recently 2026-12-23, 2026-12-25, 2026-12-29. Still in the shipped cut of 3 films.
+- **How often:** named in 23 panel rounds across 16 films, most recently 2026-12-25, 2026-12-29, 2026-12-30. Still in the shipped cut of 4 films.
 - **Plan it out:** The thing the line is about is big in the frame and drawn with weight, never a small icon on an empty plain.
-- **Judges, 2026-12-25:** "Chips: 350-ACRE RANCH sits over the tank tag at 38.4 to 38.7 s and A PERSON REVIEWS at 27.5 s for a few frames, PER lines stay tiny, the s5-b chip overlaps the tank cap, 350-ACRE RANCH has no source. Fix: switch on the c"
 - **Judges, 2026-12-29:** "The stencil chip type is broken up by its slits at phone size, 1,600 is hard to read, and the PER WSJ and PER NAILOR lines are tiny (8 to 10 s, 14.7 to 16 s). Fix: solid lettering and the source in the main label"
+- **Judges, 2026-12-30:** "25,761 is chip size and the PER TEXAS A&M and PER THE STUDY lines are tiny in s1-d and s4-d. Set the figure large on the wall with the source at label size"
 
 ### 10. A person changes identity between shots
 
@@ -313,3 +313,7 @@ has come back three times, move its rule up into section 2.
 - 2026-12-29: mouths and brows barely changed in either round; write one expression change per person per shot onto a spoken word.
 - 2026-12-29: the tablet ran off the right edge as the shot pushed in; lay out every push at its final size.
 - 2026-12-29: the slitted stencil face broke up at phone size; read a new chip face at phone size before the first cut.
+- 2026-12-30: eight shots left blank drawers or bare floor under the caption; plan what fills the lower third of every shot on the board.
+- 2026-12-30: the place rested on one window, one map and a chip; name a second real Brazos County exterior on the board.
+- 2026-12-30: the biggest number in the film sat in a small chip; plan it as a drawn numeral inside the picture.
+- 2026-12-30: captions sat over hands and laps; plan every action above y 1000 in the shot plan.

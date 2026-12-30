@@ -1255,8 +1255,12 @@ def _fit_cues(cues: list[dict], words: list[dict], voice: str, loan: float) -> l
     if cur:
         groups.append(cur)
     out = []
-    for g in groups:
+    for gi, g in enumerate(groups):
         c0 = g[0][0]
+        # the silence this sentence's last cue may stay up into: to the next sentence, or a short tail at the end
+        # (December 30th edition: "Would you trust it with your dog?" flashed as five cues, because the
+        # split was scored at 23 characters a second without the silence it is then held into)
+        quiet = float(groups[gi + 1][0][0]["start"]) if gi + 1 < len(groups) else float(g[-1][0]["end"]) + CUE_TAIL_S
         if g[0][2] is None:
             a, b = float(c0["start"]), float(c0["end"])
             out.append({**c0, "text": " ".join(g[0][1]), "start": round(a, 3), "end": round(max(b, a + 0.3), 3)})
@@ -1279,6 +1283,8 @@ def _fit_cues(cues: list[dict], words: list[dict], voice: str, loan: float) -> l
         def cost(i, j):
             start, end = times(i, j)
             txt = " ".join(toks[i:j])
+            if j == n:
+                end = max(end, min(quiet, start + len(txt) / CUE_CPS_MAX))
             unfit = 1 if j - i > 1 and len(caption_layout(txt, voice)[0]) > 2 else 0
             short = 1 if end - start < CUE_MIN_S else 0
             unit = 1 if j < n and (splits_unit(toks[j - 1], toks[j]) or (norm(toks[j - 1]) in no_end
@@ -1324,6 +1330,9 @@ def _fit_cues(cues: list[dict], words: list[dict], voice: str, loan: float) -> l
             need = c["start"] + len(c["text"]) / CUE_CPS_MAX
             if c["end"] < need:
                 c["end"] = round(min(need, nxt - 0.04 if nxt - c["end"] >= CUE_BRIDGE_S else nxt), 3)
+    if out and len(out[-1]["text"]) / max(0.05, out[-1]["end"] - out[-1]["start"]) > CUE_CPS_MAX:
+        last = out[-1]
+        last["end"] = round(min(last["end"] + CUE_TAIL_S, last["start"] + len(last["text"]) / CUE_CPS_MAX + 0.005), 3)
     # T2, the other side (December 24th edition): a cue still over 20 characters a second that opens after a
     # pause comes up in that pause, at most CUE_LEAD_MAX_S before its first word and never over the cue
     # before it. "After the district attorney's" read at 23 a second after 0.54 s of silence, and every split
@@ -1357,6 +1366,7 @@ CUE_BORROW_S = 0.17
 
 
 CUE_LEAD_MAX_S = 0.6
+CUE_TAIL_S = 0.6         # the last cue may stay up this long after the last word
 
 
 CUE_MIN_S = 0.5          # playbook T2: no caption shorter than half a second
