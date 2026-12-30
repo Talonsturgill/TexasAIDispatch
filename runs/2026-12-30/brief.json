@@ -1,0 +1,537 @@
+{
+ "film_id": "texas-2026-12-30",
+ "date": "2026-12-30",
+ "edition": "cell-mix-1230",
+ "title": "The mix told the truth",
+ "playbook": {
+  "path": "docs/video/PLAYBOOK.md",
+  "sha256": "57393817bee598a7e861991b38b21ef834e28f5ae21213f71279b0a6e303c1ea"
+ },
+ "proposition": "An AI trained by a Texas A&M team misread some dog cells but still called every test sample right, because lymphoma is read from the mix of cells and not from any single one. It still needs wider testing.",
+ "proposition_claims": [
+  "c1",
+  "c2",
+  "c3",
+  "c8",
+  "c9",
+  "c13",
+  "c20"
+ ],
+ "viewer": "A Texan in a phone feed, sound on or off, who has a dog or has loved one. They may assume an AI that gets cells wrong can't be trusted with a diagnosis. They should leave knowing why single mistakes did not change the test results, that the work is not in clinical use and needs wider testing, and with their own answer to whether they would trust it.",
+ "payoff_frame": "The brass balance stands emptied and level behind the pathologist as the tan dog's chin lands on her knee and its tail starts.",
+ "hook_question": "Can AI misread cells and still be right?",
+ "hook_answered_at_s": 38.6,
+ "hook_answer": "The yes comes at once, on 'right' at the end of line 1 (c1, c20), and covers the test only. That closes the printed question early, so 'So why trust the count?' in line 6 carries the film. Its answer lands on 'mix' in 'The mix does' in line 7 (c8, c9), and the balance holding shows it. Set hook_answered_at_s to the start of that 'mix' in the new words.json.",
+ "mandatories": [
+  {
+   "id": "m1",
+   "rule": "H1 H2 H3 H7 H8",
+   "text": "Frame 0 is already moving, with the misread cell and the printed hook readable muted. The hook says AI, cells and right before 3.0 s."
+  },
+  {
+   "id": "m2",
+   "rule": "c1, P4",
+   "text": "Say 'some' cells were wrong. Never most, many or a figure for how many."
+  },
+  {
+   "id": "m3",
+   "rule": "c1 c20, P4",
+   "text": "Say 'every test sample', always with the word test. Never every dog, every case or every sample, and never a count of test samples."
+  },
+  {
+   "id": "m4",
+   "rule": "c17, P4",
+   "text": "25,761 is cells labeled, credited to the study. It is never dogs, samples, images or cells the AI got right."
+  },
+  {
+   "id": "m5",
+   "rule": "c12 c13, P4",
+   "text": "It is not in clinical use. The label saying so stays on screen long enough to read, and no shot shows a vet using the AI on a patient."
+  },
+  {
+   "id": "m6",
+   "rule": "c3, P4",
+   "text": "The phones photograph slides through a microscope. No phone is pointed at a dog, and no phone screen shows a diagnosis."
+  },
+  {
+   "id": "m7",
+   "rule": "claims cautions, P4",
+   "text": "The film's dog has no result. No picture, label, cut or reaction may imply this dog has or does not have lymphoma."
+  },
+  {
+   "id": "m8",
+   "rule": "c8 c9, P4",
+   "text": "The balance stands for the mix. It carries no numbers and no scale marks, and it is a comparison and not lab equipment from the study."
+  },
+  {
+   "id": "m9",
+   "rule": "c7",
+   "text": "Too many larger cells 'can' mean lymphoma. Never 'does', and never a set cutoff."
+  },
+  {
+   "id": "m10",
+   "rule": "board palette_jobs",
+   "text": "Red is only the AI's call of a larger cell. A miscalled large cell wears the thin pale ring and sits in the blue pan. Brass is only the balance."
+  },
+  {
+   "id": "m11",
+   "rule": "laws of drawing Texas",
+   "text": "No A&M logo, no real person's likeness, and Dr. Chu is not drawn or named. The lab is in College Station, Brazos County, with post oaks and dry grass outside."
+  },
+  {
+   "id": "m12",
+   "rule": "L1 L2",
+   "text": "The film ends on 'Would you trust it with your dog?' with no outro card. The balance and the pathologist from the opening are both in the last frame."
+  },
+  {
+   "id": "m13",
+   "rule": "T4 T6, house rules",
+   "text": "On-screen text has no em or en dash, colon or semicolon, and never uses 'gap', 'matters', 'pattern' or 'cannot'. Labels are 1 to 4 words where they can be, and none over 6 words repeats the voice."
+  }
+ ],
+ "length_s": 49.92,
+ "length_note": "The ship length is the measured runtime of the timed storyboard, to be filled once the new voice is recorded. The band is over L3's 20 to 35 s default. L3 allows 45 to 60 s only with a new fact every 4 to 5 s and a 3 s hold of 70 percent, and the hold is not measured here. Check A11 on the new take, for pace of 160 to 185 words a minute and a long pause before the closing question.",
+ "locked": {
+  "script": "out/dispatch/vo_script.txt",
+  "script_sha256": "79502765974b56656105c32cac525345999b7de37b27ed134b0fba1441d8f78b",
+  "voice_matches_script": true,
+  "words": "out/dispatch/words.json",
+  "words_sha256": "45b79ccb2201904ecf19337914f2203c50d05eb542b7bf038c01c617937bd660",
+  "voice": "out/dispatch/vo.wav",
+  "voice_sha256": "e9512e14013c27b16e48289fd3855856aa05554ac90dfc3539d6af321b8552df",
+  "claims": "out/dispatch/claims.json",
+  "claims_sha256": "de28d67e816647d594db68804c4730b7b1d8bbf47f9452a89a07d965a30dace7",
+  "note": "Pending the new voice. The words, vo.wav and timed storyboard on disk at writing belong to the earlier script.",
+  "label_trace": [
+   {
+    "label": "TEST SAMPLES ALL RIGHT · PER TEXAS A&M",
+    "claims": [
+     "c1",
+     "c20"
+    ]
+   },
+   {
+    "label": "A COMMON CANCER IN DOGS",
+    "claims": [
+     "c21"
+    ]
+   },
+   {
+    "label": "A FEW HUNDRED BY HAND",
+    "claims": [
+     "c10"
+    ]
+   },
+   {
+    "label": "COLLEGE STATION, TEXAS",
+    "claims": [
+     "c22"
+    ]
+   },
+   {
+    "label": "25,761 LABELED · PER THE STUDY",
+    "claims": [
+     "c17"
+    ]
+   },
+   {
+    "label": "AI FINDS CELLS",
+    "claims": [
+     "c1"
+    ]
+   },
+   {
+    "label": "SMALL OR LARGER",
+    "claims": [
+     "c1",
+     "c7"
+    ]
+   },
+   {
+    "label": "THE MIX TIPS IT",
+    "claims": [
+     "c9"
+    ]
+   },
+   {
+    "label": "SOME CALLS WERE WRONG",
+    "claims": [
+     "c1"
+    ]
+   },
+   {
+    "label": "NEVER JUST ONE CELL",
+    "claims": [
+     "c8"
+    ]
+   },
+   {
+    "label": "THE MIX DECIDES",
+    "claims": [
+     "c9"
+    ]
+   },
+   {
+    "label": "NOT IN CLINICS YET",
+    "claims": [
+     "c12",
+     "c13"
+    ]
+   },
+   {
+    "label": "STILL NEEDS WIDER TESTING",
+    "claims": [
+     "c13"
+    ]
+   }
+  ]
+ },
+ "script_trace": [
+  {
+   "line": 1,
+   "start_s": 0.0,
+   "end_s": 5.43,
+   "text": "This AI misread some dog cells. It still called every test sample right.",
+   "claims": [
+    "c1",
+    "c20",
+    "c4"
+   ],
+   "note": "Some cells misread, all samples in the independent test set classified correctly, c1 and c20. The test samples were separate from training, c4."
+  },
+  {
+   "line": 2,
+   "start_s": 5.43,
+   "end_s": 12.58,
+   "text": "The question was lymphoma, a common cancer in dogs. A vet can draw cells from a swollen lymph node with a thin needle.",
+   "claims": [
+    "c21",
+    "c5",
+    "c6"
+   ],
+   "note": "Common cancer in dogs, c21. It often enlarges lymph nodes, c5. Cells collected with a thin needle, c6."
+  },
+  {
+   "line": 3,
+   "start_s": 12.58,
+   "end_s": 17.53,
+   "text": "When the mix is hard to judge, a pathologist may count a few hundred cells by hand.",
+   "claims": [
+    "c10"
+   ],
+   "note": "May manually count a few hundred cells when the proportion is hard to judge, c10. 'Mix' is the show's word for the proportion."
+  },
+  {
+   "line": 4,
+   "start_s": 17.53,
+   "end_s": 24.28,
+   "text": "So a Texas A&M team aimed two smartphones through a microscope and labeled more than twenty-five thousand cells.",
+   "claims": [
+    "c2",
+    "c3",
+    "c17"
+   ],
+   "note": "Texas A&M researchers, c2. Two smartphones through a microscope, then cells labeled, c3. 'More than twenty-five thousand' is 25,761 cells annotated, c17."
+  },
+  {
+   "line": 5,
+   "start_s": 24.28,
+   "end_s": 31.35,
+   "text": "The AI finds cells, calls them small or larger, and adds up the mix. Too many larger ones can mean lymphoma.",
+   "claims": [
+    "c1",
+    "c3",
+    "c7"
+   ],
+   "note": "The AI counts cells and the proportion of intermediate-to-large lymphocytes decides, c1. Trained on labeled cells, c3. A raised proportion can indicate lymphoma, c7. 'Larger' is short for intermediate-to-large."
+  },
+  {
+   "line": 6,
+   "start_s": 31.35,
+   "end_s": 35.34,
+   "text": "Yet some of those calls were wrong. So why trust the count?",
+   "claims": [
+    "c1"
+   ],
+   "note": "The AI did not identify every cell correctly, c1. The second sentence is a question."
+  },
+  {
+   "line": 7,
+   "start_s": 35.34,
+   "end_s": 42.99,
+   "text": "Because no single cell makes the diagnosis. The mix does. Put one of hundreds in the wrong pan, and this balance holds.",
+   "claims": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "note": "Not based on a single cell, c8. Based on the cell composition, c9. 'Hundreds' follows the few hundred of c10. The balance holding is the film's own demonstration of c8 and c9, not a study result."
+  },
+  {
+   "line": 8,
+   "start_s": 42.99,
+   "end_s": 47.4,
+   "text": "It needs testing on samples from multiple institutions and more diseases.",
+   "claims": [
+    "c13"
+   ],
+   "note": "Needs testing with samples from multiple institutions and a broader range of diseases, c13."
+  },
+  {
+   "line": 9,
+   "start_s": 47.4,
+   "end_s": 49.92,
+   "text": "Would you trust it with your dog?",
+   "claims": [],
+   "note": "A question to the viewer, no fact in it."
+  }
+ ],
+ "trace_gaps": [
+  "In s1 the balance tips to the red side, and s2 cuts straight to the dog on the exam table. That order can read as this dog's result (m7). The dog needs to arrive as a new, unanswered question.",
+  "In s7 she sets a red cell in the blue pan, but the board's palette says a miscalled large cell wears the thin pale ring. The drop is her own test of the balance and must not read as the AI calling it larger.",
+  "'This balance holds' in line 7 is the film's demonstration. No claim measures how many wrong cells it would take to change a result.",
+  "Label '25,761 LABELED · PER THE STUDY' relies on the picture to say cells. It must sit on the cells.",
+  "Label 'TEST SAMPLES ALL RIGHT · PER TEXAS A&M' is over six words with its credit and close to the voice (T6)."
+ ],
+ "cautions": [
+  "say \"some\" cells were wrong",
+  "\"every TEST sample\"",
+  "never give a count of test samples",
+  "never say \"88% accurate\"",
+  "25,761 is cells labeled",
+  "not in clinical use",
+  "phone photographs through a microscope, not a diagnosing phone app",
+  "the film's dog has no result, so nothing may imply this dog has or does not have lymphoma",
+  "no A&M logo",
+  "no numbers or scale marks on the brass balance",
+  "The precision and recall figures in c19 are cell level and are not in the script. Leave them out.",
+  "The aspirate counts in c18 cover the whole image set, not the test set. Leave them out.",
+  "More testing may be needed to confirm lymphoma, c7. An enlarged node can have other causes the study did not compare, c23."
+ ],
+ "sources": [
+  "https://api.crossref.org/works/10.1177/03009858261477051",
+  "https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?address=400+Bizzell+St,+College+Station,+TX+77843&benchmark=Public_AR_Current&vintage=Current_Current&format=json",
+  "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+  "https://vetmed.tamu.edu/about/find-us/"
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "The AI did not identify every cell correctly but correctly classified all samples in the independent test set by proportion.",
+   "source": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "quote": "While the AI did not identify every cell correctly, its cell counts allowed it to correctly classify all samples in the independent test set based on the proportion of intermediate-to-large lymphocytes.",
+   "source_type": "primary_official",
+   "use": "script"
+  },
+  {
+   "id": "c2",
+   "text": "Researchers at the Texas A&M College of Veterinary Medicine are exploring AI on images captured with a smartphone.",
+   "source": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "quote": "Researchers at the Texas A&M College of Veterinary Medicine and Biomedical Sciences (VMBS) are exploring how artificial intelligence could help answer that question using images captured with a smartphone.",
+   "source_type": "primary_official",
+   "use": "script"
+  },
+  {
+   "id": "c3",
+   "text": "The team photographed the slides through a microscope using two smartphones, then labeled individual cells to train the AI.",
+   "source": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "quote": "Next, the team photographed the slides through a microscope using two smartphones and then labeled individual cells to train the AI.",
+   "source_type": "primary_official",
+   "use": "script"
+  },
+  {
+   "id": "c4",
+   "text": "The system was tested on separate samples it had not encountered during training.",
+   "source": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "quote": "The system was tested on separate samples it had not encountered during training.",
+   "source_type": "primary_official",
+   "use": "script"
+  },
+  {
+   "id": "c5",
+   "text": "Lymphoma often causes enlarged lymph nodes in dogs.",
+   "source": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "quote": "Lymphoma is a cancer caused by neoplastic lymphocytes and often causes enlarged lymph nodes in dogs.",
+   "source_type": "primary_official",
+   "use": "script"
+  },
+  {
+   "id": "c6",
+   "text": "Veterinarians can collect cells with a thin needle and place them on a microscope slide.",
+   "source": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "quote": "To investigate that enlargement, veterinarians can collect cells with a thin needle and place them on a microscope slide for examination.",
+   "source_type": "primary_official",
+   "use": "script"
+  },
+  {
+   "id": "c7",
+   "text": "An increased proportion of intermediate-to-large lymphocytes can indicate lymphoma, though more testing may be needed.",
+   "source": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "quote": "An increased proportion of intermediate-to-large lymphocytes can indicate lymphoma, although additional testing may be needed to confirm or further classify the disease.",
+   "source_type": "primary_official",
+   "use": "script"
+  },
+  {
+   "id": "c8",
+   "text": "Diagnosis is not based on a single cell.",
+   "source": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "quote": "“Your ultimate diagnosis is not based on a single cell,” Chu said.",
+   "source_type": "primary_official",
+   "use": "script"
+  },
+  {
+   "id": "c9",
+   "text": "Diagnosis is based on the cell composition of the sample.",
+   "source": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "quote": "“Your ultimate diagnosis is based on the cell composition in this sample.”",
+   "source_type": "primary_official",
+   "use": "script"
+  },
+  {
+   "id": "c10",
+   "text": "When the proportion is hard to judge by eye, a pathologist may manually count a few hundred cells.",
+   "source": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "quote": "In those situations, a pathologist may manually count a few hundred cells and calculate the proportions.",
+   "source_type": "primary_official",
+   "use": "script"
+  },
+  {
+   "id": "c11",
+   "text": "An AI system could potentially analyze images containing thousands of cells.",
+   "source": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "quote": "Chu said an AI system could potentially analyze images containing thousands of cells, providing more information to support the specialist’s assessment.",
+   "source_type": "primary_official",
+   "use": "context"
+  },
+  {
+   "id": "c12",
+   "text": "There is still a gap between the study and real-life use.",
+   "source": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "quote": "“There’s still a gap between this study and taking this to real-life implementation,” Chu said.",
+   "source_type": "primary_official",
+   "use": "label"
+  },
+  {
+   "id": "c13",
+   "text": "It would need testing with samples from multiple institutions and a broader range of diseases.",
+   "source": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "quote": "Before this approach could become part of everyday veterinary practice, it would need testing with samples from multiple institutions and a broader range of diseases.",
+   "source_type": "primary_official",
+   "use": "script"
+  },
+  {
+   "id": "c14",
+   "text": "Most of the time diagnosing lymphoma isn't difficult; the opportunity is in uncertain cases.",
+   "source": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "quote": "“The opportunity is in those uncertain cases where we need to count the cells to make a decision.”",
+   "source_type": "primary_official",
+   "use": "context"
+  },
+  {
+   "id": "c15",
+   "text": "Chu hopes it could reduce burnout and free time for complex cases.",
+   "source": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "quote": "“My hope is that this could reduce burnout among clinical pathologists and give us more time and energy to focus on complex cases,” Chu said.",
+   "source_type": "primary_official",
+   "use": "context"
+  },
+  {
+   "id": "c16",
+   "text": "Dr. Candice Chu is an assistant professor in Veterinary Pathobiology and the study's corresponding author.",
+   "source": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "quote": "said Dr. Candice Chu, an assistant professor in VMBS’ Department of Veterinary Pathobiology and the study’s corresponding author.",
+   "source_type": "primary_official",
+   "use": "context"
+  },
+  {
+   "id": "c17",
+   "text": "25,761 cells were annotated across 680 images.",
+   "source": "https://api.crossref.org/works/10.1177/03009858261477051",
+   "quote": "A total of 25,761 intact cells were annotated across 680 images.",
+   "source_type": "paper",
+   "use": "script"
+  },
+  {
+   "id": "c18",
+   "text": "Images came from 2 smartphones, from 11 non-lymphoma and 34 lymphoma aspirates in dogs.",
+   "source": "https://api.crossref.org/works/10.1177/03009858261477051",
+   "quote": "Cytologic images were captured using 2 smartphones from 11 non-lymphoma and 34 intermediate-to-large B-cell lymphoma peripheral lymph node aspirates in dogs",
+   "source_type": "paper",
+   "use": "context"
+  },
+  {
+   "id": "c19",
+   "text": "At the cell level the model averaged 87.60 percent precision and 84.71 percent recall on the independent test set.",
+   "source": "https://api.crossref.org/works/10.1177/03009858261477051",
+   "quote": "In the optimized configuration, the model achieved an average precision of 87.60%, an average recall of 84.71%, a mean average precision 50 (mAP50) of 89.33%, and an F1 score of 86.02% on the independent test set.",
+   "source_type": "paper",
+   "use": "context"
+  },
+  {
+   "id": "c20",
+   "text": "The model correctly inferred diagnoses in all test aspirates.",
+   "source": "https://api.crossref.org/works/10.1177/03009858261477051",
+   "quote": "correctly inferred diagnoses in all test aspirates by assessing the proportions of intermediate-to-large lymphocytes.",
+   "source_type": "paper",
+   "use": "script"
+  },
+  {
+   "id": "c21",
+   "text": "Lymphoma is a common cancer in dogs.",
+   "source": "https://api.crossref.org/works/10.1177/03009858261477051",
+   "quote": "Lymphoma is a common cancer in dogs",
+   "source_type": "paper",
+   "use": "script"
+  },
+  {
+   "id": "c22",
+   "text": "The Texas A&M veterinary college is in College Station.",
+   "source": "https://vetmed.tamu.edu/about/find-us/",
+   "quote": "Veterinary & Biomedical Education Complex 660 Raymond Stotzer Pkwy, College Station, 77843",
+   "source_type": "primary_official",
+   "use": "label"
+  },
+  {
+   "id": "c23",
+   "text": "An enlarged node may also be inflammation or another cancer, which the study did not compare.",
+   "source": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "quote": "For example, enlarged lymph nodes may contain inflammation or cancer cells that have spread from another part of the body and was not part of the study’s comparison.",
+   "source_type": "primary_official",
+   "use": "context"
+  },
+  {
+   "id": "c24",
+   "text": "Texas A&M University in College Station is in Brazos County.",
+   "source": "https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?address=400+Bizzell+St,+College+Station,+TX+77843&benchmark=Public_AR_Current&vintage=Current_Current&format=json",
+   "quote": "\"NAME\":\"Brazos County\"",
+   "source_type": "primary_official",
+   "use": "place"
+  }
+ ],
+ "claims_used_in_script": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7",
+  "c8",
+  "c9",
+  "c10",
+  "c13",
+  "c17",
+  "c20",
+  "c21"
+ ],
+ "claims_never_stated": [
+  "c11",
+  "c14",
+  "c15",
+  "c16",
+  "c18",
+  "c19",
+  "c23",
+  "c24"
+ ]
+}
