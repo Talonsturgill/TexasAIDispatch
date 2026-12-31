@@ -1,0 +1,46 @@
+{
+ "ok": false,
+ "problems": [
+  [
+   "video_spec",
+   "picture is 720x1280, not 1080x1920"
+  ],
+  [
+   "sound_loudness",
+   "true peak 0.7 dBTP, over -1.0"
+  ],
+  [
+   "every_video_voiced",
+   "the render manifest lists no voice, so the cut is unvoiced"
+  ],
+  [
+   "voice_clear_over_ducked_music",
+   "the mixer left no voice and music stems, so the mix cannot be measured"
+  ],
+  [
+   "voice_reads_script",
+   "the render manifest carries no script to check the mix against"
+  ],
+  [
+   "director_room_before_render",
+   "no render manifest beside the file, so no approved plan"
+  ],
+  [
+   "cut_review_ship",
+   "no reviewer has watched this cut"
+  ]
+ ],
+ "facts": {
+  "seconds": 48.58,
+  "lane": "reel",
+  "kind": "main",
+  "lufs": -14.3,
+  "true_peak": 0.7,
+  "lufs_target": -14.0,
+  "start_db": -11.5,
+  "still_share": 0.0,
+  "motion_mean": 26.4,
+  "open_motion": 19.77
+ },
+ "sha256": "473b535a82e2bb387d82f00be7a68f1e8c5356032a279da411a04aa7e39c64b7"
+}
