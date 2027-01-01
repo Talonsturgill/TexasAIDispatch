@@ -67,6 +67,37 @@ class VideoGateWiringTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'video gate refused'):
                 REAL_VIDEO_CLEARED(fake, 'instagram')
 
+    def reread(self, heard):
+        """One pass of the transcriber loses a passage; the windows hear `heard`."""
+        import lean
+        import video_gate
+        asked = []
+
+        def check(path, kind='main', manifest=None, plan_check=None, transcript=None):
+            asked.append(transcript)
+            ok = transcript == 'every word'
+            return {'ok': ok, 'facts': {}, 'sha256': 'x', 'problems': [] if ok else
+                    [('voice_reads_script', "the mix transcribes to 81% of the script's words")]}
+        with tempfile.TemporaryDirectory() as d, \
+                patch.object(video_gate, 'check', check), \
+                patch.object(lean, 'transcribe_windows', lambda vg, video: heard):
+            fake = Path(d) / 'reel.mp4'
+            fake.write_bytes(b'x')
+            try:
+                REAL_VIDEO_CLEARED(fake, 'instagram')
+            finally:
+                self.asked = asked
+
+    def test_a_passage_one_pass_dropped_is_read_again_in_windows(self):
+        # January 1st, 2027: ten destinations BLOCKED at 81% on a film that says every word.
+        self.reread('every word')
+        self.assertEqual(self.asked, [None, 'every word'])
+
+    def test_speech_that_is_missing_still_refuses(self):
+        for heard in ('half the words', ''):
+            with self.assertRaisesRegex(ValueError, 'voice_reads_script'):
+                self.reread(heard)
+
 
 class FacebookMusicTests(unittest.TestCase):
     def test_x_is_never_read_live(self):
