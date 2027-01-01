@@ -195,7 +195,20 @@ def video_cleared(path, platform):
         plan_check, judged = lean.room_plan_check, lean.CUT_JUDGED
     except Exception:  # noqa: BLE001 - the bare gate is the fallback
         pass
-    res = video_gate.check(path, kind=video_gate.kind_for(platform), manifest=manifest, plan_check=plan_check)
+    kind = video_gate.kind_for(platform)
+    res = video_gate.check(path, kind=kind, manifest=manifest, plan_check=plan_check)
+    if any(k == 'voice_reads_script' and 'transcribes to' in str(w) for k, w in res['problems']):
+        # January 1st edition: lean.py gate reads the same sound again in short windows when one pass of the
+        # transcriber skips a passage, and this helper did not, so ten destinations came back BLOCKED on a
+        # film whose every word is there. Same second reading, same share of words. Missing speech still refuses.
+        try:
+            import lean
+            heard = lean.transcribe_windows(video_gate, path)
+        except Exception:  # noqa: BLE001 - the first reading stands
+            heard = ''
+        if heard:
+            res = video_gate.check(path, kind=kind, manifest=manifest, plan_check=plan_check, transcript=heard)
+            res['facts']['script_check'] = 'final mix transcribed in 14 s windows, one pass dropped a passage'
     card_file = path.parent / 'report_card.json'
     try:
         card = json.loads(card_file.read_text()) if card_file.is_file() else {}
