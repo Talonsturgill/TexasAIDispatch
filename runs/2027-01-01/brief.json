@@ -1,0 +1,677 @@
+{
+ "film_id": "texas-2027-01-01",
+ "date": "2027-01-01",
+ "edition": "empty-roller-0101",
+ "title": "The seat nobody wants",
+ "playbook": {
+  "path": "docs/video/PLAYBOOK.md",
+  "sha256": "57393817bee598a7e861991b38b21ef834e28f5ae21213f71279b0a6e303c1ea"
+ },
+ "proposition": "A contractor beta tested a roller that packs dirt with an empty seat on an airport project in Salado. Its maker says it can learn to spot a survey stake from words and a few pictures, but the contractor's commercial and high-end home jobs still aren't feasible for it, so somebody still takes the seat nobody wants.",
+ "proposition_claims": [
+  "c1",
+  "c2",
+  "c6",
+  "c9",
+  "c10",
+  "c16"
+ ],
+ "viewer": "A Texan in a phone feed, sound on or off, who has worked a crew or driven past one and may assume a machine like this either replaces everybody or doesn't really work. They should leave knowing that a person still sets the zone and hits Go, that the machine has to be taught what a stake is, and which jobs still need a driver.",
+ "payoff_frame": "The operator, belted into the seat that was empty in frame 0 and holding the coffee, backs the drum away from the still standing pink-ribboned stake, leaving WHAT JOB ON YOUR CREW DOES NOBODY WANT? pressed into the packed dirt.",
+ "hook_question": "Who's driving this roller?",
+ "hook_answered_at_s": 2.13,
+ "hook_answer": "The printed question is answered on 'nobody' in line 1 (c9), at 2.13 s in the locked words.json. That early answer opens the one the film carries, whether the seat can stay empty. It is answered on 'Not everywhere' in line 9 (c16), at 39.07 s, and paid off when the operator buckles in on line 10.",
+ "ask": "What job on your crew does nobody want?",
+ "mandatories": [
+  {
+   "id": "m1",
+   "rule": "H1 H2 H3 H7 H8",
+   "text": "Frame 0 is already moving, the drum rolling toward the ribboned stake, and the printed hook is readable muted. 'Nobody' starts at 2.13 s, the empty seat is visible by 3.0 s, and the first visual change lands by 1.5 s."
+  },
+  {
+   "id": "m2",
+   "rule": "c1 c3, P4",
+   "text": "Never '30 acres in Salado' or '30 days in Salado'. The Salado test and Crewline's Austin job aren't provably the same. They stay in separate sentences and scenes, each with its own place and source, and no label or cut says they are one job."
+  },
+  {
+   "id": "m3",
+   "rule": "c3 c4 c6, P4",
+   "text": "Vendor numbers and opinions carry 'Crewline says' in voice and 'PER CREWLINE' on screen, including 30 acres and six hours to under one."
+  },
+  {
+   "id": "m4",
+   "rule": "c2 c15 c16, P4",
+   "text": "Hill is paraphrased only, never in quotation marks. The 95 percent line isn't in the script. If it is ever used it is paraphrased too."
+  },
+  {
+   "id": "m5",
+   "rule": "c1 c24, P4",
+   "text": "Don't name the airport or the test date. Nothing says or shows this machine rolled a runway or that a runway was extended by this job. December 6th, 2026 is only Propmodo's report date."
+  },
+  {
+   "id": "m6",
+   "rule": "c4, P4",
+   "text": "No cause for the downtime, in voice, label or picture. The six cups count hours and nothing may look broken or blamed."
+  },
+  {
+   "id": "m7",
+   "rule": "c10 c9 c11, P4",
+   "text": "Stake recognition and stopping are what Crewline says the system can do. Keep 'can' and 'PER CREWLINE', and never say or label it as something that happened at Salado. No stopping time or distance as a fact."
+  },
+  {
+   "id": "m8",
+   "rule": "c1 c8 c14, P4",
+   "text": "It is a beta test and a person sets the zone, approves the route and hits Go. Never 'fully autonomous', 'no humans' or 'driverless' without that limit."
+  },
+  {
+   "id": "m9",
+   "rule": "c16, P4",
+   "text": "The limit gets its full scene. Commercial and high-end home jobs aren't feasible, per the contractor, on safety and access grounds. No other reason is given."
+  },
+  {
+   "id": "m10",
+   "rule": "c6, P4",
+   "text": "The only sourced reason nobody wants the job is that it is the most repetitive, lowest-skill task. No heat, vibration, turnover or boredom. No compaction map, and no zero incidents claim."
+  },
+  {
+   "id": "m11",
+   "rule": "C2 C8, laws of drawing Texas",
+   "text": "People are coded role characters with no likeness, and Hill and the founders are never drawn as real people. Cast codes never appear on screen. No roller make, Crewline or contractor logo is drawn."
+  },
+  {
+   "id": "m12",
+   "rule": "c1 c22, laws of drawing Texas",
+   "text": "Salado, Bell County is pale caliche, limestone, live oak and ashe juniper. The Austin scene is a separate place in Travis County."
+  },
+  {
+   "id": "m13",
+   "rule": "board palette_jobs, P4",
+   "text": "Hot pink is only what must not be hit, the stake's ribbon, its mark and the match. Ochre is only the roller."
+  },
+  {
+   "id": "m14",
+   "rule": "L1 L2",
+   "text": "No outro card, no fade to black. The last frame holds the roller with a person in the seat and the standing pink stake, with the ask 'What job on your crew does nobody want?' pressed in the dirt."
+  },
+  {
+   "id": "m15",
+   "rule": "T4 T6, house rules",
+   "text": "On-screen text has no em or en dash, colon or semicolon, and never uses 'gap', 'matters', 'pattern' or 'cannot'."
+  }
+ ],
+ "length_s": 47.22,
+ "length_note": "The voice is locked at 46.45 s and the film is 47.22 s. That is over L3's 20 to 35 s default. L3 allows 45 to 60 s only with a new fact every 4 to 5 s and a 3 s hold of 70 percent, and the hold is not measured here. The locked take runs about 187 words a minute from first word to last, just over A11's 185 ceiling.",
+ "locked": {
+  "script": "out/dispatch/vo_script.txt",
+  "script_sha256": "37fd4ae96c24a33c690f129e0754fe2b33b6cc733c343a590418405266b1b920",
+  "words": "out/dispatch/words.json",
+  "words_sha256": "11b5c79c2430c2f2169ddba3a95c1cc809c8cd624e139a17f8f0997cdaceb93d",
+  "voice": "out/dispatch/vo.wav",
+  "voice_sha256": "f7c5028198b53e231d1f25bd08f4ce601782d54fbe449052f20ff01d5f4371ad",
+  "claims": "out/dispatch/claims.json",
+  "claims_sha256": "bf98b4af3ff6f3b1686990bbead7582d8c4c6a784d036a83ccc84e66f5913892",
+  "board": "out/dispatch/board.json",
+  "board_sha256": "92774d5703cf14cfa828a922a59a987c89ca18dc5160206cfe9b5dceda62edda",
+  "shot_plan": "out/dispatch/shot_plan.json",
+  "shot_plan_sha256": "c12fe39531aee7389012f0c2f52337e271cfe2410bd8d8ac0d706c08045f05fd",
+  "voice_matches_script": true,
+  "note": "Voice locked. Every script word matches words.json in order. Board and shot plan hashes are as read when this brief was written.",
+  "label_trace": [
+   {
+    "label": "BETA TEST · PER PROPMODO",
+    "claims": [
+     "c1"
+    ]
+   },
+   {
+    "label": "SALADO, BELL COUNTY",
+    "claims": [
+     "c1",
+     "c22"
+    ]
+   },
+   {
+    "label": "NOBODY WANTS IT · PER CREWLINE",
+    "claims": [
+     "c6"
+    ]
+   },
+   {
+    "label": "UP. BACK. UP. BACK.",
+    "claims": [
+     "c6"
+    ]
+   },
+   {
+    "label": "A PERSON SETS THE ZONE",
+    "claims": [
+     "c8"
+    ]
+   },
+   {
+    "label": "A PERSON SAYS YES",
+    "claims": [
+     "c8"
+    ]
+   },
+   {
+    "label": "GO",
+    "claims": [
+     "c8"
+    ]
+   },
+   {
+    "label": "ONE SMALL STAKE",
+    "claims": [
+     "c10"
+    ]
+   },
+   {
+    "label": "WORDS AND A FEW PHOTOS",
+    "claims": [
+     "c10"
+    ]
+   },
+   {
+    "label": "CAN RECOGNIZE IT · PER CREWLINE",
+    "claims": [
+     "c10"
+    ]
+   },
+   {
+    "label": "STOPS FOR OBSTACLES · PER CREWLINE",
+    "claims": [
+     "c9"
+    ]
+   },
+   {
+    "label": "30 ACRES, AUSTIN · PER CREWLINE",
+    "claims": [
+     "c3"
+    ]
+   },
+   {
+    "label": "DAY ONE, SIX HOURS · PER CREWLINE",
+    "claims": [
+     "c4"
+    ]
+   },
+   {
+    "label": "BY THE END, UNDER ONE · PER CREWLINE",
+    "claims": [
+     "c4"
+    ]
+   },
+   {
+    "label": "WORK DONE RIGHT · PER CONTRACTOR",
+    "claims": [
+     "c2"
+    ]
+   },
+   {
+    "label": "MULTIPLE AT ONCE · PER CONTRACTOR",
+    "claims": [
+     "c2"
+    ]
+   },
+   {
+    "label": "NOT FEASIBLE · PER CONTRACTOR",
+    "claims": [
+     "c16"
+    ]
+   },
+   {
+    "label": "SAFETY AND ACCESS",
+    "claims": [
+     "c16"
+    ]
+   }
+  ]
+ },
+ "script_trace": [
+  {
+   "line": 1,
+   "start_s": 0.22,
+   "end_s": 3.28,
+   "text": "This roller is packing dirt with nobody driving.",
+   "claims": [
+    "c1",
+    "c8",
+    "c9"
+   ],
+   "note": "Crewline says the roller compacts on its own inside the zone, c9, after a foreman sets it up, c8. An empty seat, never an unsupervised machine."
+  },
+  {
+   "line": 2,
+   "start_s": 3.28,
+   "end_s": 7.56,
+   "text": "A contractor beta tested it on an airport project in Salado, Bell County.",
+   "claims": [
+    "c1",
+    "c22"
+   ],
+   "note": "Beta test, airport project, Salado, c1. Salado is in Bell County, c22. December 6th, 2026 is the report date, never the test date."
+  },
+  {
+   "line": 3,
+   "start_s": 7.64,
+   "end_s": 12.36,
+   "text": "Its maker, Crewline, says nobody wants this job. It's the most repetitive on site.",
+   "claims": [
+    "c6"
+   ],
+   "note": "Crewline's CEO wrote it, c6. Opinion of the maker, attributed in the voice. The quote's 'lowest-skill' is left out."
+  },
+  {
+   "line": 4,
+   "start_s": 12.48,
+   "end_s": 16.32,
+   "text": "So a foreman draws the area on a tablet, approves the route and hits Go.",
+   "claims": [
+    "c8",
+    "c13"
+   ],
+   "note": "Foreman draws the area on an iPad or drives the perimeter, approves the route and hits Go, c8. Tablet, c13. Both are Crewline's account."
+  },
+  {
+   "line": 5,
+   "start_s": 16.44,
+   "end_s": 19.96,
+   "text": "It still has to know what not to flatten, like this survey stake.",
+   "claims": [
+    "c10"
+   ],
+   "note": "Framing line resting on the survey stake example in c10."
+  },
+  {
+   "line": 6,
+   "start_s": 20.22,
+   "end_s": 26.08,
+   "text": "Crewline says you describe one, add a handful of pictures, and the machine can recognize it. It also stops for obstacles.",
+   "claims": [
+    "c10",
+    "c9",
+    "c11"
+   ],
+   "note": "Recognition from a text description and a handful of reference images, c10. Stops for people, vehicles and obstacles, c9, detection c11. Company capability claims, not shown to have happened at Salado."
+  },
+  {
+   "line": 7,
+   "start_s": 26.54,
+   "end_s": 32.5,
+   "text": "On a thirty-acre airport job in Austin, Crewline says, daily downtime fell from six hours to under one.",
+   "claims": [
+    "c3",
+    "c4"
+   ],
+   "note": "30 acres in Austin, c3. Six hours on day one to under one hour by the end, c4. Crewline says. No cause for the downtime is known."
+  },
+  {
+   "line": 8,
+   "start_s": 32.78,
+   "end_s": 38.1,
+   "text": "In Salado, the contractor says it did the work correctly, and let operators run multiple machines at once.",
+   "claims": [
+    "c2",
+    "c1"
+   ],
+   "note": "Hill paraphrased by Propmodo, c2, on the Salado test, c1. No quotation marks. 'The contractor' is Dynamic Site Solutions."
+  },
+  {
+   "line": 9,
+   "start_s": 38.58,
+   "end_s": 43.64,
+   "text": "Not everywhere, though. Its commercial and high-end home jobs aren't feasible, for safety and access.",
+   "claims": [
+    "c16"
+   ],
+   "note": "Hill paraphrased, c16. 'Its' is the contractor's jobs, commercial and high-end residential, on safety and access grounds."
+  },
+  {
+   "line": 10,
+   "start_s": 43.84,
+   "end_s": 46.32,
+   "text": "So there, somebody still gets the seat nobody wants.",
+   "claims": [
+    "c16",
+    "c9",
+    "c6"
+   ],
+   "note": "Follows from c16. Manual operation stays available, c9. 'Nobody wants' echoes Crewline's line, c6."
+  }
+ ],
+ "trace_gaps": [
+  "Line 1 is stated as fact in the present tense, while c9 is Crewline's own description. The attribution arrives in lines 2 and 3.",
+  "Line 4 has no 'Crewline says' in the voice, though c8 and c13 are company sources. It carries no number.",
+  "'It also stops for obstacles' leans on the 'Crewline says' of the sentence before it. The s6 label PER CREWLINE carries the attribution on screen.",
+  "Line 7 says 'daily downtime fell from six hours to under one'. The labels carry c4's 'day one' and 'by the end'.",
+  "Line 8's 'the contractor says' is Propmodo's paraphrase of vice president Matt Hill of Dynamic Site Solutions.",
+  "The straightedge check, coffee cups, grackle, plane, dog and limestone gate are the film's drawing and carry no claim. The drawn hand's width stop is not a published stopping distance.",
+  "The ask is printed and not spoken. It carries no fact and needs no claim, but it is 8 words, over T6's label length, and must not become an end card."
+ ],
+ "cautions": [
+  "The Salado job and Crewline's 30-acre job are NOT provably the same. Propmodo says Salado. Crewline says 'airport extension in Austin, Texas'. Same contractor, same maker and same kind of project make it likely, but no page opened links them. Never say '30 acres in Salado' or '30 days in Salado', and keep the two in separate sentences with separate sources.",
+  "Vendor-only numbers that need 'Crewline says' in the voice and on screen: 30 acres, 30 days, six hours to under one hour, productive hours nearly doubled, about an hour to install. The CEO wrote them in an April 21st, 2026 post announcing a $7.1M seed round. A secondary rewrite credits the downtime figure to the contractor, but no contractor statement of it was found.",
+  "The directory (c14) repeats the 30-acre figures from Crewline material. It is not independent confirmation of them.",
+  "Matt Hill is only paraphrased. No quotation marks around Hill's words. The same goes for the 95% line from the CEO.",
+  "Propmodo is a summary of an Austin Business Journal article, 'Autonomous Construction Startups Cluster in Central Texas', which was not opened. Propmodo gives no date for the Salado test, so December 6th, 2026 is the report date, not the test date.",
+  "Airport: the likely site is Salado Airport (2TX), but that is an inference. If a runway is drawn, do not say it was rolled by this machine or that the runway was extended by this job.",
+  "Call it a 'beta test', not a finished rollout. Do not say 'fully autonomous', 'no humans' or 'driverless' without the limit: a person sets the zone, operation is supervised and remote operators take over non-standard work.",
+  "Do not say heat, vibration, turnover or boredom drove people off the roller. Do not say the robot prints or saves a compaction map. Do not give a stopping time. Do not explain the six hours of downtime.",
+  "The AI recognition of stakes, manhole covers and pipes is a company capability claim. Nothing shows it happened on the Salado job, so a scene of it must be described as what Crewline says the system can do.",
+  "Do not use 'zero incidents' or 'zero accidents' as fact. It is an unaudited vendor claim.",
+  "Company size: the April 2026 post says 'We're four people', the careers page now shows six named team members. Avoid a current headcount. April coverage called Crewline a San Francisco startup, so say 'now based near Buda', not 'founded in Texas'.",
+  "Look, from vendor and directory photos viewed (not stated in text, and none identified as the Salado machine): a yellow single-drum roller with a smooth steel drum in front, black-framed glass cab, two big rear tires, and small sensor units on the cab roof. Photos show a Cat CS12 and BOMAG machines, one with a padfoot drum. Which make or drum ran at Salado is unknown, so show no brand name.",
+  "c12 and c29 come from a blogspot repost of The Robot Report's story because the original page returned an error. Credit The Robot Report only with that in mind.",
+  "c22 is Wikipedia. c23, the Census Bureau geocoder, is the official proof for the airport's county. The coordinates entered were rounded from AirNav's.",
+  "Not opened: the Fast Company article (403, paywalled), Austin Business Journal, LinkedIn, and the Y Combinator URL (404). Searches surfaced no Temple Daily Telegram or TxDOT page about a Salado runway extension. No claim rests on any of them."
+ ],
+ "rejected": [
+  {
+   "id": "topic-2-lifts-and-passes",
+   "reason": "No page opened gives soil depth, lift thickness or pass counts for the Salado or the 30-acre job. Only generic Caterpillar figures exist, and they must not be presented as this job's."
+  },
+  {
+   "id": "topic-3-heat-vibration-turnover",
+   "reason": "No page opened gives heat, vibration, turnover or the word boredom as the reason nobody wants the roller. The sourced words are 'most repetitive, lowest-skill'."
+  },
+  {
+   "id": "topic-5-stopping-time",
+   "reason": "No page opened publishes a stopping time or distance. The Robot Report copy says only that 20-30m stereo range 'comfortably covers the safe stopping distance' at walking pace."
+  },
+  {
+   "id": "topic-6-compaction-map",
+   "reason": "No Crewline page opened says the kit outputs a compaction map or a record of passes. Crewline says only that machines 'hold pattern, speed and pass count' and that customers get 'A weekly report on utilization and autonomy hours.'"
+  },
+  {
+   "id": "topic-8-what-went-wrong",
+   "reason": "No page opened says what went wrong in the trial or that the robot needed help on day one. The only evidence is six hours of downtime on day one, cause not given."
+  },
+  {
+   "id": "salado-runway-extension-as-the-job",
+   "reason": "No page opened names the Salado job as a runway extension or names the airport. Propmodo says only 'an airport project in Salado'."
+  }
+ ],
+ "sources": [
+  "https://propmodo.com/labor-shortages-push-earthmoving-robots-out-of-the-lab-and-onto-job-sites/",
+  "https://crewline.ai/blog/why-nobody-wants-to-drive-the-roller",
+  "https://ivan-hernandez-dalas.blogspot.com/2026/04/ivan-hernandez-dalas-crewline-secures.html",
+  "https://crewline.ai/",
+  "https://www.robotsinconstruction.com/robots/crewline-autonomy-kit/",
+  "https://crewline.ai/careers",
+  "https://crewline.ai/compatible-models",
+  "https://en.wikipedia.org/wiki/Salado,_Texas",
+  "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-97.5397&y=30.9216&benchmark=Public_AR_Current&vintage=Current_Current&format=json",
+  "https://www.airnav.com/airport/2TX",
+  "https://www.cat.com/content/dam/catDotCom/epub/Guide_to_Soil_Compaction.epub",
+  "https://www.fhwa.dot.gov/innovation/pdfs/factsheets/edc/edc_ic.pdf",
+  "https://www.robotsinconstruction.com/organizations/dynamic-site-solutions/"
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Dynamic Site Solutions beta tested Crewline equipment on an airport project in Salado, Texas, in a report Propmodo dated December 6th, 2026.",
+   "source": "https://propmodo.com/labor-shortages-push-earthmoving-robots-out-of-the-lab-and-onto-job-sites/",
+   "quote": "Dynamic Site Solutions beta tested Crewline equipment on an airport project in Salado, Texas. The crew surveyed the site, uploaded the plans and sent out a drum roller.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c2",
+   "text": "Dynamic Site Solutions vice president Matt Hill said the machine did the work correctly and let operators run multiple machines at once (the page paraphrases Hill, it does not quote Hill).",
+   "source": "https://propmodo.com/labor-shortages-push-earthmoving-robots-out-of-the-lab-and-onto-job-sites/",
+   "quote": "Vice president Matt Hill said the machine did the work correctly and let operators run multiple machines at once.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c3",
+   "text": "Crewline says it ran on a 30-acre airport extension for Dynamic Site Solutions, in a 30-day deployment it places in Austin, Texas.",
+   "source": "https://crewline.ai/blog/why-nobody-wants-to-drive-the-roller",
+   "quote": "On their 30-acre airport extension in Austin, Texas, daily downtime dropped from six hours on day one to under one hour by the end.",
+   "source_type": "company",
+   "use": "script"
+  },
+  {
+   "id": "c4",
+   "text": "Crewline's CEO says daily downtime on that job fell from six hours on day one to under one hour by the end.",
+   "source": "https://crewline.ai/blog/why-nobody-wants-to-drive-the-roller",
+   "quote": "daily downtime dropped from six hours on day one to under one hour by the end.",
+   "source_type": "company",
+   "use": "script"
+  },
+  {
+   "id": "c5",
+   "text": "Crewline's CEO says total hours on site stayed flat while productive hours nearly doubled during the 30-day deployment.",
+   "source": "https://crewline.ai/blog/why-nobody-wants-to-drive-the-roller",
+   "quote": "Total hours on site stayed flat. Productive hours nearly doubled during 30-day deployment with Dynamic Site Solutions, Austin TX.",
+   "source_type": "company",
+   "use": "background"
+  },
+  {
+   "id": "c6",
+   "text": "Crewline's CEO wrote that nobody wants to operate the roller because it is the most repetitive, lowest-skill task on an earthworks site.",
+   "source": "https://crewline.ai/blog/why-nobody-wants-to-drive-the-roller",
+   "quote": "Nobody wants to operate the roller. It's the most repetitive, lowest-skill task on any earthworks site. There's zero pushback from crews when you automate it - they're relieved.",
+   "source_type": "company",
+   "use": "script"
+  },
+  {
+   "id": "c7",
+   "text": "The Associated General Contractors' Austin chapter surveyed 70 local companies this year and found nearly 60% had cut headcount or grown minimally.",
+   "source": "https://propmodo.com/labor-shortages-push-earthmoving-robots-out-of-the-lab-and-onto-job-sites/",
+   "quote": "Associated General Contractors of America's Austin chapter surveyed 70 local companies this year and found nearly 60% had cut headcount or grown minimally.",
+   "source_type": "journalism",
+   "use": "background"
+  },
+  {
+   "id": "c8",
+   "text": "The foreman draws the working area on an iPad or drives the perimeter, approves the proposed route and hits Go.",
+   "source": "https://crewline.ai/blog/why-nobody-wants-to-drive-the-roller",
+   "quote": "The foreman draws the working area on an iPad or drives the perimeter, approves the proposed rolling route and hits Go.",
+   "source_type": "company",
+   "use": "script"
+  },
+  {
+   "id": "c9",
+   "text": "Crewline says the roller compacts on its own inside the zone and stops for people, vehicles and obstacles, and the crew can flip it back to manual anytime.",
+   "source": "https://crewline.ai/blog/why-nobody-wants-to-drive-the-roller",
+   "quote": "The roller compacts autonomously inside the zone, stopping for people, vehicles and obstacles. Update the zone as the job changes or flip back to manual anytime.",
+   "source_type": "company",
+   "use": "script"
+  },
+  {
+   "id": "c10",
+   "text": "Crewline says its machine can recognize a new construction hazard such as a survey stake, a manhole cover or a pipe from a text description and a handful of reference images.",
+   "source": "https://crewline.ai/blog/why-nobody-wants-to-drive-the-roller",
+   "quote": "Our machine can recognize a new construction-specific hazard - a survey stake, a manhole cover, a pipe - from a text description and a handful of reference images.",
+   "source_type": "company",
+   "use": "script"
+  },
+  {
+   "id": "c11",
+   "text": "Crewline says its perception system combines stereo depth, on-machine object detection and large vision-language models, with 360 degree detection and a geo-fence.",
+   "source": "https://crewline.ai/blog/why-nobody-wants-to-drive-the-roller",
+   "quote": "our perception system runs stereo depth, on-edge object detection and large vision-language models - with a real-time safety system running 360° detection and geo-fence enforcement.",
+   "source_type": "company",
+   "use": "script"
+  },
+  {
+   "id": "c12",
+   "text": "The Robot Report, in a syndicated copy, described stereo cameras with 360 degree coverage for spotting crew, vehicles and obstacles on a roller that runs at a walking pace.",
+   "source": "https://ivan-hernandez-dalas.blogspot.com/2026/04/ivan-hernandez-dalas-crewline-secures.html",
+   "quote": "Perception: Stereo ZED cameras for 360° coverage, used for crew, vehicle, and obstacle detection.",
+   "source_type": "journalism",
+   "use": "background"
+  },
+  {
+   "id": "c13",
+   "text": "Crewline says the machines hold pattern, speed and pass count once the operator sets the work zone on the tablet and starts the run.",
+   "source": "https://crewline.ai/",
+   "quote": "The operator sets the workzone on the tablet and starts the run. The machines hold pattern, speed and pass count.",
+   "source_type": "company",
+   "use": "script"
+  },
+  {
+   "id": "c14",
+   "text": "An independent robot directory lists the kit as supervised autonomy, with Crewline's remote operators taking over non-standard work.",
+   "source": "https://www.robotsinconstruction.com/robots/crewline-autonomy-kit/",
+   "quote": "Your dozer operator places the lifts, and Crewline's remote operators take over non-standard work.",
+   "source_type": "journalism",
+   "use": "background"
+  },
+  {
+   "id": "c15",
+   "text": "Crewline's CEO said a system working 95% of the time is not good enough against a human operator (paraphrased by the page).",
+   "source": "https://propmodo.com/labor-shortages-push-earthmoving-robots-out-of-the-lab-and-onto-job-sites/",
+   "quote": "Filz-Reiterdank said contractors have no patience for science experiments, and that a system working 95% of the time is not good enough against a human operator.",
+   "source_type": "journalism",
+   "use": "background"
+  },
+  {
+   "id": "c16",
+   "text": "The technology works best on large sites and is not ready for infill, and Hill said Dynamic Site Solutions' commercial and high-end residential jobs are not feasible for it on safety and access grounds.",
+   "source": "https://propmodo.com/labor-shortages-push-earthmoving-robots-out-of-the-lab-and-onto-job-sites/",
+   "quote": "The technology works best on large sites such as data centers and factories, and it is not yet ready for infill projects. Hill said his firm's commercial and high-end residential jobs are not feasible for it on safety and access grounds.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c17",
+   "text": "Crewline moved a few months before December 2026 into a 15,000-square-foot headquarters near Buda, Texas.",
+   "source": "https://propmodo.com/labor-shortages-push-earthmoving-robots-out-of-the-lab-and-onto-job-sites/",
+   "quote": "Crewline, which builds technology that automates earthwork, moved a few months ago into a 15,000-square-foot headquarters near Buda.",
+   "source_type": "journalism",
+   "use": "background"
+  },
+  {
+   "id": "c18",
+   "text": "Crewline's co-founders are CEO Freddie Filz, also written Frederik Filz-Reiterdank, and CTO Mohamed Sadek.",
+   "source": "https://crewline.ai/careers",
+   "quote": "Freddie Filz\nCo-Founder & CEO [...] Mohamed Sadek\nCo-Founder & CTO",
+   "source_type": "company",
+   "use": "background"
+  },
+  {
+   "id": "c19",
+   "text": "The kit goes onto a contractor's existing roller in about an hour with no wire cutting and is fully reversible.",
+   "source": "https://crewline.ai/blog/why-nobody-wants-to-drive-the-roller",
+   "quote": "We retrofit your existing roller in about an hour - no wire cutting, fully reversible.",
+   "source_type": "company",
+   "use": "background"
+  },
+  {
+   "id": "c20",
+   "text": "Crewline's compatible rollers are single-drum soil compactors from Caterpillar and BOMAG.",
+   "source": "https://crewline.ai/compatible-models",
+   "quote": "Drum Rollers (Single-Drum Soil Compactors)\nCaterpillar\nCS11 / CP11 [...] BOMAG\nBW211D5/DH5/PDH5",
+   "source_type": "company",
+   "use": "background"
+  },
+  {
+   "id": "c21",
+   "text": "Crewline says its kit fits both smooth and padfoot vibratory drum rollers.",
+   "source": "https://crewline.ai/",
+   "quote": "We are compatible with a wide range of smooth and padfoot vibratory drum rollers and midsize dozers.",
+   "source_type": "company",
+   "use": "background"
+  },
+  {
+   "id": "c22",
+   "text": "Salado is a village in Bell County, Texas.",
+   "source": "https://en.wikipedia.org/wiki/Salado,_Texas",
+   "quote": "is a village in Bell County, Texas.",
+   "source_type": "journalism",
+   "use": "script"
+  },
+  {
+   "id": "c23",
+   "text": "The Census Bureau geocoder places the coordinates of Salado Airport in Bell County.",
+   "source": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-97.5397&y=30.9216&benchmark=Public_AR_Current&vintage=Current_Current&format=json",
+   "quote": "\"NAME\":\"Bell County\"",
+   "source_type": "primary_official",
+   "use": "background"
+  },
+  {
+   "id": "c24",
+   "text": "Salado Airport is a privately owned public-use airport two miles south of Salado with one asphalt runway listed at 4,254 by 40 feet in FAA data effective December 24th, 2026 (shown by AirNav).",
+   "source": "https://www.airnav.com/airport/2TX",
+   "quote": "From city: 2 miles S of SALADO, TX [...] Dimensions: 4254 x 40 ft. / 1297 x 12 m [...] Ownership: Privately-owned",
+   "source_type": "journalism",
+   "use": "background"
+  },
+  {
+   "id": "c25",
+   "text": "Caterpillar's guide says properly compacted material supports heavier loads without deforming, and material that is not dense compacts more under load and lets the structure settle.",
+   "source": "https://www.cat.com/content/dam/catDotCom/epub/Guide_to_Soil_Compaction.epub",
+   "quote": "Properly compacted material is able to support heavier loads without deforming (bending, cracking, moving). The substrate material supporting a heavy structure must be very dense or it will compact even more under load, causing the structure to settle.",
+   "source_type": "company",
+   "use": "background"
+  },
+  {
+   "id": "c26",
+   "text": "Caterpillar's guide says bases must be compacted uniformly because variations in density can lead to potholes or wheel ruts in roads.",
+   "source": "https://www.cat.com/content/dam/catDotCom/epub/Guide_to_Soil_Compaction.epub",
+   "quote": "The structure of buildings and roads depends on soil bases that are not only compacted to specification, but are compacted uniformly as well. Variations in base density can lead to potholes or wheel ruts in roads and foundation settling under buildings.",
+   "source_type": "company",
+   "use": "background"
+  },
+  {
+   "id": "c27",
+   "text": "The Federal Highway Administration says inadequate or inconsistent density can contribute to premature deterioration and shorter pavement life.",
+   "source": "https://www.fhwa.dot.gov/innovation/pdfs/factsheets/edc/edc_ic.pdf",
+   "quote": "Conventional compaction equipment and processes can result in inadequate or inconsistent material density, which can contribute to premature deterioration and shorter embankment and/or pavement service life.",
+   "source_type": "primary_official",
+   "use": "background"
+  },
+  {
+   "id": "c28",
+   "text": "Dynamic Site Solutions is an employee-owned civil construction contractor based in Buda, Texas.",
+   "source": "https://www.robotsinconstruction.com/organizations/dynamic-site-solutions/",
+   "quote": "Employee-owned civil construction contractor that runs site work in-house, from SWPPP compliance and earthwork to wet and dry utilities and retaining walls. Based in Buda, Texas, with more than 130 industry professionals.",
+   "source_type": "journalism",
+   "use": "background"
+  },
+  {
+   "id": "c29",
+   "text": "Crewline's CEO told The Robot Report, in a syndicated copy, that one operator who ran one machine can now supervise that machine plus one or more rollers.",
+   "source": "https://ivan-hernandez-dalas.blogspot.com/2026/04/ivan-hernandez-dalas-crewline-secures.html",
+   "quote": "So one operator who was previously running one machine can now supervise one machine plus one or more rollers.",
+   "source_type": "journalism",
+   "use": "background"
+  }
+ ],
+ "claims_used_in_script": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c6",
+  "c8",
+  "c9",
+  "c10",
+  "c11",
+  "c13",
+  "c16",
+  "c22"
+ ],
+ "claims_never_stated": [
+  "c5",
+  "c7",
+  "c12",
+  "c14",
+  "c15",
+  "c17",
+  "c18",
+  "c19",
+  "c20",
+  "c21",
+  "c23",
+  "c24",
+  "c25",
+  "c26",
+  "c27",
+  "c28",
+  "c29"
+ ]
+}

@@ -178,71 +178,71 @@ film against each of them first, and a repeat of one is the first defect they ra
 
 <!-- standards:findings:start (written by scripts/standards.py build, do not edit by hand) -->
 
-Built from the panel record of 37 shipped films in `runs/*/report_card.json`.
-5 of the 37 cleared the bar on the panel's own score. The median final score was 6.5. Every film below the bar shipped at the round cap with these defects still in it, so the first cut has to arrive without them.
+Built from the panel record of 38 shipped films in `runs/*/report_card.json`.
+6 of the 38 cleared the bar on the panel's own score. The median final score was 6.5. Every film below the bar shipped at the round cap with these defects still in it, so the first cut has to arrive without them.
 
 ### 1. The same picture held or repeated (reads as a slideshow)
 
-- **How often:** named in 116 panel rounds across 35 films, most recently 2026-12-29, 2026-12-30, 2026-12-31. Still in the shipped cut of 25 films.
+- **How often:** named in 119 panel rounds across 36 films, most recently 2026-12-30, 2026-12-31, 2027-01-01. Still in the shipped cut of 26 films.
 - **Plan it out:** Every sentence gets a new picture. No view twice in a row, and no composition held past three seconds unless something in it travels across the frame.
-- **Judges, 2026-12-30:** "Place: College Station is one repeated oak window, a wall map and a chip, and s2-a to s2-c is a blank cream room. Add a campus or vet college detail outside the s4-a window and a window in the exam room"
 - **Judges, 2026-12-31:** "Hook leaves FALLS? alone on line two and repeats the last two films' typed band. Break after AI, or set it on one line"
+- **Judges, 2027-01-01:** "REPEAT: captions cover the action. s2-b drum contact, s4-c GO finger, s8-c levers, s8-d tracks, s9-a drum base, s1-b cab side, s5-a knee, s6-d the stake's foot. Raise each subject 100 to 150 px"
 
 ### 2. On-screen type collides, wraps or hides
 
-- **How often:** named in 82 panel rounds across 35 films, most recently 2026-12-29, 2026-12-30, 2026-12-31. Still in the shipped cut of 15 films.
+- **How often:** named in 85 panel rounds across 36 films, most recently 2026-12-30, 2026-12-31, 2027-01-01. Still in the shipped cut of 16 films.
 - **Plan it out:** Place every label and heading against the caption band, the chip and the faces at phone size before the render. A string that wraps is rewritten shorter, never shrunk.
-- **Judges, 2026-12-30:** "Place: College Station is one repeated oak window, a wall map and a chip, and s2-a to s2-c is a blank cream room. Add a campus or vet college detail outside the s4-a window and a window in the exam room"
 - **Judges, 2026-12-31:** "Captions cover the action: s2-c hides planting arms and torso, s8-b lower hand and hip, s9-c waist, s6-a, s4-a hands, s7-d lower hand. Raise the figures 100 to 150 px or scale down"
+- **Judges, 2027-01-01:** "REPEAT: captions cover the action. s2-b drum contact, s4-c GO finger, s8-c levers, s8-d tracks, s9-a drum base, s1-b cab side, s5-a knee, s6-d the stake's foot. Raise each subject 100 to 150 px"
 
 ### 3. People pose instead of acting
 
-- **How often:** named in 104 panel rounds across 34 films, most recently 2026-12-29, 2026-12-30, 2026-12-31. Still in the shipped cut of 23 films.
+- **How often:** named in 107 panel rounds across 35 films, most recently 2026-12-30, 2026-12-31, 2027-01-01. Still in the shipped cut of 24 films.
 - **Plan it out:** Before a shot is drawn, write the verb each person in it performs on the spoken line, with their hands, and change pose and emotion ON the beat. A person with no verb is cut from the shot or given one.
-- **Judges, 2026-12-30:** "Broken figures: coat shoulders show unoutlined patches in s5-d, s6-b, s7-c, s8-a, and s5-d and s8-a share one stiff frontal pose with closed fists. Close the outlines and open the hands over the rim"
 - **Judges, 2026-12-31:** "People pose: s7-d the tag hangs clear of his hands"
+- **Judges, 2027-01-01:** "REPEAT: people pose. s3-b and s9-c, Gaines stands frontal with both arms hanging. Raise his palms in s3-b, and have him reach for the belt in s9-c"
 
 ### 4. Picture or words that the claims don't support
 
-- **How often:** named in 45 panel rounds across 27 films, most recently 2026-12-23, 2026-12-24, 2026-12-25. Still in the shipped cut of 4 films.
+- **How often:** named in 46 panel rounds across 28 films, most recently 2026-12-24, 2026-12-25, 2027-01-01. Still in the shipped cut of 4 films.
 - **Plan it out:** Every number, date, name and place on screen or in the voice traces to a claim quote, and every map puts the place where it really is.
-- **Judges, 2026-12-24:** "Place: generic night road and blown-out court windows, with no Hays County landmark"
 - **Judges, 2026-12-25:** "Picture contradicts the line, s7-a 41.3 to 43.5 s: the orange spray route runs across the bare patch on 'where not to spray'. Fix: bend the route fully clear of the patch from the first frame"
+- **Judges, 2027-01-01:** "REPEAT: place. The junipers are pointed, tiered firs in nearly every exterior, largest in s2-b (4.8 to 6.2 s) and s6-d, so Bell County reads as mountain forest. Redraw as low, rounded, multi-trunk ashe junipers, lopsided"
 
 ### 5. Floating arms, bodiless heads, broken figures
 
-- **How often:** named in 51 panel rounds across 26 films, most recently 2026-12-25, 2026-12-30, 2026-12-31. Still in the shipped cut of 9 films.
+- **How often:** named in 54 panel rounds across 27 films, most recently 2026-12-30, 2026-12-31, 2027-01-01. Still in the shipped cut of 10 films.
 - **Plan it out:** Anything held sits in the hand at the rig's hand anchor (figureHandsV3 on an older v3 board). Every arm joins a body, every body has a whole figure, and everything standing casts a shadow.
-- **Judges, 2026-12-30:** "Broken arms: her sleeve crosses her face like a pipe in s7-c and the elbow flips, arms are square brackets in s5-d, the far arm floats off the shoulder in s3-a, shoulder seams are torn in s2-c, s6-b and s9-a"
 - **Judges, 2026-12-31:** "s8-b flagpole ends in a rounded stub with no shadow. Sink it in soil and add a shadow"
+- **Judges, 2027-01-01:** "REPEAT: broken figures. s6-b bare hand above the ledge with its sleeve hidden. s3-a pointing arms tangle across torsos. s3-c closed fists rest on the wheel. s9-c fingers are detached. s7-d/e hands lie apart from his body"
 
 ### 6. The line is never shown, only said or printed
 
-- **How often:** named in 49 panel rounds across 26 films, most recently 2026-12-23, 2026-12-25, 2026-12-31. Still in the shipped cut of 8 films.
+- **How often:** named in 51 panel rounds across 27 films, most recently 2026-12-25, 2026-12-31, 2027-01-01. Still in the shipped cut of 9 films.
 - **Plan it out:** Each scene's picture is the thing its line says, happening. Not a printed word for it and not an unrelated character sliding in.
-- **Judges, 2026-12-25:** "Line not shown: 'So he cofounded' 16.2 to 16.8 s plays over weeding and the s3 photo is nearly blank. Fix: cut on 'So' and draw thistles in the photo"
 - **Judges, 2026-12-31:** "Line not shown, s2-b into s2-c (8.5 to 8.8 s): night lands on blurred empty ground, then the chip covers the falling bat. Start the bat in frame clear of the chip and end the chip at the cut"
+- **Judges, 2027-01-01:** "REPEAT: line not shown. s9-b (41 to 42.5 s), the roller is already between the walls while the voice says home jobs aren't feasible. Wedge it outside an opening narrower than the drum"
 
 ### 7. A person cropped or a shot opening empty
 
-- **How often:** named in 34 panel rounds across 20 films, most recently 2026-12-25, 2026-12-26, 2026-12-29. Still in the shipped cut of 8 films.
+- **How often:** named in 36 panel rounds across 21 films, most recently 2026-12-26, 2026-12-29, 2027-01-01. Still in the shipped cut of 9 films.
 - **Plan it out:** People are on stage from a shot's first frame and fully inside it, never cut by the edge.
-- **Judges, 2026-12-26:** "s8-b ending 44.3 to 46.9 s: the board's ask never appears and the last push crops the man and the dog. Put the ask in large type on the last shot by about 45.2 s and stop the push with man, dog, latch and tail in frame"
 - **Judges, 2026-12-29:** "Cropped subject. The tablet runs off the right edge in s1-c (3.3 to 4.8 s) and touches it in s9-a as the push ends. Fix: move it 80 px left in both"
+- **Judges, 2027-01-01:** "REPEAT: cropped person. s10-a cuts his face at the mustache and blank trousers fill the lower half. Pull back to show his eyes, or tilt up after the click"
 
 ### 8. The ending has no payoff
 
-- **How often:** named in 34 panel rounds across 19 films, most recently 2026-12-23, 2026-12-24, 2026-12-26. Still in the shipped cut of 7 films.
+- **How often:** named in 36 panel rounds across 20 films, most recently 2026-12-24, 2026-12-26, 2027-01-01. Still in the shipped cut of 8 films.
 - **Plan it out:** Plan the button, the throughline object's last state, on the board and look for it in the last frame.
-- **Judges, 2026-12-24:** "Ending: the sticky-note wizard in s10-b can't be read. Fix: make it larger as the question lands"
 - **Judges, 2026-12-26:** "s8-b ending: the question is up only about 1.4 s, covers the pickup cab and sits under a stale REPORT TO FOLLOW chip. Drop the chip, put the sign in the sky, bring it in by 45.0 s"
+- **Judges, 2027-01-01:** "REPEAT: ending. In s10-b the driver is tiny, so his smile and sip are lost, and the last second barely moves. Enlarge the cab about 40 percent and keep the roller reversing"
 
 ### 9. The subject reads tiny or flat
 
-- **How often:** named in 24 panel rounds across 17 films, most recently 2026-12-29, 2026-12-30, 2026-12-31. Still in the shipped cut of 5 films.
+- **How often:** named in 27 panel rounds across 18 films, most recently 2026-12-30, 2026-12-31, 2027-01-01. Still in the shipped cut of 6 films.
 - **Plan it out:** The thing the line is about is big in the frame and drawn with weight, never a small icon on an empty plain.
-- **Judges, 2026-12-30:** "25,761 is chip size and the PER TEXAS A&M and PER THE STUDY lines are tiny in s1-d and s4-d. Set the figure large on the wall with the source at label size"
 - **Judges, 2026-12-31:** "Tiny source: PER PLOS ONE under BAT TRACKS in s7-a is unreadable at phone size. Set it at label size in the main label"
+- **Judges, 2027-01-01:** "REPEAT: tiny subject. s7-a's 30 acres is chip-size and the grid reads as floor tile. Paint a large 30 on the dirt and drop the grid"
 
 ### 10. A person changes identity between shots
 
@@ -322,3 +322,9 @@ has come back three times, move its rule up into section 2.
 - 2026-12-31: the source sat in a sub-line too small for a phone; write the source into the chip's main label on the board.
 - 2026-12-31: a counter was still climbing after the voice had said its number; land it on the full figure by the time the word ends.
 - 2026-12-31: a few sounds sat some frames off their picture; match each sound's peak to its picture on the board before the voice locks.
+- 2027-01-01: captions crossed the action in eight shots (drum contact, levers, a stake's foot); mark the exact contact point of each action on the board and stage it above y 1050, machines as well as hands.
+- 2027-01-01: pointing arms tangled across torsos in a two person shot; give each pointing arm its own clear side of the frame on the board and let one person point at a time.
+- 2027-01-01: the film never said AI on screen or aloud; write the word AI into the script or one chip's main label before the voice locks.
+- 2027-01-01: the same side-on roller over tan dirt and a tree line filled six shots; give each exterior its own camera angle and horizon in the shot plan, with at least one from above and one head on.
+- 2027-01-01: a close-up cut the face at the mustache while trousers filled the lower half; plan every close-up with the eyes inside the frame at the start and end of the push.
+- 2027-01-01: the lower third was bare dirt or a blank tailgate in several shots; name the prop or person that fills it for every shot on the board.
