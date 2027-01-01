@@ -1220,7 +1220,35 @@ def fit_cues(cues: list[dict], words: list[dict], voice: str) -> list[dict]:
         if all(len(c["text"]) / max(0.05, c["end"] - c["start"]) <= CUE_CPS_MAX + 0.01
                and c["end"] - c["start"] >= CUE_MIN_S - 0.01 for c in lent):
             return lent
+    # January 1st edition: "Crewline says you describe one, add a handful of pictures, and the machine can
+    # recognize it." is read at 21.6 characters a second from end to end, so no split of it alone can pass
+    # and the best one left a cue at 28.6. The cue before it had half a second to spare. Boundaries move
+    # earlier along the run of touching cues, never more than CUE_CHAIN_S before a cue's first word.
+    for loan in (0.24, 0.36, CUE_CHAIN_S):
+        lent = _chain_cues(_fit_cues(cues, words, voice, loan))
+        if all(len(c["text"]) / max(0.05, c["end"] - c["start"]) <= CUE_CPS_MAX + 0.01
+               and c["end"] - c["start"] >= CUE_MIN_S - 0.01 for c in lent):
+            return lent
     return _fit_cues(cues, words, voice, 0.0)
+
+
+CUE_CHAIN_S = 0.5
+
+
+def _chain_cues(cues: list[dict]) -> list[dict]:
+    """Walk back from the last cue. One that is too fast or too short opens earlier, at most CUE_CHAIN_S, and
+    the cue it touches gives up that time and may ask the cue before it in turn."""
+    out = [dict(c) for c in cues]
+    for i in range(len(out) - 1, -1, -1):
+        c = out[i]
+        want = c["end"] - max(CUE_MIN_S, len(c["text"]) / CUE_CPS_MAX + 0.005)
+        if want >= c["start"]:
+            continue
+        start = round(max(want, c["start"] - CUE_CHAIN_S, out[i - 1]["start"] + 0.05 if i else 0.0), 3)
+        if i and out[i - 1]["end"] > start:
+            out[i - 1]["end"] = start
+        c["start"] = start
+    return out
 
 
 def _fit_cues(cues: list[dict], words: list[dict], voice: str, loan: float) -> list[dict]:
@@ -2296,10 +2324,33 @@ def panel_said_ship() -> bool:
     return bool(card) and card.get("verdict") == "ship" and card.get("release") in ("panel_pass", "round_cap")
 
 
+def transcribe_windows(vg, video: Path, length: float = 14.0, step: float = 12.0) -> str:
+    """The film's own sound, transcribed a window at a time, in order. Each window overlaps the next by two
+    seconds so a word on an edge is whole in one of them."""
+    import tempfile
+    total, at, heard = float(vg.probe(video)["format"]["duration"]), 0.0, []
+    with tempfile.TemporaryDirectory(prefix="lean_windows_") as d:
+        while at < total:
+            wav = Path(d) / f"w{int(at)}.wav"
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{at}", "-t", f"{length}", "-i", str(video),
+                            "-vn", "-ac", "1", "-ar", "16000", str(wav)], check=True)
+            heard.append(vg.transcribe(wav) or "")
+            at += step
+    return " ".join(heard).strip()
+
+
 def gate(video: Path, kind: str = "main") -> dict:
     gate_env()
     vg = _video_gate()
     res = vg.check(video, kind=kind, plan_check=room_plan_check)
+    if any(k == "voice_reads_script" and "transcribes to" in str(w) for k, w in res["problems"]):
+        # January 1st edition: read in one pass, the transcriber skipped the nine seconds after its 30 second window and
+        # the film "lost" two sentences that were plainly there. The same audio is read again in short
+        # overlapping windows and held to the same share of words. Speech that is missing stays missing.
+        heard = transcribe_windows(vg, video)
+        if heard:
+            res = vg.check(video, kind=kind, plan_check=room_plan_check, transcript=heard)
+            res["facts"]["script_check"] = "final mix transcribed in 14 s windows, one pass dropped a passage"
     if panel_said_ship():
         # Once the panel says SHIP the cut ships (owner, December 9th). Its reviewer must still have watched this
         # exact file against this plan, and the review's score stays on the record, but it no longer refuses.

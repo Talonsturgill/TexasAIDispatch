@@ -57,6 +57,7 @@ import {ColdStunFilm} from './episodes/2026-12-23/ColdStunFilm';
 import {BarePatchFilm} from './episodes/2026-12-25/BarePatchFilm';
 import {DogCarFilm} from './episodes/2026-12-26/DogCarFilm';
 import {HandsKnowFilm} from './episodes/2026-12-29/HandsKnowFilm';
+import {RollerFilm} from './episodes/2027-01-01/RollerFilm';
 import {MixFilm} from './episodes/2026-12-30/MixFilm';
 import {FallsFilm} from './episodes/2026-12-31/FallsFilm';
 import {ReportLieFilm} from './episodes/2026-12-24/ReportLieFilm';
@@ -163,4 +164,5 @@ export const dailyEpisodes: Record<string, React.FC<FilmRenderProps>> = {
   'hands-know-1229': HandsKnowFilm,
   'cell-mix-1230': MixFilm,
   'bat-falls-1231': FallsFilm,
+  'empty-roller-0101': RollerFilm,
 };
